@@ -27,7 +27,7 @@ using Object = UnityEngine.Object;
 /// Home's bills) into snaps.txt; with text, asserts <c>same.&lt;name&gt;</c>:
 /// every named part equals that snapshot's (the saves and worlds compared
 /// without what presenting a traveller may mark).</item>
-/// <item><c>qaTexts</c> (name; n 1 asserts, 0 reports only; text
+/// <item><c>qaTexts</c> (name; n 1 asserts, 0 reports only; f &gt; 0 also flags a text whose capital height is under f px at 1080 high; text
 /// <c>ending</c>: the judgement words too): reads every text shown (TMP),
 /// writes texts_&lt;name&gt;_&lt;w&gt;x&lt;h&gt;.tsv and asserts
 /// <c>texts.&lt;name&gt;</c> (no em dash, no cut text: truncated, an
@@ -57,7 +57,7 @@ using Object = UnityEngine.Object;
 /// as the player does, clicking each panel's continue button with the virtual
 /// mouse (a still of each panel) through Sleep; asserts
 /// <c>home.&lt;name&gt;</c>: every press reached its button and Sleep was
-/// pressed.</item>
+/// pressed. With n 1 each panel also gets qaTexts (asserts <c>texts.&lt;name&gt;_&lt;button&gt;</c>, caps from 11 px at 1080 high).</item>
 /// </list>
 /// </summary>
 public static class FlowQaOps
@@ -349,7 +349,7 @@ public static class FlowQaOps
         var shown = new List<Shown>();
         foreach (TMP_Text t in Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
         {
-            Shown s = Read(t, screen);
+            Shown s = Read(t, screen, step.f);
             if (s != null)
                 shown.Add(s);
         }
@@ -405,7 +405,7 @@ public static class FlowQaOps
     }
 
     /// <summary>A text as the player sees it, or null when it shows nothing (inactive, empty, transparent, off screen, faded out with its group).</summary>
-    private static Shown Read(TMP_Text t, Rect screen)
+    private static Shown Read(TMP_Text t, Rect screen, float minCap)
     {
         if (t == null || !t.isActiveAndEnabled)
             return null;
@@ -438,6 +438,15 @@ public static class FlowQaOps
             Rect? box = ScreenRectOf(t, new Bounds(t.rectTransform.rect.center, t.rectTransform.rect.size), camera);
             if (box != null && t.overflowMode == TextOverflowModes.Overflow && Spill(rect.Value, box.Value) > 4f * screen.height / 1080f)
                 s.Flags.Add($"past its box by {Spill(rect.Value, box.Value):0} px");
+        }
+        if (onScreen && minCap > 0f)
+        {
+            // The capital height in screen px: the font size in local units, times the px of a local unit, times the font's cap line over its point size.
+            float pxPerUnit = rect.Value.height / Mathf.Max(0.01f, t.textBounds.size.y);
+            UnityEngine.TextCore.FaceInfo face = t.font != null ? t.font.faceInfo : default;
+            float cap = t.fontSize * pxPerUnit * (face.capLine > 0f && face.pointSize > 0f ? face.capLine / face.pointSize : 0.7f);
+            if (cap < minCap * screen.height / 1080f)
+                s.Flags.Add($"small: cap {cap:0.0} px, under {minCap:0.#} px at 1080 high");
         }
         if (onScreen && Covered(t, rect.Value))
             s.Flags.Add("covered by a screen above");
@@ -712,6 +721,8 @@ public static class FlowQaOps
                 continue;
             runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"{name}_{which}_{UnityEngine.Screen.width}x{UnityEngine.Screen.height}.png"));
             yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+            if (step.n == 1)
+                yield return Texts(runner, new QaStep { name = $"{name}_{which}", n = 1, f = 11f });
             Vector2? at = QaGame.ScreenPoint(next.gameObject);
             GameObject top = at.HasValue ? QaGame.TopAt(at.Value) : null;
             if (top != null && top.transform.IsChildOf(next.transform))

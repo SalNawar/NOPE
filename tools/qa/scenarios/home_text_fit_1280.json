@@ -1,0 +1,140 @@
+{
+  "name": "home_text_fit_1280",
+  "owner": "E2E",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "home_text_fit: no cut, overflowing or small text on the ledger, the House shop and Night Slots at day 1 and day 12."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "results_d1"
+    },
+    {
+      "op": "qaTexts",
+      "name": "results_d1",
+      "n": 1,
+      "f": 11
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "qaHome",
+      "name": "d1",
+      "n": 1,
+      "f": 120
+    },
+    {
+      "op": "waitOffice",
+      "n": 2,
+      "f": 240
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12,
+      "f": 240
+    },
+    {
+      "op": "briefingMemoClear"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "results_d12"
+    },
+    {
+      "op": "qaTexts",
+      "name": "results_d12",
+      "n": 1,
+      "f": 11
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "qaHome",
+      "name": "d12",
+      "n": 1,
+      "f": 120
+    },
+    {
+      "op": "waitOffice",
+      "n": 13,
+      "f": 240
+    }
+  ]
+}
