@@ -155,8 +155,8 @@ public sealed class SlotMachineView : MonoBehaviour
 
     private PlateRest _pricePlate, _keyPlate;
 
-    /// <summary>Holds <paramref name="text"/> at the label floor with a margin: the plate (as built) grows to the width the words need at <see cref="LabelFloor"/> (a word at 85 percent of its box, at most <paramref name="maxWidth"/>), keeping its centre across, and goes back to the built size for short words.</summary>
-    private static void FitPlate(ref PlateRest plate, TMP_Text text, string words, float maxWidth)
+    /// <summary>Holds <paramref name="text"/> at the label floor with a margin: the plate (as built) grows to the width the words need at <see cref="LabelFloor"/> (a word at 85 percent of its box, at most <paramref name="maxWidth"/>), growing to the right (<paramref name="centred"/>: on both sides, for the key under SPIN), and goes back to the built size for short words.</summary>
+    private static void FitPlate(ref PlateRest plate, TMP_Text text, string words, float maxWidth, bool centred)
     {
         if (text == null)
             return;
@@ -173,7 +173,7 @@ public sealed class SlotMachineView : MonoBehaviour
         float width = Mathf.Clamp(words.Length * LabelFloor * 0.62f / 0.85f + 16f, plate.size.x, Mathf.Max(plate.size.x, maxWidth));
         float height = Mathf.Max(plate.size.y, LabelFloor * 1.45f);
         plate.rect.sizeDelta = new Vector2(width, height);
-        plate.rect.anchoredPosition = plate.at + new Vector2(-(width - plate.size.x) / 2f, (height - plate.size.y) / 2f);
+        plate.rect.anchoredPosition = plate.at + new Vector2(centred ? -(width - plate.size.x) / 2f : 0f, (height - plate.size.y) / 2f);
     }
 
     private void Awake()
@@ -181,7 +181,7 @@ public sealed class SlotMachineView : MonoBehaviour
         if (keyFace != null)
         {
             TMP_Text keyText = keyFace.transform.parent != null ? keyFace.transform.parent.GetComponentInChildren<TMP_Text>(true) : null;
-            FitPlate(ref _keyPlate, keyText, keyText != null ? keyText.text : string.Empty, float.MaxValue);
+            FitPlate(ref _keyPlate, keyText, keyText != null ? keyText.text : string.Empty, float.MaxValue, true);
         }
         if (lever != null)
             _leverRest = lever.anchoredPosition;
@@ -607,7 +607,7 @@ public sealed class SlotMachineView : MonoBehaviour
         if (priceText != null)
         {
             priceText.text = _broke ? $"Insert {UiText.Currency(UiText.WalletForm.Short)}" : UiText.Amount(_cost);
-            FitPlate(ref _pricePlate, priceText, priceText.text, 330f);
+            FitPlate(ref _pricePlate, priceText, priceText.text, 330f, false);
         }
         if (_broke)
             _lever.Reset();
