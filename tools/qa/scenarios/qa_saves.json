@@ -333,6 +333,28 @@
       "name": "d9_aged_desk"
     },
     {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "d9_aged_desk"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
       "op": "qaOldSave",
       "text": "v2"
     },

@@ -339,8 +339,8 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>The desk notes by each machine on its first day: UI string keys (world_source.json ui.strings).</summary>
     public string uvHintKey = "desk.uvHint", chipHintKey = "desk.chipHint";
 
-    /// <summary>Where the UV torch's first-day note floats: its place in the desk frame (metres right of the mat's centre, metres away from the chair) and its height over the desk. Clear of the keyboard and the PC's base, which the torch's own place left of the mat put it over.</summary>
-    public Vector2 uvNoteAt = new Vector2(-0.30f, -0.40f);
+    /// <summary>Where the UV torch's first-day note floats: its place in the desk frame (metres right of the mat's centre, metres away from the chair) and its height over the desk. Clear of the keyboard, the PC's base and the open rulebook folder's rest (on the mat's near edge, below the folder).</summary>
+    public Vector2 uvNoteAt = new Vector2(-0.30f, -0.75f);
 
     /// <inheritdoc cref="uvNoteAt"/>
     [Min(0f)] public float uvNoteLift = 0.12f;
