@@ -20,7 +20,7 @@ public class EveningEditionLayoutTests
         EveningEditionPage page = EveningEdition.Compose("The Temporal Times", "Edition of day 4", "The Welfare Office", "The End",
                                                          "While you were at the desk, an inspector let himself in.", null, null, null, 3);
         Sprite sprite = picture ? Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 4f, 4f), Vector2.one * 0.5f) : null;
-        typeof(EveningEditionView).GetMethod("Build", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(view, new object[] { page, sprite });
+        typeof(EveningEditionView).GetMethod("Build", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(view, new object[] { page, sprite, false });
         var pageRect = (RectTransform)host.transform.Find("Page");
         LayoutRebuilder.ForceRebuildLayoutImmediate(pageRect);
         return pageRect;

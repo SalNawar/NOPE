@@ -109,7 +109,7 @@ public sealed class EveningEditionView : MonoBehaviour
     }
 
     /// <summary>Lays the page out: a dark backdrop, the paper and its columns, the two buttons.</summary>
-    private void Build(EveningEditionPage page, Sprite picture, bool longPage)
+    private void Build(EveningEditionPage page, Sprite picture, bool longPage = false)
     {
         (TMP_FontAsset display, TMP_FontAsset body) = Faces(gameObject.scene);
 
