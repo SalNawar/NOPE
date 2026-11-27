@@ -28,7 +28,7 @@ public static partial class OfficeSceneUIBuilder
     private static readonly Vector2 StampRailSection = new Vector2(0.03f, 0.008f);
 
     /// <summary>The stamps' hint plate (reference px), at the top right under the case HUD's strip.</summary>
-    private static readonly Vector2 StampHintSize = new Vector2(680f, 50f);
+    private static readonly Vector2 StampHintSize = new Vector2(640f, 50f);
 
     /// <summary>
     /// The stamp bar, Papers, Please's with 3D stamps (Saleh 2026-10-06: "I
