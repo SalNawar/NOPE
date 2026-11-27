@@ -47,6 +47,23 @@ public static class TabProbeOp
             if (hide != null)
                 hide.enabled = true;
         }
+        // the cover's front: its bend properties, then a still with the bend zeroed
+        foreach (Renderer rd in all)
+            if (rd.transform.name == "Front")
+            {
+                var mpb = new MaterialPropertyBlock();
+                rd.GetPropertyBlock(mpb);
+                tsv.AppendLine("front	flex " + mpb.GetVector("_Flex").ToString("F5") + " flex2 " + mpb.GetVector("_Flex2").ToString("F5") + " size " + mpb.GetVector("_FlexSize").ToString("F5") + " cutoff " + mpb.GetFloat("_Cutoff") + " scale " + rd.transform.localScale.ToString("F4") + " mesh " + rd.GetComponent<MeshFilter>().sharedMesh.bounds.ToString("F4"));
+                var zero = new MaterialPropertyBlock();
+                rd.GetPropertyBlock(zero);
+                zero.SetVector("_Flex", Vector4.zero);
+                rd.SetPropertyBlock(zero);
+                yield return null;
+                yield return null;
+                r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"probe_flex0_{Screen.width}x{Screen.height}.png"));
+                yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
+                rd.SetPropertyBlock(mpb);
+            }
         File.WriteAllText(Path.Combine(r.OutDir, "tabprobe.tsv"), tsv.ToString());
     }
 }
