@@ -167,5 +167,11 @@ Drop each file into `ArtDeliverables/TimeDesk/Audio/` under the exact name in th
 | 104 | `arm_fold` | the Fresnel arm folds or unfolds | 0.25 s | a stiff hinge swinging with a soft stop | ×1 | P3 |
 | 105 | `relay_clack` | a RING SERVICE lamp or breaker is clicked | 0.06 s | a heavy relay closing | ×2 | P2 |
 | 106 | `rolodex_flick` | the Rolodex's cards flick past | 0.03 s | an index card flicking over a rail | ×4 | P3 |
+| 107 | `machine_slide_unlatch` | a desk machine's base unlatches before it slides | 0.06 s | a very low wooden tick | ×1 | P2 |
+| 108 | `machine_slide` | a desk machine's base slides out on its track | 0.45 s | a felt shush, airy | ×1 | P2 |
+| 109 | `machine_slide_stop` | the base stops at the end of its track | 0.15 s | a muted wooden knock | ×1 | P2 |
+| 110 | `machine_slide_back` | the base slides home (also the hand-off loser's) | 0.45 s | the shush reversed | ×1 | P2 |
+| 111 | `machine_seat` | the base seats in its well | 0.12 s | a short wooden clack | ×1 | P2 |
+| 112 | `switch_buzz` | the switchboard's soft buzz | 0.2 s | a soft electric buzz | ×1 | P3 |
 
-**Total:** 106 entries; about 194 files counting the variants. **P1 alone:** 48 entries.
+**Total:** 112 entries; about 205 files counting the variants. **P1 alone:** 48 entries.

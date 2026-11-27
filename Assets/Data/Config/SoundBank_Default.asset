@@ -93,14 +93,18 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 317e2074ddd8fd141b83c71fc97b8df3, type: 3}
+    - {fileID: 8300000, guid: 598b0162d800a2441bee90c72c43b676, type: 3}
     placeholder: 0
     volume: 1
   - id: passport_close
     bus: 1
     loop: 0
     priority: 2
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 7ff16471d61252d4a9b779bd0d99d936, type: 3}
+    - {fileID: 8300000, guid: 071fbf0077a19314c9c7222eeb097dbe, type: 3}
     placeholder: 0
     volume: 1
   - id: card_drop
@@ -332,7 +336,9 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: a7c9a60670e34ad4e8ce118e1d86fbbb, type: 3}
+    - {fileID: 8300000, guid: a0ceaa1512848d44b8a2c0d9d8290fcc, type: 3}
     placeholder: 0
     volume: 1
   - id: portal_kawoosh
@@ -353,7 +359,9 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 845f83136bda3b04a9214496d601ddbb, type: 3}
+    - {fileID: 8300000, guid: d27fc2f87159e6b4d849f5127c9148f7, type: 3}
     placeholder: 0
     volume: 1
   - id: dialogue_blip
@@ -798,7 +806,8 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: bfc9a2d00c28aa64b9e479ab1665ac53, type: 3}
     placeholder: 0
     volume: 1
   - id: translator_chirp
@@ -826,7 +835,9 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: bf6d81ee54e2f0743922ecbf9416f94e, type: 3}
+    - {fileID: 8300000, guid: 2dc1e7884e5ea3646b75c1a082ee5a58, type: 3}
     placeholder: 0
     volume: 1
   - id: rolodex_flick
@@ -834,6 +845,54 @@ MonoBehaviour:
     loop: 0
     priority: 3
     clips: []
+    placeholder: 0
+    volume: 1
+  - id: machine_slide_unlatch
+    bus: 1
+    loop: 0
+    priority: 2
+    clips:
+    - {fileID: 8300000, guid: 029e6d6f7bd4f0c48b93c83d667f2806, type: 3}
+    placeholder: 0
+    volume: 1
+  - id: machine_slide
+    bus: 1
+    loop: 0
+    priority: 2
+    clips:
+    - {fileID: 8300000, guid: b9a6c238fc78ee744a0402e483ab1a0f, type: 3}
+    placeholder: 0
+    volume: 1
+  - id: machine_slide_stop
+    bus: 1
+    loop: 0
+    priority: 2
+    clips:
+    - {fileID: 8300000, guid: 30ee48f1ae3566049a03d9e75446928e, type: 3}
+    placeholder: 0
+    volume: 1
+  - id: machine_slide_back
+    bus: 1
+    loop: 0
+    priority: 2
+    clips:
+    - {fileID: 8300000, guid: 957434f891571bf40a1e86f4bbed646f, type: 3}
+    placeholder: 0
+    volume: 1
+  - id: machine_seat
+    bus: 1
+    loop: 0
+    priority: 2
+    clips:
+    - {fileID: 8300000, guid: aca955ac1ea933c42965bd3e10fe8c75, type: 3}
+    placeholder: 0
+    volume: 1
+  - id: switch_buzz
+    bus: 1
+    loop: 0
+    priority: 3
+    clips:
+    - {fileID: 8300000, guid: 5f696ebc8948e4e4abba9cc89ababf8c, type: 3}
     placeholder: 0
     volume: 1
   mixer: {fileID: 24100000, guid: 88350525a2851204c89298cb9417e5c4, type: 2}
