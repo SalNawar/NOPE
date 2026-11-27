@@ -38,9 +38,12 @@ public static class EveningEdition
     /// and the pet's fate (<see cref="PetFate"/>).
     /// </summary>
     public static EveningEditionPage Compose(string masthead, string edition, string headline, string fallbackHeadline, string body, string closingCard,
-                                             PetState pet, PetContent words, int needMax)
+                                             PetState pet, PetContent words, int needMax, IReadOnlyList<OutcomeLine> outcomes = null)
     {
         string story = (body ?? string.Empty).Trim();
+        string world = string.Join("\n\n", WorldItems(outcomes));
+        if (world.Length > 0)
+            story = story.Length > 0 ? story + "\n\n" + world : world;
         string card = (closingCard ?? string.Empty).Trim();
         if (card.Length > 0)
             story = story.Length > 0 ? story + "\n\n" + card : card;
@@ -52,6 +55,27 @@ public static class EveningEdition
             Body = words != null ? words.Fill(story, pet) : story,
             PetLine = PetFate(pet, words, needMax)
         };
+    }
+
+    /// <summary>
+    /// The run's last day's story items, one per world outcome: the question
+    /// in bold run in with the answer (short lines left the column half empty), then the report of what it means for 2150 (all
+    /// from the content's own words; the culture factor has no report). In
+    /// outcome order, never ranked. The ending's body was blank, so the page
+    /// was empty (final_1111 E2E_VERDICT; Saleh: no judgement, the world the
+    /// choices shaped).
+    /// </summary>
+    public static List<string> WorldItems(IReadOnlyList<OutcomeLine> outcomes)
+    {
+        var items = new List<string>();
+        foreach (OutcomeLine line in outcomes ?? System.Array.Empty<OutcomeLine>())
+        {
+            if (string.IsNullOrWhiteSpace(line.Answer))
+                continue;
+            string report = string.IsNullOrWhiteSpace(line.Report) ? string.Empty : " " + line.Report.Trim();
+            items.Add("<b>" + (line.Question ?? string.Empty).Trim() + "</b> " + line.Answer.Trim() + "." + report);
+        }
+        return items;
     }
 
     /// <summary>

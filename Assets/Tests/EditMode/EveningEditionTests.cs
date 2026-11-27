@@ -73,4 +73,30 @@ public class EveningEditionTests
         Assert.AreEqual("Biscuit the dog has been rehomed.", page.Body);
         Assert.AreEqual(string.Empty, page.PetLine);
     }
+
+    /// <summary>The last day's page is filled from the run's outcomes: one item per factor with its report, two outcome sets give two pages, no em dash (the page was blank: final_1111).</summary>
+    [Test]
+    public void WorldItems_OnePerOutcome_TwoOutcomeSetsGiveTwoPages()
+    {
+        var a = new List<OutcomeLine>
+        {
+            new OutcomeLine("government", "Who runs 2150?", "The Directorate", "It runs by form."),
+            new OutcomeLine("future", "What does 2150 run on?", "Credit", "Credit runs it."),
+            new OutcomeLine("culture", "Whose culture leads?", "Japan")
+        };
+        var b = new List<OutcomeLine>
+        {
+            new OutcomeLine("government", "Who runs 2150?", "Democracy", "An assembly votes."),
+            new OutcomeLine("future", "What does 2150 run on?", "Steam", "Steam runs it."),
+            new OutcomeLine("culture", "Whose culture leads?", "Brazil")
+        };
+        Assert.AreEqual(3, EveningEdition.WorldItems(a).Count);
+        EveningEditionPage pa = EveningEdition.Compose("M", "E", "H", "F", "", "END", null, null, 3, a);
+        EveningEditionPage pb = EveningEdition.Compose("M", "E", "H", "F", "", "END", null, null, 3, b);
+        StringAssert.Contains("The Directorate. It runs by form.", pa.Body);
+        StringAssert.EndsWith("END", pa.Body);
+        Assert.AreNotEqual(pa.Body, pb.Body);
+        StringAssert.DoesNotContain(((char)0x2014).ToString(), pa.Body);
+        Assert.AreEqual(0, EveningEdition.WorldItems(null).Count);
+    }
 }

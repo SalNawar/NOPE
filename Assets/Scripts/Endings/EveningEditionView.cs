@@ -93,10 +93,12 @@ public sealed class EveningEditionView : MonoBehaviour
         ContentLibrarySO library = run.Library;
         EndingSO ending = library != null ? library.GetEndingById(world.endingId) : null;
         GameConfigSO config = run.Config != null ? run.Config.gameConfig : null;
+        bool lastDay = ending != null && EndingRules.KindOf(ending.conditionType) == EndingKind.Milestone && library != null;
         EveningEditionPage page = EveningEdition.Compose(UiText.Get("briefing.masthead"), UiText.Format("book.edition", world.day),
                                                          ending != null ? ending.displayName : null, "The End",
                                                          ending != null ? ending.bodyText : null, ending != null ? ending.closingCard : null,
-                                                         world.pet, library != null ? library.Home.pet : null, HomeEconomy.NeedMax(config));
+                                                         world.pet, library != null ? library.Home.pet : null, HomeEconomy.NeedMax(config),
+                                                         lastDay ? library.WorldOutcomes(world, config) : null);
         Build(page, ending != null ? ending.picture : null);
         Debug.Log($"[EveningEditionView] The evening edition for '{world.endingId}' (day {world.day}).");
         Transit.Fade(_group, 1f, Transit.Seconds);
@@ -147,7 +149,7 @@ public sealed class EveningEditionView : MonoBehaviour
             photo.preserveAspect = true;
             Fix(photo.gameObject, 300f, 0f);
         }
-        TMP_Text story = Line(pageRect, "Story", page.Body, body, 24f, 15f, FontStyles.Normal, TextAlignmentOptions.TopJustified, 200f);
+        TMP_Text story = Line(pageRect, "Story", page.Body, body, picture != null ? 24f : 30f, 15f, FontStyles.Normal, TextAlignmentOptions.TopJustified, 200f);
         story.GetComponent<LayoutElement>().flexibleHeight = 1f;
         story.overflowMode = TextOverflowModes.Ellipsis;
         if (page.PetLine.Length > 0)
