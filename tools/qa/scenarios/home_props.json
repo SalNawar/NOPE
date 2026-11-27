@@ -1,0 +1,363 @@
+{
+  "name": "home_props",
+  "owner": "HOME-PROPS",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "HOME-PROPS (2026-11-27): the Home sleep panel room of day 1 with 0 house upgrades, day 2 with one bought tonight (fades in), day 3 with every house item given (they stand there when the room shows). 1920x1080 and 1280x1024."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1,
+      "f": 240
+    },
+    {
+      "op": "cheat",
+      "name": "AddMoney",
+      "n": 1000
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "wait",
+      "f": 20
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.expensesContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.petContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.shopContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.slotContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "home_0_1920"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "home_0_1280"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "call",
+      "target": "RunManager.Sleep"
+    },
+    {
+      "op": "waitOffice",
+      "n": 2,
+      "f": 240
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "wait",
+      "f": 20
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.expensesContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.petContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.houseBuyButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.shopContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.slotContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "home_1_1920"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "home_1_1280"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "call",
+      "target": "RunManager.Sleep"
+    },
+    {
+      "op": "waitOffice",
+      "n": 3,
+      "f": 240
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "wait",
+      "f": 20
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.expensesContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.petContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.shopContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.slotContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "home_all_1920"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "home_all_1280"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    }
+  ]
+}
