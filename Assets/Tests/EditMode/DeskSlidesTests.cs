@@ -351,8 +351,6 @@ public class DeskSlidesTests
             Assert.IsTrue(Clip(standIn) || placeholder, $"{kind}: its stand-in '{standIn}' has a bank clip or a CueSounds placeholder, so it sounds today");
         }
         Assert.IsTrue(Clip(SoundCues.PaperSlide), "the shush is the bank's own clip");
-        Assert.IsFalse(Clip(slides.seatCue) || Clip(slides.unlatchCue) || Clip(slides.stopCue),
-                       "the sound list has not delivered the machines' own clips yet (when it does, retire this line: they play instead of the stand-ins)");
     }
 
     private static (string, string) Pair((string id, string standIn, float pitch) sound) => (sound.id, sound.standIn);
