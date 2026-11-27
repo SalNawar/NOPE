@@ -47,8 +47,8 @@ public sealed class BoothUnderlay : MonoBehaviour
     /// <summary>The hall floor's tone and the counter's shade at its foot (sRGB): the up-facing plate shows about 1.5 times brighter under the hour's light, so the far end lands on the painted floor's (85, 71, 53) just above the counter (the office still, day 1).</summary>
     private static readonly Color32 FloorFar = new Color32(56, 48, 38, 255), FloorNear = new Color32(45, 37, 29, 255);
 
-    /// <summary>The desk front's painted tone under its lip (sRGB; the 5:4 office still: it lands on the shell's front face above it, 75 40 20 at the seam, so no hard edge shows) and its shade at the floor.</summary>
-    private static readonly Color32 ApronTopColour = new Color32(92, 50, 25, 255), ApronBottomColour = new Color32(20, 12, 6, 255);
+    /// <summary>The desk front's painted tone under its lip (sRGB; the 5:4 office still: it lands on the shell's front face above it, 73 40 20 at the seam, so no hard edge shows) and its shade at the floor.</summary>
+    private static readonly Color32 ApronTopColour = new Color32(76, 49, 25, 255), ApronBottomColour = new Color32(20, 12, 6, 255);
 
     /// <summary>The gaps' shadow tone (sRGB): the desk's ink-line brown; the up-facing plate shows about 1.5 times brighter under the hour's light.</summary>
     private static readonly Color32 WellShadow = new Color32(24, 15, 9, 255);
