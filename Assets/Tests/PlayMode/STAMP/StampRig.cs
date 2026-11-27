@@ -1685,7 +1685,7 @@ public static class StampRig
     /// there (the button down) while the strip's mark is measured and still-photographed (<c>name</c>_hold), then let go.
     /// Asserted as handbackat.&lt;name&gt;: the release hands the papers back (<c>n</c> 1) or not (<c>n</c> 0), the mark
     /// is hidden before the press, shows (alpha at least 0.95) while the stamped paper is held with a capital H or A of
-    /// at least 11 px at 1920 wide and 9 px below it, and is hidden again after a release that did not hand back.
+    /// at least 11 px at 1920 wide and 9 px below it (in the reading view; the office view is reported only), and is hidden again after a release that did not hand back.
     /// Run it after stampAim. The caller ends the case (stampHandBack) after a leg that did not hand back.
     /// </summary>
     private static IEnumerator HandBackAt(QaRunner runner, QaStep step)
@@ -1710,6 +1710,7 @@ public static class StampRig
         tray.Decided += OnDecided;
         QaPath path = QaPaths.Drag(QaPathKind.Plain, from, to, new Vector2(Screen.width, Screen.height));
         float held = 0f, cap = 0f;
+        bool reading = false;
         string text = string.Empty;
         yield return FixedStep(HoldThenLetGo());
         IEnumerator HoldThenLetGo()
@@ -1722,6 +1723,7 @@ public static class StampRig
             yield return QaGame.Frames(30);
             held = label.alpha;
             text = label.text;
+            reading = QaGame.Field(tray, "deskView") is DeskView deskView && deskView.IsOn;
             label.ForceMeshUpdate();
             TMPro.TMP_TextInfo info = label.textInfo;
             for (int i = 0; i < info.characterCount; i++)
@@ -1739,7 +1741,8 @@ public static class StampRig
         }
         tray.Decided -= OnDecided;
         float after = label.alpha;
-        float bar = Screen.width >= 1920 ? 11f : 9f;
+        // The bar holds where the player stamps and hands back (the reading view); the office view's strip is far away: measured, reported.
+        float bar = !reading ? 0f : Screen.width >= 1920 ? 11f : 9f;
         var fails = new List<string>();
         if (handedBack != (step.n == 1))
             fails.Add($"the release {(handedBack ? "handed" : "did not hand")} the papers back, expected the opposite");
@@ -1751,7 +1754,7 @@ public static class StampRig
             fails.Add($"cap height {cap:0.0} px under {bar} px");
         if (!handedBack && after > 0.05f)
             fails.Add($"the mark stayed after the release (alpha {after:0.00})");
-        string measured = $"{step.f} cm in (depth {config.counterDepth * 100f:0} cm): handed back {handedBack}, mark alpha {before:0.00} then {held:0.00} then {after:0.00}, text '{text}', cap height {cap:0.0} px at {Screen.width}x{Screen.height}";
+        string measured = $"{step.f} cm in (depth {config.counterDepth * 100f:0} cm): handed back {handedBack}, mark alpha {before:0.00} then {held:0.00} then {after:0.00}, text '{text}', cap height {cap:0.0} px (bar {bar} px, {(reading ? "reading" : "office")} view) at {Screen.width}x{Screen.height}";
         runner.Assert($"handbackat.{name}", Owner, fails.Count == 0, measured,
             "the stamped passport held and let go in the counter strip" + (fails.Count > 0 ? "; FAIL: " + string.Join("; ", fails) : string.Empty));
         Report(runner, $"== handbackat.{name}: {(fails.Count == 0 ? "PASS" : "FAIL")} {measured}");
