@@ -387,7 +387,13 @@ public sealed class CityView : MonoBehaviour
         float atDesk = IsOn ? 0f : DeskViewPose.ControlAlpha(total - _clock, seconds);
         float atCity = IsOn ? DeskViewPose.ControlAlpha(_clock, seconds) : 0f;
         float office = deskView != null ? deskView.OfficeControlsAlpha : 1f;
-        if (DeskDocument.ReadLifted != _dbgLift) { _dbgLift = DeskDocument.ReadLifted; Debug.LogWarning($"[DBG-LIFT] lifted={_dbgLift} held={held} atDesk={atDesk} office={office} controls={_controls.Count} chrome0={_isChrome[0]} a0={_controls[0]?.alpha}"); }
+        if (DeskDocument.ReadLifted && Time.frameCount % 20 == 0)
+        {
+            var sb = new System.Text.StringBuilder("[DBG-LIFT] lifted held=" + held + " tabs=" + (held || DeskDocument.ReadLifted ? 0f : Mathf.Min(atDesk, office)) + " n=" + _controls.Count);
+            for (int i = 0; i < _controls.Count; i++)
+                sb.Append(" | " + (_controls[i] != null ? _controls[i].name + " a=" + _controls[i].alpha + " cache=" + _alpha[i] + " chrome=" + _isChrome[i] : "null"));
+            Debug.LogWarning(sb.ToString());
+        }
         float tabs = held || DeskDocument.ReadLifted ? 0f : Mathf.Min(atDesk, office); // a paper lifted to read keeps the top tab off its print
         for (int i = 0; i < _controls.Count; i++)
             Write(i, _isChrome[i] ? tabs : atDesk);
