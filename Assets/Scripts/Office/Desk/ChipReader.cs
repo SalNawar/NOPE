@@ -349,6 +349,9 @@ public sealed class ChipReader : MonoBehaviour, IPaperDock
     /// <inheritdoc />
     public MachineBox Casing => MachineCasing.Measure(transform, GetComponentsInChildren<Renderer>(false));
 
+    /// <summary>The point a passport docks at (the painted reader moves it onto its top face).</summary>
+    public Transform PadCentre => padCentre;
+
     /// <inheritdoc />
     public Vector3 DockPoint(MachineDock dock)
     {

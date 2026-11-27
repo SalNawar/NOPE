@@ -173,4 +173,11 @@ public static class PaintedReadout
         (_, float far, _) = FarEdge(reader);
         return (width, far + BoxRise - bottom, height * (float)Math.Cos(TiltRadians));
     }
+
+    /// <summary>The point a passport docked on the painted reader lies at, in the frame of <paramref name="reader"/>: centred across, on the top face, in the band beyond the leant glass's far edge (the glass stays in view; the old reader's hidden pad lay under the painted top face, so a docked passport was out of sight).</summary>
+    public static (float x, float y, float z) PadPoint(Box reader)
+    {
+        (_, _, float far) = FarEdge(reader);
+        return (reader.CentreX, reader.MaxY, (far + reader.MaxZ) / 2f);
+    }
 }

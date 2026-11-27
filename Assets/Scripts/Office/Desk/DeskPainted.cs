@@ -877,6 +877,16 @@ public sealed class DeskPainted : MonoBehaviour
         return true;
     }
 
+    /// <summary>Moves <paramref name="pad"/> (the old reader's pad point, which lies under the painted top face) onto the painted reader <paramref name="name"/>'s top face beyond its readout (PaintedReadout.PadPoint), so a docked passport lies on the plate in view.</summary>
+    public void PlacePad(string name, Transform pad)
+    {
+        Transform mesh = Mesh(name);
+        if (mesh == null || pad == null || !TryLocalBounds(mesh, out Bounds b))
+            return;
+        var local = new PaintedReadout.Box(b.min.x, b.max.x, b.min.y, b.max.y, b.min.z, b.max.z);
+        pad.position = transform.TransformPoint(V(PaintedReadout.PadPoint(local)));
+    }
+
     private static Vector3 V((float x, float y, float z) p) => new Vector3(p.x, p.y, p.z);
 
     /// <summary>Puts <paramref name="t"/> at <paramref name="local"/> in this desk's frame, turned by <paramref name="turn"/> from the desk's facing, at unit world scale: each of its axes is scaled back by the parent's scale along the parent axis the turn lays it on (a parent scaled unevenly, turned under by a right angle, as the readout line is: exact; any other turn, the nearest).</summary>

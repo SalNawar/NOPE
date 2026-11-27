@@ -41,6 +41,9 @@
     { "op": "wait", "f": 0.15 },
     { "op": "still", "name": "passport_on_pad" },
     { "op": "wait", "f": 0.5 },
-    { "op": "still", "name": "passport_on_pad_2" }
+    { "op": "still", "name": "passport_on_pad_2" },
+    { "op": "res", "w": 1280, "h": 1024 },
+    { "op": "wait", "f": 1.0 },
+    { "op": "still", "name": "passport_on_pad_54" }
   ]
 }
