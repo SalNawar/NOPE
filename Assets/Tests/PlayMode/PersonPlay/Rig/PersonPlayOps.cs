@@ -582,7 +582,7 @@ public static class PersonPlayOps
             if (t.gameObject.activeInHierarchy && t != text && t.text != null && t.text.IndexOf("MATCH", StringComparison.OrdinalIgnoreCase) >= 0)
                 Rep(r, $"   other text with MATCH: {QaGame.Where(t.gameObject)} '{t.text}'");
         // the decision comes from the readout's text for every compare; an empty strip fails the step
-        bool mismatch = strip.IndexOf("MISMATCH", StringComparison.OrdinalIgnoreCase) >= 0 || strip.IndexOf("DEVIATION LOGGED", StringComparison.OrdinalIgnoreCase) >= 0; // a photo that differs reads DEVIATION LOGGED, not MISMATCH
+        bool mismatch = strip.IndexOf("MISMATCH", StringComparison.OrdinalIgnoreCase) >= 0 || strip.IndexOf("EXPIRED", StringComparison.OrdinalIgnoreCase) >= 0 || strip.IndexOf("DEVIATION LOGGED", StringComparison.OrdinalIgnoreCase) >= 0; // a date held against today reads VALID or EXPIRED; a photo that differs reads DEVIATION LOGGED
         if (strip.Length == 0)
         {
             Find(r, "S2", $"the {s.text} compare gives no readout at the bottom centre", $"the strip is empty (line look {look}); still {name}");

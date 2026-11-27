@@ -203,6 +203,23 @@ public class ComparePairTests
     }
 
     [Test]
+    public void ReadoutWords_ADateAgainstTodayReadsValidOrExpiredTheOtherKindsMatch()
+    {
+        // value, rule, face and departure date keep MATCH and MISMATCH
+        foreach (FindingKind k in new[] { FindingKind.Match, FindingKind.Differs, FindingKind.RuleMet, FindingKind.RuleBroken, FindingKind.DepartsToday, FindingKind.NotToday })
+        {
+            Assert.AreEqual("compare.match", CompareReadout.MatchKey(k), k.ToString());
+            Assert.AreEqual("compare.mismatch", CompareReadout.MismatchKey(k), k.ToString());
+        }
+        // a Valid Until against today
+        foreach (FindingKind k in new[] { FindingKind.StillValid, FindingKind.Expired })
+        {
+            Assert.AreEqual("board.chip.Valid", CompareReadout.MatchKey(k), k.ToString());
+            Assert.AreEqual("board.chip.Expired", CompareReadout.MismatchKey(k), k.ToString());
+        }
+    }
+
+    [Test]
     public void ReadoutLine_InfoPrintsTheNote()
     {
         Assert.AreEqual("That rule is not about the Name. Nothing logged.",

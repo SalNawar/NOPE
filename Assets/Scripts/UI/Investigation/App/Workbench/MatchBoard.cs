@@ -322,7 +322,7 @@ public sealed class MatchBoard : MonoBehaviour
             string against = special.Today ? UiText.Pc.Format("compare.today", special.Value) : UiText.Pc.Get("compare.rule");
             FindingLook look = FindingRules.Look(kind);
             string note = look == FindingLook.Info ? UiText.Pc.Format("finding.note." + kind, What(special), FindingsView.What(value.Label)) : null;
-            compare.ShowResult(CompareReadout.Line(look, UiText.Pc.Get("compare.pair"), UiText.Pc.Get("compare.match"), UiText.Pc.Get("compare.mismatch"), note, value.Shown, against), look); // the office readout, as a pair's
+            compare.ShowResult(CompareReadout.Line(look, UiText.Pc.Get("compare.pair"), UiText.Pc.Get(CompareReadout.MatchKey(kind)), UiText.Pc.Get(CompareReadout.MismatchKey(kind)), note, value.Shown, against), look); // the office readout, as a pair's
         }
     }
 

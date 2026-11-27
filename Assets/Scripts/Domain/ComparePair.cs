@@ -236,6 +236,12 @@ public static class PickKeys
 /// </summary>
 public static class CompareReadout
 {
+    /// <summary>The string key of the word for a result that agrees: VALID for a Valid Until held against today (the shared board chip word), MATCH for a value, a rule, a face or a departure date.</summary>
+    public static string MatchKey(FindingKind kind) => kind == FindingKind.StillValid || kind == FindingKind.Expired ? "board.chip.Valid" : "compare.match";
+
+    /// <summary>The string key of the word for a result that differs: EXPIRED for a Valid Until that has passed, MISMATCH for the other compares.</summary>
+    public static string MismatchKey(FindingKind kind) => kind == FindingKind.StillValid || kind == FindingKind.Expired ? "board.chip.Expired" : "compare.mismatch";
+
     /// <summary>The line: <paramref name="pairFormat"/> is the "compare.pair" text ({0} word, {2} value, {4} against).</summary>
     public static string Line(FindingLook look, string pairFormat, string matchWord, string mismatchWord, string note, string value, string against) =>
         look == FindingLook.Info
