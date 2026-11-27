@@ -103,13 +103,13 @@ public sealed class EveningEditionView : MonoBehaviour
                                                          ending != null ? ending.bodyText : null, ending != null ? ending.closingCard : null,
                                                          world.pet, library != null ? library.Home.pet : null, HomeEconomy.NeedMax(config),
                                                          library != null ? library.WorldOutcomes(world, config) : null, runItems);
-        Build(page, ending != null ? ending.picture : null);
+        Build(page, ending != null ? ending.picture : null, runItems != null);
         Debug.Log($"[EveningEditionView] The evening edition for '{world.endingId}' (day {world.day}).");
         Transit.Fade(_group, 1f, Transit.Seconds);
     }
 
     /// <summary>Lays the page out: a dark backdrop, the paper and its columns, the two buttons.</summary>
-    private void Build(EveningEditionPage page, Sprite picture)
+    private void Build(EveningEditionPage page, Sprite picture, bool longPage)
     {
         (TMP_FontAsset display, TMP_FontAsset body) = Faces(gameObject.scene);
 
@@ -151,7 +151,7 @@ public sealed class EveningEditionView : MonoBehaviour
             Image photo = Box(pageRect, "Picture", Color.white);
             photo.sprite = picture;
             photo.preserveAspect = true;
-            Fix(photo.gameObject, 300f, 0f);
+            Fix(photo.gameObject, longPage ? 170f : 300f, 0f); // a page with the run's record keeps its room for the text
         }
         TMP_Text story = Line(pageRect, "Story", page.Body, body, picture != null ? 24f : 30f, 15f, FontStyles.Normal, TextAlignmentOptions.TopJustified, 200f);
         story.GetComponent<LayoutElement>().flexibleHeight = 1f;

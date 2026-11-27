@@ -42,7 +42,7 @@ public static class EveningEdition
     {
         string story = (body ?? string.Empty).Trim();
         var items = new List<string>(runItems ?? System.Array.Empty<string>());
-        items.AddRange(WorldItems(outcomes));
+        items.AddRange(WorldItems(outcomes, runItems == null)); // an early ending has the run items too, so the world items stay short: no reports
         string world = string.Join("\n\n", items);
         if (world.Length > 0)
             story = story.Length > 0 ? story + "\n\n" + world : world;
@@ -67,14 +67,14 @@ public static class EveningEdition
     /// was empty (final_1111 E2E_VERDICT; Saleh: no judgement, the world the
     /// choices shaped).
     /// </summary>
-    public static List<string> WorldItems(IReadOnlyList<OutcomeLine> outcomes)
+    public static List<string> WorldItems(IReadOnlyList<OutcomeLine> outcomes, bool reports = true)
     {
         var items = new List<string>();
         foreach (OutcomeLine line in outcomes ?? System.Array.Empty<OutcomeLine>())
         {
             if (string.IsNullOrWhiteSpace(line.Answer))
                 continue;
-            string report = string.IsNullOrWhiteSpace(line.Report) ? string.Empty : " " + line.Report.Trim();
+            string report = !reports || string.IsNullOrWhiteSpace(line.Report) ? string.Empty : " " + line.Report.Trim();
             items.Add("<b>" + (line.Question ?? string.Empty).Trim() + "</b> " + line.Answer.Trim() + "." + report);
         }
         return items;
