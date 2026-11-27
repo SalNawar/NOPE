@@ -60,6 +60,14 @@
       "n": 0
     },
     {
+      "op": "button",
+      "target": "GuidePrompt.okButton"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
       "op": "sign"
     },
     {
