@@ -55,6 +55,9 @@ public sealed class PaperRealSizes
     /// <summary>How much taller than the room above the bottom band a lifted paper may grow (a share of that room): the top of the sheet is cropped, so a tall form still reaches the type bars (tc520-read-bar). 0.9 keeps the lower half in view: the open passport's data page (its smallest value is 0.0065 of its height and needs 0.73).</summary>
     public float topCrop = 0.9f;
 
+    /// <summary>D74 (director's call, reversible): the open passport lifts only as far as it lies whole on the screen, with this margin (pixels) above and below it; the bottom band is not kept clear for it. 0 gives the old lift (top cropped, band clear) back.</summary>
+    public float passportMarginPx = 16f;
+
     /// <summary>The band at the screen's bottom (a share of its height) that a lifted paper never covers: the compare readout's place at the bottom centre.</summary>
     public float bottomMargin = 0.09f;
 
