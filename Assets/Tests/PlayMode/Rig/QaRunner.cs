@@ -286,10 +286,14 @@ public sealed class QaRunner : MonoBehaviour
                 break;
             }
             case "waitoffice":
-                yield return QaGame.Until(() => QaGame.OfficeLoaded() && (s.n <= 0 || QaGame.Day() == s.n) && QaGame.BriefingShown(),
+                yield return QaGame.Until(() => RigMove() && QaGame.OfficeLoaded() && (s.n <= 0 || QaGame.Day() == s.n) && QaGame.BriefingShown(),
                     Timeout(s, 120f), s.n > 0 ? $"day {s.n}'s briefing in the office" : "the office's briefing");
                 yield return ClicksFree();
-                yield return QaGame.Frames(30);
+                for (int i = 0; i < 30; i++)
+                {
+                    RigMove();
+                    yield return null;
+                }
                 break;
             case "startshift":
                 yield return Press(QaGame.ButtonAt("DayFlowUIController.startShiftButton"), s, note);
@@ -787,8 +791,19 @@ public sealed class QaRunner : MonoBehaviour
 #else
         Screen.SetResolution(w, h, FullScreenMode.Windowed);
 #endif
-        yield return QaGame.Until(() => Screen.width == w && Screen.height == h, 10f, $"the screen at {w}x{h}");
-        yield return QaGame.Frames(15);
+        yield return QaGame.Until(() => RigMove() && Screen.width == w && Screen.height == h, 10f, $"the screen at {w}x{h}");
+        for (int i = 0; i < 15; i++)
+        {
+            RigMove();
+            yield return null;
+        }
+    }
+
+    /// <summary>Tags the camera as moving for this frame: the office's load cut and a resolution change move it by the rig's own doing, not the game's (chip_reader_states: 5 untagged frames of 90). Always true, so a wait condition can call it first.</summary>
+    private static bool RigMove()
+    {
+        QaSignals.TagCamera(CameraMoveCause.ViewKey, 0.2f);
+        return true;
     }
 
     /// <summary>The still-time probes: no missing script, no broken material (QA-RIG's gate), no LiberationSans glyph on screen (TEXT-LANG's).</summary>

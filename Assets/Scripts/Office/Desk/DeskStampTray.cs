@@ -650,7 +650,7 @@ public sealed class DeskStampTray : MonoBehaviour
             deskView.Return();
         else
         {
-            deskView.TiltIn();
+            deskView.TiltIn(CameraMoveCause.ViewKey);
             Present();
         }
     }
