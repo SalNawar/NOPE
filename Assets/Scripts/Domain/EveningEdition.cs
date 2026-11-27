@@ -59,7 +59,7 @@ public static class EveningEdition
 
     /// <summary>
     /// The run's last day's story items, one per world outcome: the question
-    /// in bold, the answer, then the report of what it means for 2150 (all
+    /// in bold run in with the answer (short lines left the column half empty), then the report of what it means for 2150 (all
     /// from the content's own words; the culture factor has no report). In
     /// outcome order, never ranked. The ending's body was blank, so the page
     /// was empty (final_1111 E2E_VERDICT; Saleh: no judgement, the world the
