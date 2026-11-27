@@ -1761,7 +1761,7 @@ public static class StampRig
             fails.Add($"cap height {cap:0.0} px under {bar} px");
         if (!handedBack && after > 0.05f)
             fails.Add($"the mark stayed after the release (alpha {after:0.00})");
-        string measured = $"{step.f} cm in (depth {config.counterDepth * 100f:0} cm): handed back {handedBack}, mark alpha {before:0.00} then {held:0.00} then {after:0.00}, text '{text}', cap height {cap:0.0} px (bar {bar} px, {(reading ? "reading" : "office")} view) at {Screen.width}x{Screen.height}";
+        string measured = $"{step.f} cm in (depth {config.counterDepth * 100f:0} cm): handed back {handedBack}, mark alpha {before:0.00} then {held:0.00} then {after:0.00}, text '{text}', screen y of the strip's far edge {Screen2(strip.position + strip.forward * (config.counterDepth / 2f), cam).y:0}, near edge {Screen2(strip.position - strip.forward * (config.counterDepth / 2f), cam).y:0}, mark centre {Screen2(label.transform.position, cam).y:0}, cap height {cap:0.0} px (bar {bar} px, {(reading ? "reading" : "office")} view) at {Screen.width}x{Screen.height}";
         runner.Assert($"handbackat.{name}", Owner, fails.Count == 0, measured,
             "the stamped passport held and let go in the counter strip" + (fails.Count > 0 ? "; FAIL: " + string.Join("; ", fails) : string.Empty));
         Report(runner, $"== handbackat.{name}: {(fails.Count == 0 ? "PASS" : "FAIL")} {measured}");

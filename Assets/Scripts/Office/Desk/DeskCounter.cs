@@ -71,8 +71,8 @@ public sealed class DeskCounter : MonoBehaviour
     /// <summary>How long the mark takes to fade in or out (seconds).</summary>
     private const float FadeSeconds = 0.18f;
 
-    /// <summary>The mark's size as a share of the strip's depth (the label's box).</summary>
-    private const float MarkShare = 0.75f;
+    /// <summary>The mark's size as a share of the strip's depth (the label's box); it lies against the strip's near edge, where the painted counter bar over the strip's far part does not cover it.</summary>
+    private const float MarkShare = 0.65f;
 
     /// <summary>How far each of the mark's two prints lies from the strip's middle (metres): a held paper covers one at most, so the other still names the strip.</summary>
     private const float MarkOffset = 0.33f;
@@ -102,7 +102,7 @@ public sealed class DeskCounter : MonoBehaviour
             foreach ((TMP_Text print, float side) in new[] { (label, -1f), (_twin, 1f) })
             {
                 ((RectTransform)print.transform).sizeDelta = new Vector2(0.5f, depth * MarkShare);
-                print.transform.localPosition = new Vector3(side * MarkOffset, label.transform.localPosition.y, 0f);
+                print.transform.localPosition = new Vector3(side * MarkOffset, label.transform.localPosition.y, (MarkShare - 1f) * depth / 2f);
             }
         }
     }
