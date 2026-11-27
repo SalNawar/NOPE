@@ -266,7 +266,7 @@ public static partial class OfficeSceneUIBuilder
     private static readonly (string english, Vector4 place, Color ink, float size)[] RulebookCoverWords =
     {
         ("TEMPORAL CUSTOMS BUREAU", new Vector4(0.1699f, 0.4922f, 0.3945f, 0.6944f), new Color(0.184f, 0.208f, 0.251f), 0.3f),
-        ("CLERK'S RULEBOOK · DESK 3", new Vector4(0.1597f, 0.7318f, 0.3999f, 0.77f), new Color(0.486f, 0.224f, 0.18f), 0.12f),
+        ("RULEBOOK", new Vector4(0.1597f, 0.7318f, 0.3999f, 0.77f), new Color(0.486f, 0.224f, 0.18f), 0.12f),
     };
 
     /// <inheritdoc cref="RulebookSheet"/>

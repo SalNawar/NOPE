@@ -5,6 +5,19 @@ using NUnit.Framework;
 /// <summary>The FTUE and the daily guide (Saleh 2026-10-06): pages grow with the ramp, the day's moment, the practice, the FTUE's steps, skip, replay and the shift's end.</summary>
 public class GuideTests
 {
+    [TestCase(1, 1, true, false, false)]
+    [TestCase(1, 2, true, false, true)]
+    [TestCase(1, 3, true, false, true)]
+    [TestCase(1, 4, true, false, false)]
+    [TestCase(2, 2, true, false, false)]
+    [TestCase(1, 2, false, false, false)]
+    [TestCase(1, 2, true, true, false)]
+    public void TheCheckReminder_ShowsOnCasesTwoAndThreeOfDayOne_AfterTheFtueEnded(int day, int caseNumber, bool done, bool skipped, bool shows)
+    {
+        var state = new GuideState { ftueDone = done, ftueSkipped = skipped };
+        Assert.AreEqual(shows, Guide.RemindsOnCase(day, caseNumber, state));
+    }
+
     private static Introductions Ramp() => new Introductions(new (int, IEnumerable<string>)[]
     {
         (1, Introductions.DayKeys(new[] { "TC-101" }, new[] { "Rule_PaperDates" }, null, null, new[] { Feature.Calendar, Feature.Rulebook })),

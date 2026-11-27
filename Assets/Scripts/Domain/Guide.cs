@@ -498,6 +498,10 @@ public sealed class Guide
     /// <summary>True while the FTUE runs: not finished, not skipped (day 1, or replayed).</summary>
     public static bool FtueOpen(GuideState state) => state != null && !state.ftueDone && !state.ftueSkipped;
 
+    /// <summary>True when the one-line check reminder shows: the FTUE is over (finished, not skipped) and traveller <paramref name="caseNumber"/> of day 1 is the second or the third.</summary>
+    public static bool RemindsOnCase(int day, int caseNumber, GuideState state) =>
+        day == 1 && (caseNumber == 2 || caseNumber == 3) && state != null && state.ftueDone && !state.ftueSkipped;
+
     /// <summary>The step the FTUE shows: the first not done; null when it is over.</summary>
     public GuideStep CurrentStep(GuideState state) => !FtueOpen(state)
         ? null

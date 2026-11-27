@@ -4015,6 +4015,10 @@ MonoBehaviour:
     text: "\u529E\u4E8B\u5458\u89C4\u5219\u624B\u518C \xB7 DESK 3"
     gloss: 0
     tier: 0
+  - key: doc.rulebook
+    text: "\u89C4\u5219\u624B\u518C"
+    gloss: 0
+    tier: 0
   - key: doc.citizen_travel_passport
     text: "\u516C\u6C11\u65C5\u884C\u62A4\u7167"
     gloss: 0

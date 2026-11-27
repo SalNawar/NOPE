@@ -4064,6 +4064,10 @@ MonoBehaviour:
     text: "Regelbuch des Sachbearbeiters \xB7 DESK 3"
     gloss: 0
     tier: 0
+  - key: doc.rulebook
+    text: Regelbuch
+    gloss: 0
+    tier: 0
   - key: doc.citizen_travel_passport
     text: "B\xFCrger-Reisepass"
     gloss: 0

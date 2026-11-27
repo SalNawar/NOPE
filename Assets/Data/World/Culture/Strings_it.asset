@@ -4072,6 +4072,10 @@ MonoBehaviour:
     text: "Regolamento dell'impiegato \xB7 DESK 3"
     gloss: 0
     tier: 0
+  - key: doc.rulebook
+    text: Regolamento
+    gloss: 0
+    tier: 0
   - key: doc.citizen_travel_passport
     text: Passaporto di viaggio del cittadino
     gloss: 0

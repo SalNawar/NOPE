@@ -76,8 +76,8 @@ public sealed class GuidePrompt : MonoBehaviour
         Hide();
     }
 
-    /// <summary>Shows the plate with <paramref name="headerText"/> and <paramref name="lineText"/>, its Skip button when <paramref name="skip"/>, else its Got it button.</summary>
-    public void Show(string headerText, string lineText, bool skip)
+    /// <summary>Shows the plate with <paramref name="headerText"/> and <paramref name="lineText"/>, its Skip button when <paramref name="skip"/>, else its Got it button; with <paramref name="buttons"/> false neither (a reminder that leaves by itself).</summary>
+    public void Show(string headerText, string lineText, bool skip, bool buttons = true)
     {
         if (plate == null)
             return;
@@ -88,9 +88,9 @@ public sealed class GuidePrompt : MonoBehaviour
         if (line != null)
             line.text = lineText ?? string.Empty;
         if (skipButton != null)
-            skipButton.gameObject.SetActive(skip);
+            skipButton.gameObject.SetActive(buttons && skip);
         if (okButton != null)
-            okButton.gameObject.SetActive(!skip);
+            okButton.gameObject.SetActive(buttons && !skip);
         plate.gameObject.SetActive(true);
     }
 
@@ -153,6 +153,13 @@ public sealed class GuidePrompt : MonoBehaviour
             plate.anchorMin = plate.anchorMax = plate.pivot = new Vector2(0f, 1f);
             plate.anchoredPosition = new Vector2(ChromeLayout.QuietMargin, -ChromeLayout.QuietMargin);
             plate.localScale = Vector3.one * ChromeLayout.QuietPlateScale;
+            plate.sizeDelta = new Vector2(ChromeLayout.GuidePlateWidth, ChromeLayout.GuidePlateTall);
+        }
+        if (line != null)
+        {
+            // The plate's line is at least QuietLineLeast canvas px (about 12 px on a 1280x1024 screen), so it reads (the builder's 14 px floor gave 7 px there).
+            line.fontSizeMax = QuietLineMost;
+            line.fontSizeMin = QuietLineLeast;
         }
         if (arrow != null)
         {
@@ -174,6 +181,9 @@ public sealed class GuidePrompt : MonoBehaviour
         }
         arrowBob = Mathf.Min(arrowBob, QuietBob);
     }
+
+    /// <summary>The quiet look's line size range (canvas px).</summary>
+    private const float QuietLineLeast = 18f, QuietLineMost = 22f;
 
     /// <summary>The quiet look's arrow scale, ink (the painting's lamp amber) and bob (the plate's scale and margin: ChromeLayout).</summary>
     private const float QuietArrowScale = 0.7f, QuietBob = 3f;

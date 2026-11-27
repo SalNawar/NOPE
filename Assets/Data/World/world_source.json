@@ -10122,7 +10122,7 @@
       "asset": "DayPlan_Inv_Day1",
       "day": 1,
       "queue": 8,
-      "bulletin": "NEW: your desk. Each traveller hands you a Passport. Approve only the destination open today (the Directive Memo names it), a Passport still valid (its Valid Until against the calendar) and a photo of the person at the desk.",
+      "bulletin": "NEW: your desk. Each traveller hands you a Passport. Approve only the destination open today (the rulebook names it), a Passport still valid (its Valid Until against the calendar) and a photo of the person at the desk.",
       "papers": [
         "TC-101"
       ],
@@ -28845,7 +28845,7 @@
       },
       {
         "key": "keys.desk.stamps",
-        "text": "The stamp rack (beside the counter): drag a stamp onto the passport and let go",
+        "text": "Switch between the office view and the reading view (the stamp rack is in the reading view)",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -29673,7 +29673,7 @@
       },
       {
         "key": "compare.pickAnother",
-        "text": "{0}:  {1}    vs    (pick another value to compare)",
+        "text": "{0}:  {1}    vs    (pick another value)",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -30489,7 +30489,7 @@
       },
       {
         "key": "deskView.back",
-        "text": "▲ Back",
+        "text": "▲ OFFICE VIEW",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -30513,13 +30513,13 @@
       },
       {
         "key": "stamp.hint.handBack",
-        "text": "Drag the stamped passport onto the COUNTER to hand the papers back.",
+        "text": "The stamped passport goes on the COUNTER.",
         "gloss": "None",
         "tier": "Flavour"
       },
       {
         "key": "stamp.hint.place",
-        "text": "Drag a stamp onto the passport and let go.",
+        "text": "Let go over the passport to stamp it.",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -30609,7 +30609,7 @@
       },
       {
         "key": "controls.stampsTab",
-        "text": "STAMPS",
+        "text": "READING VIEW",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -30780,6 +30780,18 @@
         "text": "Got it",
         "gloss": "None",
         "tier": "Flavour"
+      },
+      {
+        "key": "guide.remind",
+        "text": "REMINDER",
+        "gloss": "None",
+        "tier": "Full"
+      },
+      {
+        "key": "guide.remindLine",
+        "text": "Check the destination, the date and the photo.",
+        "gloss": "None",
+        "tier": "Full"
       },
       {
         "key": "settings.replayTutorial",
@@ -32872,6 +32884,12 @@
       {
         "key": "doc.clerk_s_rulebook_desk_3",
         "text": "Clerk's Rulebook · Desk 3",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "doc.rulebook",
+        "text": "Rulebook",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -37020,6 +37038,10 @@
           {
             "key": "doc.clerk_s_rulebook_desk_3",
             "text": "دليل قواعد الموظف · DESK 3"
+          },
+          {
+            "key": "doc.rulebook",
+            "text": "دليل القواعد"
           },
           {
             "key": "doc.citizen_travel_passport",
@@ -45954,6 +45976,10 @@
             "text": "Κανονισμός Υπαλλήλου · DESK 3"
           },
           {
+            "key": "doc.rulebook",
+            "text": "Κανονισμός"
+          },
+          {
             "key": "doc.citizen_travel_passport",
             "text": "Ταξιδιωτικό διαβατήριο πολίτη"
           },
@@ -54272,6 +54298,10 @@
           {
             "key": "doc.clerk_s_rulebook_desk_3",
             "text": "Regolamento dell'impiegato · DESK 3"
+          },
+          {
+            "key": "doc.rulebook",
+            "text": "Regolamento"
           },
           {
             "key": "doc.citizen_travel_passport",
@@ -62716,6 +62746,10 @@
           {
             "key": "doc.clerk_s_rulebook_desk_3",
             "text": "Regelbuch des Sachbearbeiters · DESK 3"
+          },
+          {
+            "key": "doc.rulebook",
+            "text": "Regelbuch"
           },
           {
             "key": "doc.citizen_travel_passport",
@@ -71362,6 +71396,10 @@
             "text": "办事员规则手册 · DESK 3"
           },
           {
+            "key": "doc.rulebook",
+            "text": "规则手册"
+          },
+          {
             "key": "doc.citizen_travel_passport",
             "text": "公民旅行护照"
           },
@@ -79362,6 +79400,10 @@
             "text": "係員規則集 · DESK 3"
           },
           {
+            "key": "doc.rulebook",
+            "text": "規則書"
+          },
+          {
             "key": "doc.citizen_travel_passport",
             "text": "市民渡航パスポート"
           },
@@ -84664,7 +84706,7 @@
         "categories": [],
         "form": "",
         "target": "sign",
-        "text": "Click the AVAILABLE sign to open the desk: the shift clock starts and the first traveller comes."
+        "text": "Click the AVAILABLE sign to open the desk. The shift clock starts and the first traveller comes."
       },
       {
         "id": "desk",
@@ -84690,7 +84732,7 @@
         ],
         "form": "",
         "target": "rulebook",
-        "text": "Click the Passport's Destination, then today's rule in the rulebook: is it open today?"
+        "text": "Click the Passport's Destination. Click today's rule in the rulebook. Is it open today?"
       },
       {
         "id": "expiry",
@@ -84700,7 +84742,7 @@
         ],
         "form": "",
         "target": "calendar",
-        "text": "Click the Passport's Valid Until. Press {stamps} for the office view, then click the date on the monitor: is it still valid?"
+        "text": "Click the Passport's Valid Until. Press {stamps} for the office view. Click the calendar. Is the Passport valid?"
       },
       {
         "id": "stamp",
@@ -84716,10 +84758,10 @@
         "categories": [],
         "form": "",
         "target": "counter",
-        "text": "Drag the stamped Passport onto the counter to hand the papers back."
+        "text": "Now hand back the papers. Drag the stamped Passport onto the counter."
       }
     ],
-    "ftueDone": "That is the job. The rulebook's GUIDE tab explains every rule, and new rules add new pages. F1 lists the keys."
+    "ftueDone": "That is the job. The rulebook's GUIDE tab explains every rule. New rules add new pages. F1 lists the keys."
   },
   "world": {
     "factors": [

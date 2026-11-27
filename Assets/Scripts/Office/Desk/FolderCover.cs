@@ -37,7 +37,7 @@ public sealed class FolderCover : MonoBehaviour
     /// <summary>The Bureau's seal on the board's outside (a quad over the front's middle): it rides the front's bow (PaperCover.Ride).</summary>
     [SerializeField] private Transform seal;
 
-    /// <summary>The folder's title on the board's outside (its cover words, TEMPORAL CUSTOMS BUREAU over the seal and CLERK'S RULEBOOK under it, the builder's RulebookCoverWords): they ride the front's bow as the seal does, and Face prints them in the reading language, so the shut folder reads as the rulebook.</summary>
+    /// <summary>The folder's title on the board's outside (its cover words, TEMPORAL CUSTOMS BUREAU over the seal and RULEBOOK under it, the builder's RulebookCoverWords): they ride the front's bow as the seal does, and Face prints them in the reading language, so the shut folder reads as the rulebook.</summary>
     [SerializeField] private TMP_Text[] words = Array.Empty<TMP_Text>();
 
     /// <summary>The open folder's cover page as a click box (over the left board): a click shuts the folder; off while it is shut.</summary>
