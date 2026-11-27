@@ -314,6 +314,12 @@ public static class Seeds
     /// </summary>
     public static int ForReturnSlots(int daySeed) => Mix(daySeed, ReturnSlotSalt);
 
+    /// <summary>Salt for the slots of the new lies' sure carriers ("CARR").</summary>
+    public const int CarrierSalt = 0x43415252;
+
+    /// <summary>Seed for the slots of a day's new lies' sure carriers (LieCarriers.Plan), drawn after the violators and apart from every other stream, so a day with no new lie draws as before.</summary>
+    public static int ForCarriers(int daySeed) => Mix(daySeed, CarrierSalt);
+
     /// <summary>Salt for the day's famous draw ("FAMS").</summary>
     public const int FamousSalt = 0x46414D53;
 

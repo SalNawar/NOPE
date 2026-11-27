@@ -81,4 +81,44 @@ public static class ContentFixture
             forgedLegend = Text(n, "forgedLegend"),
             forms = n.Get("forms").Items.Select(f => f.Text).ToList()
         }).ToList();
+
+    /// <summary>One day plan as the progression tests read it (days[]: day, queue, lies, kinds, rules, forced slots).</summary>
+    public sealed class DayRow
+    {
+        /// <summary>The day number.</summary>
+        public int day;
+
+        /// <summary>How many travellers the day queues.</summary>
+        public int queue;
+
+        /// <summary>The lies the day enables, in the plan's order.</summary>
+        public List<LieKind> lies;
+
+        /// <summary>The day's kinds: the traveller kind, its weight and whether the entry is honest.</summary>
+        public List<(TravellerKind kind, float weight, bool honest)> kinds;
+
+        /// <summary>The day's rules as (type, asset), read from rules[] by asset name.</summary>
+        public List<(TravelRuleType type, string asset)> rules;
+
+        /// <summary>The slots of the day's forced entries (an authored story beat, a premade).</summary>
+        public List<int> forcedSlots;
+    }
+
+    /// <summary>Every day plan (days[]) with its rules typed, in order.</summary>
+    public static List<DayRow> Days()
+    {
+        ContentNode root = Root();
+        var types = root.Get("rules").Items.ToDictionary(r => Text(r, "asset"), r => (TravelRuleType)System.Enum.Parse(typeof(TravelRuleType), Text(r, "type")));
+        return root.Get("days").Items.Select(n => new DayRow
+        {
+            day = int.Parse(Text(n, "day")),
+            queue = int.Parse(Text(n, "queue")),
+            lies = (n.Get("lies")?.Items ?? new ContentNode[0]).Select(l => (LieKind)System.Enum.Parse(typeof(LieKind), l.Text)).ToList(),
+            kinds = n.Get("kinds").Items.Select(k => ((TravellerKind)System.Enum.Parse(typeof(TravellerKind), Text(k, "kind")),
+                                                      string.IsNullOrEmpty(Text(k, "weight")) ? 1f : float.Parse(Text(k, "weight"), System.Globalization.CultureInfo.InvariantCulture),
+                                                      Text(k, "honest") == "true")).ToList(),
+            rules = (n.Get("rules")?.Items ?? new ContentNode[0]).Select(r => (types[r.Text], r.Text)).ToList(),
+            forcedSlots = (n.Get("forced")?.Items ?? new ContentNode[0]).Select(f => int.Parse(Text(f, "slot"))).ToList()
+        }).ToList();
+    }
 }
