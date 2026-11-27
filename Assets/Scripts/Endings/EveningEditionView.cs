@@ -94,11 +94,15 @@ public sealed class EveningEditionView : MonoBehaviour
         EndingSO ending = library != null ? library.GetEndingById(world.endingId) : null;
         GameConfigSO config = run.Config != null ? run.Config.gameConfig : null;
         bool lastDay = ending != null && EndingRules.KindOf(ending.conditionType) == EndingKind.Milestone && library != null;
+        // A run that ended early has no last-day outcomes of its own: its record and the world as it stands fill the page (sweep 1 lines 10, 17, 18).
+        List<string> runItems = lastDay || library == null ? null
+            : EveningEdition.RunItems(world.day, world.visits?.Count ?? 0, world.totalCitations, world.totalDetained, world.money,
+                                      UiText.Currency(UiText.WalletForm.Inline), UiText.Format);
         EveningEditionPage page = EveningEdition.Compose(UiText.Get("briefing.masthead"), UiText.Format("book.edition", world.day),
                                                          ending != null ? ending.displayName : null, "The End",
                                                          ending != null ? ending.bodyText : null, ending != null ? ending.closingCard : null,
                                                          world.pet, library != null ? library.Home.pet : null, HomeEconomy.NeedMax(config),
-                                                         lastDay ? library.WorldOutcomes(world, config) : null);
+                                                         library != null ? library.WorldOutcomes(world, config) : null, runItems);
         Build(page, ending != null ? ending.picture : null);
         Debug.Log($"[EveningEditionView] The evening edition for '{world.endingId}' (day {world.day}).");
         Transit.Fade(_group, 1f, Transit.Seconds);

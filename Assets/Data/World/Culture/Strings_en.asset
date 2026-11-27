@@ -1213,6 +1213,18 @@ MonoBehaviour:
     text: The world you leave behind
     gloss: 0
     tier: 1
+  - key: ending.run.desk
+    text: "<b>The desk.</b> The last day at the desk was day {0}."
+    gloss: 0
+    tier: 0
+  - key: ending.run.cases
+    text: "<b>The cases.</b> Cases decided: {0}. Citations written: {1}. Travellers detained: {2}."
+    gloss: 0
+    tier: 0
+  - key: ending.run.wallet
+    text: "<b>The wallet.</b> The wallet held {0} {1} at the end."
+    gloss: 0
+    tier: 0
   - key: settings.language
     text: Language
     gloss: 0

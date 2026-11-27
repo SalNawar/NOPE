@@ -99,4 +99,25 @@ public class EveningEditionTests
         StringAssert.DoesNotContain(((char)0x2014).ToString(), pa.Body);
         Assert.AreEqual(0, EveningEdition.WorldItems(null).Count);
     }
+
+    /// <summary>A run that ended early (fired, bankrupt, welfare) tells its own record: three items from its day, cases, citations, detentions and wallet; two runs give two pages for each ending, no em dash.</summary>
+    [Test]
+    public void RunItems_TwoRunsGiveTwoPages_ForEveryEarlyEnding()
+    {
+        System.Func<string, object[], string> format = (key, args) => key + ":" + string.Join(",", args);
+        List<string> a = EveningEdition.RunItems(3, 9, 2, 1, 40, "credits", format);
+        List<string> b = EveningEdition.RunItems(7, 31, 5, 0, -120, "credits", format);
+        Assert.AreEqual(3, a.Count);
+        foreach (string headline in new[] { "Fired", "A Fresh Start", "Welfare Office" })
+        {
+            EveningEditionPage pa = EveningEdition.Compose("M", "E", headline, "F", "Story.", "", null, null, 3, null, a);
+            EveningEditionPage pb = EveningEdition.Compose("M", "E", headline, "F", "Story.", "", null, null, 3, null, b);
+            Assert.AreNotEqual(pa.Body, pb.Body, headline);
+            StringAssert.Contains(EveningEdition.CasesKey + ":9,2,1", pa.Body);
+            StringAssert.Contains(EveningEdition.WalletKey + ":-120,credits", pb.Body);
+            StringAssert.DoesNotContain(((char)0x2014).ToString(), pa.Body);
+        }
+        EveningEditionPage last = EveningEdition.Compose("M", "E", "H", "F", "", "END", null, null, 3, null, null);
+        Assert.AreEqual("END", last.Body);
+    }
 }
