@@ -105,7 +105,7 @@ MonoBehaviour:
   costumeErrorChance: 0.05
   slipChance: 0.15
   returnsMax: 1
-  lieKinds: 01000000020000000500000006000000070000000a000000090000000c0000000d000000
+  lieKinds: 01000000020000000500000006000000070000000a000000090000000c000000
   violationChance: 0.08
   activeTravelRules:
   - {fileID: 11400000, guid: ce51c93a792ff9e4aabeb89dff5d13dc, type: 2}

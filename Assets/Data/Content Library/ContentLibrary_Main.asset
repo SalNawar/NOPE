@@ -19671,8 +19671,8 @@ MonoBehaviour:
       let go: one verdict per Passport.'
     - 'Once the Passport is stamped, drop a paper on the counter: the papers go back
       and the case is decided.'
-    - '{pc} or the grey PC tab: your PC (mail; from day 5 the Investigation app,
-      the records and the books).'
+    - '{pc} or the grey PC tab: your PC (from day 2 mail, notes and settings; from
+      day 5 the Investigation app, the records and the books).'
     - '{back}: back out of what you are doing.'
     - 'F1 lists every key. A new page joins this GUIDE with each new rule: check
       it every morning.'
@@ -19716,6 +19716,22 @@ MonoBehaviour:
       against: 'The calendar on the desk: today''s date.'
       fault: 'Valid Until yesterday: the Passport has expired.'
       point: calendar
+      practice:
+        id: 
+        action: 0
+        categories: 
+        form: 
+        target: 
+        text: 
+    - id: pcapps
+      feature: app:mail
+      title: THE PC APPS
+      named: Mail
+      check: 'The PC''s Mail, Notes and Settings, new today: press {pc} and open
+        an icon. Esc opens Settings at any time.'
+      against: The Mail holds the Bureau's notices; the Notes keep your own lines.
+      fault: A new notice in the Mail that you never read.
+      point: pc
       practice:
         id: 
         action: 0
@@ -19782,8 +19798,7 @@ MonoBehaviour:
       check: 'Every paper''s details: drop a paper on the scanner and its copy opens
         in the Investigation app, new on your PC today ({pc}). The copy''s labels
         always read in English, whatever language the paper prints in.'
-      against: 'The traveller''s record in the app: the Citizen Account, or the Displacement
-        Registry for the displaced.'
+      against: 'The traveller''s record in the app: the Citizen Account.'
       fault: A birth date on the Passport that the record does not have.
       point: scanner
       practice:

@@ -24,9 +24,6 @@ MonoBehaviour:
   introduces:
   - tool:calendar
   - tool:rulebook
-  - app:mail
-  - app:notes
-  - app:settings
   - field:Name
   - field:Destination
   - field:Expiry

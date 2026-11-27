@@ -16,8 +16,8 @@ MonoBehaviour:
   visitorsCount: 16
   shiftStartMinute: 780
   shiftEndMinute: 1260
-  bulletin: 'NOTICE: no new rule today. Reprinted papers are in circulation: a scanned
-    copy''s microprint must repeat the holder''s Citizen ID.'
+  bulletin: 'NOTICE: no new rule today. Hold every traveller to every check in the
+    GUIDE.'
   papers:
   - TC-101
   - TC-230
@@ -103,7 +103,7 @@ MonoBehaviour:
   costumeErrorChance: 0
   slipChance: 0.15
   returnsMax: 1
-  lieKinds: 010000000200000006000000070000000a000000090000000c0000000d000000
+  lieKinds: 010000000200000006000000070000000a000000090000000c000000
   violationChance: 0.05
   activeTravelRules:
   - {fileID: 11400000, guid: ebd4586febfb51340ac0377f4bd7b954, type: 2}
