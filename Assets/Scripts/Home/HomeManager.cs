@@ -104,6 +104,9 @@ public sealed class HomeManager : MonoBehaviour
             homeUI.SetLateness(ShiftHours.Lateness(hours.EndMinute, GameConfigSO.Standard(_config)), _config.homeDeepNightTint);
         }
 
+        if (homeUI != null)
+            homeUI.ShowProps(_world, HomeEconomy.HouseUpgrades(_lib), false);
+
         Debug.Log("[HomeManager] <<< Exiting Start (showing the bills).");
 
         ShowBills();
@@ -323,6 +326,8 @@ public sealed class HomeManager : MonoBehaviour
         _purchases += cost;
         RefreshHud();
         RecordStatement();
+        if (homeUI != null)
+            homeUI.ShowProps(_world, HomeEconomy.HouseUpgrades(_lib), true);
 
         // Re-show to refresh rows (costs/owned state) without advancing the flow.
         if (homeUI != null && homeUI.HasShopPanel)

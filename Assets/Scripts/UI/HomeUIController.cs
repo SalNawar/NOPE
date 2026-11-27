@@ -232,8 +232,85 @@ public sealed class HomeUIController : MonoBehaviour
     /// </summary>
     public void SetLateness(float lateness, Color deepNight)
     {
-        if (backdrop != null)
-            backdrop.color = Color.Lerp(Color.white, deepNight, Mathf.Clamp01(lateness));
+        if (backdrop == null)
+            return;
+        backdrop.color = Color.Lerp(Color.white, deepNight, Mathf.Clamp01(lateness));
+        _propTint = backdrop.color;
+        foreach (var part in _propParts)
+            part.Key.color = part.Value * PropLight * _propTint;
+    }
+
+    /// <summary>The plate's cool evening light on a prop's flat colours.</summary>
+    private static readonly Color PropLight = new Color(0.8f, 0.82f, 0.95f, 1f);
+
+    /// <summary>The backdrop's tint after a late shift, which the props share.</summary>
+    private Color _propTint = Color.white;
+
+    /// <summary>The props standing in the room, by upgrade id.</summary>
+    private readonly Dictionary<string, RectTransform> _props = new();
+
+    /// <summary>Each prop rectangle's image and its own colour.</summary>
+    private readonly List<KeyValuePair<Image, Color>> _propParts = new();
+
+    /// <summary>
+    /// Puts the object of each owned house upgrade in the room (final_1111
+    /// E2E_VERDICT: a bought upgrade left the room bare): flat rectangles
+    /// registered to the evening plate, in <see cref="HomeProps"/>. Call it
+    /// when Home starts, so the objects stand there when the room shows, and
+    /// after a purchase; an object already there stays, a new one fades in
+    /// over a moment (<paramref name="fade"/>: false for the first call).
+    /// </summary>
+    public void ShowProps(WorldState world, IReadOnlyList<UpgradeSO> houseUpgrades, bool fade)
+    {
+        if (backdrop == null || world == null || houseUpgrades == null)
+            return;
+        foreach (UpgradeSO upgrade in houseUpgrades)
+        {
+            if (upgrade == null || !world.HasUpgrade(upgrade.id) || _props.ContainsKey(upgrade.id))
+                continue;
+            IReadOnlyList<PropRect> rects = HomeProps.Of(upgrade.id);
+            if (rects == null)
+            {
+                Debug.LogWarning($"[HomeUI] No prop for the house upgrade '{upgrade.id}'.");
+                continue;
+            }
+            var root = new GameObject("Prop_" + upgrade.id, typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
+            root.SetParent(backdrop.rectTransform, false);
+            root.anchorMin = Vector2.zero;
+            root.anchorMax = Vector2.one;
+            root.offsetMin = root.offsetMax = Vector2.zero;
+            foreach (PropRect r in rects)
+            {
+                var part = new GameObject("Part", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
+                part.SetParent(root, false);
+                part.anchorMin = new Vector2((float)r.X / HomeProps.PlateW, 1f - (float)(r.Y + r.H) / HomeProps.PlateH);
+                part.anchorMax = new Vector2((float)(r.X + r.W) / HomeProps.PlateW, 1f - (float)r.Y / HomeProps.PlateH);
+                part.offsetMin = part.offsetMax = Vector2.zero;
+                var own = new Color(((r.Rgb >> 16) & 255) / 255f, ((r.Rgb >> 8) & 255) / 255f, (r.Rgb & 255) / 255f, 1f);
+                Image image = part.GetComponent<Image>();
+                image.raycastTarget = false;
+                image.color = own * PropLight * _propTint;
+                _propParts.Add(new KeyValuePair<Image, Color>(image, own));
+            }
+            _props[upgrade.id] = root;
+            CanvasGroup group = root.GetComponent<CanvasGroup>();
+            group.blocksRaycasts = false;
+            if (fade)
+                StartCoroutine(FadeIn(group));
+        }
+        Debug.Log($"[HomeUI] props: {_props.Count} objects in the room.");
+    }
+
+    /// <summary>Fades a new prop in over 0.4 s of unscaled time.</summary>
+    private static System.Collections.IEnumerator FadeIn(CanvasGroup group)
+    {
+        for (float t = 0f; t < 0.4f && group != null; t += Time.unscaledDeltaTime)
+        {
+            group.alpha = t / 0.4f;
+            yield return null;
+        }
+        if (group != null)
+            group.alpha = 1f;
     }
 
     /// <summary>Refreshes the money and day readouts from world state (the timeline's stability is never a number: the Helix River shows it).</summary>
