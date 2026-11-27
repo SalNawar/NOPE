@@ -55,4 +55,42 @@ public class ChromeLayoutTests
         var topRight = new ChromeLayout.Box(1920f - ChromeLayout.QuietMargin - w, ChromeLayout.QuietMargin, 1920f - ChromeLayout.QuietMargin, ChromeLayout.QuietMargin + h);
         Assert.IsTrue(topRight.Overlaps(ChromeLayout.StampTab(1920f)));
     }
+
+    [TestCase(1920f)]
+    [TestCase(2560f)]
+    [TestCase(3440f)]
+    public void TheVerdictRibbon_CoversNeitherTheGuidePlateNorTheStampsTab(float canvasWidth)
+    {
+        ChromeLayout.Box ribbon = ChromeLayout.VerdictStrip(canvasWidth, 820f, 72f, 16f);
+        Assert.IsFalse(ribbon.Overlaps(ChromeLayout.QuietPlate()), $"the ribbon {ribbon} over the guide plate");
+        Assert.IsFalse(ribbon.Overlaps(ChromeLayout.StampTab(canvasWidth)), $"the ribbon {ribbon} over the STAMPS tab");
+        Assert.Greater(ribbon.Right - ribbon.Left, 400f, "the ribbon keeps room for its line");
+    }
+
+    [Test]
+    public void TheVerdictRibbon_KeepsItsFullWidthAndCentreOnAWideCanvas()
+    {
+        ChromeLayout.Box ribbon = ChromeLayout.VerdictStrip(3440f, 820f, 72f, 16f);
+        Assert.AreEqual(820f, ribbon.Right - ribbon.Left, 0.01f);
+        Assert.AreEqual(1720f, (ribbon.Left + ribbon.Right) / 2f, 0.01f);
+    }
+
+    [Test]
+    public void TheGuidePlate_StaysAtTheMargin_WhenTheSignLiesFarFromIt()
+    {
+        var sign = new ChromeLayout.Box(800f, 640f, 1000f, 760f); // the office view: the sign low on the screen
+        Assert.AreEqual(ChromeLayout.QuietMargin, ChromeLayout.PlateTop(sign, 1080f), 0.01f);
+    }
+
+    [TestCase(1080f)]
+    [TestCase(1536f)]
+    public void TheGuidePlate_DocksUnderTheSign_WhereTheQuietPlateWouldCoverIt(float canvasHeight)
+    {
+        var sign = new ChromeLayout.Box(600f, 0f, 790f, 150f); // the reading view: the sign in the top left corner
+        float top = ChromeLayout.PlateTop(sign, canvasHeight);
+        var plate = new ChromeLayout.Box(ChromeLayout.QuietMargin, top, ChromeLayout.QuietMargin + ChromeLayout.GuidePlateWidth, top + ChromeLayout.GuidePlateTall);
+        Assert.IsFalse(plate.Overlaps(sign), $"the plate {plate} over the sign {sign}");
+        Assert.IsTrue(plate.Inside(ChromeLayout.ReferenceWidth, canvasHeight), $"the plate {plate} on the canvas");
+        Assert.IsFalse(plate.Overlaps(ChromeLayout.VerdictStrip(ChromeLayout.ReferenceWidth, 820f, 72f, 16f)), "the plate clears the verdict ribbon");
+    }
 }

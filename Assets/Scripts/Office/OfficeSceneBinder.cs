@@ -584,8 +584,8 @@ public sealed class OfficeSceneBinder : MonoBehaviour
         if (hardware != null && _hasFrame)
         {
             hardware.Lay(_frame);
-            if (hardware.UvNote != null && hardware.Torch != null)
-                FaceCamera(hardware.UvNote, hardware.Torch.transform.position + Vector3.up * HintHeight, viewer);
+            if (hardware.UvNote != null)
+                FaceCamera(hardware.UvNote, _frame.Point(config.uvNoteAt, config.uvNoteLift), viewer);
             if (hardware.ChipNote != null && hardware.Reader != null)
                 FaceCamera(hardware.ChipNote, hardware.Reader.transform.position + Vector3.up * HintHeight, viewer);
         }

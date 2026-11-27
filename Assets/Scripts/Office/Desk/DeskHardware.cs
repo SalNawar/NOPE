@@ -48,6 +48,11 @@ public sealed class DeskHardware : MonoBehaviour
     private readonly List<MicroPaperLayer> _micro = new List<MicroPaperLayer>();
     private bool _uvUsed, _chipUsed;
 
+    /// <summary>Whether each first-day note is due today and not yet answered by a first use (it still shows only while no briefing covers the desk: ShowNotes).</summary>
+    private bool _uvWanted, _chipWanted;
+
+    private BoothCoordinator _booth;
+
     /// <summary>What the machines have read of the current case.</summary>
     public DeskReadings Readings { get; } = new DeskReadings();
 
@@ -107,6 +112,20 @@ public sealed class DeskHardware : MonoBehaviour
             chipReader.Bind(this);
     }
 
+    private void Update() => ShowNotes();
+
+    /// <summary>Shows each due first-day note except while the morning briefing or the shift report is up (Saleh's sweep 1, lines 11 and 19: the torch note lay cut beside the briefing).</summary>
+    private void ShowNotes()
+    {
+        if (_booth == null)
+            _booth = FindFirstObjectByType<BoothCoordinator>();
+        bool briefing = _booth != null && _booth.Phase == BoothPhase.Newsletter;
+        if (uvHint != null && uvHint.gameObject.activeSelf != (_uvWanted && !briefing))
+            uvHint.gameObject.SetActive(_uvWanted && !briefing);
+        if (chipHint != null && chipHint.gameObject.activeSelf != (_chipWanted && !briefing))
+            chipHint.gameObject.SetActive(_chipWanted && !briefing);
+    }
+
     /// <summary>
     /// Starts a day (GameManager, with the day's introductions): each machine
     /// on the desk from the day the ramp issues it, its note shown on that
@@ -121,10 +140,9 @@ public sealed class DeskHardware : MonoBehaviour
         if (chipReader != null)
             chipReader.gameObject.SetActive(ReaderToday);
         _uvUsed = _chipUsed = false;
-        if (uvHint != null)
-            uvHint.gameObject.SetActive(TorchToday && introductions.IsNew(day, Feature.UvTorch));
-        if (chipHint != null)
-            chipHint.gameObject.SetActive(ReaderToday && introductions.IsNew(day, Feature.ChipReader));
+        _uvWanted = TorchToday && introductions.IsNew(day, Feature.UvTorch);
+        _chipWanted = ReaderToday && introductions.IsNew(day, Feature.ChipReader);
+        ShowNotes();
     }
 
     /// <summary>A case begins with its hidden layers: nothing read yet.</summary>
@@ -192,8 +210,8 @@ public sealed class DeskHardware : MonoBehaviour
         if (on && !_uvUsed)
         {
             _uvUsed = true;
-            if (uvHint != null)
-                uvHint.gameObject.SetActive(false);
+            _uvWanted = false;
+            ShowNotes();
         }
         for (int i = _layers.Count - 1; i >= 0; i--)
         {
@@ -224,8 +242,8 @@ public sealed class DeskHardware : MonoBehaviour
         if (!_chipUsed)
         {
             _chipUsed = true;
-            if (chipHint != null)
-                chipHint.gameObject.SetActive(false);
+            _chipWanted = false;
+            ShowNotes();
         }
         return chipReader.Read(paper, print, Hidden.ChipOf(paper.Index), done);
     }
