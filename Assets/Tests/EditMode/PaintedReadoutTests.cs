@@ -150,6 +150,17 @@ public class PaintedReadoutTests
     /// <summary>The screen width (px, 1920 x 1080) between two points seen from the office eye.</summary>
     private static float ScreenWidth((float x, float y, float z) a, (float x, float y, float z) b) => Math.Abs(Screen(a).x - Screen(b).x);
 
+    [Test]
+    public void ThePadPoint_IsOnTheTopFace_BeyondTheGlass_AndTheBandFitsAPassportOnThePad()
+    {
+        (float x, float y, float z) = PaintedReadout.PadPoint(PaintedReader);
+        (_, _, float glassFar) = PaintedReadout.FarEdge(PaintedReader);
+        Assert.AreEqual(PaintedReader.MaxY, y, 1e-6f, "on the top face");
+        Assert.AreEqual(PaintedReader.CentreX, x, 1e-6f, "centred across");
+        Assert.Greater(z - 0.046f, glassFar - 1e-4f, "a passport on the pad (0.092 m deep) starts beyond the glass's far edge");
+        Assert.Less(z + 0.046f, PaintedReader.MaxZ + 1e-4f, "and ends inside the face");
+    }
+
     /// <summary>A point of the painted desk's frame (x across, y over the desk top, z away from the chair) on a 1920 x 1080 screen from the office eye, pitched OfficePitch down.</summary>
     private static (float x, float y) Screen((float x, float y, float z) p)
     {

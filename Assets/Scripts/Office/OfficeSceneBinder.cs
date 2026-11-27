@@ -1366,6 +1366,7 @@ public sealed class OfficeSceneBinder : MonoBehaviour
             // old reader's readout line rides its top with its click box re-fitted (desk v3 round 12's S1: the result shows on the desk).
             paintedDesk.EnsureClickable(PaintedReader, null);
             paintedDesk.WearReadout(PaintedReader, reader.Readout, reader.ReadoutClick != null ? reader.ReadoutClick.transform : null);
+            paintedDesk.PlacePad(PaintedReader, reader.PadCentre);
         }
         UvTorch torch = hardware != null ? hardware.Torch : null;
         Transform body = torch != null ? Descendant(torch.transform, "UvTorch") : null;
