@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "person_d1 (2026-11-11, person-play-d1): day 1 played as the tutorial tells a new player, by real input only. The tutorial stays ON. No cheat, no DecideCorrectly, no game call in place of a click on the desk. RIG HELP: one game call, RunManager.LoadTitleScene (the call step before the 1280x1024 run), returns to the Title between the two runs, because the office has no Quit to Title control (a game finding). The stamp of each case comes from the compare readouts on the screen (personReadout, personDecide, stampAim text readout), never from the case's truth or the colour of a line: the TEXT of the readout decides for every compare, and an empty readout fails the step. Cases 1 to 3 at 1920x1080, then a new run at 1280x1024 and case 1 again. Each case ends by a real stamp drag and a real hand-back drag and personVerdict asserts it was scored correct with no citation slip. The game findings are in person_report.txt (FINDING lines). Inspect mode (SPACE) is left again before the stamp. Rig help, where a step cannot be done by real input, is said in the report as RIG HELP. The 1280x1024 stamp lands on the point under the pointer at the let-go (3 mm limit): the reading view eases its camera while the dater is carried, and stampAim judges the landing against the pointer's point at the let-go."
+      "text": "person_d1 (2026-11-11, person-play-d1): day 1 played as the tutorial tells a new player, by real input only. The tutorial stays ON. No cheat, no DecideCorrectly, no game call in place of a click on the desk. RIG HELP: one game call, RunManager.LoadTitleScene (the call step before the 1280x1024 run), returns to the Title between the two runs, because the office has no Quit to Title control (a game finding). The stamp of each case comes from the compare readouts on the screen (personReadout, personDecide, stampAim text readout), never from the case's truth or the colour of a line: the TEXT of the readout decides for every compare, and an empty readout fails the step. Cases 1 to 3 at 1920x1080, then a new run at 1280x1024 and cases 1 to 3 again (night 2026-11-13, person-play-more: the 1280x1024 legs of cases 2 and 3). Each case ends by a real stamp drag and a real hand-back drag and personVerdict asserts it was scored correct with no citation slip. The game findings are in person_report.txt (FINDING lines). Inspect mode (SPACE) is left again before the stamp. Rig help, where a step cannot be done by real input, is said in the report as RIG HELP. The 1280x1024 stamp lands on the point under the pointer at the let-go (3 mm limit): the reading view eases its camera while the dater is carried, and stampAim judges the landing against the pointer's point at the let-go."
     },
     {
       "op": "title"
@@ -747,6 +747,296 @@
       "op": "personStep",
       "name": "s8_handed_back",
       "n": 0
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "m2_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "m2_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "m2_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "m2_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "m2_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "m2_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "m2_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "m2_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "m2_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "m2_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "name": "m2_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "m2_stamped"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personLook",
+      "name": "m2_stamp_lifted"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "m2"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personVerdict",
+      "name": "m2"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "m3_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "m3_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "m3_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "m3_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "m3_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "m3_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "m3_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "m3_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "m3_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "m3_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "name": "m3_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "m3_stamped"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personLook",
+      "name": "m3_stamp_lifted"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "m3"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personVerdict",
+      "name": "m3"
     }
   ]
 }

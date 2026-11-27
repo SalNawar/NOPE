@@ -8,6 +8,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.TextCore;
 using Object = UnityEngine.Object;
 
 /// <summary>
@@ -36,7 +37,10 @@ using Object = UnityEngine.Object;
 /// fails the step) and the line's look, keeps them for the decision and takes the still.</item>
 /// <item><c>personDecide</c>: the decision of the case from the readouts' text kept (a MISMATCH: deny;
 /// else approve); <c>stampAim</c> with the text "readout" stamps it.</item>
-/// <item><c>personVerdict</c> (name): asserts the case was scored correct and no citation slip came.</item>
+/// <item><c>personVerdict</c> (name): asserts the case was scored correct and no citation slip came (text wrong: scored wrong, with a slip).</item>
+/// <item><c>personDecide</c> with the text wrong: the opposite of the readouts, on purpose (person_wrong).</item>
+/// <item><c>personCitation</c> (name, n = the cap floor in px, default 11): reads the slip kept up by <c>stampHandBack</c> with the text keepSlip: shown, names the mistake, cap height, one penalty.</item>
+/// <item><c>personPenalties</c> (n = the count): the day's citation count, the ledger's slips and its wrong verdicts all equal n.</item>
 /// </list>
 /// </summary>
 public static class PersonPlayOps
@@ -50,6 +54,8 @@ public static class PersonPlayOps
     private static bool _mismatch;
     private static CaseVerdict _verdict;
     private static bool _accepted;
+    private static float _stabilityBefore;
+    private static CaseVerdict _lastVerdict;
     private static GameManager _watched;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -70,6 +76,8 @@ public static class PersonPlayOps
         QaRunner.RegisterOp("personDecide", DecideOp);
         QaRunner.RegisterOp("personVerdict", VerdictOp);
         QaRunner.RegisterOp("personGrabBeside", GrabBeside);
+        QaRunner.RegisterOp("personCitation", CitationOp);
+        QaRunner.RegisterOp("personPenalties", PenaltiesOp);
     }
 
     // ---------------- helpers ----------------
@@ -146,7 +154,9 @@ public static class PersonPlayOps
     private static void OnResolved(CaseInstance inst, CaseVerdict verdict, bool accepted, float stabilityBefore)
     {
         _verdict = verdict;
+        _lastVerdict = verdict;
         _accepted = accepted;
+        _stabilityBefore = stabilityBefore;
     }
 
     // ---------------- personStep ----------------
@@ -599,7 +609,11 @@ public static class PersonPlayOps
     private static IEnumerator DecideOp(QaRunner r, QaStep s)
     {
         Decision = _mismatch ? "Denied" : "Approved";
-        Rep(r, $"== decide: {Decision} from the readouts: {string.Join("; ", Readouts)}");
+        // text wrong (person_wrong): the person reads the readouts and then makes the opposite call on purpose
+        bool wrong = string.Equals(s.text, "wrong", StringComparison.OrdinalIgnoreCase);
+        if (wrong)
+            Decision = _mismatch ? "Approved" : "Denied";
+        Rep(r, $"== decide{(wrong ? " (ON PURPOSE the opposite of the readouts)" : string.Empty)}: {Decision} from the readouts: {string.Join("; ", Readouts)}");
         Readouts.Clear();
         _mismatch = false;
         yield return null;
@@ -611,15 +625,96 @@ public static class PersonPlayOps
     {
         string name = Name(s);
         yield return QaGame.Until(() => _verdict != null, 5f, "the case's verdict");
-        bool ok = _verdict != null && _verdict.correct && !_verdict.citationIssued;
+        // text wrong (person_wrong): the call was wrong on purpose, so the verdict must be wrong and carry a citation
+        bool wrong = string.Equals(s.text, "wrong", StringComparison.OrdinalIgnoreCase);
+        bool ok = _verdict != null && (wrong ? !_verdict.correct && _verdict.citationIssued : _verdict.correct && !_verdict.citationIssued);
         string measured = _verdict == null ? "no verdict" : $"case {_verdict.caseIndex1Based} {_verdict.visitorName}: {(_accepted ? "Approved" : "Denied")}, correct {_verdict.correct}, citation {_verdict.citationIssued}, pay {_verdict.payAwarded}, penalty {_verdict.moneyPenalty}, decision from the readouts {Decision}";
         Rep(r, $"== verdict {name}: {measured}");
-        if (_verdict != null && _verdict.citationIssued)
+        if (_verdict != null && _verdict.citationIssued && !wrong)
             Find(r, "S1", "a citation slip came for a call that followed the tutorial and the readouts", measured);
         r.Assert("person.verdict." + name, Owner, ok, measured, string.Empty);
         _verdict = null;
         Decision = null;
         yield return Still(r, name + "_after");
+    }
+
+    // ---------------- personCitation, personPenalties ----------------
+
+    /// <summary>The on-screen pixels of <paramref name="text"/>'s capitals: its font's cap line at its size, up its own rect, through the canvas's camera.</summary>
+    private static float UiCapPixels(TMP_Text text)
+    {
+        FaceInfo face = text.font.faceInfo;
+        Canvas canvas = text.canvas;
+        if (face.pointSize <= 0f || canvas == null)
+            return 0f;
+        Camera cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        float capLocal = face.capLine / face.pointSize * text.fontSize;
+        Transform t = text.transform;
+        Vector2 a = RectTransformUtility.WorldToScreenPoint(cam, t.position);
+        Vector2 b = RectTransformUtility.WorldToScreenPoint(cam, t.TransformPoint(new Vector3(0f, capLocal, 0f)));
+        return Vector2.Distance(a, b);
+    }
+
+    /// <summary>
+    /// The citation slip of the verdict just kept (stampHandBack text keepSlip) as the player meets it: it shows, it names the
+    /// mistake (the reason line is the one of the verdict's key and is on the screen), each of its lines has a cap height of at
+    /// least n px (default 11), and one wrong call costs one penalty. The slip is left up; the scenario presses its button.
+    /// </summary>
+    private static IEnumerator CitationOp(QaRunner r, QaStep s)
+    {
+        string name = Name(s);
+        string id = "person.citation." + name;
+        float floor = s.n > 0 ? s.n : 11f;
+        OfficeUIController office = QaGame.Find<OfficeUIController>();
+        GameObject panel = office != null ? QaGame.Field(office, "citationPanel") as GameObject : null;
+        yield return QaGame.Until(() => panel != null && panel.activeInHierarchy, 20f, "the citation slip");
+        yield return Secs(3f);
+        var lines = new (string label, TMP_Text text)[]
+        {
+            ("reason", QaGame.Field(office, "citationReasonText") as TMP_Text),
+            ("detail", QaGame.Field(office, "citationDetailText") as TMP_Text),
+            ("consequence", QaGame.Field(office, "citationConsequenceText") as TMP_Text),
+        };
+        bool shown = panel != null && panel.activeInHierarchy;
+        Rep(r, $"== citation {name} at {Screen.width}x{Screen.height}: slip {(shown ? "shown" : "NOT shown")}, panel {Px(shown ? QaGame.ScreenRect(panel) : null)}");
+        float least = float.MaxValue;
+        foreach ((string label, TMP_Text text) in lines)
+        {
+            float cap = text != null ? UiCapPixels(text) : 0f;
+            if (text != null && !string.IsNullOrEmpty(text.text))
+                least = Mathf.Min(least, cap);
+            Rep(r, $"   {label}: '{(text != null ? text.text.Replace("\n", " / ") : "(none)")}' font size {(text != null ? text.fontSize : 0f):0.0}, cap height {cap:0.0} px, box {Px(text != null ? QaGame.ScreenRect(text.gameObject) : null)}");
+        }
+        string reason = lines[0].text != null ? lines[0].text.text : string.Empty;
+        string expected = _lastVerdict != null ? UiText.Format(_lastVerdict.MistakeKey, _lastVerdict.destinationLabel) : string.Empty;
+        bool named = reason.Length > 0 && reason == expected && !reason.Contains("{");
+        Rep(r, $"   mistake key {(_lastVerdict != null ? _lastVerdict.MistakeKey : "none")}: expected '{expected}'");
+        yield return Still(r, name);
+        r.Assert(id + ".shown", Owner, shown, shown ? "the slip is up" : "no slip", string.Empty);
+        r.Assert(id + ".names", Owner, named, $"reason '{reason}'", $"key {(_lastVerdict != null ? _lastVerdict.MistakeKey : "none")}");
+        r.Assert(id + ".cap", Owner, least >= floor && least < float.MaxValue, $"least cap height {least:0.0} px (floor {floor:0})", $"at {Screen.width}x{Screen.height}");
+        if (least < floor)
+            Find(r, "S2", $"the citation slip's smallest line has a cap height of {least:0.0} px", $"floor {floor:0} px at {Screen.width}x{Screen.height}; still {name}");
+        yield return PenaltiesOp(r, new QaStep { n = 1, name = name });
+    }
+
+    /// <summary>One wrong call counts one penalty: the day's citation count, the ledger's slips and its wrong verdicts all equal n, and (n 1) the stability moved once, by the verdict's delta.</summary>
+    private static IEnumerator PenaltiesOp(QaRunner r, QaStep s)
+    {
+        int want = s.n;
+        GameManager game = QaGame.Find<GameManager>();
+        WorldState world = game != null ? game.World : null;
+        ShiftLedger ledger = game != null ? game.Ledger : null;
+        int today = world != null ? world.citationsToday : -1;
+        int slips = ledger != null ? ledger.verdicts.Count(v => v.citationIssued) : -1;
+        int wrongs = ledger != null ? ledger.verdicts.Count(v => !v.correct) : -1;
+        float moved = world != null ? world.timelineStability - _stabilityBefore : 0f;
+        bool once = want != 1 || _lastVerdict == null || Mathf.Abs(moved - _lastVerdict.stabilityDelta) < 0.011f;
+        bool ok = today == want && slips == want && wrongs == want && once;
+        string measured = $"citations today {today}, slips in the ledger {slips}, wrong verdicts {wrongs}, expected {want}; penalty {(_lastVerdict != null ? _lastVerdict.moneyPenalty : 0)} cr (free warning {_lastVerdict != null && _lastVerdict.wasFreeWarning}), stability moved {moved:0.00} vs the verdict's {(_lastVerdict != null ? _lastVerdict.stabilityDelta : 0f):0.00}";
+        Rep(r, $"== penalties {Name(s)}: {measured}");
+        r.Assert("person.penalties." + Name(s), Owner, ok, measured, string.Empty);
+        yield return null;
     }
 }
 #endif
