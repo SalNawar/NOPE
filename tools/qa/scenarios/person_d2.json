@@ -1,0 +1,512 @@
+{
+  "name": "person_d2",
+  "owner": "PERSON-PLAY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "person_d2 (2026-11-13, person-play-more): day 2 from a fresh start. RIG HELP: the jump to day 2 is the day jump cheat (RunManager.JumpToDay through the jumpday op) because the brief allows it for the jump only; day 1 is played by person_d1. The first three travellers of day 2 are read by real input exactly as person_d1 reads a case (destination against the rule, valid until against the calendar, face against photo; the TEXT of the readouts decides) and stamped and handed back by real drags. A still at each step; personVerdict asserts each was scored correct and no slip came. The game findings are in person_report.txt."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "jumpday",
+      "n": 2
+    },
+    {
+      "op": "waitOffice",
+      "n": 2,
+      "f": 240
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "d2_briefing"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "personStep",
+      "name": "d2_start",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "d2c1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "d2c1_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "d2c1_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "d2c1_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "d2c1_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "d2c1_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "d2c1_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "d2c1_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "d2c1_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "d2c1_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "name": "d2c1_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "d2c1_stamped"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personLook",
+      "name": "d2c1_stamp_lifted"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d2c1"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personVerdict",
+      "name": "d2c1"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "d2c2_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "d2c2_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "d2c2_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "d2c2_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "d2c2_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "d2c2_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "d2c2_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "d2c2_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "d2c2_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "d2c2_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "name": "d2c2_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "d2c2_stamped"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personLook",
+      "name": "d2c2_stamp_lifted"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d2c2"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personVerdict",
+      "name": "d2c2"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "d2c3_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "d2c3_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "d2c3_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "d2c3_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "d2c3_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "d2c3_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "d2c3_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "d2c3_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "d2c3_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "d2c3_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "name": "d2c3_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "d2c3_stamped"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personLook",
+      "name": "d2c3_stamp_lifted"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d2c3"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personVerdict",
+      "name": "d2c3"
+    },
+    {
+      "op": "personStep",
+      "name": "d2_after3",
+      "n": 0
+    }
+  ]
+}

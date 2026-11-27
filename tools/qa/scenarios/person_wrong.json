@@ -1,0 +1,251 @@
+{
+  "name": "person_wrong",
+  "owner": "PERSON-PLAY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "person_wrong (2026-11-13, person-play-more): day 1, the first traveller (an honest one: the tutorial approves them) is read by real input like person_d1 and then DENIED on purpose (personDecide text wrong). The stamp and the hand-back are real drags. Asserts: the verdict is wrong and carries a slip; the slip shows (the CITED slip of OfficeUIController); its reason line is the mistake of the verdict (MistakeKey) and is on the screen; the least cap height of the slip lines is at least 11 px at 1920x1080 and at 1280x1024; exactly one penalty is counted (citations today 1, slips in the ledger 1, wrong verdicts 1, stability moved once by the verdict delta), also after the slip is acknowledged by a real click on its button; the next traveller then comes. No cheat. The game findings are in person_report.txt."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "c1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "c1_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "c1_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "c1_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "c1_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "c1_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "c1_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "c1_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "c1_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "c1_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide",
+      "text": "wrong"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "name": "w1_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "w1_stamped"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personLook",
+      "name": "w1_stamp_lifted"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "text": "keepSlip",
+      "name": "w1"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personVerdict",
+      "text": "wrong",
+      "name": "w1"
+    },
+    {
+      "op": "personCitation",
+      "name": "w1_slip_1920"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "personCitation",
+      "name": "w1_slip_1280",
+      "text": "finding"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "OfficeUIController.citationContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "w1_after_slip"
+    },
+    {
+      "op": "personPenalties",
+      "n": 1,
+      "name": "after_ack"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "w2_next_traveller"
+    },
+    {
+      "op": "personPenalties",
+      "n": 1,
+      "name": "next_traveller"
+    }
+  ]
+}

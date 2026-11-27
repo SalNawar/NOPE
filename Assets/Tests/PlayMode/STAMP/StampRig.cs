@@ -1661,12 +1661,19 @@ public static class StampRig
         // The case ends: the papers go; a citation slip (a wrong call) shows after it and holds the day until the player acknowledges it.
         float until = Time.realtimeSinceStartup + 25f;
         int quiet = 0;
+        bool keptSlip = false;
         while (Time.realtimeSinceStartup < until)
         {
             var office = QaGame.Find<OfficeUIController>();
             var ack = office != null ? QaGame.Field(office, "citationContinueButton") as UnityEngine.UI.Button : null;
             if (ack != null && ack.isActiveAndEnabled && ack.interactable && QaGame.ScreenPoint(ack.gameObject) is Vector2 at)
             {
+                // text keepSlip (person_wrong): the slip stays up for the rig to read; the scenario presses its button
+                if (string.Equals(step.text, "keepSlip", StringComparison.OrdinalIgnoreCase))
+                {
+                    keptSlip = true;
+                    break;
+                }
                 // The slip drops in and prints first; the button takes the click once it shows.
                 yield return QaGame.Frames(20);
                 Report(runner, $"   a citation slip: {QaGame.Where(ack.gameObject)} acknowledged");
@@ -1680,7 +1687,7 @@ public static class StampRig
                 break;
             yield return null;
         }
-        if (game != null && game.ActiveCase == inst && QaGame.TravellerAtDesk())
+        if (!keptSlip && game != null && game.ActiveCase == inst && QaGame.TravellerAtDesk())
             throw new TimeoutException("stampHandBack: the case did not end.");
     }
     // ---------------- stampHandBackAt ----------------
