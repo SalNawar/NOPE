@@ -373,6 +373,8 @@ public sealed class DeskController : MonoBehaviour
             rulebook.RestAt(new List<Vector3> { at + onto }, Seconds(onto.magnitude));
             folder = new DeskRect(folder.CentreX + Vector3.Dot(onto, frame.Right), folder.CentreY + Vector3.Dot(onto, frame.Forward), folder.Width, folder.Height);
         }
+        var lying = new List<DeskDocument>();
+        var rects = new List<(float x, float y, float w, float h)>();
         for (int i = 0; i < _papers.Count; i++)
         {
             DeskDocument paper = _papers[i];
@@ -380,8 +382,15 @@ public sealed class DeskController : MonoBehaviour
                 continue;
             paper.RestCorners(paper.transform.position, _restingCorners);
             DeskRect r = FrameRect(frame, _restingCorners, 4);
-            (float x, _) = FolderRoom.Aside((r.CentreX, r.CentreY, r.Width, r.Height), (folder.CentreX, folder.CentreY, folder.Width, folder.Height), (mat.CentreX, mat.CentreY, mat.Width, mat.Height));
-            float move = x - r.CentreX;
+            lying.Add(paper);
+            rects.Add((r.CentreX, r.CentreY, r.Width, r.Height));
+        }
+        // all at once, so the papers fan out beside the folder and none piles on another (FolderRoom.AsideAll)
+        (float x, float y)[] aside = FolderRoom.AsideAll(rects.ToArray(), (folder.CentreX, folder.CentreY, folder.Width, folder.Height), (mat.CentreX, mat.CentreY, mat.Width, mat.Height));
+        for (int i = 0; i < lying.Count; i++)
+        {
+            DeskDocument paper = lying[i];
+            float move = aside[i].x - rects[i].x;
             if (Mathf.Abs(move) < 1e-5f)
                 continue;
             Vector3 target = paper.transform.position + frame.Right * move;
@@ -392,10 +401,11 @@ public sealed class DeskController : MonoBehaviour
         float Seconds(float length) => UiMotion.Amount.Still ? 0f : DeskCarry.Seconds(length, config.dockSpeed, config.paperSlideSeconds);
     }
 
-    /// <summary>The move (world, along the desk) that brings the open folder's spread, its root at <paramref name="root"/>, whole onto the mat (D66 rule 2: RectClamp.Shift each way); zero while it is shut or the desk is unbound.</summary>
+    /// <summary>The move (world, along the desk) that brings the open folder's spread, its root at <paramref name="root"/>, whole onto the mat (D66 rule 2: RectClamp.Shift each way; shut, its full box: a let-go never lies past the mat); zero while the desk is unbound.</summary>
     private Vector3 OntoMat(Vector3 root)
     {
-        if (!rulebook.Opened || !DeskLayout.Bound || !rulebook.TryBoxCorners(_matCorners, true))
+        // shut, the box at its full size (it grows as it is dragged out of its pocket), so a let-go never lies past the mat either
+        if (!DeskLayout.Bound || !(rulebook.Opened ? rulebook.TryBoxCorners(_matCorners, true) : rulebook.TryFullBoxCorners(_matCorners)))
             return Vector3.zero;
         DeskFrame frame = DeskLayout.Frame;
         DeskRect box = FrameRect(frame, _matCorners, 8), mat = DeskLayout.Mat.Rect;
