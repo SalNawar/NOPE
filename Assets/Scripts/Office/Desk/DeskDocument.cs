@@ -1038,10 +1038,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         magnify = ReadClose.Magnify(valueShare * h, labelShare * h, knobs.valueCapPx, knobs.labelCapPx, w, h, Screen.width, Screen.height, bottom, knobs.topCrop);
         (float x, float y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f, h * magnify / 2f, Screen.width, Screen.height, bottom);
         ratio = OnTopRatio(eye);
-        // the sheet faces the eye: at its lowest row it must lie nearer than the desk's front (at 5:4 that row meets it), or the front covers the sheet's foot
-        Vector3 low = eye.ScreenPointToRay(new Vector3(x, Mathf.Max(0f, y - h * magnify / 2f), 0f)).direction;
-        float front = ReadClose.DepthToPlane(eye.transform.position.z, low.z, Vector3.Dot(low, eye.transform.forward), BoothUnderlay.ApronZ - DeskFrontMargin);
-        ratio = Mathf.Min(ratio, front * DeskFrontShare / centre.z);
+        // the sheet faces the eye: it must lie nearer than the desk front's top edge, or at 5:4 the front's face and its edge line cover the sheet's foot
+        float lip = Vector3.Dot(new Vector3(eye.transform.position.x, BoothUnderlay.ApronTop, BoothUnderlay.ApronZ - DeskFrontMargin) - eye.transform.position, eye.transform.forward);
+        ratio = ReadClose.KeepFront(ratio, lip, centre.z, DeskFrontShare);
         Vector3 direction = eye.ScreenPointToRay(new Vector3(x, y, 0f)).direction;
         float along = Vector3.Dot(direction, eye.transform.forward);
         if (along <= 1e-4f)

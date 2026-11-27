@@ -106,21 +106,16 @@ public static class ReadClose
     }
 
     /// <summary>
-    /// How far ahead of the eye (along its forward axis, metres) a ray meets the
-    /// plane z = <paramref name="planeZ"/>: the ray leaves the eye at
-    /// <paramref name="eyeZ"/> with the world z <paramref name="dirZ"/> per unit
-    /// of its length and <paramref name="along"/> of that length along the
-    /// forward axis. Infinity when the ray never meets it ahead. A lifted paper
-    /// faces the eye, so this is the deepest it may lie at its lowest row
-    /// without the desk's front covering it (5:4, where that row meets the front).
+    /// The lift's ratio toward the eye kept so the sheet lies nearer than the
+    /// desk front's top edge: <paramref name="frontDepth"/> is that edge's
+    /// distance ahead of the eye along its axis, <paramref name="restDepth"/> the
+    /// sheet's at rest, <paramref name="share"/> the part of the edge's depth
+    /// the sheet keeps. A lifted paper faces the eye, so a deeper sheet is
+    /// covered by the front where a 5:4 frame sees it. No limit when the edge is
+    /// not ahead of the eye.
     /// </summary>
-    public static float DepthToPlane(float eyeZ, float dirZ, float along, float planeZ)
-    {
-        if (dirZ <= 1e-4f)
-            return float.PositiveInfinity;
-        float t = (planeZ - eyeZ) / dirZ;
-        return t > 0f ? t * along : float.PositiveInfinity;
-    }
+    public static float KeepFront(float ratio, float frontDepth, float restDepth, float share) =>
+        frontDepth > 0f && restDepth > 0f ? Math.Min(ratio, frontDepth * share / restDepth) : ratio;
 
     /// <summary>
     /// Where the lifted paper's centre goes on the screen (pixels, y up from

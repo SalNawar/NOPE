@@ -148,13 +148,12 @@ public class ReadCloseTests
         Assert.IsTrue(turn.Want(3, true), "it was not lifted when picked: it lifts as usual");
     }
 
-    /// <summary>The depth of the desk's front along the eye's axis at the paper's lowest row (5:4 lift, sweep 1 of alpha_1127, lines 34 and 42): a ray straight ahead meets the plane 1.35 m on; a ray that never meets it ahead, or points away, asks no limit.</summary>
+    /// <summary>The lift stays nearer than the desk front's top edge (sweep 1 of alpha_1127, lines 34 and 42: at 5:4 the front covered a lifted paper's foot): a sheet deeper than the edge is pulled in to its share, one already nearer or an edge not ahead of the eye is left alone.</summary>
     [Test]
-    public void DepthToPlane_StraightAheadAndNever()
+    public void KeepFront_PullsADeepSheetInToTheEdge()
     {
-        Assert.AreEqual(1.35f, ReadClose.DepthToPlane(-2.62f, 1f, 1f, -1.27f), 1e-4f);
-        Assert.AreEqual(1.2f, ReadClose.DepthToPlane(-2.62f, 0.9f, 0.8f, -1.27f), 1e-4f);
-        Assert.IsTrue(float.IsPositiveInfinity(ReadClose.DepthToPlane(-2.62f, 0f, 1f, -1.27f)));
-        Assert.IsTrue(float.IsPositiveInfinity(ReadClose.DepthToPlane(-2.62f, 1f, 1f, -3f)));
+        Assert.AreEqual(0.57f, ReadClose.KeepFront(0.8f, 1.5f, 2.5f, 0.95f), 1e-4f);
+        Assert.AreEqual(0.4f, ReadClose.KeepFront(0.4f, 1.5f, 2.5f, 0.95f), 1e-6f);
+        Assert.AreEqual(0.8f, ReadClose.KeepFront(0.8f, -1f, 2.5f, 0.95f), 1e-6f);
     }
 }
