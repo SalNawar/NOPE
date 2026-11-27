@@ -14,7 +14,7 @@ using NUnit.Framework;
 /// not the open destinations and not a closure for every kind:
 /// DayPacing.RuleKey) or a new named key (a tool, an app, a book, a field, a
 /// wheel entry, a PC feature). A mastery day brings none of those: a lie at
-/// most (two on day 20). Feature days may be consecutive (days 1, 2 and 5, 6), no gap exceeds 3
+/// most. Feature days may be consecutive (days 1, 2 and 5, 6), no gap exceeds 3
 /// days, the run's last day is the last feature day, and every day gate
 /// outside days[] sits on a feature day or past the run.
 /// </summary>
@@ -25,7 +25,7 @@ public class ProgressionRhythmTests
 
     /// <summary>The schedule's shape: the run's days, its feature days and the queue of each day (PROGRESSION_21.md sections 5 and 5.1).</summary>
     private const int LastDay = 21;
-    /// <summary>Director's four data moves (2026-11-13, progression-data): the apps arrive on day 2 and the Travel Permit with the displaced on day 6, so days 1 and 2 and days 5 and 6 are consecutive feature days; day 20 is a mastery day with the two place lies and the spoken questions.</summary>
+    /// <summary>Director's four data moves (2026-11-13, progression-data): the apps arrive on day 2 and the Travel Permit with the displaced on day 6, so days 1 and 2 and days 5 and 6 are consecutive feature days; day 20 is a mastery day with the spoken questions.</summary>
 private static readonly int[] FeatureDays = { 1, 2, 3, 5, 6, 7, 9, 11, 13, 15, 17, 19, 21 };
 /// <summary>The most a day introduces by name (the load cap: day 1 carried 9).</summary>
 private const int MaxIntroducesPerDay = 6;
@@ -140,7 +140,7 @@ private const int MaxIntroducesPerDay = 6;
             CollectionAssert.AreEqual(before.Papers, day.Papers, $"day {day.Number} (mastery) keeps yesterday's papers");
             CollectionAssert.IsEmpty(day.Introduces, $"day {day.Number} (mastery) introduces no named key");
             CollectionAssert.AreEquivalent(before.Rules.Select(r => ruleKeys[r]).Distinct(), day.Rules.Select(r => ruleKeys[r]).Distinct(), $"day {day.Number} (mastery) keeps yesterday's checks");
-            Assert.LessOrEqual(lies[i].Count, 2, $"day {day.Number} (mastery) brings a lie at most: {string.Join(", ", lies[i])}");
+            Assert.LessOrEqual(lies[i].Count, 1, $"day {day.Number} (mastery) brings a lie at most: {string.Join(", ", lies[i])}");
             StringAssert.DoesNotStartWith("NEW:", day.Bulletin, $"day {day.Number} (mastery) carries a notice, never a NEW line");
         }
         foreach (int number in FeatureDays.Skip(1))

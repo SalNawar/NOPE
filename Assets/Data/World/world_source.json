@@ -10546,7 +10546,6 @@
       "papers": [
         "TC-101",
         "TC-230",
-        "TC-610",
         "TC-610"
       ],
       "tells": 1,
@@ -10564,10 +10563,6 @@
         },
         {
           "kind": "PoorTourist",
-          "weight": 2
-        },
-        {
-          "kind": "Displaced",
           "weight": 2
         },
         {
@@ -12757,8 +12752,10 @@
         "Appearance"
       ],
       "lies": [
+        "FalseOrigin",
         "PoorPosingAsRich",
         "DoctoredIdentity",
+        "FakeDisplaced",
         "DebtorPosingAsTourist",
         "ForgedContract",
         "FakeWaiver",
