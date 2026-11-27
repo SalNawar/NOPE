@@ -127,29 +127,6 @@ public static class DaterImpressionArt
     }
 
     /// <summary>
-    /// The label on a dater's top window: <paramref name="word"/> (the verdict
-    /// <paramref name="approved"/>'s, as the print reads it) solid in
-    /// <paramref name="ink"/>, as large as the window holds, nothing else. Clean, no wear.
-    /// </summary>
-    public static Texture2D Label(string word, bool approved, Color32 ink, TMP_FontAsset font)
-    {
-        string w = RubberWord(word, approved, font).ToUpperInvariant();
-        float[] cover = DaterWordOutline.Drawn(w)
-            ? DaterWordOutline.Cover(w, Width, Height, 0.04f, 0.96f, Line, Tracking * 0.5f, solid: true)
-            : TextLayer(w, font, Width, Height, 0.03f, 0.97f, 0.04f, 0.96f, 0.04f);
-        var pixels = new Color32[Width * Height];
-        for (int i = 0; i < pixels.Length; i++)
-        {
-            ink.a = (byte)(255f * cover[i]);
-            pixels[i] = ink;
-        }
-        var texture = new Texture2D(Width, Height, TextureFormat.RGBA32, true) { name = "DaterLabel", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
-        texture.SetPixels32(pixels);
-        texture.Apply(true, false);
-        return texture;
-    }
-
-    /// <summary>
     /// One date wheel's rubber band: <paramref name="labels"/> (the wheel's
     /// notches in order) printed round it in <paramref name="font"/>,
     /// <paramref name="ink"/> on <paramref name="rubber"/>: one cell a label
