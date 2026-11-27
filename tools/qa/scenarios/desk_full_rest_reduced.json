@@ -1,0 +1,161 @@
+{
+  "name": "desk_full_rest_reduced",
+  "owner": "desk-full-rest",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "desk-full-rest (D68, close-the-feedback iteration 10). Day 12: the papers lie on the mat; the shut folder lies over them; the folder opens and they make room. deskRoom asserts that no two papers overlap by more than 25 percent and all stay on the mat. The frame sequence d12_aside tracks each paper (frames.tsv). Reduced Motion on: the papers must reach their end places with no motion."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "cheat",
+      "name": "ForceAppearance",
+      "text": "premade:ines"
+    },
+    {
+      "op": "flowSettled"
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Toggle"
+    },
+    {
+      "op": "cammotion",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "readSpread",
+      "name": "d12"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "papers_on_mat"
+    },
+    {
+      "op": "deskRoom",
+      "name": "before"
+    },
+    {
+      "op": "call",
+      "target": "DeskRulebook.TakeOut"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "track",
+      "name": "folder",
+      "target": "Rulebook"
+    },
+    {
+      "op": "drag",
+      "name": "folder_over_papers",
+      "path": "Plain",
+      "target": "Rulebook",
+      "x2": 0.6,
+      "y2": 0.5
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "folder_shut_over_papers"
+    },
+    {
+      "op": "deskRoom",
+      "text": "track"
+    },
+    {
+      "op": "recStart",
+      "name": "d12_aside"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "call",
+      "target": "DeskRulebook.Open"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "folder_open_room"
+    },
+    {
+      "op": "deskRoom",
+      "name": "after"
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
