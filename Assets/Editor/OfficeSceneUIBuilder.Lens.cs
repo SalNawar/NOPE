@@ -46,7 +46,7 @@ public static partial class OfficeSceneUIBuilder
     private static readonly Vector2 LensFindingsSize = new Vector2(420f, 480f);
 
     /// <summary>The notice's size: it lies in the header, left of the findings chip.</summary>
-    private static readonly Vector2 LensToastSize = new Vector2(520f, 56f);
+    private static readonly Vector2 LensToastSize = new Vector2(340f, 56f);
 
     /// <summary>The header's keys: the Home key, the Inspect key, the findings chip and the time (widths) and the gap between them.</summary>
     private const float LensHomeWidth = 150f, LensInspectWidth = 230f, LensChipWidth = 210f, LensClockWidth = 120f, LensKeyGap = 14f, LensKeyHeight = 56f;
