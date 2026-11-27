@@ -1,0 +1,315 @@
+{
+  "name": "counter_strip_9cm",
+  "owner": "STAMP",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "counter-strip-9cm: the counter strip is 9 cm deep and its mark shows only while a stamped paper is held. Each leg holds the stamped passport N cm in from the counter's far edge, measures the mark (alpha, cap height), takes a still, and lets go: 7 cm in is handed back, 10 cm in is not (then a normal hand-back ends the case). Legs: reading view and office view, at 1920x1080 and at 1280x1024."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "counterDrag",
+      "name": "cs0",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "cs0_stamp"
+    },
+    {
+      "op": "stampHandBackAt",
+      "name": "cs0_7cm_reading",
+      "f": 7,
+      "n": 1
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "counterDrag",
+      "name": "cs1",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "cs1_stamp"
+    },
+    {
+      "op": "stampHandBackAt",
+      "name": "cs1_10cm_reading",
+      "f": 10,
+      "n": 0
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "cs1"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "counterDrag",
+      "name": "cs2",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "cs2_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "stampHandBackAt",
+      "name": "cs2_7cm_office",
+      "f": 7,
+      "n": 1
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "counterDrag",
+      "name": "cs3",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "cs3_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "stampHandBackAt",
+      "name": "cs3_10cm_office",
+      "f": 10,
+      "n": 0
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "cs3"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "counterDrag",
+      "name": "cs4",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "cs4_stamp"
+    },
+    {
+      "op": "stampHandBackAt",
+      "name": "cs4_7cm_reading",
+      "f": 7,
+      "n": 1
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "counterDrag",
+      "name": "cs5",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "cs5_stamp"
+    },
+    {
+      "op": "stampHandBackAt",
+      "name": "cs5_10cm_reading",
+      "f": 10,
+      "n": 0
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "cs5"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "counterDrag",
+      "name": "cs6",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "cs6_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "stampHandBackAt",
+      "name": "cs6_7cm_office",
+      "f": 7,
+      "n": 1
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "counterDrag",
+      "name": "cs7",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "cs7_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "stampHandBackAt",
+      "name": "cs7_10cm_office",
+      "f": 10,
+      "n": 0
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "cs7"
+    }
+  ]
+}
