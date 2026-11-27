@@ -460,6 +460,71 @@ public sealed class DeskStampTray : MonoBehaviour
         return root;
     }
 
+    /// <summary>The word plate's width over its dater's width, its height over its width, its thickness (metres) and its text's share of the plate: wide enough that APPROVED keeps a cap height of 11 px at 1080p in the stamp view (the stamp-plates-ink run).</summary>
+    private const float PlateOverhang = 1.3f, PlateAspect = 0.3f, PlateThickness = 0.004f, PlateTextShare = 0.9f;
+
+    /// <summary>
+    /// Puts the verdict word on the dater <paramref name="kind"/> as a 3D plate
+    /// (D63; Saleh: the stamps carry their words): a cream slab
+    /// <see cref="PlateThickness"/> thick on top of its painted look
+    /// <paramref name="look"/>, turned to <paramref name="facing"/> (the
+    /// readout's lean, so it reads from the chair), the word on it in the
+    /// verdict's ink and the daters' own font. It rides the dater's root (a
+    /// lift, a stroke and the way back), has no click box and is no old part of
+    /// the painted desk (its name's "StandIn_" prefix). Does nothing without
+    /// the dater, its look or the font.
+    /// </summary>
+    public void WearWord(DeskStamp kind, Renderer[] look, Quaternion facing)
+    {
+        Clickable click = kind == DeskStamp.Approved ? approvedStamp : kind == DeskStamp.Denied ? deniedStamp : null;
+        if (click == null || look == null || look.Length == 0 || daterFont == null)
+            return;
+        Transform root = click.transform;
+        Bounds b = look[0].bounds;
+        foreach (Renderer r in look)
+            b.Encapsulate(r.bounds);
+        Vector3 right = facing * Vector3.right;
+        float width = (Mathf.Abs(right.x) * b.size.x + Mathf.Abs(right.z) * b.size.z) * PlateOverhang, height = width * PlateAspect;
+        bool approved = kind == DeskStamp.Approved;
+
+        var holder = new GameObject("StandIn_WordPlate").transform;
+        holder.SetParent(root, false);
+        holder.gameObject.layer = root.gameObject.layer;
+        holder.SetPositionAndRotation(new Vector3(b.center.x, b.max.y, b.center.z) + Up * (PlateThickness + height * 0.25f), facing);
+        Vector3 s = root.lossyScale;
+        holder.localScale = new Vector3(1f / Mathf.Max(1e-6f, s.x), 1f / Mathf.Max(1e-6f, s.y), 1f / Mathf.Max(1e-6f, s.z));
+
+        var slab = new GameObject("Slab", typeof(MeshFilter), typeof(MeshRenderer));
+        slab.transform.SetParent(holder, false);
+        slab.layer = holder.gameObject.layer;
+        slab.GetComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+        slab.transform.localScale = new Vector3(width, height, PlateThickness);
+        slab.transform.localPosition = new Vector3(0f, 0f, PlateThickness / 2f);
+        var material = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name = "Dater word plate (runtime)" };
+        material.SetColor("_BaseColor", new Color(0.8f, 0.76f, 0.66f, 1f));
+        var slabRenderer = slab.GetComponent<MeshRenderer>();
+        slabRenderer.sharedMaterial = material;
+        slabRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        slabRenderer.receiveShadows = false;
+        Destroy(slab.GetComponent<Collider>());
+
+        var word = new GameObject("Word").AddComponent<TextMeshPro>();
+        word.transform.SetParent(holder, false);
+        word.gameObject.layer = holder.gameObject.layer;
+        word.font = daterFont;
+        word.text = Word(approved);
+        word.color = Ink(approved);
+        word.alignment = TextAlignmentOptions.Midline;
+        word.enableWordWrapping = false;
+        word.margin = Vector4.zero;
+        word.enableAutoSizing = true;
+        word.fontSizeMin = 0.01f;
+        word.fontSizeMax = height * PlateTextShare / 0.1f; // PaintedReadout.EmPerFontSize: a font size of 1 is an em of 0.1 m
+        word.rectTransform.sizeDelta = new Vector2(width * PlateTextShare, height * PlateTextShare);
+        word.rectTransform.localPosition = new Vector3(0f, 0f, -0.0002f);
+        word.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+    }
+
     /// <summary>The meshes of the rack's box: the drawer's Tray part or, for the built rack, every part (<paramref name="withoutDaters"/>: none of a dater's, wherever it is).</summary>
     private IEnumerable<MeshFilter> BoxMeshes(bool withoutDaters)
     {
