@@ -518,11 +518,13 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: finding.note.OtherPlace
-    text: "\u0647\u0630\u0627\u0646 \u0627\u0644\u0634\u064A\u0626\u0627\u0646 \u0644\u0627 \u0639\u0644\u0627\u0642\u0629 \u0628\u064A\u0646\u0647\u0645\u0627."
+    text: "\u0647\u0630\u0627\u0646 \u0627\u0644\u0634\u064A\u0626\u0627\u0646 \u0644\u0627
+      \u0639\u0644\u0627\u0642\u0629 \u0628\u064A\u0646\u0647\u0645\u0627."
     gloss: 0
     tier: 0
   - key: finding.note.OtherPerson
-    text: "\u0647\u0630\u0627\u0646 \u0627\u0644\u0634\u064A\u0626\u0627\u0646 \u0644\u0627 \u0639\u0644\u0627\u0642\u0629 \u0628\u064A\u0646\u0647\u0645\u0627."
+    text: "\u0647\u0630\u0627\u0646 \u0627\u0644\u0634\u064A\u0626\u0627\u0646 \u0644\u0627
+      \u0639\u0644\u0627\u0642\u0629 \u0628\u064A\u0646\u0647\u0645\u0627."
     gloss: 0
     tier: 0
   - key: finding.note.TwoTruths
@@ -537,7 +539,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: finding.note.RuleByComparison
-    text: "\u0647\u0630\u0627\u0646 \u0627\u0644\u0634\u064A\u0626\u0627\u0646 \u0644\u0627 \u0639\u0644\u0627\u0642\u0629 \u0628\u064A\u0646\u0647\u0645\u0627."
+    text: "\u0647\u0630\u0627\u0646 \u0627\u0644\u0634\u064A\u0626\u0627\u0646 \u0644\u0627
+      \u0639\u0644\u0627\u0642\u0629 \u0628\u064A\u0646\u0647\u0645\u0627."
     gloss: 0
     tier: 0
   - key: finding.note.RuleNotForTraveller
@@ -1518,7 +1521,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: keys.inspect
-    text: "\u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u0641\u062D\u0635 \u0623\u0648 \u0625\u064A\u0642\u0627\u0641\u0647"
+    text: "\u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u0641\u062D\u0635 \u0623\u0648
+      \u0625\u064A\u0642\u0627\u0641\u0647"
     gloss: 0
     tier: 0
   - key: lens.home
@@ -1546,7 +1550,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: lens.tag.here
-    text: "\u0627\u0644\u0648\u0631\u0642\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629 \u062A\u0641\u062A\u062D \u0647\u0646\u0627"
+    text: "\u0627\u0644\u0648\u0631\u0642\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629
+      \u062A\u0641\u062A\u062D \u0647\u0646\u0627"
     gloss: 0
     tier: 0
   - key: lens.tag.other
@@ -1554,7 +1559,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: lens.empty
-    text: "\u0623\u0633\u0642\u0637 \u0648\u0631\u0642\u0629 \u0647\u0646\u0627 \u0623\u0648 \u0627\u0646\u0642\u0631 \u0648\u0631\u0642\u0629 \u0641\u064A \u0627\u0644\u0631\u0641."
+    text: "\u0623\u0633\u0642\u0637 \u0648\u0631\u0642\u0629 \u0647\u0646\u0627 \u0623\u0648
+      \u0627\u0646\u0642\u0631 \u0648\u0631\u0642\u0629 \u0641\u064A \u0627\u0644\u0631\u0641."
     gloss: 0
     tier: 0
   - key: lens.pick.second
@@ -4599,6 +4605,22 @@ MonoBehaviour:
     english: things
   - native: "\u0628\u064A\u0646\u0647\u0645\u0627"
     english: between them
+  - native: "\u0645\u0633\u0627\u0641\u0629"
+    english: space
+  - native: "\u062A\u0641\u062A\u062D"
+    english: opens
+  - native: "\u0627\u0644\u062C\u0627\u0646\u0628"
+    english: side
+  - native: "\u0623\u0633\u0642\u0637"
+    english: drop
+  - native: "\u062B\u0627\u0646\u064A\u0627"
+    english: second
+  - native: "\u0639\u0644\u0627\u0642\u0629"
+    english: relation
+  - native: "\u0627\u0636\u063A\u0637"
+    english: press
+  - native: "\u0627\u0644\u0645\u0633\u0627\u0641\u0629"
+    english: the space
   - native: "\u062A\u0641\u0639\u064A\u0644"
     english: turning on
   - native: "\u0625\u064A\u0642\u0627\u0641\u0647"

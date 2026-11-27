@@ -1,0 +1,108 @@
+{
+  "name": "d20_rules",
+  "owner": "text-small-rests",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "d20_rules (text-small-rests, 2026-11-27): day 20 by the day jump cheat; stills of the bulletin, the desk and the rulebook rules page, to read whether the open rule and the closure contradict."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "jumpday",
+      "n": 20
+    },
+    {
+      "op": "waitOffice",
+      "n": 20,
+      "f": 240
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "d20_briefing"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "personStep",
+      "name": "d20_start",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "d20c1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "d20c1_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "d20c1_rule"
+    }
+  ]
+}

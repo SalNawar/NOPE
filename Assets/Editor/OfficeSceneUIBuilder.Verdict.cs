@@ -13,6 +13,8 @@ using UnityEngine.UI;
 public static partial class OfficeSceneUIBuilder
 {
     /// <summary>The citation slip's size (overlay units): the kit's slip at 1.3 times its design size (340 x 400).</summary>
+    /// <summary>The detail line never reads under 24 units: at 1280x1024 it measured a 10.2 px cap at 22 (floor 11 px).</summary>
+    private const float CitationDetailFloor = 24f;
     private static readonly Vector2 CitationSlipSize = new Vector2(442f, 520f);
 
     /// <summary>The slip's ACKNOWLEDGE plate under it (overlay units).</summary>
@@ -64,12 +66,12 @@ public static partial class OfficeSceneUIBuilder
         KitSkin(slip, "citation_slip", scale);
 
         // Each line by the type scale: its role, and the height of its band on the slip.
-        TMP_Text Line(string name, string key, KitText kind, TextAlignmentOptions align, Vector2 aMin, Vector2 aMax, Color ink)
+        TMP_Text Line(string name, string key, KitText kind, TextAlignmentOptions align, Vector2 aMin, Vector2 aMax, Color ink, float floor = 0f)
         {
             TMP_Text t = Text(slip, name, key != null ? null : string.Empty, 22, align, aMin, aMax, ink, ThemeRoleId.Alert, key);
             t.raycastTarget = false;
             if (_kit != null)
-                SceneUiKit.SkinText(t, _kit, kind, (aMax.y - aMin.y) * CitationSlipSize.y, ink);
+                SceneUiKit.SkinText(t, _kit, kind, (aMax.y - aMin.y) * CitationSlipSize.y, ink, floor);
             return t;
         }
 
@@ -83,7 +85,7 @@ public static partial class OfficeSceneUIBuilder
         }
         Transform rule = Panel(slip, "Rule", new Vector2(0.08f, 0.585f), new Vector2(0.92f, 0.585f), Vector2.zero, new Vector2(0f, 2f), red, ThemeRoleId.Alert);
         rule.GetComponent<Image>().raycastTarget = false;
-        detail = Line("Detail", null, KitText.Body, TextAlignmentOptions.TopLeft, new Vector2(0.08f, 0.35f), new Vector2(0.92f, 0.565f), ink);
+        detail = Line("Detail", null, KitText.Body, TextAlignmentOptions.TopLeft, new Vector2(0.08f, 0.35f), new Vector2(0.92f, 0.565f), ink, CitationDetailFloor);
         consequence = Line("Consequence", null, KitText.Ribbon, TextAlignmentOptions.MidlineLeft, new Vector2(0.08f, 0.22f), new Vector2(0.92f, 0.335f), red);
 
         Transform stamp = Panel(slip, "Cited", new Vector2(0.66f, 0.13f), new Vector2(0.66f, 0.13f), Vector2.zero, CitedStampSize, Color.white, ThemeRoleId.Alert);

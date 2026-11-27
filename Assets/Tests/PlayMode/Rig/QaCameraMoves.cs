@@ -109,6 +109,14 @@ public static class QaCameraMoves
         return report;
     }
 
+    /// <summary>
+    /// True when a move of another cause than <see cref="CameraMoveCause.Impulse"/> (a view blend, the drop tilt) is
+    /// open at <paramref name="time"/>: a capped impulse is then measured from the pose after that move, because the
+    /// blend's own shift is not the impulse's (person_wrong: a 395 px view blend counted as an Impulse).
+    /// </summary>
+    public static bool UnderOtherMove(IReadOnlyList<QaCameraTag> tags, float time) =>
+        tags.Any(t => t.Cause != CameraMoveCause.Impulse && Covers(t, time));
+
     /// <summary>True when <paramref name="tag"/>'s window (plus the grace) holds <paramref name="time"/>.</summary>
     public static bool Covers(QaCameraTag tag, float time) => time >= tag.Start - 1e-4f && time <= tag.End + GraceSeconds;
 

@@ -542,11 +542,11 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: finding.note.OtherPlace
-    text: "These two things do not relate."
+    text: These two things do not relate.
     gloss: 0
     tier: 1
   - key: finding.note.OtherPerson
-    text: "These two things do not relate."
+    text: These two things do not relate.
     gloss: 0
     tier: 1
   - key: finding.note.TwoTruths
@@ -558,7 +558,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: finding.note.RuleByComparison
-    text: "These two things do not relate."
+    text: These two things do not relate.
     gloss: 0
     tier: 1
   - key: finding.note.RuleNotForTraveller
@@ -1493,59 +1493,59 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: lens.home
-    text: "Home"
+    text: Home
     gloss: 0
     tier: 1
   - key: lens.findings.none
-    text: "No findings"
+    text: No findings
     gloss: 0
     tier: 1
   - key: lens.findings.one
-    text: "1 finding"
+    text: 1 finding
     gloss: 0
     tier: 1
   - key: lens.findings.many
-    text: "{0} findings"
+    text: '{0} findings'
     gloss: 0
     tier: 1
   - key: lens.inspect
-    text: "Inspect"
+    text: Inspect
     gloss: 0
     tier: 1
   - key: lens.inspect.key
-    text: "Space"
+    text: Space
     gloss: 0
     tier: 1
   - key: lens.tag.here
-    text: "The next paper opens here"
+    text: The next paper opens here
     gloss: 0
     tier: 1
   - key: lens.tag.other
-    text: "Select this side"
+    text: Select this side
     gloss: 0
     tier: 1
   - key: lens.empty
-    text: "Drop a paper here, or click a paper in the dock."
+    text: Drop a paper here, or click a paper in the dock.
     gloss: 0
     tier: 1
   - key: lens.pick.second
-    text: "Pick a second thing."
+    text: Pick a second thing.
     gloss: 0
     tier: 1
   - key: lens.answer.match
-    text: "Matching data"
+    text: Matching data
     gloss: 0
     tier: 1
   - key: lens.answer.differ
-    text: "Discrepancy"
+    text: Discrepancy
     gloss: 0
     tier: 1
   - key: lens.answer.none
-    text: "No relation"
+    text: No relation
     gloss: 0
     tier: 1
   - key: lens.inspect.hint
-    text: "Press Space to inspect."
+    text: Press Space to inspect.
     gloss: 0
     tier: 1
   - key: keys.pick
@@ -1593,7 +1593,8 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: keys.desk.stamps
-    text: 'Switch between the office view and the reading view (the stamp rack is in the reading view)'
+    text: Switch between the office view and the reading view (the stamp rack is
+      in the reading view)
     gloss: 0
     tier: 1
   - key: keys.desk.pc
@@ -2707,7 +2708,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: deskView.back
-    text: '▲ OFFICE VIEW'
+    text: "\u25B2 OFFICE VIEW"
     gloss: 0
     tier: 1
   - key: deskView.backHint
@@ -2723,11 +2724,11 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: stamp.hint.handBack
-    text: 'The stamped passport goes on the COUNTER.'
+    text: The stamped passport goes on the COUNTER.
     gloss: 0
     tier: 1
   - key: stamp.hint.place
-    text: 'Let go over the passport to stamp it.'
+    text: Let go over the passport to stamp it.
     gloss: 0
     tier: 1
   - key: stamp.refused.notPassport
@@ -2783,11 +2784,11 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: controls.deskTab
-    text: DESK
+    text: OFFICE VIEW
     gloss: 0
     tier: 1
   - key: controls.stampsTab
-    text: 'READING VIEW'
+    text: READING VIEW
     gloss: 0
     tier: 1
   - key: stamp.zone.handBack
@@ -2803,7 +2804,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: city.back
-    text: DESK
+    text: OFFICE VIEW
     gloss: 0
     tier: 1
   - key: desk.rulebook.title
