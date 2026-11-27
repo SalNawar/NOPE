@@ -108,6 +108,26 @@
     },
     {
       "op": "drag",
+      "name": "folder_to_edge",
+      "path": "Plain",
+      "target": "Rulebook",
+      "x2": 0.3,
+      "y2": 0.03
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "folder_shut_edge"
+    },
+    {
+      "op": "deskRoom",
+      "name": "shut_edge"
+    },
+    {
+      "op": "drag",
       "name": "folder_over_papers",
       "path": "Plain",
       "target": "Rulebook",
