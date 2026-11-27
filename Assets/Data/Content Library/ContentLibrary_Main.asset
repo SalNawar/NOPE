@@ -19667,8 +19667,8 @@ MonoBehaviour:
     basics:
     - 'Left-drag moves a paper: small on the counter, full size on the desk.'
     - '{inspect}: inspect. Click one value, then another, to compare them.'
-    - '{stamps} or the grey STAMPS tab: the stamps. Drag one onto the Passport and
-      let go: one verdict per Passport.'
+    - '{stamps} or the grey READING VIEW tab: the stamps. Drag one onto the Passport
+      and let go: one verdict per Passport.'
     - 'Once the Passport is stamped, drop a paper on the counter: the papers go back
       and the case is decided.'
     - '{pc} or the grey PC tab: your PC (from day 2 mail, notes and settings; from
@@ -20044,8 +20044,7 @@ MonoBehaviour:
       categories: 
       form: 
       target: sign
-      text: 'Click the AVAILABLE sign to open the desk: the shift clock starts and
-        the first traveller comes.'
+      text: "Click the AVAILABLE sign. The shift clock starts and the first traveller comes."
     - id: desk
       action: 2
       categories: 
@@ -20063,15 +20062,13 @@ MonoBehaviour:
       categories: 0a000000
       form: 
       target: rulebook
-      text: 'Click the Passport''s Destination, then today''s rule in the rulebook:
-        is it open today?'
+      text: "Click the Passport's Destination. Click today's rule in the rulebook. Is it open today?"
     - id: expiry
       action: 4
       categories: 0d000000
       form: 
       target: calendar
-      text: 'Click the Passport''s Valid Until. Press {stamps} for the office view,
-        then click the date on the monitor: is it still valid?'
+      text: "Click the Passport's Valid Until. Press {stamps} for the office view. Click the calendar. Is the Passport valid?"
     - id: stamp
       action: 6
       categories: 
@@ -20084,9 +20081,8 @@ MonoBehaviour:
       categories: 
       form: 
       target: counter
-      text: Drag the stamped Passport onto the counter to hand the papers back.
-    ftueDone: That is the job. The rulebook's GUIDE tab explains every rule, and
-      new rules add new pages. F1 lists the keys.
+      text: "Now hand back the papers. Drag the stamped Passport onto the counter."
+    ftueDone: "That is the job. The rulebook's GUIDE tab explains every rule. New rules add new pages. F1 lists the keys."
   lore:
     clueChance: 0.35
     linesMin: 2

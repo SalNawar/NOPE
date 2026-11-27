@@ -84,13 +84,18 @@ public sealed class GuideDirector : MonoBehaviour
     /// <summary>The PC's grey tab ("pc").</summary>
     [SerializeField] private RectTransform pcTab;
 
-    private enum Showing { None, Step, Done, Moment, Practice }
+    /// <summary>How long the one-line check reminder stays (seconds); it never blocks input.</summary>
+    [SerializeField, Min(1f)] private float reminderSeconds = 8f;
+
+    private enum Showing { None, Step, Done, Moment, Practice, Reminder }
 
     private Camera _camera;
     private Guide _guide;
     private GuideState _state;
     private int _day;
     private bool _shift;
+    private int _cases;
+    private float _remindUntil;
     private bool _replayed;
     private Showing _showing;
     /// <summary>A target read once (GuideTargets): its name, and for a "paper:" or "field:" one its form and detail.</summary>
@@ -128,7 +133,7 @@ public sealed class GuideDirector : MonoBehaviour
     /// <summary>The intercom the office binder builds on the desk ("intercom"; SetIntercom), or null.</summary>
     private Transform _intercom;
 
-    /// <summary>What the prompt shows: "step", "done", "moment", "practice" or "" (the probe and the audit read it).</summary>
+    /// <summary>What the prompt shows: "step", "done", "moment", "practice", "reminder" or "" (the probe and the audit read it).</summary>
     public string ShowingNow => _showing == Showing.None ? string.Empty : _showing.ToString().ToLowerInvariant();
 
     /// <summary>True while today's guide plate shows (P0-A seam; owner CONTENT, consumed by FEEDBACK: callouts yield to the guide).</summary>
@@ -208,6 +213,7 @@ public sealed class GuideDirector : MonoBehaviour
         _state = state ?? new GuideState();
         _guide = library != null ? library.Guide : null;
         _shift = true;
+        _cases = 0;
         _case = null;
         _practice = null;
         if (_guide == null)
@@ -246,6 +252,7 @@ public sealed class GuideDirector : MonoBehaviour
     {
         _case = inst;
         _stamped = false;
+        _cases++;
         if (_guide == null)
             return;
         if (_showing == Showing.Moment || _showing == Showing.Done)
@@ -253,13 +260,18 @@ public sealed class GuideDirector : MonoBehaviour
         Record(new GuideEvent(GuideAction.Call));
         if (!Guide.FtueOpen(_state))
             ShowPractice();
+        if (_showing == Showing.None && Guide.RemindsOnCase(_day, _cases, _state))
+        {
+            _remindUntil = Time.unscaledTime + reminderSeconds;
+            Show(Showing.Reminder, UiText.Get("guide.remind"), UiText.Get("guide.remindLine"), false, (null, null));
+        }
     }
 
     /// <summary>The traveller is decided (the papers handed back; GameManager): the FTUE's hand-back is done; a practice not done waits for the next traveller who carries it.</summary>
     public void CaseDecided()
     {
         Record(new GuideEvent(GuideAction.HandBack));
-        if (_showing == Showing.Practice)
+        if (_showing == Showing.Practice || _showing == Showing.Reminder)
             Hide();
         _case = null;
     }
@@ -417,7 +429,7 @@ public sealed class GuideDirector : MonoBehaviour
         _showing = what;
         SetTarget(target);
         if (prompt != null)
-            prompt.Show(header, line, skip);
+            prompt.Show(header, line, skip, what != Showing.Reminder);
         Changed?.Invoke();
     }
 
@@ -443,6 +455,8 @@ public sealed class GuideDirector : MonoBehaviour
     /// <summary>Places the arrow at the target this frame; on the PC only a prompt pointing at the PC shows; while the player looks at the city the arrow hides.</summary>
     private void LateUpdate()
     {
+        if (_showing == Showing.Reminder && Time.unscaledTime >= _remindUntil)
+            Hide();
         if (prompt == null || _showing == Showing.None)
         {
             ShowRim(null);
@@ -459,7 +473,7 @@ public sealed class GuideDirector : MonoBehaviour
             return;
         }
         if (!prompt.IsShown)
-            prompt.Show(prompt.Header, prompt.Line, _showing == Showing.Step);
+            prompt.Show(prompt.Header, prompt.Line, _showing == Showing.Step, _showing != Showing.Reminder);
         Target target = inspect != null && inspect.ValueHeld ? _against : _pick;
         DeskDocument onCounter = CounterPaper(target);
         ShowRim(onCounter);

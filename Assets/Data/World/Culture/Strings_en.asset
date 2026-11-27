@@ -1593,8 +1593,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: keys.desk.stamps
-    text: 'The stamp rack (beside the counter): drag a stamp onto the passport and
-      let go'
+    text: 'Switch between the office view and the reading view (the stamp rack is in the reading view)'
     gloss: 0
     tier: 1
   - key: keys.desk.pc
@@ -2154,7 +2153,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: compare.pickAnother
-    text: '{0}:  {1}    vs    (pick another value to compare)'
+    text: '{0}:  {1}    vs    (pick another value)'
     gloss: 0
     tier: 1
   - key: compare.travellerLabel
@@ -2708,7 +2707,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: deskView.back
-    text: "\u25B2 Back"
+    text: '▲ OFFICE VIEW'
     gloss: 0
     tier: 1
   - key: deskView.backHint
@@ -2724,11 +2723,11 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: stamp.hint.handBack
-    text: Drag the stamped passport onto the COUNTER to hand the papers back.
+    text: 'The stamped passport goes on the COUNTER.'
     gloss: 0
     tier: 1
   - key: stamp.hint.place
-    text: Drag a stamp onto the passport and let go.
+    text: 'Let go over the passport to stamp it.'
     gloss: 0
     tier: 1
   - key: stamp.refused.notPassport
@@ -2788,7 +2787,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: controls.stampsTab
-    text: STAMPS
+    text: 'READING VIEW'
     gloss: 0
     tier: 1
   - key: stamp.zone.handBack
@@ -2910,6 +2909,14 @@ MonoBehaviour:
     text: Got it
     gloss: 0
     tier: 1
+  - key: guide.remind
+    text: REMINDER
+    gloss: 0
+    tier: 0
+  - key: guide.remindLine
+    text: Check destination, date and photo.
+    gloss: 0
+    tier: 0
   - key: settings.replayTutorial
     text: Replay the desk tutorial
     gloss: 0
@@ -4323,6 +4330,10 @@ MonoBehaviour:
     tier: 0
   - key: doc.clerk_s_rulebook_desk_3
     text: "Clerk's Rulebook \xB7 Desk 3"
+    gloss: 0
+    tier: 1
+  - key: doc.rulebook
+    text: Rulebook
     gloss: 0
     tier: 1
   - key: doc.citizen_travel_passport

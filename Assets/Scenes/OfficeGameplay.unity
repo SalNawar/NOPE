@@ -10410,7 +10410,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "CLERK'S RULEBOOK \xB7 DESK 3"
+  m_text: RULEBOOK
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c490a7d6804c814438423899b9b22d60, type: 2}
   m_sharedMaterial: {fileID: 3503716545113435567, guid: c490a7d6804c814438423899b9b22d60, type: 2}
@@ -267008,7 +267008,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "CLERK'S RULEBOOK \xB7 DESK 3"
+  m_text: RULEBOOK
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c490a7d6804c814438423899b9b22d60, type: 2}
   m_sharedMaterial: {fileID: 3503716545113435567, guid: c490a7d6804c814438423899b9b22d60, type: 2}

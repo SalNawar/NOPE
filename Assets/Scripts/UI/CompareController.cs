@@ -80,8 +80,17 @@ public sealed class CompareController : MonoBehaviour
     /// <summary>True while both sides are picked (the workbench lets go of them once every listener has read them).</summary>
     public bool Paired => _pair.IsPaired;
 
+    /// <summary>The readout's smallest size (canvas px; the strip's line shrinks to this to stay on one line).</summary>
+    private const float ReadoutLeast = 22f;
+
     private void Awake()
     {
+        if (officeText != null)
+        {
+            // One line at any pair (the held line wrapped to two and was cut): it shrinks to fit the strip's width instead.
+            officeText.textWrappingMode = TextWrappingModes.NoWrap;
+            officeText.fontSizeMin = ReadoutLeast;
+        }
         if (officeBar != null)
             officeBar.SetActive(false);
         Draw();

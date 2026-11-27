@@ -26,10 +26,10 @@ public static class ChromeLayout
     public const float StampTabX = 0.66f, StampTabWidth = 236f, StampTabTall = 64f;
 
     /// <summary>The guide's plate as the builder lays it: its width and height, and its margin from the top-left corner.</summary>
-    public const float GuidePlateWidth = 640f, GuidePlateTall = 124f, GuidePlateMargin = 16f;
+    public const float GuidePlateWidth = 720f, GuidePlateTall = 168f, GuidePlateMargin = 16f;
 
     /// <summary>The guide's quiet plate under the painted desk: its scale and its margin from the top-left corner (clear of the STAMPS tab on the top edge and the CITY tab on the left edge).</summary>
-    public const float QuietPlateScale = 0.8f, QuietMargin = 16f;
+    public const float QuietPlateScale = 1f, QuietMargin = 16f;
 
     /// <summary>A rectangle in canvas units from the top-left corner (x right, y down).</summary>
     public readonly struct Box
