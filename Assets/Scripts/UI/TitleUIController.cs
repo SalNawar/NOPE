@@ -504,4 +504,28 @@ public sealed class TitleUIController : MonoBehaviour
         }
         return sb.ToString();
     }
+
+    /// <summary>
+    /// Keeps the ending and world pages' size on a wide screen: the canvas scales by width, so at 2560x1080 the 800 px world page grew to
+    /// the full screen height and the ending page showed beside the evening edition (sweep 1 line 18). On a screen wider than the
+    /// reference the pages scale by height instead (the size they have at 1920x1080); others keep their size. Run every frame, as the
+    /// window can change size while a page shows.
+    /// </summary>
+    private void LateUpdate()
+    {
+        KeepSize(endingPanel);
+        KeepSize(worldPanel);
+    }
+
+    /// <summary>Scales <paramref name="page"/> (when shown) to the height-based size of the reference, never above 1.</summary>
+    private static void KeepSize(GameObject page)
+    {
+        if (page == null || !page.activeSelf)
+            return;
+        Canvas canvas = page.GetComponentInParent<Canvas>();
+        CanvasScaler scaler = canvas != null ? canvas.GetComponent<CanvasScaler>() : null;
+        if (scaler == null || canvas.scaleFactor <= 0f)
+            return;
+        page.transform.localScale = Vector3.one * Mathf.Min(1f, Screen.height / scaler.referenceResolution.y / canvas.scaleFactor);
+    }
 }

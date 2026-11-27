@@ -383,6 +383,25 @@
     },
     {
       "op": "res",
+      "w": 2560,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "welfare_edition"
+    },
+    {
+      "op": "qaTexts",
+      "name": "welfare_edition_A3",
+      "n": 1,
+      "text": "ending"
+    },
+    {
+      "op": "res",
       "w": 1920,
       "h": 1080
     },
@@ -567,6 +586,25 @@
     {
       "op": "qaTexts",
       "name": "bankrupt_edition_A4",
+      "n": 1,
+      "text": "ending"
+    },
+    {
+      "op": "res",
+      "w": 2560,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "bankrupt_edition"
+    },
+    {
+      "op": "qaTexts",
+      "name": "bankrupt_edition_A3",
       "n": 1,
       "text": "ending"
     },
@@ -794,6 +832,25 @@
     {
       "op": "qaTexts",
       "name": "world_edition_A4",
+      "n": 1,
+      "text": "ending"
+    },
+    {
+      "op": "res",
+      "w": 2560,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "world_edition"
+    },
+    {
+      "op": "qaTexts",
+      "name": "world_edition_A3",
       "n": 1,
       "text": "ending"
     },

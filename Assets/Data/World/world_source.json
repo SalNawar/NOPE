@@ -28284,6 +28284,24 @@
         "tier": "Flavour"
       },
       {
+        "key": "ending.run.desk",
+        "text": "<b>The desk.</b> The last day at the desk was day {0}.",
+        "gloss": "None",
+        "tier": "Full"
+      },
+      {
+        "key": "ending.run.cases",
+        "text": "<b>The cases.</b> Cases decided: {0}. Citations written: {1}. Travellers detained: {2}.",
+        "gloss": "None",
+        "tier": "Full"
+      },
+      {
+        "key": "ending.run.wallet",
+        "text": "<b>The wallet.</b> The wallet held {0} {1} at the end.",
+        "gloss": "None",
+        "tier": "Full"
+      },
+      {
         "key": "settings.language",
         "text": "Language",
         "gloss": "None",

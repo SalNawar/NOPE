@@ -38,12 +38,15 @@ public static class EveningEdition
     /// and the pet's fate (<see cref="PetFate"/>).
     /// </summary>
     public static EveningEditionPage Compose(string masthead, string edition, string headline, string fallbackHeadline, string body, string closingCard,
-                                             PetState pet, PetContent words, int needMax, IReadOnlyList<OutcomeLine> outcomes = null)
+                                             PetState pet, PetContent words, int needMax, IReadOnlyList<OutcomeLine> outcomes = null, IReadOnlyList<string> runItems = null)
     {
         string story = (body ?? string.Empty).Trim();
-        string world = string.Join("\n\n", WorldItems(outcomes));
+        var items = new List<string>(runItems ?? System.Array.Empty<string>());
+        items.AddRange(WorldItems(outcomes, runItems == null)); // an early ending has the run items too, so the world items stay short: no reports
+        string gap = runItems != null ? "\n" : "\n\n"; // an early page lists its items on single lines (the view spaces them), so its type can be larger
+        string world = string.Join(gap, items);
         if (world.Length > 0)
-            story = story.Length > 0 ? story + "\n\n" + world : world;
+            story = story.Length > 0 ? story + gap + world : world;
         string card = (closingCard ?? string.Empty).Trim();
         if (card.Length > 0)
             story = story.Length > 0 ? story + "\n\n" + card : card;
@@ -65,18 +68,34 @@ public static class EveningEdition
     /// was empty (final_1111 E2E_VERDICT; Saleh: no judgement, the world the
     /// choices shaped).
     /// </summary>
-    public static List<string> WorldItems(IReadOnlyList<OutcomeLine> outcomes)
+    public static List<string> WorldItems(IReadOnlyList<OutcomeLine> outcomes, bool reports = true)
     {
         var items = new List<string>();
         foreach (OutcomeLine line in outcomes ?? System.Array.Empty<OutcomeLine>())
         {
             if (string.IsNullOrWhiteSpace(line.Answer))
                 continue;
-            string report = string.IsNullOrWhiteSpace(line.Report) ? string.Empty : " " + line.Report.Trim();
+            string report = !reports || string.IsNullOrWhiteSpace(line.Report) ? string.Empty : " " + line.Report.Trim();
             items.Add("<b>" + (line.Question ?? string.Empty).Trim() + "</b> " + line.Answer.Trim() + "." + report);
         }
         return items;
     }
+
+    /// <summary>
+    /// The items a run that ended early (fired, bankrupt, welfare) tells from its own record: the day reached, the cases decided with
+    /// the citations and detentions, the wallet. Facts only, no ranking (Saleh: no judgement). <paramref name="format"/> is the string
+    /// table's lookup (key, arguments); the keys are <see cref="DeskKey"/>, <see cref="CasesKey"/> and <see cref="WalletKey"/>.
+    /// </summary>
+    public static List<string> RunItems(int day, int cases, int citations, int detained, int money, string currency,
+                                        System.Func<string, object[], string> format) => new List<string>
+    {
+        format(DeskKey, new object[] { day }),
+        format(CasesKey, new object[] { cases, citations, detained }),
+        format(WalletKey, new object[] { money, currency })
+    };
+
+    /// <summary>The string keys of <see cref="RunItems"/> (ui strings, world_source.json).</summary>
+    public const string DeskKey = "ending.run.desk", CasesKey = "ending.run.cases", WalletKey = "ending.run.wallet";
 
     /// <summary>
     /// The pet's fate in Home's words: "" without an adopted pet or words, and
