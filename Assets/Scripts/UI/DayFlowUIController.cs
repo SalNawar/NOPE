@@ -173,10 +173,24 @@ public sealed class DayFlowUIController : MonoBehaviour
     /// </summary>
     private void FitPaperToScreen()
     {
+        if (briefingPanel == null)
+            return;
         Canvas root = briefingPanel.GetComponentInParent<Canvas>(true);
         float scale = root != null ? root.rootCanvas.scaleFactor : 1f;
         float fit = scale > 0f ? Mathf.Max(1f, PaperScreenShare / scale) : 1f;
+        if (Mathf.Approximately(fit, _paperFit) && briefingPanel.activeSelf)
+            return; // unchanged: leave the drop-in's own scale alone
+        _paperFit = fit;
         briefingPanel.transform.localScale = new Vector3(fit, fit, 1f);
+    }
+
+    private float _paperFit;
+
+    /// <summary>Re-fits the open paper when the screen's size changes (a resized window).</summary>
+    private void Update()
+    {
+        if (briefingPanel != null && briefingPanel.activeSelf)
+            FitPaperToScreen();
     }
 
     /// <summary>The share of its 1080p size that the morning paper keeps on a small screen.</summary>
