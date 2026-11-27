@@ -40,7 +40,7 @@ public static partial class OfficeSceneUIBuilder
     private const float LensPlateBottom = LensDockBottom - 8f;
 
     /// <summary>The answer plate's headline band: its height (the line gets the rest).</summary>
-    private const float LensHeadlineBand = 34f;
+    private const float LensHeadlineBand = 38f;
 
     /// <summary>The findings list under the chip: its size.</summary>
     private static readonly Vector2 LensFindingsSize = new Vector2(420f, 480f);
@@ -52,7 +52,7 @@ public static partial class OfficeSceneUIBuilder
     private const float LensHomeWidth = 150f, LensInspectWidth = 230f, LensChipWidth = 210f, LensClockWidth = 120f, LensKeyGap = 14f, LensKeyHeight = 56f;
 
     /// <summary>Text sizes: the traveller line (bold), the answer headline (bold), the answer line, the hold line, the dock label (it shrinks to the least), the tag strip, the empty state, the key words.</summary>
-    private const int LensTravellerText = 30, LensHeadlineText = 26, LensLineText = 22, LensHoldText = 24, LensDockText = 19, LensDockTextMin = 15, LensTagText = 23,
+    private const int LensTravellerText = 30, LensHeadlineText = 26, LensLineText = 24, LensHoldText = 24, LensDockText = 19, LensDockTextMin = 15, LensTagText = 24,
                       LensEmptyText = 30, LensKeyText = 24;
 
     /// <summary>A dock item's size: the least width, the wish, the height; its icon (a page with a band on top).</summary>
@@ -206,7 +206,7 @@ public static partial class OfficeSceneUIBuilder
         {
             TMP_Text headline = WbText(plate, "Headline", headlineKey, null, LensHeadlineText, role, TextAlignmentOptions.Center, FontStyles.Bold);
             headline.color = ink;
-            PlaceRect(headline.transform, new Vector2(0f, 1f), Vector2.one, new Vector2(PcSize.L, -LensHeadlineBand), new Vector2(-PcSize.L, -4f));
+            PlaceRect(headline.transform, new Vector2(0f, 1f), Vector2.one, new Vector2(PcSize.L, -LensHeadlineBand), new Vector2(-PcSize.L, -2f)); // the band is taller than a 26 unit line, or the headline is cut
         }
         TMP_Text line = WbText(plate, "Text", null, string.Empty, headlineKey != null ? LensLineText : LensHoldText, role, TextAlignmentOptions.Center, FontStyles.Normal, true);
         line.overflowMode = TextOverflowModes.Overflow; // the whole sentence shows, on up to two lines
