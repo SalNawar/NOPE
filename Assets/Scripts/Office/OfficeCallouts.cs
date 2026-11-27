@@ -28,8 +28,13 @@ public sealed class OfficeCallouts : MonoBehaviour
 
     private float _shown = 1f;
 
-    /// <summary>True while the office view shows (neither the reading view nor the city).</summary>
-    private bool OfficeShows => (deskView == null || !deskView.IsOn) && (cityView == null || !cityView.IsOn);
+    private OfficeViewController _view;
+
+    private void Awake() => TryGetComponent(out _view);
+
+    /// <summary>True while the office view shows (neither the reading view nor the city) and neither the PC nor a citation slip covers the hall (Saleh's sweep 1, lines 7 and 9: the bubble lay on the slip and on the PC glass).</summary>
+    private bool OfficeShows => (deskView == null || !deskView.IsOn) && (cityView == null || !cityView.IsOn)
+        && !OfficeUIController.CitationShowing && (_view == null || _view.Current != OfficeView.MonitorFocus);
 
     private void Update()
     {

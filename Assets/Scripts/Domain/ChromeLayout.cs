@@ -76,6 +76,22 @@ public static class ChromeLayout
     public static Box QuietPlate() =>
         new Box(QuietMargin, QuietMargin, QuietMargin + GuidePlateWidth * QuietPlateScale, QuietMargin + GuidePlateTall * QuietPlateScale);
 
+    /// <summary>The gap the verdict ribbon keeps from the guide's plate and the STAMPS tab (canvas units).</summary>
+    public const float VerdictGap = 8f;
+
+    /// <summary>
+    /// The verdict ribbon's box on a canvas <paramref name="canvasWidth"/> wide: <paramref name="width"/> wide at most, <paramref name="tall"/> high, from
+    /// <paramref name="top"/>, centred on the canvas where it fits, else narrowed and moved to lie between the guide's quiet plate and the STAMPS tab
+    /// (Saleh's sweep 1, line 1 and 8: the ribbon hid the word READING on the STAMPS tab).
+    /// </summary>
+    public static Box VerdictStrip(float canvasWidth, float width, float tall, float top)
+    {
+        float left = QuietPlate().Right + VerdictGap, right = StampTab(canvasWidth).Left - VerdictGap;
+        float w = Math.Min(width, Math.Max(0f, right - left));
+        float centre = Math.Max(left + w / 2f, Math.Min(right - w / 2f, canvasWidth / 2f));
+        return new Box(centre - w / 2f, top, centre + w / 2f, top + tall);
+    }
+
     /// <summary>A tab on the left edge: its centre at <paramref name="share"/> of the height from the bottom, <paramref name="inset"/> from the edge.</summary>
     private static Box LeftEdge(float share, float inset, float width, float tall, float canvasHeight)
     {

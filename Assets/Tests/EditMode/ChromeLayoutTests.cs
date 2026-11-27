@@ -55,4 +55,23 @@ public class ChromeLayoutTests
         var topRight = new ChromeLayout.Box(1920f - ChromeLayout.QuietMargin - w, ChromeLayout.QuietMargin, 1920f - ChromeLayout.QuietMargin, ChromeLayout.QuietMargin + h);
         Assert.IsTrue(topRight.Overlaps(ChromeLayout.StampTab(1920f)));
     }
+
+    [TestCase(1920f)]
+    [TestCase(2560f)]
+    [TestCase(3440f)]
+    public void TheVerdictRibbon_CoversNeitherTheGuidePlateNorTheStampsTab(float canvasWidth)
+    {
+        ChromeLayout.Box ribbon = ChromeLayout.VerdictStrip(canvasWidth, 820f, 72f, 16f);
+        Assert.IsFalse(ribbon.Overlaps(ChromeLayout.QuietPlate()), $"the ribbon {ribbon} over the guide plate");
+        Assert.IsFalse(ribbon.Overlaps(ChromeLayout.StampTab(canvasWidth)), $"the ribbon {ribbon} over the STAMPS tab");
+        Assert.Greater(ribbon.Right - ribbon.Left, 400f, "the ribbon keeps room for its line");
+    }
+
+    [Test]
+    public void TheVerdictRibbon_KeepsItsFullWidthAndCentreOnAWideCanvas()
+    {
+        ChromeLayout.Box ribbon = ChromeLayout.VerdictStrip(3440f, 820f, 72f, 16f);
+        Assert.AreEqual(820f, ribbon.Right - ribbon.Left, 0.01f);
+        Assert.AreEqual(1720f, (ribbon.Left + ribbon.Right) / 2f, 0.01f);
+    }
 }

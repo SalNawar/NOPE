@@ -311,6 +311,10 @@
       "op": "startShift"
     },
     {
+      "op": "still",
+      "name": "d9_before_sign"
+    },
+    {
       "op": "sign"
     },
     {

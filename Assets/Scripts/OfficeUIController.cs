@@ -57,6 +57,11 @@ public sealed partial class OfficeUIController : MonoBehaviour
     /// <summary>Pending continue callback while a citation slip is open.</summary>
     private Action _onCitationDismissed;
 
+    /// <summary>True while a citation slip waits for ACKNOWLEDGE: the traveller's bubble and the guide's plate stay away from it (OfficeCallouts, GuideDirector).</summary>
+    public static bool CitationShowing { get; private set; }
+
+    private void OnDisable() => CitationShowing = false;
+
     /// <summary>
     /// Updates the result label (call from GameManager after validation), on the notice ribbon.
     /// </summary>
@@ -76,9 +81,25 @@ public sealed partial class OfficeUIController : MonoBehaviour
         }
         if (resultBackdrop == null)
             return;
+        if (!string.IsNullOrEmpty(text))
+            KeepRibbonClear();
         resultBackdrop.SetActive(!string.IsNullOrEmpty(text));
         if (changed && !string.IsNullOrEmpty(text))
             UiAppear.Of(resultBackdrop, AppearStyle.Whip).Open(); // the verdict ribbon whips in (the game feel)
+    }
+
+    /// <summary>The ribbon's design width (the builder's VerdictStripSize), kept when the canvas has room: the ribbon never covers the guide's plate or the STAMPS tab (ChromeLayout.VerdictStrip).</summary>
+    private const float RibbonWidth = 820f;
+
+    /// <summary>Puts the ribbon's strip between the guide's plate and the STAMPS tab on the overlay canvas it hangs from (a canvas of any aspect; the strip's anchor stays top centre).</summary>
+    private void KeepRibbonClear()
+    {
+        if (!(resultBackdrop.transform is RectTransform strip) || strip.GetComponentInParent<Canvas>() is not Canvas canvas || !(canvas.rootCanvas.transform is RectTransform root))
+            return;
+        float canvasWidth = root.rect.width, tall = strip.sizeDelta.y;
+        ChromeLayout.Box box = ChromeLayout.VerdictStrip(canvasWidth, RibbonWidth, tall, -strip.anchoredPosition.y - tall / 2f);
+        strip.sizeDelta = new Vector2(box.Right - box.Left, tall);
+        strip.anchoredPosition = new Vector2((box.Left + box.Right) / 2f - canvasWidth / 2f, strip.anchoredPosition.y);
     }
 
     /// <summary>
@@ -127,6 +148,7 @@ public sealed partial class OfficeUIController : MonoBehaviour
 
         if (citationContinueButton != null)
         {
+            CitationShowing = true;
             citationContinueButton.onClick.RemoveListener(HandleCitationDismissed);
             citationContinueButton.onClick.AddListener(HandleCitationDismissed);
         }
@@ -154,6 +176,7 @@ public sealed partial class OfficeUIController : MonoBehaviour
     /// </summary>
     private void HandleCitationDismissed()
     {
+        CitationShowing = false;
         if (citationPanel != null)
             citationPanel.SetActive(false);
 
