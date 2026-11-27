@@ -481,6 +481,8 @@ public sealed class GuideDirector : MonoBehaviour
         }
         if (!prompt.IsShown)
             prompt.Show(prompt.Header, prompt.Line, _showing == Showing.Step, _showing != Showing.Reminder);
+        if (sign != null && sign.TryGetComponent(out Collider signBox))
+            prompt.KeepClear(_camera, signBox); // the plate never lies over the AVAILABLE sign's press point
         Target target = inspect != null && inspect.ValueHeld ? _against : _pick;
         DeskDocument onCounter = CounterPaper(target);
         ShowRim(onCounter);

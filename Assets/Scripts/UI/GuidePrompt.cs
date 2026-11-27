@@ -182,6 +182,33 @@ public sealed class GuidePrompt : MonoBehaviour
         arrowBob = Mathf.Min(arrowBob, QuietBob);
     }
 
+    /// <summary>
+    /// Keeps the plate off <paramref name="thing"/> (the AVAILABLE sign's click box): its top sits under the thing's footprint on the canvas when the quiet dock
+    /// would cover it (ChromeLayout.PlateTop), else at the quiet margin. Called by the guide director every frame the plate shows.
+    /// </summary>
+    public void KeepClear(Camera office, Collider thing)
+    {
+        if (plate == null || _canvasRect == null || office == null || thing == null || !thing.enabled || !thing.gameObject.activeInHierarchy)
+            return;
+        if (plate.anchorMin != new Vector2(0f, 1f) || plate.anchorMax != new Vector2(0f, 1f))
+            return; // only the quiet dock (top left) is moved
+        Bounds b = thing.bounds;
+        Rect canvas = _canvasRect.rect;
+        float left = float.MaxValue, right = float.MinValue, top = float.MaxValue, bottom = float.MinValue;
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 corner = new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z);
+            if (!OverlayProjection.TryToCanvas(_canvasRect, office, corner, true, out Vector2 local))
+                return;
+            left = Mathf.Min(left, local.x - canvas.xMin);
+            right = Mathf.Max(right, local.x - canvas.xMin);
+            top = Mathf.Min(top, canvas.yMax - local.y);
+            bottom = Mathf.Max(bottom, canvas.yMax - local.y);
+        }
+        float at = ChromeLayout.PlateTop(new ChromeLayout.Box(left, top, right, bottom), canvas.height);
+        plate.anchoredPosition = new Vector2(plate.anchoredPosition.x, -at);
+    }
+
     /// <summary>The quiet look's line size range (canvas px).</summary>
     private const float QuietLineLeast = 16f, QuietLineMost = 26f;
 
