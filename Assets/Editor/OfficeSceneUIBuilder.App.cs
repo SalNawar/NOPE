@@ -101,6 +101,7 @@ public static partial class OfficeSceneUIBuilder
         soLines.ApplyModifiedProperties();
         LensPlateParts plate = BuildAnswerPlate(body);
         LensDock dock = BuildLensDock(body);
+        body.Find("AnswerPlate").SetAsLastSibling(); // the plate lies over the dock row: it draws over the dock
 
         parts.Documents = new[] { leftViews.Documents, rightViews.Documents };
         parts.Records = new[] { leftViews.Records, rightViews.Records };
