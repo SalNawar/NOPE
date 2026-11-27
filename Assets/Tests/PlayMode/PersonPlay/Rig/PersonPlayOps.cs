@@ -404,6 +404,16 @@ public static class PersonPlayOps
                 yield return ClickOn(r, card, "the shut folder", v => ok = v);
             yield return Secs(1.5f);
         }
+        // a feature day opens the folder on its GUIDE page: a player turns to RULES by its tab
+        Clickable[] tabs = (Clickable[])QaGame.Field(rb, "tabs");
+        if (rb.Page != 0 && tabs.Length > 0 && tabs[0] != null)
+        {
+            Rep(r, $"   the folder shows page {rb.Page}: a click on the RULES tab turns to it");
+            bool turned = false;
+            yield return ClickOn(r, tabs[0].gameObject, "the RULES tab", v => turned = v);
+            yield return Secs(1f);
+            Rep(r, $"   after the click the folder shows page {rb.Page} (reached {turned})");
+        }
         yield return Still(r, name + "_folder");
 
         // the day's rule row: the one that names the destination, else the first
