@@ -14,12 +14,22 @@ using UnityEngine;
 public static class NightRules
 {
     /// <summary>Tonight's starting care: the default care for the pet's needs (PetRules.DefaultCare), or what the wallet covers (AffordableCare) when the default is more than the wallet.</summary>
-    public static PetCare StartingCare(WorldState world, ContentLibrarySO lib)
+    public static PetCare StartingCare(WorldState world, ContentLibrarySO lib) => CareFor(world, lib, world.money);
+
+    /// <summary>The default care for the pet's needs, or what <paramref name="wallet"/> covers when the default is more (StartingCare on a wallet).</summary>
+    private static PetCare CareFor(WorldState world, ContentLibrarySO lib, int wallet)
     {
         PetCare care = PetRules.DefaultCare(Pet(world).Needs);
-        if (HomeEconomy.BillsTotal(world, lib, care) > Mathf.Max(0, world.money))
-            care = AffordableCare(world, lib);
+        if (HomeEconomy.BillsTotal(world, lib, care) > Mathf.Max(0, wallet))
+            care = PetPolicy.Care(Pet(world).Needs, wallet, bill => HomeEconomy.BillPrice(world, lib, bill), int.MaxValue, false);
         return care;
+    }
+
+    /// <summary>What Home will charge tonight, for the shift ledger: the fixed bill (no break-in, it is never foretold) plus the starting care's bills on the wallet the fixed bill leaves (the same care Home opens with), so the ledger and Home agree.</summary>
+    public static int ForecastBills(WorldState world, ContentLibrarySO lib, GameConfigSO config)
+    {
+        int fixedBill = HomeEconomy.DailyExpenses(world, lib, config, 0).total;
+        return fixedBill + HomeEconomy.BillsTotal(world, lib, CareFor(world, lib, world.money - fixedBill));
     }
 
     /// <summary>What the wallet covers, in the careful carer's order (PetPolicy: food, the heating, medicine when unwell, the electricity; never the TV): the starting choice when the default is more than the wallet, so Pay is never offered beyond it.</summary>

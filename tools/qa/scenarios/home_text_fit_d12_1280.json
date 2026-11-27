@@ -52,6 +52,15 @@
     },
     {
       "op": "cheat",
+      "name": "AddMoney",
+      "n": -325
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "cheat",
       "name": "EndShift"
     },
     {
@@ -74,6 +83,10 @@
       "f": 0
     },
     {
+      "op": "ledgerRecord",
+      "target": "DayFlowUIController.resultsBodyText"
+    },
+    {
       "op": "button",
       "target": "DayFlowUIController.goHomeButton"
     },
@@ -81,15 +94,6 @@
       "op": "waitScene",
       "name": "HomeScene",
       "f": 120
-    },
-    {
-      "op": "cheat",
-      "name": "AddMoney",
-      "n": -325
-    },
-    {
-      "op": "wait",
-      "f": 1
     },
     {
       "op": "qaHome",

@@ -50,6 +50,10 @@
       "f": 11
     },
     {
+      "op": "ledgerRecord",
+      "target": "DayFlowUIController.resultsBodyText"
+    },
+    {
       "op": "button",
       "target": "DayFlowUIController.goHomeButton"
     },

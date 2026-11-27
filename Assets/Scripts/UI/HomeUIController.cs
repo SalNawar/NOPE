@@ -330,7 +330,7 @@ public sealed class HomeUIController : MonoBehaviour
     private void ShowWallet(int money)
     {
         if (moneyText != null)
-            moneyText.text = $"{money} {UiText.Currency(UiText.WalletForm.Short)}";
+            moneyText.text = UiText.Amount(money);
     }
 
     // =========================================================
@@ -727,7 +727,6 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>A card's state line: "Installed", its price (and in the detail card, <paramref name="upkeep"/>, its upkeep a night), its price and "too dear", or "Needs ..." with the names of the prerequisites not owned yet.</summary>
     private string StateLine(UpgradeSO upgrade, OrderState state, Dictionary<string, UpgradeSO> byId, bool upkeep = true)
     {
-        string cr = UiText.Currency(UiText.WalletForm.Short);
         switch (state)
         {
             case OrderState.Owned:
@@ -735,10 +734,10 @@ public sealed class HomeUIController : MonoBehaviour
             case OrderState.Locked:
                 return "Needs " + string.Join(", ", UpgradeTree.Missing(upgrade.Node, _houseWorld.HasUpgrade).ConvertAll(need => byId.TryGetValue(need, out UpgradeSO u) ? u.displayName : need));
             case OrderState.TooDear:
-                return $"{OrderBook.Price(_houseWorld, _houseLib, upgrade)} {cr} · too dear";
+                return UiText.Amount(OrderBook.Price(_houseWorld, _houseLib, upgrade)) + " · too dear";
             default:
                 float nightly = upkeep ? Sum(upgrade, EffectOpType.Upkeep) : 0f;
-                return $"{OrderBook.Price(_houseWorld, _houseLib, upgrade)} {cr}" + (nightly > 0f ? $" + {nightly:0.##} a night" : string.Empty);
+                return UiText.Amount(OrderBook.Price(_houseWorld, _houseLib, upgrade)) + (nightly > 0f ? " + " + UiText.Amount(nightly.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)) + " a night" : string.Empty);
         }
     }
 
@@ -839,7 +838,7 @@ public sealed class HomeUIController : MonoBehaviour
                     foreach (EffectOp op in upgrade.unlockEffect.ops)
                         if (op != null)
                             ops.Add((op.type, op.floatParam));
-                houseDetailText.text = $"<size=130%><b>{upgrade.displayName}</b></size>\n{StateLine(upgrade, state, byId)}\n\n{upgrade.description}\n\n{HouseEffects.Line(ops)}";
+                houseDetailText.text = $"<size=130%><b>{upgrade.displayName}</b></size>\n{StateLine(upgrade, state, byId)}\n\n{upgrade.description}\n\n{HouseEffects.Line(ops, UiText.Currency(UiText.WalletForm.Short))}";
             }
         }
 
@@ -851,7 +850,10 @@ public sealed class HomeUIController : MonoBehaviour
         }
 
         if (houseBuyButton != null)
+        {
             houseBuyButton.interactable = upgrade != null && state == OrderState.Orderable && _onBuy != null;
+            InkPlateLabel(houseBuyButton);
+        }
     }
 
     /// <summary>Buy clicked: hands the selected upgrade to the purchase callback (HomeManager re-shows the House after it).</summary>
@@ -936,7 +938,7 @@ public sealed class HomeUIController : MonoBehaviour
         int spinCost = config != null ? config.slotSpinCost : 0;
         slotPanel.SetActive(true);
         slotMachine.Show(world, spinCost, outcomeIds,
-                         $"Spin for {spinCost} {UiText.Currency(UiText.WalletForm.Inline)}. Try your luck for tomorrow's shift.",
+                         $"Spin for {spinCost}{CultureChoice.NoBreakSpace}{UiText.Currency(UiText.WalletForm.Inline)}. Try your luck for tomorrow's shift.",
                          onSpin, ShowWallet);
     }
 
@@ -1063,6 +1065,17 @@ public sealed class HomeUIController : MonoBehaviour
 
     /// <summary>The kit's sprite called <paramref name="name"/>, or null without the kit or the sprite.</summary>
     private Sprite Kit(string name) => kit != null ? kit.Get(name) : null;
+
+    /// <summary>The ink of a label on a disabled plate: near black on the locked plate's grey (the cream ink of a live plate gave 2.1 to 1; this gives 5 to 1 or more, and the plate still reads as locked).</summary>
+    private static readonly Color DisabledPlateInk = new Color(0.07f, 0.06f, 0.055f, 1f);
+
+    /// <summary>Sets <paramref name="button"/>'s label to the live plate's ink while the button takes clicks, else the disabled ink.</summary>
+    private void InkPlateLabel(Button button)
+    {
+        TMP_Text label = button != null ? button.GetComponentInChildren<TMP_Text>(true) : null;
+        if (label != null)
+            label.color = button.interactable ? LabelInk(kit != null) : DisabledPlateInk;
+    }
 
     /// <summary>A label's ink on a dark kit face (bone) or a light one (ink); white / near-black without the kit.</summary>
     private Color LabelInk(bool dark) => kit != null ? (dark ? kit.inkOnDark : kit.inkOnLight) : dark ? Color.white : HouseCardInk;
@@ -1337,6 +1350,7 @@ public sealed class HomeUIController : MonoBehaviour
             button.onClick.AddListener(() => toy.OnPlay());
         Text(go.transform, "Label", toy.Button, RowButtonFontSize, LabelInk(kit != null), TextAlignmentOptions.Center, Vector2.zero,
              new Vector2(RowButtonWidth, RowButtonHeight), true);
+        InkPlateLabel(button);
         return row;
     }
 

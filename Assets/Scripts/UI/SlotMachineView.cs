@@ -143,8 +143,46 @@ public sealed class SlotMachineView : MonoBehaviour
     /// <summary>The line for a wallet that cannot pay for a spin (the LCD's, and HomeManager's refusal).</summary>
     public static string BrokeLine() => $"Not enough {UiText.Currency(UiText.WalletForm.Inline)} to spin.";
 
+    /// <summary>The smallest size (reference px) of the price plate's words and the key's: 21 draws a cap of 9.8 px at 1280x1024 (the canvas scale is 2/3); under it the labels read 8 px and 7 px.</summary>
+    private const float LabelFloor = 21f;
+
+    /// <summary>A plate's size and place as built, before <see cref="FitPlate"/> grew it for its words.</summary>
+    private struct PlateRest
+    {
+        public RectTransform rect;
+        public Vector2 size, at;
+    }
+
+    private PlateRest _pricePlate, _keyPlate;
+
+    /// <summary>Holds <paramref name="text"/> at the label floor with a margin: the plate (as built) grows to the width the words need at <see cref="LabelFloor"/> (a word at 85 percent of its box, at most <paramref name="maxWidth"/>), keeping its centre across, and goes back to the built size for short words.</summary>
+    private static void FitPlate(ref PlateRest plate, TMP_Text text, string words, float maxWidth)
+    {
+        if (text == null)
+            return;
+        text.fontSizeMin = Mathf.Max(text.fontSizeMin, LabelFloor);
+        text.fontSizeMax = Mathf.Max(text.fontSizeMax, LabelFloor);
+        if (plate.rect == null)
+        {
+            plate.rect = text.transform.parent as RectTransform;
+            if (plate.rect == null)
+                return;
+            plate.size = plate.rect.sizeDelta;
+            plate.at = plate.rect.anchoredPosition;
+        }
+        float width = Mathf.Clamp(words.Length * LabelFloor * 0.62f / 0.85f + 16f, plate.size.x, Mathf.Max(plate.size.x, maxWidth));
+        float height = Mathf.Max(plate.size.y, LabelFloor * 1.45f);
+        plate.rect.sizeDelta = new Vector2(width, height);
+        plate.rect.anchoredPosition = plate.at + new Vector2(-(width - plate.size.x) / 2f, (height - plate.size.y) / 2f);
+    }
+
     private void Awake()
     {
+        if (keyFace != null)
+        {
+            TMP_Text keyText = keyFace.transform.parent != null ? keyFace.transform.parent.GetComponentInChildren<TMP_Text>(true) : null;
+            FitPlate(ref _keyPlate, keyText, keyText != null ? keyText.text : string.Empty, float.MaxValue);
+        }
         if (lever != null)
             _leverRest = lever.anchoredPosition;
         if (marqueeFace != null)
@@ -567,7 +605,10 @@ public sealed class SlotMachineView : MonoBehaviour
         if (leverLock != null)
             leverLock.SetActive(_broke);
         if (priceText != null)
-            priceText.text = _broke ? $"Insert {CultureChoice.ShortWallet(UiText.Currency(UiText.WalletForm.Inline))}" : $"{_cost} {UiText.Currency(UiText.WalletForm.Short)}";
+        {
+            priceText.text = _broke ? $"Insert {UiText.Currency(UiText.WalletForm.Short)}" : UiText.Amount(_cost);
+            FitPlate(ref _pricePlate, priceText, priceText.text, 330f);
+        }
         if (_broke)
             _lever.Reset();
     }
@@ -579,7 +620,7 @@ public sealed class SlotMachineView : MonoBehaviour
             return;
         _shown = money;
         if (creditsText != null)
-            creditsText.text = $"{money} {UiText.Currency(UiText.WalletForm.Short)}";
+            creditsText.text = UiText.Amount(money);
         _showWallet?.Invoke(money);
     }
 

@@ -749,6 +749,8 @@ public static class FlowQaOps
             pressed.Add(which);
             slept = which == "sleepButton";
             yield return QaGame.Frames(5);
+            if (which == "expensesContinueButton")
+                runner.LedgerCompare(name); // Home has charged the night: the ledger's bills must be what it charged
         }
         runner.Assert($"home.{name}", Owner, slept && blocked.Count == 0,
             $"pressed {string.Join(" > ", pressed)}; slept {slept}; {blocked.Count} blocked",
