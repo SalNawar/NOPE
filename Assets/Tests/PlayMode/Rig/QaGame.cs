@@ -111,9 +111,23 @@ public static class QaGame
         return typeof(Object).IsAssignableFrom(type) ? Object.FindAnyObjectByType(type, FindObjectsInactive.Include) : null;
     }
 
+    /// <summary>The drag targets "chip:passport" and "chip:card": the traveller's booklet or card that carries a chip (what the reader takes on its pad or in its slot), whatever traveller the seed and the content give.</summary>
+    public const string ChipPassport = "chip:passport", ChipCard = "chip:card";
+
+    private static GameObject ChipPaper(bool card)
+    {
+        DeskHardware hardware = Find<DeskHardware>();
+        foreach (DeskDocument paper in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+            if (paper.Kind == (card ? PaperKind.Card : PaperKind.Booklet) && hardware != null && hardware.CarriesChip(paper.Index))
+                return paper.gameObject;
+        throw new InvalidOperationException($"This traveller has no {(card ? "chip card" : "passport with a chip")} on the desk.");
+    }
+
     /// <summary>A loaded GameObject by its hierarchy path ("Office/Desk"; at each step the first active child of that name, else the first: several papers share "PaperTemplate(Clone)") or, failing that, its name (active ones first, then the shallowest: a host over a part of its model named the same).</summary>
     public static GameObject GameObjectAt(string pathOrName)
     {
+        if (pathOrName == ChipPassport || pathOrName == ChipCard)
+            return ChipPaper(pathOrName == ChipCard);
         for (int i = 0; i < SceneManager.sceneCount; i++)
         {
             Scene s = SceneManager.GetSceneAt(i);
