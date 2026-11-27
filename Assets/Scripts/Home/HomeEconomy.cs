@@ -131,7 +131,7 @@ public static class HomeEconomy
     public static int BillsTotal(WorldState world, ContentLibrarySO lib, PetCare care) =>
         PetRules.Total(care, bill => BillPrice(world, lib, bill));
 
-    /// <summary>The pet's essentials tonight (food, heating and electricity): what the shift report adds to the fixed bill (lesson 5).</summary>
+    /// <summary>The pet's essentials tonight (food, heating and electricity), whatever its needs: the audit play's reference (the shift report shows NightRules.ForecastBills).</summary>
     public static int EssentialsPrice(WorldState world, ContentLibrarySO lib) =>
         BillsTotal(world, lib, new PetCare(true, true, true, false, false));
 

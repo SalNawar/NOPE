@@ -88,7 +88,7 @@ public sealed class QaRunner : MonoBehaviour
     public static readonly string[] Ops =
     {
         "title", "newrun", "waitoffice", "startshift", "sign", "waittraveller", "hour", "weather", "jumpday", "cheat", "call", "button", "click",
-        "drag", "key", "move", "wait", "waitscene", "res", "recstart", "recstop", "record", "still", "track", "probe", "gc", "selftest",
+        "drag", "key", "move", "wait", "waitscene", "res", "recstart", "recstop", "record", "still", "track", "probe", "ledgerrecord", "ledgercompare", "gc", "selftest",
         "cameracheck", "mark", "note", "quit", "waitactive", "realtime", "drop",
     };
 
@@ -397,6 +397,12 @@ public sealed class QaRunner : MonoBehaviour
             }
             case "probe":
                 Probe(string.IsNullOrEmpty(s.name) ? $"step{_steps.Count}" : s.name);
+                break;
+            case "ledgerrecord":
+                LedgerRecord(s.target);
+                break;
+            case "ledgercompare":
+                LedgerCompare(Safe(s.name));
                 break;
             case "gc":
                 yield return Gc(s);
@@ -866,6 +872,46 @@ public sealed class QaRunner : MonoBehaviour
     {
         _skip = Math.Max(0, steps);
         _skipReason = reason;
+    }
+
+    /// <summary>The shift ledger's "Bills due tonight" and "Wallet after bills" as shown, and the wallet then (LedgerRecord).</summary>
+    private int _ledgerBills = int.MinValue, _ledgerAfter, _ledgerWallet;
+
+    /// <summary>Reads the evening ledger's bills row and wallet-after row from the text at <paramref name="target"/> (a Type.member path to its body text) and the wallet now, for <see cref="LedgerCompare"/> once Home has charged the night.</summary>
+    private void LedgerRecord(string target)
+    {
+        string body = ((TMPro.TMP_Text)QaGame.Member(target)).text;
+        _ledgerBills = LedgerRow(body, UiText.Get("results.row.bills"));
+        _ledgerAfter = LedgerRow(body, UiText.Get("results.row.after"));
+        _ledgerWallet = RunManager.Instance.World.money;
+    }
+
+    /// <summary>The number that ends the line of <paramref name="body"/> that starts with <paramref name="label"/> (rich text tags dropped; the sign kept).</summary>
+    private static int LedgerRow(string body, string label)
+    {
+        foreach (string raw in body.Split('\n'))
+        {
+            string line = System.Text.RegularExpressions.Regex.Replace(raw, "<[^>]*>", string.Empty).Trim();
+            if (line.StartsWith(label, StringComparison.Ordinal))
+            {
+                System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(line, @"(-?[\d,]+)$");
+                if (m.Success)
+                    return int.Parse(m.Groups[1].Value.Replace(",", string.Empty), System.Globalization.CultureInfo.InvariantCulture);
+            }
+        }
+        return int.MinValue;
+    }
+
+    /// <summary>Asserts (when a ledger was recorded) the ledger's bills and wallet-after equal what Home charged (the wallet at the shift's end minus the wallet now, after Pay).</summary>
+    public void LedgerCompare(string name)
+    {
+        if (_ledgerBills == int.MinValue)
+            return;
+        int now = RunManager.Instance.World.money;
+        int charged = _ledgerWallet - now;
+        Assert("ledger." + name + ".bills", "home-text-2", _ledgerBills == -charged || _ledgerBills == charged, $"ledger bills {_ledgerBills}, Home charged {charged}",
+               "the evening ledger projects the bills Home then charges (NightRules.ForecastBills)");
+        Assert("ledger." + name + ".after", "home-text-2", _ledgerAfter == now, $"ledger wallet after {_ledgerAfter}, wallet after Home's bills {now}", "the ledger's wallet after the bills is the wallet Home leaves");
     }
 
     /// <summary>Records an assertion "&lt;scenario&gt;.&lt;id&gt;" for <paramref name="owner"/> (tracks' scenarios add their own through ops; code may call it during a run).</summary>

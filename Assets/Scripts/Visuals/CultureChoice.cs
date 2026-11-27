@@ -146,17 +146,38 @@ public static class CultureChoice
     public static string Wallet(string cultureId, string futureCurrency, string fallback) =>
         !string.IsNullOrWhiteSpace(cultureId) && !string.IsNullOrWhiteSpace(futureCurrency) ? futureCurrency : fallback;
 
+    /// <summary>A currency's long name for running text: the name without its bracket ("Digital yuan (e-CNY)" gives "Digital yuan"). With <see cref="ShortWallet"/> it is the only two names a currency has (D75).</summary>
+    public static string LongWallet(string currency)
+    {
+        string name = currency ?? string.Empty;
+        int bracket = name.IndexOf('(');
+        return (bracket > 0 ? name.Substring(0, bracket) : name).Trim();
+    }
+
+    /// <summary>The no-break space: a number and its unit never part across a line.</summary>
+    public const char NoBreakSpace = '\u00A0';
+
+    /// <summary>
+    /// <paramref name="text"/> with the plain space between a number and any of <paramref name="units"/> made a no-break space,
+    /// so a line never ends on the number ("Upkeep 2" / "cr a night").
+    /// </summary>
+    public static string KeepMoneyTogether(string text, params string[] units)
+    {
+        if (string.IsNullOrEmpty(text) || units == null)
+            return text;
+        foreach (string unit in units)
+            if (!string.IsNullOrEmpty(unit))
+                text = System.Text.RegularExpressions.Regex.Replace(text, @"(\d) (?=" + System.Text.RegularExpressions.Regex.Escape(unit) + ")", "$1" + NoBreakSpace);
+        return text;
+    }
+
     /// <summary>The longest wallet word the readouts and plates hold (characters).</summary>
     public const int ShortWalletMax = 14;
 
     /// <summary>A currency's short wallet word for a readout or a price plate: the name without its bracket, then without its leading words until it is at most <see cref="ShortWalletMax"/> characters ("Mesopotamian dinar token" gives "dinar token"); one long word stays whole.</summary>
     public static string ShortWallet(string currency)
     {
-        string name = currency ?? string.Empty;
-        int bracket = name.IndexOf('(');
-        if (bracket > 0)
-            name = name.Substring(0, bracket);
-        name = name.Trim();
+        string name = LongWallet(currency);
         while (name.Length > ShortWalletMax && name.IndexOf(' ') > 0)
             name = name.Substring(name.IndexOf(' ') + 1);
         return name;

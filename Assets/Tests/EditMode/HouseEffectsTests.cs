@@ -5,15 +5,15 @@ public class HouseEffectsTests
 {
     private static readonly EffectOpType[] Worded = { EffectOpType.SicknessChance, EffectOpType.Mood, EffectOpType.BreakInChance, EffectOpType.BreakInShare };
 
-    [TestCase(EffectOpType.HouseholdExpense, -4f, "Rent and utilities -4 cr a night")]
-    [TestCase(EffectOpType.HouseholdExpense, 12f, "Rent and utilities +12 cr a night")]
+    [TestCase(EffectOpType.HouseholdExpense, -4f, "Rent and utilities -4\u00A0cr a night")]
+    [TestCase(EffectOpType.HouseholdExpense, 12f, "Rent and utilities +12\u00A0cr a night")]
     [TestCase(EffectOpType.SicknessChance, -0.02f, "Slightly fewer sick nights")]
     [TestCase(EffectOpType.SicknessChance, -0.04f, "Fewer sick nights")]
     [TestCase(EffectOpType.SicknessChance, -0.05f, "Far fewer sick nights")]
     [TestCase(EffectOpType.SicknessChance, 0.03f, "More sick nights")]
-    [TestCase(EffectOpType.CareCost, -3f, "Medicine -3 cr")]
-    [TestCase(EffectOpType.Upkeep, 4f, "Upkeep 4 cr a night")]
-    [TestCase(EffectOpType.MedicalDrain, -1f, "Sick pet's extra care -1 cr a step")]
+    [TestCase(EffectOpType.CareCost, -3f, "Medicine -3\u00A0cr")]
+    [TestCase(EffectOpType.Upkeep, 4f, "Upkeep 4\u00A0cr a night")]
+    [TestCase(EffectOpType.MedicalDrain, -1f, "Sick pet's extra care -1\u00A0cr a step")]
     [TestCase(EffectOpType.Mood, 1f, "A little cheerier at home")]
     [TestCase(EffectOpType.Mood, 2f, "Cheerier at home")]
     [TestCase(EffectOpType.Mood, 3f, "Much cheerier at home")]
@@ -48,5 +48,12 @@ public class HouseEffectsTests
                 string words = HouseEffects.Describe(op, v);
                 StringAssert.DoesNotMatch("[0-9%]", words, $"{op} {v}");
             }
+    }
+
+    [Test]
+    public void Describe_NamesTheCulturesUnit_NeverTheNeutralCr()
+    {
+        Assert.AreEqual("Upkeep 2 euro-drachma a night", HouseEffects.Describe(EffectOpType.Upkeep, 2f, "euro-drachma"));
+        Assert.AreEqual("Rent and utilities -4 dinar token a night", HouseEffects.Line(new[] { (EffectOpType.HouseholdExpense, -4f) }, "dinar token"));
     }
 }

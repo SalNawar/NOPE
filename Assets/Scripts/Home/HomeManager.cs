@@ -141,7 +141,7 @@ public sealed class HomeManager : MonoBehaviour
     {
         BillRow row = _lib != null ? _lib.Home.Bill(bill) : null;
         string name = row != null ? row.name : bill.ToString();
-        string detail = $"-{HomeEconomy.BillPrice(_world, _lib, bill)} {UiText.Currency(UiText.WalletForm.Short)}";
+        string detail = "-" + UiText.Amount(HomeEconomy.BillPrice(_world, _lib, bill));
         bool needless = bill == HomeBill.Medicine && Pet.sickness <= 0;
         bool unpowered = !_care.Offers(bill);
         string note = needless ? UiText.Format("home.bill.notNeeded", Pet.name)

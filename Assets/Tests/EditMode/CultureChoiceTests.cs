@@ -101,6 +101,47 @@ public class CultureChoiceTests
             Assert.LessOrEqual(CultureChoice.ShortWallet(name.Groups[1].Value).Length, CultureChoice.ShortWalletMax, name.Groups[1].Value);
     }
 
+    [TestCase("Digital yuan (e-CNY)", "Digital yuan")]
+    [TestCase("Aegean euro-drachma", "Aegean euro-drachma")]
+    [TestCase("credits", "credits")]
+    [TestCase(null, "")]
+    public void LongWallet_TheNameWithoutItsBracket(string currency, string expected) => Assert.AreEqual(expected, CultureChoice.LongWallet(currency));
+
+    [Test]
+    public void KeepMoneyTogether_NumberAndUnitNeverPart()
+    {
+        string nb = " ";
+        Assert.AreEqual("Upkeep 2" + nb + "cr a night", CultureChoice.KeepMoneyTogether("Upkeep 2 cr a night", "cr"));
+        Assert.AreEqual("Paid: -30" + nb + "Aegean euro-drachma (Balance: 20)", CultureChoice.KeepMoneyTogether("Paid: -30 Aegean euro-drachma (Balance: 20)", "euro-drachma", "Aegean euro-drachma"));
+        Assert.AreEqual("Day 3 of cr", CultureChoice.KeepMoneyTogether("Day 3 of cr", "cr"), "a number not followed by the unit is left alone");
+        Assert.AreEqual("a b", CultureChoice.KeepMoneyTogether("a b", null, ""));
+    }
+
+    /// <summary>D75: every culture's wallet has one long name and one short unit, and every money text built from them shows only those two.</summary>
+    [Test]
+    public void EveryCulturesWalletWords_OneLongAndOneShortInEveryMoneyText() => EveryWalletIsOneLongAndOneShort();
+
+    private static void EveryWalletIsOneLongAndOneShort([CallerFilePath] string here = "")
+    {
+        const string source = "Assets/Data/World/world_source.json";
+        string path = File.Exists(source) ? source : Path.Combine(Path.GetDirectoryName(here), "..", "..", "..", source);
+        MatchCollection names = Regex.Matches(File.ReadAllText(path), @"""category"": ""Currency"",\s*""value"": ""([^""]*)""");
+        Assert.Greater(names.Count, 50, "the currency facts were found");
+        foreach (Match match in names)
+        {
+            string raw = match.Groups[1].Value;
+            string lng = CultureChoice.LongWallet(raw), sht = CultureChoice.ShortWallet(raw);
+            Assert.IsFalse(lng.Contains("("), raw);
+            Assert.IsTrue(lng.EndsWith(sht), $"the short unit '{sht}' is the tail of the long name '{lng}'");
+            foreach (EffectOpType op in new[] { EffectOpType.HouseholdExpense, EffectOpType.CareCost, EffectOpType.Upkeep, EffectOpType.MedicalDrain })
+            {
+                string text = HouseEffects.Describe(op, 2f, sht);
+                Assert.IsTrue(text.Contains("2 " + sht), $"{text}: the number holds its unit '{sht}'");
+                Assert.IsFalse(text.Contains(" cr ") || text.EndsWith(" cr"), $"{text}: no neutral unit on {raw}'s day");
+            }
+        }
+    }
+
     [TestCase("ANNEHMEN", false)]
     [TestCase("ΕΓΚΡΙΣΗ", false, Description = "Greek: the Latin fallback draws it")]
     [TestCase("SHIFT LEDGER \u2022 EVENING EDITION", false, Description = "general punctuation (a bullet)")]

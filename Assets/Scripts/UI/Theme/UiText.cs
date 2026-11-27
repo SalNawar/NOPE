@@ -55,7 +55,15 @@ public static class UiText
     public static string Get(string key) => Format(key);
 
     /// <summary>The chrome's string for a key with its placeholders filled (UiStrings.English), in the player's language whatever culture leads (BUG-3a); the newspaper's own words (CultureChoice.NewspaperKeys) on the Paper surface.</summary>
-    public static string Format(string key, params object[] args) => Lookup(TextSurface.Desk, key, args);
+    public static string Format(string key, params object[] args) => KeepMoney(Lookup(TextSurface.Desk, key, args), args);
+
+    /// <summary>A text with arguments, its numbers kept with the wallet's names (CultureChoice.KeepMoneyTogether); a text without arguments (the wallet's own strings) as it is.</summary>
+    private static string KeepMoney(string text, object[] args) =>
+        args == null || args.Length == 0 ? text
+            : CultureChoice.KeepMoneyTogether(text, Currency(WalletForm.Short), Currency(WalletForm.Inline));
+
+    /// <summary>A number with the wallet's short unit, never parted by a line ("30 cr").</summary>
+    public static string Amount(object number) => number + CultureChoice.NoBreakSpace.ToString() + Currency(WalletForm.Short);
 
     /// <summary>The string for a key on a surface (UiStrings.ForSurface): a paper's or a sign's by the culture rule, the chrome's and the PC's in the player's language.</summary>
     public static string Get(string key, TextSurface surface) => Lookup(surface, key, null);
@@ -68,7 +76,7 @@ public static class UiText
         if (service == null)
             return fallback;
         string word = CultureChoice.Wallet(service.ActiveCultureId, service.FutureCurrency, fallback);
-        return form == WalletForm.Short ? CultureChoice.ShortWallet(word) : word; // a plate holds the short word only
+        return form == WalletForm.Short ? CultureChoice.ShortWallet(word) : CultureChoice.LongWallet(word); // a plate holds the short word only; every other text the one long name
     }
 
     /// <summary>
