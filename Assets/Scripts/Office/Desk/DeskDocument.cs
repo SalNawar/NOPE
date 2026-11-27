@@ -1028,10 +1028,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         float h = worldH * perMetre, w = sheet.TransformVector(Size.x, 0f, 0f).magnitude * perMetre;
         (float valueShare, float labelShare) = LeastCapShares(worldH);
         PaperRealSizes knobs = _config.readClose;
-        // D74: the open passport lies whole on the screen (a margin above and below, no crop, the band not kept clear)
-        bool whole = _frame == FormFrame.Booklet && knobs.passportMarginPx > 0f;
-        float bottom = whole ? knobs.passportMarginPx : knobs.bottomMargin * Screen.height;
-        magnify = ReadClose.Magnify(valueShare * h, labelShare * h, knobs.valueCapPx, knobs.labelCapPx, w, h, Screen.width, Screen.height - (whole ? knobs.passportMarginPx : 0f), bottom, whole ? 0f : knobs.topCrop);
+        float bottom = knobs.bottomMargin * Screen.height;
+        magnify = ReadClose.Magnify(valueShare * h, labelShare * h, knobs.valueCapPx, knobs.labelCapPx, w, h, Screen.width, Screen.height, bottom, knobs.topCrop);
         (float x, float y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f, h * magnify / 2f, Screen.width, Screen.height, bottom);
         ratio = OnTopRatio(eye);
         Vector3 direction = eye.ScreenPointToRay(new Vector3(x, y, 0f)).direction;
