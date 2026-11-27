@@ -567,7 +567,7 @@ public sealed class SlotMachineView : MonoBehaviour
         if (leverLock != null)
             leverLock.SetActive(_broke);
         if (priceText != null)
-            priceText.text = _broke ? $"Insert {UiText.Currency(UiText.WalletForm.Inline)}" : $"{_cost} {UiText.Currency(UiText.WalletForm.Short)}";
+            priceText.text = _broke ? $"Insert {CultureChoice.ShortWallet(UiText.Currency(UiText.WalletForm.Inline))}" : $"{_cost} {UiText.Currency(UiText.WalletForm.Short)}";
         if (_broke)
             _lever.Reset();
     }

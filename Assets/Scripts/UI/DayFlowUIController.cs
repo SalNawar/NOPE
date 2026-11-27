@@ -219,7 +219,7 @@ public sealed class DayFlowUIController : MonoBehaviour
                 Row(UiText.Get("results.row.other"), report.Other);
             sb.AppendLine(UiText.Format("results.rowBold", UiText.Get("results.row.net"), Amount(report.Net)));
             Row(UiText.Get("results.row.bills"), -report.Bills);
-            sb.AppendLine(UiText.Format("results.rowBold", UiText.Get("results.row.after"), UiText.Format("results.wallet", report.WalletAfterBills, report.WalletNow)));
+            sb.AppendLine(UiText.Format("results.rowBold", UiText.Get("results.row.after"), report.WalletAfterBills.ToString("#,0")));
             sb.AppendLine();
 
             if (world.citationsToday > 0)

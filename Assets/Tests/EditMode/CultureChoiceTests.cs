@@ -1,3 +1,6 @@
+using System.IO;
+using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 
 /// <summary>The theme service's presentation rules: label language, wallet word, text style (piece 6 R22).</summary>
@@ -70,6 +73,32 @@ public class CultureChoiceTests
     public void Wallet_TheFutureCurrencyOnlyWithACulture(string cultureId, string currency, string fallback, string expected)
     {
         Assert.AreEqual(expected, CultureChoice.Wallet(cultureId, currency, fallback));
+    }
+
+    [TestCase("Mesopotamian dinar token", "dinar token")]
+    [TestCase("Mediterranean lira (eLira)", "lira")]
+    [TestCase("Aegean euro-drachma", "euro-drachma")]
+    [TestCase("Nile credit (digital)", "Nile credit")]
+    [TestCase("Sterling token (GBT)", "Sterling token")]
+    [TestCase("cr", "cr")]
+    [TestCase(null, "")]
+    public void ShortWallet_FitsThePlateKeepingTheTail(string currency, string expected)
+    {
+        Assert.AreEqual(expected, CultureChoice.ShortWallet(currency));
+        Assert.LessOrEqual(CultureChoice.ShortWallet(currency).Length, CultureChoice.ShortWalletMax);
+    }
+
+    [Test]
+    public void ShortWallet_EveryPublishedCurrencyFitsThePlate() => EveryCurrencyFits();
+
+    private static void EveryCurrencyFits([CallerFilePath] string here = "")
+    {
+        const string source = "Assets/Data/World/world_source.json";
+        string path = File.Exists(source) ? source : Path.Combine(Path.GetDirectoryName(here), "..", "..", "..", source);
+        MatchCollection names = Regex.Matches(File.ReadAllText(path), @"""category"": ""Currency"",\s*""value"": ""([^""]*)""");
+        Assert.Greater(names.Count, 50, "the currency facts were found");
+        foreach (Match name in names)
+            Assert.LessOrEqual(CultureChoice.ShortWallet(name.Groups[1].Value).Length, CultureChoice.ShortWalletMax, name.Groups[1].Value);
     }
 
     [TestCase("ANNEHMEN", false)]
