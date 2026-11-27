@@ -19667,8 +19667,8 @@ MonoBehaviour:
     basics:
     - 'Left-drag moves a paper: small on the counter, full size on the desk.'
     - '{inspect}: inspect. Click one value, then another, to compare them.'
-    - '{stamps} or the grey STAMPS tab: the stamps. Drag one onto the Passport and
-      let go: one verdict per Passport.'
+    - '{stamps} or the grey READING VIEW tab: the stamps. Drag one onto the Passport
+      and let go: one verdict per Passport.'
     - 'Once the Passport is stamped, drop a paper on the counter: the papers go back
       and the case is decided.'
     - '{pc} or the grey PC tab: your PC (mail; from day 5 the Investigation app,
