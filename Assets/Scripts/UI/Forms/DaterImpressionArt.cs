@@ -33,14 +33,14 @@ public static class DaterImpressionArt
     /// <summary>An impression texture's size in pixels (its aspect is the mark's on the paper).</summary>
     public const int Width = 480, Height = 216;
 
-    /// <summary>The verdict words' inks (Saleh 2026-10-07: "approve and deny stamp need to be green and red so they are easy to tell apart"): APPROVED's green, DENIED's red; and the dark navy of the date and the BY line, so every print shows its date clearly.</summary>
-    public static readonly Color32 ApprovedInk = new Color32(30, 122, 58, 255), DeniedInk = new Color32(184, 32, 36, 255), DateInk = new Color32(26, 30, 58, 255);
+    /// <summary>The verdict words' inks, dark enough that the lifted print reads about 5:1 on the paper and the print at rest about 3.7 to 4.1:1 (STAMP-LABELS-INK) and still the stamps' own green and red (Saleh 2026-10-07: "approve and deny stamp need to be green and red so they are easy to tell apart"): APPROVED's green, DENIED's red; and the dark navy of the date and the BY line, so every print shows its date clearly.</summary>
+    public static readonly Color32 ApprovedInk = new Color32(14, 88, 38, 255), DeniedInk = new Color32(152, 20, 26, 255), DateInk = new Color32(26, 30, 58, 255);
 
     /// <summary>The rows (shares of the height, from the top): the word, the date, the BY line.</summary>
     private const float WordTop = 0.05f, WordBottom = 0.53f, DateTop = 0.57f, DateBottom = 0.79f, ByTop = 0.82f, ByBottom = 0.97f;
 
-    /// <summary>The word's outline half-width (cap heights) and its letters' tracking.</summary>
-    private const float Line = 0.034f, Tracking = 0.09f;
+    /// <summary>The word's bleed past its solid letters' edge (cap heights) and its letters' tracking.</summary>
+    private const float Line = 0.02f, Tracking = 0.09f;
 
     /// <summary>One date band cell's size in pixels: across (around the wheel) and along its axis.</summary>
     private const int CellAcross = 40, CellAlong = 112;
@@ -112,7 +112,7 @@ public static class DaterImpressionArt
                 if (worn)
                 {
                     float blotch = Noise(seed, x, y, 22), grain = Noise(seed + 101, x, y, 3);
-                    ink *= 0.74f + 0.34f * blotch;
+                    ink *= Mathf.Min(1f, 0.88f + 0.24f * blotch); // a blotch thins the ink at most 12 %: the word stays readable
                     if (grain < (1.15f - d) * 0.42f)
                         ink *= 0.12f; // an edge break: the rubber missed here
                 }
@@ -203,7 +203,7 @@ public static class DaterImpressionArt
     {
         string w = word.ToUpperInvariant();
         return DaterWordOutline.Drawn(w)
-            ? DaterWordOutline.Cover(w, Width, Height, WordTop, WordBottom, Line, Tracking)
+            ? DaterWordOutline.Cover(w, Width, Height, WordTop, WordBottom, Line, Tracking, solid: true)
             : TextLayer(w, font, Width, Height, 0.04f, 0.96f, WordTop, WordBottom, 0f, Line * 0.9f);
     }
 
