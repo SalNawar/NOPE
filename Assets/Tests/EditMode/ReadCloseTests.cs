@@ -81,6 +81,18 @@ public class ReadCloseTests
     }
 
     [Test]
+    public void Magnify_OfTheWholePassport_FitsTheScreenUnderAMarginAboveTheBand()
+    {
+        // D74: the screen height less the margin, the band kept clear, no crop: a 158 x 241 px sheet that asks 6 x lifts 3.99 x at most, and its top edge stays on the screen
+        const float Margin = 16f, Band = 97f;
+        float m = ReadClose.Magnify(2f, 1.3f, 11f, 8f, 158f, 241.4f, 1920f, 1080f - Margin, Band, 0f);
+        Assert.AreEqual((1080f - Margin - Band) / 241.4f, m, 1e-3f);
+        (float x, float y) = ReadClose.Clamp(960f, 1000f, 158f * m / 2f, 241.4f * m / 2f, 1920f, 1080f, Band);
+        Assert.LessOrEqual(y + 241.4f * m / 2f, 1080f + 1e-3f, "the top edge is on the screen");
+        Assert.GreaterOrEqual(y - 241.4f * m / 2f, Band - 1e-3f, "the bottom edge is above the band");
+    }
+
+    [Test]
     public void TheClamp_KeepsTheLiftedPaperInsideTheFrame_AboveTheBottomBand()
     {
         const float W = 1920f, H = 1080f, Bottom = 97f;

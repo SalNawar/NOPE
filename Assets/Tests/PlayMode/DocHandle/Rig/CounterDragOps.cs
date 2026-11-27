@@ -155,7 +155,8 @@ public static class CounterDragOps
             to = new Vector2(step.x2 * Screen.width, step.y2 * Screen.height);
         else
         {
-            (float x, float y) mid = DeskLayout.Mat.Rect.PointAt(0.5f, 0.45f);
+            // With the rulebook open, a player lets go on the clear mat beside it (D67/D68), never over its rule rows.
+            (float x, float y) mid = DeskLayout.Mat.Rect.PointAt(QaGame.Find<DeskRulebook>() is DeskRulebook rb && rb.Opened ? 0.8f : 0.5f, 0.45f);
             Vector3 s = camera.WorldToScreenPoint(DeskLayout.Frame.Point(new Vector2(mid.x, mid.y)));
             to = new Vector2(s.x, s.y);
         }

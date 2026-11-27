@@ -167,6 +167,8 @@
       "op": "stampAim",
       "text": "readout",
       "n": -1,
+      "x": 0.5,
+      "y": 0.73,
       "name": "d2c1_stamp"
     },
     {
@@ -314,6 +316,8 @@
       "op": "stampAim",
       "text": "readout",
       "n": -1,
+      "x": 0.5,
+      "y": 0.73,
       "name": "d2c2_stamp"
     },
     {
@@ -461,6 +465,8 @@
       "op": "stampAim",
       "text": "readout",
       "n": -1,
+      "x": 0.5,
+      "y": 0.73,
       "name": "d2c3_stamp"
     },
     {

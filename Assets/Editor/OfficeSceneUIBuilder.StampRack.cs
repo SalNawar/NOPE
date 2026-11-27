@@ -28,7 +28,7 @@ public static partial class OfficeSceneUIBuilder
     private static readonly Vector2 StampRailSection = new Vector2(0.03f, 0.008f);
 
     /// <summary>The stamps' hint plate (reference px), at the top right under the case HUD's strip.</summary>
-    private static readonly Vector2 StampHintSize = new Vector2(560f, 50f);
+    private static readonly Vector2 StampHintSize = new Vector2(640f, 50f);
 
     /// <summary>
     /// The stamp bar, Papers, Please's with 3D stamps (Saleh 2026-10-06: "I
@@ -84,7 +84,7 @@ public static partial class OfficeSceneUIBuilder
         Transform plateHint = Panel(host, "Hint", new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-16f, -StampPlateTop), StampHintSize, Tooltip, ThemeRoleId.Tooltip);
         ((RectTransform)plateHint).pivot = new Vector2(1f, 1f);
         plateHint.GetComponent<Image>().raycastTarget = false;
-        TMP_Text hint = Text(plateHint, "Label", "", 22, TextAlignmentOptions.Center, new Vector2(0.03f, 0.06f), new Vector2(0.97f, 0.94f), Ink, ThemeRoleId.Tooltip, fit: true);
+        TMP_Text hint = Text(plateHint, "Label", "", 26, TextAlignmentOptions.Center, new Vector2(0.03f, 0.06f), new Vector2(0.97f, 0.94f), Ink, ThemeRoleId.Tooltip, fit: true);
         hint.raycastTarget = false;
         plateHint.gameObject.SetActive(false);
 

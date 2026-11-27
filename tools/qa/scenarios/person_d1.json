@@ -172,6 +172,8 @@
       "op": "stampAim",
       "text": "readout",
       "n": -1,
+      "x": 0.5,
+      "y": 0.73,
       "name": "c1_stamp"
     },
     {
@@ -325,6 +327,8 @@
       "op": "stampAim",
       "text": "readout",
       "n": -1,
+      "x": 0.5,
+      "y": 0.73,
       "name": "c2_stamp"
     },
     {
@@ -472,6 +476,8 @@
       "op": "stampAim",
       "text": "readout",
       "n": -1,
+      "x": 0.5,
+      "y": 0.73,
       "name": "c3_stamp"
     },
     {
@@ -692,6 +698,8 @@
       "op": "stampAim",
       "text": "readout",
       "n": -1,
+      "x": 0.5,
+      "y": 0.73,
       "name": "m1_stamp"
     },
     {
@@ -845,6 +853,8 @@
       "op": "stampAim",
       "text": "readout",
       "n": -1,
+      "x": 0.5,
+      "y": 0.73,
       "name": "m2_stamp"
     },
     {
@@ -992,6 +1002,8 @@
       "op": "stampAim",
       "text": "readout",
       "n": -1,
+      "x": 0.5,
+      "y": 0.73,
       "name": "m3_stamp"
     },
     {
