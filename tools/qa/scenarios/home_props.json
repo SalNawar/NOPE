@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "HOME-PROPS (2026-11-27): the Home room of day 1 with 0 house upgrades, then of day 2 with every house item given: each owned upgrade stands in the room as an object when it fades in (HomeProps). Stills at 1920x1080 and 1280x1024."
+      "text": "HOME-PROPS (2026-11-27): the Home shop panel of day 1 with 0 house upgrades, one bought (fade in), then day 2 with every house item given (they stand there when the room shows). 1920x1080 and 1280x1024."
     },
     {
       "op": "title"
@@ -64,6 +64,31 @@
     },
     {
       "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.expensesContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.petContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
       "f": 1
     },
     {
@@ -89,6 +114,65 @@
       "h": 1080
     },
     {
+      "op": "button",
+      "target": "HomeUIController.houseBuyButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "home_1_1920"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "home_1_1280"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.shopContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.slotContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
       "op": "call",
       "target": "RunManager.Sleep"
     },
@@ -96,10 +180,6 @@
       "op": "waitOffice",
       "n": 2,
       "f": 240
-    },
-    {
-      "op": "cheat",
-      "name": "GiveAllItems"
     },
     {
       "op": "startShift"
@@ -136,6 +216,31 @@
     },
     {
       "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.expensesContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.petContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
       "f": 1
     },
     {
@@ -154,6 +259,11 @@
     {
       "op": "still",
       "name": "home_all_1280"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
     }
   ]
 }
