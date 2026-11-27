@@ -124,4 +124,28 @@ public class FolderRoomTests
             Assert.LessOrEqual(moved[i].x + 0.073f, 0.25f + Eps);
         }
     }
+
+    [Test]
+    public void TheDay12DeskHasNoRoomForAllThreeSoTheyOverlapAsLittleAsTheMatAllows()
+    {
+        // measured in Unity (desk_full_rest): the mat 1.43 m, the open folder 0.828 m, papers 0.249, 0.317 and 0.143 m wide: 0.709 m
+        // of paper for 0.6 m of free mat, so no split clears every overlap; the best split must beat the greedy pile (63 percent)
+        var folder = (x: 0.0573f, y: 0.0698f, w: 0.828f, h: 0.4657f);
+        var papers = new[]
+        {
+            (x: -0.1206f, y: 0.2515f, w: 0.249f, h: 0.320f),
+            (x: 0.5417f, y: 0.2508f, w: 0.3168f, h: 0.246f),
+            (x: 0.2728f, y: 0.2493f, w: 0.1428f, h: 0.0821f),
+        };
+        var moved = FolderRoom.AsideAll(papers, folder, Mat);
+        float worst = 0f;
+        for (int i = 0; i < 3; i++)
+        {
+            Assert.GreaterOrEqual(moved[i].x - papers[i].w / 2f, -0.715f - Eps, "on the mat");
+            Assert.LessOrEqual(moved[i].x + papers[i].w / 2f, 0.715f + Eps, "on the mat");
+            for (int j = i + 1; j < 3; j++)
+                worst = System.Math.Max(worst, Share((moved[i].x, papers[i].y, papers[i].w, papers[i].h), (moved[j].x, papers[j].y, papers[j].w, papers[j].h)));
+        }
+        Assert.Less(worst, 0.4f, "the smallest overlap the mat allows");
+    }
 }
