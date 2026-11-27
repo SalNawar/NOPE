@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// The QA op <c>setDestination</c> (paper-details, 2026-11-28): sets the printed destination of the case at the desk to
-/// <c>text</c> (CaseInstance.originLabel, which the passport's Destination field prints), so a scenario can render the longest
+/// <c>text</c> (CaseInstance.originLabel and every Destination field of its documents), so a scenario can render the longest
 /// destination name of the data. Run it after <c>sign</c>, before the traveller hands the papers over.
 /// </summary>
 public static class DestinationOps
@@ -27,7 +27,15 @@ public static class DestinationOps
             yield break;
         }
         inst.originLabel = step.text;
-        runner.Assert("setDestination", Owner, true, $"destination set to '{step.text}' ({step.text.Length} characters)", "the passport prints CaseInstance.originLabel");
+        int set = 0;
+        foreach (DocumentInstance d in inst.documents)
+            foreach (DocumentField f in d.fields)
+                if (f.category == ClueCategory.Destination)
+                {
+                    f.value = step.text;
+                    set++;
+                }
+        runner.Assert("setDestination", Owner, set > 0, $"destination set to '{step.text}' ({step.text.Length} characters) on {set} field(s)", "the documents print their Destination fields' values (built when the case is made)");
     }
 }
 #endif
