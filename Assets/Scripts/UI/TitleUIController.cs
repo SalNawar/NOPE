@@ -381,7 +381,6 @@ public sealed class TitleUIController : MonoBehaviour
         if (titlePanel != null) titlePanel.SetActive(false);
         if (worldPanel != null) worldPanel.SetActive(false);
         endingPanel.SetActive(true);
-        KeepMargin(endingPanel);
 
         if (endingTitleText != null)
             endingTitleText.text = ending != null && !string.IsNullOrEmpty(ending.displayName)
@@ -429,7 +428,6 @@ public sealed class TitleUIController : MonoBehaviour
         if (endingPanel != null) endingPanel.SetActive(false);
         if (endingPicture != null) endingPicture.gameObject.SetActive(false);
         worldPanel.SetActive(true);
-        KeepMargin(worldPanel);
 
         if (worldTitleText != null)
             worldTitleText.text = heading ?? string.Empty;
@@ -507,18 +505,27 @@ public sealed class TitleUIController : MonoBehaviour
         return sb.ToString();
     }
 
-    /// <summary>The share of the screen height an ending page may fill (the rest is its margin).</summary>
-    private const float PageHeightShare = 0.92f;
-
     /// <summary>
-    /// Keeps a page's margin on a wide screen: the canvas scales by width, so at 2560x1080 the 800 px world page grew to the full
-    /// screen height (sweep 1 line 18). A page taller than <see cref="PageHeightShare"/> of the screen shrinks to it; others keep their size.
+    /// Keeps the ending and world pages' size on a wide screen: the canvas scales by width, so at 2560x1080 the 800 px world page grew to
+    /// the full screen height and the ending page showed beside the evening edition (sweep 1 line 18). On a screen wider than the
+    /// reference the pages scale by height instead (the size they have at 1920x1080); others keep their size. Run every frame, as the
+    /// window can change size while a page shows.
     /// </summary>
-    private static void KeepMargin(GameObject page)
+    private void LateUpdate()
     {
-        var rect = (RectTransform)page.transform;
+        KeepSize(endingPanel);
+        KeepSize(worldPanel);
+    }
+
+    /// <summary>Scales <paramref name="page"/> (when shown) to the height-based size of the reference, never above 1.</summary>
+    private static void KeepSize(GameObject page)
+    {
+        if (page == null || !page.activeSelf)
+            return;
         Canvas canvas = page.GetComponentInParent<Canvas>();
-        float shown = rect.rect.height * (canvas != null ? canvas.scaleFactor : 1f);
-        rect.localScale = Vector3.one * (shown > 0f ? Mathf.Min(1f, Screen.height * PageHeightShare / shown) : 1f);
+        CanvasScaler scaler = canvas != null ? canvas.GetComponent<CanvasScaler>() : null;
+        if (scaler == null || canvas.scaleFactor <= 0f)
+            return;
+        page.transform.localScale = Vector3.one * Mathf.Min(1f, Screen.height / scaler.referenceResolution.y / canvas.scaleFactor);
     }
 }
