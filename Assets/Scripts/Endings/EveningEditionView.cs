@@ -149,7 +149,7 @@ public sealed class EveningEditionView : MonoBehaviour
             photo.preserveAspect = true;
             Fix(photo.gameObject, 300f, 0f);
         }
-        TMP_Text story = Line(pageRect, "Story", page.Body, body, 24f, 15f, FontStyles.Normal, TextAlignmentOptions.TopJustified, 200f);
+        TMP_Text story = Line(pageRect, "Story", page.Body, body, picture != null ? 24f : 30f, 15f, FontStyles.Normal, TextAlignmentOptions.TopJustified, 200f);
         story.GetComponent<LayoutElement>().flexibleHeight = 1f;
         story.overflowMode = TextOverflowModes.Ellipsis;
         if (page.PetLine.Length > 0)
