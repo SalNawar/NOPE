@@ -138,6 +138,8 @@
       "op": "stampAim",
       "text": "readout",
       "n": -1,
+      "x": 0.5,
+      "y": 0.73,
       "name": "w1_stamp"
     },
     {
