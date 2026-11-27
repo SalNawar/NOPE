@@ -484,13 +484,14 @@ public sealed class DeskStampTray : MonoBehaviour
         foreach (Renderer r in look)
             b.Encapsulate(r.bounds);
         Vector3 right = facing * Vector3.right;
-        float width = (Mathf.Abs(right.x) * b.size.x + Mathf.Abs(right.z) * b.size.z) * PlateOverhang, height = width * PlateAspect;
+        float across = Mathf.Abs(right.x) * b.size.x + Mathf.Abs(right.z) * b.size.z;
+        float width = across * PlateOverhang, height = width * PlateAspect;
         bool approved = kind == DeskStamp.Approved;
 
         var holder = new GameObject("StandIn_WordPlate").transform;
         holder.SetParent(root, false);
         holder.gameObject.layer = root.gameObject.layer;
-        holder.SetPositionAndRotation(new Vector3(b.center.x, b.max.y, b.center.z) + Up * (PlateThickness + height * 0.25f), facing);
+        holder.SetPositionAndRotation(new Vector3(b.center.x, b.max.y, b.center.z) - right * ((width - across) / 2f) + Up * PlateThickness, facing); // the plate's right edge is the dater's: it overhangs to the left only, so it stays in the frame at 5:4
         Vector3 s = root.lossyScale;
         holder.localScale = new Vector3(1f / Mathf.Max(1e-6f, s.x), 1f / Mathf.Max(1e-6f, s.y), 1f / Mathf.Max(1e-6f, s.z));
 
