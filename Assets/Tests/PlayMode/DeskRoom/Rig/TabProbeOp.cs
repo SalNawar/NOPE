@@ -54,6 +54,28 @@ public static class TabProbeOp
                 var mpb = new MaterialPropertyBlock();
                 rd.GetPropertyBlock(mpb);
                 tsv.AppendLine("front	flex " + mpb.GetVector("_Flex").ToString("F5") + " flex2 " + mpb.GetVector("_Flex2").ToString("F5") + " size " + mpb.GetVector("_FlexSize").ToString("F5") + " cutoff " + mpb.GetFloat("_Cutoff") + " scale " + rd.transform.localScale.ToString("F4") + " mesh " + rd.GetComponent<MeshFilter>().sharedMesh.bounds.ToString("F4"));
+                // variants of the front, one still each
+                string[] names = { "red", "whitemap", "cutoff0", "only" };
+                for (int v = 0; v < names.Length; v++)
+                {
+                    var vb = new MaterialPropertyBlock();
+                    rd.GetPropertyBlock(vb);
+                    if (v == 0) vb.SetColor("_BaseColor", Color.red);
+                    if (v == 1) vb.SetTexture("_BaseMap", Texture2D.whiteTexture);
+                    if (v == 2) vb.SetFloat("_Cutoff", 0f);
+                    rd.SetPropertyBlock(vb);
+                    if (v == 3)
+                        foreach (Renderer o in all)
+                            if (o != rd) o.enabled = false;
+                    yield return null;
+                    yield return null;
+                    r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"probe_v_{names[v]}_{Screen.width}x{Screen.height}.png"));
+                    yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
+                    rd.SetPropertyBlock(mpb);
+                    if (v == 3)
+                        foreach (Renderer o in all)
+                            o.enabled = true;
+                }
                 var zero = new MaterialPropertyBlock();
                 rd.GetPropertyBlock(zero);
                 zero.SetVector("_Flex", Vector4.zero);
