@@ -286,6 +286,7 @@ public sealed class DeskController : MonoBehaviour
         {
             MeasureMachines();
             _held.PickUp();
+            _folderOnMat = false;
         }
         else if (!rulebook.Carrying)
             rulebook.ShowHeld(null, 1f);
@@ -438,8 +439,17 @@ public sealed class DeskController : MonoBehaviour
         Vector3 shift = at - rulebook.transform.position;
         var footprint = new DeskRect(box.CentreX + Vector3.Dot(shift, RestRight), box.CentreY + Vector3.Dot(shift, RestForward), box.Width, box.Height);
         Vector3 held = Inward(footprint, at, Vector3.zero, true);
-        return held + OntoMat(held); // open, it is held with its spread on the mat, so a let-go never slides after (D66 rule 2)
+        Vector3 onto = OntoMat(held);
+        if (rulebook.Opened)
+            return held + onto; // open, it is held with its spread on the mat, so a let-go never slides after (D66 rule 2)
+        // Shut, it is held on the mat only once its full box has lain wholly there in this drag (the papers' HeldBound rule): the pocket lies off the mat, so a folder pulled out of it follows the pointer one to one (Papers, Please) and is never snapped onto the mat.
+        if (onto.sqrMagnitude < 1e-8f)
+            _folderOnMat = true;
+        return _folderOnMat ? held + onto : held;
     }
+
+    /// <summary>True once the shut folder's full box has lain wholly on the mat in this drag (FolderBound); reset at each pick-up.</summary>
+    private bool _folderOnMat;
 
     /// <summary>
     /// Where a held paper's root may go (its drag's Bound; F3): its footprint
