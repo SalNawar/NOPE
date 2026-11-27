@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "home_text_fit_d12: the same texts at day 12, jumped from day 1 in a fresh start (the jump from day 2 after a Home visit starts the shift over)."
+      "text": "home_text_fit_d12: the same texts at day 12, jumped from day 1 in a fresh start (the jump from day 2 after a Home visit starts the shift over). The wallet is emptied first, so Night Slots shows the broke price plate (the longest Insert line)."
     },
     {
       "op": "title"
@@ -81,6 +81,15 @@
       "op": "waitScene",
       "name": "HomeScene",
       "f": 120
+    },
+    {
+      "op": "cheat",
+      "name": "AddMoney",
+      "n": -100000
+    },
+    {
+      "op": "wait",
+      "f": 1
     },
     {
       "op": "qaHome",
