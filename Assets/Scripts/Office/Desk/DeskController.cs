@@ -286,7 +286,9 @@ public sealed class DeskController : MonoBehaviour
         {
             MeasureMachines();
             _held.PickUp();
-            _folderOnMat = false;
+            _folderHold = Vector3.zero;
+            _folderCaught = _folderXOn = _folderYOn = false;
+            _folderPointer = rulebook.transform.position;
         }
         else if (!rulebook.Carrying)
             rulebook.ShowHeld(null, 1f);
@@ -298,6 +300,7 @@ public sealed class DeskController : MonoBehaviour
     /// <summary>The dragged rulebook is drawn above every prop (HeldOnTop), as a held paper is.</summary>
     private void RulebookDragged(DeskDraggable drag, Vector3 point)
     {
+        _folderPointer = point;
         if (config != null)
             rulebook.ShowHeld(drag.DragCamera, HeldRatio(drag.DragCamera, rulebook.transform.position.y));
     }
@@ -442,14 +445,31 @@ public sealed class DeskController : MonoBehaviour
         Vector3 onto = OntoMat(held);
         if (rulebook.Opened)
             return held + onto; // open, it is held with its spread on the mat, so a let-go never slides after (D66 rule 2)
-        // Shut, it is held on the mat only once its full box has lain wholly there in this drag (the papers' HeldBound rule): the pocket lies off the mat, so a folder pulled out of it follows the pointer one to one (Papers, Please) and is never snapped onto the mat.
-        if (onto.sqrMagnitude < 1e-8f)
-            _folderOnMat = true;
-        return _folderOnMat ? held + onto : held;
+        // Shut: its full box is brought onto the mat, along each axis from the frame the pointer is over the mat in that axis (the
+        // pocket lies off the mat to the left, so a folder pulled out of it follows the pointer one to one, Papers, Please), and
+        // eased in (FolderEase a frame) until it has caught up, so it never snaps. The pointer then still lies on the folder: the
+        // shift needed is never more than the pointer's distance inside the box's edge.
+        DeskFrame frame = DeskLayout.Frame;
+        Vector2 pointer = frame.Local(_folderPointer);
+        DeskRect mat = DeskLayout.Mat.Rect;
+        float dx = Vector3.Dot(onto, frame.Right), dy = Vector3.Dot(onto, frame.Forward);
+        _folderXOn |= Mathf.Abs(dx) < 1e-4f || Mathf.Abs(pointer.x - mat.CentreX) <= mat.Width / 2f;
+        _folderYOn |= Mathf.Abs(dy) < 1e-4f || Mathf.Abs(pointer.y - mat.CentreY) <= mat.Height / 2f;
+        Vector3 goal = frame.Right * (_folderXOn ? dx : 0f) + frame.Forward * (_folderYOn ? dy : 0f);
+        _folderHold = _folderCaught ? goal : Vector3.MoveTowards(_folderHold, goal, FolderEase);
+        _folderCaught = (goal - _folderHold).sqrMagnitude < 1e-10f;
+        return held + _folderHold;
     }
 
-    /// <summary>True once the shut folder's full box has lain wholly on the mat in this drag (FolderBound); reset at each pick-up.</summary>
-    private bool _folderOnMat;
+    /// <summary>How far a shut folder's hold on the mat moves in a frame while it eases in (metres, 6 px at 1080p).</summary>
+    private const float FolderEase = 0.008f;
+
+    /// <summary>The shut folder's hold on the mat in this drag (FolderBound): the shift in force, whether it has caught up with the shift asked for, and per axis whether the pointer has been over the mat; reset at each pick-up.</summary>
+    private Vector3 _folderHold;
+    private bool _folderCaught, _folderXOn, _folderYOn;
+
+    /// <summary>The pointer's last point on the desk while the folder is dragged (RulebookDragged).</summary>
+    private Vector3 _folderPointer;
 
     /// <summary>
     /// Where a held paper's root may go (its drag's Bound; F3): its footprint
