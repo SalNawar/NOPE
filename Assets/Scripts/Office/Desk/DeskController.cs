@@ -391,7 +391,7 @@ public sealed class DeskController : MonoBehaviour
             rects.Add((r.CentreX, r.CentreY, r.Width, r.Height));
         }
         // all at once, so the papers fan out beside the folder and none piles on another (FolderRoom.AsideAll)
-        (float x, float y)[] aside = FolderRoom.AsideAll(rects.ToArray(), (folder.CentreX, folder.CentreY, folder.Width, folder.Height), (mat.CentreX, mat.CentreY, mat.Width, mat.Height));
+        (float x, float y)[] aside = FolderRoom.AsideAll(rects.ToArray(), (folder.CentreX, folder.CentreY, folder.Width, folder.Height), (mat.CentreX, mat.CentreY, mat.Width - 2f * config.matStitchInset, mat.Height - 2f * config.matStitchInset));
         for (int i = 0; i < lying.Count; i++)
         {
             DeskDocument paper = lying[i];
@@ -447,7 +447,7 @@ public sealed class DeskController : MonoBehaviour
             return held + onto; // open, it is held with its spread on the mat, so a let-go never slides after (D66 rule 2)
         // Shut: its full box is brought onto the mat, along each axis from the frame the pointer is over the mat in that axis (the
         // pocket lies off the mat to the left, so a folder pulled out of it follows the pointer one to one, Papers, Please), and
-        // eased in (FolderEase a frame) until it has caught up, so it never snaps. The pointer then still lies on the folder: the
+        // eased in (folderEaseSpeed a second) until it has caught up, so it never snaps. The pointer then still lies on the folder: the
         // shift needed is never more than the pointer's distance inside the box's edge.
         DeskFrame frame = DeskLayout.Frame;
         Vector2 pointer = frame.Local(_folderPointer);
@@ -456,13 +456,10 @@ public sealed class DeskController : MonoBehaviour
         _folderXOn |= Mathf.Abs(dx) < 1e-4f || Mathf.Abs(pointer.x - mat.CentreX) <= mat.Width / 2f;
         _folderYOn |= Mathf.Abs(dy) < 1e-4f || Mathf.Abs(pointer.y - mat.CentreY) <= mat.Height / 2f;
         Vector3 goal = frame.Right * (_folderXOn ? dx : 0f) + frame.Forward * (_folderYOn ? dy : 0f);
-        _folderHold = _folderCaught ? goal : Vector3.MoveTowards(_folderHold, goal, FolderEase);
+        _folderHold = _folderCaught ? goal : Vector3.MoveTowards(_folderHold, goal, config.folderEaseSpeed * Time.deltaTime);
         _folderCaught = _folderXOn && _folderYOn && (goal - _folderHold).sqrMagnitude < 1e-10f; // caught up only with both axes on, so a late axis eases in too
         return held + _folderHold;
     }
-
-    /// <summary>How far a shut folder's hold on the mat moves in a frame while it eases in (metres, 6 px at 1080p).</summary>
-    private const float FolderEase = 0.008f;
 
     /// <summary>The shut folder's hold on the mat in this drag (FolderBound): the shift in force, whether it has caught up with the shift asked for, and per axis whether the pointer has been over the mat; reset at each pick-up.</summary>
     private Vector3 _folderHold;

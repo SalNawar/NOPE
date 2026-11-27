@@ -35,7 +35,7 @@ public sealed class HoverHighlighter : MonoBehaviour
 {
     private static readonly int ColorId = Shader.PropertyToID("_Color");
     private static readonly int WidthPxId = Shader.PropertyToID("_WidthPx");
-    private static readonly int CentreId = Shader.PropertyToID("_Centre");
+    private static readonly int CentreId = Shader.PropertyToID("_Centre"), HalfId = Shader.PropertyToID("_Half");
     private static readonly int MaskId = Shader.PropertyToID("_Mask");
     private static readonly int StencilCompId = Shader.PropertyToID("_StencilComp");
     private static readonly int StencilPassId = Shader.PropertyToID("_StencilPass");
@@ -343,7 +343,7 @@ public sealed class HoverHighlighter : MonoBehaviour
         Draw(_guided, 1f, _guidedBlock, _guidedCamera);
     }
 
-    /// <summary>Draws <paramref name="hull"/> at <paramref name="shown"/> of the outline's colour (its alpha) on <paramref name="camera"/> alone (none: no draw): each mesh's silhouette into the stencil (the mask), then its rim where the mask is not (the hull), pushed out from the mesh's centre.</summary>
+    /// <summary>Draws <paramref name="hull"/> at <paramref name="shown"/> of the outline's colour (its alpha) on <paramref name="camera"/> alone (none: no draw): each mesh's silhouette into the stencil (the mask), then its rim where the mask is not (the hull), pushed out from the mesh's centre (a flat mesh square to its edges: _Half).</summary>
     private void Draw(List<(Mesh mesh, Renderer renderer)> hull, float shown, MaterialPropertyBlock block, Camera camera)
     {
         if (hull.Count == 0 || shown <= 0f || camera == null)
@@ -359,6 +359,7 @@ public sealed class HoverHighlighter : MonoBehaviour
                 continue;
             Matrix4x4 matrix = renderer.localToWorldMatrix;
             block.SetVector(CentreId, mesh.bounds.center);
+            block.SetVector(HalfId, mesh.bounds.extents);
             for (int s = 0; s < mesh.subMeshCount; s++)
             {
                 Graphics.RenderMesh(mask, mesh, s, matrix);

@@ -22,6 +22,7 @@ Shader "TimeDesk/HoverHull"
         _Color ("Colour", Color) = (1, 1, 1, 1)
         _WidthPx ("Width (screen px at 1080p, scaled by the screen's height)", Float) = 2
         _Centre ("The mesh's centre (object space; the hull pushes out from it)", Vector) = (0, 0, 0, 0)
+        _Half ("The mesh's half size (object space; a flat mesh is pushed out square to its edges)", Vector) = (0, 0, 0, 0)
         [ToggleUI] _Mask ("Mask: the silhouette into the stencil, no colour, no push", Float) = 0
         [Enum(UnityEngine.Rendering.CompareFunction)] _StencilComp ("Stencil compare (the hull: NotEqual; the mask: Always)", Float) = 6
         [Enum(UnityEngine.Rendering.StencilOp)] _StencilPass ("Stencil pass (the hull: Keep; the mask: Replace)", Float) = 0
@@ -58,7 +59,7 @@ Shader "TimeDesk/HoverHull"
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
                 float _WidthPx, _Mask;
-                float4 _Centre;
+                float4 _Centre, _Half;
             CBUFFER_END
 
             struct Attributes
@@ -89,6 +90,23 @@ Shader "TimeDesk/HoverHull"
                     float2 away = (positionCS.xy / max(positionCS.w, 1e-5) - centreCS.xy / max(centreCS.w, 1e-5)) * screen;
                     float length2 = dot(away, away);
                     float2 toward = length2 > 1e-8 ? away * rsqrt(length2) : float2(0.0, 0.0);
+                    if (_Half.z <= 0.02 * max(_Half.x, _Half.y) && _Half.x > 0.0 && _Half.y > 0.0)
+                    {
+                        // A flat mesh (a paper, a cover): out square to its edges, so the rim is one width all round
+                        // (a push from the centre made it bulge where an edge's middle vertices lie: the 1 px tab).
+                        float4 xCS = TransformObjectToHClip(_Centre.xyz + float3(_Half.x, 0.0, 0.0));
+                        float4 yCS = TransformObjectToHClip(_Centre.xyz + float3(0.0, _Half.y, 0.0));
+                        float2 ax = (xCS.xy / max(xCS.w, 1e-5) - centreCS.xy / max(centreCS.w, 1e-5)) * screen;
+                        float2 ay = (yCS.xy / max(yCS.w, 1e-5) - centreCS.xy / max(centreCS.w, 1e-5)) * screen;
+                        float det = ax.x * ay.y - ax.y * ay.x;
+                        if (abs(det) > 1e-3)
+                        {
+                            float u = (away.x * ay.y - away.y * ay.x) / det;
+                            float v = (ax.x * away.y - ax.y * away.x) / det;
+                            float m = max(abs(u), abs(v));
+                            toward = m > 1e-5 ? (u * normalize(ax) + v * normalize(ay)) / m : float2(0.0, 0.0);
+                        }
+                    }
                     float px = _WidthPx * screen.y / 1080.0;
                     positionCS.xy += toward * px * 2.0 / screen * positionCS.w;
                 }

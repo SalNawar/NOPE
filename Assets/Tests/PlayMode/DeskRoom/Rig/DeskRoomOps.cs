@@ -50,7 +50,9 @@ public static class DeskRoomOps
         DeskRect mat = DeskLayout.Mat.Rect;
         bool folderOut = FindFolderOut();
         int papers = rects.Count - (folderOut ? 1 : 0);
-        float worst = 0f, off = 0f, paperWidth = 0f;
+        float worst = 0f, off = 0f, paperWidth = 0f, stitchOff = 0f;
+        DeskConfigSO[] configs = Resources.FindObjectsOfTypeAll<DeskConfigSO>();
+        float inset = configs.Length > 0 ? configs[0].matStitchInset : 0f;
         var tsv = new StringBuilder();
         for (int i = 0; i < rects.Count; i++)
         {
@@ -59,7 +61,10 @@ public static class DeskRoomOps
                             mat.CentreY - mat.Height / 2f - (a.CentreY - a.Height / 2f), a.CentreY + a.Height / 2f - (mat.CentreY + mat.Height / 2f));
             tsv.AppendLine(string.Join("\t", name, i < papers ? "paper" : "folder", F(a.CentreX), F(a.CentreY), F(a.Width), F(a.Height)));
             if (i < papers)
+            {
                 paperWidth += a.Width;
+                stitchOff = Mathf.Max(stitchOff, mat.CentreX - mat.Width / 2f + inset - (a.CentreX - a.Width / 2f), a.CentreX + a.Width / 2f - (mat.CentreX + mat.Width / 2f - inset));
+            }
             for (int j = i + 1; j < papers; j++)
                 if (i < papers)
                     worst = Mathf.Max(worst, Share(a, rects[j]));
@@ -69,6 +74,7 @@ public static class DeskRoomOps
         float free = folderOut ? mat.Width - rects[rects.Count - 1].Width : mat.Width;
         bool noRoom = paperWidth > free;
         runner.Assert($"deskRoom.{name}.overlap", "desk-full-rest", worst <= 0.25f || noRoom, $"{papers} papers {paperWidth * 1000f:0} mm wide, free mat {free * 1000f:0} mm{(noRoom ? " (no room)" : string.Empty)}, worst overlap {worst * 100f:0.0} %", "no two papers over 25 % of the smaller one's area, unless the mat has no room");
+        runner.Assert($"deskRoom.{name}.stitch", "desk-rests-2", name != "after" || stitchOff <= 0.002f, $"{papers} papers, farthest past the stitch line (the mat inset {inset * 1000f:0} mm) {Mathf.Max(0f, stitchOff) * 1000f:0.0} mm", "every paper inside the mat's stitch line (only the check named after, the end of the make-room slide; the others are placed by the rig)");
         runner.Assert($"deskRoom.{name}.mat", "desk-full-rest", off <= 0.002f, $"{rects.Count} things, farthest off the mat {Mathf.Max(0f, off) * 1000f:0.0} mm", "every paper and the folder wholly on the mat");
     }
 
