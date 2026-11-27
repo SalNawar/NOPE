@@ -32,11 +32,11 @@
       "n": 0
     },
     {
-      "op": "sign"
-    },
-    {
       "op": "setDestination",
       "text": "Ottoman Iraq (Baghdad Vilayet) (Industrial)"
+    },
+    {
+      "op": "sign"
     },
     {
       "op": "waitTraveller",
