@@ -1652,6 +1652,12 @@ public static class StampRig
             yield return FixedStep(Settle(runner.Input.Play(path), 10));
             Report(runner, $"== stampHandBack {step.name}: passport {passport.Index} from {from} to the counter at {path.End}");
         }
+        yield return EndCase(runner, game, inst);
+    }
+
+    /// <summary>Waits until the case has ended after a hand-back, acknowledging a citation slip that holds the day.</summary>
+    private static IEnumerator EndCase(QaRunner runner, GameManager game, CaseInstance inst)
+    {
         // The case ends: the papers go; a citation slip (a wrong call) shows after it and holds the day until the player acknowledges it.
         float until = Time.realtimeSinceStartup + 25f;
         int quiet = 0;
@@ -1677,7 +1683,6 @@ public static class StampRig
         if (game != null && game.ActiveCase == inst && QaGame.TravellerAtDesk())
             throw new TimeoutException("stampHandBack: the case did not end.");
     }
-
     // ---------------- stampHandBackAt ----------------
 
     /// <summary>
@@ -1705,6 +1710,8 @@ public static class StampRig
         Vector2 from = GrabPoint(tray, passport, cam);
         Vector2 to = Screen2(point, cam);
         float before = label.alpha;
+        GameManager game = QaGame.Find<GameManager>();
+        CaseInstance inst = game != null ? game.ActiveCase : null;
         bool handedBack = false;
         void OnDecided(DeskStamp verdict) => handedBack = true;
         tray.Decided += OnDecided;
@@ -1758,6 +1765,8 @@ public static class StampRig
         runner.Assert($"handbackat.{name}", Owner, fails.Count == 0, measured,
             "the stamped passport held and let go in the counter strip" + (fails.Count > 0 ? "; FAIL: " + string.Join("; ", fails) : string.Empty));
         Report(runner, $"== handbackat.{name}: {(fails.Count == 0 ? "PASS" : "FAIL")} {measured}");
+        if (handedBack)
+            yield return EndCase(runner, game, inst);
     }
 
     // ---------------- stampView, stampStack ----------------
