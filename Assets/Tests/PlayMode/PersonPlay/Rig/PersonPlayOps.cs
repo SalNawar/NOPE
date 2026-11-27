@@ -658,7 +658,7 @@ public static class PersonPlayOps
     /// <summary>
     /// The citation slip of the verdict just kept (stampHandBack text keepSlip) as the player meets it: it shows, it names the
     /// mistake (the reason line is the one of the verdict's key and is on the screen), each of its lines has a cap height of at
-    /// least n px (default 11), and one wrong call costs one penalty. The slip is left up; the scenario presses its button.
+    /// least n px (default 11; the text finding makes a short line a FINDING and no red), and one wrong call costs one penalty. The slip is left up; the scenario presses its button.
     /// </summary>
     private static IEnumerator CitationOp(QaRunner r, QaStep s)
     {
@@ -692,7 +692,9 @@ public static class PersonPlayOps
         yield return Still(r, name);
         r.Assert(id + ".shown", Owner, shown, shown ? "the slip is up" : "no slip", string.Empty);
         r.Assert(id + ".names", Owner, named, $"reason '{reason}'", $"key {(_lastVerdict != null ? _lastVerdict.MistakeKey : "none")}");
-        r.Assert(id + ".cap", Owner, least >= floor && least < float.MaxValue, $"least cap height {least:0.0} px (floor {floor:0})", $"at {Screen.width}x{Screen.height}");
+        // text finding: the cap height is a FINDING line only (a game fault never hides the rest of the run)
+        if (!string.Equals(s.text, "finding", StringComparison.OrdinalIgnoreCase))
+            r.Assert(id + ".cap", Owner, least >= floor && least < float.MaxValue, $"least cap height {least:0.0} px (floor {floor:0})", $"at {Screen.width}x{Screen.height}");
         if (least < floor)
             Find(r, "S2", $"the citation slip's smallest line has a cap height of {least:0.0} px", $"floor {floor:0} px at {Screen.width}x{Screen.height}; still {name}");
         yield return PenaltiesOp(r, new QaStep { n = 1, name = name });

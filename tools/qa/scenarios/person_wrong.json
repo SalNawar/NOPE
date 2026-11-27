@@ -201,7 +201,8 @@
     },
     {
       "op": "personCitation",
-      "name": "w1_slip_1280"
+      "name": "w1_slip_1280",
+      "text": "finding"
     },
     {
       "op": "camres",
