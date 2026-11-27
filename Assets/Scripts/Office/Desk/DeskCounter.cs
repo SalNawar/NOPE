@@ -64,6 +64,14 @@ public sealed class DeskCounter : MonoBehaviour
     private MaterialPropertyBlock _block;
     private bool _handBack;
     private bool _hover;
+    private bool _held;
+    private float _fade;
+
+    /// <summary>How long the mark takes to fade in or out (seconds).</summary>
+    private const float FadeSeconds = 0.18f;
+
+    /// <summary>The mark's size as a share of the strip's depth (the label's box).</summary>
+    private const float MarkShare = 0.75f;
 
     /// <summary>The strip papers are handed back on, where Bind lays it (the guide's "counter" arrow points here; this object itself stays where the builder put it).</summary>
     public Transform Strip => zone != null ? zone.transform : transform;
@@ -83,6 +91,8 @@ public sealed class DeskCounter : MonoBehaviour
         zone.transform.SetPositionAndRotation(centre, Quaternion.LookRotation(_forward, Vector3.up));
         if (strip != null)
             strip.transform.localScale = new Vector3(2f * Mathf.Min(middle - left, right - middle), depth, 1f);
+        if (label != null)
+            ((RectTransform)label.transform).sizeDelta = new Vector2(0.6f, depth * MarkShare);
     }
 
     /// <summary>True when <paramref name="point"/> (on the desk) lies on the counter (DeskZones.OnCounter); false without a desk.</summary>
@@ -141,10 +151,11 @@ public sealed class DeskCounter : MonoBehaviour
     }
 
     /// <summary>Shows the strip (<paramref name="shown"/>: a traveller is at the desk) with the counter's name, or "▲ HAND BACK ▲" brighter (<paramref name="handBack"/>: the passport carries its verdict); lit while a dragged paper's pointer is over it (<paramref name="hover"/>), reading "STAMP THE PASSPORT FIRST" before the verdict.</summary>
-    public void Show(bool shown, bool handBack, bool hover = false)
+    public void Show(bool shown, bool handBack, bool hover = false, bool held = false)
     {
         if (zone != null && zone.activeSelf != shown)
             zone.SetActive(shown);
+        _held = held;
         if (handBack == _handBack && hover == _hover && label != null && !string.IsNullOrEmpty(label.text))
             return;
         _handBack = handBack;
@@ -152,6 +163,19 @@ public sealed class DeskCounter : MonoBehaviour
         if (label != null)
             label.text = UiText.Get(handBack ? "stamp.zone.handBack" : hover ? "stamp.zone.stampFirst" : "desk.counter");
         Tint();
+    }
+
+    /// <summary>
+    /// The mark names the counter only when it helps (counter-strip-9cm): "HAND BACK" while a paper is held and the passport
+    /// carries its verdict, "STAMP THE PASSPORT FIRST" while one is held over it before. It fades in and out with easing.
+    /// </summary>
+    private void Update()
+    {
+        if (label == null)
+            return;
+        float target = (_held && _handBack) || (_hover && !_handBack) ? 1f : 0f;
+        _fade = UiMotion.Amount.Still ? target : Mathf.MoveTowards(_fade, target, UiMotion.Delta(Time.unscaledDeltaTime) / FadeSeconds);
+        label.alpha = DeskZones.Ease(_fade);
     }
 
     /// <summary>The strip's tint for its state (Show).</summary>

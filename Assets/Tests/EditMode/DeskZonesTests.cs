@@ -1,9 +1,13 @@
+using System.IO;
+using System.Runtime.CompilerServices;
 using NUnit.Framework;
 
 /// <summary>The desk's counter and reading area in numbers (Papers, Please's zones, Saleh 2026-10-06).</summary>
 public class DeskZonesTests
 {
     private const float Eps = 1e-5f;
+
+    private static string Here([CallerFilePath] string here = "") => here;
 
     [Test]
     public void TheCounter_IsTheStripAtTheFarEdge()
@@ -12,6 +16,16 @@ public class DeskZonesTests
         Assert.IsTrue(DeskZones.OnCounter(0.17f, 0.3f, 0.14f), "inside the strip");
         Assert.IsFalse(DeskZones.OnCounter(0.15f, 0.3f, 0.14f), "nearer: the desk");
         Assert.IsFalse(DeskZones.OnCounter(-0.2f, 0.3f, 0.14f));
+    }
+
+    [Test]
+    public void TheCounter_AtNineCentimetres_TakesAPaperLetGoSevenCentimetresIn_NotTenCentimetresIn()
+    {
+        const float far = 0.4f, depth = 0.09f; // DeskConfigSO.counterDepth since counter-strip-9cm
+        Assert.IsTrue(DeskZones.OnCounter(far - 0.07f, far, depth), "7 cm in, where the papers came from: handed back");
+        Assert.IsFalse(DeskZones.OnCounter(far - 0.10f, far, depth), "10 cm in: not handed back");
+        string config = File.ReadAllText(Path.Combine(Path.GetDirectoryName(Here()), "..", "..", "Scripts", "Office", "DeskConfigSO.cs"));
+        StringAssert.Contains("public float counterDepth = 0.09f;", config, "the knob's default (a ScriptableObject field)");
     }
 
     [Test]

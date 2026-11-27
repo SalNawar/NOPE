@@ -152,8 +152,8 @@ public sealed class DeskConfigSO : ScriptableObject
     [Min(1)] public int refuseShakeCycles = 3;
 
     [Header("The counter and the desk (Papers, Please's zones, Saleh 2026-10-06)")]
-    /// <summary>The counter: the slim strip this deep (metres) at the desk's far edge along the office view, on the traveller's side (Saleh 2026-10-06: "reduce the size of the top counter line"; it was 0.14); a paper dropped there once the passport carries its verdict hands the papers back, before that it bounces back to the desk.</summary>
-    [FormerlySerializedAs("handBackDepth"), Min(0.02f)] public float counterDepth = 0.05f;
+    /// <summary>The counter: the slim strip this deep (metres) at the desk's far edge along the office view, on the traveller's side (Saleh 2026-10-06: "reduce the size of the top counter line"; it was 0.14; 0.09 since the counter-strip-9cm run, 2026-11-27: a paper let go 7 cm in, where the papers came from, was refused at 5 cm); a paper dropped there once the passport carries its verdict hands the papers back, before that it bounces back to the desk.</summary>
+    [FormerlySerializedAs("handBackDepth"), Min(0.02f)] public float counterDepth = 0.09f;
 
     /// <summary>How far nearer than the counter's far edge the papers handed over land (metres: their centres' row, DeskZones.CounterSpot); small papers there reach over the slim strip onto the desk. 0.07 x 1.8 (D66: the papers grew 1.8 times; at 0.07 a passport or a form, 19 cm deep on the counter, passed the far edge under the counter's lip).</summary>
     [Min(0f)] public float counterSpotInset = 0.126f;
