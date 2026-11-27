@@ -209,14 +209,14 @@ MonoBehaviour:
           centre: 0
         - field: 3
           value:
-            x0: 0.374
+            x0: 0.3375
             y0: 0.56298
             x1: 0.912
             y1: 0.61437
           label:
-            x0: 0.1565
+            x0: 0.1585
             y0: 0.56878
-            x1: 0.37
+            x1: 0.32
             y1: 0.59969
           relabel: 0
           labelText: PLACE OF WORK (ERA)
