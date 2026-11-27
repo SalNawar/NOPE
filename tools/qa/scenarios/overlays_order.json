@@ -1,0 +1,103 @@
+{
+  "name": "overlays_order",
+  "owner": "OVERLAYS",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "overlays_order (night 2026-11-28, overlays-order): the overlays keep apart. Day 1 with the tutorial: the sign is pressed under the tutorial plate (the presses assertion: nothing covers the AVAILABLE sign), the traveller's bubble shows in the office view, then the PC opens (Q) and the bubble must not lie on the PC's glass; both screens."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "still",
+      "name": "o_plate"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "o_bubble"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "o_pc"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "o_pc"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "o_back"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "o_back"
+    }
+  ]
+}

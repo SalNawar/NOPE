@@ -484,7 +484,7 @@ public sealed class QaRunner : MonoBehaviour
             yield return Input.Play(QaPaths.Click(p.Value));
             yield break;
         }
-        Unreached(step, go.name, top, "click event sent", note);
+        Unreached(step, $"{go.name} (screen point {(p.HasValue ? $"{p.Value.x:0},{p.Value.y:0}" : "off screen")}, y from the bottom)", top, "click event sent", note);
         ExecuteEvents.Execute(go, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
         yield return null;
     }
