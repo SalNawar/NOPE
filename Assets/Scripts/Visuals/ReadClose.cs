@@ -106,6 +106,18 @@ public static class ReadClose
     }
 
     /// <summary>
+    /// The lift's ratio toward the eye kept so the sheet lies nearer than the
+    /// desk front's top edge: <paramref name="frontDepth"/> is that edge's
+    /// distance ahead of the eye along its axis, <paramref name="restDepth"/> the
+    /// sheet's at rest, <paramref name="share"/> the part of the edge's depth
+    /// the sheet keeps. A lifted paper faces the eye, so a deeper sheet is
+    /// covered by the front where a 5:4 frame sees it. No limit when the edge is
+    /// not ahead of the eye.
+    /// </summary>
+    public static float KeepFront(float ratio, float frontDepth, float restDepth, float share) =>
+        frontDepth > 0f && restDepth > 0f ? Math.Min(ratio, frontDepth * share / restDepth) : ratio;
+
+    /// <summary>
     /// Where the lifted paper's centre goes on the screen (pixels, y up from
     /// the bottom): the point (<paramref name="x"/>, <paramref name="y"/>)
     /// moved just enough that a paper <paramref name="halfW"/> by

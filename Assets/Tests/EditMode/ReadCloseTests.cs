@@ -147,4 +147,13 @@ public class ReadCloseTests
         turn.Settle(3);
         Assert.IsTrue(turn.Want(3, true), "it was not lifted when picked: it lifts as usual");
     }
+
+    /// <summary>The lift stays nearer than the desk front's top edge (sweep 1 of alpha_1127, lines 34 and 42: at 5:4 the front covered a lifted paper's foot): a sheet deeper than the edge is pulled in to its share, one already nearer or an edge not ahead of the eye is left alone.</summary>
+    [Test]
+    public void KeepFront_PullsADeepSheetInToTheEdge()
+    {
+        Assert.AreEqual(0.57f, ReadClose.KeepFront(0.8f, 1.5f, 2.5f, 0.95f), 1e-4f);
+        Assert.AreEqual(0.4f, ReadClose.KeepFront(0.4f, 1.5f, 2.5f, 0.95f), 1e-6f);
+        Assert.AreEqual(0.8f, ReadClose.KeepFront(0.8f, -1f, 2.5f, 0.95f), 1e-6f);
+    }
 }

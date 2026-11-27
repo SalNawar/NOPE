@@ -41,14 +41,14 @@ public sealed class BoothUnderlay : MonoBehaviour
     /// <summary>Where the counter's floor ends (world z, m): just before the hall's painted canvas (the AnimeHall's registered layers, about z 17.0 at the sight line's height), so it never draws over the canvas past it.</summary>
     public const float FloorEnd = 16.9f;
 
-    /// <summary>The desk's front apron (world, m): its plane just behind the desk's front edge face (z about -1.31), its top behind that face, its bottom under the lowest ray of a 5:4 office frame (y 0.49).</summary>
-    public const float ApronZ = -1.27f, ApronTop = 1.02f, ApronBottom = -0.6f, ApronHalfWidth = 3f;
+    /// <summary>The desk's front apron (world, m): its plane just behind the desk's front edge face (z about -1.31), its top behind that face, its bottom under the lowest ray of a 5:4 office frame (y 0.49), with room for the gradient to darken inside the frame (a bottom far below it left the visible part one flat tone).</summary>
+    public const float ApronZ = -1.27f, ApronTop = 1.02f, ApronBottom = 0.3f, ApronHalfWidth = 3f;
 
     /// <summary>The hall floor's tone and the counter's shade at its foot (sRGB): the up-facing plate shows about 1.5 times brighter under the hour's light, so the far end lands on the painted floor's (85, 71, 53) just above the counter (the office still, day 1).</summary>
     private static readonly Color32 FloorFar = new Color32(56, 48, 38, 255), FloorNear = new Color32(45, 37, 29, 255);
 
-    /// <summary>The desk front's painted tone under its lip (sRGB; the 5:4 office still) and its shade at the floor.</summary>
-    private static readonly Color32 ApronTopColour = new Color32(49, 28, 12, 255), ApronBottomColour = new Color32(20, 12, 6, 255);
+    /// <summary>The desk front's painted tone under its lip (sRGB; the 5:4 office still: it lands on the shell's front face above it, 73 40 20 at the seam, so no hard edge shows) and its shade at the floor.</summary>
+    private static readonly Color32 ApronTopColour = new Color32(76, 49, 25, 255), ApronBottomColour = new Color32(20, 12, 6, 255);
 
     /// <summary>The gaps' shadow tone (sRGB): the desk's ink-line brown; the up-facing plate shows about 1.5 times brighter under the hour's light.</summary>
     private static readonly Color32 WellShadow = new Color32(24, 15, 9, 255);

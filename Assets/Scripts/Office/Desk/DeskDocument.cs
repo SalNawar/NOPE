@@ -974,6 +974,12 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>The one paper on the desk lifted to read (ReadTurn, by instance id).</summary>
     private static readonly ReadTurn ReadTurns = new ReadTurn();
 
+    /// <summary>True while a paper is lifted to read: the office's edge tabs hide, so the top tab never covers its print (CityView.ShowControls).</summary>
+    public static bool ReadLifted => ReadTurns.Lifted != -1; // instance ids of runtime objects are negative: only -1 is none (ReadTurn)
+
+    /// <summary>How far in front of the apron plane the desk's front face lies (m), and the share of the depth to it a lifted paper keeps (never touching it).</summary>
+    private const float DeskFrontMargin = 0.05f, DeskFrontShare = 0.95f;
+
     /// <summary>True while the pointer is over the paper above the lift's bottom band in inspect mode (OnPointerMove, OnPointerExit).</summary>
     private bool _pointerOn;
 
@@ -1032,6 +1038,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         magnify = ReadClose.Magnify(valueShare * h, labelShare * h, knobs.valueCapPx, knobs.labelCapPx, w, h, Screen.width, Screen.height, bottom, knobs.topCrop);
         (float x, float y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f, h * magnify / 2f, Screen.width, Screen.height, bottom);
         ratio = OnTopRatio(eye);
+        // the sheet faces the eye: it must lie nearer than the desk front's top edge, or at 5:4 the front's face and its edge line cover the sheet's foot
+        float lip = Vector3.Dot(new Vector3(eye.transform.position.x, BoothUnderlay.ApronTop, BoothUnderlay.ApronZ - DeskFrontMargin) - eye.transform.position, eye.transform.forward);
+        ratio = ReadClose.KeepFront(ratio, lip, centre.z, DeskFrontShare);
         Vector3 direction = eye.ScreenPointToRay(new Vector3(x, y, 0f)).direction;
         float along = Vector3.Dot(direction, eye.transform.forward);
         if (along <= 1e-4f)
