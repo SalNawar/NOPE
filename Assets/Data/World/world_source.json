@@ -30589,7 +30589,7 @@
       },
       {
         "key": "controls.deskTab",
-        "text": "DESK",
+        "text": "OFFICE VIEW",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -30619,7 +30619,7 @@
       },
       {
         "key": "city.back",
-        "text": "DESK",
+        "text": "OFFICE VIEW",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -52811,7 +52811,7 @@
           },
           {
             "key": "controls.deskTab",
-            "text": "SCRIVANIA"
+            "text": "UFFICIO"
           },
           {
             "key": "controls.stampsTab",
@@ -52831,7 +52831,7 @@
           },
           {
             "key": "city.back",
-            "text": "SCRIVANIA"
+            "text": "UFFICIO"
           },
           {
             "key": "desk.rulebook.title",
@@ -61259,7 +61259,7 @@
           },
           {
             "key": "controls.deskTab",
-            "text": "TISCH"
+            "text": "BÜRO"
           },
           {
             "key": "controls.stampsTab",
@@ -61279,7 +61279,7 @@
           },
           {
             "key": "city.back",
-            "text": "TISCH"
+            "text": "BÜRO"
           },
           {
             "key": "desk.rulebook.title",
@@ -69907,7 +69907,7 @@
           },
           {
             "key": "controls.deskTab",
-            "text": "办公桌"
+            "text": "办公室"
           },
           {
             "key": "controls.stampsTab",
@@ -69927,7 +69927,7 @@
           },
           {
             "key": "city.back",
-            "text": "办公桌"
+            "text": "办公室"
           },
           {
             "key": "desk.rulebook.title",
@@ -77911,7 +77911,7 @@
           },
           {
             "key": "controls.deskTab",
-            "text": "デスク"
+            "text": "オフィス"
           },
           {
             "key": "controls.stampsTab",
@@ -77931,7 +77931,7 @@
           },
           {
             "key": "city.back",
-            "text": "デスク"
+            "text": "オフィス"
           },
           {
             "key": "desk.rulebook.title",
@@ -79638,6 +79638,10 @@
           {
             "native": "デスク",
             "english": "desk"
+          },
+          {
+            "native": "オフィス",
+            "english": "office"
           },
           {
             "native": "に",
