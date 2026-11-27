@@ -34,7 +34,7 @@ using Object = UnityEngine.Object;
 /// <item><c>personSettle</c>: waits until the camera is still (a stamp aimed on a moving camera lands off the pointer's spot).</item>
 /// <item><c>personReadout</c> (text = a label, name): reads the compare readout at the bottom centre (its text decides; an empty strip
 /// fails the step) and the line's look, keeps them for the decision and takes the still.</item>
-/// <item><c>personDecide</c>: the decision of the case from the readouts' text kept (a MISMATCH: deny;
+/// <item><c>personDecide</c>: the decision of the case from the readouts' text kept (a MISMATCH or a DEVIATION LOGGED: deny;
 /// else approve); <c>stampAim</c> with the text "readout" stamps it.</item>
 /// <item><c>personVerdict</c> (name): asserts the case was scored correct and no citation slip came.</item>
 /// </list>
@@ -582,7 +582,7 @@ public static class PersonPlayOps
             if (t.gameObject.activeInHierarchy && t != text && t.text != null && t.text.IndexOf("MATCH", StringComparison.OrdinalIgnoreCase) >= 0)
                 Rep(r, $"   other text with MATCH: {QaGame.Where(t.gameObject)} '{t.text}'");
         // the decision comes from the readout's text for every compare; an empty strip fails the step
-        bool mismatch = strip.IndexOf("MISMATCH", StringComparison.OrdinalIgnoreCase) >= 0;
+        bool mismatch = strip.IndexOf("MISMATCH", StringComparison.OrdinalIgnoreCase) >= 0 || strip.IndexOf("DEVIATION LOGGED", StringComparison.OrdinalIgnoreCase) >= 0; // a photo that differs reads DEVIATION LOGGED, not MISMATCH
         if (strip.Length == 0)
         {
             Find(r, "S2", $"the {s.text} compare gives no readout at the bottom centre", $"the strip is empty (line look {look}); still {name}");
