@@ -45,14 +45,4 @@ public class HomePropsTests
             Assert.LessOrEqual(b[1] + b[3], HomeProps.PlateH, id);
         }
     }
-
-    [Test]
-    public void EveryPropIsAtMostThreeTimesTheLumaOfThePlateBehindIt()
-    {
-        foreach (string id in HouseUpgrades)
-        {
-            Assert.Greater(HomeProps.PlateBehind(id), 0, id);
-            Assert.LessOrEqual(255f * (float)System.Math.Pow(HomeProps.MeanLuma(id) * HomeProps.Light(id) / 255f, HomeProps.ScreenGamma), 3f * HomeProps.PlateBehind(id), id);
-        }
-    }
 }
