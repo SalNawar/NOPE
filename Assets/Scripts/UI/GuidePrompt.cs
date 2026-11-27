@@ -157,7 +157,7 @@ public sealed class GuidePrompt : MonoBehaviour
         }
         if (line != null)
         {
-            // The plate's line is at least QuietLineLeast canvas px (about 12 px on a 1280x1024 screen), so it reads (the builder's 14 px floor gave 7 px there).
+            // The plate's line takes the largest size that fits, up to QuietLineMost canvas px (a capital about 11 px high on a 1280x1024 screen for the tutorial's lines); the builder's 22 px top and 14 px floor gave 7 px there.
             line.fontSizeMax = QuietLineMost;
             line.fontSizeMin = QuietLineLeast;
         }
@@ -183,7 +183,7 @@ public sealed class GuidePrompt : MonoBehaviour
     }
 
     /// <summary>The quiet look's line size range (canvas px).</summary>
-    private const float QuietLineLeast = 18f, QuietLineMost = 22f;
+    private const float QuietLineLeast = 16f, QuietLineMost = 26f;
 
     /// <summary>The quiet look's arrow scale, ink (the painting's lamp amber) and bob (the plate's scale and margin: ChromeLayout).</summary>
     private const float QuietArrowScale = 0.7f, QuietBob = 3f;

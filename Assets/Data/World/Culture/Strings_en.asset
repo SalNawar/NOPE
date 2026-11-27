@@ -2914,7 +2914,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: guide.remindLine
-    text: Check the destination, the date and the photo.
+    text: Check destination, date and photo.
     gloss: 0
     tier: 0
   - key: settings.replayTutorial

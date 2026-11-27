@@ -30789,7 +30789,7 @@
       },
       {
         "key": "guide.remindLine",
-        "text": "Check the destination, the date and the photo.",
+        "text": "Check destination, date and photo.",
         "gloss": "None",
         "tier": "Full"
       },
@@ -84706,7 +84706,7 @@
         "categories": [],
         "form": "",
         "target": "sign",
-        "text": "Click the AVAILABLE sign to open the desk. The shift clock starts and the first traveller comes."
+        "text": "Click the AVAILABLE sign. The shift clock starts and the first traveller comes."
       },
       {
         "id": "desk",
