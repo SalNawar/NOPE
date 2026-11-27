@@ -1,0 +1,170 @@
+{
+  "name": "briefing_news",
+  "owner": "FLOW",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "briefing-news (2026-11-28, sweep 1 lines 12 to 14): the morning briefing on days 1, 12 and 21 at 1920x1080 and 1280x1024: a still and briefing.layout.newsFit at each (every text at least 11 px cap at 1920, 9 px at 1280; no grey rule crosses the story; nothing cut), plus briefing.layout.memoClear."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1,
+      "f": 240
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "d1_briefing"
+    },
+    {
+      "op": "briefingNewsFit",
+      "name": "d1_A1"
+    },
+    {
+      "op": "briefingMemoClear",
+      "name": "d1_A1"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "d1_briefing"
+    },
+    {
+      "op": "briefingNewsFit",
+      "name": "d1_A4"
+    },
+    {
+      "op": "briefingMemoClear",
+      "name": "d1_A4"
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12,
+      "f": 240
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "d12_briefing"
+    },
+    {
+      "op": "briefingNewsFit",
+      "name": "d12_A1"
+    },
+    {
+      "op": "briefingMemoClear",
+      "name": "d12_A1"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "d12_briefing"
+    },
+    {
+      "op": "briefingNewsFit",
+      "name": "d12_A4"
+    },
+    {
+      "op": "briefingMemoClear",
+      "name": "d12_A4"
+    },
+    {
+      "op": "jumpDay",
+      "n": 21
+    },
+    {
+      "op": "flowSettled"
+    },
+    {
+      "op": "waitOffice",
+      "n": 21,
+      "f": 400
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "d21_briefing"
+    },
+    {
+      "op": "briefingNewsFit",
+      "name": "d21_A1"
+    },
+    {
+      "op": "briefingMemoClear",
+      "name": "d21_A1"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "d21_briefing"
+    },
+    {
+      "op": "briefingNewsFit",
+      "name": "d21_A4"
+    },
+    {
+      "op": "briefingMemoClear",
+      "name": "d21_A4"
+    }
+  ]
+}
