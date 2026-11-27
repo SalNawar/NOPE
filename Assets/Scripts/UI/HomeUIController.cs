@@ -953,7 +953,7 @@ public sealed class HomeUIController : MonoBehaviour
     private const float HouseHeadPad = 10f;
     private const float HouseHeadTile = 30f;
     private const float HouseHeadFontSize = 24f;
-    private const float HouseCardHeight = 140f; // holds a 2 line name and a 3 line state ("Needs Medicine Cabinet")
+    private const float HouseCardHeight = 148f; // holds a 2 line name and a 3 line state of 25 px lines ("Needs Medicine Cabinet")
     private const float HouseNameHeight = 54f;
     private const float HouseNameSpacing = 1f;
     private const float HouseCardMaxWidth = 300f;
