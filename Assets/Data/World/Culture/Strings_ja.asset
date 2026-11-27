@@ -2545,7 +2545,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: controls.deskTab
-    text: "\u30C7\u30B9\u30AF"
+    text: "\u30AA\u30D5\u30A3\u30B9"
     gloss: 0
     tier: 0
   - key: controls.stampsTab
@@ -2565,7 +2565,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: city.back
-    text: "\u30C7\u30B9\u30AF"
+    text: "\u30AA\u30D5\u30A3\u30B9"
     gloss: 0
     tier: 0
   - key: desk.rulebook.title
@@ -4146,6 +4146,24 @@ MonoBehaviour:
   words:
   - native: "\u3053\u306E\u4E8C\u3064"
     english: these two
+  - native: "\u6240\u898B\u306A\u3057"
+    english: no findings
+  - native: "\u6B21\u306E\u66F8\u985E\u306F\u3053\u3053\u306B\u958B\u304D\u307E\u3059"
+    english: the next paper opens here
+  - native: "\u3053\u306E\u5074\u3092\u9078\u3076"
+    english: select this side
+  - native: "\u3053\u3053\u306B\u66F8\u985E\u3092\u30C9\u30ED\u30C3\u30D7\u3059\u308B\u304B"
+    english: drop a paper here, or
+  - native: "\u30C9\u30C3\u30AF\u306E\u66F8\u985E\u3092\u30AF\u30EA\u30C3\u30AF"
+    english: click a paper in the dock
+  - native: "\u3064\u9078\u3093\u3067\u304F\u3060\u3055\u3044"
+    english: pick one
+  - native: "\u30C7\u30FC\u30BF\u4E00\u81F4"
+    english: matching data
+  - native: "\u95A2\u4FC2\u306A\u3057"
+    english: no relation
+  - native: "\u30B9\u30DA\u30FC\u30B9\u30AD\u30FC\u3067\u691C\u67FB\u3057\u307E\u3059"
+    english: press Space to inspect
   - native: "\u691C\u67FB\u306E\u30AA\u30F3\u3068\u30AA\u30D5"
     english: inspect on or off
   - native: "\u7E70\u308A\u8FD4\u3057\u3066"
@@ -4198,6 +4216,8 @@ MonoBehaviour:
     english: Stability
   - native: "\u30C7\u30B9\u30AF"
     english: desk
+  - native: "\u30AA\u30D5\u30A3\u30B9"
+    english: office
   - native: "\u306B"
     english: to
   - native: "\u623B\u308B"

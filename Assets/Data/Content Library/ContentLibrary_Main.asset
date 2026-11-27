@@ -20044,7 +20044,8 @@ MonoBehaviour:
       categories: 
       form: 
       target: sign
-      text: "Click the AVAILABLE sign. The shift clock starts and the first traveller comes."
+      text: Click the AVAILABLE sign. The shift clock starts and the first traveller
+        comes.
     - id: desk
       action: 2
       categories: 
@@ -20062,13 +20063,15 @@ MonoBehaviour:
       categories: 0a000000
       form: 
       target: rulebook
-      text: "Click the Passport's Destination. Click today's rule in the rulebook. Is it open today?"
+      text: Click the Passport's Destination. Click today's rule in the rulebook.
+        Is it open today?
     - id: expiry
       action: 4
       categories: 0d000000
       form: 
       target: calendar
-      text: "Click the Passport's Valid Until. Press {stamps} for the office view. Click the calendar. Is the Passport valid?"
+      text: Click the Passport's Valid Until. Press {stamps} for the office view.
+        Click the calendar. Is the Passport valid?
     - id: stamp
       action: 6
       categories: 
@@ -20081,8 +20084,9 @@ MonoBehaviour:
       categories: 
       form: 
       target: counter
-      text: "Now hand back the papers. Drag the stamped Passport onto the counter."
-    ftueDone: "That is the job. The rulebook's GUIDE tab explains every rule. New rules add new pages. F1 lists the keys."
+      text: Now hand back the papers. Drag the stamped Passport onto the counter.
+    ftueDone: That is the job. The rulebook's GUIDE tab explains every rule. New
+      rules add new pages. F1 lists the keys.
   lore:
     clueChance: 0.35
     linesMin: 2

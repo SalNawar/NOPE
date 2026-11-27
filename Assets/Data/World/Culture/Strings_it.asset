@@ -494,11 +494,11 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: finding.note.OtherPlace
-    text: "Queste due cose non sono collegate."
+    text: Queste due cose non sono collegate.
     gloss: 0
     tier: 0
   - key: finding.note.OtherPerson
-    text: "Queste due cose non sono collegate."
+    text: Queste due cose non sono collegate.
     gloss: 0
     tier: 0
   - key: finding.note.TwoTruths
@@ -511,7 +511,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: finding.note.RuleByComparison
-    text: "Queste due cose non sono collegate."
+    text: Queste due cose non sono collegate.
     gloss: 0
     tier: 0
   - key: finding.note.RuleNotForTraveller
@@ -1380,63 +1380,63 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: keys.inspect
-    text: "Ispezione attiva o disattiva"
+    text: Ispezione attiva o disattiva
     gloss: 0
     tier: 0
   - key: lens.home
-    text: "Home"
+    text: Home
     gloss: 0
     tier: 0
   - key: lens.findings.none
-    text: "Nessun rilievo"
+    text: Nessun rilievo
     gloss: 0
     tier: 0
   - key: lens.findings.one
-    text: "1 rilievo"
+    text: 1 rilievo
     gloss: 0
     tier: 0
   - key: lens.findings.many
-    text: "{0} rilievi"
+    text: '{0} rilievi'
     gloss: 0
     tier: 0
   - key: lens.inspect
-    text: "Ispeziona"
+    text: Ispeziona
     gloss: 0
     tier: 0
   - key: lens.inspect.key
-    text: "Spazio"
+    text: Spazio
     gloss: 0
     tier: 0
   - key: lens.tag.here
-    text: "Il prossimo documento si apre qui"
+    text: Il prossimo documento si apre qui
     gloss: 0
     tier: 0
   - key: lens.tag.other
-    text: "Seleziona questo lato"
+    text: Seleziona questo lato
     gloss: 0
     tier: 0
   - key: lens.empty
-    text: "Trascina qui un documento, o clicca un documento nel dock."
+    text: Trascina qui un documento, o clicca un documento nel dock.
     gloss: 0
     tier: 0
   - key: lens.pick.second
-    text: "Scegli una seconda cosa."
+    text: Scegli una seconda cosa.
     gloss: 0
     tier: 0
   - key: lens.answer.match
-    text: "Dati coincidenti"
+    text: Dati coincidenti
     gloss: 0
     tier: 0
   - key: lens.answer.differ
-    text: "Discrepanza"
+    text: Discrepanza
     gloss: 0
     tier: 0
   - key: lens.answer.none
-    text: "Nessun rapporto"
+    text: Nessun rapporto
     gloss: 0
     tier: 0
   - key: lens.inspect.hint
-    text: "Premi Spazio per ispezionare."
+    text: Premi Spazio per ispezionare.
     gloss: 0
     tier: 0
   - key: keys.pick
@@ -2563,7 +2563,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: controls.deskTab
-    text: SCRIVANIA
+    text: UFFICIO
     gloss: 0
     tier: 0
   - key: controls.stampsTab
@@ -2583,7 +2583,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: city.back
-    text: SCRIVANIA
+    text: UFFICIO
     gloss: 0
     tier: 0
   - key: desk.rulebook.title
@@ -4181,13 +4181,33 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
-  - native: "Queste"
+  - native: Queste
     english: these
-  - native: "collegate"
+  - native: collegate
     english: connected
-  - native: "attiva"
+  - native: Home
+    english: home
+  - native: rilievo
+    english: finding
+  - native: rilievi
+    english: findings
+  - native: Ispeziona
+    english: inspect
+  - native: Spazio
+    english: space
+  - native: dock
+    english: dock
+  - native: seconda
+    english: second
+  - native: coincidenti
+    english: matching
+  - native: Discrepanza
+    english: discrepancy
+  - native: ispezionare
+    english: to inspect
+  - native: attiva
     english: on
-  - native: "disattiva"
+  - native: disattiva
     english: off
   - native: ripetere
     english: repeat
