@@ -33,7 +33,7 @@ public static class DaterImpressionArt
     /// <summary>An impression texture's size in pixels (its aspect is the mark's on the paper).</summary>
     public const int Width = 480, Height = 216;
 
-    /// <summary>The verdict words' inks, dark enough to read at 4.5:1 on the paper (STAMP-LABELS-INK) and still the stamps' own green and red (Saleh 2026-10-07: "approve and deny stamp need to be green and red so they are easy to tell apart"): APPROVED's green, DENIED's red; and the dark navy of the date and the BY line, so every print shows its date clearly.</summary>
+    /// <summary>The verdict words' inks, dark enough that the lifted print reads about 5:1 on the paper and the print at rest about 3.7 to 4.1:1 (STAMP-LABELS-INK) and still the stamps' own green and red (Saleh 2026-10-07: "approve and deny stamp need to be green and red so they are easy to tell apart"): APPROVED's green, DENIED's red; and the dark navy of the date and the BY line, so every print shows its date clearly.</summary>
     public static readonly Color32 ApprovedInk = new Color32(14, 88, 38, 255), DeniedInk = new Color32(152, 20, 26, 255), DateInk = new Color32(26, 30, 58, 255);
 
     /// <summary>The rows (shares of the height, from the top): the word, the date, the BY line.</summary>
