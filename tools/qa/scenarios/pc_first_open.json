@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "pc-first-open: the e2e_run day 1 path (title to the hand-back), then the PC glass 0.3 s and 2 s after Q at 1920x1080, a resize while open, a close, and a reopen at 1280x1024. The glass must show the PC screen (START bar, clock)."
+      "text": "pc-first-open: the e2e_run day 1 path, then the PC glass 0.3 s and 2 s after Q at 1920x1080, a resize while open, a close and a reopen at 1280x1024. The next traveller's call closes the PC by design, so the rig waits for the arrival before Q. The glass must show the PC screen."
     },
     {
       "op": "title"
@@ -215,6 +215,14 @@
     {
       "op": "stampHandBack",
       "n": 0
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
     },
     {
       "op": "key",
