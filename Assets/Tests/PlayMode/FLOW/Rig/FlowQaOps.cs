@@ -110,6 +110,8 @@ public static class FlowQaOps
             QaRunner.RegisterOp("qaTitle", TitleOp);
         if (!QaRunner.IsKnownOp("qaHome"))
             QaRunner.RegisterOp("qaHome", Home);
+        if (!QaRunner.IsKnownOp("qaWallet"))
+            QaRunner.RegisterOp("qaWallet", Wallet);
     }
 
     // -----------------------------------------------------------------
@@ -686,6 +688,18 @@ public static class FlowQaOps
         runner.Assert($"title.{(string.IsNullOrEmpty(step.name) ? "title" : step.name)}", Owner, open && shown == want,
             $"title panel shown {open}, Continue shown {shown} (expected {want}); save slot: {string.Join(", ", SaveSystem.Files.Where(File.Exists).Select(Path.GetFileName))}",
             "The Title offers Continue only for a save this build can continue (RUN-SAFE, BUG-35a; BLD-09: an old save)");
+    }
+
+    // -----------------------------------------------------------------
+    // qaWallet
+    // -----------------------------------------------------------------
+
+    /// <summary>qaWallet (text): forces the Future currency the wallet shows, as the longest published one ("Sterling token (GBT)"), so the plates are measured with the longest word.</summary>
+    private static IEnumerator Wallet(QaRunner runner, QaStep step)
+    {
+        typeof(CultureThemeService).GetProperty("FutureCurrency").SetValue(CultureThemeService.Instance, step.text);
+        Debug.Log($"[FlowQaOps] wallet word forced to '{step.text}'.");
+        yield return null;
     }
 
     // -----------------------------------------------------------------

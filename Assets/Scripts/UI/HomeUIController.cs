@@ -237,11 +237,11 @@ public sealed class HomeUIController : MonoBehaviour
         backdrop.color = Color.Lerp(Color.white, deepNight, Mathf.Clamp01(lateness));
         _propTint = backdrop.color;
         foreach (var part in _propParts)
-            part.Key.color = part.Value * PropLight * _propTint;
+            part.Key.color = part.Value * _propTint;
     }
 
-    /// <summary>The plate's cool evening light on a prop's flat colours.</summary>
-    private static readonly Color PropLight = new Color(0.8f, 0.82f, 0.95f, 1f);
+    /// <summary>The plate's cool evening light on a prop's flat colours (the blue lean; the strength is HomeProps.Light).</summary>
+    private static readonly Color PropHue = new Color(0.96f, 0.99f, 1.14f, 1f);
 
     /// <summary>The backdrop's tint after a late shift, which the props share.</summary>
     private Color _propTint = Color.white;
@@ -274,6 +274,7 @@ public sealed class HomeUIController : MonoBehaviour
                 Debug.LogWarning($"[HomeUI] No prop for the house upgrade '{upgrade.id}'.");
                 continue;
             }
+            float light = HomeProps.Light(upgrade.id);
             var root = new GameObject("Prop_" + upgrade.id, typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
             root.SetParent(backdrop.rectTransform, false);
             root.anchorMin = Vector2.zero;
@@ -286,10 +287,10 @@ public sealed class HomeUIController : MonoBehaviour
                 part.anchorMin = new Vector2((float)r.X / HomeProps.PlateW, 1f - (float)(r.Y + r.H) / HomeProps.PlateH);
                 part.anchorMax = new Vector2((float)(r.X + r.W) / HomeProps.PlateW, 1f - (float)r.Y / HomeProps.PlateH);
                 part.offsetMin = part.offsetMax = Vector2.zero;
-                var own = new Color(((r.Rgb >> 16) & 255) / 255f, ((r.Rgb >> 8) & 255) / 255f, (r.Rgb & 255) / 255f, 1f);
+                var own = new Color(((r.Rgb >> 16) & 255) / 255f, ((r.Rgb >> 8) & 255) / 255f, (r.Rgb & 255) / 255f, 1f) * PropHue * light;
                 Image image = part.GetComponent<Image>();
                 image.raycastTarget = false;
-                image.color = own * PropLight * _propTint;
+                image.color = own * _propTint;
                 _propParts.Add(new KeyValuePair<Image, Color>(image, own));
             }
             _props[upgrade.id] = root;
