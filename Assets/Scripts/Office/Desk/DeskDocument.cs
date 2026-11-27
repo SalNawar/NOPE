@@ -1109,9 +1109,10 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <paramref name="done"/>; a carry that replaces one still running calls
     /// that one's <paramref name="cut"/> (its machine lets go). It starts from
     /// where it shows (CarriedFrom): how far it still hangs over its place
-    /// moves into its root.
+    /// moves into its root. <paramref name="smooth"/>: eased in and out over
+    /// <paramref name="seconds"/> instead of the desk's spring (a long slide).
     /// </summary>
-    public void Carry(IReadOnlyList<Vector3> way, Quaternion facing, float seconds, Action done, Action cut = null)
+    public void Carry(IReadOnlyList<Vector3> way, Quaternion facing, float seconds, Action done, Action cut = null, bool smooth = false)
     {
         if (_lowering)
         {
@@ -1126,7 +1127,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
             _settling = false;
             ShowFeel();
         }
-        _carry.Start(transform, way, facing, seconds, done, cut);
+        _carry.Start(transform, way, facing, seconds, done, cut, smooth);
     }
 
     /// <summary>

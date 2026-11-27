@@ -24,13 +24,15 @@ public sealed class DeskCarry
     private Quaternion _turnFrom = Quaternion.identity, _turnTo = Quaternion.identity;
     private float _seconds, _elapsed;
     private Action _done, _cut;
+    private bool _smooth;
 
     /// <summary>True while the thing is carried.</summary>
     public bool Running { get; private set; }
 
     /// <summary>Starts carrying <paramref name="thing"/> along <paramref name="way"/> (world points, from where it is) in <paramref name="seconds"/>, turning to <paramref name="facing"/>; <paramref name="done"/> when it lands, <paramref name="cut"/> if it never does (replaced or stopped). A carry still running is cut first.</summary>
-    public void Start(Transform thing, IReadOnlyList<Vector3> way, Quaternion facing, float seconds, Action done, Action cut = null)
+    public void Start(Transform thing, IReadOnlyList<Vector3> way, Quaternion facing, float seconds, Action done, Action cut = null, bool smooth = false)
     {
+        _smooth = smooth;
         Stop();
         _way.Clear();
         _way.Add((thing.position.x, thing.position.y, thing.position.z));
@@ -64,7 +66,7 @@ public sealed class DeskCarry
             return;
         _elapsed += dt;
         float t = _seconds > 0f ? Mathf.Clamp01(_elapsed / _seconds) : 1f;
-        float along = UiMotion.Ease(t, UiMotion.Knobs.deskMoveFeel, _seconds);
+        float along = _smooth ? TransitCurve.Ease(t) : UiMotion.Ease(t, UiMotion.Knobs.deskMoveFeel, _seconds); // smooth: a long slide (make room, D68) eased in and out; the spring settles in 0.3 s whatever its seconds
         // never past the way's end: a way's last leg may come down onto a bed or slide into a slot
         (float x, float y, float z) at = DockPath.At(_way, Mathf.Clamp01(along));
         thing.position = new Vector3(at.x, at.y, at.z);

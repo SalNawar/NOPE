@@ -394,7 +394,7 @@ public sealed class DeskController : MonoBehaviour
             if (Mathf.Abs(move) < 1e-5f)
                 continue;
             Vector3 target = paper.transform.position + frame.Right * move;
-            paper.Carry(new List<Vector3> { target }, paper.transform.rotation, Seconds(Mathf.Abs(move)), () => ApplyLive(paper));
+            paper.Carry(new List<Vector3> { target }, paper.transform.rotation, Seconds(Mathf.Abs(move)), () => ApplyLive(paper), null, true);
             ApplyLive(paper);
         }
 
