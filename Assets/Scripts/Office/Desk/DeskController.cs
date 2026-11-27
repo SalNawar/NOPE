@@ -457,7 +457,7 @@ public sealed class DeskController : MonoBehaviour
         _folderYOn |= Mathf.Abs(dy) < 1e-4f || Mathf.Abs(pointer.y - mat.CentreY) <= mat.Height / 2f;
         Vector3 goal = frame.Right * (_folderXOn ? dx : 0f) + frame.Forward * (_folderYOn ? dy : 0f);
         _folderHold = _folderCaught ? goal : Vector3.MoveTowards(_folderHold, goal, FolderEase);
-        _folderCaught = (goal - _folderHold).sqrMagnitude < 1e-10f;
+        _folderCaught = _folderXOn && _folderYOn && (goal - _folderHold).sqrMagnitude < 1e-10f; // caught up only with both axes on, so a late axis eases in too
         return held + _folderHold;
     }
 
