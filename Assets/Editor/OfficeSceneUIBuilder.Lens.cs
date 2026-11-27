@@ -34,19 +34,25 @@ public static partial class OfficeSceneUIBuilder
     private const float LensDockHeight = 76f, LensDockBottom = 22f, LensDockGap = 16f;
 
     /// <summary>The answer plate's size.</summary>
-    private static readonly Vector2 LensPlateSize = new Vector2(420f, 92f);
+    private static readonly Vector2 LensPlateSize = new Vector2(800f, 100f);
+
+    /// <summary>The answer plate's bottom edge: 8 units under the dock's bottom edge, so the plate lies over the dock row and its top edge meets the sides' bottom edge (it covers no paper).</summary>
+    private const float LensPlateBottom = LensDockBottom - 8f;
+
+    /// <summary>The answer plate's headline band: its height (the line gets the rest).</summary>
+    private const float LensHeadlineBand = 34f;
 
     /// <summary>The findings list under the chip: its size.</summary>
     private static readonly Vector2 LensFindingsSize = new Vector2(420f, 480f);
 
-    /// <summary>The notice's size, centred under the header.</summary>
+    /// <summary>The notice's size: it lies in the header, left of the findings chip.</summary>
     private static readonly Vector2 LensToastSize = new Vector2(520f, 56f);
 
     /// <summary>The header's keys: the Home key, the Inspect key, the findings chip and the time (widths) and the gap between them.</summary>
     private const float LensHomeWidth = 150f, LensInspectWidth = 230f, LensChipWidth = 210f, LensClockWidth = 120f, LensKeyGap = 14f, LensKeyHeight = 56f;
 
     /// <summary>Text sizes: the traveller line (bold), the answer headline (bold), the answer line, the hold line, the dock label (it shrinks to the least), the tag strip, the empty state, the key words.</summary>
-    private const int LensTravellerText = 30, LensHeadlineText = 28, LensLineText = 17, LensHoldText = 24, LensDockText = 19, LensDockTextMin = 15, LensTagText = 19,
+    private const int LensTravellerText = 30, LensHeadlineText = 26, LensLineText = 22, LensHoldText = 24, LensDockText = 19, LensDockTextMin = 15, LensTagText = 23,
                       LensEmptyText = 30, LensKeyText = 24;
 
     /// <summary>A dock item's size: the least width, the wish, the height; its icon (a page with a band on top).</summary>
@@ -140,12 +146,12 @@ public static partial class OfficeSceneUIBuilder
         TMP_Text label = ButtonLabel(key, LensKeyText, TextAlignmentOptions.MidlineLeft, 16f);
         SetAnchors(label.transform, Vector2.zero, new Vector2(0.62f, 1f));
         label.margin = new Vector4(16f, 0f, 0f, 0f);
-        TMP_Text hint = WbText(key.transform, "Hint", "lens.inspect.key", null, LensLineText, ThemeRoleId.SurfaceMuted, TextAlignmentOptions.MidlineRight);
+        TMP_Text hint = WbText(key.transform, "Hint", "lens.inspect.key", null, LensLineText, ThemeRoleId.Surface, TextAlignmentOptions.MidlineRight); // ink, not muted: the hint reads at 1280x1024
         PlaceRect(hint.transform, new Vector2(0.62f, 0f), Vector2.one, Vector2.zero, new Vector2(-16f, 0f));
 
         Transform face = Panel(key.transform, "On", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, WbAction, ThemeRoleId.PrimaryAction);
         face.GetComponent<Image>().raycastTarget = false;
-        TMP_Text onLabel = WbText(face, "Label", "lens.inspect", null, LensKeyText, ThemeRoleId.PrimaryAction, TextAlignmentOptions.MidlineLeft);
+        TMP_Text onLabel = WbText(face, "Label", "lens.inspect", null, LensKeyText, ThemeRoleId.PrimaryAction, TextAlignmentOptions.MidlineLeft, FontStyles.UpperCase); // the off face's kit label is capitals: one spelling
         PlaceRect(onLabel.transform, Vector2.zero, new Vector2(0.62f, 1f), new Vector2(16f, 0f), Vector2.zero);
         TMP_Text onHint = WbText(face, "Hint", "lens.inspect.key", null, LensLineText, ThemeRoleId.PrimaryAction, TextAlignmentOptions.MidlineRight);
         PlaceRect(onHint.transform, new Vector2(0.62f, 0f), Vector2.one, Vector2.zero, new Vector2(-16f, 0f));
@@ -171,13 +177,13 @@ public static partial class OfficeSceneUIBuilder
     }
 
     /// <summary>
-    /// The answer plate: centred above the dock (its bottom edge 8 units over the dock's top), one plate on at a time
+    /// The answer plate: centred over the dock row (its top edge at the sides' bottom edge, so it covers no paper), one plate on at a time
     /// (MatchBoard): holding ("Pick a second thing."), a match, a difference or a note,
     /// each with a headline (static, bold) over its line (what MatchBoard writes).
     /// </summary>
     private static LensPlateParts BuildAnswerPlate(Transform body)
     {
-        Transform root = Panel(body, "AnswerPlate", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, LensDockBottom + LensDockHeight + 8f + LensPlateSize.y / 2f), LensPlateSize, null); // its bottom edge 8 above the dock; built after the sides, so it draws over them
+        Transform root = Panel(body, "AnswerPlate", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, LensPlateBottom + LensPlateSize.y / 2f), LensPlateSize, null); // over the dock row, its top edge at the sides' bottom edge; built after the sides, so it draws over them
         var parts = new LensPlateParts
         {
             Hold = AnswerPlate(root, "Hold", WbHoldBg, WbHold, ThemeRoleId.Holding, null),
@@ -200,12 +206,13 @@ public static partial class OfficeSceneUIBuilder
         {
             TMP_Text headline = WbText(plate, "Headline", headlineKey, null, LensHeadlineText, role, TextAlignmentOptions.Center, FontStyles.Bold);
             headline.color = ink;
-            PlaceRect(headline.transform, new Vector2(0f, 0.46f), Vector2.one, new Vector2(PcSize.L, 0f), new Vector2(-PcSize.L, -6f));
+            PlaceRect(headline.transform, new Vector2(0f, 1f), Vector2.one, new Vector2(PcSize.L, -LensHeadlineBand), new Vector2(-PcSize.L, -4f));
         }
-        TMP_Text line = WbText(plate, "Text", null, string.Empty, headlineKey != null ? LensLineText : LensHoldText, role, TextAlignmentOptions.Center);
+        TMP_Text line = WbText(plate, "Text", null, string.Empty, headlineKey != null ? LensLineText : LensHoldText, role, TextAlignmentOptions.Center, FontStyles.Normal, true);
+        line.overflowMode = TextOverflowModes.Overflow; // the whole sentence shows, on up to two lines
         line.color = ink;
         line.richText = true;
-        PlaceRect(line.transform, Vector2.zero, headlineKey != null ? new Vector2(1f, 0.5f) : Vector2.one, new Vector2(PcSize.L, headlineKey != null ? 6f : 0f), new Vector2(-PcSize.L, 0f));
+        PlaceRect(line.transform, Vector2.zero, headlineKey != null ? new Vector2(1f, 1f) : Vector2.one, new Vector2(PcSize.L, headlineKey != null ? 4f : 0f), new Vector2(-PcSize.L, headlineKey != null ? -LensHeadlineBand : 0f));
         return line;
     }
 
@@ -346,9 +353,9 @@ public static partial class OfficeSceneUIBuilder
         }
     }
 
-    /// <summary>The notice's place: centred above the answer plate's place, low on the sides; it does not cover the tag strips or the plate (BuildAppToast fills it).</summary>
+    /// <summary>The notice's place: in the header, left of the findings chip (the traveller line keeps the room to its left), so it covers no paper (BuildAppToast fills it).</summary>
     private static Transform BuildToastHost(Transform body) =>
-        Panel(body, "ToastHost", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, LensDockBottom + LensDockHeight + 8f + LensPlateSize.y + 8f + LensToastSize.y / 2f), LensToastSize, null);
+        Panel(body, "ToastHost", Vector2.one, Vector2.one, new Vector2(-(LensPad + LensClockWidth + LensKeyGap + LensInspectWidth + LensKeyGap + LensChipWidth + LensKeyGap + LensToastSize.x / 2f), -LensHeaderHeight / 2f), LensToastSize, null);
 
     /// <summary>The findings list: the findings view (OfficeSceneUIBuilder.Workbench) as a panel dropping down under the chip, at the right, closed until the chip is clicked.</summary>
     private static FindingsView BuildFindingsPanel(Transform body, out RectTransform panel)

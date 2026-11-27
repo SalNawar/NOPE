@@ -69,7 +69,7 @@ public static partial class OfficeSceneUIBuilder
         HairlineEdge(header.transform, "Rule", 1);
         // The slim tag strip: one text, "The next paper opens here" (the primary colour) on the selected side, "Select this side" (muted) on the other.
         TMP_Text tagHere = StripText(header.transform, "TagTarget", "lens.tag.here", ThemeRoleId.PrimaryAction, ThemePart.Fill, FontStyles.Bold);
-        TMP_Text tagOther = StripText(header.transform, "Tag", "lens.tag.other", ThemeRoleId.SurfaceMuted, ThemePart.Ink, FontStyles.Normal);
+        TMP_Text tagOther = StripText(header.transform, "Tag", "lens.tag.other", ThemeRoleId.Surface, ThemePart.Ink, FontStyles.Normal);
 
         Transform content = Panel(paneRoot, "Content", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, WbScreen, ThemeRoleId.WindowBody);
         PlaceRect(content, Vector2.zero, Vector2.one, new Vector2(1f, 1f), new Vector2(-1f, -head));
