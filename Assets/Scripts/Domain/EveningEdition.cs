@@ -73,7 +73,7 @@ public static class EveningEdition
             if (string.IsNullOrWhiteSpace(line.Answer))
                 continue;
             string report = string.IsNullOrWhiteSpace(line.Report) ? string.Empty : " " + line.Report.Trim();
-            items.Add("<b>" + (line.Question ?? string.Empty).Trim() + "</b>\n" + line.Answer.Trim() + "." + report);
+            items.Add("<b>" + (line.Question ?? string.Empty).Trim() + "</b> " + line.Answer.Trim() + "." + report);
         }
         return items;
     }
