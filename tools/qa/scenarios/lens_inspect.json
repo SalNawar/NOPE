@@ -76,6 +76,7 @@
     {"op": "still", "name": "lens_inspect_no_entry"},
     {"op": "key", "key": "Q"},
     {"op": "wait", "f": 0.8},
+    {"op": "still", "name": "lens_inspect_closed"},
     {"op": "probe", "name": "end"}
   ]
 }
