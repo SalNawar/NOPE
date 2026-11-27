@@ -55,32 +55,39 @@ MonoBehaviour:
     loop: 0
     priority: 3
     clips:
-    - {fileID: 8300000, guid: e42b31c087489854493042a10a7898c5, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: f19d4e5d811e4ce45a1bf71370fd2f0e, type: 3}
+    - {fileID: 8300000, guid: d6bea3616420d4e498fef99cdd8cdcd2, type: 3}
+    placeholder: 0
     volume: 1
   - id: paper_pickup
     bus: 1
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: fc01654399fc0fc41a67932ec1be8f10, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 365d0b2bac545514b909cff6aa61e1a6, type: 3}
+    - {fileID: 8300000, guid: 5d50182d63c5bc64198bdde1aec592ab, type: 3}
+    - {fileID: 8300000, guid: 02e80070032f3504d853f08dd0b6909f, type: 3}
+    placeholder: 0
     volume: 1
   - id: paper_drop
     bus: 1
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 571e71c3292025c4d996e1a34d39a2de, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: d1277e1de2a44344994215c34373c1ca, type: 3}
+    - {fileID: 8300000, guid: d1bf915c40b0b284d82fcbb794b597eb, type: 3}
+    - {fileID: 8300000, guid: 65cc4325c93d17747bd828578655f33e, type: 3}
+    placeholder: 0
     volume: 1
   - id: paper_slide
     bus: 1
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 10dbe4d1504f2124f9aa1eba913913a8, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 14dc74a18a3d3d1408bc4a54def4ecae, type: 3}
+    - {fileID: 8300000, guid: 127e03d749804814fb081492aa82fe01, type: 3}
+    - {fileID: 8300000, guid: a55867646574fe845b4f843ff458c832, type: 3}
+    placeholder: 0
     volume: 1
   - id: passport_open
     bus: 1
@@ -108,8 +115,10 @@ MonoBehaviour:
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 73b9acb813b2b7a4db8abaeac2264440, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: a4fb7da26c5a1e54988106b9dc557d32, type: 3}
+    - {fileID: 8300000, guid: cd52824d5e456fa45a2f592604be646d, type: 3}
+    - {fileID: 8300000, guid: a0a78b5c2de53a641877609969a35da5, type: 3}
+    placeholder: 0
     volume: 1
   - id: rulebook_drop
     bus: 1
@@ -123,24 +132,26 @@ MonoBehaviour:
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: e21b6513a2552a84ca27529b641cbbef, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 1866a757743d9d346afe933021049c36, type: 3}
+    placeholder: 0
     volume: 1
   - id: citation_tear
     bus: 1
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 3164558bdc1781b4ab7da4cee1ff4da8, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: d482a196b2458ff438f9ac04cc2f706b, type: 3}
+    - {fileID: 8300000, guid: 49fc83281fb43f94bbd0214c9de72950, type: 3}
+    placeholder: 0
     volume: 1
   - id: citation_land
     bus: 1
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 60367ac41f7804e40975418a6ee907c9, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 9e11156afbe7d0a44bcec7a03f441372, type: 3}
+    - {fileID: 8300000, guid: 2000a39c78217d643be09849ea6a1c09, type: 3}
+    placeholder: 0
     volume: 1
   - id: newspaper_unfold
     bus: 1
@@ -154,8 +165,8 @@ MonoBehaviour:
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 00295c964cd50144db3f833d0b9f0a31, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 2faeffd7706187547a5d402ff1ce4841, type: 3}
+    placeholder: 0
     volume: 1
   - id: scanner_sweep
     bus: 1
@@ -169,16 +180,16 @@ MonoBehaviour:
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 3e4fc6092d1fbf640b0f708e4e11fc16, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: ed19d5afb31af174fb309a877629006f, type: 3}
+    placeholder: 0
     volume: 1
   - id: scanner_flag
     bus: 1
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 967f53dc81613704cb130e3b57106fd6, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: e4401207ee8f10b4db4d9568f0e861f1, type: 3}
+    placeholder: 0
     volume: 1
   - id: scanner_lid_open
     bus: 1
@@ -213,16 +224,18 @@ MonoBehaviour:
     loop: 0
     priority: 2
     clips:
-    - {fileID: 8300000, guid: 79d257ca1be88b4448a3e59daa650020, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 36a10adf98a155241ab5f53cbf2bfc60, type: 3}
+    - {fileID: 8300000, guid: cca3e7ccb2918bf4391bba783ffabba6, type: 3}
+    - {fileID: 8300000, guid: 37ce6536b2350374da68ceb348b1d88d, type: 3}
+    placeholder: 0
     volume: 1
   - id: inspect_match
     bus: 1
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 132095275a6b67b4e81c772fb8f10979, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 8c44f46cc9941834dbdcbe964cf2b377, type: 3}
+    placeholder: 0
     volume: 1
   - id: till_open
     bus: 1
@@ -250,14 +263,19 @@ MonoBehaviour:
     loop: 0
     priority: 3
     clips:
-    - {fileID: 8300000, guid: e4479f1e3e637ba4dacec1568ebabaf2, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: dad04da91faa2314dad2b3a02bd02dbc, type: 3}
+    - {fileID: 8300000, guid: f8454cc5d1a91874a84f7a0478b1e75f, type: 3}
+    - {fileID: 8300000, guid: 171aa65dc882a32459598d04c64d695b, type: 3}
+    placeholder: 0
     volume: 1
   - id: dater_wheel_click
     bus: 1
     loop: 0
     priority: 2
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 625ada7d39ce89b4db8e5197254129ae, type: 3}
+    - {fileID: 8300000, guid: 79148c5e10b02314fbbb3cdf9dd63578, type: 3}
+    - {fileID: 8300000, guid: 444096a94369a224db5af4319ee5141f, type: 3}
     placeholder: 0
     volume: 1
   - id: dater_reink
@@ -272,8 +290,8 @@ MonoBehaviour:
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 42bf6f48d05ed324e956c56221fb2219, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: cef18b9faf1f1fa48a4f930386a96fdc, type: 3}
+    placeholder: 0
     volume: 1
   - id: available_on
     bus: 1
@@ -350,56 +368,60 @@ MonoBehaviour:
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 4eec26601d13aaf41a7eee94e3295601, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 4626e2a580cefe04387502837fba5ca2, type: 3}
+    placeholder: 0
     volume: 1
   - id: pc_off
     bus: 0
     loop: 0
     priority: 2
     clips:
-    - {fileID: 8300000, guid: 22c033e81f7c7a44a9c1d83dd8efb201, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 608ca6fb48d58084aa5ac0712447d8bd, type: 3}
+    placeholder: 0
     volume: 1
   - id: key_tap
     bus: 0
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 655d90fcb5f443f489e0b93f657e4aa6, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 5207b99a86b32ac4f8528f13ad57e0f3, type: 3}
+    - {fileID: 8300000, guid: 64e6ae23d98dfa8419181db99d77a0cc, type: 3}
+    - {fileID: 8300000, guid: 7b49e55f8ec47b548aae0a9913235654, type: 3}
+    placeholder: 0
     volume: 1
   - id: mouse_click
     bus: 0
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: bf45d8273fb05cf4f9d9a7134e767a2a, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 9c3bce4c570bc5c42a2ab604db78085d, type: 3}
+    - {fileID: 8300000, guid: 4d30552efcccfcc4b8a2a96c24f5edbd, type: 3}
+    - {fileID: 8300000, guid: 81292a4adbffe55479b900e97789186a, type: 3}
+    placeholder: 0
     volume: 1
   - id: window_open
     bus: 0
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 56dbccd1bac72be4fb64fe8f82dd348b, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: b40e49422a2a941449a012553c65fd8a, type: 3}
+    placeholder: 0
     volume: 1
   - id: window_close
     bus: 0
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 6dd03f35ea6d1db45bba87159a8deaf5, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: cee78282662948644a79460a289994f2, type: 3}
+    placeholder: 0
     volume: 1
   - id: pc_error
     bus: 0
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 76051055df671dd4685ec9817a893ddb, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 5833b092a25807740b131c47c6b52e09, type: 3}
+    placeholder: 0
     volume: 1
   - id: pc_notify
     bus: 0
@@ -420,8 +442,9 @@ MonoBehaviour:
     loop: 0
     priority: 2
     clips:
-    - {fileID: 8300000, guid: 325c5a2af9724d743a67f183368547b5, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 18dded4a35395bf47ab75140abb5ad3c, type: 3}
+    - {fileID: 8300000, guid: 81c8e95efa4247f4c8b6976141795de2, type: 3}
+    placeholder: 0
     volume: 1
   - id: ui_hover
     bus: 0
@@ -435,64 +458,69 @@ MonoBehaviour:
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 059e3d11ddb4b3a4097c8c589985f2fd, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: a2ff6f6c8b83017409e0ddfc88f6fe30, type: 3}
+    - {fileID: 8300000, guid: bcb053340d24ef3409e2f241e98cf0ee, type: 3}
+    placeholder: 0
     volume: 1
   - id: ui_release
     bus: 0
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: dacbda362fc31d044b2ffded0babf5d1, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: a19d3decf51627349be42e93f7bdc34e, type: 3}
+    - {fileID: 8300000, guid: 90ca37168f1756e4caa8b303963d56be, type: 3}
+    placeholder: 0
     volume: 1
   - id: ui_toggle
     bus: 0
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: ac71fc4856785c841a8eda1066ad3fb8, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 4d93b5e219f6a0b478acc05165a8ae22, type: 3}
+    - {fileID: 8300000, guid: 52cb1ba0ab52683429c029a30b6ccb63, type: 3}
+    placeholder: 0
     volume: 1
   - id: ui_tab
     bus: 0
     loop: 0
     priority: 2
     clips:
-    - {fileID: 8300000, guid: fdfebfd0e4b959946bd68dcc7591ed93, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 172e1a7b0442fe647bdf5641739be15e, type: 3}
+    - {fileID: 8300000, guid: 3a8906d134c25c049b4033a8375650fc, type: 3}
+    placeholder: 0
     volume: 1
   - id: ui_error
     bus: 0
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 68029aa1e51a07144be2bff9d1d6aa3d, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 066b20a6766390842911acc50ebee9c1, type: 3}
+    placeholder: 0
     volume: 1
   - id: ui_popup
     bus: 0
     loop: 0
     priority: 2
     clips:
-    - {fileID: 8300000, guid: 9ed2bbc134c816a40a405a1882c67db5, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 04455d579e4d7fd4ea359f37b8631f54, type: 3}
+    placeholder: 0
     volume: 1
   - id: wheel_open
     bus: 0
     loop: 0
     priority: 2
     clips:
-    - {fileID: 8300000, guid: fe8e54a81a6b28242858cb46edc014c4, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 2db2e3c03c12b64408a8e3972a3fac5a, type: 3}
+    placeholder: 0
     volume: 1
   - id: slot_lever
     bus: 0
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 64184bf04695c084686a46251c982bac, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 3aaec7c1a7f162b4199395cba63549cd, type: 3}
+    - {fileID: 8300000, guid: ae778ea1a334a2049a94200eb0f11dd2, type: 3}
+    placeholder: 0
     volume: 1
   - id: slot_spin
     bus: 0
@@ -506,24 +534,26 @@ MonoBehaviour:
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: ded63aef3a2e2a9479a4c596a6afd845, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 326acec78be7e7e42973e6adda02547d, type: 3}
+    - {fileID: 8300000, guid: f930344c0df66284da916fc76d8da6bc, type: 3}
+    - {fileID: 8300000, guid: d58d7ec03761ccb449db60a8eab39153, type: 3}
+    placeholder: 0
     volume: 1
   - id: slot_win
     bus: 0
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 72747b2a4afe1b44ab89a6d418f83c5c, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 009c18bbe55b19c47803691f3915f81a, type: 3}
+    placeholder: 0
     volume: 1
   - id: slot_lose
     bus: 0
     loop: 0
     priority: 2
     clips:
-    - {fileID: 8300000, guid: 14755042e16a86d428dfd22efd6c1279, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: c23e94a3379210a4e9bf6e0fb75ee210, type: 3}
+    placeholder: 0
     volume: 1
   - id: clock_tick
     bus: 1
@@ -537,24 +567,24 @@ MonoBehaviour:
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 8f469e4f4c4d9c04fbdf5de42f42dc1c, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: ea2283844f3b7d746955147dfba012ba, type: 3}
+    placeholder: 0
     volume: 1
   - id: shift_end_bell
     bus: 1
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 3b458a8b41512ee4999b5ded718af7e9, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 90d9ebf0d03dba049a6ee89240c113b2, type: 3}
+    placeholder: 0
     volume: 1
   - id: pa_chime
     bus: 1
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 4f1b78820a232484f99f0656f3df6b2e, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 86d15bbb6ddd19e4ead822197f52c410, type: 3}
+    placeholder: 0
     volume: 1
   - id: board_flip
     bus: 1
@@ -568,16 +598,17 @@ MonoBehaviour:
     loop: 0
     priority: 2
     clips:
-    - {fileID: 8300000, guid: cc089de3d60c3064baa4fe32a5e95cc9, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 8778c9b5b4c68c94981aedd63d935884, type: 3}
+    placeholder: 0
     volume: 1
   - id: citation_hit
     bus: 1
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 5eb8ed1f2c49cd34ba4f9f2a9c80f956, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 7b34ec2bbe37d9c44afdc5f87f4c9fe0, type: 3}
+    - {fileID: 8300000, guid: 7a6264eb9f81b324eaee17bfdf21841e, type: 3}
+    placeholder: 0
     volume: 1
   - id: helix_pulse
     bus: 1
@@ -591,16 +622,16 @@ MonoBehaviour:
     loop: 0
     priority: 1
     clips:
-    - {fileID: 8300000, guid: 94a58b4449961aa43b1d0f2868090707, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: b22bcd5e8c910df4da0971a718cf194c, type: 3}
+    placeholder: 0
     volume: 1
   - id: famous_pass
     bus: 1
     loop: 0
     priority: 2
     clips:
-    - {fileID: 8300000, guid: 7747a9c160e035648add5487311466e1, type: 3}
-    placeholder: 1
+    - {fileID: 8300000, guid: 2a0cac0ac0059244f9a3ae05574c8140, type: 3}
+    placeholder: 0
     volume: 1
   - id: amb_hall_day
     bus: 2
