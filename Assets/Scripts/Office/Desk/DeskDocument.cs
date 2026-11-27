@@ -975,7 +975,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     private static readonly ReadTurn ReadTurns = new ReadTurn();
 
     /// <summary>True while a paper is lifted to read: the office's edge tabs hide, so the top tab never covers its print (CityView.ShowControls).</summary>
-    public static bool ReadLifted => ReadTurns.Lifted >= 0;
+    public static bool ReadLifted => ReadTurns.Lifted != -1; // instance ids of runtime objects are negative: only -1 is none (ReadTurn)
 
     /// <summary>How far in front of the apron plane the desk's front face lies (m), and the share of the depth to it a lifted paper keeps (never touching it).</summary>
     private const float DeskFrontMargin = 0.05f, DeskFrontShare = 0.95f;
