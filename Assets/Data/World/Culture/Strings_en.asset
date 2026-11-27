@@ -285,6 +285,10 @@ MonoBehaviour:
     text: "\xB7 TIMELINE NEWS \xB7"
     gloss: 0
     tier: 1
+  - key: briefing.moreStories
+    text: + {0} more
+    gloss: 0
+    tier: 0
   - key: briefing.deskHeader
     text: FROM DESK 3
     gloss: 0

@@ -75,23 +75,29 @@ public static class BriefingLayoutOps
         }
         float least = Screen.width >= 1900 ? 11f : 9f;
         float min = float.MaxValue;
-        string worst = "";
+        string worst = "", small = "";
         foreach (TMP_Text t in panel.GetComponentsInChildren<TMP_Text>(false))
         {
             if (string.IsNullOrWhiteSpace(t.text) || t.textInfo.characterCount == 0)
                 continue;
             float cap = CapPx(t);
             if (cap < min) { min = cap; worst = $"{t.name} ({t.fontSize:0.#} pt)"; }
+            if (cap < least)
+                small += $" {t.name} {cap:0.0};";
         }
         Rect printed = PrintedRect(story);
         Rect paper = QaGame.ScreenRect(panel) ?? Rect.zero;
         int crossed = 0;
-        foreach (Image bar in panel.GetComponentsInChildren<Image>(false))
-            if ((bar.name.StartsWith("Side") || bar.name.StartsWith("Filler")) && (QaGame.ScreenRect(bar.gameObject) ?? Rect.zero).Overlaps(printed))
-                crossed++;
-        bool inside = printed.xMin >= paper.xMin && printed.xMax <= paper.xMax && printed.yMin >= paper.yMin && printed.yMax <= paper.yMax;
+        bool inside = true;
+        if (story.textInfo.characterCount > 0)
+        {
+            foreach (Image bar in panel.GetComponentsInChildren<Image>(false))
+                if ((bar.name.StartsWith("Side") || bar.name.StartsWith("Filler")) && (QaGame.ScreenRect(bar.gameObject) ?? Rect.zero).Overlaps(printed))
+                    crossed++;
+            inside = printed.xMin >= paper.xMin && printed.xMax <= paper.xMax && printed.yMin >= paper.yMin && printed.yMax <= paper.yMax;
+        }
         runner.Assert(id, null, min >= least && crossed == 0 && inside,
-            $"day {QaGame.Day()} at {at}: smallest cap {min:0.0} px ({worst}), need {least:0}; {crossed} grey rules cross the story; story inside paper {inside}; story {story.textInfo.lineCount} lines at {story.fontSize:0.#} pt, printed y {printed.yMin:0}..{printed.yMax:0}, paper y {paper.yMin:0}..{paper.yMax:0}",
+            $"day {QaGame.Day()} at {at}: smallest cap {min:0.0} px ({worst}), need {least:0} (under:{small}); paper scale {panel.transform.localScale.x:0.00}; {crossed} grey rules cross the story; story inside paper {inside}; story {story.textInfo.lineCount} lines at {story.fontSize:0.#} pt, printed y {printed.yMin:0}..{printed.yMax:0}, paper y {paper.yMin:0}..{paper.yMax:0}",
             "every briefing text keeps its cap height, no grey rule crosses the story, nothing is cut");
     }
 

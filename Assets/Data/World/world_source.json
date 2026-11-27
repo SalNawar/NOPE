@@ -26898,6 +26898,12 @@
         "tier": "Flavour"
       },
       {
+        "key": "briefing.moreStories",
+        "text": "+ {0} more",
+        "gloss": "None",
+        "tier": "Full"
+      },
+      {
         "key": "briefing.deskHeader",
         "text": "FROM DESK 3",
         "gloss": "None",

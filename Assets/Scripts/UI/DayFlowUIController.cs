@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -152,21 +153,94 @@ public sealed class DayFlowUIController : MonoBehaviour
             briefingDeckText.text = page.Deck;
         if (briefingStoryTitleText != null)
             briefingStoryTitleText.text = page.StoryTitleKey != null ? UiText.Get(page.StoryTitleKey) : string.Empty;
-        if (briefingStoryText != null)
-        {
-            var sb = new System.Text.StringBuilder();
-            foreach (string line in page.StoryLines)
-                sb.AppendLine(UiText.Format("list.bullet", line));
-            briefingStoryText.text = sb.ToString();
-        }
         if (briefingStoryFiller != null)
             briefingStoryFiller.SetActive(page.StoryLines.Count == 0);
 
+        FitPaperToScreen();
         briefingPanel.SetActive(true);
+        FitStory(page.StoryLines);
         ClearMemo();
         UiAppear.Of(briefingPanel, AppearStyle.Drop).Open(); // the morning paper drops in and settles like paper (the game feel)
         Sounds.Play(SoundCues.DayStart);
     }
+
+    /// <summary>
+    /// Keeps the paper at least <see cref="PaperScreenShare"/> of its 1080p size
+    /// on screen (briefing-news, 2026-11-28): at 1280x1024 the canvas scales to
+    /// 0.67 and the paper uses less than half of the screen's height, so its
+    /// body type fell under 9 px cap. The panel's scale rises to make up; its
+    /// layout in canvas units does not change.
+    /// </summary>
+    private void FitPaperToScreen()
+    {
+        Canvas root = briefingPanel.GetComponentInParent<Canvas>(true);
+        float scale = root != null ? root.rootCanvas.scaleFactor : 1f;
+        float fit = scale > 0f ? Mathf.Max(1f, PaperScreenShare / scale) : 1f;
+        briefingPanel.transform.localScale = new Vector3(fit, fit, 1f);
+    }
+
+    /// <summary>The share of its 1080p size that the morning paper keeps on a small screen.</summary>
+    private const float PaperScreenShare = 0.9f;
+
+    /// <summary>The story's type never falls under the type scale's body floor (the scene's baked floor is lower).</summary>
+    private const float StoryTypeFloor = 16f;
+
+    /// <summary>
+    /// Sets the small story's lines so that they stay readable (briefing-news,
+    /// 2026-11-28): the column reaches down to the paper's foot of text, or to
+    /// the top of the Bureau memo when it shows. The story keeps the lines
+    /// that lead and as many of them as fit at the type scale's floor; a last
+    /// line says how many it dropped ("briefing.moreStories"). The grey
+    /// dummy type under the column is hidden where the text now runs, so no
+    /// rule crosses a line. The panel must be active (the text is measured).
+    /// </summary>
+    private void FitStory(IReadOnlyList<string> lines)
+    {
+        if (briefingStoryText == null)
+            return;
+        var rect = (RectTransform)briefingStoryText.transform;
+        var paper = (RectTransform)rect.parent;
+        Rect page = paper.rect;
+        float floor = page.yMin + StoryFoot * page.height;
+        if (briefingMemo != null && briefingMemo.activeSelf)
+        {
+            var corners = new Vector3[4];
+            ((RectTransform)briefingMemo.transform).GetWorldCorners(corners);
+            foreach (Vector3 c in corners)
+                floor = Mathf.Max(floor, paper.InverseTransformPoint(c).y + StoryMemoGap);
+        }
+        rect.anchorMin = new Vector2(rect.anchorMin.x, (floor - page.yMin) / page.height);
+        rect.offsetMin = new Vector2(rect.offsetMin.x, 0f);
+        rect.ForceUpdateRectTransforms();
+        briefingStoryText.fontSizeMin = Mathf.Max(briefingStoryText.fontSizeMin, StoryTypeFloor);
+        briefingStoryText.fontSizeMax = Mathf.Max(briefingStoryText.fontSizeMax, briefingStoryText.fontSizeMin);
+
+        int shown = lines.Count;
+        while (true)
+        {
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < shown; i++)
+                sb.AppendLine(UiText.Format("list.bullet", lines[i]));
+            if (shown < lines.Count)
+                sb.AppendLine(UiText.Format("briefing.moreStories", lines.Count - shown));
+            briefingStoryText.text = sb.ToString();
+            briefingStoryText.ForceMeshUpdate();
+            if (shown <= 1 || briefingStoryText.textBounds.size.y <= rect.rect.height)
+                break;
+            shown--;
+        }
+
+        float bottom = paper.InverseTransformPoint(rect.TransformPoint(briefingStoryText.textBounds.min)).y;
+        foreach (Transform bar in paper)
+            if (bar.name.StartsWith("Side", StringComparison.Ordinal))
+                bar.gameObject.SetActive(lines.Count == 0 || paper.InverseTransformPoint(bar.position).y < bottom - StoryMemoGap);
+    }
+
+    /// <summary>The story column's foot as a fraction of the paper's height (the column rule's foot).</summary>
+    private const float StoryFoot = 0.13f;
+
+    /// <summary>The room (canvas units) kept between the story's last line and a memo or a dummy rule.</summary>
+    private const float StoryMemoGap = 8f;
 
     /// <summary>
     /// Shows the end-of-day report (Papers Please lesson 5): the day's desk
