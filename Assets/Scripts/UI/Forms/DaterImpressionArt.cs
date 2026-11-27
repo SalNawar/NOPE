@@ -34,7 +34,7 @@ public static class DaterImpressionArt
     public const int Width = 480, Height = 216;
 
     /// <summary>The verdict words' inks, dark enough to read at 4.5:1 on the paper (STAMP-LABELS-INK) and still the stamps' own green and red (Saleh 2026-10-07: "approve and deny stamp need to be green and red so they are easy to tell apart"): APPROVED's green, DENIED's red; and the dark navy of the date and the BY line, so every print shows its date clearly.</summary>
-    public static readonly Color32 ApprovedInk = new Color32(18, 96, 44, 255), DeniedInk = new Color32(166, 24, 30, 255), DateInk = new Color32(26, 30, 58, 255);
+    public static readonly Color32 ApprovedInk = new Color32(14, 88, 38, 255), DeniedInk = new Color32(152, 20, 26, 255), DateInk = new Color32(26, 30, 58, 255);
 
     /// <summary>The rows (shares of the height, from the top): the word, the date, the BY line.</summary>
     private const float WordTop = 0.05f, WordBottom = 0.53f, DateTop = 0.57f, DateBottom = 0.79f, ByTop = 0.82f, ByBottom = 0.97f;
