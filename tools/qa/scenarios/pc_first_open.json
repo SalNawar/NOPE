@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "pc-first-open: the PC glass on day 1 shows its screen content 2 s after Q, at 1920x1080 and at 1280x1024."
+      "text": "pc-first-open: the e2e_run day 1 path (title to the hand-back), then the PC glass 0.3 s and 2 s after Q at 1920x1080, a resize while open, a close, and a reopen at 1280x1024. The glass must show the PC screen (START bar, clock)."
     },
     {
       "op": "title"
@@ -14,6 +14,44 @@
       "op": "res",
       "w": 1920,
       "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "p01_title"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "p01_title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "qaSnap",
+      "name": "title"
     },
     {
       "op": "newRun",
@@ -26,6 +64,18 @@
     {
       "op": "wait",
       "f": 2
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "p02_briefing_d1"
+    },
+    {
+      "op": "qaSnap",
+      "name": "d1_briefing"
     },
     {
       "op": "startShift"
@@ -45,6 +95,138 @@
     {
       "op": "wait",
       "f": 2
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "p03_traveller1_arrives"
+    },
+    {
+      "op": "qaSnap",
+      "name": "d1_t1"
+    },
+    {
+      "op": "counterDrag",
+      "name": "p04_t1_passport",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "p04_t1_desk_read"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "p04_t1_desk_read"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "p04_t1_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "p04_t1_desk_stamped"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "p05_t2_passport",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "p05_t2_desk_read"
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "p05_t2_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "p05_t2_desk_stamped"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "wait",
+      "f": 1
     },
     {
       "op": "key",
