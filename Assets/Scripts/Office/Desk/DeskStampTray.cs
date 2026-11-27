@@ -491,7 +491,7 @@ public sealed class DeskStampTray : MonoBehaviour
         var holder = new GameObject("StandIn_WordPlate").transform;
         holder.SetParent(root, false);
         holder.gameObject.layer = root.gameObject.layer;
-        holder.SetPositionAndRotation(new Vector3(b.center.x, b.max.y, b.center.z) - right * ((width - across) / 2f) + Up * PlateThickness, facing); // the plate's right edge is the dater's: it overhangs to the left only, so it stays in the frame at 5:4
+        holder.SetPositionAndRotation(new Vector3(b.center.x, b.max.y, b.center.z) - right * ((width - across) / 2f) + Up * (PlateThickness + height * 0.2f), facing); // the plate's right edge is the dater's: it overhangs to the left only, so it stays in the frame at 5:4
         Vector3 s = root.lossyScale;
         holder.localScale = new Vector3(1f / Mathf.Max(1e-6f, s.x), 1f / Mathf.Max(1e-6f, s.y), 1f / Mathf.Max(1e-6f, s.z));
 
