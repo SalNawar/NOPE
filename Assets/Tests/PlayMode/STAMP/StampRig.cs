@@ -1652,11 +1652,11 @@ public static class StampRig
             yield return FixedStep(Settle(runner.Input.Play(path), 10));
             Report(runner, $"== stampHandBack {step.name}: passport {passport.Index} from {from} to the counter at {path.End}");
         }
-        yield return EndCase(runner, game, inst);
+        yield return EndCase(runner, game, inst, string.Equals(step.text, "keepSlip", StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>Waits until the case has ended after a hand-back, acknowledging a citation slip that holds the day.</summary>
-    private static IEnumerator EndCase(QaRunner runner, GameManager game, CaseInstance inst)
+    private static IEnumerator EndCase(QaRunner runner, GameManager game, CaseInstance inst, bool keepSlip = false)
     {
         // The case ends: the papers go; a citation slip (a wrong call) shows after it and holds the day until the player acknowledges it.
         float until = Time.realtimeSinceStartup + 25f;
@@ -1669,7 +1669,7 @@ public static class StampRig
             if (ack != null && ack.isActiveAndEnabled && ack.interactable && QaGame.ScreenPoint(ack.gameObject) is Vector2 at)
             {
                 // text keepSlip (person_wrong): the slip stays up for the rig to read; the scenario presses its button
-                if (string.Equals(step.text, "keepSlip", StringComparison.OrdinalIgnoreCase))
+                if (keepSlip)
                 {
                     keptSlip = true;
                     break;
