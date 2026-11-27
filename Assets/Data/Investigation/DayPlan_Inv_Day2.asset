@@ -16,13 +16,17 @@ MonoBehaviour:
   visitorsCount: 10
   shiftStartMinute: -1
   shiftEndMinute: -1
-  bulletin: 'NOTICE: no new rule today. The world widens: Medieval travellers join
-    the queue, and two more nations, China and Britain, travel through this desk.
-    Hold every Passport to the same checks: the destination open today, its Valid
-    Until against the calendar, its photo against the face.'
+  bulletin: 'NEW: the PC apps. Mail, Notes and Settings now show on your PC (the
+    grey PC tab). Esc still opens Settings at any time. The world widens: Medieval
+    travellers join the queue, and two more nations, China and Britain, travel through
+    this desk. Hold every Passport to the same checks: the destination open today,
+    its Valid Until against the calendar, its photo against the face.'
   papers:
   - TC-101
-  introduces: []
+  introduces:
+  - app:mail
+  - app:notes
+  - app:settings
   kinds:
   - blueprint: {fileID: 11400000, guid: 8916fc6ed0ad4bcbad607de19e7e5f55, type: 2}
     weight: 3

@@ -10129,9 +10129,6 @@
       "introduces": [
         "tool:calendar",
         "tool:rulebook",
-        "app:mail",
-        "app:notes",
-        "app:settings",
         "field:Name",
         "field:Destination",
         "field:Expiry",
@@ -10204,9 +10201,14 @@
       "asset": "DayPlan_Inv_Day2",
       "day": 2,
       "queue": 10,
-      "bulletin": "NOTICE: no new rule today. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk. Hold every Passport to the same checks: the destination open today, its Valid Until against the calendar, its photo against the face.",
+      "bulletin": "NEW: the PC apps. Mail, Notes and Settings now show on your PC (the grey PC tab). Esc still opens Settings at any time. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk. Hold every Passport to the same checks: the destination open today, its Valid Until against the calendar, its photo against the face.",
       "papers": [
         "TC-101"
+      ],
+      "introduces": [
+        "app:mail",
+        "app:notes",
+        "app:settings"
       ],
       "tells": 1,
       "channels": [
@@ -10447,11 +10449,10 @@
       "asset": "DayPlan_Inv_Day5",
       "day": 5,
       "queue": 13,
-      "bulletin": "NEW: the scanner and the records. Scan a paper to read it in the Investigation app, now on your PC: it must match the traveller's record (a citizen's Citizen Account; for the displaced, who now come home through your desk with a Travel Permit, the Displacement Registry).",
+      "bulletin": "NEW: the scanner and the records. Scan a paper to read it in the Investigation app, now on your PC: it must match the traveller's record in the Citizen Account.",
       "papers": [
         "TC-101",
-        "TC-230",
-        "TC-610"
+        "TC-230"
       ],
       "introduces": [
         "tool:scanner",
@@ -10476,10 +10477,6 @@
         },
         {
           "kind": "PoorTourist",
-          "weight": 2
-        },
-        {
-          "kind": "Displaced",
           "weight": 2
         }
       ],
@@ -10545,7 +10542,7 @@
       "asset": "DayPlan_Inv_Day6",
       "day": 6,
       "queue": 14,
-      "bulletin": "NOTICE: no new rule today. Priority arrivals begin: famous travellers from every age come through this desk. Their papers take the same checks as anyone's.",
+      "bulletin": "NEW: the Travel Permit. The displaced now come home through your desk with a Travel Permit: check its Displacement No. and incident against the Displacement Registry on your PC. Priority arrivals begin: famous travellers from every age come through this desk. Their papers take the same checks as anyone's.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -11498,7 +11495,7 @@
       "queue": 16,
       "shiftStart": "13:00",
       "shiftEnd": "21:00",
-      "bulletin": "NOTICE: no new rule today. Reprinted papers are in circulation: a scanned copy's microprint must repeat the holder's Citizen ID.",
+      "bulletin": "NOTICE: no new rule today. Hold every traveller to every check in the GUIDE.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -11518,8 +11515,7 @@
         "FakeWaiver",
         "SwappedPhoto",
         "ForgedSeal",
-        "WashedPaper",
-        "ReprintedPaper"
+        "WashedPaper"
       ],
       "kinds": [
         {
@@ -11693,8 +11689,7 @@
         "FakeWaiver",
         "SwappedPhoto",
         "ForgedSeal",
-        "WashedPaper",
-        "ReprintedPaper"
+        "WashedPaper"
       ],
       "kinds": [
         {
@@ -11859,8 +11854,7 @@
         "FakeWaiver",
         "SwappedPhoto",
         "ForgedSeal",
-        "WashedPaper",
-        "ReprintedPaper"
+        "WashedPaper"
       ],
       "kinds": [
         {
@@ -12032,8 +12026,7 @@
         "FakeWaiver",
         "SwappedPhoto",
         "ForgedSeal",
-        "WashedPaper",
-        "ReprintedPaper"
+        "WashedPaper"
       ],
       "kinds": [
         {
@@ -12200,8 +12193,7 @@
         "FakeWaiver",
         "SwappedPhoto",
         "ForgedSeal",
-        "WashedPaper",
-        "ReprintedPaper"
+        "WashedPaper"
       ],
       "kinds": [
         {
@@ -12378,8 +12370,7 @@
         "FakeWaiver",
         "SwappedPhoto",
         "ForgedSeal",
-        "WashedPaper",
-        "ReprintedPaper"
+        "WashedPaper"
       ],
       "kinds": [
         {
@@ -12548,8 +12539,7 @@
         "SwappedPhoto",
         "ForgedSeal",
         "WashedPaper",
-        "ClonedChip",
-        "ReprintedPaper"
+        "ClonedChip"
       ],
       "kinds": [
         {
@@ -12759,7 +12749,6 @@
       "tells": 1,
       "channels": [
         "Papers",
-        "Answer",
         "Appearance"
       ],
       "lies": [
@@ -12773,8 +12762,7 @@
         "SwappedPhoto",
         "ForgedSeal",
         "WashedPaper",
-        "ClonedChip",
-        "ReprintedPaper"
+        "ClonedChip"
       ],
       "kinds": [
         {
@@ -12921,7 +12909,7 @@
       "queue": 18,
       "shiftStart": "16:00",
       "shiftEnd": "24:00",
-      "bulletin": "NOTICE: bans. The Directorate can close a route on the board: today Weimar Berlin is CLOSED. Refuse any departure for a CLOSED route. Auditors are testing the desks this week: any traveller may be one. Every check, every time.",
+      "bulletin": "NOTICE: bans. The Directorate can close a route on the board: today Weimar Berlin is CLOSED. Refuse any departure for a CLOSED route. Auditors are testing the desks this week: any traveller may be one. Every check, every time. From today you may also ask a traveller for the language, the city and the ruler of the place: hold the spoken answer against the books. A spoken answer can be a lie.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -12948,8 +12936,7 @@
         "SwappedPhoto",
         "ForgedSeal",
         "WashedPaper",
-        "ClonedChip",
-        "ReprintedPaper"
+        "ClonedChip"
       ],
       "kinds": [
         {
@@ -13159,8 +13146,7 @@
         "SwappedPhoto",
         "ForgedSeal",
         "WashedPaper",
-        "ClonedChip",
-        "ReprintedPaper"
+        "ClonedChip"
       ],
       "kinds": [
         {
@@ -19023,7 +19009,7 @@
       "label": "Language",
       "prompt": "What language will you speak in {place}?",
       "answer": "I've been practising my {value}.",
-      "fromDay": 19,
+      "fromDay": 20,
       "announce": "BUREAU NOTICE: desk officers may now ask every traveller what language they will speak. Check answers against Tongues & Scripts.",
       "conditions": [],
       "overrides": [
@@ -19059,7 +19045,7 @@
       "label": "Capital",
       "prompt": "Which city in {place} are you headed for?",
       "answer": "{value}, like the brochure says.",
-      "fromDay": 19,
+      "fromDay": 20,
       "announce": "BUREAU NOTICE: desk officers may now ask every traveller which city they are headed for. Check answers against the Capitals Gazetteer.",
       "conditions": [],
       "overrides": [
@@ -19077,7 +19063,7 @@
       "label": "Ruler",
       "prompt": "Who rules {place} these days?",
       "answer": "{value}, I'm told.",
-      "fromDay": 19,
+      "fromDay": 20,
       "announce": "BUREAU NOTICE: desk officers may now ask every traveller who rules where they are going. Check answers against Rulers & Regents.",
       "conditions": [],
       "overrides": [
@@ -84261,7 +84247,7 @@
       "{inspect}: inspect. Click one value, then another, to compare them.",
       "{stamps} or the grey STAMPS tab: the stamps. Drag one onto the Passport and let go: one verdict per Passport.",
       "Once the Passport is stamped, drop a paper on the counter: the papers go back and the case is decided.",
-      "{pc} or the grey PC tab: your PC (mail; from day 5 the Investigation app, the records and the books).",
+      "{pc} or the grey PC tab: your PC (from day 2 mail, notes and settings; from day 5 the Investigation app, the records and the books).",
       "{back}: back out of what you are doing.",
       "F1 lists every key. A new page joins this GUIDE with each new rule: check it every morning."
     ],
@@ -84311,6 +84297,24 @@
         "against": "The calendar on the desk: today's date.",
         "fault": "Valid Until yesterday: the Passport has expired.",
         "point": "calendar",
+        "practice": {
+          "id": "",
+          "action": "",
+          "categories": [],
+          "form": "",
+          "target": "",
+          "text": ""
+        }
+      },
+      {
+        "id": "pcapps",
+        "feature": "app:mail",
+        "title": "THE PC APPS",
+        "named": "Mail",
+        "check": "The PC's Mail, Notes and Settings, new today: press {pc} and open an icon. Esc opens Settings at any time.",
+        "against": "The Mail holds the Bureau's notices; the Notes keep your own lines.",
+        "fault": "A new notice in the Mail that you never read.",
+        "point": "pc",
         "practice": {
           "id": "",
           "action": "",
@@ -84386,7 +84390,7 @@
         "title": "THE SCANNER AND THE INVESTIGATION APP",
         "named": "scanner",
         "check": "Every paper's details: drop a paper on the scanner and its copy opens in the Investigation app, new on your PC today ({pc}). The copy's labels always read in English, whatever language the paper prints in.",
-        "against": "The traveller's record in the app: the Citizen Account, or the Displacement Registry for the displaced.",
+        "against": "The traveller's record in the app: the Citizen Account.",
         "fault": "A birth date on the Passport that the record does not have.",
         "point": "scanner",
         "practice": {

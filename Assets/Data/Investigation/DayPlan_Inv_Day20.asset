@@ -18,7 +18,10 @@ MonoBehaviour:
   shiftEndMinute: 1440
   bulletin: 'NOTICE: bans. The Directorate can close a route on the board: today
     Weimar Berlin is CLOSED. Refuse any departure for a CLOSED route. Auditors are
-    testing the desks this week: any traveller may be one. Every check, every time.'
+    testing the desks this week: any traveller may be one. Every check, every time.
+    From today you may also ask a traveller for the language, the city and the ruler
+    of the place: hold the spoken answer against the books. A spoken answer can be
+    a lie.'
   papers:
   - TC-101
   - TC-230
@@ -105,7 +108,7 @@ MonoBehaviour:
   costumeErrorChance: 0.05
   slipChance: 0.15
   returnsMax: 1
-  lieKinds: 000000000100000002000000030000000500000006000000070000000a000000090000000c0000000b0000000d000000
+  lieKinds: 000000000100000002000000030000000500000006000000070000000a000000090000000c0000000b000000
   violationChance: 0.08
   activeTravelRules:
   - {fileID: 11400000, guid: db40447233f2b1740a0c087a9c825eec, type: 2}

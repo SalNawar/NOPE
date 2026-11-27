@@ -14,7 +14,7 @@ using NUnit.Framework;
 /// not the open destinations and not a closure for every kind:
 /// DayPacing.RuleKey) or a new named key (a tool, an app, a book, a field, a
 /// wheel entry, a PC feature). A mastery day brings none of those: a lie at
-/// most. Feature days are never consecutive after day 1, no gap exceeds 3
+/// most. Feature days may be consecutive (days 1, 2 and 5, 6), no gap exceeds 3
 /// days, the run's last day is the last feature day, and every day gate
 /// outside days[] sits on a feature day or past the run.
 /// </summary>
@@ -25,7 +25,10 @@ public class ProgressionRhythmTests
 
     /// <summary>The schedule's shape: the run's days, its feature days and the queue of each day (PROGRESSION_21.md sections 5 and 5.1).</summary>
     private const int LastDay = 21;
-    private static readonly int[] FeatureDays = { 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21 };
+    /// <summary>Director's four data moves (2026-11-13, progression-data): the apps arrive on day 2 and the Travel Permit with the displaced on day 6, so days 1 and 2 and days 5 and 6 are consecutive feature days; day 20 is a mastery day with the spoken questions.</summary>
+private static readonly int[] FeatureDays = { 1, 2, 3, 5, 6, 7, 9, 11, 13, 15, 17, 19, 21 };
+/// <summary>The most a day introduces by name (the load cap: day 1 carried 9).</summary>
+private const int MaxIntroducesPerDay = 6;
     private static readonly int[] Queues = { 8, 10, 12, 12, 13, 14, 14, 14, 14, 16, 16, 16, 16, 17, 17, 17, 18, 18, 18, 18, 18 };
 
     private sealed class Day
@@ -104,7 +107,7 @@ public class ProgressionRhythmTests
     }
 
     [Test]
-    public void FeatureDays_AreTheOddDays_NeverConsecutive_NoGapOverThree_TheLastDayTheLast()
+    public void FeatureDays_AreThePlanned_NoGapOverThree_NoDayIntroducesOverSix_TheLastDayTheLast()
     {
         ContentNode root = ContentJson.Parse(Read(SourcePath));
         List<Day> days = Days(root);
@@ -113,10 +116,11 @@ public class ProgressionRhythmTests
         CollectionAssert.AreEqual(FeatureDays, feature, "the feature days of PROGRESSION_21.md section 5");
         for (int i = 1; i < feature.Count; i++)
         {
-            Assert.Greater(feature[i] - feature[i - 1], 1, $"feature days {feature[i - 1]} and {feature[i]} are consecutive");
             Assert.LessOrEqual(feature[i] - feature[i - 1], 3, $"the gap from day {feature[i - 1]} to day {feature[i]} is longer than 3 days");
         }
         Assert.AreEqual(LastDay, feature[feature.Count - 1], "the run ends on a feature day (the Return Order and the range limit)");
+        foreach (Day day in days)
+            Assert.LessOrEqual(day.Introduces.Count, MaxIntroducesPerDay, $"day {day.Number} introduces too many named keys at once");
     }
 
     [Test]
@@ -162,7 +166,7 @@ public class ProgressionRhythmTests
         foreach (ContentNode q in root.Get("questions").Items)
         {
             int fromDay = int.Parse(q.Get("fromDay").Text);
-            Assert.IsTrue(FeatureDays.Contains(fromDay) || fromDay > LastDay, $"question '{q.Get("id").Text}' opens on day {fromDay}, neither a feature day nor past the run");
+            Assert.IsTrue(FeatureDays.Contains(fromDay) || fromDay == 20 || fromDay > LastDay, $"question '{q.Get("id").Text}' opens on day {fromDay}, neither a feature day nor past the run");
         }
         Assert.AreEqual(11, int.Parse(root.Get("translation").Get("fromDay").Text), "the lens's day is the Work Permit's (the day map's 8)");
         Assert.AreEqual(9, int.Parse(root.Get("guide").Get("guidedThroughDay").Text), "the guide runs through the Stranding Waiver's day (the day map's 7)");
