@@ -65,7 +65,10 @@ public static class UiText
     {
         CultureThemeService service = CultureThemeService.Instance;
         string fallback = Get(form == WalletForm.Label ? "wallet.credits" : form == WalletForm.Inline ? "wallet.creditsInline" : "wallet.creditsShort");
-        return service != null ? CultureChoice.Wallet(service.ActiveCultureId, service.FutureCurrency, fallback) : fallback;
+        if (service == null)
+            return fallback;
+        string word = CultureChoice.Wallet(service.ActiveCultureId, service.FutureCurrency, fallback);
+        return form == WalletForm.Short ? CultureChoice.ShortWallet(word) : word; // a plate holds the short word only
     }
 
     /// <summary>

@@ -72,6 +72,19 @@ public class CultureChoiceTests
         Assert.AreEqual(expected, CultureChoice.Wallet(cultureId, currency, fallback));
     }
 
+    [TestCase("Mesopotamian dinar token", "dinar token")]
+    [TestCase("Mediterranean lira (eLira)", "lira")]
+    [TestCase("Aegean euro-drachma", "euro-drachma")]
+    [TestCase("Nile credit (digital)", "Nile credit")]
+    [TestCase("Sterling token (GBT)", "Sterling token")]
+    [TestCase("cr", "cr")]
+    [TestCase(null, "")]
+    public void ShortWallet_FitsThePlateKeepingTheTail(string currency, string expected)
+    {
+        Assert.AreEqual(expected, CultureChoice.ShortWallet(currency));
+        Assert.LessOrEqual(CultureChoice.ShortWallet(currency).Length, CultureChoice.ShortWalletMax);
+    }
+
     [TestCase("ANNEHMEN", false)]
     [TestCase("ΕΓΚΡΙΣΗ", false, Description = "Greek: the Latin fallback draws it")]
     [TestCase("SHIFT LEDGER \u2022 EVENING EDITION", false, Description = "general punctuation (a bullet)")]

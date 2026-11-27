@@ -146,6 +146,22 @@ public static class CultureChoice
     public static string Wallet(string cultureId, string futureCurrency, string fallback) =>
         !string.IsNullOrWhiteSpace(cultureId) && !string.IsNullOrWhiteSpace(futureCurrency) ? futureCurrency : fallback;
 
+    /// <summary>The longest wallet word the readouts and plates hold (characters).</summary>
+    public const int ShortWalletMax = 14;
+
+    /// <summary>A currency's short wallet word for a readout or a price plate: the name without its bracket, then without its leading words until it is at most <see cref="ShortWalletMax"/> characters ("Mesopotamian dinar token" gives "dinar token"); one long word stays whole.</summary>
+    public static string ShortWallet(string currency)
+    {
+        string name = currency ?? string.Empty;
+        int bracket = name.IndexOf('(');
+        if (bracket > 0)
+            name = name.Substring(0, bracket);
+        name = name.Trim();
+        while (name.Length > ShortWalletMax && name.IndexOf(' ') > 0)
+            name = name.Substring(name.IndexOf(' ') + 1);
+        return name;
+    }
+
     /// <summary>
     /// True when a label holds a character the Latin fallback font cannot draw:
     /// anything above U+03FF except general punctuation (U+2000–U+206F). The
