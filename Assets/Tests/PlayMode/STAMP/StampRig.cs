@@ -1224,16 +1224,15 @@ public static class StampRig
         {
             if (c.a < 128)
                 continue;
-            int da = Dist(c, DaterImpressionArt.ApprovedInk), dd = Dist(c, DaterImpressionArt.DeniedInk);
-            if (Mathf.Min(da, dd) > 90)
-                continue;
-            if (da < dd) approved++; else denied++;
+            // By hue, not by distance to the inks: the dark verdict inks lie within 90 of the navy date ink, whose pixels then counted as approved (stamp-plates-ink).
+            if (c.g > c.r + 20 && c.g > c.b + 10)
+                approved++;
+            else if (c.r > c.g + 40 && c.r > c.b + 30)
+                denied++;
         }
         Object.Destroy(read);
         return approved == 0 && denied == 0 ? "unreadable" : approved > denied ? "approved" : "denied";
     }
-
-    private static int Dist(Color32 a, Color32 b) => Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b);
 
     // ---------------- stampLetGo ----------------
 

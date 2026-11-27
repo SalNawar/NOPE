@@ -18,8 +18,8 @@ using System;
 /// </summary>
 public static class StampSpots
 {
-    /// <summary>A mark's height, in H (the print unit).</summary>
-    public const float MarkHeight = 0.075f;
+    /// <summary>A mark's height, in H (the print unit): 1.5 times the first 0.075, so the print at rest is wide enough to keep its ink (the stamp-plates-ink run, 2026-11-27).</summary>
+    public const float MarkHeight = 0.1125f;
 
     /// <summary>The share of the page's width and height at its bottom right a form without a stamp area takes its marks in.</summary>
     public const float FallbackShare = 0.3f;

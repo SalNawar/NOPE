@@ -1533,6 +1533,8 @@ public sealed class OfficeSceneBinder : MonoBehaviour
                 continue;
             Renderer[] look = Wear(painted, DeskHomeMap.StampRack, root, root);
             FitBox(root, look);
+            var (forward, up) = PaintedReadout.LineFacing();
+            stampTray.WearWord(kind, look, paintedDesk.transform.rotation * Quaternion.LookRotation(new Vector3(forward.x, forward.y, forward.z), new Vector3(up.x, up.y, up.z)));
         }
     }
 

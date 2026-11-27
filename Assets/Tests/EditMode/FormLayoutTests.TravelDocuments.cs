@@ -258,24 +258,25 @@ public partial class FormLayoutTests
     [Test]
     public void AStamp_LandsInTheLargestStampArea_EachNextOneBesideTheLast()
     {
+        const float Dater = 480f / 216f; // the real mark (DaterImpressionArt.Width by Height), so the 1.5 times larger mark still has two places across the visa page
         PlacedForm f = FormLayout.Layout(Booklet(), BookletData(), M.aspect, M, new FakeMeasure());
         FaceRect visa = Of(f, FormItemKind.StampArea).Single().Rect;
         Assert.AreEqual(visa.XMin, StampSpots.Area(f).XMin, Eps);
-        FaceRect first = StampSpots.Next(f, 0, 2.8f);
+        FaceRect first = StampSpots.Next(f, 0, Dater);
         Assert.AreEqual(StampSpots.MarkHeight * f.Unit, first.Height, Eps);
-        Assert.AreEqual(2.8f, first.Width / first.Height, 1e-3f, "at the mark's aspect");
+        Assert.AreEqual(Dater, first.Width / first.Height, 1e-3f, "at the mark's aspect");
         Assert.Less(first.XMin - visa.XMin, first.Width, "the first at the area's left");
         Assert.Less(first.YMin - visa.YMin, first.Height, "and its top");
-        Assert.Greater(StampSpots.Next(f, 1, 2.8f).XMin, first.XMax, "the second beside the first, clear of it");
+        Assert.Greater(StampSpots.Next(f, 1, Dater).XMin, first.XMax, "the second beside the first, clear of it");
         int places = 0;
-        while (places < 50 && !(places > 0 && StampSpots.Next(f, places, 2.8f).XMin == first.XMin && StampSpots.Next(f, places, 2.8f).YMin == first.YMin))
+        while (places < 50 && !(places > 0 && StampSpots.Next(f, places, Dater).XMin == first.XMin && StampSpots.Next(f, places, Dater).YMin == first.YMin))
             places++;
         for (int i = 0; i < places; i++)
         {
-            FaceRect mark = StampSpots.Next(f, i, 2.8f);
+            FaceRect mark = StampSpots.Next(f, i, Dater);
             Assert.IsTrue(Inside(mark, visa), $"mark {i} inside the visa page");
             for (int j = 0; j < i; j++)
-                Assert.IsFalse(Overlaps(mark, StampSpots.Next(f, j, 2.8f)), $"mark {i} hides mark {j}");
+                Assert.IsFalse(Overlaps(mark, StampSpots.Next(f, j, Dater)), $"mark {i} hides mark {j}");
         }
         Assert.Greater(places, 1, "the visa page holds more than one mark before the rows start over");
     }
