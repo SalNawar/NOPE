@@ -612,6 +612,8 @@ public static class HomeSceneBuilder
         TMP_Text credits = Find<TMP_Text>(machine, "Credits/CreditsText")
                            ?? FindOrCreateText(machine, "CreditsText", "0 cr", 26, TextAlignmentOptions.Right, Vector2.zero, Vector2.one);
         KitScreens.Readout(machine, "Credits", kit, credits, 166f, 650f, new Vector2(196f, 56f));
+        credits.rectTransform.offsetMin = new Vector2(4f, 4f); // a wide wallet word ("1320 STERLING TOKEN") keeps its cap height of 11 px
+        credits.rectTransform.offsetMax = new Vector2(-4f, -4f);
         Button spin = ReparentedButton(panel, machine, "SpinButton", "Spin");
         KitScreens.Place((RectTransform)spin.transform, 392f, 636f, new Vector2(200f, 64f));
         KitScreens.Plate(spin, kit, "plate_red");

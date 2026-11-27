@@ -92,6 +92,68 @@ public static class HomeProps
         { "house_strongbox", new[] { R(1776, 1330, 170, 8, Shadow), R(1780, 1250, 160, 80, 0x555D66), R(1780, 1250, 160, 22, 0x6A737D), R(1850, 1275, 22, 26, 0xA8884A), R(1822, 1236, 76, 14, 0x2E2A24) } },
     };
 
+    /// <summary>The mean luma (0 to 255) of the evening plate behind each prop, measured at 1920 x 1080 (1280 x 1024 gives the same). The prop takes its light from it.</summary>
+    private static readonly Dictionary<string, int> PlateLuma = new Dictionary<string, int>(StringComparer.Ordinal)
+    {
+        { "house_draught_seals", 19 }, { "house_corner_flat", 61 }, { "house_plant", 35 }, { "house_insulation", 25 }, { "house_photo", 17 },
+        { "house_floor_up", 9 }, { "house_second_lock", 10 }, { "house_radio", 3 }, { "house_alarm", 5 }, { "house_medicine_cabinet", 6 },
+        { "house_clinic", 9 }, { "house_air_filter", 11 }, { "house_rations_b", 50 }, { "house_veg_box", 45 }, { "house_hen_share", 34 },
+        { "house_water_purifier", 34 }, { "house_better_bed", 29 }, { "house_strongbox", 20 },
+    };
+
+    /// <summary>The measured plate luma behind the prop (0 when it has none).</summary>
+    public static int PlateBehind(string upgradeId) => upgradeId != null && PlateLuma.TryGetValue(upgradeId, out int l) ? l : 0;
+
+    /// <summary>The most a prop may out-shine the plate behind it, as seen on screen (the brief: 3 times; 2.4 keeps a margin).</summary>
+    public const float LightRatio = 2.4f;
+
+    /// <summary>The dark end of the screen draws a UI colour darker than its value: seen luma = 255 * (value / 255) ^ 1.2 (measured on the stills of 2026-11-27: radio 7.5 gave 3.8, medicine cabinet 15 gave 7).</summary>
+    public const float ScreenGamma = 1.2f;
+
+    /// <summary>The brightest a prop's colours may be (the first placeholder look: 0.8).</summary>
+    public const float LightMax = 0.8f;
+
+    /// <summary>The mean luma (0 to 255) of the prop's own colours, covered parts counted once.</summary>
+    public static float MeanLuma(string upgradeId)
+    {
+        IReadOnlyList<PropRect> rects = Of(upgradeId);
+        if (rects == null)
+            return 0f;
+        int[] b = Bounds(upgradeId);
+        var luma = new float[b[2] * b[3]];
+        var set = new bool[luma.Length];
+        foreach (PropRect r in rects)
+        {
+            float l = 0.299f * ((r.Rgb >> 16) & 255) + 0.587f * ((r.Rgb >> 8) & 255) + 0.114f * (r.Rgb & 255);
+            for (int y = r.Y; y < r.Y + r.H; y++)
+                for (int x = r.X; x < r.X + r.W; x++)
+                {
+                    int i = (y - b[1]) * b[2] + (x - b[0]);
+                    luma[i] = l;
+                    set[i] = true;
+                }
+        }
+        float sum = 0f;
+        int n = 0;
+        for (int i = 0; i < luma.Length; i++)
+            if (set[i])
+            {
+                sum += luma[i];
+                n++;
+            }
+        return n > 0 ? sum / n : 0f;
+    }
+
+    /// <summary>The factor on the prop's colours so it is seen at <see cref="LightRatio"/> times the plate luma behind it at most, and at most <see cref="LightMax"/>.</summary>
+    public static float Light(string upgradeId)
+    {
+        float mean = MeanLuma(upgradeId);
+        if (mean <= 0f || !PlateLuma.TryGetValue(upgradeId, out int plate))
+            return LightMax;
+        float value = 255f * (float)Math.Pow(LightRatio * plate / 255f, 1f / ScreenGamma); // the colour value that is seen as LightRatio times the plate
+        return Math.Min(LightMax, value / mean);
+    }
+
     /// <summary>The ids of every upgrade that has a prop.</summary>
     public static IEnumerable<string> Ids => Table.Keys;
 
