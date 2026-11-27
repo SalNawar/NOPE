@@ -147,4 +147,14 @@ public class ReadCloseTests
         turn.Settle(3);
         Assert.IsTrue(turn.Want(3, true), "it was not lifted when picked: it lifts as usual");
     }
+
+    /// <summary>The depth of the desk's front along the eye's axis at the paper's lowest row (5:4 lift, sweep 1 of alpha_1127, lines 34 and 42): a ray straight ahead meets the plane 1.35 m on; a ray that never meets it ahead, or points away, asks no limit.</summary>
+    [Test]
+    public void DepthToPlane_StraightAheadAndNever()
+    {
+        Assert.AreEqual(1.35f, ReadClose.DepthToPlane(-2.62f, 1f, 1f, -1.27f), 1e-4f);
+        Assert.AreEqual(1.2f, ReadClose.DepthToPlane(-2.62f, 0.9f, 0.8f, -1.27f), 1e-4f);
+        Assert.IsTrue(float.IsPositiveInfinity(ReadClose.DepthToPlane(-2.62f, 0f, 1f, -1.27f)));
+        Assert.IsTrue(float.IsPositiveInfinity(ReadClose.DepthToPlane(-2.62f, 1f, 1f, -3f)));
+    }
 }

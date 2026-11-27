@@ -106,6 +106,23 @@ public static class ReadClose
     }
 
     /// <summary>
+    /// How far ahead of the eye (along its forward axis, metres) a ray meets the
+    /// plane z = <paramref name="planeZ"/>: the ray leaves the eye at
+    /// <paramref name="eyeZ"/> with the world z <paramref name="dirZ"/> per unit
+    /// of its length and <paramref name="along"/> of that length along the
+    /// forward axis. Infinity when the ray never meets it ahead. A lifted paper
+    /// faces the eye, so this is the deepest it may lie at its lowest row
+    /// without the desk's front covering it (5:4, where that row meets the front).
+    /// </summary>
+    public static float DepthToPlane(float eyeZ, float dirZ, float along, float planeZ)
+    {
+        if (dirZ <= 1e-4f)
+            return float.PositiveInfinity;
+        float t = (planeZ - eyeZ) / dirZ;
+        return t > 0f ? t * along : float.PositiveInfinity;
+    }
+
+    /// <summary>
     /// Where the lifted paper's centre goes on the screen (pixels, y up from
     /// the bottom): the point (<paramref name="x"/>, <paramref name="y"/>)
     /// moved just enough that a paper <paramref name="halfW"/> by
