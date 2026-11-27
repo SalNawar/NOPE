@@ -104,8 +104,11 @@ public static class HomeProps
     /// <summary>The measured plate luma behind the prop (0 when it has none).</summary>
     public static int PlateBehind(string upgradeId) => upgradeId != null && PlateLuma.TryGetValue(upgradeId, out int l) ? l : 0;
 
-    /// <summary>The most a prop may out-shine the plate behind it (the brief: 3 times; 2.5 keeps a margin).</summary>
-    public const float LightRatio = 2.5f;
+    /// <summary>The most a prop may out-shine the plate behind it, as seen on screen (the brief: 3 times; 2.4 keeps a margin).</summary>
+    public const float LightRatio = 2.4f;
+
+    /// <summary>The dark end of the screen draws a UI colour darker than its value: seen luma = 255 * (value / 255) ^ 1.2 (measured on the stills of 2026-11-27: radio 7.5 gave 3.8, medicine cabinet 15 gave 7).</summary>
+    public const float ScreenGamma = 1.2f;
 
     /// <summary>The brightest a prop's colours may be (the first placeholder look: 0.8).</summary>
     public const float LightMax = 0.8f;
@@ -141,13 +144,14 @@ public static class HomeProps
         return n > 0 ? sum / n : 0f;
     }
 
-    /// <summary>The factor on the prop's colours so it sits in the plate's light: at most <see cref="LightRatio"/> times the plate luma behind it, and at most <see cref="LightMax"/>.</summary>
+    /// <summary>The factor on the prop's colours so it is seen at <see cref="LightRatio"/> times the plate luma behind it at most, and at most <see cref="LightMax"/>.</summary>
     public static float Light(string upgradeId)
     {
         float mean = MeanLuma(upgradeId);
         if (mean <= 0f || !PlateLuma.TryGetValue(upgradeId, out int plate))
             return LightMax;
-        return Math.Min(LightMax, LightRatio * plate / mean);
+        float value = 255f * (float)Math.Pow(LightRatio * plate / 255f, 1f / ScreenGamma); // the colour value that is seen as LightRatio times the plate
+        return Math.Min(LightMax, value / mean);
     }
 
     /// <summary>The ids of every upgrade that has a prop.</summary>

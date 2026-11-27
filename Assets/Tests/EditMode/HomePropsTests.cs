@@ -52,7 +52,7 @@ public class HomePropsTests
         foreach (string id in HouseUpgrades)
         {
             Assert.Greater(HomeProps.PlateBehind(id), 0, id);
-            Assert.LessOrEqual(HomeProps.MeanLuma(id) * HomeProps.Light(id), 3f * HomeProps.PlateBehind(id), id);
+            Assert.LessOrEqual(255f * (float)System.Math.Pow(HomeProps.MeanLuma(id) * HomeProps.Light(id) / 255f, HomeProps.ScreenGamma), 3f * HomeProps.PlateBehind(id), id);
         }
     }
 }
