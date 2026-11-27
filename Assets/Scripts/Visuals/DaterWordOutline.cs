@@ -46,10 +46,11 @@ public static class DaterWordOutline
     /// <paramref name="bottom"/> (from the top) and 94% of the width, centred,
     /// letters <paramref name="tracking"/> apart, each edge stroked
     /// <paramref name="line"/> to either side (cap heights). Each pixel measures
-    /// the letters within <paramref name="reach"/> of it. Empty coverage for a
+    /// the letters within <paramref name="reach"/> of it. <paramref name="solid"/> fills the letters (and
+    /// bleeds <paramref name="line"/> past their edge) instead of stroking the edge. Empty coverage for a
     /// word DaterLetters does not draw (<see cref="Drawn"/>).
     /// </summary>
-    public static float[] Cover(string word, int width, int height, float top, float bottom, float line, float tracking, float reach = DefaultReach)
+    public static float[] Cover(string word, int width, int height, float top, float bottom, float line, float tracking, float reach = DefaultReach, bool solid = false)
     {
         var cover = new float[Math.Max(0, width) * Math.Max(0, height)];
         string w = (word ?? string.Empty).ToUpperInvariant();
@@ -84,7 +85,7 @@ public static class DaterWordOutline
                         continue;
                     d = Math.Min(d, DaterLetters.Distance(c, ex - starts[i], ey));
                 }
-                float c01 = (line - Math.Abs(d)) * cap + 0.5f;
+                float c01 = (line - (solid ? d : Math.Abs(d))) * cap + 0.5f;
                 cover[y * width + x] = c01 < 0f ? 0f : c01 > 1f ? 1f : c01;
             }
         return cover;

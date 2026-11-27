@@ -955,14 +955,14 @@ public sealed class DeskStampTray : MonoBehaviour
         }
     }
 
-    /// <summary>The top window's print: today's, clean (it shows the die).</summary>
+    /// <summary>The top window's label: the dater's verdict word, solid in its ink (STAMP-LABELS-INK: the two daters differ by word as well as by colour).</summary>
     private void ShowWindow(Handle handle)
     {
         if (handle.Window == null)
             return;
         if (handle.WindowPrint != null)
             Destroy(handle.WindowPrint);
-        handle.WindowPrint = DaterImpressionArt.Paint(Word(handle.Kind == DeskStamp.Approved), Ink(handle.Kind == DeskStamp.Approved), _dateText, _byLine, daterFont, 1f, 0, false);
+        handle.WindowPrint = DaterImpressionArt.Label(Word(handle.Kind == DeskStamp.Approved), handle.Kind == DeskStamp.Approved, Ink(handle.Kind == DeskStamp.Approved), daterFont);
         var block = new MaterialPropertyBlock();
         handle.Window.GetPropertyBlock(block);
         block.SetTexture("_BaseMap", handle.WindowPrint);

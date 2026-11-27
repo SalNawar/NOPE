@@ -383,6 +383,16 @@ public class FlowRulesTests
     }
 
     [Test]
+    public void DaterWordOutline_Solid_FillsTheStems_WhereTheOutlineLeavesThemHollow()
+    {
+        // STAMP-LABELS-INK: a hollow stroke thins to grey when the print is small; a solid letter keeps its core.
+        float[] outline = DaterWordOutline.Cover("I", 200, 200, 0.1f, 0.9f, 0.034f, 0f);
+        float[] solid = DaterWordOutline.Cover("I", 200, 200, 0.1f, 0.9f, 0.02f, 0f, solid: true);
+        Assert.AreEqual(1f, solid[100 * 200 + 100], "the stem's centre is inked solid");
+        Assert.Less(outline[100 * 200 + 100], 1f, "the outline leaves the stem's centre bare");
+    }
+
+    [Test]
     public void DaterWordOutline_AWordWithALetterItDoesNotDraw_IsNotDrawn_AndInksNothing()
     {
         Assert.IsTrue(DaterWordOutline.Drawn("APPROVED"));
