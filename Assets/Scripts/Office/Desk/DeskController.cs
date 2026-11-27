@@ -398,7 +398,7 @@ public sealed class DeskController : MonoBehaviour
             ApplyLive(paper);
         }
 
-        float Seconds(float length) => UiMotion.Amount.Still ? 0f : DeskCarry.Seconds(length, config.dockSpeed, config.paperSlideSeconds);
+        float Seconds(float length) => UiMotion.Amount.Still ? 0f : Mathf.Max(config.makeRoomSeconds, DeskCarry.Seconds(length, config.dockSpeed, config.paperSlideSeconds));
     }
 
     /// <summary>The move (world, along the desk) that brings the open folder's spread, its root at <paramref name="root"/>, whole onto the mat (D66 rule 2: RectClamp.Shift each way; shut, its full box: a let-go never lies past the mat); zero while the desk is unbound.</summary>

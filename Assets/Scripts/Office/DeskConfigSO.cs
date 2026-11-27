@@ -78,6 +78,9 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>Seconds a paper takes to slide by itself (back from the scanner, away at the decision: the hand-back's slide away); the least time of any way across the desk.</summary>
     [Min(0f)] public float paperSlideSeconds = 0.25f;
 
+    /// <summary>Seconds the papers take to make room when the rulebook folder comes out or opens (D68): long enough that a 0.4 m slide moves a paper 40 px or less between frames at 1920x1080.</summary>
+    [Min(0f)] public float makeRoomSeconds = 0.9f;
+
     /// <summary>
     /// The staged hand-over (DOC-HANDLE, BUG-49b; the feel bible's A10): each
     /// paper the traveller hands over slides in from the hand-over point onto
