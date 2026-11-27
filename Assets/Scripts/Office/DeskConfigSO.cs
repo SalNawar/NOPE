@@ -340,7 +340,7 @@ public sealed class DeskConfigSO : ScriptableObject
     public string uvHintKey = "desk.uvHint", chipHintKey = "desk.chipHint";
 
     /// <summary>Where the UV torch's first-day note floats: its place in the desk frame (metres right of the mat's centre, metres away from the chair) and its height over the desk. Clear of the keyboard, the PC's base and the open rulebook folder's rest (on the mat's near edge, below the folder).</summary>
-    public Vector2 uvNoteAt = new Vector2(-0.30f, -0.75f);
+    public Vector2 uvNoteAt = new Vector2(-0.30f, -0.72f);
 
     /// <inheritdoc cref="uvNoteAt"/>
     [Min(0f)] public float uvNoteLift = 0.12f;
