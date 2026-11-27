@@ -1038,6 +1038,7 @@ public sealed class DeskController : MonoBehaviour
             _state.Lift(paper.Index);
         MeasureMachines();
         ApplyStack();
+        ShowCounter();
     }
 
     /// <summary>
@@ -1452,11 +1453,8 @@ public sealed class DeskController : MonoBehaviour
         DeskDocument paper = drag.GetComponent<DeskDocument>();
         _dragged = -1;
         scanner.SetNear(false);
-        if (_overCounter)
-        {
-            _overCounter = false;
-            ShowCounter();
-        }
+        _overCounter = false;
+        ShowCounter();
         if (paper == null || _state == null || !_state.CanDrag(paper.Index))
             return;
 
@@ -1473,7 +1471,7 @@ public sealed class DeskController : MonoBehaviour
     private void ShowCounter()
     {
         if (counter != null)
-            counter.Show(_papers.Count > 0, stamps != null && stamps.HasVerdict, _overCounter);
+            counter.Show(_papers.Count > 0, stamps != null && stamps.HasVerdict, _overCounter, _dragged >= 0);
     }
 
     /// <summary>

@@ -77,6 +77,7 @@ public static class StampRig
         QaRunner.RegisterOp("stampTab", Tab);
         QaRunner.RegisterOp("stampCradles", Cradles);
         QaRunner.RegisterOp("stampHandBack", HandBack);
+        QaRunner.RegisterOp("stampHandBackAt", HandBackAt);
         QaRunner.RegisterOp("stampView", View);
         QaRunner.RegisterOp("stampStack", Stack);
         QaRunner.RegisterOp("stampHold", Hold);
@@ -1651,6 +1652,12 @@ public static class StampRig
             yield return FixedStep(Settle(runner.Input.Play(path), 10));
             Report(runner, $"== stampHandBack {step.name}: passport {passport.Index} from {from} to the counter at {path.End}");
         }
+        yield return EndCase(runner, game, inst);
+    }
+
+    /// <summary>Waits until the case has ended after a hand-back, acknowledging a citation slip that holds the day.</summary>
+    private static IEnumerator EndCase(QaRunner runner, GameManager game, CaseInstance inst)
+    {
         // The case ends: the papers go; a citation slip (a wrong call) shows after it and holds the day until the player acknowledges it.
         float until = Time.realtimeSinceStartup + 25f;
         int quiet = 0;
@@ -1675,6 +1682,91 @@ public static class StampRig
         }
         if (game != null && game.ActiveCase == inst && QaGame.TravellerAtDesk())
             throw new TimeoutException("stampHandBack: the case did not end.");
+    }
+    // ---------------- stampHandBackAt ----------------
+
+    /// <summary>
+    /// counter-strip-9cm: the stamped passport is dragged to the point <c>f</c> cm in from the counter's far edge and held
+    /// there (the button down) while the strip's mark is measured and still-photographed (<c>name</c>_hold), then let go.
+    /// Asserted as handbackat.&lt;name&gt;: the release hands the papers back (<c>n</c> 1) or not (<c>n</c> 0), the mark
+    /// is hidden before the press, shows (alpha at least 0.95) while the stamped paper is held with a capital H or A of
+    /// at least 11 px at 1920 wide and 9 px below it (in the reading view; the office view is reported only), and is hidden again after a release that did not hand back.
+    /// Run it after stampAim. The caller ends the case (stampHandBack) after a leg that did not hand back.
+    /// </summary>
+    private static IEnumerator HandBackAt(QaRunner runner, QaStep step)
+    {
+        DeskStampTray tray = Tray();
+        Camera cam = Cam();
+        var desk = QaGame.Find<DeskController>();
+        var counter = desk != null ? QaGame.Field(desk, "counter") as DeskCounter : null;
+        if (counter == null)
+            throw new InvalidOperationException("stampHandBackAt: no counter.");
+        var config = QaGame.Field(counter, "config") as DeskConfigSO ?? throw new InvalidOperationException("stampHandBackAt: no desk config.");
+        var label = QaGame.Field(counter, "label") as TMPro.TMP_Text ?? throw new InvalidOperationException("stampHandBackAt: no counter label.");
+        string name = QaRunner.Safe(step.name);
+        DeskDocument passport = Paper(tray, -1);
+        Transform strip = counter.Strip;
+        Vector3 point = strip.position + strip.forward * (config.counterDepth / 2f - step.f / 100f);
+        Vector2 from = GrabPoint(tray, passport, cam);
+        Vector2 to = Screen2(point, cam);
+        float before = label.alpha;
+        GameManager game = QaGame.Find<GameManager>();
+        CaseInstance inst = game != null ? game.ActiveCase : null;
+        bool handedBack = false;
+        void OnDecided(DeskStamp verdict) => handedBack = true;
+        tray.Decided += OnDecided;
+        QaPath path = QaPaths.Drag(QaPathKind.Plain, from, to, new Vector2(Screen.width, Screen.height));
+        float held = 0f, cap = 0f;
+        bool reading = false;
+        string text = string.Empty;
+        yield return FixedStep(HoldThenLetGo());
+        IEnumerator HoldThenLetGo()
+        {
+            for (int i = 0; i < path.ReleaseIndex; i++)
+            {
+                runner.Input.Set(path.Samples[i].Position, path.Samples[i].Down);
+                yield return null;
+            }
+            yield return QaGame.Frames(30);
+            held = label.alpha;
+            text = label.text;
+            reading = QaGame.Field(tray, "deskView") is DeskView deskView && deskView.IsOn;
+            label.ForceMeshUpdate();
+            TMPro.TMP_TextInfo info = label.textInfo;
+            for (int i = 0; i < info.characterCount; i++)
+            {
+                TMPro.TMP_CharacterInfo c = info.characterInfo[i];
+                if (!c.isVisible || (c.character != 'H' && c.character != 'A'))
+                    continue;
+                cap = Mathf.Abs(cam.WorldToScreenPoint(label.transform.TransformPoint(c.topLeft)).y - cam.WorldToScreenPoint(label.transform.TransformPoint(c.bottomLeft)).y);
+                break;
+            }
+            runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"{name}_hold_{Screen.width}x{Screen.height}.png"));
+            yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+            runner.Input.Set(to, false);
+            yield return QaGame.Frames(40);
+        }
+        tray.Decided -= OnDecided;
+        float after = label.alpha;
+        // The bar holds where the player stamps and hands back (the reading view); the office view's strip is far away: measured, reported.
+        float bar = !reading ? 0f : Screen.width >= 1920 ? 11f : 9f;
+        var fails = new List<string>();
+        if (handedBack != (step.n == 1))
+            fails.Add($"the release {(handedBack ? "handed" : "did not hand")} the papers back, expected the opposite");
+        if (before > 0.05f)
+            fails.Add($"the mark showed before the press (alpha {before:0.00})");
+        if (held < 0.95f)
+            fails.Add($"the mark was not shown while held (alpha {held:0.00})");
+        if (cap < bar)
+            fails.Add($"cap height {cap:0.0} px under {bar} px");
+        if (!handedBack && after > 0.05f)
+            fails.Add($"the mark stayed after the release (alpha {after:0.00})");
+        string measured = $"{step.f} cm in (depth {config.counterDepth * 100f:0} cm): handed back {handedBack}, mark alpha {before:0.00} then {held:0.00} then {after:0.00}, text '{text}', screen y of the strip's far edge {Screen2(strip.position + strip.forward * (config.counterDepth / 2f), cam).y:0}, near edge {Screen2(strip.position - strip.forward * (config.counterDepth / 2f), cam).y:0}, mark centre {Screen2(label.transform.position, cam).y:0}, cap height {cap:0.0} px (bar {bar} px, {(reading ? "reading" : "office")} view) at {Screen.width}x{Screen.height}";
+        runner.Assert($"handbackat.{name}", Owner, fails.Count == 0, measured,
+            "the stamped passport held and let go in the counter strip" + (fails.Count > 0 ? "; FAIL: " + string.Join("; ", fails) : string.Empty));
+        Report(runner, $"== handbackat.{name}: {(fails.Count == 0 ? "PASS" : "FAIL")} {measured}");
+        if (handedBack)
+            yield return EndCase(runner, game, inst);
     }
 
     // ---------------- stampView, stampStack ----------------
