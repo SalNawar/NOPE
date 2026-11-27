@@ -85,7 +85,7 @@
     {
       "op": "cheat",
       "name": "AddMoney",
-      "n": -100000
+      "n": -325
     },
     {
       "op": "wait",
