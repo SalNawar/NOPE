@@ -1,6 +1,6 @@
 # Audio credits
 
-All 72 cuts below come from four free packs by Kenney (kenney.nl, https://kenney.nl). Each pack is licensed CC0 1.0 (Creative Commons Zero, public domain): no credit is required. Saleh allowed the four packs on 2026-11-13. The zip files and their `License.txt` files are in `E:/unity/NOPE-tools/audio_src/kenney/`.
+All 89 cuts below come from four free packs by Kenney (kenney.nl, https://kenney.nl). Each pack is licensed CC0 1.0 (Creative Commons Zero, public domain): no credit is required. Saleh allowed the four packs on 2026-11-13. The zip files and their `License.txt` files are in `E:/unity/NOPE-tools/audio_src/kenney/`.
 
 Each file is cut from the source file(s) named in its row: start trimmed to 5 ms or less, a short fade out, mono, 48 kHz, peak -3 dBFS. A row with two or more sources is a join of cuts.
 
@@ -20,13 +20,13 @@ The first two files of `Assets/Audio/Desk/` (`stamp_real_cha_ka*.wav`) and the f
 | paper_slide_v2.wav | RPG Audio | Kenney | CC0 1.0 | cloth3.ogg |
 | paper_slide_v3.wav | RPG Audio | Kenney | CC0 1.0 | clothBelt.ogg |
 | rulebook_page_v1.wav | RPG Audio | Kenney | CC0 1.0 | bookFlip1.ogg |
-| rulebook_page_v2.wav | RPG Audio | Kenney | CC0 1.0 | bookOpen.ogg |
+| rulebook_page_v2.wav | RPG Audio | Kenney | CC0 1.0 | beltHandle2.ogg |
 | rulebook_page_v3.wav | RPG Audio | Kenney | CC0 1.0 | handleSmallLeather2.ogg |
 | citation_print.wav | Interface Sounds | Kenney | CC0 1.0 | scratch_003.ogg, scratch_004.ogg, scratch_005.ogg, scratch_001.ogg |
 | citation_tear_v1.wav | RPG Audio | Kenney | CC0 1.0 | knifeSlice.ogg |
 | citation_tear_v2.wav | RPG Audio | Kenney | CC0 1.0 | knifeSlice2.ogg |
 | citation_land_v1.wav | RPG Audio | Kenney | CC0 1.0 | dropLeather.ogg |
-| citation_land_v2.wav | RPG Audio | Kenney | CC0 1.0 | bookClose.ogg |
+| citation_land_v2.wav | RPG Audio | Kenney | CC0 1.0 | doorClose_4.ogg |
 | citation_hit_v1.wav | Impact Sounds | Kenney | CC0 1.0 | impactMining_004.ogg |
 | citation_hit_v2.wav | Impact Sounds | Kenney | CC0 1.0 | impactMining_002.ogg |
 | evidence_pin_v1.wav | Impact Sounds | Kenney | CC0 1.0 | impactSoft_medium_002.ogg |
@@ -80,3 +80,20 @@ The first two files of `Assets/Audio/Desk/` (`stamp_real_cha_ka*.wav`) and the f
 | dater_wheel_click_v1.wav | Impact Sounds | Kenney | CC0 1.0 | impactMetal_medium_002.ogg |
 | dater_wheel_click_v2.wav | Impact Sounds | Kenney | CC0 1.0 | impactMetal_medium_004.ogg |
 | dater_wheel_click_v3.wav | Interface Sounds | Kenney | CC0 1.0 | tick_002.ogg |
+| passport_open_v1.wav | RPG Audio | Kenney | CC0 1.0 | bookOpen.ogg |
+| passport_open_v2.wav | RPG Audio | Kenney | CC0 1.0 | handleSmallLeather.ogg |
+| passport_close_v1.wav | RPG Audio | Kenney | CC0 1.0 | bookClose.ogg |
+| passport_close_v2.wav | RPG Audio | Kenney | CC0 1.0 | beltHandle1.ogg |
+| machine_slide_unlatch.wav | Impact Sounds | Kenney | CC0 1.0 | impactWood_light_003.ogg |
+| machine_slide.wav | RPG Audio | Kenney | CC0 1.0 | drawKnife1.ogg |
+| machine_slide_stop.wav | Impact Sounds | Kenney | CC0 1.0 | impactWood_heavy_002.ogg |
+| machine_slide_back.wav | RPG Audio | Kenney | CC0 1.0 | drawKnife2.ogg |
+| machine_seat.wav | Impact Sounds | Kenney | CC0 1.0 | impactPlank_medium_001.ogg |
+| cartridge_in.wav | Impact Sounds | Kenney | CC0 1.0 | impactPlate_heavy_003.ogg |
+| relay_clack_v1.wav | Impact Sounds | Kenney | CC0 1.0 | impactMetal_medium_000.ogg |
+| relay_clack_v2.wav | Impact Sounds | Kenney | CC0 1.0 | impactMetal_medium_003.ogg |
+| switch_buzz.wav | Interface Sounds | Kenney | CC0 1.0 | error_008.ogg |
+| detain_cover_v1.wav | Impact Sounds | Kenney | CC0 1.0 | impactTin_medium_001.ogg |
+| detain_cover_v2.wav | Impact Sounds | Kenney | CC0 1.0 | impactTin_medium_003.ogg |
+| portal_through_v1.wav | Interface Sounds | Kenney | CC0 1.0 | maximize_008.ogg, maximize_006.ogg, scroll_002.ogg, maximize_004.ogg |
+| portal_through_v2.wav | Interface Sounds | Kenney | CC0 1.0 | maximize_003.ogg, maximize_007.ogg, scroll_004.ogg, maximize_001.ogg |
