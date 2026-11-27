@@ -159,6 +159,9 @@ public sealed class CaseFactory
     /// <summary>Guaranteed liars for the day being generated (the displaced's return home on its first day: the place lie they tell), by 1-based slot.</summary>
     private Dictionary<int, LieKind> _plannedLiars = new Dictionary<int, LieKind>();
 
+    /// <summary>The slots of today's sure carriers of a new lie (LieCarriers; also in <see cref="_plannedLiars"/>): their traveller is drawn among the day's kinds that can carry the lie.</summary>
+    private HashSet<int> _carrierSlots = new HashSet<int>();
+
     /// <summary>The denied travellers who come back today (wave 5, lesson 9; PlanReturns), by 1-based slot.</summary>
     private Dictionary<int, ReturningTraveller> _returning = new Dictionary<int, ReturningTraveller>();
 
@@ -256,6 +259,7 @@ public sealed class CaseFactory
             Debug.LogWarning($"[CaseFactory] Day {plan.DayNumber} has no places (its eras x allowed nations match no profile). Run Tools > TimeDesk > Generate World.");
 
         _violators = PlanViolators(plan, total, daySeed, out _plannedLiars, out _plannedRules, out _violatorRules);
+        PlanCarriers(plan, total, daySeed);
         _returning = PlanReturns(plan, state, total, daySeed);
 
         Debug.Log($"[CaseFactory] Generating {total} case(s) for day {state.day} from {_todays.Count} place(s); guaranteed violators in slot(s) [{string.Join(", ", _violators.Keys)}], guaranteed liars in slot(s) [{string.Join(", ", _plannedLiars.Select(l => $"{l.Key}:{l.Value}"))}], guaranteed breakers in slot(s) [{string.Join(", ", _plannedRules.Select(r => $"{r.Key}:{r.Value.name}"))}].");
@@ -283,6 +287,37 @@ public sealed class CaseFactory
         Debug.Log($"[CaseFactory] <<< Exiting GenerateDayCases ({results.Count} case(s) generated for day {state.day}).");
 
         return results;
+    }
+
+    /// <summary>
+    /// Holds one sure carrier of each lie that first stands in the day plans' lies on today's plan (LieCarriers), in a slot no
+    /// forced appearance (a story, famous or premade traveller) or planned faulty traveller holds and never slot 1 of day 1
+    /// (FirstCase); it joins <see cref="_plannedLiars"/>, so the slot tells the lie with no roll. A lie none of today's kinds
+    /// can carry is skipped with a warning. Drawn on its own stream, so no other draw moves; a plan that does not guarantee
+    /// (GuaranteeRuleViolators off) holds none.
+    /// </summary>
+    private void PlanCarriers(DayPlanSO plan, int total, int daySeed)
+    {
+        _carrierSlots = new HashSet<int>();
+        if (!plan.GuaranteeRuleViolators)
+            return;
+
+        List<LieKind> fresh = LieCarriers.NewLies(plan.EnabledLies, _lib.DayPlans.Where(p => p != null && p.DayNumber < plan.DayNumber).Select(p => p.EnabledLies));
+        bool CanCarry(LieKind lie)
+        {
+            bool ok = plan.Kinds.Any(k => k != null && k.blueprint != null && k.weight > 0f && !k.honest && LieKinds.AppliesTo(lie, k.blueprint.Kind));
+            if (!ok)
+                Debug.LogWarning($"[CaseFactory] Day {plan.DayNumber}: '{lie}' is new today, but none of the day's kinds can carry it, so no sure carrier is planned. Check world_source.json days[].kinds.");
+            return ok;
+        }
+
+        var taken = new HashSet<int>(_appearances.Keys.Concat(_violators.Keys).Concat(_plannedLiars.Keys).Concat(_plannedRules.Keys));
+        Dictionary<int, LieKind> carriers = LieCarriers.Plan(fresh, CanCarry, total, FirstCase.IsClean(plan.DayNumber, 1, FirstCaseClean), taken, new SeededRandom(Seeds.ForCarriers(daySeed)));
+        foreach (KeyValuePair<int, LieKind> c in carriers)
+        {
+            _plannedLiars[c.Key] = c.Value;
+            _carrierSlots.Add(c.Key);
+        }
     }
 
     /// <summary>
@@ -446,11 +481,12 @@ public sealed class CaseFactory
         //    entry rolls no fault (K5, FaultOrder).
         TravellerKind? onlyKind = back != null ? back.kind
             : legendary != null ? legendary.kind
-            : _plannedLiars.TryGetValue(caseIndex1Based, out LieKind plannedLie) && plannedLie != LieKind.Smuggling ? TravellerKind.Displaced
+            : _plannedLiars.TryGetValue(caseIndex1Based, out LieKind plannedLie) && plannedLie != LieKind.Smuggling && !_carrierSlots.Contains(caseIndex1Based) ? TravellerKind.Displaced
             : (TravellerKind?)null;
         KindWeight entry = forcedBlueprint != null ? null :
             WeightedRandom.Pick(plan.Kinds, k => k != null && k.blueprint != null && (plannedRule == null || (!k.honest && CanBreak(plan, plannedRule, k.blueprint)))
                                                  && (violatorRule == null || violatorRule.AppliesTo(k.blueprint.Kind))
+                                                 && (!_carrierSlots.Contains(caseIndex1Based) || (!k.honest && LieKinds.AppliesTo(_plannedLiars[caseIndex1Based], k.blueprint.Kind)))
                 ? TravellerKinds.PickWeight(k.blueprint.Kind, k.weight, onlyKind) * TimelineEffects.GetBlueprintWeightMultiplier(state, _lib, k.blueprint.name)
                 : 0f, _rng);
         CaseBlueprintSO blueprint = forcedBlueprint != null ? forcedBlueprint : entry?.blueprint;
