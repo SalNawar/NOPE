@@ -82,7 +82,7 @@ public sealed class DeskConfigSO : ScriptableObject
     [Min(0f)] public float makeRoomSeconds = 0.9f;
 
     /// <summary>How far inside the mat rectangle the papers that make room keep (metres): the painted leather's stitch line lies inside the rectangle, so a paper pushed aside never lies over the stitch (FolderRoom's mat).</summary>
-    [Min(0f)] public float matStitchInset = 0.04f;
+    [Min(0f)] public float matStitchInset = 0.025f;
 
     /// <summary>How fast a shut folder's hold on the mat eases in while the folder is dragged out of its pocket (metres a second; 0.48 is 6 px a frame at 60 fps and 1080p), so the ease does not change with the frame rate.</summary>
     [Min(0f)] public float folderEaseSpeed = 0.48f;
