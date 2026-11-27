@@ -336,7 +336,8 @@ public sealed class DeskController : MonoBehaviour
             // rack, the pocket...; Saleh's playtest of 2026-10-28, point 2: "folder clipping detain button"), as DOC-HANDLE keeps
             // it clear of the machines: a folder let go half over the back step lay through what stands there.
             Vector3 rest = RestOf(folder, at, counter != null && counter.Contains(released), true, "folder");
-            rest += OntoMat(rest); // an open folder let go near an edge lies with its spread whole on the mat (D66 rule 2)
+            if (rulebook.Opened)
+                rest += OntoMat(rest); // an open folder let go near an edge lies with its spread whole on the mat (D66 rule 2); a shut one was held on it in the drag (FolderBound), so nothing moves it after the release (D67)
             // Along the desk, drawn above every prop as it was held (DeskRulebook.RestAt; FOLD-01 round 2, F4): over a casing's
             // height it hopped toward the camera, a quarter bigger, and through a tray's rim it went under it.
             List<Vector3> way = (rest - at).sqrMagnitude > 1e-8f ? new List<Vector3> { rest } : null;
@@ -367,7 +368,7 @@ public sealed class DeskController : MonoBehaviour
             return;
         DeskFrame frame = DeskLayout.Frame;
         DeskRect folder = FrameRect(frame, _folderCorners, 8), mat = DeskLayout.Mat.Rect;
-        Vector3 at = rulebook.transform.position, onto = OntoMat(at);
+        Vector3 at = rulebook.transform.position, onto = rulebook.Opened ? OntoMat(at) : Vector3.zero;
         if (onto.sqrMagnitude > 1e-8f)
         {
             rulebook.RestAt(new List<Vector3> { at + onto }, Seconds(onto.magnitude));
