@@ -236,12 +236,9 @@ public sealed class HomeUIController : MonoBehaviour
             return;
         backdrop.color = Color.Lerp(Color.white, deepNight, Mathf.Clamp01(lateness));
         _propTint = backdrop.color;
-        foreach (var part in _propParts)
-            part.Key.color = part.Value * _propTint;
+        foreach (Image part in _propParts)
+            part.color = _propTint;
     }
-
-    /// <summary>The plate's cool evening light on a prop's flat colours (the blue lean; the strength is HomeProps.Light).</summary>
-    private static readonly Color PropHue = new Color(0.96f, 0.99f, 1.14f, 1f);
 
     /// <summary>The backdrop's tint after a late shift, which the props share.</summary>
     private Color _propTint = Color.white;
@@ -249,13 +246,14 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>The props standing in the room, by upgrade id.</summary>
     private readonly Dictionary<string, RectTransform> _props = new();
 
-    /// <summary>Each prop rectangle's image and its own colour.</summary>
-    private readonly List<KeyValuePair<Image, Color>> _propParts = new();
+    /// <summary>Each prop's image (it takes the backdrop's late-shift tint).</summary>
+    private readonly List<Image> _propParts = new();
 
     /// <summary>
     /// Puts the object of each owned house upgrade in the room (final_1111
-    /// E2E_VERDICT: a bought upgrade left the room bare): flat rectangles
-    /// registered to the evening plate, in <see cref="HomeProps"/>. Call it
+    /// E2E_VERDICT: a bought upgrade left the room bare): a painted sprite
+    /// (Resources/HomeProps/&lt;upgrade id&gt;) in its box on the evening plate,
+    /// from <see cref="HomeProps"/>. Call it
     /// when Home starts, so the objects stand there when the room shows, and
     /// after a purchase; an object already there stays, a new one fades in
     /// over a moment (<paramref name="fade"/>: false for the first call).
@@ -268,31 +266,23 @@ public sealed class HomeUIController : MonoBehaviour
         {
             if (upgrade == null || !world.HasUpgrade(upgrade.id) || _props.ContainsKey(upgrade.id))
                 continue;
-            IReadOnlyList<PropRect> rects = HomeProps.Of(upgrade.id);
-            if (rects == null)
+            Sprite art = Resources.Load<Sprite>("HomeProps/" + upgrade.id);
+            int[] box = HomeProps.Bounds(upgrade.id);
+            if (art == null || box[2] == 0)
             {
-                Debug.LogWarning($"[HomeUI] No prop for the house upgrade '{upgrade.id}'.");
+                Debug.LogWarning($"[HomeUI] No prop art for the house upgrade '{upgrade.id}'.");
                 continue;
             }
-            float light = HomeProps.Light(upgrade.id);
-            var root = new GameObject("Prop_" + upgrade.id, typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
+            var root = new GameObject("Prop_" + upgrade.id, typeof(RectTransform), typeof(CanvasGroup), typeof(Image)).GetComponent<RectTransform>();
             root.SetParent(backdrop.rectTransform, false);
-            root.anchorMin = Vector2.zero;
-            root.anchorMax = Vector2.one;
+            root.anchorMin = new Vector2((float)box[0] / HomeProps.PlateW, 1f - (float)(box[1] + box[3]) / HomeProps.PlateH);
+            root.anchorMax = new Vector2((float)(box[0] + box[2]) / HomeProps.PlateW, 1f - (float)box[1] / HomeProps.PlateH);
             root.offsetMin = root.offsetMax = Vector2.zero;
-            foreach (PropRect r in rects)
-            {
-                var part = new GameObject("Part", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
-                part.SetParent(root, false);
-                part.anchorMin = new Vector2((float)r.X / HomeProps.PlateW, 1f - (float)(r.Y + r.H) / HomeProps.PlateH);
-                part.anchorMax = new Vector2((float)(r.X + r.W) / HomeProps.PlateW, 1f - (float)r.Y / HomeProps.PlateH);
-                part.offsetMin = part.offsetMax = Vector2.zero;
-                var own = new Color(((r.Rgb >> 16) & 255) / 255f, ((r.Rgb >> 8) & 255) / 255f, (r.Rgb & 255) / 255f, 1f) * PropHue * light;
-                Image image = part.GetComponent<Image>();
-                image.raycastTarget = false;
-                image.color = own * _propTint;
-                _propParts.Add(new KeyValuePair<Image, Color>(image, own));
-            }
+            Image image = root.GetComponent<Image>();
+            image.sprite = art;
+            image.raycastTarget = false;
+            image.color = _propTint;
+            _propParts.Add(image);
             _props[upgrade.id] = root;
             CanvasGroup group = root.GetComponent<CanvasGroup>();
             group.blocksRaycasts = false;
