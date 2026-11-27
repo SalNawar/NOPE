@@ -69,6 +69,19 @@ public class QaCameraMovesTests
     }
 
     [Test]
+    public void UnderOtherMove_IsTrueOnlyWhileAViewBlendIsOpen()
+    {
+        var tags = new List<QaCameraTag>
+        {
+            new QaCameraTag { Cause = CameraMoveCause.Impulse, Start = 0f, End = 0.3f, CapPx = 3f },
+            new QaCameraTag { Cause = CameraMoveCause.ViewKey, Start = 0.1f, End = 0.5f },
+        };
+        Assert.IsFalse(QaCameraMoves.UnderOtherMove(tags, 0.05f));
+        Assert.IsTrue(QaCameraMoves.UnderOtherMove(tags, 0.2f));
+        Assert.IsFalse(QaCameraMoves.UnderOtherMove(tags, 0.7f));
+    }
+
+    [Test]
     public void ShiftPx_IsZeroForTheSamePose_AndGrowsWithAYaw()
     {
         var a = new QaCameraPose(Vector3.zero, Quaternion.identity, 40f, 16f / 9f);

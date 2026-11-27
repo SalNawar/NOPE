@@ -159,9 +159,16 @@ public sealed class CameraMoveLog : MonoBehaviour
             _last = pose;
             _lastCamera = cam;
             _frames.Add(new QaCameraFrame(Time.frameCount, now, step));
+            bool blending = QaCameraMoves.UnderOtherMove(_tags, now);
             for (int i = 0; i < _tags.Count; i++)
-                if (_tags[i].CapPx > 0f && QaCameraMoves.Covers(_tags[i], now))
+            {
+                if (_tags[i].CapPx <= 0f || !QaCameraMoves.Covers(_tags[i], now))
+                    continue;
+                if (blending)
+                    _tagPoses[i] = pose; // a view blend is the ViewKey's move: the impulse is measured from here
+                else
                     _tags[i].MaxOffsetPx = Mathf.Max(_tags[i].MaxOffsetPx, QaCameraMoves.ShiftPx(_tagPoses[i], pose));
+            }
             if (_tsv == null)
                 continue;
             Transform t = cam.transform;
