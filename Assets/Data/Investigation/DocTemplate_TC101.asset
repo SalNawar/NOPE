@@ -210,14 +210,14 @@ MonoBehaviour:
           centre: 0
         - field: 3
           value:
-            x0: 0.5
+            x0: 0.67661
             y0: 0.73879
-            x1: 0.955
-            y1: 0.76579
+            x1: 0.945
+            y1: 0.7755
           label:
-            x0: 0.49718
+            x0: 0.67419
             y0: 0.72427
-            x1: 0.63186
+            x1: 0.80887
             y1: 0.73747
           relabel: 0
           labelText: DESTINATION (ERA)
