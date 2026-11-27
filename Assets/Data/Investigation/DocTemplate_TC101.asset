@@ -174,9 +174,9 @@ MonoBehaviour:
             y1: 0.66095
           label:
             x0: 0.49597
-            y0: 0.61847
+            y0: 0.6112
             x1: 0.675
-            y1: 0.63113
+            y1: 0.6302
           relabel: 0
           labelText: SURNAME / GIVEN NAMES
           centre: 0
@@ -188,9 +188,9 @@ MonoBehaviour:
             y1: 0.71478
           label:
             x0: 0.49718
-            y0: 0.6715
+            y0: 0.666
             x1: 0.57258
-            y1: 0.68417
+            y1: 0.685
           relabel: 0
           labelText: CITIZEN ID
           centre: 0
@@ -202,23 +202,23 @@ MonoBehaviour:
             y1: 0.71478
           label:
             x0: 0.67419
-            y0: 0.6715
+            y0: 0.666
             x1: 0.77984
-            y1: 0.68417
+            y1: 0.685
           relabel: 0
           labelText: DATE OF BIRTH
           centre: 0
         - field: 3
           value:
-            x0: 0.67661
-            y0: 0.73879
-            x1: 0.945
-            y1: 0.7755
+            x0: 0.5
+            y0: 0.7395
+            x1: 0.955
+            y1: 0.769
           label:
-            x0: 0.67419
-            y0: 0.72427
+            x0: 0.49718
+            y0: 0.7187
             x1: 0.80887
-            y1: 0.73747
+            y1: 0.7377
           relabel: 0
           labelText: DESTINATION (ERA)
           centre: 0
@@ -230,9 +230,9 @@ MonoBehaviour:
             y1: 0.82348
           label:
             x0: 0.49718
-            y0: 0.77678
+            y0: 0.7714
             x1: 0.60081
-            y1: 0.78997
+            y1: 0.7904
           relabel: 0
           labelText: TRAVEL CLASS
           centre: 0
@@ -244,18 +244,18 @@ MonoBehaviour:
             y1: 0.82348
           label:
             x0: 0.67419
-            y0: 0.77678
+            y0: 0.7714
             x1: 0.7629
-            y1: 0.78997
+            y1: 0.7904
           relabel: 0
           labelText: VALID UNTIL
           centre: 0
         - field: 6
           value:
-            x0: 0.74597
-            y0: 0.8438
-            x1: 0.83468
-            y1: 0.90211
+            x0: 0.885
+            y0: 0.855
+            x1: 0.97
+            y1: 0.92
           label:
             x0: 0
             y0: 0
@@ -283,10 +283,10 @@ MonoBehaviour:
           field: -1
           text: 
           rect:
-            x0: 0.5
-            y0: 0.73879
-            x1: 0.6621
-            y1: 0.76649
+            x0: 0.7425
+            y0: 0.848
+            x1: 0.874
+            y1: 0.8757
         - kind: 1
           field: 0
           text: 
@@ -368,10 +368,10 @@ MonoBehaviour:
         - text: NATIONALITY
           kind: 0
           rect:
-            x0: 0.4933
-            y0: 0.7217
-            x1: 0.6396
-            y1: 0.7378
+            x0: 0.7425
+            y0: 0.828
+            x1: 0.9
+            y1: 0.8475
           share: 0.631
           ink: '#12355B'
           centre: 0
@@ -379,9 +379,9 @@ MonoBehaviour:
           kind: 0
           rect:
             x0: 0.4933
-            y0: 0.8315
+            y0: 0.828
             x1: 0.6396
-            y1: 0.8477
+            y1: 0.8475
           share: 0.631
           ink: '#17395E'
           centre: 0
