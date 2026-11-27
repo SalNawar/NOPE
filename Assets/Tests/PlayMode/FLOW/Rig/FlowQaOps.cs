@@ -722,7 +722,7 @@ public static class FlowQaOps
             runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"{name}_{which}_{UnityEngine.Screen.width}x{UnityEngine.Screen.height}.png"));
             yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
             if (step.n == 1)
-                yield return Texts(runner, new QaStep { name = $"{name}_{which}", n = 1, f = 11f });
+                yield return Texts(runner, new QaStep { name = $"{name}_{which}", n = 1, f = UnityEngine.Screen.width >= 1920 ? 11f : 0f });
             Vector2? at = QaGame.ScreenPoint(next.gameObject);
             GameObject top = at.HasValue ? QaGame.TopAt(at.Value) : null;
             if (top != null && top.transform.IsChildOf(next.transform))

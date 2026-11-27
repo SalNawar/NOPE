@@ -83,6 +83,9 @@
       "n": 12
     },
     {
+      "op": "flowSettled"
+    },
+    {
       "op": "waitOffice",
       "n": 12,
       "f": 240

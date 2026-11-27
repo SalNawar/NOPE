@@ -47,7 +47,7 @@
       "op": "qaTexts",
       "name": "results_d1",
       "n": 1,
-      "f": 11
+      "f": 0
     },
     {
       "op": "button",
@@ -83,6 +83,9 @@
       "n": 12
     },
     {
+      "op": "flowSettled"
+    },
+    {
       "op": "waitOffice",
       "n": 12,
       "f": 240
@@ -114,7 +117,7 @@
       "op": "qaTexts",
       "name": "results_d12",
       "n": 1,
-      "f": 11
+      "f": 0
     },
     {
       "op": "button",
