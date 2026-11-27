@@ -10091,7 +10091,7 @@
     {
       "asset": "Rule_Open_D20",
       "type": "OpenDestinations",
-      "description": "OPEN TODAY: Republican Rome and Weimar Berlin, as the Departure Board shows. Refuse any other destination.",
+      "description": "OPEN TODAY: Republican Rome. Weimar Berlin shows CLOSED on the Departure Board. Refuse any other destination.",
       "kinds": [
         "RichTourist",
         "PoorTourist",

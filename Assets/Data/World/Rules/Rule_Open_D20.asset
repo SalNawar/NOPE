@@ -15,8 +15,8 @@ MonoBehaviour:
   type: 11
   era: {fileID: 0}
   nation: {fileID: 0}
-  description: 'OPEN TODAY: Republican Rome and Weimar Berlin, as the Departure Board
-    shows. Refuse any other destination.'
+  description: 'OPEN TODAY: Republican Rome. Weimar Berlin shows CLOSED on the Departure
+    Board. Refuse any other destination.'
   kinds: 000000000100000002000000
   transponder: 
   openPlaces:
