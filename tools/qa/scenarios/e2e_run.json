@@ -217,6 +217,18 @@
       "n": 0
     },
     {
+      "op": "note",
+      "text": "p06: the next traveller is called as the hand-back ends and the call closes the PC frame by design (GameManager.CallTraveller), so the rig waits for the arrival first; then the PC stays open for the two stills."
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
       "op": "key",
       "key": "Q"
     },
