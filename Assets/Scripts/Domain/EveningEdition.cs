@@ -43,9 +43,10 @@ public static class EveningEdition
         string story = (body ?? string.Empty).Trim();
         var items = new List<string>(runItems ?? System.Array.Empty<string>());
         items.AddRange(WorldItems(outcomes, runItems == null)); // an early ending has the run items too, so the world items stay short: no reports
-        string world = string.Join("\n\n", items);
+        string gap = runItems != null ? "\n" : "\n\n"; // an early page lists its items on single lines (the view spaces them), so its type can be larger
+        string world = string.Join(gap, items);
         if (world.Length > 0)
-            story = story.Length > 0 ? story + "\n\n" + world : world;
+            story = story.Length > 0 ? story + gap + world : world;
         string card = (closingCard ?? string.Empty).Trim();
         if (card.Length > 0)
             story = story.Length > 0 ? story + "\n\n" + card : card;

@@ -153,9 +153,11 @@ public sealed class EveningEditionView : MonoBehaviour
             photo.preserveAspect = true;
             Fix(photo.gameObject, longPage ? 170f : 300f, 0f); // a page with the run's record keeps its room for the text
         }
-        TMP_Text story = Line(pageRect, "Story", page.Body, body, picture != null ? 24f : 30f, 15f, FontStyles.Normal, TextAlignmentOptions.TopJustified, 200f);
+        TMP_Text story = Line(pageRect, "Story", page.Body, body, picture != null && !longPage ? 24f : 30f, 15f, FontStyles.Normal, TextAlignmentOptions.TopJustified, 200f);
         story.GetComponent<LayoutElement>().flexibleHeight = 1f;
         story.overflowMode = TextOverflowModes.Ellipsis;
+        if (longPage)
+            story.paragraphSpacing = 14f;
         if (page.PetLine.Length > 0)
             Line(pageRect, "Pet", page.PetLine, body, 22f, 14f, FontStyles.Italic, TextAlignmentOptions.Center, 64f);
 
