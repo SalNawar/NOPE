@@ -57,8 +57,17 @@ public sealed class BoothUnderlay : MonoBehaviour
     /// <summary>The gaps' shadow tone (sRGB): the desk's ink-line brown; the up-facing plate shows about 1.5 times brighter under the hour's light.</summary>
     private static readonly Color32 WellShadow = new Color32(24, 15, 9, 255);
 
-    /// <summary>How far the skirt hangs in front of the desk front face (m; a larger gap drew the shader's edge line along its top) where its top lies (world y, m: just under the desk's lip at about 1.145, so the lip's ink line stays above it) and how far its foot leans toward the eye per metre of drop (tan 25 degrees, measured: the face leans about 0.42; a lifted paper lies parallel to the image plane, 8 cm nearer, so it stays in front of the skirt). The lean does not remove the band of the face's four lighter patches at rows 836 to 852 of the 1280x1024 office view (mean abs diff 0.54 between 0.29 and 0.46); that band is still open.</summary>
+    /// <summary>How far the skirt hangs in front of the desk front face (m; a larger gap drew the shader's edge line along its top) where its top lies (world y, m: just under the desk's lip at about 1.145, so the lip's ink line stays above it) and how far its foot leans toward the eye per metre of drop (tan 25 degrees, measured: the face leans about 0.42; a lifted paper lies parallel to the image plane, 8 cm nearer, so it stays in front of the skirt).</summary>
     private const float SkirtGap = 0.01f, SkirtTop = 1.14f, SkirtLean = 0.46f;
+
+    /// <summary>
+    /// The lip cover (office-54-patch-band; measured at 1280x1024 by hiding the renderers over one pixel, nearest first): the desk top's
+    /// lower nosing (DeskShell, y 1.065 to 1.087, 1.2 cm proud of z -1.528) stands nearer the eye than the skirt, so the skirt cannot
+    /// hide its four lighter tile patches (rows 836 to 852). A strip parallel to the skirt (same normal, so the same hour's light) lies
+    /// <see cref="LipCoverZ"/> at <see cref="LipCoverY"/> in front of the nosing, from <see cref="LipCoverFoot"/> to <see cref="LipCoverTop"/>
+    /// (world y), and wears the skirt's tone on each sight line through it. A paper lifted to read lies 8 cm or more in front of the lip, so it stays in front of it.
+    /// </summary>
+    private const float LipCoverZ = -1.54f, LipCoverY = 1.08f, LipCoverFoot = 1.04f, LipCoverTop = 1.12f;
 
     private const string PaintedShader = "NOPE/Desk Painted";
 
@@ -98,6 +107,12 @@ public sealed class BoothUnderlay : MonoBehaviour
             new Vector3(-ApronHalfWidth, SkirtTop, topZ), new Vector3(ApronHalfWidth, SkirtTop, topZ),
         };
         Surface(root.transform, "Desk front skirt", apron, SkirtPaint(), shader);
+        var cover = new[]
+        {
+            new Vector3(-ApronHalfWidth, LipCoverFoot, CoverZ(LipCoverFoot)), new Vector3(ApronHalfWidth, LipCoverFoot, CoverZ(LipCoverFoot)),
+            new Vector3(-ApronHalfWidth, LipCoverTop, CoverZ(LipCoverTop)), new Vector3(ApronHalfWidth, LipCoverTop, CoverZ(LipCoverTop)),
+        };
+        Surface(root.transform, "Desk lip cover", cover, Gradient(SkirtSeenThrough(cover[0]), SkirtSeenThrough(cover[2])), shader);
         // The desk's well floor: DeskPaintedMap's numbers (measured on the bake's meshes).
         float y = DeskPaintedMap.WellFloorY;
         for (int i = 0; i < DeskPaintedMap.WellFloor.Length; i++)
@@ -138,6 +153,28 @@ public sealed class BoothUnderlay : MonoBehaviour
         renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
     }
 
+    /// <summary>The lip cover's z at world height <paramref name="y"/>: its plane leans like the skirt.</summary>
+    private static float CoverZ(float y) => LipCoverZ + (y - LipCoverY) * SkirtLean;
+
+    /// <summary>The skirt's tone (no grain) on the sight line from the office eye through <paramref name="p"/>: what the skirt would show there.</summary>
+    private static Color32 SkirtSeenThrough(Vector3 p)
+    {
+        float topZ = ApronZ - SkirtGap, dy = p.y - OfficeEye.y, dz = p.z - OfficeEye.z;
+        // eye + t * (p - eye) meets the skirt plane z = topZ + (y - SkirtTop) * SkirtLean
+        float t = (topZ + (OfficeEye.y - SkirtTop) * SkirtLean - OfficeEye.z) / (dz - SkirtLean * dy);
+        float y = OfficeEye.y + t * dy;
+        return SkirtShade(Mathf.Clamp01((y - ApronBottom) / (SkirtTop - ApronBottom)));
+    }
+
+    /// <summary>The skirt's tone at <paramref name="v"/> (0 at its foot, 1 at its lip) between <see cref="SkirtStops"/>.</summary>
+    private static Color32 SkirtShade(float v)
+    {
+        int k = 1;
+        while (k < SkirtStops.Length - 1 && v > SkirtStops[k].v)
+            k++;
+        return Color32.Lerp(SkirtStops[k - 1].colour, SkirtStops[k].colour, Mathf.InverseLerp(SkirtStops[k - 1].v, SkirtStops[k].v, v));
+    }
+
     /// <summary>The skirt's paint (sRGB, v 0 at its foot): the floor's shade up through the face's tone at the lip, with faint horizontal grain so it reads as wood and not as a flat fill.</summary>
     private static Texture2D SkirtPaint()
     {
@@ -147,10 +184,7 @@ public sealed class BoothUnderlay : MonoBehaviour
         for (int y = 0; y < H; y++)
         {
             float v = y / (H - 1f);
-            int k = 1;
-            while (k < SkirtStops.Length - 1 && v > SkirtStops[k].v)
-                k++;
-            Color32 shade = Color32.Lerp(SkirtStops[k - 1].colour, SkirtStops[k].colour, Mathf.InverseLerp(SkirtStops[k - 1].v, SkirtStops[k].v, v));
+            Color32 shade = SkirtShade(v);
             for (int x = 0; x < W; x++)
             {
                 float u = x / (W - 1f);
