@@ -188,6 +188,15 @@
     },
     {
       "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 20
+    },
+    {
+      "op": "cheat",
       "name": "EndShift"
     },
     {
@@ -360,6 +369,15 @@
     {
       "op": "wait",
       "f": 0.8
+    },
+    {
+      "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 20
     },
     {
       "op": "cheat",
@@ -538,6 +556,15 @@
     },
     {
       "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 20
+    },
+    {
+      "op": "cheat",
       "name": "EndShift"
     },
     {
@@ -710,6 +737,15 @@
     {
       "op": "wait",
       "f": 0.8
+    },
+    {
+      "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 20
     },
     {
       "op": "cheat",
@@ -888,6 +924,15 @@
     },
     {
       "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 20
+    },
+    {
+      "op": "cheat",
       "name": "EndShift"
     },
     {
@@ -1063,6 +1108,15 @@
     },
     {
       "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 20
+    },
+    {
+      "op": "cheat",
       "name": "EndShift"
     },
     {
@@ -1234,6 +1288,15 @@
     {
       "op": "wait",
       "f": 0.8
+    },
+    {
+      "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 20
     },
     {
       "op": "cheat",
