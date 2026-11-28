@@ -105,8 +105,8 @@ public class EveningEditionTests
     public void RunItems_TwoRunsGiveTwoPages_ForEveryEarlyEnding()
     {
         System.Func<string, object[], string> format = (key, args) => key + ":" + string.Join(",", args);
-        List<string> a = EveningEdition.RunItems(3, 9, 2, 1, 40, 0, "credits", format);
-        List<string> b = EveningEdition.RunItems(7, 31, 5, 0, -120, 0, "credits", format);
+        List<string> a = EveningEdition.RunItems(3, 9, 2, 1, 40, 0, true, "credits", format);
+        List<string> b = EveningEdition.RunItems(7, 31, 5, 0, -120, 0, true, "credits", format);
         Assert.AreEqual(3, a.Count);
         foreach (string headline in new[] { "Fired", "A Fresh Start", "Welfare Office" })
         {
@@ -121,16 +121,13 @@ public class EveningEditionTests
         Assert.AreEqual("END", last.Body);
     }
 
-    /// <summary>The edition's wallet is the ledger's "Wallet after bills" for every early ending (sweep 2 line 11: it printed 58 after a ledger that said 0).</summary>
+    /// <summary>An ending at the shift close prints the ledger's "Wallet after bills" (fired: 58 held, 58 bills, 0); an ending after the night prints the wallet as it is, the bills already charged (welfare -89, bankrupt -105; sweep 2 line 11).</summary>
     [Test]
-    public void RunItems_WalletIsTheLedgersWalletAfterBills_ForFiredBankruptAndWelfare()
+    public void RunItems_WalletSubtractsBillsAtTheShiftCloseOnly()
     {
         System.Func<string, object[], string> format = (key, args) => key + ":" + string.Join(",", args);
-        foreach ((string kind, int money, int bills) in new[] { ("fired", 58, 58), ("bankrupt", 20, 49), ("welfare", 120, 49) })
-        {
-            ShiftReport ledger = ShiftReport.From(null, 0, money, bills);
-            List<string> items = EveningEdition.RunItems(4, 6, 1, 0, money, bills, "credits", format);
-            Assert.AreEqual(EveningEdition.WalletKey + ":" + ledger.WalletAfterBills + ",credits", items[2], kind);
-        }
+        Assert.AreEqual(EveningEdition.WalletKey + ":0,credits", EveningEdition.RunItems(4, 6, 1, 0, 58, 58, true, "credits", format)[2], "fired, at the shift close");
+        Assert.AreEqual(EveningEdition.WalletKey + ":-89,credits", EveningEdition.RunItems(4, 6, 1, 0, -89, 31, false, "credits", format)[2], "welfare, after the night");
+        Assert.AreEqual(EveningEdition.WalletKey + ":-105,credits", EveningEdition.RunItems(1, 2, 0, 0, -105, 30, false, "credits", format)[2], "bankrupt, after the night");
     }
 }
