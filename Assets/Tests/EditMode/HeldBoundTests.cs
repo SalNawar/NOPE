@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 
 /// <summary>
@@ -180,5 +181,22 @@ public class HeldBoundTests
         Assert.IsTrue(bound.Holding, "the bound still holds it once it leaves the machine");
         (float x, float y) back = bound.Step(onBed, 0f, 0f, true, card, AreaFor);
         Assert.AreEqual(held.x, back.x, Eps, "off the machine it is held where it was before");
+    }
+
+    /// <summary>NO-SNAP: a paper held on the desk stops short of a keep-out (a tray) and slides along it; the release then finds it clear, so nothing moves it after.</summary>
+    [Test]
+    public void APaperHeldOnTheDesk_StopsShortOfAKeepOut_SoTheReleaseMovesNothing()
+    {
+        var bound = new HeldBound();
+        bound.PickUp();
+        var tray = new List<DeskRect> { new DeskRect(0.7f, 0f, 0.3f, 0.4f) }; // x 0.55 to 0.85
+        float held = 0f;
+        for (float asked = -0.2f; asked < 0.9f; asked += 0.1f)
+        {
+            (float x, float y) move = bound.Step(new DeskRect(asked, 0f, 0.31f, 0.28f), 0f, 0f, true, Desk(0f), AreaFor, false, tray);
+            held = asked + move.x;
+            Assert.LessOrEqual(held + 0.31f / 2f, 0.55f, $"asked x {asked}: its right edge never enters the tray");
+        }
+        Assert.AreEqual(0.55f - 0.31f / 2f, held, 0.002f, "it stands against the tray's edge, not across it");
     }
 }
