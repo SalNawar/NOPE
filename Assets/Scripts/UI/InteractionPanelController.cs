@@ -47,9 +47,6 @@ public sealed class InteractionPanelController : MonoBehaviour
     /// <summary>The gap between the button's left edge, an action icon and the label (reference px).</summary>
     [SerializeField] private float iconPadding = 8f;
 
-    /// <summary>The smallest label size (reference px): a label too long for one line wraps to two on the plate at this size at the least, and ends in an ellipsis past that, so no pill's cap height falls under 11 px at 1280x1024 (wave-c-rests; 16 x 0.69 = 11).</summary>
-    [SerializeField] private float labelMinSize = 16f;
-
     private readonly List<GameObject> _spawned = new();
 
     private void Awake()
@@ -78,44 +75,14 @@ public sealed class InteractionPanelController : MonoBehaviour
 
             TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
             if (label != null)
-            {
                 label.text = action.label;
-            }
 
             if (action.icon != null && !round)
                 AddIcon(btn.transform, label, action.icon);
 
-            if (label != null && !round)
-                FitOnPlate(label);
-
             Action execute = action.execute;
             btn.onClick.AddListener(() => execute?.Invoke());
         }
-    }
-
-    /// <summary>
-    /// Sizes a pill's label by hand (no auto-size): the largest whole size, from its authored maximum down to <see cref="labelMinSize"/>,
-    /// at which the text wraps within the plate (the ring's item size less the icon); past that it keeps the least size and ends in an
-    /// ellipsis. A long value so wraps to two lines on the existing plate and its cap height stays at least 11 px at 1280x1024.
-    /// </summary>
-    private void FitOnPlate(TMP_Text label)
-    {
-        RadialLayoutGroup ring = GetComponent<RadialLayoutGroup>();
-        if (ring == null)
-            return;
-        RectTransform rect = label.rectTransform;
-        float width = ring.ItemSize.x - rect.offsetMin.x + rect.offsetMax.x, height = ring.ItemSize.y - rect.offsetMin.y + rect.offsetMax.y;
-        float size = label.enableAutoSizing ? label.fontSizeMax : label.fontSize, least = Mathf.Min(labelMinSize, size);
-        label.enableAutoSizing = false;
-        label.textWrappingMode = TextWrappingModes.Normal;
-        label.overflowMode = TextOverflowModes.Ellipsis;
-        for (; size > least; size -= 1f)
-        {
-            label.fontSize = size;
-            if (label.GetPreferredValues(label.text, width, 0f).y <= height)
-                return;
-        }
-        label.fontSize = least;
     }
 
     /// <summary>
