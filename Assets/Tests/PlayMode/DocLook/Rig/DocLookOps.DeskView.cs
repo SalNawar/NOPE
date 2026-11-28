@@ -275,6 +275,15 @@ public static partial class DocLookOps
                 continue;
             }
             Rect rest = SheetRect(paper, camera);
+            // an open passport: the click lands on its lower (data) page, so the lift frames that page (part D)
+            bool booklet = (FormFrame)QaGame.Field(paper, "_frame") == FormFrame.Booklet;
+            if (booklet)
+            {
+                Vector2 low = new Vector2(rest.center.x, rest.yMin + 0.25f * rest.height);
+                GameObject hit = QaGame.TopAt(low);
+                if (hit != null && hit.transform.IsChildOf(paper.transform))
+                    on = low;
+            }
             yield return runner.Input.MoveTo(on, 2);
             yield return runner.Input.Play(QaPaths.Click(on));
             yield return Pause(0.7f);
@@ -311,6 +320,14 @@ public static partial class DocLookOps
             detail.Add(string.Format(CultureInfo.InvariantCulture,
                 "{0}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px, value {5:0.0} px, label {6:0.0} px; second click: clock {7:0.00}, {8:0.0} px from rest; click elsewhere: lifted again {9}, then clock {10:0.00}, {11:0.0} px from rest",
                 paper.name, rest.width, rest.height, top.width, top.height, value, label, afterSecond, back, liftedAgain, afterElsewhere, back2));
+            if (booklet)
+            {
+                float bar = Screen.height >= 1080 ? 20f : 15f, labelBar = Screen.height >= 1080 ? 12f : 10f;
+                if (value + 1e-3f < bar)
+                    wrong.Add($"{paper.name} picked-up passport value {value:0.0} px < {bar}");
+                if (label + 1e-3f < labelBar)
+                    wrong.Add($"{paper.name} picked-up passport label {label:0.0} px < {labelBar}");
+            }
             if (most > 1)
                 wrong.Add($"{most} papers lifted at once");
             if (afterSecond > 0f || back > 8f)

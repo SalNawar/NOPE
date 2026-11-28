@@ -1007,6 +1007,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>True while the pointer is over the paper (OnPointerMove, OnPointerExit), and while a click has lifted it to read and holds it there until the next click (D82; StepReadClose).</summary>
     private bool _over, _pinned;
 
+    /// <summary>Which page of an open passport the lift framed (true: the upper, visa page), latched when the lift begins and held until the paper rests (ReadPose, D81 part D).</summary>
+    private bool _upperPage, _pageLatched;
+
     /// <summary>The camera the pointer sees the paper through (the lift goes toward it).</summary>
     private Camera _readEye;
 
@@ -1032,6 +1035,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         if (!wanted)
             ReadTurns.Want(GetInstanceID(), false);
         float goal = wanted ? 1f : 0f;
+        if (_readNow <= 0f && !wanted)
+            _pageLatched = false;
         if (_readNow == goal)
             return;
         float seconds = MotionPreference.Reduced || _config == null ? 0f : _config.readClose.seconds;
@@ -1066,8 +1071,22 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         bool whole = knobs.passportMarginPx > 0f;
         float margin = whole ? knobs.passportMarginPx : 0f;
         float bottom = knobs.bottomMargin * Screen.height;
-        magnify = ReadClose.Magnify(valueShare * h, labelShare * h, knobs.valueCapPx, knobs.labelCapPx, w, h, Screen.width - 2f * margin, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
-        (float x, float y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f + margin, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
+        float x, y;
+        if (knobs.bookletPage && _frame == FormFrame.Booklet)
+        {
+            // D81 part D: the page under the click fills the height (the click, or the pointer that began the lift, picks it; latched until the paper rests)
+            if (!_pageLatched && Mouse.current != null)
+            {
+                _upperPage = Mouse.current.position.ReadValue().y > centre.y;
+                _pageLatched = true;
+            }
+            (magnify, x, y) = ReadClose.PageFrame(w, h, _upperPage, Screen.width, Screen.height, bottom, margin);
+        }
+        else
+        {
+            magnify = ReadClose.Magnify(valueShare * h, labelShare * h, knobs.valueCapPx, knobs.labelCapPx, w, h, Screen.width - 2f * margin, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
+            (x, y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f + margin, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
+        }
         _readBox = Rect.MinMaxRect(x - w * magnify / 2f, y - h * magnify / 2f, x + w * magnify / 2f, y + h * magnify / 2f);
         _readBoxOwner = GetInstanceID();
         ratio = OnTopRatio(eye);
