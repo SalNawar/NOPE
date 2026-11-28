@@ -132,7 +132,7 @@ public sealed class TmpFormText : ITextMeasure
     /// few millimetres tall measures taller than it draws). The desk paper and
     /// the PC's copy print every text on the art through it.
     /// </summary>
-    public static FormItem OnArt(TMP_Text text, FormItem item, FormStyleSO style, FormArt art, TMP_Text measure)
+    public static FormItem OnArt(TMP_Text text, FormItem item, FormStyleSO style, FormArt art, TMP_Text measure, float most = 1f)
     {
         bool label = IsArtLabel(item.Role);
         TMP_FontAsset culture = label && CultureThemeService.Instance != null ? CultureThemeService.Instance.CultureFont : null;
@@ -142,7 +142,7 @@ public sealed class TmpFormText : ITextMeasure
             text.font = font;
             text.fontSharedMaterial = font.material;
         }
-        text.fontSize *= ArtFit(measure, item, font, ArtLayout.FitFloorOf(art, item.Role), out FormItem laid);
+        text.fontSize *= ArtFit(measure, item, font, ArtLayout.FitFloorOf(art, item.Role), out FormItem laid, most);
         bool wrapped = item.Wrap.Width > 0f && laid.Wrap.Width <= 0f;
         text.lineSpacing = wrapped ? WrapLineSpacing : measure != null ? measure.lineSpacing : 0f;
         text.enableAutoSizing = false;
@@ -160,8 +160,11 @@ public sealed class TmpFormText : ITextMeasure
     /// <summary>The steps ArtFit tries between the floor and the full size.</summary>
     private const int FitSteps = 8;
 
-    /// <summary>The largest share of <paramref name="item"/>'s size, from 1 down to <paramref name="least"/> (ArtLayout.FitFloorOf; the least when none fits), at which its words in <paramref name="font"/> (null: the measure's own), wrapped at its place's width, are no taller than its place and none of them is wider than it (a word TextMeshPro would break mid-word fits nothing: Unbreak would cut it; ArtLayout.CutWords keeps the content's words clear of that at the least size), measured on <paramref name="measure"/> in the item's units (a font put back after; its style is the last tried). An item with a Wrap box (D79) is also fitted in that box at WrapLineSpacing, and when that gives a larger share than its own place (TextFit.Wrapped: the value needs two lines) <paramref name="laid"/> is the item in that box; else <paramref name="laid"/> is <paramref name="item"/>.</summary>
-    public static float ArtFit(TMP_Text measure, FormItem item, TMP_FontAsset font, float least, out FormItem laid)
+    /// <summary>The steps ArtFit tries between the size it grows to and the art's own (the PC's copy).</summary>
+    private const int GrowSteps = 6;
+
+    /// <summary>The largest share of <paramref name="item"/>'s size, from <paramref name="most"/> (1: the art's own size; the PC's copy may grow a text up to ArtLayout.PcGrowth while it fits its place) down to <paramref name="least"/> (ArtLayout.FitFloorOf; the least when none fits), at which its words in <paramref name="font"/> (null: the measure's own), wrapped at its place's width, are no taller than its place and none of them is wider than it (a word TextMeshPro would break mid-word fits nothing: Unbreak would cut it; ArtLayout.CutWords keeps the content's words clear of that at the least size), measured on <paramref name="measure"/> in the item's units (a font put back after; its style is the last tried). An item with a Wrap box (D79) is also fitted in that box at WrapLineSpacing, and when that gives a larger share than its own place (TextFit.Wrapped: the value needs two lines) <paramref name="laid"/> is the item in that box; else <paramref name="laid"/> is <paramref name="item"/>.</summary>
+    public static float ArtFit(TMP_Text measure, FormItem item, TMP_FontAsset font, float least, out FormItem laid, float most = 1f)
     {
         laid = item;
         if (measure == null || string.IsNullOrEmpty(item.Text))
@@ -180,12 +183,24 @@ public sealed class TmpFormText : ITextMeasure
         float spacing = measure.lineSpacing;
         float FitIn(FaceRect place)
         {
+            bool Fits(float share)
+            {
+                Style(measure, item.Role, item.Size * share);
+                Vector2 need = measure.GetPreferredValues(item.Text, place.Width, float.PositiveInfinity);
+                return need.y <= place.Height * 1.02f && need.x <= place.Width * 1.02f && widest * share <= place.Width * TextFit.WidthSlack;
+            }
+
+            for (int i = 0; i < GrowSteps && most > 1f; i++)
+            {
+                float grown = most - (most - 1f) * i / GrowSteps;
+                if (Fits(grown))
+                    return grown;
+            }
+
             for (int i = 0; i <= FitSteps; i++)
             {
                 float share = 1f - (1f - least) * i / FitSteps;
-                Style(measure, item.Role, item.Size * share);
-                Vector2 need = measure.GetPreferredValues(item.Text, place.Width, float.PositiveInfinity);
-                if (need.y <= place.Height * 1.02f && need.x <= place.Width * 1.02f && widest * share <= place.Width * TextFit.WidthSlack)
+                if (Fits(share))
                     return share;
             }
             return least;

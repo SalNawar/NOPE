@@ -610,7 +610,7 @@ public sealed class FormView : MonoBehaviour, IPointerMoveHandler, IPointerExitH
         text.alignment = item.Align == FormTextAlign.Right ? TextAlignmentOptions.TopRight
             : item.Align == FormTextAlign.Centre ? TextAlignmentOptions.Top
             : TextAlignmentOptions.TopLeft;
-        FormItem laid = art != null ? TmpFormText.OnArt(text, item, style, art, _measureText) : item;
+        FormItem laid = art != null ? TmpFormText.OnArt(text, item, style, art, _measureText, item.Role == FormTextRole.Label || item.Role == FormTextRole.Value || item.Role == FormTextRole.Hand ? ArtLayout.PcGrowth : 1f) : item;
         Place(text.rectTransform, laid.Rect);
     }
 
