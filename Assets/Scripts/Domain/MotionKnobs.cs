@@ -127,29 +127,23 @@ public sealed class MotionKnobs
     /// <summary>
     /// A held paper's bend (PaperPhysics, PaperBend; Saleh's 1018a playtest:
     /// "all documents are stiff"): its bow along its travel (metres at its
-    /// ends per metre per second, at most paperBowMax), the trailing end
-    /// drooping more than the leading one by paperBowLag (0 even, 1 the
-    /// leading end flat); its corners' twist as it swings (metres per degree
+    /// ends per metre per second, at most paperBowMax); its corners' twist as it swings (metres per degree
     /// per second of its swing, at most paperTwistMax); the ripple on a fast
     /// move (none below paperFlutterFrom metres per second, then
     /// paperFlutterPerSpeed metres per metre per second, at most
-    /// paperFlutterMax, running paperFlutterHz times a second in
-    /// paperFlutterWaves half waves along it); and the kick its bow takes as
+    /// paperFlutterMax, running paperFlutterHz times a second); and the kick its bow takes as
     /// it lands (metres per second toward curling up: the wobble's start).
     /// </summary>
-    public float paperBowPerSpeed = 0.022f, paperBowMax = 0.014f, paperBowLag = 0.5f;
+    public float paperBowPerSpeed = 0.022f, paperBowMax = 0.014f;
 
     /// <inheritdoc cref="paperBowPerSpeed"/>
     public float paperTwistPerSwing = 0.00008f, paperTwistMax = 0.006f;
 
     /// <inheritdoc cref="paperBowPerSpeed"/>
-    public float paperFlutterFrom = 0.5f, paperFlutterPerSpeed = 0.006f, paperFlutterMax = 0.005f, paperFlutterHz = 5f, paperFlutterWaves = 1.5f;
+    public float paperFlutterFrom = 0.5f, paperFlutterPerSpeed = 0.006f, paperFlutterMax = 0.005f, paperFlutterHz = 5f;
 
     /// <inheritdoc cref="paperBowPerSpeed"/>
     public float paperLandKick = 0.14f;
-
-    /// <summary>How much each kind of paper bends (PaperBend's share of the physics' bow, twist and ripple): a loose sheet, a passport's pages, a plastic card (0: Saleh's D3, ID cards stay rigid; a card's physics is PaperPhysics.Rigid as well, so it never bends whatever this says).</summary>
-    public float sheetFlex = 1f, bookletFlex = 0.55f, cardFlex = 0f;
 
     /// <summary>The held paper's swing (its turn against its travel, loose: an overshoot, the corners lagging), its bend behind the hand (its bow, twist and ripple), and its bow's settle once let go (light damping: a soft wobble, its ends curling up, then drooping, then flat).</summary>
     public SpringTuning paperSwing = SpringTuning.WithRatio(120f, 0.38f), paperBend = SpringTuning.WithRatio(90f, 0.42f), paperWobble = SpringTuning.WithRatio(220f, 0.22f);

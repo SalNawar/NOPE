@@ -175,7 +175,6 @@ public class PaperPhysicsTests
             card.Step(Dt, x, z, false, knobs, MotionAmount.Full);
             Assert.AreEqual(0f, card.Bow, "no landing curl either");
         }
-        Assert.AreEqual(0f, knobs.cardFlex, "the cards' flex knob is 0 too");
         var landed = new PaperPhysics { Rigid = true };
         Assert.LessOrEqual(landed.Land(1f, knobs), knobs.cardDropHop + 1e-7f);
         Assert.AreEqual(0f, landed.Bow);
