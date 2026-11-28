@@ -690,7 +690,7 @@ public sealed class DeskStampTray : MonoBehaviour
         if (amount.Still)
             return;
         foreach (Handle handle in _handles)
-            if (Usable(handle))
+            if (Standing(handle))
                 handle.Lift.Kick(knobs.Get(MotionFeel.Balanced).KickFor(amount.Share));
     }
 
@@ -1603,7 +1603,10 @@ public sealed class DeskStampTray : MonoBehaviour
     }
 
     /// <summary>True while <paramref name="handle"/> takes input: the daters are live, its cradle is locked upright (the built rack's daters stand all the time) and it is not mid-stroke (a re-grab can never cut a stroke: BUG-40a).</summary>
-    private bool Usable(Handle handle) => _acts && !_deadHold && (_out || !_laid) && (drawer == null || _drawer.Locked(handle.Lane)) && handle.Stroke == Stroke.None;
+    private bool Usable(Handle handle) => Standing(handle) && (_out || !_laid);
+
+    /// <summary>True while <paramref name="handle"/> stands for the player: Usable, but the drawer may still be on its way out (Present kicks it then).</summary>
+    private bool Standing(Handle handle) => _acts && !_deadHold && (drawer == null || _drawer.Locked(handle.Lane)) && handle.Stroke == Stroke.None;
 
     /// <summary>The daters' input (Usable) and the hint: a note while it lasts; else, a dater carried, to let it go on the passport, or (stamped) to hand the papers back on the counter.</summary>
     private void Show()
