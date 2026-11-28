@@ -107,6 +107,9 @@ public sealed class LensDock : MonoBehaviour
         Mark(_sideOf, _unread);
     }
 
+    /// <summary>A disabled item: its fade (the ink stays 3 to 1 on the plate) and its width (desktop units).</summary>
+    private const float DisabledAlpha = 0.75f, DisabledWidth = 140f;
+
     private void Make(int index, ShelfItem item)
     {
         Button button = Instantiate(itemTemplate, row);
@@ -120,7 +123,12 @@ public sealed class LensDock : MonoBehaviour
         if (frame != null)
             frame.gameObject.SetActive(missing);
         if (button.TryGetComponent(out CanvasGroup dim))
-            dim.alpha = item.Available || (missing && item.Missing == MissingPaperState.None) ? 1f : 0.55f;
+        {
+            bool off = !(item.Available || (missing && item.Missing == MissingPaperState.None));
+            dim.alpha = off ? DisabledAlpha : 1f;
+            if (off && button.TryGetComponent(out LayoutElement room))
+                room.minWidth = room.preferredWidth = DisabledWidth; // "Travel Permit: on the desk" takes two lines at the normal size
+        }
         button.onClick.AddListener(() => Choose(index));
         if (item.Action == ShelfAction.Open && item.Available)
             button.gameObject.AddComponent<LensDockItem>().Setup(this, item);

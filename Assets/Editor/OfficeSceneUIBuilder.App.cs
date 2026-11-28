@@ -219,6 +219,7 @@ public static partial class OfficeSceneUIBuilder
         TMP_Text label = Text(plate, "Label", null, PcType.Body, TextAlignmentOptions.MidlineLeft, Vector2.zero, Vector2.one, Ink, ThemeRoleId.Button, labelKey,
                               FontStyles.Normal, ThemeTextKind.Button, true);
         ((RectTransform)label.transform).offsetMin = new Vector2(PcSize.M + 28f + PcSize.M, 0f);
+        ((RectTransform)label.transform).offsetMax = new Vector2(-PcSize.M, 0f); // a gap to the plate's right edge: the last letter is not cut
         label.raycastTarget = false;
         Toggle toggle = GetOrAdd<Toggle>(plate.gameObject);
         toggle.targetGraphic = box.GetComponent<Image>();
@@ -252,12 +253,13 @@ public static partial class OfficeSceneUIBuilder
     /// </summary>
     private static AppToast BuildAppToast(Transform statusLine)
     {
-        Transform strip = Panel(statusLine, "AppToast", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, PanelNavy, ThemeRoleId.Toast);
+        Transform strip = Panel(statusLine, "AppToast", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, WbSurface, ThemeRoleId.Surface); // the header's surface and ink: the Toast role gave grey text on a grey plate
+        HairlineFrame(strip, WbLineStrong, ThemeRoleId.HairlineStrong);
         LayoutElement size = GetOrAdd<LayoutElement>(strip.gameObject);
         size.minWidth = size.preferredWidth = AppToastWidth;
         size.flexibleWidth = 0f;
-        TMP_Text line = Text(strip, "Text", string.Empty, PcType.Body, TextAlignmentOptions.MidlineLeft, new Vector2(0f, 0f), new Vector2(0.76f, 1f), Color.white,
-                             ThemeRoleId.Toast, fit: true);
+        TMP_Text line = Text(strip, "Text", string.Empty, PcType.Body, TextAlignmentOptions.MidlineLeft, new Vector2(0f, 0f), new Vector2(0.76f, 1f), Ink,
+                             ThemeRoleId.Surface, fit: true);
         ((RectTransform)line.transform).offsetMin = new Vector2(PcSize.L + 4f, 0f);
         Button open = MakeButton(strip, "OpenButton", null, new Vector2(0.78f, 0.18f), new Vector2(0.97f, 0.82f), null, ThemeRoleId.Button, "app.toast.open");
         ButtonLabel(open, PcType.Body);
