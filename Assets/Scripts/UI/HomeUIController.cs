@@ -127,8 +127,8 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>Sleep summary text.</summary>
     [SerializeField] private TMP_Text sleepBodyText;
 
-    /// <summary>Ends the day and advances to tomorrow.</summary>
-    [SerializeField] private Button sleepButton;
+    /// <summary>The bed on the room plate (<see cref="HomeProps.Bed"/>): a click on it ends the night. Built at runtime, a child of the backdrop.</summary>
+    private Button _bed;
 
     /// <summary>Spawned bill rows (cleared/rebuilt on refresh).</summary>
     private readonly List<GameObject> _billRows = new();
@@ -188,7 +188,7 @@ public sealed class HomeUIController : MonoBehaviour
     public bool HasSlotPanel => slotPanel != null && slotContinueButton != null && slotMachine != null;
 
     /// <summary>True if the sleep panel is wired and can be shown.</summary>
-    public bool HasSleepPanel => sleepPanel != null && sleepButton != null;
+    public bool HasSleepPanel => sleepPanel != null && backdrop != null;
 
     /// <summary>Hides all panels on scene start and wires static buttons.</summary>
     private void Awake()
@@ -220,8 +220,7 @@ public sealed class HomeUIController : MonoBehaviour
         if (slotContinueButton != null)
             slotContinueButton.onClick.AddListener(HandleSlotContinueClicked);
 
-        if (sleepButton != null)
-            sleepButton.onClick.AddListener(HandleSleepClicked);
+        BuildBed();
     }
 
     /// <summary>
@@ -954,7 +953,7 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>
     /// Shows the sleep prompt, with <paramref name="radioLine"/> ("On the
     /// radio: ...") when the house owns the radio. Invokes onSleep when the
-    /// player clicks Sleep (or immediately if unwired): HomeManager then
+    /// player clicks the bed (or immediately if unwired): HomeManager then
     /// advances to the next day.
     /// </summary>
     public void ShowSleep(WorldState world, string radioLine, Action onSleep)
@@ -971,15 +970,45 @@ public sealed class HomeUIController : MonoBehaviour
             sleepTitleText.text = $"Day {world.day}: Turn In";
 
         if (sleepBodyText != null)
-            sleepBodyText.text = "Get some rest. Tomorrow's briefing will reflect tonight's choices."
+            sleepBodyText.text = "Lie down on the bed to sleep. Tomorrow's briefing will reflect tonight's choices."
                                  + (string.IsNullOrEmpty(radioLine) ? string.Empty : $"\n\nOn the radio: \"{radioLine}\"");
 
         sleepPanel.SetActive(true);
+        _bed.gameObject.SetActive(true);
     }
 
-    /// <summary>Sleep clicked: close and advance to the next day.</summary>
-    private void HandleSleepClicked()
+    /// <summary>
+    /// Makes the bed's click target (D62: the plate shows the bed): an
+    /// invisible image over <see cref="HomeProps.Bed"/> that warms to a pale
+    /// highlight under the pointer. It stays off until the sleep prompt shows.
+    /// </summary>
+    private void BuildBed()
     {
+        if (backdrop == null)
+            return;
+        var go = new GameObject("SleepBed", typeof(RectTransform), typeof(Image), typeof(Button));
+        var rect = (RectTransform)go.transform;
+        rect.SetParent(backdrop.rectTransform, false);
+        int[] b = HomeProps.Bed;
+        rect.anchorMin = new Vector2((float)b[0] / HomeProps.PlateW, 1f - (float)(b[1] + b[3]) / HomeProps.PlateH);
+        rect.anchorMax = new Vector2((float)(b[0] + b[2]) / HomeProps.PlateW, 1f - (float)b[1] / HomeProps.PlateH);
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        _bed = go.GetComponent<Button>();
+        _bed.targetGraphic = go.GetComponent<Image>();
+        var colors = _bed.colors;
+        colors.normalColor = new Color(1f, 1f, 1f, 0f);
+        colors.highlightedColor = new Color(1f, 0.9f, 0.7f, 0.18f);
+        colors.selectedColor = colors.normalColor;
+        colors.pressedColor = new Color(1f, 0.9f, 0.7f, 0.32f);
+        _bed.colors = colors;
+        _bed.onClick.AddListener(HandleBedClicked);
+        go.SetActive(false);
+    }
+
+    /// <summary>The bed clicked: close the prompt and advance to the next day.</summary>
+    private void HandleBedClicked()
+    {
+        _bed.gameObject.SetActive(false);
         if (sleepPanel != null)
             sleepPanel.SetActive(false);
 

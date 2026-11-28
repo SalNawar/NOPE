@@ -121,9 +121,7 @@ public static class HomeSceneBuilder
             TextAlignmentOptions.Left, new Vector2(0.05f, 0.85f), new Vector2(0.95f, 0.98f));
         TMP_Text sleepBody = FindOrCreateText(sleep, "BodyText", "...", 24,
             TextAlignmentOptions.TopLeft, new Vector2(0.06f, 0.3f), new Vector2(0.94f, 0.82f));
-        Button sleepButton = FindOrCreateButton(sleep, "SleepButton", "Sleep",
-            new Vector2(0.3f, 0.06f), new Vector2(0.7f, 0.24f));
-        LayOutSleep(sleep, kit, sleepTitle, sleepBody, sleepButton);
+        LayOutSleep(sleep, kit, sleepTitle, sleepBody);
 
         // --- Wire HomeUIController ---
         var soUi = new SerializedObject(homeUI);
@@ -163,7 +161,6 @@ public static class HomeSceneBuilder
         soUi.FindProperty("sleepPanel").objectReferenceValue = sleep.gameObject;
         soUi.FindProperty("sleepTitleText").objectReferenceValue = sleepTitle;
         soUi.FindProperty("sleepBodyText").objectReferenceValue = sleepBody;
-        soUi.FindProperty("sleepButton").objectReferenceValue = sleepButton;
         soUi.ApplyModifiedProperties();
 
         // --- Wire HomeManager ---
@@ -767,7 +764,7 @@ public static class HomeSceneBuilder
     /// night's lines beside it in bone, and Sleep on the oxblood plate at the
     /// foot right.
     /// </summary>
-    private static void LayOutSleep(Transform panel, UiKitSO kit, TMP_Text title, TMP_Text body, Button sleep)
+    private static void LayOutSleep(Transform panel, UiKitSO kit, TMP_Text title, TMP_Text body)
     {
         KitScreens.Size(panel, SleepPanelSize, PanelOffset);
         KitScreens.Panel(panel, kit, "panel_slate");
@@ -778,8 +775,6 @@ public static class HomeSceneBuilder
         title.alignment = TextAlignmentOptions.MidlineLeft;
         KitScreens.Across(body.rectTransform, left, Inset, 96f, 140f);
         KitScreens.Body(body, kit, kit.inkOnDark, KitText.Body);
-        KitScreens.PlaceBottomRight((RectTransform)sleep.transform, Inset, 30f, new Vector2(300f, PlateHeight));
-        KitScreens.Plate(sleep, kit, "plate_ox");
     }
 
     /// <summary>
