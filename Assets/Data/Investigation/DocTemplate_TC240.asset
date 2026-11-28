@@ -124,15 +124,15 @@ MonoBehaviour:
           centre: 0
         - field: 2
           value:
-            x0: 0.665
-            y0: 0.61883
+            x0: 0.48583
+            y0: 0.65
             x1: 0.75
-            y1: 0.70283
+            y1: 0.695
           label:
             x0: 0.48583
-            y0: 0.6302
-            x1: 0.662
-            y1: 0.66885
+            y0: 0.6188
+            x1: 0.75
+            y1: 0.6475
           relabel: 1
           labelText: 
           centre: 0
