@@ -276,6 +276,7 @@ public sealed class BoothCoordinator : MonoBehaviour
         if (desk != null)
         {
             desk.SetPapersLive(input.PapersLive);
+            desk.SetSlipLive(input.PropsLive);
             desk.SetInspecting(inspecting && DeskView.PapersOpen); // D82: papers tint and are picked in the desk view only
         }
         if (rulebook != null)

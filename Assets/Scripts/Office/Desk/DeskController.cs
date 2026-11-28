@@ -1827,8 +1827,8 @@ public sealed partial class DeskController : MonoBehaviour
     /// <summary>A paper on the desk takes input while the papers are allowed, DeskPapers lets it be dragged, it is not sliding and it is in no machine, and is in the raycast while the papers are allowed.</summary>
     private void ApplyLive(DeskDocument paper)
     {
-        bool live = _live && !paper.IsSliding && (paper == _slip || (_state != null && _state.CanDrag(paper.Index) && !_docks.IsDocked(paper.Index)));
-        paper.SetLive(live, live, _live);
+        bool live = !paper.IsSliding && (paper == _slip ? _slipLive : _live && _state != null && _state.CanDrag(paper.Index) && !_docks.IsDocked(paper.Index));
+        paper.SetLive(live, live, paper == _slip ? _slipLive : _live);
     }
 
     /// <summary>

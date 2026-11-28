@@ -18,6 +18,17 @@ public sealed partial class DeskController
     /// <summary>The slip on the desk, or null.</summary>
     private DeskDocument _slip;
 
+    /// <summary>The slip takes input (BoothRules.PropsLive: in the reading or office view with the PC and the wheel shut), with or without a traveller: it outlasts the case that earned it.</summary>
+    private bool _slipLive = true;
+
+    /// <summary>Lets the slip take input or not (BoothCoordinator).</summary>
+    public void SetSlipLive(bool live)
+    {
+        _slipLive = live;
+        if (_slip != null)
+            ApplyLive(_slip);
+    }
+
     /// <summary>True while the slip is held by a drag (it lifts above the whole stack).</summary>
     private bool _slipHeld;
 

@@ -189,12 +189,13 @@
     },
     {
       "op": "personCitation",
-      "name": "w1_slip_1920"
+      "name": "w1_slip_1920",
+      "text": "finding"
     },
     {
       "op": "personSlipDrag",
       "name": "w1_slip_drag_1920",
-      "n": 160
+      "n": 90
     },
     {
       "op": "key",
@@ -207,7 +208,7 @@
     {
       "op": "personCitation",
       "name": "w1_slip_desk_1920",
-      "text": "finding"
+      "text": "desk"
     },
     {
       "op": "key",

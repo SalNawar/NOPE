@@ -17,8 +17,8 @@ public static class CitationSlip
     /// <summary>The slip's paper tint (off-white).</summary>
     public const string Paper = "#F4F1E8";
 
-    /// <summary>The slip's height on the desk next to a sheet (a short slip).</summary>
-    public const float Scale = 0.8f;
+    /// <summary>The slip's height on the desk next to a sheet: the largest a look allows, so its small print reads best at rest.</summary>
+    public const float Scale = FormLook.MaxScale;
 
     /// <summary>The slip's page: <paramref name="title"/> (the notice's name) in the header, then the mistake, the rule broken with its values, and the warning or penalty, one paragraph each, top to bottom.</summary>
     public static FormSpec SpecOf(string title, string reason, string detail, string consequence) => new FormSpec
