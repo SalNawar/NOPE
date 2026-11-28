@@ -1,0 +1,257 @@
+{
+  "name": "chip_reader_refuse_ab",
+  "owner": "VIEW-5X4",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "chip-reader-refuse-wedge A/B at 1280x1024: baseline (a54), Paper_Shadow off (sh), paper bodies off (bd), reader renderers off (rd), two refusals each. Frames show which part draws the dark wedge."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 18
+    },
+    {
+      "op": "waitOffice",
+      "n": 18
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "before_refuse"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStart",
+      "name": "a54_1"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_a54_1",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "recStart",
+      "name": "a54_2"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_a54_2",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HidePaperShadows"
+    },
+    {
+      "op": "recStart",
+      "name": "sh_1"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_sh_1",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "recStart",
+      "name": "sh_2"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_sh_2",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HidePaperBodies"
+    },
+    {
+      "op": "recStart",
+      "name": "bd_1"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_bd_1",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "recStart",
+      "name": "bd_2"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_bd_2",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideReaderBody"
+    },
+    {
+      "op": "recStart",
+      "name": "rd_1"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_rd_1",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "recStart",
+      "name": "rd_2"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_rd_2",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    }
+  ]
+}

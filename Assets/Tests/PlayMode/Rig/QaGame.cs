@@ -124,6 +124,31 @@ public static class QaGame
             shadow.gameObject.SetActive(false);
     }
 
+    /// <summary>Switches off every renderer on Paper_Shadow (a call target of the refuse wedge's A/B: is the wedge a paper's contact shadow?).</summary>
+    public static void HidePaperShadows()
+    {
+        foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include))
+            if (r.sharedMaterial != null && r.sharedMaterial.name == "Paper_Shadow")
+                r.enabled = false;
+    }
+
+    /// <summary>Switches off the body renderer of every paper (a call target of the refuse wedge's A/B: is the wedge the thickness slab?).</summary>
+    public static void HidePaperBodies()
+    {
+        FieldInfo bodyField = typeof(DeskPaperDepth).GetField("body", BindingFlags.NonPublic | BindingFlags.Instance);
+        foreach (DeskPaperDepth depth in Object.FindObjectsByType<DeskPaperDepth>(FindObjectsInactive.Include))
+            if (bodyField.GetValue(depth) is MeshFilter body && body.TryGetComponent(out Renderer r))
+                r.enabled = false;
+    }
+
+    /// <summary>Switches off the chip reader's own renderers (a call target of the refuse wedge's A/B: is the wedge the reader's body over the paper?).</summary>
+    public static void HideReaderBody()
+    {
+        foreach (ChipReader reader in Object.FindObjectsByType<ChipReader>(FindObjectsInactive.Include))
+            foreach (Renderer r in reader.GetComponentsInChildren<Renderer>(true))
+                r.enabled = false;
+    }
+
     private static GameObject NoChipPaper()
     {
         DeskHardware hardware = Find<DeskHardware>();
