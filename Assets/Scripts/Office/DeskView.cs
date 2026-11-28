@@ -277,7 +277,7 @@ public sealed class DeskView : MonoBehaviour
         if (DeskLayout.Bound && config.layout != null)
         {
             // D81: straight down on the mat, its width filling the knob's share; the old solve (every framed home inside the margins) when the knob is 0
-            if (DeskViewPose.MatFit(tuning, DeskLayout.Mat.Rect, _readingFov, aspect, out var fit))
+            if (DeskViewPose.MatFit(tuning, DeskLayout.Mat.Rect, config.layout.Homes, _readingFov, aspect, out var fit))
             {
                 pose = new ReadingPose(fit.aimX, fit.aimY, fit.distance, 0f);
                 solved = true;
