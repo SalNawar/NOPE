@@ -220,8 +220,8 @@ public sealed class MotionKnobs
     /// <summary>An approved traveller's walk to the portal after the hand-back: its seconds, the size they reach there (share of their size) and the share of the figure's height their feet end below the ring's centre.</summary>
     public float travellerWalkSeconds = 1.2f, travellerWalkShrink = 0.3f, travellerWalkDrop = 0.1f;
 
-    /// <summary>The traveller's contact shadow: how dark it is at its centre (0 to 1), its width in metres and its depth in metres.</summary>
-    public float travellerShadowAlpha = 0.45f, travellerShadowWidth = 0.7f, travellerShadowDepth = 0.28f;
+    /// <summary>The traveller's contact shadow: how dark it is at its centre (0 to 1), its width and its height in metres (a soft band standing at the sill line).</summary>
+    public float travellerShadowAlpha = 0.5f, travellerShadowWidth = 1.0f, travellerShadowHeight = 0.2f;
 
     /// <summary>A spring settles (stops and leaves the motion driver) within this of its target and slower than settleSpeed.</summary>
     public float settleValue = 0.0005f, settleSpeed = 0.005f;

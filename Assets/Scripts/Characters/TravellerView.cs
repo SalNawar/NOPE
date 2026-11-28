@@ -76,6 +76,15 @@ public sealed class TravellerView : MonoBehaviour
     /// <summary>The glitch that forms the figure (Show), or null.</summary>
     private Coroutine _forming;
 
+    /// <summary>The seconds of the forming glitch Show asked for while this view slept (the booth wakes it after Show: OnEnable starts it); 0 none.</summary>
+    private float _formSeconds;
+
+    private void OnEnable()
+    {
+        if (_formSeconds > 0f && _forming == null)
+            _forming = StartCoroutine(Form(_formSeconds));
+    }
+
     /// <summary>The copy of the figure that is leaving (Depart), or null.</summary>
     private GameObject _ghost;
 
@@ -114,12 +123,12 @@ public sealed class TravellerView : MonoBehaviour
         shadow.enabled = whole > 0.001f;
     }
 
-    /// <summary>Lays the shadow flat under <paramref name="feet"/> (on the sill when the desk hides the feet), <paramref name="scale"/> times its size, turned with <paramref name="turn"/>.</summary>
+    /// <summary>Stands the shadow at <paramref name="feet"/> (at the sill line when the desk hides the feet: a flat ellipse there would be hidden too, so it stands facing the viewer behind the figure and shows beside the legs), <paramref name="scale"/> times its size, turned with <paramref name="turn"/>.</summary>
     private void PlaceShadow(SpriteRenderer shadow, Vector3 feet, Quaternion turn, float scale)
     {
         MotionKnobs k = UiMotion.Knobs;
-        shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + 0.003f, feet.z), turn * Quaternion.Euler(90f, 0f, 0f));
-        shadow.transform.localScale = new Vector3(k.travellerShadowWidth * scale, k.travellerShadowDepth * scale, 1f);
+        shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + k.travellerShadowHeight * scale * 0.25f, feet.z), turn);
+        shadow.transform.localScale = new Vector3(k.travellerShadowWidth * scale, k.travellerShadowHeight * scale, 1f);
         SpriteRenderer layer = figure != null ? figure.GetComponentInChildren<SpriteRenderer>(true) : null;
         if (layer == null)
             return;
@@ -198,10 +207,12 @@ public sealed class TravellerView : MonoBehaviour
         EndGlitch(figure.gameObject);
         ShadeShadow(Shadow, 1f);
         _forming = null;
+        _formSeconds = 0f;
     }
 
     private void StopForming()
     {
+        _formSeconds = 0f;
         if (_forming == null)
             return;
         StopCoroutine(_forming);
@@ -320,11 +331,13 @@ public sealed class TravellerView : MonoBehaviour
             ShadeShadow(Shadow, 0f);
             return;
         }
-        if (isActiveAndEnabled && CanGlitch(out float seconds))
+        if (CanGlitch(out float seconds))
         {
             Glitch(figure.gameObject, 1f, UiMotion.Amount.Still, 0f); // gone before the first frame: nothing pops
             ShadeShadow(Shadow, 0f);
-            _forming = StartCoroutine(Form(seconds));
+            _formSeconds = seconds;
+            if (isActiveAndEnabled)
+                _forming = StartCoroutine(Form(seconds));
         }
         else
             ShadeShadow(Shadow, 1f);
