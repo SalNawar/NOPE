@@ -19832,7 +19832,7 @@ MonoBehaviour:
       check: The Passport's Travel Class.
       against: 'The Transponder Card''s class: Premium with Premium, Standard with
         Economy.'
-      fault: 'A Premium passport on an Economy card: a poor traveller posing as rich.'
+      fault: 'A Premium passport on an Economy transponder: a poor traveller posing as rich.'
       point: paper:TC-240
       practice:
         id: class_practice
@@ -19846,7 +19846,7 @@ MonoBehaviour:
       feature: paper:TC-310
       title: THE STRANDING WAIVER
       named: Stranding Waiver
-      check: 'A Standard passport on an Economy card also needs a signed waiver:
+      check: 'A Standard passport on an Economy transponder also needs a signed waiver:
         ask for it.'
       against: Its signature and Waiver No.; today's waiver rule on the RULES tab.
       fault: An unsigned waiver, or none at all.
@@ -19882,7 +19882,7 @@ MonoBehaviour:
       feature: paper:TC-520
       title: THE WORK PERMIT
       named: Work Permit
-      check: 'Debt Relief labourers: a registered Work Permit, an Economy card and
+      check: 'Debt Relief labourers: a registered Work Permit, an Economy transponder and
         a signed waiver.'
       against: The labour rule on the RULES tab; its employer, term and wage against
         the record.

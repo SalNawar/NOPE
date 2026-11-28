@@ -314,7 +314,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: tray.money
-    text: '{0}: {1}'
+    text: 'Wallet: {1}'
     gloss: 0
     tier: 0
   - key: verdict.correct
@@ -2943,7 +2943,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: tooltip.credits
-    text: '{1}: {0}'
+    text: 'Wallet: {0}'
     gloss: 0
     tier: 0
   - key: tooltip.day
@@ -3473,7 +3473,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: home.fixedTotal
-    text: 'Paid: -{0} {1}   (Balance: {2})'
+    text: 'Paid: -{0} {1}   (Wallet: {2})'
     gloss: 0
     tier: 1
   - key: home.debt
@@ -3481,7 +3481,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: home.bills.total
-    text: 'Tonight''s bills: {0} {1}   (Balance after: {2})'
+    text: 'Tonight''s bills: {0} {1}   (Wallet after: {2})'
     gloss: 0
     tier: 1
   - key: home.bills.short
