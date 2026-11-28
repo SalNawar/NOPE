@@ -15,14 +15,15 @@ using UnityEngine.UI;
 /// ring pill is pressed with it, and the ops read what the ring shows. The real compare picks of day 1 (case 2 of seed
 /// 12345: the face against the photo) log a difference that is not askable, so no tell entry comes. RIG HELP, said in the
 /// report, on day 1 and day 12: <c>informLog</c> raises the workbench's Logged event with a proved deviation, the call the
-/// compare's log makes. A real askable difference comes by two real compare picks: <c>informPair</c> finds a pair of boxes
+/// compare's log makes. A real askable difference comes by two real compare picks: <c>informSeek</c> finds a pair of boxes
 /// of two of the traveller's papers that contradict (the cross proof), <c>informPickPair</c> presses each box.
 /// <list type="bullet">
-/// <item><c>informPair</c> (name, text "probe" to only list): lists every contradicting pair of boxes among the papers (PaperChecks.Contradict, one box a tell) and keeps the first; asserts one exists unless probing.</item>
+/// <item><c>informSeek</c> (name, n = the most cases to skip): keeps the traveller whose papers on the counter hold a contradicting pair of boxes (PaperChecks.Contradict, one box a tell); a traveller without one is decided by the cheat menu (RIG HELP) and the next awaited.</item>
+/// <item><c>informBring</c> (name, n = side 0 or 1, x and y = the release as shares of the screen, y from the top): in the office view presses the paper of that side on the counter and drags it onto the mat.</item>
 /// <item><c>informPickPair</c> (name, n = 0 or 1, the side of the kept pair): in inspect mode the pointer goes onto that paper, waits for its lift and presses the box; the second press pairs them and the compare logs the difference.</item>
 /// <item><c>informRead</c> (name, text "has" or "none"): the wheel is open; lists the ring's pills with their cap heights in
 /// the report and asserts the hub shows (has) or does not show (none) the tell entry; with has, the tell entry's cap height is at least n px (default 11).</item>
-/// <item><c>informOpen</c> (name, text = the categories expected, newest first, comma separated): presses the tell entry and asserts the options, their cap heights (still {name}_options) and that every option's text lies inside its plate.</item>
+/// <item><c>informOpen</c> (name, text = the categories expected, newest first, comma separated, or "kept" for the category of the pair informSeek kept): presses the tell entry and asserts the options, their cap heights (still {name}_options) and that every option's text lies inside its plate.</item>
 /// <item><c>informPick</c> (name): presses the first option and asserts the desk's lines and the traveller's answer came and the traveller still stands at the desk.</item>
 /// <item><c>informBack</c> (name): presses "&lt; Back" in the ring's centre, to the hub.</item>
 /// <item><c>informLog</c> (name, text = categories, comma separated, each "Category" or "Category=value"): logs one difference per category, in order.</item>
@@ -43,8 +44,8 @@ public static class IntercomInformOps
         QaRunner.RegisterOp("informPick", Pick);
         QaRunner.RegisterOp("informLog", Log);
         QaRunner.RegisterOp("informBack", Back);
-        QaRunner.RegisterOp("informScan", ScanOp);
-        QaRunner.RegisterOp("informPair", PairOp);
+        QaRunner.RegisterOp("informSeek", SeekOp);
+        QaRunner.RegisterOp("informBring", BringOp);
         QaRunner.RegisterOp("informPickPair", PickPairOp);
     }
 
@@ -147,7 +148,7 @@ public static class IntercomInformOps
         Rep(r, $"== {name}: one frame after the tell entry: {string.Join(" | ", Pills(wheel).Select(p => State(p.button)))}");
         yield return Secs(0.9f);
         List<(Button button, string label, float cap)> options = Pills(wheel);
-        string[] want = (s.text ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(c => UiText.Category((ClueCategory)Enum.Parse(typeof(ClueCategory), c.Trim()))).ToArray();
+        string[] want = (string.Equals(s.text, "kept", StringComparison.OrdinalIgnoreCase) ? _a.label : s.text ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(c => UiText.Category((ClueCategory)Enum.Parse(typeof(ClueCategory), c.Trim()))).ToArray();
         bool order = options.Count == want.Length;
         for (int i = 0; order && i < want.Length; i++)
             order = options[i].label.StartsWith(want[i] + ":", StringComparison.Ordinal);
@@ -202,63 +203,104 @@ public static class IntercomInformOps
         r.Assert($"inform.{Name(s)}.back", Owner, true, "Back pressed", string.Empty);
     }
 
-    /// <summary>The pair informPair kept: paper index, box slot and category of each side.</summary>
+    /// <summary>The pair informSeek kept: paper index, box slot and category of each side.</summary>
     private static (int doc, int slot, string label) _a, _b;
 
     private static List<DeskDocument> Papers() =>
         UnityEngine.Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude).Where(p => p.isActiveAndEnabled && p.Sheet != null).OrderBy(p => p.Index).ToList();
 
-    /// <summary>informScan (probe): one report line per case of today's queue that holds a contradicting pair of papers (the cross proof), with each paper's hand-over.</summary>
-    private static IEnumerator ScanOp(QaRunner r, QaStep s)
-    {
-        yield return null;
-        var orchestrator = QaGame.Find<DayOrchestrator>();
-        if (!(QaGame.Field(orchestrator, "_cases") is IReadOnlyList<CaseInstance> cases))
-        {
-            Rep(r, "== scan: no DayOrchestrator cases");
-            yield break;
-        }
-        int n = 0;
-        foreach (CaseInstance c in cases)
-        {
-            var docs = c.documents.Select(d => (IReadOnlyList<DocumentField>)d.fields).ToList();
-            foreach (PaperContradiction p in PaperChecks.Contradictions(docs))
-            {
-                DocumentField fa = docs[p.DocumentA][p.FieldA], fb = docs[p.DocumentB][p.FieldB];
-                if (!(fa.isAnachronism || fb.isAnachronism))
-                    continue;
-                n++;
-                Rep(r, $"== scan {Name(s)} case {c.caseIndex} {c.visitorDisplayName} ({c.kind}): liar {c.IsLiar}, lie {c.lie}: paper {p.DocumentA} ({c.documents[p.DocumentA].DisplayName}, {c.documents[p.DocumentA].handOver}) {p.Category}='{fa.value}' tell {fa.isAnachronism} vs paper {p.DocumentB} ({c.documents[p.DocumentB].DisplayName}, {c.documents[p.DocumentB].handOver}) '{fb.value}' tell {fb.isAnachronism}");
-            }
-        }
-        Rep(r, $"== scan {Name(s)}: {cases.Count} cases, {n} with a cross pair");
-    }
+    /// <summary>The traveller at the desk now (the investigation UI's current case), or null.</summary>
+    private static CaseInstance Current() => QaGame.Field(QaGame.Find<InvestigationUIController>(), "_currentCase") as CaseInstance;
 
-    private static IEnumerator PairOp(QaRunner r, QaStep s)
+    /// <summary>
+    /// informSeek (name, n = the most cases to decide): the traveller at the desk is kept when two of their papers on the
+    /// counter hold a contradicting pair of boxes (one a tell), else the case is decided by the cheat menu's "Decide correctly"
+    /// (RIG HELP: skipping a traveller who has nothing to tell; the pair itself is found by the papers' boxes alone) and the next
+    /// traveller is awaited. Keeps the pair for informPickPair.
+    /// </summary>
+    private static IEnumerator SeekOp(QaRunner r, QaStep s)
     {
         string name = Name(s);
-        List<DeskDocument> papers = Papers();
+        int most = s.n > 0 ? s.n : 30, skipped = 0;
+        for (; skipped <= most; skipped++)
+        {
+            CaseInstance inst = Current();
+            yield return QaGame.Frames(20); // the papers reach the counter
+            if (inst != null && FindPair(r, name, Papers(), out _a, out _b))
+            {
+                Rep(r, $"== {name}: kept case {inst.caseIndex} {inst.visitorDisplayName} ({inst.kind}) after {skipped} skipped: liar {inst.IsLiar}, lie {inst.lie}");
+                r.Assert($"inform.{name}.pair", Owner, true, $"case {inst.caseIndex} {inst.visitorDisplayName}: paper {_a.doc} against paper {_b.doc} on {_a.label}", "a cross mismatch between two papers is a real askable difference");
+                yield break;
+            }
+            Rep(r, $"== {name}: case {(inst != null ? inst.caseIndex + " " + inst.visitorDisplayName : "none")} has no pair on the counter; decided by the cheat (RIG HELP)");
+            GameManager game = QaGame.Find<GameManager>();
+            game.CheatDecideCorrectly();
+            float end = Time.unscaledTime + 90f;
+            while (Time.unscaledTime < end && !(Current() != null && Current() != inst && QaGame.TravellerAtDesk()))
+                yield return null;
+        }
+        r.Assert($"inform.{name}.pair", Owner, false, $"no traveller of the first {most} holds a pair on the counter", "the day's queue has no cross liar whose papers arrive");
+    }
+
+    private static bool FindPair(QaRunner r, string name, List<DeskDocument> papers, out (int doc, int slot, string label) a, out (int doc, int slot, string label) b)
+    {
+        a = b = default;
         bool found = false;
-        foreach (DeskDocument a in papers)
-            for (int i = 0; i < a.SlotCount; i++)
-                foreach (DeskDocument b in papers.Where(p => p.Index > a.Index))
-                    for (int j = 0; j < b.SlotCount; j++)
+        foreach (DeskDocument pa in papers)
+            for (int i = 0; i < pa.SlotCount; i++)
+                foreach (DeskDocument pb in papers.Where(p => p.Index > pa.Index))
+                    for (int j = 0; j < pb.SlotCount; j++)
                     {
-                        DocumentField fa = a.FieldAt(i).Field, fb = b.FieldAt(j).Field;
+                        DocumentField fa = pa.FieldAt(i).Field, fb = pb.FieldAt(j).Field;
                         if (!PaperChecks.Contradict(fa.category, fa.value, fb.category, fb.value) || !(fa.isAnachronism || fb.isAnachronism))
                             continue;
-                        Rep(r, $"== {name}: pair paper {a.Index} {a.name} box {i} {fa.category}='{fa.value}' (tell {fa.isAnachronism}) vs paper {b.Index} {b.name} box {j} '{fb.value}' (tell {fb.isAnachronism}); zones {a.Zone}, {b.Zone}");
+                        Rep(r, $"== {name}: pair paper {pa.Index} {pa.name} box {i} {fa.category}='{fa.value}' (tell {fa.isAnachronism}) vs paper {pb.Index} {pb.name} box {j} '{fb.value}' (tell {fb.isAnachronism}); zones {pa.Zone}, {pb.Zone}");
                         if (!found)
                         {
-                            _a = (a.Index, i, fa.category.ToString());
-                            _b = (b.Index, j, fb.category.ToString());
+                            a = (pa.Index, i, fa.category.ToString());
+                            b = (pb.Index, j, fb.category.ToString());
                             found = true;
                         }
                     }
-        Rep(r, $"== {name}: {papers.Count} papers, {(found ? "kept the first pair" : "no contradicting pair")}");
-        if (!string.Equals(s.text, "probe", StringComparison.OrdinalIgnoreCase))
-            r.Assert($"inform.{name}.pair", Owner, found, found ? $"pair: paper {_a.doc} against paper {_b.doc} on {_a.label}" : "the traveller's papers hold no contradicting pair", "a cross mismatch between two papers is a real askable difference");
-        yield return null;
+        return found;
+    }
+
+    /// <summary>informBring (name, n = 0 or 1 the side of the kept pair, x and y = the release as a share of the screen, y from the top): the office view; the paper is pressed on the counter and dragged onto the mat by the virtual mouse, and rests where it is let go.</summary>
+    private static IEnumerator BringOp(QaRunner r, QaStep s)
+    {
+        string name = Name(s);
+        (int doc, int slot, string label) side = s.n == 0 ? _a : _b;
+        string id = $"inform.{name}.bring{s.n}";
+        DeskView view = QaGame.Find<DeskView>();
+        if (view != null && view.IsOn)
+            view.Return();
+        yield return QaGame.UntilCameraStill(10f);
+        DeskDocument paper = Papers().FirstOrDefault(p => p.Index == side.doc);
+        Rect? rect = paper != null ? QaGame.ScreenRect(paper.Sheet.gameObject) : null;
+        Vector2 from = default;
+        bool ok = false;
+        for (int k = 0; rect.HasValue && k < 25 && !ok; k++)
+        {
+            Rect rr = rect.Value;
+            Vector2 q = new Vector2(Mathf.Lerp(rr.xMin, rr.xMax, 0.1f + 0.2f * (k % 5)), Mathf.Lerp(rr.yMin, rr.yMax, 0.1f + 0.2f * (k / 5)));
+            GameObject hit = q.x >= 0f && q.y >= 0f && q.x <= Screen.width && q.y <= Screen.height ? QaGame.TopAt(q) : null;
+            if (hit != null && hit.transform.IsChildOf(paper.transform))
+            {
+                from = q;
+                ok = true;
+            }
+        }
+        if (!ok)
+        {
+            r.Assert(id, Owner, false, $"no point of paper {side.doc} can be pressed on the counter", paper != null ? paper.Zone.ToString() : "no such paper");
+            yield break;
+        }
+        var to = new Vector2(Mathf.Clamp(s.x, 0.05f, 0.95f) * Screen.width, (1f - Mathf.Clamp(s.y, 0.05f, 0.95f)) * Screen.height);
+        yield return r.Input.Play(QaPaths.Drag(QaPathKind.Plain, from, to, new Vector2(Screen.width, Screen.height)));
+        yield return Secs(2f);
+        r.Assert(id, Owner, paper.Zone == DeskZone.Desk, $"paper {side.doc} lies in zone {paper.Zone} after the drag", $"pressed at ({from.x:0},{from.y:0}), released at ({to.x:0},{to.y:0})");
+        r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"{name}_{Screen.width}x{Screen.height}.png"));
+        yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
     }
 
     private static IEnumerator PickPairOp(QaRunner r, QaStep s)

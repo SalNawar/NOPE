@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "intercom_inform (night 2026-11-13, audit desk-interaction-02, D5: 'when you catch a mistake you should inform the traveller', wave-c-rests). Day 1 at 1920x1080 and 1280x1024, then day 12 at both. The intercom is clicked with the virtual mouse and every ring pill is pressed with it. Real compare picks: case 2 of seed 12345 has a photo that is not the traveller (the traveller's face, then the passport's Photo box, as person_d1 does); the compare logs DEVIATION LOGGED, and the hub shows NO Tell entry, because a photo held against the face is not askable (Confrontations.Askable, by design). RIG HELP (said in intercom_report.txt): no real pair of seed 12345 on day 1 or day 12 gives an askable difference (the honest travellers of day 1 give none; a photo is not askable; day 12 has no known pair), so informLog raises the workbench's Logged event with a proved deviation that carries a real long value of the case (the passport's destination, a photo key). With no difference logged the hub shows no Tell entry; after one the hub shows 'Tell them >' (cap height at least 11 px), which opens one option per difference, the newest first and at most three (the order of several differences is pinned by ConfrontationsTests); pressing one makes the traveller answer in their voice, with no verdict and no evidence. A long option label wraps at its full size onto more lines and its pill grows in height only; the text lies inside the plate (whole) and its cap height is at least 11 px at 1280x1024."
+   "text": "intercom_inform (night 2026-11-13, audit desk-interaction-02, D5: 'when you catch a mistake you should inform the traveller'; intercom-real-askable 2026-11-29). Day 1 at 1920x1080: real compare picks of case 2 of seed 12345 (the traveller's face, then the passport's Photo box) log a difference that is not askable (a photo held against the face, by design), so the hub shows NO Tell entry. Day 12 (the day jump is rig help, as in person_d2) at 1920x1080 then 1280x1024: informSeek keeps the first traveller of the queue whose papers on the counter hold two boxes that contradict (a cross mismatch, one a tell; a traveller without one is decided by the cheat menu, rig help); informBring drags both papers onto the mat; informPickPair presses each box in the desk view, so the compare logs the real difference (no informLog step). With no difference logged the hub shows no Tell entry; after the real pick it shows 'Tell them >' (cap height at least 11 px), which opens the difference's option labelled with the value as the paper prints it; pressing it makes the traveller answer in their voice with the real value of that difference, with no verdict and no evidence. A long option label wraps at its full size and its pill grows in height only; the text lies inside the plate (whole) and its cap height is at least 11 px at 1280x1024."
   },
   {
    "op": "title"
@@ -188,110 +188,6 @@
    "target": "TravellerWheel.Close"
   },
   {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "informLog",
-   "name": "d1_one",
-   "text": "Destination=Periclean Athens (Ancient)"
-  },
-  {
-   "op": "click",
-   "target": "Intercom"
-  },
-  {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "informRead",
-   "name": "d1_one",
-   "text": "has"
-  },
-  {
-   "op": "still",
-   "name": "d1_one_ring"
-  },
-  {
-   "op": "informOpen",
-   "name": "d1_one",
-   "text": "Destination"
-  },
-  {
-   "op": "informBack",
-   "name": "d1_one"
-  },
-  {
-   "op": "call",
-   "target": "TravellerWheel.Close"
-  },
-  {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "camres",
-   "w": 1280,
-   "h": 1024
-  },
-  {
-   "op": "wait",
-   "f": 1.5
-  },
-  {
-   "op": "click",
-   "target": "Intercom"
-  },
-  {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "informRead",
-   "name": "d1_1280",
-   "text": "has"
-  },
-  {
-   "op": "still",
-   "name": "d1_1280_ring"
-  },
-  {
-   "op": "informOpen",
-   "name": "d1_1280",
-   "text": "Destination"
-  },
-  {
-   "op": "informPick",
-   "name": "d1_1280"
-  },
-  {
-   "op": "informBack",
-   "name": "d1_1280_end"
-  },
-  {
-   "op": "informRead",
-   "name": "d1_1280_told",
-   "text": "none"
-  },
-  {
-   "op": "call",
-   "target": "TravellerWheel.Close"
-  },
-  {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "camres",
-   "w": 1920,
-   "h": 1080
-  },
-  {
-   "op": "wait",
-   "f": 1.5
-  },
-  {
    "op": "cheat",
    "name": "GiveAllItems"
   },
@@ -348,13 +244,49 @@
    "target": "TravellerWheel.Close"
   },
   {
-   "op": "wait",
-   "f": 0.5
+   "op": "informSeek",
+   "name": "d12",
+   "n": 30
   },
   {
-   "op": "informLog",
-   "name": "d12_two",
-   "text": "Photo=m/skin4/face-c/grey,Destination=Periclean Athens (Ancient)"
+   "op": "informBring",
+   "name": "d12_a",
+   "n": 0,
+   "x": 0.33,
+   "y": 0.5
+  },
+  {
+   "op": "informBring",
+   "name": "d12_b",
+   "n": 1,
+   "x": 0.67,
+   "y": 0.5
+  },
+  {
+   "op": "informPickPair",
+   "name": "d12_pick_a",
+   "n": 0
+  },
+  {
+   "op": "informPickPair",
+   "name": "d12_pick_b",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "d12_logged"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
   },
   {
    "op": "click",
@@ -376,11 +308,7 @@
   {
    "op": "informOpen",
    "name": "d12_has",
-   "text": "Destination,Photo"
-  },
-  {
-   "op": "informPick",
-   "name": "d12_has"
+   "text": "kept"
   },
   {
    "op": "informBack",
@@ -419,7 +347,7 @@
   {
    "op": "informOpen",
    "name": "d12_1280",
-   "text": "Photo"
+   "text": "kept"
   },
   {
    "op": "informPick",
