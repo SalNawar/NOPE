@@ -1782,10 +1782,13 @@ public static class StampRig
     {
         var view = QaGame.Field(Tray(), "deskView") as DeskView ?? throw new InvalidOperationException("stampView: no DeskView.");
         bool want = step.n != 0;
-        if (view.IsOn != want)
+        // D81: n 1 is the stamps' view (the rack framing: TAB from the office view, or from the mat framing, pans to it); n 0 the office view (TAB leaves from the rack framing)
+        for (int taps = 0; taps < 3 && (view.IsOn != want || (want && !view.RackFraming)); taps++)
         {
+            bool wasOn = view.IsOn, wasRack = view.RackFraming;
             yield return runner.Input.Tap(Key.Tab);
-            yield return QaGame.Until(() => view.IsOn == want, 3f, want ? "the reading view" : "the office view");
+            yield return QaGame.Until(() => view.IsOn != wasOn || view.RackFraming != wasRack, 3f, "the view to answer TAB");
+            yield return QaGame.Frames(3);
         }
         float until = Time.realtimeSinceStartup + (step.f > 0f ? step.f : 1f);
         while (Time.realtimeSinceStartup < until)

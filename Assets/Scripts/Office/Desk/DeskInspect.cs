@@ -150,6 +150,8 @@ public sealed class DeskInspect : MonoBehaviour
         on &= _live;
         if (on == IsOn)
             return;
+        if (on && !EnterDeskView())
+            return;
         IsOn = on;
         if (!on && board != null)
         {
@@ -158,6 +160,20 @@ public sealed class DeskInspect : MonoBehaviour
             board.ClearLine();
         }
         Changed?.Invoke();
+    }
+
+    /// <summary>The desk view (found once): inspect mode begins there (D82).</summary>
+    private DeskView _deskView;
+
+    /// <summary>Takes the camera to the desk view for inspect mode (D82: papers tint and are picked in the desk view only); false when the view is bound and cannot be entered now (something is held), so inspect mode stays off. True with no desk view bound.</summary>
+    private bool EnterDeskView()
+    {
+        if (_deskView == null)
+            _deskView = FindAnyObjectByType<DeskView>();
+        if (_deskView == null || !_deskView.IsBound || _deskView.IsOn)
+            return true;
+        _deskView.TiltIn(CameraMoveCause.ViewKey);
+        return _deskView.IsOn;
     }
 
     /// <summary>Lets inspect mode be used (<paramref name="live"/>: BoothRules.InspectLive; false leaves it).</summary>

@@ -89,6 +89,11 @@ public sealed class DeskView : MonoBehaviour
     /// <summary>The reading camera's share of the live camera state (0 the office pose, 1 the reading pose, the blend's eased weight between): the QA rig's steady check reads it (QaGame); nothing draws by it (D57).</summary>
     public static float ReadingBlend { get; private set; }
 
+    /// <summary>True while papers may be opened, lifted to read and tinted or picked (D82: only in the desk view); always true while no desk view is bound (a room without the art office's cameras cannot tilt).</summary>
+    public static bool PapersOpen => DeskViewRules.PapersOpen(_liveBound, _liveOn);
+
+    private static bool _liveBound, _liveOn;
+
     /// <summary>How deep a blend from the middle of another blend is followed (Cinemachine nests one per interrupted blend).</summary>
     private const int MaxNestedBlends = 8;
 
@@ -141,6 +146,7 @@ public sealed class DeskView : MonoBehaviour
         _hookOwner = null;
         _before = null;
         ReadingBlend = 0f;
+        _liveBound = _liveOn = false;
     }
 
     private void OnEnable() => CinemachineCore.CameraUpdatedEvent.AddListener(HandleCameraUpdated);
@@ -182,7 +188,7 @@ public sealed class DeskView : MonoBehaviour
     {
         if (mat != null)
         {
-            mat.onClick.AddListener(Toggle);
+            mat.onClick.AddListener(ClickIn);
             mat.gameObject.SetActive(false);
         }
         if (backButton != null)
@@ -198,7 +204,10 @@ public sealed class DeskView : MonoBehaviour
     private void OnDestroy()
     {
         if (_hookOwner == this)
+        {
             _hookOwner = null;
+            _liveBound = _liveOn = false;
+        }
         if (_desk != null)
             _desk.PaperExamined -= HandlePaperLanded;
     }
@@ -220,6 +229,8 @@ public sealed class DeskView : MonoBehaviour
             return;
 
         _office = office;
+        _liveBound = true;
+        _liveOn = IsOn;
         _matCentre = matCentre;
         Vector3 level = Vector3.ProjectOnPlane(office.transform.forward, Vector3.up);
         if (level.sqrMagnitude < 1e-6f)
@@ -261,15 +272,25 @@ public sealed class DeskView : MonoBehaviour
         float pitch = DeskViewPose.Pitch(tuning);
         Quaternion look = Quaternion.LookRotation(LevelForward, Vector3.up) * Quaternion.Euler(pitch, 0f, 0f);
 
-        if (DeskLayout.Bound && config.layout != null &&
-            LensFit.Reading(DeskViewPose.Targets(tuning, DeskLayout.Mat.Rect, config.layout.Homes), pitch, _readingFov, aspect,
-                            DeskViewPose.TopMargin(tuning, aspect), tuning.bottomMargin, tuning.sideMargin, FrontEdge(config.layout.deskTop.Rect), out ReadingPose pose))
+        // D81: the mat framing: straight down on the mat, its width filling the knob's share (the click's view; papers big). The rack framing: the old solve
+        // (the stamp rack whole, the mat smaller), at a pitch under 90 as that solve needs: the stamps' view (TAB, the tab), panned to from the mat framing.
+        _matPose = _rackPose = null;
+        if (DeskLayout.Bound && config.layout != null)
         {
             DeskFrame frame = DeskLayout.Frame;
-            float p = pitch * Mathf.Deg2Rad;
-            Vector3 aim = frame.Point(new Vector2(pose.AimX, pose.AimY));
-            deskCamera.transform.SetPositionAndRotation(aim - frame.Forward * (pose.Distance * Mathf.Cos(p)) + Vector3.up * (pose.Distance * Mathf.Sin(p)),
-                                                        Quaternion.LookRotation(frame.Forward, Vector3.up) * Quaternion.Euler(pitch, 0f, 0f));
+            if (DeskViewPose.MatFit(tuning, DeskLayout.Mat.Rect, _readingFov, aspect, out var fit))
+                _matPose = PoseAt(frame, new ReadingPose(fit.aimX, fit.aimY, fit.distance, 0f), pitch);
+            float rackPitch = Mathf.Min(pitch, DeskViewPose.RackPitch);
+            if (LensFit.Reading(DeskViewPose.Targets(tuning, DeskLayout.Mat.Rect, config.layout.Homes), rackPitch, _readingFov, aspect,
+                                DeskViewPose.TopMargin(tuning, aspect), tuning.bottomMargin, tuning.sideMargin, FrontEdge(config.layout.deskTop.Rect), out ReadingPose rack))
+                _rackPose = PoseAt(frame, rack, rackPitch);
+            _matPose ??= _rackPose;
+            _rackPose ??= _matPose;
+        }
+        if (_matPose != null)
+        {
+            _frameBlend = _rackFrame ? 1f : 0f;
+            ApplyFraming();
         }
         else
         {
@@ -281,6 +302,61 @@ public sealed class DeskView : MonoBehaviour
         deskCamera.Lens = lens;
     }
 
+    /// <summary>A camera pose: its place and turn.</summary>
+    private sealed class CameraPose
+    {
+        public Vector3 Position;
+        public Quaternion Rotation;
+    }
+
+    private CameraPose _matPose, _rackPose;
+
+    /// <summary>The pose that aims at <paramref name="pose"/>'s point on the desk from its distance, pitched <paramref name="pitch"/> degrees, along the desk's forward.</summary>
+    private static CameraPose PoseAt(DeskFrame frame, ReadingPose pose, float pitch)
+    {
+        float p = pitch * Mathf.Deg2Rad;
+        Vector3 aim = frame.Point(new Vector2(pose.AimX, pose.AimY));
+        return new CameraPose
+        {
+            Position = aim - frame.Forward * (pose.Distance * Mathf.Cos(p)) + Vector3.up * (pose.Distance * Mathf.Sin(p)),
+            Rotation = Quaternion.LookRotation(frame.Forward, Vector3.up) * Quaternion.Euler(pitch, 0f, 0f)
+        };
+    }
+
+    /// <summary>True while the view holds (or pans to) the rack framing: the stamp rack whole, the mat smaller (the stamps' view).</summary>
+    public bool RackFraming => _rackFrame;
+
+    private bool _rackFrame;
+
+    /// <summary>How far the desk camera has panned from the mat framing (0) to the rack framing (1).</summary>
+    private float _frameBlend;
+
+    /// <summary>Puts the desk camera between the two framings, eased.</summary>
+    private void ApplyFraming()
+    {
+        if (_matPose == null || deskCamera == null)
+            return;
+        float e = DeskZones.Ease(_frameBlend);
+        deskCamera.transform.SetPositionAndRotation(Vector3.LerpUnclamped(_matPose.Position, _rackPose.Position, e), Quaternion.Slerp(_matPose.Rotation, _rackPose.Rotation, e));
+    }
+
+    /// <summary>Takes the view to the rack framing for the stamps (the tab, TAB: DeskStampTray): tilts in if it is off, or pans from the mat framing over the view's seconds. D81: the click's view shows the mat big and the rack only at its edge; the stamps need the rack whole.</summary>
+    public void ShowRack()
+    {
+        if (IsOn)
+        {
+            if (!_rackFrame)
+                QaSignals.TagCamera(CameraMoveCause.ViewKey, DeskViewPose.Seconds(config.deskView, UiMotion.Amount.Still)); // the pan is a view key's move for the QA camera logger
+            _rackFrame = true;
+            return;
+        }
+        _rackAsked = true;
+        TiltIn(CameraMoveCause.ViewKey);
+        _rackAsked = false;
+    }
+
+    private bool _rackAsked;
+
     /// <summary>The desk's front edge (the side by the chair) in the desk's frame.</summary>
     private static float FrontEdge(DeskRect deskTop) => deskTop.CentreY - deskTop.Height / 2f;
 
@@ -290,22 +366,31 @@ public sealed class DeskView : MonoBehaviour
         point = default;
         if (_office == null || deskCamera == null)
             return false;
-        Transform t = deskCamera.transform;
+        // What the view shows at rest is the rack framing (the widest: the old reading view): the counter strip and the desk's rest area follow it (DeskCounter.Edges, DeskController.InViewFrame), whatever framing the camera holds now (D81: the mat framing crops the mat).
+        Vector3 position = _rackPose != null ? _rackPose.Position : deskCamera.transform.position;
+        Quaternion turn = _rackPose != null ? _rackPose.Rotation : deskCamera.transform.rotation;
         float tan = Mathf.Tan(_readingFov * 0.5f * Mathf.Deg2Rad);
         float aspect = Screen.height > 0 ? (float)Screen.width / Screen.height : 16f / 9f;
-        Vector3 ray = t.forward + t.up * ((viewport.y * 2f - 1f) * tan) + t.right * ((viewport.x * 2f - 1f) * tan * aspect);
+        Vector3 ray = turn * Vector3.forward + turn * Vector3.up * ((viewport.y * 2f - 1f) * tan) + turn * Vector3.right * ((viewport.x * 2f - 1f) * tan * aspect);
         if (ray.y > -1e-5f)
             return false;
-        float along = (height - t.position.y) / ray.y;
-        point = t.position + ray * along;
+        float along = (height - position.y) / ray.y;
+        point = position + ray * along;
         return along > 0f;
     }
 
-    /// <summary>The mat's click: tilts into the reading view, or back (only while the toggle is live).</summary>
+    /// <summary>The scenarios' and the QA rig's toggle: into the desk view, or back (only while the toggle is live).</summary>
     public void Toggle()
     {
         if (_toggleLive)
             Set(!IsOn, CameraMoveCause.ViewKey);
+    }
+
+    /// <summary>A plain click on the desk, the mat or a paper in the office view (D81: click the desk for the top view): eases into the desk view. In the desk view a click on the mat does nothing (Tab, Back or the wheel leave it); a drag or a drop never calls it (the EventSystem sends no click after a drag).</summary>
+    public void ClickIn()
+    {
+        if (_toggleLive && !IsOn)
+            Set(true, CameraMoveCause.ViewKey);
     }
 
     /// <summary>Tilts into the reading view for a document laid on the desk (D1: the drop tilt, tagged so when a paper landed this frame; from an older caller that names no cause and lands no paper, the move stays untagged so the QA camera logger shows it; no-op if it is on, or while the desk takes no input).</summary>
@@ -362,6 +447,16 @@ public sealed class DeskView : MonoBehaviour
     private void Update()
     {
         MoveClock(); // the move's clock steps every frame, read or not
+        if (_matPose != null)
+        {
+            float goal = _rackFrame ? 1f : 0f;
+            if (_frameBlend != goal)
+            {
+                float seconds = DeskViewPose.Seconds(config.deskView, UiMotion.Amount.Still);
+                _frameBlend = seconds > 0f ? Mathf.MoveTowards(_frameBlend, goal, UiMotion.Delta(Time.unscaledDeltaTime) / seconds) : goal;
+                ApplyFraming();
+            }
+        }
         if (_office != null && Screen.height > 0 && !Mathf.Approximately((float)Screen.width / Screen.height, _posedAspect))
         {
             Pose();
@@ -450,7 +545,14 @@ public sealed class DeskView : MonoBehaviour
         if (on == IsOn || (on && _office == null) || HoldRegistry.Desk.IsHolding)
             return;
 
+        if (on)
+        {
+            _rackFrame = _rackAsked; // an entry other than the stamps' shows the mat framing
+            _frameBlend = _rackFrame ? 1f : 0f;
+            ApplyFraming();
+        }
         IsOn = on;
+        _liveOn = on;
         LastCause = cause;
         _sinceMove = 0f;
         _sinceMoveFrame = Time.frameCount;

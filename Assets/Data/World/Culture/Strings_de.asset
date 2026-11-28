@@ -5121,8 +5121,8 @@ MonoBehaviour:
     english: sets
   - native: LEITFADEN
     english: guide
-  - native: Leseansicht
-    english: reading view
+  - native: Schreibtischansicht
+    english: desk view
   - native: lesen
     english: read
   - native: LICHT

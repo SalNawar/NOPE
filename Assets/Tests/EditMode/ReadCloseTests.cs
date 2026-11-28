@@ -168,4 +168,30 @@ public class ReadCloseTests
         Assert.AreEqual(0.4f, ReadClose.KeepFront(0.4f, 1.5f, 2.5f, 0.95f), 1e-6f);
         Assert.AreEqual(0.8f, ReadClose.KeepFront(0.8f, -1f, 2.5f, 0.95f), 1e-6f);
     }
+
+    [Test]
+    public void PageFrame_GrowsThePageUnderTheClickToFillTheHeight()
+    {
+        // an open passport 267 x 404 px at rest (its two pages one above the other) on a 1920 x 1080 screen, the bottom band 97 px, the margin 16 px
+        (float magnify, float x, float y) = ReadClose.PageFrame(267f, 404f, false, 1920f, 1080f, 97f, 16f);
+        float room = 1080f - 97f - 16f;
+        Assert.AreEqual(room / 202f, magnify, 1e-3f, "the page (half the booklet's height) fills the room");
+        Assert.AreEqual(960f, x, 1e-3f);
+        // the lower (data) page is centred in the room: the booklet's centre lies a quarter of its grown height above it
+        Assert.AreEqual(97f + room / 2f + 404f * magnify / 4f, y, 1e-2f);
+        (_, _, float upperY) = ReadClose.PageFrame(267f, 404f, true, 1920f, 1080f, 97f, 16f);
+        Assert.AreEqual(97f + room / 2f - 404f * magnify / 4f, upperY, 1e-2f, "the upper (visa) page sits in the room instead");
+        Assert.Greater(202f * magnify, 0.85f * 1080f, "the page fills the screen's height");
+    }
+
+    [Test]
+    public void PageFrame_StopsAtTheScreensWidth_AndNeverShrinks()
+    {
+        (float magnify, _, _) = ReadClose.PageFrame(900f, 300f, false, 1280f, 1024f, 92f, 16f);
+        Assert.AreEqual((1280f - 32f) / 900f, magnify, 1e-3f, "a wide booklet is held by the width");
+        (magnify, _, _) = ReadClose.PageFrame(3000f, 2000f, false, 1280f, 1024f, 92f, 16f);
+        Assert.AreEqual(1f, magnify, 1e-3f, "a booklet already larger than the screen is not shrunk");
+        (magnify, _, _) = ReadClose.PageFrame(0f, 0f, false, 1280f, 1024f, 92f, 16f);
+        Assert.AreEqual(1f, magnify, 1e-3f);
+    }
 }

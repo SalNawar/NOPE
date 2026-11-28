@@ -58,6 +58,9 @@ public sealed class PaperRealSizes
     /// <summary>D74 (director's call, reversible; every paper kind since lift-whole-2): a lifted paper grows only as far as it lies whole on the screen: this margin (pixels) under the top and at each side, never cropped. 0 gives the old lift (top cropped) back.</summary>
     public float passportMarginPx = 16f;
 
+    /// <summary>D81 part D (director's call, reversible): a lifted open passport grows until the page under the click fills the screen's height (ReadClose.PageFrame), not the whole booklet (D74). False gives the whole-booklet lift back.</summary>
+    public bool bookletPage = true;
+
     /// <summary>The band at the screen's bottom (a share of its height) that a lifted paper never covers: the compare readout's place at the bottom centre.</summary>
     public float bottomMargin = 0.09f;
 
@@ -106,6 +109,24 @@ public static class ReadClose
             need = Math.Max(need, labelBar / labelCapPx);
         float fit = widthPx > 0f && heightPx > 0f ? Math.Min(screenW / widthPx, (screenH - bottomPx) * (1f + topCrop) / heightPx) : 1f;
         return Math.Max(1f, Math.Min(need, fit));
+    }
+
+    /// <summary>
+    /// The open passport's lift (D81, desk-top-view part D): the page under the click fills the screen's height. The booklet is two pages
+    /// one above the other (<paramref name="heightPx"/> in all, <paramref name="widthPx"/> wide at rest); the page, half the height, is
+    /// grown to fill the room from the bottom band <paramref name="bottomPx"/> up to <paramref name="marginPx"/> under the screen's top,
+    /// or less when the booklet's width would pass the screen's. Returns that growth (never under 1) and where the booklet's centre goes on
+    /// the screen (pixels, y up): so the page under the click, the upper one (<paramref name="upperPage"/>) or the lower, is centred in the
+    /// room; the other page lies beyond the screen's edge.
+    /// </summary>
+    public static (float magnify, float x, float y) PageFrame(float widthPx, float heightPx, bool upperPage, float screenW, float screenH, float bottomPx, float marginPx)
+    {
+        float room = screenH - bottomPx - marginPx;
+        float pageH = heightPx / 2f;
+        float magnify = widthPx > 0f && pageH > 0f ? Math.Max(1f, Math.Min(room / pageH, (screenW - 2f * marginPx) / widthPx)) : 1f;
+        float offset = heightPx * magnify / 4f;
+        float pageCentre = bottomPx + room / 2f;
+        return (magnify, screenW / 2f, upperPage ? pageCentre - offset : pageCentre + offset);
     }
 
     /// <summary>

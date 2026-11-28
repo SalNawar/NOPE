@@ -29,7 +29,7 @@ using UnityEngine.TextCore;
 /// (the re-verify of ce69276, point 1: a missed open or shut, or a day with no
 /// passport on the counter, is red, never a second look at the state before).
 /// </summary>
-public static class DocLookOps
+public static partial class DocLookOps
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 #if UNITY_EDITOR
@@ -43,6 +43,7 @@ public static class DocLookOps
         QaRunner.RegisterOp("readLift", ReadLiftOp);
         QaRunner.RegisterOp("readPick", ReadPickOp);
         QaRunner.RegisterOp("readSpread", ReadSpreadOp);
+        RegisterDeskView();
     }
 
     /// <summary>
@@ -242,7 +243,10 @@ public static class DocLookOps
             Rect top = up[up.Count - 1];
             (float value, float label, float wrapped) = LeastCaps(paper, camera);
             float bottomPx = ((DeskConfigSO)QaGame.Field(paper, "_config")).readClose.bottomMargin * Screen.height;
-            bool fills = top.width >= Screen.width * 0.97f || top.height >= (Screen.height - bottomPx) * 0.97f;
+            // D81 part D: an open passport lifts until the page under the click fills the height (the whole booklet passes the screen's edge): its bars are 20 px values and 12 px labels at 1080 lines (15 and 10 under)
+            bool booklet = (FormFrame)QaGame.Field(paper, "_frame") == FormFrame.Booklet;
+            bool fills = !booklet && (top.width >= Screen.width * 0.97f || top.height >= (Screen.height - bottomPx) * 0.97f);
+            float valueBarNow = booklet ? (big ? 20f : 15f) : valueBar, labelBarNow = booklet ? (big ? 12f : 10f) : labelBar;
             float upStep = MostStep(rest, up);
             int frames = up.FindIndex(r => Travel(r, top) <= 0.02f * Mathf.Max(1f, Travel(rest, top))) + 1;
             runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id + "_" + papers.IndexOf(paper) + "_" + QaGame.Field(paper, "_frame"))}_{Screen.width}x{Screen.height}.png"));
@@ -265,10 +269,10 @@ public static class DocLookOps
                 "{0}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px at ({5:0},{6:0})-({7:0},{8:0}), value {9:0.0} px, label {10:0.0} px{11}, lift {12} frames, most step {13:0}% up {14:0}% down, back {15:0.0} px",
                 paper.name, rest.width, rest.height, top.width, top.height, top.xMin, top.yMin, top.xMax, top.yMax, value, label, fills ? " (fills the frame)" : string.Empty,
                 frames, upStep * 100f, downStep * 100f, back));
-            if (!fills && value + 1e-3f < valueBar) // lift-whole-2: a paper that fills the frame at its whole-paper cap may stay under the bar
-                wrong.Add($"{paper.name} value {value:0.0} px < {valueBar}");
-            if (!fills && label + 1e-3f < labelBar)
-                wrong.Add($"{paper.name} label {label:0.0} px < {labelBar}");
+            if (!fills && value + 1e-3f < valueBarNow) // lift-whole-2: a paper that fills the frame at its whole-paper cap may stay under the bar
+                wrong.Add($"{paper.name} value {value:0.0} px < {valueBarNow}");
+            if (!fills && label + 1e-3f < labelBarNow)
+                wrong.Add($"{paper.name} label {label:0.0} px < {labelBarNow}");
             if (wrapped > 0f)
             {
                 detail.Add(string.Format(CultureInfo.InvariantCulture, "{0} wrapped value {1:0.0} px", paper.name, wrapped));
@@ -276,9 +280,9 @@ public static class DocLookOps
                     wrong.Add($"{paper.name} wrapped value {wrapped:0.0} px < {wrapBar}");
                 WrappedValueLines(paper, wrong, detail);
             }
-            if (top.xMin < 7f || top.xMax > Screen.width - 7f || top.yMax > Screen.height - 7f) // lift-whole-2: whole, with a margin of 8 px
+            if (top.xMin < 7f || top.xMax > Screen.width - 7f || (!booklet && top.yMax > Screen.height - 7f)) // lift-whole-2: whole, with a margin of 8 px (an open passport lets its other page pass the edge)
                 wrong.Add($"{paper.name} leaves the screen (8 px margin)");
-            if (top.yMin < bottomPx - 1f)
+            if (!booklet && top.yMin < bottomPx - 1f)
                 wrong.Add($"{paper.name} bottom {top.yMin:0} px under the band {bottomPx:0} px");
             if (most > 1)
                 wrong.Add($"{most} papers lifted at once");

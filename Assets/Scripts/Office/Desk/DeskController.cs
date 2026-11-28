@@ -1052,18 +1052,18 @@ public sealed class DeskController : MonoBehaviour
             case PaperClickAction.Front:
                 _stack.BringToFront(paper.Index);
                 ApplyStack();
+                if (deskView != null)
+                    deskView.ClickIn(); // D81: a click on a paper in the office view takes the camera to the desk view
                 break;
         }
     }
 
-    /// <summary>A document dropped on the desk: it counts as read (the day-1 note goes; the steps' "read"), and the reading view comes (DeskView.TiltIn, Saleh's D1: the one camera move a drop makes; none when it is already on).</summary>
+    /// <summary>A document dropped on the desk: it counts as read (the day-1 note goes; the steps' "read"). The camera does not move (D82: papers move in the office view; a click on the desk takes the view down).</summary>
     private void Read(DeskDocument paper)
     {
         _readsToday++;
         RefreshHint();
         PaperExamined?.Invoke(paper.Index);
-        if (deskView != null && !deskView.IsOn)
-            deskView.TiltIn();
     }
 
     /// <summary>A drag begins: the dragged paper lifts above the stack (and is drawn above every prop: DeskDocument, HeldOnTop). Its pick-up position is where it lies now (DeskDraggable), so DeskPapers is told (Lift): a paper waiting beside the busy scanner, lifted and let go by a cancel, comes back there once scanned, in the desk's zone, not to the counter it was first picked up from.</summary>
