@@ -47,6 +47,9 @@ public sealed class InteractionPanelController : MonoBehaviour
     /// <summary>The gap between the button's left edge, an action icon and the label (reference px).</summary>
     [SerializeField] private float iconPadding = 8f;
 
+    /// <summary>The smallest label size (reference px): a label too long for one line wraps to two on the plate at this size at the least, and ends in an ellipsis past that, so no pill's cap height falls under 11 px at 1280x1024 (wave-c-rests; 16 x 0.69 = 11).</summary>
+    [SerializeField] private float labelMinSize = 16f;
+
     private readonly List<GameObject> _spawned = new();
 
     private void Awake()
@@ -75,7 +78,12 @@ public sealed class InteractionPanelController : MonoBehaviour
 
             TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
             if (label != null)
+            {
                 label.text = action.label;
+                label.textWrappingMode = TextWrappingModes.Normal; // the culture theme sets NoWrap and a size down to 0.55 of the first
+                label.fontSizeMin = Mathf.Min(labelMinSize, label.fontSizeMax);
+                label.overflowMode = TextOverflowModes.Ellipsis;
+            }
 
             if (action.icon != null && !round)
                 AddIcon(btn.transform, label, action.icon);

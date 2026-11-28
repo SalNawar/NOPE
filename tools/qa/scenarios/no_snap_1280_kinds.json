@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "no_snap_1280_kinds (small-rests-2 and wave-c-rests, audit no-snap-kinds): the kinds of paper that lie where they are let go, at 1280x1024, each drop within 8 px of its release. Day 12 (seed 12345) deals the folded travel permit (frame:Folded); day 18 deals the open passport, the chip card and the ticket (frame:Booklet, frame:Card, frame:Ticket; docs_solid has the same deal). Each paper is brought onto the mat by a counter drag found by its frame, then dropped at four places (the ticket at three). Then: the summon row (TAB brings the stamps over the card), the machine eject row (the card to the chip reader; after the reader lets it go it lies still), and the next-case row (the folder out on the mat stays put when the next traveller steps up). Every row has its px number in the run's results. Its own file so a missing paper cannot stop the no_snap rows."
+   "text": "no_snap_1280_kinds (small-rests-2 and wave-c-rests, audit no-snap-kinds): the kinds of paper that lie where they are let go, at 1280x1024, each drop within 8 px of its release. Day 12 (seed 12345) deals the folded travel permit (frame:Folded); day 18 deals the open passport and the chip card (frame:Booklet, frame:Card). The entry ticket (TC-230) is handed over only when it is asked for through the intercom (handOver 2), so no counter deal holds it: no ticket row. Each paper is brought onto the mat by a counter drag found by its frame, then dropped at four places. Then: the summon row (TAB brings the stamps over the card), the machine eject row (the card to the chip reader; after the reader lets it go it lies still), and the next-case row (the folder out on the mat stays put when the next traveller steps up). Every row has its px number in the run's results. Its own file so a missing paper cannot stop the no_snap rows."
   },
   {
    "op": "title"
@@ -183,16 +183,6 @@
    "target": "frame:Card"
   },
   {
-   "op": "counterDrag",
-   "name": "k18_ti_in",
-   "text": "reading",
-   "x": 0,
-   "y": 0,
-   "path": "Plain",
-   "target2": "m:-0.3,0.05",
-   "target": "frame:Ticket"
-  },
-  {
    "op": "wait",
    "n": 30
   },
@@ -322,51 +312,6 @@
   {
    "op": "restTrace",
    "name": "k18_op_onother",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "k18_ti_mid",
-   "path": "Plain",
-   "target": "frame:Ticket",
-   "x2": 0.55,
-   "y2": 0.45,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "k18_ti_mid",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "k18_ti_lip",
-   "path": "Plain",
-   "target": "frame:Ticket",
-   "x2": 0.6,
-   "y2": 0.1,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "k18_ti_lip",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "k18_ti_onother",
-   "path": "Plain",
-   "target": "frame:Ticket",
-   "x2": 0.47,
-   "y2": 0.42,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "k18_ti_onother",
    "f": 8
   },
   {
