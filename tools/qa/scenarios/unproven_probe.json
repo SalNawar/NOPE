@@ -44,6 +44,12 @@
    "op": "startShift"
   },
   {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
+  },
+  {
    "op": "wait",
    "f": 3
   },
@@ -62,6 +68,12 @@
   },
   {
    "op": "startShift"
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
   },
   {
    "op": "wait",
@@ -84,6 +96,12 @@
    "op": "startShift"
   },
   {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
+  },
+  {
    "op": "wait",
    "f": 3
   },
@@ -102,6 +120,12 @@
   },
   {
    "op": "startShift"
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
   },
   {
    "op": "wait",
