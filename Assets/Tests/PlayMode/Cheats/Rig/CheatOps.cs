@@ -74,6 +74,9 @@ public static class CheatOps
     }
 
     private static readonly Dictionary<string, Record> Records = new Dictionary<string, Record>();
+
+    /// <summary>A day's start as the player gets control (DayStart), kept by the check's target for the jump to compare with play's.</summary>
+    private static readonly Dictionary<string, string> Starts = new Dictionary<string, string>();
     private static readonly Dictionary<string, float> Lumas = new Dictionary<string, float>();
     private static int _impulses;
     private static string _forcedKey, _forcedLabel;
@@ -98,6 +101,7 @@ public static class CheatOps
         if (!QaRunner.IsKnownOp("cheatFaults"))
             QaRunner.RegisterOp("cheatFaults", Faults);
         Records.Clear();
+        Starts.Clear();
         Lumas.Clear();
         QaSignals.CameraTagged -= CountImpulse;
         QaSignals.CameraTagged += CountImpulse;
@@ -414,6 +418,29 @@ public static class CheatOps
                     return liars >= 1 && !DevToolsState.ForcedLie.HasValue;
                 };
                 detail = "CHEATS.md Law-breaker next: the next generated traveller carries someone else's photo, and today's shift starts over";
+                break;
+            case "daystart":
+                // day-jump-start (Saleh x3: "I dont go to the begining of the day"): a jumped day starts as the same day reached by play.
+                test = () =>
+                {
+                    var driver = ShiftClockDriver.Live as ShiftClockDriver;
+                    GameManager game = GameManager.Current;
+                    RunManager run = RunManager.HasInstance ? RunManager.Instance : null;
+                    DayPlanSO plan = run != null ? run.GetCurrentDayPlan() : null;
+                    int opens = plan != null ? plan.Shift(run.Config != null ? run.Config.gameConfig : null).StartMinute : -1;
+                    var cases = game != null ? QaGame.Field(game, "_dayCases") as IList<CaseInstance> : null;
+                    HallLightingRig rig = UnityEngine.Object.FindObjectsByType<HallLightingRig>().FirstOrDefault(r => r.isActiveAndEnabled);
+                    bool held = driver != null && driver.Clock != null && !driver.Clock.IsStarted && Mathf.Abs(driver.ShownMinute - opens) <= 1f;
+                    string start = $"day {QaGame.Day()}, clock {(driver != null && driver.Clock != null ? ShiftClock.Format(driver.ShownMinute) : "none")} held {held}, opens {(opens >= 0 ? ShiftClock.Format(opens) : "none")}, briefing {QaGame.BriefingShown()}, queue {(cases != null ? cases.Count : -1)}, hall {(rig != null ? rig.Hour : -1f).ToString("0.0", CultureInfo.InvariantCulture)}";
+                    string played;
+                    bool same = true;
+                    if (step.target != null && step.target.StartsWith("jump_", StringComparison.Ordinal) && Starts.TryGetValue("play_" + step.target.Substring(5), out played))
+                        same = played == start;
+                    Starts[step.target ?? string.Empty] = start;
+                    measured = start + (same ? string.Empty : " (played day: " + Starts["play_" + step.target.Substring(5)] + ")");
+                    return same && held && QaGame.BriefingShown() && cases != null && cases.Count > 0;
+                };
+                detail = "day-jump-start: the clock holds at the day's own opening hour, the briefing is up, the day's whole queue stands, the hall shows the opening hour, and a jumped day equals the same day reached by play (Skip)";
                 break;
             case "clockopens":
                 // cheats-day-clock (Saleh 2026-11-07, item 9: "Cheats still start other days on wrong time").

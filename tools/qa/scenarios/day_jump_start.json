@@ -1,0 +1,355 @@
+{
+  "name": "day_jump_start",
+  "owner": "CHEATS",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "day-jump-start (Saleh x3: 'whe i skip days with cheats i dont go to the begining of the day'; audit other-04, gameplay-progression-40). Days 2, 8, 12, 21 are reached by play's own route (Skip day, one day at a time) and measured at the briefing; then the cheat menu jumps to the same days and each must start the same: clock held at the day's own opening hour, briefing up, whole queue, same hall hour."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 2,
+      "f": 180
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "still",
+      "name": "play_d2"
+    },
+    {
+      "op": "cheatCheck",
+      "name": "dayStart",
+      "target": "play_d2",
+      "w": 8
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 3,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 4,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 5,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 6,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 7,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 8,
+      "f": 180
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "still",
+      "name": "play_d8"
+    },
+    {
+      "op": "cheatCheck",
+      "name": "dayStart",
+      "target": "play_d8",
+      "w": 8
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 9,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 10,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 11,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 12,
+      "f": 180
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "still",
+      "name": "play_d12"
+    },
+    {
+      "op": "cheatCheck",
+      "name": "dayStart",
+      "target": "play_d12",
+      "w": 8
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 13,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 14,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 15,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 16,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 17,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 18,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 19,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 20,
+      "f": 180
+    },
+    {
+      "op": "cheat",
+      "name": "SkipDay"
+    },
+    {
+      "op": "waitOffice",
+      "n": 21,
+      "f": 180
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "still",
+      "name": "play_d21"
+    },
+    {
+      "op": "cheatCheck",
+      "name": "dayStart",
+      "target": "play_d21",
+      "w": 8
+    },
+    {
+      "op": "jumpDay",
+      "n": 2
+    },
+    {
+      "op": "waitOffice",
+      "n": 2,
+      "f": 240
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "still",
+      "name": "jump_d2"
+    },
+    {
+      "op": "cheatCheck",
+      "name": "dayStart",
+      "target": "jump_d2",
+      "w": 8
+    },
+    {
+      "op": "jumpDay",
+      "n": 8
+    },
+    {
+      "op": "waitOffice",
+      "n": 8,
+      "f": 240
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "still",
+      "name": "jump_d8"
+    },
+    {
+      "op": "cheatCheck",
+      "name": "dayStart",
+      "target": "jump_d8",
+      "w": 8
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12,
+      "f": 240
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "still",
+      "name": "jump_d12"
+    },
+    {
+      "op": "cheatCheck",
+      "name": "dayStart",
+      "target": "jump_d12",
+      "w": 8
+    },
+    {
+      "op": "jumpDay",
+      "n": 21
+    },
+    {
+      "op": "waitOffice",
+      "n": 21,
+      "f": 240
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "still",
+      "name": "jump_d21"
+    },
+    {
+      "op": "cheatCheck",
+      "name": "dayStart",
+      "target": "jump_d21",
+      "w": 8
+    }
+  ]
+}
