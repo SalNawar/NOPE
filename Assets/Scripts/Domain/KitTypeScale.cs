@@ -124,10 +124,6 @@ public static class KitTypeScale
         (KitText.Marquee, 0.6f, 32f, 72f),
     };
 
-    /// <summary>The width a display needs to hold words <paramref name="textWidth"/> wide with <paramref name="margin"/> each side: never under <paramref name="built"/>, never over <paramref name="max"/>.</summary>
-    public static float RoomFor(float textWidth, float margin, float built, float max) =>
-        Math.Max(built, Math.Min(max, textWidth + 2f * margin));
-
     /// <summary>
     /// How a one-line label of <paramref name="width"/> units at
     /// <paramref name="size"/> fits <paramref name="room"/> units: the size it

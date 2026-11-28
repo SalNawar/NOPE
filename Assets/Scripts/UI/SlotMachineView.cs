@@ -153,7 +153,7 @@ public sealed class SlotMachineView : MonoBehaviour
         public Vector2 size, at;
     }
 
-    private PlateRest _pricePlate, _keyPlate, _creditsPlate;
+    private PlateRest _pricePlate, _keyPlate;
 
     /// <summary>The ink of the SPIN label on its grey disabled plate: near black (the pale ink gave under 3 to 1; the plate still reads disabled).</summary>
     private static readonly Color DisabledSpinInk = new Color(0.07f, 0.06f, 0.055f, 1f);
@@ -169,43 +169,6 @@ public sealed class SlotMachineView : MonoBehaviour
         if (_spinInk.a <= 0f)
             _spinInk = label.color; // the live ink, as built
         label.color = spinButton.interactable ? _spinInk : DisabledSpinInk;
-    }
-
-    /// <summary>How far the credits display may grow to its left and right (reference px): the coin slot and the SPIN plate stand 43 and 30 apart from it.</summary>
-    private const float CreditsGrowLeft = 41f, CreditsGrowRight = 28f;
-
-    private string _creditsFitted;
-    private float _creditsScale;
-
-    /// <summary>The smallest size (reference px) of the credits words: the readout role's floor in the type scale.</summary>
-    private const float CreditsFloor = 14f;
-
-    /// <summary>Holds the credits words at the display's smallest size with a margin of at least 6 px each side: the display (as built) grows, first to the left, to the width the words need (KitTypeScale.RoomFor), and goes back to the built size for short words.</summary>
-    private void FitCredits()
-    {
-        var lcd = creditsText.transform.parent as RectTransform;
-        if (lcd == null)
-            return;
-        if (_creditsPlate.rect == null)
-        {
-            _creditsPlate.rect = lcd;
-            _creditsPlate.size = lcd.sizeDelta;
-            _creditsPlate.at = lcd.anchoredPosition;
-        }
-        creditsText.fontSizeMin = Mathf.Max(creditsText.fontSizeMin, CreditsFloor);
-        bool auto = creditsText.enableAutoSizing;
-        float size = creditsText.fontSize;
-        creditsText.enableAutoSizing = false;
-        creditsText.fontSize = CreditsFloor;
-        float words = creditsText.GetPreferredValues(creditsText.text).x;
-        creditsText.enableAutoSizing = auto;
-        creditsText.fontSize = size;
-        _creditsFitted = creditsText.text;
-        _creditsScale = CanvasScale();
-        float width = KitTypeScale.RoomFor(words, 6f / Mathf.Max(0.1f, _creditsScale) + 1f, _creditsPlate.size.x, _creditsPlate.size.x + CreditsGrowLeft + CreditsGrowRight);
-        float left = Mathf.Min(width - _creditsPlate.size.x, CreditsGrowLeft);
-        lcd.sizeDelta = new Vector2(width, _creditsPlate.size.y);
-        lcd.anchoredPosition = _creditsPlate.at + new Vector2(-left, 0f);
     }
 
     /// <summary>Holds <paramref name="text"/> at the label floor with a margin: the plate (as built) grows to the width the words need at <see cref="LabelFloor"/> (a word at 85 percent of its box, at most <paramref name="maxWidth"/>), growing to the right (<paramref name="centred"/>: on both sides, for the key under SPIN), and goes back to the built size for short words.</summary>
@@ -463,8 +426,6 @@ public sealed class SlotMachineView : MonoBehaviour
 
     private void Update()
     {
-        if (creditsText != null && (creditsText.text != _creditsFitted || CanvasScale() != _creditsScale))
-            FitCredits(); // also once the canvas has its scale (the first fit may run before it)
         float dt = Time.unscaledDeltaTime;
         _since += dt;
         MotionKnobs motion = UiMotion.Knobs;
@@ -678,10 +639,7 @@ public sealed class SlotMachineView : MonoBehaviour
             return;
         _shown = money;
         if (creditsText != null)
-        {
             creditsText.text = UiText.Amount(money);
-            FitCredits();
-        }
         _showWallet?.Invoke(money);
     }
 

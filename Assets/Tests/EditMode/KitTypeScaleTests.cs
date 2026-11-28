@@ -62,14 +62,6 @@ public class KitTypeScaleTests
     }
 
     [Test]
-    public void RoomFor_GrowsForTheWords_WithinItsBounds()
-    {
-        Assert.AreEqual(196f, KitTypeScale.RoomFor(100f, 10f, 196f, 262f), "short words keep the built width");
-        Assert.AreEqual(250f, KitTypeScale.RoomFor(230f, 10f, 196f, 262f), "three digits and the long unit grow it");
-        Assert.AreEqual(262f, KitTypeScale.RoomFor(300f, 10f, 196f, 262f), "never past its bound");
-    }
-
-    [Test]
     public void IsLabel_OnlyTheReadingRolesWrap()
     {
         Assert.IsTrue(KitTypeScale.IsLabel(KitText.PlateLabel));
