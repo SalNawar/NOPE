@@ -12,14 +12,14 @@ using UnityEngine.UI;
 /// <summary>
 /// The rig ops of intercom_inform (night 2026-11-13, audit desk-interaction-02, D5: "when you catch a mistake you should
 /// inform the traveller"). The intercom is clicked with the virtual mouse (the scenario's click op on Intercom), each
-/// ring pill is pressed with it, and the ops read what the ring shows. A difference is logged by two real compare picks
-/// (day 1, case 2 of seed 12345: the face against the photo). RIG HELP, said in the report and used only where no real
-/// pair is known (day 12): <c>informLog</c> raises the workbench's Logged event with a proved deviation, the call the
+/// ring pill is pressed with it, and the ops read what the ring shows. The real compare picks of day 1 (case 2 of seed
+/// 12345: the face against the photo) log a difference that is not askable, so no tell entry comes. RIG HELP, said in the
+/// report, on day 1 and day 12: <c>informLog</c> raises the workbench's Logged event with a proved deviation, the call the
 /// compare's log makes.
 /// <list type="bullet">
 /// <item><c>informRead</c> (name, text "has" or "none"): the wheel is open; lists the ring's pills with their cap heights in
 /// the report and asserts the hub shows (has) or does not show (none) the tell entry; with has, the tell entry's cap height is at least n px (default 11).</item>
-/// <item><c>informOpen</c> (name, text = the categories expected, newest first, comma separated): presses the tell entry and asserts the options.</item>
+/// <item><c>informOpen</c> (name, text = the categories expected, newest first, comma separated): presses the tell entry and asserts the options, their cap heights and that every option's text lies inside its plate.</item>
 /// <item><c>informPick</c> (name): presses the first option and asserts the desk's lines and the traveller's answer came and the traveller still stands at the desk.</item>
 /// <item><c>informBack</c> (name): presses "&lt; Back" in the ring's centre, to the hub.</item>
 /// <item><c>informLog</c> (name, text = categories, comma separated, each "Category" or "Category=value"): logs one difference per category, in order.</item>
@@ -82,6 +82,22 @@ public static class IntercomInformOps
         return Vector2.Distance(a, b);
     }
 
+    /// <summary>An option pill's text set-up as drawn: the pill's and the label's rect, wrapping, overflow, size, auto-size and lines (reference px).</summary>
+    private static string State(Button b)
+    {
+        TMP_Text t = b.GetComponentInChildren<TMP_Text>(true);
+        Rect pill = ((RectTransform)b.transform).rect;
+        return t == null ? "no label" : $"pill {pill.width:0}x{pill.height:0}, label {t.rectTransform.rect.width:0}x{t.rectTransform.rect.height:0}, wrap {t.textWrappingMode}, overflow {t.overflowMode}, size {t.fontSize:0.#}, auto {t.enableAutoSizing}, lines {t.textInfo.lineCount}, whole {Whole(t)}";
+    }
+
+    /// <summary>True when the drawn text lies inside its label's rect (1 px slack): nothing spills past the plate or is cut.</summary>
+    private static bool Whole(TMP_Text t)
+    {
+        Bounds b = t.textBounds;
+        Rect r = t.rectTransform.rect;
+        return b.min.x >= r.xMin - 1f && b.max.x <= r.xMax + 1f && b.min.y >= r.yMin - 1f && b.max.y <= r.yMax + 1f;
+    }
+
     private static int Said(TravellerWheel wheel) => QaGame.Field(wheel, "_said") is System.Collections.ICollection c ? c.Count : 0;
 
     private static IEnumerator Read(QaRunner r, QaStep s)
@@ -96,7 +112,7 @@ public static class IntercomInformOps
         bool wantHas = string.Equals(s.text, "has", StringComparison.OrdinalIgnoreCase);
         float floor = s.n > 0 ? s.n : 11f;
         float least = pills.Where(p => p.label == tell).Select(p => p.cap).DefaultIfEmpty(0f).Min(); // the tell entry only: another authored pill (a long dialog label) may shrink below the floor, a finding of its own
-        Rep(r, $"== {name} at {Screen.width}x{Screen.height}: wheel {(open ? "open" : "SHUT")}; hub: {string.Join(" | ", pills.Select(p => $"'{p.label}' cap {p.cap:0.0} px"))}");
+        Rep(r, $"== {name} at {Screen.width}x{Screen.height}: wheel {(open ? "open" : "SHUT")}; hub: {string.Join(" | ", pills.Select(p => $"'{p.label}' cap {p.cap:0.0} px ({State(p.button)})"))}");
         r.Assert($"inform.{name}.open", Owner, open, open ? "the wheel is open" : "the intercom's click opened no wheel", "the scenario's click on Intercom came first");
         r.Assert($"inform.{name}.entry", Owner, has == wantHas, $"tell entry '{tell}' {(has ? "shown" : "not shown")} among {pills.Count} pills", wantHas ? "a difference is logged: the hub offers it" : "no difference logged: the hub does not offer it");
         if (wantHas)
@@ -121,6 +137,8 @@ public static class IntercomInformOps
             yield break;
         }
         yield return r.Input.Play(QaPaths.Click(at));
+        yield return null; // the frame after SetActions
+        Rep(r, $"== {name}: one frame after the tell entry: {string.Join(" | ", Pills(wheel).Select(p => State(p.button)))}");
         yield return Secs(0.9f);
         List<(Button button, string label, float cap)> options = Pills(wheel);
         string[] want = (s.text ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(c => UiText.Category((ClueCategory)Enum.Parse(typeof(ClueCategory), c.Trim()))).ToArray();
@@ -128,7 +146,9 @@ public static class IntercomInformOps
         for (int i = 0; order && i < want.Length; i++)
             order = options[i].label.StartsWith(want[i] + ":", StringComparison.Ordinal);
         float least = options.Count > 0 ? options.Min(p => p.cap) : 0f;
-        Rep(r, $"== {name} at {Screen.width}x{Screen.height}: after the tell entry: {string.Join(" | ", options.Select(p => $"'{p.label}' cap {p.cap:0.0} px"))}; wanted, newest first: {string.Join(", ", want)}");
+        Rep(r, $"== {name} at {Screen.width}x{Screen.height}: after the tell entry: {string.Join(" | ", options.Select(p => $"'{p.label}' cap {p.cap:0.0} px ({State(p.button)})"))}; wanted, newest first: {string.Join(", ", want)}");
+        bool whole = options.All(p => Whole(p.button.GetComponentInChildren<TMP_Text>(true)));
+        r.Assert($"inform.{name}.whole", Owner, options.Count > 0 && whole, whole ? "every option's text lies inside its plate" : "an option's text spills past its plate (cut)", "a long value wraps on its pill, never cut");
         r.Assert($"inform.{name}.options", Owner, order, $"{options.Count} options: {string.Join(" | ", options.Select(p => p.label))}", $"wanted {want.Length} (at most 3), newest first: {string.Join(", ", want)}");
         r.Assert($"inform.{name}.cap", Owner, options.Count > 0 && least >= 11f, $"least cap height {least:0.0} px (floor 11)", $"at {Screen.width}x{Screen.height}");
         r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"{name}_{Screen.width}x{Screen.height}.png"));

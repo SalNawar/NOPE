@@ -4,7 +4,8 @@ using UnityEngine.UI;
 /// <summary>
 /// Lays its active children out on an ellipse (RadialLayout.Point: item 0 at
 /// the top, then clockwise), each at <see cref="ItemSize"/>, centred on this
-/// rect's pivot (through UiAppear.PlaceAnchored, so a child flying in keeps its
+/// rect's pivot (a child with a larger LayoutElement min height, a wrapped
+/// long label's pill, is that tall: it grows in height only) (through UiAppear.PlaceAnchored, so a child flying in keeps its
 /// flight on top of its place). A child with LayoutElement.ignoreLayout (the
 /// traveller wheel's centre slot) is left alone. Reports no preferred size.
 /// </summary>
@@ -54,7 +55,7 @@ public sealed class RadialLayoutGroup : LayoutGroup
     /// <summary>Places the items (both axes at once).</summary>
     public override void SetLayoutVertical() => Place();
 
-    /// <summary>Puts child i of n at RadialLayout.Point(i, n) around the pivot, at the item size.</summary>
+    /// <summary>Puts child i of n at RadialLayout.Point(i, n) around the pivot, at the item size (taller when its min height is).</summary>
     private void Place()
     {
         int n = rectChildren.Count;
@@ -68,7 +69,7 @@ public sealed class RadialLayoutGroup : LayoutGroup
             child.anchorMin = middle;
             child.anchorMax = middle;
             child.pivot = middle;
-            child.sizeDelta = itemSize;
+            child.sizeDelta = new Vector2(itemSize.x, Mathf.Max(itemSize.y, LayoutUtility.GetMinHeight(child)));
             UiAppear.PlaceAnchored(child, new Vector2(x, y)); // a pill flying out from the centre keeps its flight (UiAppear's offset) on top of its place
         }
     }

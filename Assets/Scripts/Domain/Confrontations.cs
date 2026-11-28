@@ -111,7 +111,12 @@ public static class Confrontations
         finding != null && FindingRules.IsDifference(finding.Kind) ? finding.Deviation : null;
 
     /// <summary>The differences menu's entry id of a difference in <paramref name="category"/> ("confront:Currency"; one per category, as the Deviation Report holds).</summary>
-    public static string ChoiceId(ClueCategory category) => "confront:" + category;
+    public static string ChoiceId(ClueCategory category) => ChoicePrefix + category;
+
+    /// <summary>True for a differences menu entry's id (<see cref="ChoiceId"/>): its label carries a case value of any length.</summary>
+    public static bool IsChoiceId(string id) => id != null && id.StartsWith(ChoicePrefix, StringComparison.Ordinal);
+
+    private const string ChoicePrefix = "confront:";
 
     /// <summary>
     /// How the traveller answers the question about a difference in
