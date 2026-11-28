@@ -1012,6 +1012,9 @@ public static class StampRig
                     if (HitBoxes(aimed, atRelease, out float releaseDistance))
                         expected = atRelease.GetPoint(releaseDistance);
                     dieAtRelease = $"{V(die.position)} ({Mm(Vector3.ProjectOnPlane(die.position - expected, Up(tray)).magnitude)} beside the expected point)";
+                    dieAtRelease += "; paper-layer rays straight down: " + string.Join(" ", Physics.RaycastAll(new Ray(die.position + Up(tray) * 0.001f, -Up(tray)), 0.5f, paperMask, QueryTriggerInteraction.Collide).OrderBy(h => h.distance).Select(h => $"{h.collider.name}@{h.distance:0.0000}"));
+                    dieAtRelease += "; standing under the die: " + string.Join(" ", Physics.OverlapBox(die.position - Up(tray) * 0.04f, new Vector3(0.03f, 0.04f, 0.03f), Surface(tray) is Transform sr ? sr.rotation : Quaternion.identity, Physics.AllLayers, QueryTriggerInteraction.Ignore).Select(c => $"{c.name}/{c.transform.parent?.name}(top {c.bounds.max.y:0.0000})"));
+                    dieAtRelease += "; the aimed paper's colliders: " + string.Join(" ", aimed.GetComponentsInChildren<Collider>(true).Select(c => $"{c.name}[{c.bounds.min.x:0.000}..{c.bounds.max.x:0.000}, y {c.bounds.min.y:0.0000}..{c.bounds.max.y:0.0000}, z {c.bounds.min.z:0.000}..{c.bounds.max.z:0.000}, enabled {c.enabled}, trigger {c.isTrigger}]"));
                     if (folderEdge && Folder() is DeskRulebook rbNow)
                     {
                         var fr = Footprint(tray, rbNow);
