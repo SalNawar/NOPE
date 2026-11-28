@@ -91,7 +91,6 @@ public sealed class BoothCoordinator : MonoBehaviour
 
     private BoothPhase _phase = BoothPhase.NoTraveller;
     private int _day;
-    private bool _citationPending;
     private bool _wheelOpenedToday;
 
     /// <summary>Where the shift is (GameManager): the one input model reads it.</summary>
@@ -210,13 +209,11 @@ public sealed class BoothCoordinator : MonoBehaviour
         Apply();
     }
 
-    /// <summary>A citation slip waits for Acknowledge (or no longer does): it holds the screen on and makes the power buttons inert.</summary>
-    public void SetCitationPending(bool pending)
+    /// <summary>Prints the citation's slip on the desk (DeskController.PrintSlip); nothing without a desk.</summary>
+    public void PrintSlip(string title, string reason, string detail, string consequence)
     {
-        _citationPending = pending;
-        if (screen != null)
-            screen.SetHeld(pending);
-        Apply();
+        if (desk != null)
+            desk.PrintSlip(title, reason, detail, consequence);
     }
 
     private void HandleView(OfficeView _) => Apply();
@@ -242,7 +239,7 @@ public sealed class BoothCoordinator : MonoBehaviour
         screenOn: screen == null || screen.IsOn,
         phase: _phase,
         wheelOpen: wheel != null && wheel.IsOpen,
-        citationPending: _citationPending,
+        citationPending: false, // no slip holds the office now (D15); the rule stays pure and tested
         deskView: deskView != null && deskView.IsOn);
 
     /// <summary>Applies the rules. The wheel, the stamp bar, inspect mode and the reading view first: closing, stowing, leaving or returning changes the context the rest reads (their events re-apply too, harmlessly).</summary>

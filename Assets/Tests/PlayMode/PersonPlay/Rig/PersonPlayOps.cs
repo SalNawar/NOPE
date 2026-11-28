@@ -77,6 +77,7 @@ public static class PersonPlayOps
         QaRunner.RegisterOp("personVerdict", VerdictOp);
         QaRunner.RegisterOp("personGrabBeside", GrabBeside);
         QaRunner.RegisterOp("personCitation", CitationOp);
+        QaRunner.RegisterOp("personSlipDrag", SlipDragOp);
         QaRunner.RegisterOp("personPenalties", PenaltiesOp);
     }
 
@@ -668,64 +669,88 @@ public static class PersonPlayOps
 
     // ---------------- personCitation, personPenalties ----------------
 
-    /// <summary>The on-screen pixels of <paramref name="text"/>'s capitals: its font's cap line at its size, up its own rect, through the canvas's camera.</summary>
-    private static float UiCapPixels(TMP_Text text)
+    /// <summary>The on-screen pixels of <paramref name="text"/>'s capitals on a desk paper: its font's cap line at its size (a world-space em is TmpFormText.WorldEmPerFontSize per size unit), up its own page, through <paramref name="camera"/>.</summary>
+    private static float PaperCapPixels(TMP_Text text, Camera camera)
     {
         FaceInfo face = text.font.faceInfo;
-        Canvas canvas = text.canvas;
-        if (face.pointSize <= 0f || canvas == null)
+        if (face.pointSize <= 0f)
             return 0f;
-        Camera cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-        float capLocal = face.capLine / face.pointSize * text.fontSize;
+        float capLocal = face.capLine / face.pointSize * text.fontSize * TmpFormText.WorldEmPerFontSize;
         Transform t = text.transform;
-        Vector2 a = RectTransformUtility.WorldToScreenPoint(cam, t.position);
-        Vector2 b = RectTransformUtility.WorldToScreenPoint(cam, t.TransformPoint(new Vector3(0f, capLocal, 0f)));
-        return Vector2.Distance(a, b);
+        Vector3 a = camera.WorldToScreenPoint(t.position), b = camera.WorldToScreenPoint(t.TransformPoint(new Vector3(0f, capLocal, 0f)));
+        return a.z <= 0f || b.z <= 0f ? 0f : Vector2.Distance(a, b);
     }
 
+    /// <summary>The citation slip on the desk (DeskController.PrintSlip), or null.</summary>
+    private static DeskDocument Slip() => QaGame.Field(QaGame.Find<DeskController>(), "_slip") as DeskDocument;
+
     /// <summary>
-    /// The citation slip of the verdict just kept (stampHandBack text keepSlip) as the player meets it: it shows, it names the
-    /// mistake (the reason line is the one of the verdict's key and is on the screen), each of its lines has a cap height of at
-    /// least n px (default 11; the text finding makes a short line a FINDING and no red), and one wrong call costs one penalty. The slip is left up; the scenario presses its button.
+    /// The citation slip of the verdict just made as the player meets it (D15: a desk paper, no button): it lies on the desk, it names the
+    /// mistake (a printed line is the verdict's reason, of its key), its smallest printed line has a cap height of at least n px
+    /// (default 10; text finding: a FINDING line only), nothing holds the day (no pause source, the next traveller can be called), and one wrong call costs one penalty.
     /// </summary>
     private static IEnumerator CitationOp(QaRunner r, QaStep s)
     {
         string name = Name(s);
         string id = "person.citation." + name;
-        float floor = s.n > 0 ? s.n : 11f;
-        OfficeUIController office = QaGame.Find<OfficeUIController>();
-        GameObject panel = office != null ? QaGame.Field(office, "citationPanel") as GameObject : null;
-        yield return QaGame.Until(() => panel != null && panel.activeInHierarchy, 20f, "the citation slip");
-        yield return Secs(3f);
-        var lines = new (string label, TMP_Text text)[]
-        {
-            ("reason", QaGame.Field(office, "citationReasonText") as TMP_Text),
-            ("detail", QaGame.Field(office, "citationDetailText") as TMP_Text),
-            ("consequence", QaGame.Field(office, "citationConsequenceText") as TMP_Text),
-        };
-        bool shown = panel != null && panel.activeInHierarchy;
-        Rep(r, $"== citation {name} at {Screen.width}x{Screen.height}: slip {(shown ? "shown" : "NOT shown")}, panel {Px(shown ? QaGame.ScreenRect(panel) : null)}");
+        float floor = s.n > 0 ? s.n : 10f;
+        yield return QaGame.Until(() => Slip() != null && !Slip().IsSliding, 20f, "the citation slip on the desk");
+        yield return Secs(1.5f);
+        DeskDocument slip = Slip();
+        Camera cam = Camera.main;
+        bool shown = slip != null && slip.isActiveAndEnabled;
         float least = float.MaxValue;
-        foreach ((string label, TMP_Text text) in lines)
-        {
-            float cap = text != null ? UiCapPixels(text) : 0f;
-            if (text != null && !string.IsNullOrEmpty(text.text))
-                least = Mathf.Min(least, cap);
-            Rep(r, $"   {label}: '{(text != null ? text.text.Replace("\n", " / ") : "(none)")}' font size {(text != null ? text.fontSize : 0f):0.0}, cap height {cap:0.0} px, box {Px(text != null ? QaGame.ScreenRect(text.gameObject) : null)}");
-        }
-        string reason = lines[0].text != null ? lines[0].text.text : string.Empty;
+        string reason = string.Empty;
         string expected = _lastVerdict != null ? UiText.Format(_lastVerdict.MistakeKey, _lastVerdict.destinationLabel) : string.Empty;
-        bool named = reason.Length > 0 && reason == expected && !reason.Contains("{");
-        Rep(r, $"   mistake key {(_lastVerdict != null ? _lastVerdict.MistakeKey : "none")}: expected '{expected}'");
+        Rep(r, $"== citation {name} at {Screen.width}x{Screen.height}: slip {(shown ? "on the desk" : "NOT on the desk")}, zone {(shown ? slip.Zone.ToString() : "none")}, centre {(shown ? cam.WorldToScreenPoint(slip.transform.position).ToString("0") : "none")}");
+        foreach (TMP_Text text in slip.Sheet.GetComponentsInChildren<TMP_Text>(false))
+        {
+            if (string.IsNullOrWhiteSpace(text.text) || !(text.GetComponent<Renderer>() is Renderer rend) || !rend.enabled || !slip.PrintShows(text) || text.font == null)
+                continue;
+            float cap = PaperCapPixels(text, cam);
+            if (cap > 0f)
+                least = Mathf.Min(least, cap);
+            if (text.text.Trim() == expected)
+                reason = text.text.Trim();
+            Rep(r, $"   {text.name}: '{text.text.Replace("\n", " / ")}' cap height {cap:0.0} px");
+        }
+        bool noHold = !PauseState.Shared.Holds(PauseState.Citation);
+        Rep(r, $"   mistake key {(_lastVerdict != null ? _lastVerdict.MistakeKey : "none")}: expected '{expected}'; holds the day: {!noHold}");
         yield return Still(r, name);
-        r.Assert(id + ".shown", Owner, shown, shown ? "the slip is up" : "no slip", string.Empty);
-        r.Assert(id + ".names", Owner, named, $"reason '{reason}'", $"key {(_lastVerdict != null ? _lastVerdict.MistakeKey : "none")}");
-        // text finding: the cap height is a FINDING line only (a game fault never hides the rest of the run)
+        r.Assert(id + ".shown", Owner, shown, shown ? "the slip lies on the desk" : "no slip", string.Empty);
+        r.Assert(id + ".names", Owner, reason.Length > 0, $"reason '{reason}'", $"key {(_lastVerdict != null ? _lastVerdict.MistakeKey : "none")}");
+        r.Assert(id + ".noInput", Owner, noHold, "no pause source holds the day: 0 required inputs", string.Empty);
         if (!string.Equals(s.text, "finding", StringComparison.OrdinalIgnoreCase))
             r.Assert(id + ".cap", Owner, least >= floor && least < float.MaxValue, $"least cap height {least:0.0} px (floor {floor:0})", $"at {Screen.width}x{Screen.height}");
         if (least < floor)
             Find(r, "S2", $"the citation slip's smallest line has a cap height of {least:0.0} px", $"floor {floor:0} px at {Screen.width}x{Screen.height}; still {name}");
         yield return PenaltiesOp(r, new QaStep { n = 1, name = name });
+    }
+
+    /// <summary>
+    /// The slip is moved like a paper (a real drag, hold and let go: D67): picked at its centre, dragged n px to the left (default 160)
+    /// and let go; it must rest within 8 px of where it was let go (its pick offset kept), with no move after the release.
+    /// </summary>
+    private static IEnumerator SlipDragOp(QaRunner r, QaStep s)
+    {
+        string name = Name(s);
+        DeskDocument slip = Slip();
+        Camera cam = Camera.main;
+        if (slip == null)
+            throw new InvalidOperationException("personSlipDrag: no slip on the desk.");
+        Vector2 from = cam.WorldToScreenPoint(slip.transform.position);
+        Vector2 to = from + new Vector2(-(s.n > 0 ? s.n : 160f), 0f);
+        QaPath path = QaPaths.Drag(QaPathKind.Plain, from, to, new Vector2(Screen.width, Screen.height));
+        yield return r.Input.Play(path);
+        yield return Secs(1.2f);
+        Vector2 at = cam.WorldToScreenPoint(slip.transform.position);
+        yield return Secs(1f);
+        Vector2 later = cam.WorldToScreenPoint(slip.transform.position);
+        float off = Vector2.Distance(at, to), moved = Vector2.Distance(at, later);
+        Rep(r, $"== slip drag {name}: from {from:0} let go at {to:0}, rests at {at:0} ({off:0.0} px off), moved {moved:0.0} px after settling");
+        r.Assert("person.slipDrag." + name + ".rest", Owner, off <= 8f, $"rests {off:0.0} px from where it was let go", "limit 8 px");
+        r.Assert("person.slipDrag." + name + ".still", Owner, moved <= 8f, $"moved {moved:0.0} px after the release settled", "limit 8 px");
+        yield return Still(r, name);
     }
 
     /// <summary>One wrong call counts one penalty: the day's citation count, the ledger's slips and its wrong verdicts all equal n, and (n 1) the stability moved once, by the verdict's delta.</summary>

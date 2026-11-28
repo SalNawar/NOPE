@@ -97,13 +97,10 @@ public sealed partial class GameManager
     }
 
     /// <summary>
-    /// Shows the verdict slip if a UI is wired (holding the shift clock while a
-    /// citation slip is up: PauseState's Citation source, so no other pause's
-    /// release restarts it; and holding the PC screen on so the slip can never
-    /// sit on a dark screen), then runs the continuation (Saleh 2026-10-07,
-    /// after the 1007b demo: "I like the violation slip better": the slip is
-    /// back and the Citation paper on the desk is gone). Until then the
-    /// verdict counts as showing: closing finishes this slot first (BUG-28b).
+    /// Shows the verdict ribbon if a UI is wired and prints the citation's slip
+    /// on the desk (Saleh 2026-10-07: "I like the violation slip better";
+    /// 2026-10-20: "no extra confirm steps": the slip is a paper, it holds
+    /// nothing), then runs the continuation at once.
     /// </summary>
     private void ShowVerdictThen(CaseVerdict verdict, System.Action onContinue)
     {
@@ -113,25 +110,14 @@ public sealed partial class GameManager
             return;
         }
 
-        // A citation slip holds the day, the shift clock and the screen until acknowledged.
+        // A citation prints a slip on the desk and holds nothing (D15: no extra confirm step): the shift clock runs, the PC stays as it is and the next traveller is called at once.
         bool citation = verdict != null && verdict.citationIssued;
-        if (citation)
-            PauseState.Shared.Request(PauseState.Citation, PauseScope.Clock);
         if (citation && booth != null)
-            booth.SetCitationPending(true);
-        _verdictShowing = true;
-
-        officeUI.ShowVerdict(verdict, () =>
-        {
-            _verdictShowing = false;
-            if (citation && booth != null)
-                booth.SetCitationPending(false);
-            if (citation)
-                PauseState.Shared.Release(PauseState.Citation);
-            if (citation)
-                CitationAcknowledged?.Invoke(verdict);
-            onContinue?.Invoke();
-        });
+            booth.PrintSlip(UiText.Get("citation.title"), verdict.citationReason, verdict.citationDetail, verdict.citationConsequence);
+        officeUI.ShowVerdict(verdict);
+        if (citation)
+            CitationAcknowledged?.Invoke(verdict);
+        onContinue?.Invoke();
     }
 
     /// <summary>

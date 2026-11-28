@@ -62,7 +62,7 @@ using UnityEngine;
 /// placeholder scanner shows its tray and lamp for the owned upgrades (SC6). At
 /// the decision every paper goes back to the traveller (DeskEvents.CaseEnded).
 /// </summary>
-public sealed class DeskController : MonoBehaviour
+public sealed partial class DeskController : MonoBehaviour
 {
     /// <summary>The desk the papers lie on.</summary>
     [SerializeField] private DeskSurface surface;
@@ -196,7 +196,7 @@ public sealed class DeskController : MonoBehaviour
         surface != null && scanner != null && paperTemplate != null && paperRoot != null && handOverPoint != null && config != null;
 
     /// <summary>True while a document is being dragged (a right-click or Esc cancels the drag first: ControlRules).</summary>
-    public bool IsDragging => _dragged >= 0;
+    public bool IsDragging => _dragged >= 0 || _slipHeld;
 
     /// <summary>Raised when a scan finishes, with the paper's index and its pass (ScanPass: the analysis pass for a first scan by hand with the Analysis Scanner): its scanned copy reaches the PC (the Investigation app's Documents tab), which marks the papers after an analysis.</summary>
     public event Action<int, ScanPass> ScanFinished;
@@ -274,6 +274,8 @@ public sealed class DeskController : MonoBehaviour
     private void ResetStack()
     {
         _stack.Clear();
+        if (_slip != null)
+            _stack.Add(SlipId); // the slip stays on the desk through a case's end and the next case's start
         _stack.Add(RulebookId);
         _ranks.Clear();
     }
@@ -584,6 +586,7 @@ public sealed class DeskController : MonoBehaviour
         }
         if (rulebook != null && rulebook.isActiveAndEnabled && !_rulebookDragged && !rulebook.Pocketed && rulebook.TryBoxCorners(_restingFolder))
             into.Add(FrameRect(frame, _restingFolder, 8));
+        SlipResting(into);
     }
 
     /// <summary>Resting's buffers (a paper's four corners, the folder's eight).</summary>
@@ -829,6 +832,7 @@ public sealed class DeskController : MonoBehaviour
     public void BeginCase(IReadOnlyList<CaseDocument> docs, IReadOnlyList<DocumentForm> forms, TravellerLook look, CharacterArt art)
     {
         Sounds.Play(SoundCues.CallNext);
+        _caseNo++;
         _documents = docs ?? Array.Empty<CaseDocument>();
         _forms = forms ?? Array.Empty<DocumentForm>();
         _look = look;
@@ -989,6 +993,7 @@ public sealed class DeskController : MonoBehaviour
         _papers.Clear();
         ResetStack();
         _dragged = -1;
+        SlipLeavesWithPapers();
         ShowCounter();
         RefreshHint();
         DeskEvents.RaiseCaseEnded();
@@ -1001,6 +1006,8 @@ public sealed class DeskController : MonoBehaviour
         foreach (DeskDocument paper in _papers)
             if (paper != null)
                 ApplyLive(paper);
+        if (_slip != null)
+            ApplyLive(_slip);
     }
 
     /// <summary>Inspect mode on or off (BoothCoordinator, from DeskInspect): every value on the papers tints as comparable and a left-click picks one; off, a click never compares.</summary>
@@ -1017,6 +1024,11 @@ public sealed class DeskController : MonoBehaviour
     /// <summary>A right-click or Esc mid-drag (ControlRules.BackOut, when the hold registry holds nothing else): the drag is cancelled and the paper slides back to where it was picked up; false when nothing is dragged.</summary>
     public bool CancelDrag()
     {
+        if (_slipHeld && _slip != null)
+        {
+            _slip.Drag.Cancel();
+            return true;
+        }
         if (_dragged < 0 || _dragged >= _papers.Count || _papers[_dragged] == null)
             return false;
         _papers[_dragged].Drag.Cancel();
@@ -1815,7 +1827,7 @@ public sealed class DeskController : MonoBehaviour
     /// <summary>A paper on the desk takes input while the papers are allowed, DeskPapers lets it be dragged, it is not sliding and it is in no machine, and is in the raycast while the papers are allowed.</summary>
     private void ApplyLive(DeskDocument paper)
     {
-        bool live = _live && !paper.IsSliding && _state != null && _state.CanDrag(paper.Index) && !_docks.IsDocked(paper.Index);
+        bool live = _live && !paper.IsSliding && (paper == _slip || (_state != null && _state.CanDrag(paper.Index) && !_docks.IsDocked(paper.Index)));
         paper.SetLive(live, live, _live);
     }
 
@@ -1863,6 +1875,7 @@ public sealed class DeskController : MonoBehaviour
                 DeskEvents.RaiseStackChanged(paper, rank);
             }
         }
+        ApplySlipLift(lifts, top, settling);
         if (rulebook != null)
         {
             // Its drag's lift goes on at the pick-up and off at the drop eased (DeskLiftEase: FOLD-01 round 2, F2), a reorder at once.
@@ -1880,6 +1893,8 @@ public sealed class DeskController : MonoBehaviour
     {
         if (id == RulebookId)
             return rulebook != null ? rulebook.Thickness : 0f;
+        if (id == SlipId)
+            return _slip != null ? _slip.Thickness : config.paperThickness;
         return id >= 0 && id < _papers.Count && _papers[id] != null ? _papers[id].Thickness : config.paperThickness;
     }
 

@@ -92,9 +92,6 @@ public sealed partial class GameManager : MonoBehaviour
     /// <summary>True from presenting a traveller until the player's decision (closing-time rule).</summary>
     private bool _travellerAtDesk;
 
-    /// <summary>True while a decided traveller's verdict (the ribbon, a citation slip) shows and their slot is not yet resolved: closing finishes the slot first (ShiftEnd.OnClosing; BUG-28b).</summary>
-    private bool _verdictShowing;
-
     /// <summary>True once today's closing was handled (closing time, End Shift, CloseNow, or the day's end): it is handled once.</summary>
     private bool _closingHandled;
 
@@ -134,7 +131,7 @@ public sealed partial class GameManager : MonoBehaviour
     /// <summary>True once the Departure Board is introduced (the desk-first ramp: the second destination, day 3; Feature.Board): before it, the board prints nothing and the rulebook alone names the open destination.</summary>
     public bool BoardIntroduced => contentLibrary != null && _worldState != null && contentLibrary.Introductions.Has(_worldState.day, Feature.Board);
 
-    /// <summary>Raised when the player acknowledges a citation slip (Mail's citation notice arrives then, redesign phase 25; the Helix River's red pulse runs then).</summary>
+    /// <summary>Raised when a citation's slip prints on the desk (Mail's citation notice arrives then, redesign phase 25; the Helix River's red pulse runs then; the name is from the days of the ACKNOWLEDGE button).</summary>
     public event System.Action<CaseVerdict> CitationAcknowledged;
 
     /// <summary>Raised once a traveller is decided and scored (the game feel reacts: FeelDirector): the case, the verdict, whether they were accepted and the stability before the decision (after is the world's).</summary>
@@ -378,8 +375,6 @@ public sealed partial class GameManager : MonoBehaviour
         if (Current == this)
             Current = null;
         SceneTransit.Asked -= LeaveCurrent;
-        // A citation slip still up as the office goes (a cheat's jump, quitting to the title) holds no clock in the next scene.
-        PauseState.Shared.Release(PauseState.Citation);
         if (shiftClock != null)
             shiftClock.Closed -= HandleShiftClosed;
         if (investigationUI != null)
@@ -638,8 +633,8 @@ public sealed partial class GameManager : MonoBehaviour
             return;
         }
         _closingHandled = true;
-        ClosingAction action = ShiftEnd.OnClosing(_travellerAtDesk, _verdictShowing);
-        Debug.Log($"[GameManager] Closing time (travellerAtDesk={_travellerAtDesk}, verdictShowing={_verdictShowing}, waiting={_desk.IsWaiting}) -> {action}.");
+        ClosingAction action = ShiftEnd.OnClosing(_travellerAtDesk, false); // a verdict holds nothing now: its slip is a desk paper
+        Debug.Log($"[GameManager] Closing time (travellerAtDesk={_travellerAtDesk}, waiting={_desk.IsWaiting}) -> {action}.");
         CloseDesk();
 
         if (action == ClosingAction.FinishCurrent)
