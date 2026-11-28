@@ -1808,7 +1808,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.debtReliefDepartures
-    text: 'Schuldenerlass-Abreisen: {0}   ({1:N0} {2} Schulden in Arbeit umgesetzt)'
+    text: "Schuldenerlass-Abreisen: {0}\n({1:N0} {2} Schulden in Arbeit umgesetzt)"
     gloss: 0
     tier: 0
   - key: results.timeline

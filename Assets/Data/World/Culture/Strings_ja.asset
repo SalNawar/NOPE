@@ -1790,7 +1790,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.debtReliefDepartures
-    text: "\u50B5\u52D9\u6551\u6E08\u306E\u51FA\u767A: {0}   (\u8CA0\u50B5{1:N0}
+    text: "\u50B5\u52D9\u6551\u6E08\u306E\u51FA\u767A: {0}\n(\u8CA0\u50B5{1:N0}
       {2}\u3092\u52B4\u50CD\u3078)"
     gloss: 0
     tier: 0

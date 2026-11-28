@@ -29378,7 +29378,7 @@
       },
       {
         "key": "results.debtReliefDepartures",
-        "text": "Debt Relief departures: {0}   ({1:N0} {2} of debt put to work)",
+        "text": "Debt Relief departures: {0}\n({1:N0} {2} of debt put to work)",
         "gloss": "None",
         "tier": "Flavour"
       },

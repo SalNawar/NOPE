@@ -274,6 +274,41 @@ public sealed class EveningEditionView : MonoBehaviour
         TMP_Text text = Line(plate.transform, "Label", label, font, 26f, 16f, FontStyles.Bold, TextAlignmentOptions.Center, 64f);
         text.color = Paper;
         Stretch(text.rectTransform);
+        KitPlate(plate, button, text);
+    }
+
+    /// <summary>Gives the button the kit's oxblood plate like every other screen's (ui-text-22 row 8); the ink plate stays when the title scene holds no kit. The kit is found as CultureThemeService finds it: every scene's UI controller holds it.</summary>
+    private static void KitPlate(Image plate, Button button, TMP_Text text)
+    {
+        UiKitSO kit = null;
+        foreach (UiKitSO found in Resources.FindObjectsOfTypeAll<UiKitSO>())
+            if (found != null && (found.Get("plate_ox", KitState.Rest) ?? found.Get("plate_ox")) != null)
+            {
+                kit = found;
+                break;
+            }
+        if (kit == null)
+            return;
+        Sprite rest = kit.Get("plate_ox", KitState.Rest) ?? kit.Get("plate_ox");
+        var go = new GameObject(UiKitSO.FaceName, typeof(RectTransform), typeof(Image));
+        go.transform.SetParent(plate.transform, false);
+        go.transform.SetAsFirstSibling();
+        var rect = (RectTransform)go.transform;
+        float pad = kit.spritePad / kit.overlayScale; // the sprite's shadow room lies outside the plate's rect
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = new Vector2(-pad, -pad);
+        rect.offsetMax = new Vector2(pad, pad);
+        var face = go.GetComponent<Image>();
+        face.sprite = rest;
+        face.type = rest.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+        face.pixelsPerUnitMultiplier = kit.overlayScale;
+        face.raycastTarget = false;
+        plate.color = Color.clear;
+        button.targetGraphic = face;
+        button.transition = Selectable.Transition.SpriteSwap;
+        kit.Show(face, "plate_ox", button);
+        text.color = kit.inkOn("plate_ox_rest");
     }
 
     /// <summary>Fixes <paramref name="go"/>'s row height (and width, when above 0) in its layout.</summary>

@@ -1783,7 +1783,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.debtReliefDepartures
-    text: "\u503A\u52A1\u51CF\u514D\u51FA\u53D1\uFF1A{0}   \uFF08{1:N0} {2}\u503A\u52A1\u8F6C\u4E3A\u52B3\u52A8\uFF09"
+    text: "\u503A\u52A1\u51CF\u514D\u51FA\u53D1\uFF1A{0}\n\uFF08{1:N0} {2}\u503A\u52A1\u8F6C\u4E3A\u52B3\u52A8\uFF09"
     gloss: 0
     tier: 0
   - key: results.timeline
