@@ -18,7 +18,7 @@ public class PaperSolidTests
     public void ASheet_ACard_AndAPassportsHalves_AreClosed_AndAsThickAsTheirKnob()
     {
         // DeskConfigSO's defaults (paperThickness, cardThickness, bookletThickness)
-        float sheet = 0.0012f, card = 0.002f, booklet = 0.008f;
+        float sheet = 0.002f, card = 0.003f, booklet = 0.012f;
         SolidMesh paper = Slab(PaperSolid.Outline(-0.1f, -0.15f, 0.1f, 0.15f, 0f, 0f), sheet);
         SolidMesh rounded = Slab(PaperSolid.Outline(-0.043f, -0.027f, 0.043f, 0.027f, 0.003f, 0.003f), card);
         (SolidMesh back, SolidMesh front) = PaperSolid.Booklet(0.125f, 0.176f, 0f, booklet / 2f, 0.003f, White, White, White, White);

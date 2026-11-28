@@ -255,38 +255,36 @@
       "name": "r_on_folder"
     },
     {
-      "op": "recStart",
-      "name": "r_lift",
-      "w": 1920
-    },
-    {
-      "op": "move",
-      "x": 0.5,
-      "y": 0.3,
-      "n": 10
-    },
-    {
       "op": "key",
       "key": "Space"
     },
     {
       "op": "wait",
-      "f": 1.5
+      "f": 0.5
+    },
+    {
+      "op": "recStart",
+      "name": "r_lift",
+      "w": 1920
+    },
+    {
+      "op": "readLift",
+      "name": "solid"
     },
     {
       "op": "still",
       "name": "r_lifted"
     },
     {
+      "op": "recStop"
+    },
+    {
       "op": "key",
       "key": "Space"
     },
     {
       "op": "wait",
-      "f": 1.5
-    },
-    {
-      "op": "recStop"
+      "f": 1
     },
     {
       "op": "recStart",
@@ -324,17 +322,25 @@
       "name": "o_angle"
     },
     {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
       "op": "recStart",
-      "name": "o_passport_shut",
+      "name": "r_passport_shut",
       "w": 1920
     },
     {
       "op": "drag",
-      "name": "o_passport_to_counter",
+      "name": "r_passport_to_counter",
       "path": "Plain",
       "target": "chip:passport",
       "x2": 0.5,
-      "y2": 0.8
+      "y2": 0.93
     },
     {
       "op": "wait",
@@ -342,6 +348,18 @@
     },
     {
       "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "r_passport_shut"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
     },
     {
       "op": "still",
@@ -371,6 +389,73 @@
     {
       "op": "still",
       "name": "r_rest_1280"
+    },
+    {
+      "op": "recStart",
+      "name": "r54_sheet_fast_flick",
+      "w": 1280
+    },
+    {
+      "op": "drag",
+      "name": "r54_sheet_fast",
+      "target": "chip:nochip",
+      "path": "Fast",
+      "x2": 0.6,
+      "y2": 0.35
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "drag",
+      "name": "r54_card_on_sheet",
+      "target": "chip:card",
+      "path": "Flick",
+      "target2": "chip:nochip"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "r54_rest"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "recStart",
+      "name": "o54_sheet_fast",
+      "w": 1280
+    },
+    {
+      "op": "drag",
+      "name": "o54_sheet_fast",
+      "target": "chip:nochip",
+      "path": "Fast",
+      "x2": 0.45,
+      "y2": 0.2
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "o54_rest"
     },
     {
       "op": "res",

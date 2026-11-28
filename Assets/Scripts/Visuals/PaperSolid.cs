@@ -172,7 +172,8 @@ public static class PaperSolid
     /// at the top). Turned 180 degrees about x it lies open over the visa
     /// page. Texture points: each part's pages on the spread's (0 to 1 over
     /// the spread, v up the page); the Front's cover (its Under group) on its
-    /// own (0 to 1 over the shut cover, v up toward the spine). The page
+    /// own (0 to 1 over the shut cover, v up toward the spine; white: the
+    /// cover's texture carries its colour). The page
     /// edges take <paramref name="pages"/> and <paramref name="line"/> in
     /// bands, the boards and the spine <paramref name="board"/>; the printed
     /// pages darken toward the gutter (<paramref name="gutter"/>: their tint
@@ -205,7 +206,7 @@ public static class PaperSolid
         // the front: built open over the visa page (frame: hinge axis at y 0, z 0), then turned to its shut pose (y, z) -> (-y, -z)
         SolidMesh open = Slab(Outline(-hw, 0f, hw, visa, 0f, radius), half,
                               (x, y) => Spread(x, y + spine), (x, y) => Page(y, 0f),
-                              (x, y) => (x / width + 0.5f, 1f - y / Math.Max(1e-6f, visa)), board, cuts,
+                              (x, y) => (x / width + 0.5f, 1f - y / Math.Max(1e-6f, visa)), new Rgba(1f, 1f, 1f, 0f), cuts,
                               (x, y, z) => Math.Abs(y) < 1e-6f ? board : Edge(z, true));
         var front = new SolidMesh();
         for (int i = 0; i < open.Vertices.Count; i++)
