@@ -1029,7 +1029,7 @@ public sealed class HomeUIController : MonoBehaviour
 
         if (sleepBodyText != null)
             sleepBodyText.text = UiText.Get("home.sleep.body")
-                                 + (string.IsNullOrEmpty(radioLine) ? string.Empty : $"\n\nOn the radio: \"{radioLine}\"");
+                                 + (string.IsNullOrEmpty(radioLine) ? string.Empty : "\n\n" + UiText.Format("home.sleep.radio", radioLine));
 
         sleepPanel.SetActive(true);
         _bed.gameObject.SetActive(true);

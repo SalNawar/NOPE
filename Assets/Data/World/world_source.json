@@ -31728,6 +31728,12 @@
         "tier": "Flavour"
       },
       {
+        "key": "home.sleep.radio",
+        "text": "On the radio: \"{0}\"",
+        "gloss": "None",
+        "tier": "Full"
+      },
+      {
         "key": "adopt.title",
         "text": "Adopt a companion",
         "gloss": "None",

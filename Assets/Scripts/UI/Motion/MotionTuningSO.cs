@@ -27,4 +27,7 @@ public sealed class MotionTuningSO : ScriptableObject
 
     /// <summary>The booth shutter's roll, up as the shift opens and down after the last payoff (real seconds; the bible's G3 and G4: 1.2 s, ShutterRoll).</summary>
     [Min(0f)] public float shutterSeconds = ShutterRoll.DefaultSeconds;
+
+    /// <summary>How long a compare result (the desk line and the readout strip) stays before it fades out by itself (real seconds; it fades over transitSeconds; any other action takes it away at once).</summary>
+    [Min(0f)] public float resultHoldSeconds = ResultFade.DefaultHold;
 }

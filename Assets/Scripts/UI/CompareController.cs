@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Visual-only click-to-compare (Papers, Please style). Pick one value, then
@@ -55,6 +56,13 @@ public sealed class CompareController : MonoBehaviour
 
     /// <summary>True while the strip keeps the last pair's line or note after the workbench let the pair go (Release): until the next pick or Clear.</summary>
     private bool _stripKept;
+
+    /// <summary>When the kept line showed (UiMotion.Now) and in which frame: it fades out ResultFade's hold later, and a press in a later frame takes it away at once.</summary>
+    private float _keptAt;
+    private int _keptFrame;
+
+    /// <summary>The strip's opacity group (made when the first line fades).</summary>
+    private CanvasGroup _stripGroup;
 
     /// <summary>
     /// Raised when the second side is picked, with both sides' typed evidence.
@@ -167,8 +175,48 @@ public sealed class CompareController : MonoBehaviour
     public void ShowResult(string line, FindingLook look)
     {
         WriteNote(line, look == FindingLook.Match ? matchColor : look == FindingLook.Differ ? mismatchColor : neutralColor);
-        _stripKept = true;
+        Keep();
         ShowStrip();
+    }
+
+    /// <summary>Marks the strip's line as kept (a result): it leaves by itself after ResultFade's hold (Update).</summary>
+    private void Keep()
+    {
+        _stripKept = true;
+        _keptAt = UiMotion.Now;
+        _keptFrame = Time.frameCount;
+        SetStripAlpha(1f);
+    }
+
+    /// <summary>
+    /// Fades a kept line out 1.5 s after it showed (MotionTuningSO.resultHoldSeconds; Saleh 2026-10-06,
+    /// "remove the inspect mode dash line after the result shows"), and takes it away at once when the
+    /// player presses anywhere in a later frame (any other action). The logged difference stays in the Deviation Report.
+    /// </summary>
+    private void Update()
+    {
+        if (!_stripKept || _pair.HasA)
+            return;
+        MotionTuningSO tuning = UiMotion.Tuning;
+        float hold = tuning != null ? tuning.resultHoldSeconds : ResultFade.DefaultHold;
+        float fade = UiMotion.Amount.Still ? 0f : (tuning != null ? tuning.transitSeconds : ResultFade.DefaultFade);
+        bool pressed = Time.frameCount > _keptFrame && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        float alpha = pressed ? 0f : ResultFade.Alpha(UiMotion.Now - _keptAt, hold, fade);
+        SetStripAlpha(alpha);
+        if (alpha > 0f)
+            return;
+        _stripKept = _stripNote = false;
+        Draw();
+    }
+
+    /// <summary>Sets the strip's opacity (a CanvasGroup on the bar, made on first use).</summary>
+    private void SetStripAlpha(float alpha)
+    {
+        if (officeBar == null || (alpha >= 1f && _stripGroup == null))
+            return;
+        if (_stripGroup == null && (_stripGroup = officeBar.GetComponent<CanvasGroup>()) == null)
+            _stripGroup = officeBar.AddComponent<CanvasGroup>();
+        _stripGroup.alpha = alpha;
     }
 
     /// <summary>Clears the picks, their highlights and the bars.</summary>
@@ -190,13 +238,18 @@ public sealed class CompareController : MonoBehaviour
     /// </summary>
     public void Release()
     {
-        _stripKept = _pair.IsPaired || _stripNote;
+        bool keep = _pair.IsPaired || _stripNote;
         _pair.Clear();
         ClearHighlights();
-        if (!_stripKept)
+        if (!keep)
+        {
             Draw();
+        }
         else
+        {
+            Keep();
             ShowStrip();
+        }
         PicksChanged?.Invoke();
     }
 
@@ -215,6 +268,7 @@ public sealed class CompareController : MonoBehaviour
         bool active = _pair.HasA;
         _stripNote = false;
         _stripKept = false;
+        SetStripAlpha(1f);
         ShowStrip();
 
         if (_pair.IsPaired && !_pair.Understood)

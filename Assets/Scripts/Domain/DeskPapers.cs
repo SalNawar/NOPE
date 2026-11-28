@@ -614,6 +614,9 @@ public static class DeskViewRules
     /// <summary>True when the daters act (a pick-up, a drag, a stroke): the desk takes papers and the desk machines are live, which is the desk view only (Saleh 2026-10-28: "flashlight and other machiences should only be usable on overhead camera"; the stamps are desk machines). TAB and the grey tab stay on <paramref name="stampsLive"/> alone: they bring the view.</summary>
     public static bool DatersAct(bool stampsLive, bool toolsLive) => stampsLive && toolsLive;
 
+    /// <summary>True when a press on a dater that does not act asks for the rack framing: the daters are live but not acting (the office view). A press on a dater that acts (a mid-stroke dater in the desk view) must not pan the mat to the rack.</summary>
+    public static bool DeadPressAsksRack(bool stampsLive, bool daterActs) => stampsLive && !daterActs;
+
     /// <summary>The click-lift after a left-click on a paper (D82): a paper that lies lifted goes back; a paper at rest lifts when papers may open and the click picked no value. True: lifted after the click.</summary>
     public static bool LiftedAfterClick(bool lifted, bool papersOpen, bool pickedValue) => papersOpen && !pickedValue && !lifted;
 }

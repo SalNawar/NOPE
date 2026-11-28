@@ -282,6 +282,27 @@ public class DeskViewPoseTests
     }
 
     [Test]
+    public void DeadPressAsksRack_NeverFromADaterThatActs()
+    {
+        Assert.IsTrue(DeskViewRules.DeadPressAsksRack(true, false), "the office view: a press on a dater takes the rack framing");
+        Assert.IsFalse(DeskViewRules.DeadPressAsksRack(true, true), "the desk view: a press on a mid-stroke dater does not pan the mat");
+        Assert.IsFalse(DeskViewRules.DeadPressAsksRack(false, false), "no case at the desk");
+    }
+
+    [Test]
+    public void ResultFade_HoldsThenEasesOutAndEnds()
+    {
+        Assert.AreEqual(1f, ResultFade.Alpha(0f, 1.5f, 0.2f), 1e-6f);
+        Assert.AreEqual(1f, ResultFade.Alpha(1.5f, 1.5f, 0.2f), 1e-6f, "the hold is the full 1.5 s");
+        Assert.AreEqual(0.5f, ResultFade.Alpha(1.6f, 1.5f, 0.2f), 1e-5f, "smoothstep: half way at half the fade");
+        float early = ResultFade.Alpha(1.55f, 1.5f, 0.2f);
+        Assert.Less(early, 1f);
+        Assert.Greater(early, 0.8f, "eased: it starts slowly");
+        Assert.AreEqual(0f, ResultFade.Alpha(1.7f, 1.5f, 0.2f), 1e-6f);
+        Assert.AreEqual(0f, ResultFade.Alpha(1.5001f, 1.5f, 0f), "no fade length: gone after the hold");
+    }
+
+    [Test]
     public void DatersAct_OnlyWhenLiveAndTheMachinesAreLive()
     {
         Assert.IsTrue(DeskViewRules.DatersAct(true, true), "the desk view with a paper on the desk");
