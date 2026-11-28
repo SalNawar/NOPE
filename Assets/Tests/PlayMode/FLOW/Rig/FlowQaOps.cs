@@ -339,6 +339,7 @@ public static class FlowQaOps
         public bool Screen;
         public Rect Rect;
         public string Words;
+        public float Cap;
         public readonly List<string> Flags = new List<string>();
     }
 
@@ -388,7 +389,7 @@ public static class FlowQaOps
             w.WriteLine("canvas\tsort\tx\ty\tw\th\tflags\tpath\ttext");
             foreach (Shown s in shown.OrderByDescending(s => s.Rect.yMax).ThenBy(s => s.Rect.xMin))
                 w.WriteLine(string.Join("\t", s.Screen ? "screen" : "world", s.Root != null ? s.Root.sortingOrder.ToString() : "-", s.Rect.x.ToString("0"), s.Rect.y.ToString("0"),
-                    s.Rect.width.ToString("0"), s.Rect.height.ToString("0"), string.Join("; ", s.Flags), PathOf(s.Text), s.Words.Replace("\t", " ").Replace("\r", string.Empty).Replace("\n", " / ")));
+                    s.Rect.width.ToString("0"), s.Rect.height.ToString("0"), s.Cap.ToString("0.0"), s.Text.fontSize.ToString("0.#"), string.Join("; ", s.Flags), PathOf(s.Text), s.Words.Replace("\t", " ").Replace("\r", string.Empty).Replace("\n", " / ")));
         }
 
         bool assert = step.n == 1;
@@ -441,15 +442,12 @@ public static class FlowQaOps
             if (box != null && t.overflowMode == TextOverflowModes.Overflow && Spill(rect.Value, box.Value) > 4f * screen.height / 1080f)
                 s.Flags.Add($"past its box by {Spill(rect.Value, box.Value):0} px");
         }
-        if (onScreen && minCap > 0f)
-        {
-            // The capital height in screen px: the font size in local units, times the px of a local unit, times the font's cap line over its point size.
-            float pxPerUnit = rect.Value.height / Mathf.Max(0.01f, t.textBounds.size.y);
-            UnityEngine.TextCore.FaceInfo face = t.font != null ? t.font.faceInfo : default;
-            float cap = t.fontSize * pxPerUnit * (face.capLine > 0f && face.pointSize > 0f ? face.capLine / face.pointSize : 0.7f);
-            if (cap < minCap * screen.height / 1080f)
-                s.Flags.Add($"small: cap {cap:0.0} px, under {minCap:0.#} px at 1080 high");
-        }
+        // The capital height in screen px: the font size in local units, times the px of a local unit, times the font's cap line over its point size.
+        float pxPerUnit = rect.Value.height / Mathf.Max(0.01f, t.textBounds.size.y);
+        UnityEngine.TextCore.FaceInfo face = t.font != null ? t.font.faceInfo : default;
+        s.Cap = t.fontSize * pxPerUnit * (face.capLine > 0f && face.pointSize > 0f ? face.capLine / face.pointSize : 0.7f);
+        if (onScreen && minCap > 0f && s.Cap < minCap * screen.height / 1080f)
+            s.Flags.Add($"small: cap {s.Cap:0.0} px, under {minCap:0.#} px at 1080 high");
         if (onScreen && Covered(t, rect.Value))
             s.Flags.Add("covered by a screen above");
         return s;
