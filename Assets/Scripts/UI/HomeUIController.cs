@@ -481,7 +481,10 @@ public sealed class HomeUIController : MonoBehaviour
         {
             TMP_Text pat = petPatButton.GetComponentInChildren<TMP_Text>(true);
             if (pat != null)
+            {
                 pat.text = patLabel;
+                pat.color = PetPlateInk; // the slate plate's cream gave 4.2 to 1
+            }
         }
 
         if (toyRowsRoot != null)
@@ -566,7 +569,7 @@ public sealed class HomeUIController : MonoBehaviour
             shopTitleText.text = "The House";
 
         if (shopBodyText != null)
-            shopBodyText.text = $"{UiText.Currency(UiText.WalletForm.Label)}: {world.money}   ·   Bought tonight, in force from tomorrow night.";
+            shopBodyText.text = $"Wallet: {world.money}   ·   Bought tonight, in force from tomorrow night.";
 
         shopPanel.SetActive(true);
         BuildHouse();
@@ -1044,7 +1047,7 @@ public sealed class HomeUIController : MonoBehaviour
     private static readonly Color HouseBuyableFill = new Color(0.98f, 0.95f, 0.88f, 1f);
     private static readonly Color HouseLockedFill = new Color(0.87f, 0.84f, 0.78f, 1f);
     private static readonly Color HouseCardInk = new Color(0.169f, 0.11f, 0.141f, 1f);
-    private static readonly Color HouseLockedInk = new Color(0.36f, 0.33f, 0.3f, 1f);
+    private static readonly Color HouseLockedInk = new Color(0.2f, 0.18f, 0.16f, 1f); // 4.5 to 1 or more on the dotted locked plate (sweep 2 finding 21)
     private static readonly Color HouseOwnedInk = new Color(0.26f, 0.42f, 0.22f, 1f);
     private static readonly Color HousePriceInk = new Color(0.541f, 0.184f, 0.231f, 1f);
     private static readonly Color HouseAlertInk = new Color(0.62f, 0.13f, 0.1f, 1f);
@@ -1055,6 +1058,9 @@ public sealed class HomeUIController : MonoBehaviour
 
     /// <summary>The kit's sprite called <paramref name="name"/>, or null without the kit or the sprite.</summary>
     private Sprite Kit(string name) => kit != null ? kit.Get(name) : null;
+
+    /// <summary>The ink of the PET plate's label: white on the slate plate (cream gave 4.2 to 1; white gives 4.5 to 1 even against the plate's lightest edge).</summary>
+    private static readonly Color PetPlateInk = Color.white;
 
     /// <summary>The ink of a label on a disabled plate: near black on the locked plate's grey (the cream ink of a live plate gave 2.1 to 1; this gives 5 to 1 or more, and the plate still reads as locked).</summary>
     private static readonly Color DisabledPlateInk = new Color(0.07f, 0.06f, 0.055f, 1f);

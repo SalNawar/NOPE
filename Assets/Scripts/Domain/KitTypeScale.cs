@@ -105,7 +105,7 @@ public static class KitTypeScale
         (KitText.PlateLabel, 0.42f, 16f, 34f),
         (KitText.MiniPlateLabel, 0.46f, 14f, 26f),
         (KitText.PullTabLabel, 0.24f, 16f, 28f),
-        (KitText.Keycap, 0.5f, 12f, 20f),
+        (KitText.Keycap, 0.6f, 12f, 24f), // 0.5 gave an 8 px cap at 1280x1024
         (KitText.TileCaption, 0.62f, 14f, 24f),
         (KitText.CardTitle, 0.26f, 14f, 28f),
         (KitText.CardSub, 0.2f, 12f, 20f),

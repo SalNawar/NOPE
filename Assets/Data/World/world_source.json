@@ -26941,7 +26941,7 @@
       },
       {
         "key": "tray.money",
-        "text": "{0}: {1}",
+        "text": "Wallet: {1}",
         "gloss": "None",
         "tier": "Full"
       },
@@ -30817,7 +30817,7 @@
       },
       {
         "key": "tooltip.credits",
-        "text": "{1}: {0}",
+        "text": "Wallet: {0}",
         "gloss": "None",
         "tier": "Full"
       },
@@ -31603,7 +31603,7 @@
       },
       {
         "key": "home.fixedTotal",
-        "text": "Paid: -{0} {1}   (Balance: {2})",
+        "text": "Paid: -{0} {1}   (Wallet: {2})",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -31615,7 +31615,7 @@
       },
       {
         "key": "home.bills.total",
-        "text": "Tonight's bills: {0} {1}   (Balance after: {2})",
+        "text": "Tonight's bills: {0} {1}   (Wallet after: {2})",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -84497,7 +84497,7 @@
         "named": "Transponder Card",
         "check": "The Passport's Travel Class.",
         "against": "The Transponder Card's class: Premium with Premium, Standard with Economy.",
-        "fault": "A Premium passport on an Economy card: a poor traveller posing as rich.",
+        "fault": "A Premium passport on an Economy transponder: a poor traveller posing as rich.",
         "point": "paper:TC-240",
         "practice": {
           "id": "class_practice",
@@ -84516,7 +84516,7 @@
         "feature": "paper:TC-310",
         "title": "THE STRANDING WAIVER",
         "named": "Stranding Waiver",
-        "check": "A Standard passport on an Economy card also needs a signed waiver: ask for it.",
+        "check": "A Standard passport on an Economy transponder also needs a signed waiver: ask for it.",
         "against": "Its signature and Waiver No.; today's waiver rule on the RULES tab.",
         "fault": "An unsigned waiver, or none at all.",
         "point": "paper:TC-310",
@@ -84555,7 +84555,7 @@
         "feature": "paper:TC-520",
         "title": "THE WORK PERMIT",
         "named": "Work Permit",
-        "check": "Debt Relief labourers: a registered Work Permit, an Economy card and a signed waiver.",
+        "check": "Debt Relief labourers: a registered Work Permit, an Economy transponder and a signed waiver.",
         "against": "The labour rule on the RULES tab; its employer, term and wage against the record.",
         "fault": "A contract the record does not list: forged.",
         "point": "paper:TC-520",

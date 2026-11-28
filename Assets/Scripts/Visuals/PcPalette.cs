@@ -37,7 +37,10 @@ public enum PcInk
     Edge,
 
     /// <summary>Nothing drawn (a gloss the glass has no use for).</summary>
-    Clear
+    Clear,
+
+    /// <summary>Text on the task bar's body: the tray clock (PcThemeSO.inkDeep).</summary>
+    InkDeep
 }
 
 /// <summary>
@@ -158,7 +161,8 @@ public static class PcPalette
             case ThemeRoleId.InputPlaceholder:
             case ThemeRoleId.Info:
                 return PcInk.InkMuted;
-            case ThemeRoleId.Tray:
+            case ThemeRoleId.Tray: // the tray clock lies on the tan bar: a dark tone of the phosphor (2.2 to 1 in the phosphor itself)
+                return PcInk.InkDeep;
             case ThemeRoleId.TabActive:
             case ThemeRoleId.AcceptButton:
             case ThemeRoleId.FindingMatch:

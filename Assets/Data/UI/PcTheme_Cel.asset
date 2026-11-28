@@ -23,6 +23,7 @@ MonoBehaviour:
   danger: {r: 1, g: 0.329, b: 0.408, a: 1}
   ink: {r: 0.867, g: 0.969, b: 1, a: 1}
   inkMuted: {r: 0.541, g: 0.655, b: 0.741, a: 1}
+  inkDeep: {r: 0.239, g: 0.949, b: 1, a: 1}
   edge: {r: 0.141, g: 0.251, b: 0.369, a: 1}
   cultureAccent: 0.65
   cornerRadius: 10

@@ -39,9 +39,9 @@ MonoBehaviour:
     min: 16
     max: 28
   - kind: 3
-    share: 0.5
+    share: 0.6
     min: 12
-    max: 20
+    max: 24
   - kind: 4
     share: 0.62
     min: 14

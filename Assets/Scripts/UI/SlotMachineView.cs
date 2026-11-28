@@ -155,6 +155,22 @@ public sealed class SlotMachineView : MonoBehaviour
 
     private PlateRest _pricePlate, _keyPlate;
 
+    /// <summary>The ink of the SPIN label on its grey disabled plate: near black (the pale ink gave under 3 to 1; the plate still reads disabled).</summary>
+    private static readonly Color DisabledSpinInk = new Color(0.07f, 0.06f, 0.055f, 1f);
+
+    private Color _spinInk;
+
+    /// <summary>The SPIN label in its live ink while the plate takes clicks, else in the disabled ink.</summary>
+    private void InkSpinLabel()
+    {
+        TMP_Text label = spinButton.GetComponentInChildren<TMP_Text>(true);
+        if (label == null)
+            return;
+        if (_spinInk.a <= 0f)
+            _spinInk = label.color; // the live ink, as built
+        label.color = spinButton.interactable ? _spinInk : DisabledSpinInk;
+    }
+
     /// <summary>Holds <paramref name="text"/> at the label floor with a margin: the plate (as built) grows to the width the words need at <see cref="LabelFloor"/> (a word at 85 percent of its box, at most <paramref name="maxWidth"/>), growing to the right (<paramref name="centred"/>: on both sides, for the key under SPIN), and goes back to the built size for short words.</summary>
     private static void FitPlate(ref PlateRest plate, TMP_Text text, string words, float maxWidth, bool centred)
     {
@@ -601,7 +617,10 @@ public sealed class SlotMachineView : MonoBehaviour
     {
         _broke = _world != null && _symbols.Length > 0 && _world.money < _cost;
         if (spinButton != null)
+        {
             spinButton.interactable = !_broke;
+            InkSpinLabel();
+        }
         if (leverLock != null)
             leverLock.SetActive(_broke);
         if (priceText != null)
