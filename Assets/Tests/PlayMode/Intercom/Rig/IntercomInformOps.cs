@@ -19,7 +19,7 @@ using UnityEngine.UI;
 /// <list type="bullet">
 /// <item><c>informRead</c> (name, text "has" or "none"): the wheel is open; lists the ring's pills with their cap heights in
 /// the report and asserts the hub shows (has) or does not show (none) the tell entry; with has, the tell entry's cap height is at least n px (default 11).</item>
-/// <item><c>informOpen</c> (name, text = the categories expected, newest first, comma separated): presses the tell entry and asserts the options, their cap heights and that every option's text lies inside its plate.</item>
+/// <item><c>informOpen</c> (name, text = the categories expected, newest first, comma separated): presses the tell entry and asserts the options, their cap heights (still {name}_options) and that every option's text lies inside its plate.</item>
 /// <item><c>informPick</c> (name): presses the first option and asserts the desk's lines and the traveller's answer came and the traveller still stands at the desk.</item>
 /// <item><c>informBack</c> (name): presses "&lt; Back" in the ring's centre, to the hub.</item>
 /// <item><c>informLog</c> (name, text = categories, comma separated, each "Category" or "Category=value"): logs one difference per category, in order.</item>
@@ -151,7 +151,7 @@ public static class IntercomInformOps
         r.Assert($"inform.{name}.whole", Owner, options.Count > 0 && whole, whole ? "every option's text lies inside its plate" : "an option's text spills past its plate (cut)", "a long value wraps on its pill, never cut");
         r.Assert($"inform.{name}.options", Owner, order, $"{options.Count} options: {string.Join(" | ", options.Select(p => p.label))}", $"wanted {want.Length} (at most 3), newest first: {string.Join(", ", want)}");
         r.Assert($"inform.{name}.cap", Owner, options.Count > 0 && least >= 11f, $"least cap height {least:0.0} px (floor 11)", $"at {Screen.width}x{Screen.height}");
-        r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"{name}_{Screen.width}x{Screen.height}.png"));
+        r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"{name}_options_{Screen.width}x{Screen.height}.png"));
         yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
     }
 
