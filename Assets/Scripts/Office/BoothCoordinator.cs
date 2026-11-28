@@ -129,7 +129,10 @@ public sealed class BoothCoordinator : MonoBehaviour
             desk.CaseBegun += Apply;
         }
         if (deskView != null)
+        {
             deskView.Changed += Apply;
+            DeskTools.Enter = deskView.ShowRack; // a press on a machine in the office view takes the rack framing
+        }
         if (cityView != null)
             cityView.Changed += Apply;
     }
@@ -177,6 +180,7 @@ public sealed class BoothCoordinator : MonoBehaviour
             _availability.Changed -= Apply;
         if (_guide != null)
             _guide.Changed -= Apply;
+        DeskTools.Enter = null;
     }
 
     /// <summary>Where the shift is (GameManager); presenting a traveller (the AVAILABLE sign calls them) also wakes the screen and returns the reading view and the city view, so the arrival is seen.</summary>
@@ -248,7 +252,7 @@ public sealed class BoothCoordinator : MonoBehaviour
         if (wheel != null)
             wheel.SetCanOpen(first.WheelAllowed);
         if (stampTray != null)
-            stampTray.SetLive(first.StampsLive, first.PropsLive);
+            stampTray.SetLive(first.StampsLive, first.PropsLive, first.ToolsLive);
         if (inspect != null)
             inspect.SetLive(first.InspectLive);
         if (deskView != null && !first.DeskViewAllowed)

@@ -282,6 +282,15 @@ public class DeskViewPoseTests
     }
 
     [Test]
+    public void DatersAct_OnlyWhenLiveAndTheMachinesAreLive()
+    {
+        Assert.IsTrue(DeskViewRules.DatersAct(true, true), "the desk view with a paper on the desk");
+        Assert.IsFalse(DeskViewRules.DatersAct(true, false), "Saleh 2026-10-28: the office view's daters do not act");
+        Assert.IsFalse(DeskViewRules.DatersAct(false, true), "no case at the desk");
+        Assert.IsFalse(DeskViewRules.DatersAct(false, false));
+    }
+
+    [Test]
     public void LiftedAfterClick_TogglesInTheDeskView_AndNeverInTheOffice()
     {
         Assert.IsTrue(DeskViewRules.LiftedAfterClick(false, true, false), "a click lifts");
