@@ -85,3 +85,4 @@ MonoBehaviour:
   transitSeconds: 0.2
   payoffWaitSeconds: 8
   shutterSeconds: 1.2
+  resultHoldSeconds: 1.5

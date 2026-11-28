@@ -367,6 +367,7 @@ public static class PersonPlayOps
             Find(r, "S3", $"the {want} box on the lifted passport is {br.width:0}x{br.height:0} px", $"at {Screen.width}x{Screen.height}; still {name}_lifted");
         yield return r.Input.Play(QaPaths.Click(at));
         yield return Secs(0.5f);
+        Peek();
         CompareController compare = QaGame.Find<CompareController>();
         bool held = (inspect != null && inspect.ValueHeld) || (compare != null && (compare.Holding || compare.Paired)) || StripText(compare).Length > 0;
         Rep(r, $"   after the press: value held {held}; compare {(compare != null ? (compare.Holding ? "holding " + compare.SideA.Shown : compare.Paired ? "paired" : "empty") : "none")}");
@@ -461,6 +462,7 @@ public static class PersonPlayOps
         Rep(r, $"   row chosen: {Array.IndexOf(rows, row)}");
         yield return ClickOn(r, row.gameObject, "the rule row", v => reached = v);
         yield return Secs(0.5f);
+        Peek();
         yield return Still(r, name + "_row");
         r.Assert(id, Owner, reached, reached ? "the rule row pressed" : "the rule row was covered", $"row {Array.IndexOf(rows, row)}");
     }
@@ -530,6 +532,7 @@ public static class PersonPlayOps
         Rect? box = QaGame.ScreenRect(cal.gameObject);
         yield return ClickOn(r, cal.gameObject, "the calendar", v => reached = v);
         yield return Secs(0.5f);
+        Peek();
         if (box is Rect b && (b.width < 40f || b.height < 40f))
             Find(r, "S3", $"the calendar's click box is {b.width:0}x{b.height:0} px", $"at {Screen.width}x{Screen.height}; still {name}_before");
         yield return Still(r, name + "_clicked");
@@ -602,6 +605,17 @@ public static class PersonPlayOps
 
     // ---------------- personReadout, personDecide ----------------
 
+    /// <summary>The strip's line of the last result, read half a second after its press: the strip leaves 1.5 s after a result (ResultFade, small-rests-2), and the steps after a press (the view back, a still) take longer than that, so personReadout falls back on it when the strip has gone.</summary>
+    private static string _peek = string.Empty;
+
+    /// <summary>Keeps the strip's line when it shows a finished result (not a value held and waiting).</summary>
+    private static void Peek()
+    {
+        CompareController compare = QaGame.Find<CompareController>();
+        string line = StripText(compare);
+        _peek = compare != null && !compare.Holding && line.Length > 0 ? line : string.Empty;
+    }
+
     private static IEnumerator ReadoutOp(QaRunner r, QaStep s)
     {
         string name = Name(s);
@@ -612,6 +626,9 @@ public static class PersonPlayOps
         GameObject bar = compare != null ? QaGame.Field(compare, "officeBar") as GameObject : null;
         TMP_Text text = compare != null ? QaGame.Field(compare, "officeText") as TMP_Text : null;
         string strip = bar != null && bar.activeInHierarchy && text != null ? text.text : string.Empty;
+        if (strip.Length == 0)
+            strip = _peek;
+        _peek = string.Empty;
         FindingLook look = board != null ? board.Line.look : FindingLook.Info;
         string a = board != null ? board.Line.a : null, b = board != null ? board.Line.b : null;
         string last = board != null && board.Log.Count > 0 ? board.Log.Items[board.Log.Count - 1].Kind.ToString() : "none";

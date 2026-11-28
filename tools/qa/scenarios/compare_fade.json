@@ -1,0 +1,152 @@
+{
+ "name": "compare_fade",
+ "owner": "PERSON-PLAY",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "compare_fade (small-rests-2, audit desk-interaction-34, Saleh 2026-10-06: 'remove the inspect mode dash line after the result shows'): person_d1's first result (destination against the rule) by real input at 1920x1080. The strip and the desk line are shown after the readout, and gone 2.5 s later (they leave 1.5 s after the result, fade 0.2 s), with the finding still logged. A second result (the calendar) is read by personReadout, which shows the strip draws anew."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personStep",
+   "name": "s1_call",
+   "n": 1
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personStep",
+   "name": "s2_call_done",
+   "n": 2
+  },
+  {
+   "op": "counterDrag",
+   "name": "c1_passport",
+   "text": "office"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personStep",
+   "name": "s3_passport_on_desk",
+   "n": 3
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personStep",
+   "name": "s4_inspect_on",
+   "n": 4
+  },
+  {
+   "op": "personPick",
+   "text": "Destination",
+   "name": "c1_dest"
+  },
+  {
+   "op": "personStep",
+   "name": "c1_s5_after_dest_pick",
+   "n": 4
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "personRulebook",
+   "name": "c1_rule"
+  },
+  {
+   "op": "personReadout",
+   "text": "destination vs rule",
+   "name": "c1_readout_destination"
+  },
+  {
+   "op": "resultShown",
+   "text": "shown",
+   "name": "after_result"
+  },
+  {
+   "op": "still",
+   "name": "fade_before"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "resultShown",
+   "text": "gone",
+   "name": "after_hold"
+  },
+  {
+   "op": "still",
+   "name": "fade_after"
+  },
+  {
+   "op": "personPick",
+   "text": "Valid Until",
+   "name": "c2_exp"
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "personCalendar",
+   "name": "c2_cal"
+  },
+  {
+   "op": "personReadout",
+   "text": "valid until vs calendar",
+   "name": "c2_readout_expiry"
+  }
+ ]
+}

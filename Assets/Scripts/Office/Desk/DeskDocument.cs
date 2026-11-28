@@ -311,6 +311,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>The paper's kind (its model: a sheet, a booklet, a card).</summary>
     public PaperKind Kind => _kind;
 
+    /// <summary>The frame of the form this paper shows (Ticket, Card, Booklet, Folded ...): the QA rig finds a paper by its frame ("frame:Ticket").</summary>
+    public FormFrame Frame => _frame;
+
     /// <summary>Where the paper's way starts from: its root where it shows now, lifted by how far it is still held up over its place (a dropped paper is carried from where it hangs).</summary>
     public Vector3 CarriedFrom => transform.position + Vector3.up * Mathf.Max(0f, _lift.Value - LiftPlace);
 

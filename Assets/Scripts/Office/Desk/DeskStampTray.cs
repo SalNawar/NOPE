@@ -677,7 +677,7 @@ public sealed class DeskStampTray : MonoBehaviour
     /// <summary>A click on a dater that does not act (the office view): the same ask as a click on the mat, here the rack framing where the daters stand whole (DeskTools.Press; nothing while no paper is on the desk).</summary>
     private void PressDead()
     {
-        if (!_live || deskView == null)
+        if (!DeskViewRules.DeadPressAsksRack(_live, _acts) || deskView == null)
             return;
         _deadHold = true; // the press that asked for the view carries no dater until it is let go
         deskView.ShowRack();

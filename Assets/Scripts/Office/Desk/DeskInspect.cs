@@ -36,7 +36,7 @@ using UnityEngine.UI;
 /// inspect mode's (Saleh 2026-10-06: "inspect mode thing stays after the
 /// result is made, the dash line"): the dashed line follows the pointer only
 /// while a value is held; a result draws its solid line and label instead,
-/// which go as the player moves on (the next left-press that makes no new
+/// which go by themselves (1.5 s, then an eased fade: MotionTuningSO.resultHoldSeconds) or as the player moves on (the next left-press that makes no new
 /// result, or a new value held) and with inspect mode (leaving it clears the
 /// line and lets go of a held value); outside inspect mode nothing is drawn
 /// over the office. The office compare readout (bottom centre) shows the pair too. A logged
@@ -107,6 +107,10 @@ public sealed class DeskInspect : MonoBehaviour
     private readonly Vector3[] _corners = new Vector3[8];
     private string _drawnA, _drawnB, _drawnHold;
     private int _seenLine;
+
+    /// <summary>The board's LineVersion of the result line shown and when it showed (UiMotion.Now): the line fades out ResultFade's hold later.</summary>
+    private int _linkVersion = -1;
+    private float _linkAt;
     private bool _wired;
     private bool _live;
 
@@ -343,6 +347,8 @@ public sealed class DeskInspect : MonoBehaviour
             if (hold != _drawnHold)
                 lines.ShowHold(endA);
             _drawnHold = hold;
+            _linkVersion = -1;
+            lines.canvasRenderer.SetAlpha(1f);
             _drawnA = _drawnB = null;
             if (!shown)
                 endA.gameObject.SetActive(false);
@@ -357,6 +363,18 @@ public sealed class DeskInspect : MonoBehaviour
                 lines.ShowLink(endA, endB, look, string.Empty);
             _drawnA = a;
             _drawnB = b;
+            if (board.LineVersion != _linkVersion)
+            {
+                _linkVersion = board.LineVersion;
+                _linkAt = UiMotion.Now;
+            }
+            MotionTuningSO tuning = UiMotion.Tuning;
+            float stay = tuning != null ? tuning.resultHoldSeconds : ResultFade.DefaultHold;
+            float fade = UiMotion.Amount.Still ? 0f : (tuning != null ? tuning.transitSeconds : ResultFade.DefaultFade);
+            float alpha = ResultFade.Alpha(UiMotion.Now - _linkAt, stay, fade);
+            lines.canvasRenderer.SetAlpha(alpha);
+            if (alpha <= 0f)
+                board.ClearLine(); // the result leaves by itself (the next frame clears the drawn line)
             return;
         }
         if (_drawnA != null || endA.gameObject.activeSelf || endB.gameObject.activeSelf)
@@ -366,6 +384,8 @@ public sealed class DeskInspect : MonoBehaviour
             endB.gameObject.SetActive(false);
             _drawnA = _drawnB = null;
         }
+        _linkVersion = -1;
+        lines.canvasRenderer.SetAlpha(1f);
     }
 
     /// <summary>The player moved on (Papers, Please's: the line stays until the next click): a left-press this frame, in inspect mode, with nothing held, that drew no new line (a result logged this frame changes the board's LineVersion) takes the shown result's line away.</summary>
