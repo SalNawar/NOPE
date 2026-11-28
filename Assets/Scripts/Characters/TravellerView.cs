@@ -57,13 +57,11 @@ public sealed class TravellerView : MonoBehaviour
     private Vector3 Landmark(int canvasY) =>
         figure != null ? figure.transform.TransformPoint(0f, LookCanvas.LocalY(canvasY), 0f) : anchor != null ? anchor.position : transform.position;
 
-    private void Awake()
-    {
-        _shadow = MakeShadow(transform);
-        Clear();
-    }
+    private void Awake() => Clear();
 
-    /// <summary>The contact shadow under the figure (a generated soft ellipse, laid flat).</summary>
+    /// <summary>The contact shadow under the figure (a generated soft ellipse, laid flat), made on first use: the binder stands the figure before this view wakes.</summary>
+    private SpriteRenderer Shadow => _shadow != null ? _shadow : (_shadow = MakeShadow(transform));
+
     private SpriteRenderer _shadow;
 
     /// <summary>The desk top that hides the feet (the shadow lies on it), and the figure height in metres (Stand).</summary>
@@ -194,11 +192,11 @@ public sealed class TravellerView : MonoBehaviour
         {
             float amount = TravellerGlitch.Amount(t, seconds, true);
             Glitch(figure.gameObject, amount, still, seed);
-            ShadeShadow(_shadow, 1f - amount);
+            ShadeShadow(Shadow, 1f - amount);
             yield return null;
         }
         EndGlitch(figure.gameObject);
-        ShadeShadow(_shadow, 1f);
+        ShadeShadow(Shadow, 1f);
         _forming = null;
     }
 
@@ -231,7 +229,7 @@ public sealed class TravellerView : MonoBehaviour
 
         _sillY = visibleFromY;
         _height = height;
-        PlaceShadow(_shadow, feet, transform.rotation, 1f);
+        PlaceShadow(Shadow, feet, transform.rotation, 1f);
         Transform body = figure.transform;
         body.localPosition = Vector3.zero;
         body.localRotation = Quaternion.identity;
@@ -319,17 +317,17 @@ public sealed class TravellerView : MonoBehaviour
         figure.Show(look, art);
         if (look == null || art == null)
         {
-            ShadeShadow(_shadow, 0f);
+            ShadeShadow(Shadow, 0f);
             return;
         }
         if (isActiveAndEnabled && CanGlitch(out float seconds))
         {
             Glitch(figure.gameObject, 1f, UiMotion.Amount.Still, 0f); // gone before the first frame: nothing pops
-            ShadeShadow(_shadow, 0f);
+            ShadeShadow(Shadow, 0f);
             _forming = StartCoroutine(Form(seconds));
         }
         else
-            ShadeShadow(_shadow, 1f);
+            ShadeShadow(Shadow, 1f);
     }
 
     /// <summary>
@@ -342,7 +340,7 @@ public sealed class TravellerView : MonoBehaviour
     {
         Vector3? ring = _ring;
         _ring = null;
-        if (figure != null && _shadow != null && _shadow.enabled && isActiveAndEnabled && CanGlitch(out float seconds) && figure.GetComponentInChildren<SpriteRenderer>(false) != null)
+        if (figure != null && Shadow != null && Shadow.enabled && isActiveAndEnabled && CanGlitch(out float seconds) && figure.GetComponentInChildren<SpriteRenderer>(false) != null)
         {
             if (_ghost != null)
                 Destroy(_ghost);
@@ -470,8 +468,8 @@ public sealed class TravellerView : MonoBehaviour
     public void Clear()
     {
         StopForming();
-        if (_shadow != null)
-            _shadow.enabled = false;
+        if (Shadow != null)
+            Shadow.enabled = false;
         if (figure != null)
             figure.Clear();
     }
