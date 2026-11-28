@@ -180,7 +180,7 @@ public static class StampRig
         distance = float.MaxValue;
         bool hit = false;
         foreach (BoxCollider box in thing.GetComponentsInChildren<BoxCollider>(true))
-            if (box.gameObject.activeInHierarchy && RayBox(ray, box.transform, box.center, box.size, out float d) && d < distance)
+            if (box.enabled && box.gameObject.activeInHierarchy && RayBox(ray, box.transform, box.center, box.size, out float d) && d < distance) // a disabled box is no part of the paper (day 19: a larger disabled Sheet sat beside the live one)
             {
                 distance = d;
                 hit = true;
@@ -265,7 +265,7 @@ public static class StampRig
     /// <summary>A point on <paramref name="paper"/>'s face: (<paramref name="fx"/>, <paramref name="fy"/>) across its largest box's two widest sides, on the side facing the desk's up.</summary>
     private static Vector3 FacePoint(DeskStampTray tray, DeskDocument paper, float fx, float fy)
     {
-        BoxCollider box = paper.GetComponentsInChildren<BoxCollider>(true).Where(b => b.gameObject.activeInHierarchy)
+        BoxCollider box = paper.GetComponentsInChildren<BoxCollider>(true).Where(b => b.enabled && b.gameObject.activeInHierarchy)
                                .OrderByDescending(b => Mathf.Abs(b.size.x * b.size.y * b.size.z) + Mathf.Abs(b.size.x * b.size.y) + Mathf.Abs(b.size.x * b.size.z) + Mathf.Abs(b.size.y * b.size.z))
                                .FirstOrDefault() ?? throw new InvalidOperationException($"stamp: paper {paper.Index} has no box collider.");
         Vector3 s = box.size;
@@ -973,6 +973,8 @@ public static class StampRig
         var seen = new StringBuilder();
         foreach (RaycastHit h in Physics.RaycastAll(look, 10f, ((LayerMask)QaGame.Field(tray, "paperLayers")).value, QueryTriggerInteraction.Collide).OrderBy(h => h.distance))
             seen.Append($"{h.collider.name}@{h.distance:0.0000}{(h.collider.GetComponentInParent<DeskDocument>() is DeskDocument dd ? $"(paper {dd.Index})" : h.collider.GetComponentInParent<DeskRulebook>() != null ? "(rulebook)" : string.Empty)} ");
+        int paperMask = ((LayerMask)QaGame.Field(tray, "paperLayers")).value;
+        seen.Append("| the aimed paper's colliders: " + string.Join(" ", aimed.GetComponentsInChildren<Collider>(true).Select(c => $"{c.name}(on {c.gameObject.activeInHierarchy}/{c.enabled}, layer {c.gameObject.layer}{(((paperMask >> c.gameObject.layer) & 1) == 1 ? " in mask" : " NOT in mask")}, top {c.bounds.max.y:0.0000})")));
         if (folderEdge && !(aimedThere && folderDistance < aimedDistance))
             setup.Add("the rulebook does not lie over the passport at the aim point");
         if (stack && (under.Count < 3 || under[0].paper != aimed))
@@ -1010,6 +1012,9 @@ public static class StampRig
                     if (HitBoxes(aimed, atRelease, out float releaseDistance))
                         expected = atRelease.GetPoint(releaseDistance);
                     dieAtRelease = $"{V(die.position)} ({Mm(Vector3.ProjectOnPlane(die.position - expected, Up(tray)).magnitude)} beside the expected point)";
+                    dieAtRelease += "; paper-layer rays straight down: " + string.Join(" ", Physics.RaycastAll(new Ray(die.position + Up(tray) * 0.001f, -Up(tray)), 0.5f, paperMask, QueryTriggerInteraction.Collide).OrderBy(h => h.distance).Select(h => $"{h.collider.name}@{h.distance:0.0000}"));
+                    dieAtRelease += "; standing under the die: " + string.Join(" ", Physics.OverlapBox(die.position - Up(tray) * 0.04f, new Vector3(0.03f, 0.04f, 0.03f), Surface(tray) is Transform sr ? sr.rotation : Quaternion.identity, Physics.AllLayers, QueryTriggerInteraction.Ignore).Select(c => $"{c.name}/{c.transform.parent?.name}(top {c.bounds.max.y:0.0000})"));
+                    dieAtRelease += "; the aimed paper's colliders: " + string.Join(" ", aimed.GetComponentsInChildren<Collider>(true).Select(c => $"{c.name}[{c.bounds.min.x:0.000}..{c.bounds.max.x:0.000}, y {c.bounds.min.y:0.0000}..{c.bounds.max.y:0.0000}, z {c.bounds.min.z:0.000}..{c.bounds.max.z:0.000}, enabled {c.enabled}, trigger {c.isTrigger}]"));
                     if (folderEdge && Folder() is DeskRulebook rbNow)
                     {
                         var fr = Footprint(tray, rbNow);
