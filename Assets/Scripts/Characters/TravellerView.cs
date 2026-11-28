@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// The traveller in the office: the layered figure standing behind the desk,
@@ -8,6 +10,10 @@ using UnityEngine;
 /// tinted into the room's light, since the art is unlit). Its anchor (the
 /// figure's shoulders) is the one point the traveller wheel's ring and the
 /// speech bubble centre on; its hit zone (the figure above the desk) opens the wheel.
+/// A soft contact shadow lies under it (on the sill where the desk hides the feet). It forms out of a
+/// short time glitch of its own sprite when shown, and leaves by the same glitch. An approved
+/// traveller first walks to the portal ring (Leave): a copy of the figure plays the exit, so the
+/// next call is not delayed (MotionKnobs.traveller*; Reduced Motion: a plain fade).
 /// </summary>
 public sealed class TravellerView : MonoBehaviour
 {
@@ -53,6 +59,171 @@ public sealed class TravellerView : MonoBehaviour
 
     private void Awake() => Clear();
 
+    /// <summary>The contact shadow under the figure (a generated soft ellipse, laid flat), made on first use: the binder stands the figure before this view wakes.</summary>
+    private SpriteRenderer Shadow => _shadow != null ? _shadow : (_shadow = MakeShadow(transform));
+
+    private SpriteRenderer _shadow;
+
+    /// <summary>The desk top that hides the feet (the shadow lies on it), and the figure height in metres (Stand).</summary>
+    private float _sillY, _height = 1.8f;
+
+    /// <summary>The sprite layers' own material (restored when a glitch ends), and the glitch material.</summary>
+    private Material _plain, _glitchMaterial;
+
+    /// <summary>The soft ellipse sprite (white, alpha falling off from the middle), made once.</summary>
+    private static Sprite _ellipse;
+
+    /// <summary>The glitch that forms the figure (Show), or null.</summary>
+    private Coroutine _forming;
+
+    /// <summary>The seconds of the forming glitch Show asked for while this view slept (the booth wakes it after Show: OnEnable starts it); 0 none.</summary>
+    private float _formSeconds;
+
+    private void OnEnable()
+    {
+        if (_formSeconds > 0f && _forming == null)
+            _forming = StartCoroutine(Form(_formSeconds));
+    }
+
+    /// <summary>How many sorting steps under the live figure the leaving copy is drawn (its shadow lies one step lower).</summary>
+    private const int GhostBelow = 2;
+
+    /// <summary>The copy of the figure that is leaving (Depart), or null.</summary>
+    private GameObject _ghost;
+
+    /// <summary>The place an approved traveller walks to (Leave), or null.</summary>
+    private Vector3? _ring;
+
+    private static SpriteRenderer MakeShadow(Transform parent)
+    {
+        if (_ellipse == null)
+        {
+            const int n = 64;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float r = Mathf.Sqrt(Mathf.Pow((x + 0.5f) / n * 2f - 1f, 2) + Mathf.Pow((y + 0.5f) / n * 2f - 1f, 2));
+                    float a = Mathf.Clamp01(1f - r);
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, a * a * (3f - 2f * a)));
+                }
+            tex.Apply();
+            _ellipse = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n);
+            _ellipse.hideFlags = HideFlags.HideAndDontSave;
+        }
+        var go = new GameObject("Contact shadow");
+        go.transform.SetParent(parent, false);
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = _ellipse;
+        sr.enabled = false;
+        return sr;
+    }
+
+    /// <summary>The shadow at <paramref name="whole"/> (1 whole figure, 0 none): black, as dark at its centre as the knob says.</summary>
+    private static void ShadeShadow(SpriteRenderer shadow, float whole)
+    {
+        shadow.color = new Color(0f, 0f, 0f, UiMotion.Knobs.travellerShadowAlpha * whole);
+        shadow.enabled = whole > 0.001f;
+    }
+
+    /// <summary>Stands the shadow at <paramref name="feet"/> (at the sill line when the desk hides the feet: a flat ellipse there would be hidden too, so it stands facing the viewer behind the figure and shows beside the legs), <paramref name="scale"/> times its size, turned with <paramref name="turn"/>, drawn <paramref name="below"/> steps under the figure's group (the leaving copy's shadow lies under the copy, which lies under the live figure).</summary>
+    private void PlaceShadow(SpriteRenderer shadow, Vector3 feet, Quaternion turn, float scale, int below = 1)
+    {
+        MotionKnobs k = UiMotion.Knobs;
+        shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + k.travellerShadowHeight * scale * 0.12f, feet.z), turn);
+        shadow.transform.localScale = new Vector3(k.travellerShadowWidth * scale, k.travellerShadowHeight * scale, 1f);
+        SpriteRenderer layer = figure != null ? figure.GetComponentInChildren<SpriteRenderer>(true) : null;
+        if (layer == null)
+            return;
+        SortingGroup group = figure.GetComponent<SortingGroup>();
+        shadow.sortingLayerID = group != null ? group.sortingLayerID : layer.sortingLayerID;
+        shadow.sortingOrder = (group != null ? group.sortingOrder : layer.sortingOrder) - below;
+        shadow.gameObject.layer = layer.gameObject.layer;
+        if (_plain == null)
+            _plain = layer.sharedMaterial;
+        shadow.sharedMaterial = _plain;
+    }
+
+    /// <summary>Sets the glitch of every renderer under <paramref name="root"/> (<paramref name="amount"/> 0 whole, 1 gone; <paramref name="plain"/>: an even fade).</summary>
+    private void Glitch(GameObject root, float amount, bool plain, float seed)
+    {
+        MotionKnobs k = UiMotion.Knobs;
+        var block = new MaterialPropertyBlock();
+        foreach (SpriteRenderer r in root.GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            r.sharedMaterial = _glitchMaterial;
+            r.GetPropertyBlock(block);
+            block.SetFloat("_Glitch", amount);
+            block.SetFloat("_Slices", Mathf.Max(1f, k.travellerGlitchSlices));
+            block.SetFloat("_Shift", k.travellerGlitchShift * Mathf.Clamp01(k.travellerGlitchStrength));
+            block.SetFloat("_Seed", seed);
+            block.SetFloat("_Plain", plain ? 1f : 0f);
+            r.SetPropertyBlock(block);
+        }
+    }
+
+    /// <summary>Gives every renderer under <paramref name="root"/> its own material back.</summary>
+    private void EndGlitch(GameObject root)
+    {
+        foreach (SpriteRenderer r in root.GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (_plain != null)
+                r.sharedMaterial = _plain;
+            r.SetPropertyBlock(null);
+        }
+    }
+
+    /// <summary>True when the glitch can play (the shader is there and the strength knob is above 0); its length in seconds.</summary>
+    private bool CanGlitch(out float seconds)
+    {
+        MotionKnobs k = UiMotion.Knobs;
+        seconds = TravellerGlitch.Seconds(k.travellerGlitchStrength, k.travellerGlitchSeconds, k.travellerFadeSeconds, UiMotion.Amount.Still);
+        if (seconds <= 0f || figure == null)
+            return false;
+        if (_glitchMaterial == null)
+        {
+            Shader shader = Resources.Load<Shader>("TravellerGlitch");
+            if (shader == null)
+                return false;
+            _glitchMaterial = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+        }
+        if (_plain == null)
+        {
+            SpriteRenderer layer = figure.GetComponentInChildren<SpriteRenderer>(true);
+            _plain = layer != null ? layer.sharedMaterial : null;
+        }
+        return _plain != null;
+    }
+
+    /// <summary>The figure forms out of the glitch (Show); the shadow comes up with it.</summary>
+    private IEnumerator Form(float seconds)
+    {
+        bool still = UiMotion.Amount.Still;
+        float seed = Random.value * 10f;
+        for (float t = 0f; t < seconds; t += UiMotion.Delta(Time.unscaledDeltaTime))
+        {
+            float amount = TravellerGlitch.Amount(t, seconds, true);
+            Glitch(figure.gameObject, amount, still, seed);
+            ShadeShadow(Shadow, 1f - amount);
+            yield return null;
+        }
+        EndGlitch(figure.gameObject);
+        ShadeShadow(Shadow, 1f);
+        _forming = null;
+        _formSeconds = 0f;
+    }
+
+    private void StopForming()
+    {
+        _formSeconds = 0f;
+        if (_forming == null)
+            return;
+        StopCoroutine(_forming);
+        _forming = null;
+        if (figure != null && _plain != null)
+            EndGlitch(figure.gameObject);
+    }
+
     /// <summary>
     /// Stands the traveller with their feet at <paramref name="feet"/>, turned
     /// to face <paramref name="viewer"/> (around world up only),
@@ -70,6 +241,9 @@ public sealed class TravellerView : MonoBehaviour
         if (figure == null)
             return;
 
+        _sillY = visibleFromY;
+        _height = height;
+        PlaceShadow(Shadow, feet, transform.rotation, 1f);
         Transform body = figure.transform;
         body.localPosition = Vector3.zero;
         body.localRotation = Quaternion.identity;
@@ -109,12 +283,13 @@ public sealed class TravellerView : MonoBehaviour
     /// <paramref name="left"/> runs; at once for 0 or less (or while this view
     /// is inactive). Showing the next traveller ends the linger at once.
     /// </summary>
-    public void Leave(float seconds, System.Action left)
+    public void Leave(float seconds, System.Action left, Vector3? ring = null)
     {
         EndLinger();
+        _ring = ring;
         if (seconds <= 0f || !isActiveAndEnabled)
         {
-            Clear();
+            Depart();
             left?.Invoke();
             return;
         }
@@ -122,9 +297,18 @@ public sealed class TravellerView : MonoBehaviour
         _leaving = StartCoroutine(LeaveAfter(seconds));
     }
 
+    /// <summary>The linger runs out after <paramref name="seconds"/>. An approved traveller's walk and glitch-out fill its last seconds (the figure steps away from the counter then), so the bell is free at the same time as before and no copy walks over the next traveller.</summary>
     private System.Collections.IEnumerator LeaveAfter(float seconds)
     {
-        yield return new WaitForSeconds(seconds);
+        float lead = _ring.HasValue && !UiMotion.Amount.Still && UiMotion.Knobs.travellerWalkSeconds > 0f && CanGlitch(out float glitch)
+            ? Mathf.Min(seconds, UiMotion.Knobs.travellerWalkSeconds + glitch)
+            : 0f;
+        yield return new WaitForSeconds(seconds - lead);
+        if (lead > 0f)
+        {
+            Depart();
+            yield return new WaitForSeconds(lead);
+        }
         _leaving = null;
         EndLinger();
     }
@@ -141,17 +325,154 @@ public sealed class TravellerView : MonoBehaviour
         _left = null;
         if (left != null)
         {
-            Clear();
+            Depart();
             left();
         }
     }
 
-    /// <summary>Shows the traveller's look (presentation), ending a previous traveller's linger first; a null look or art shows nobody.</summary>
+    /// <summary>Shows the traveller's look (presentation), ending a previous traveller's linger first; a null look or art shows nobody. The figure forms out of the time glitch (a plain fade under Reduced Motion).</summary>
     public void Show(TravellerLook look, CharacterArt art)
     {
         EndLinger();
-        if (figure != null)
-            figure.Show(look, art);
+        StopForming();
+        if (figure == null)
+            return;
+        figure.Show(look, art);
+        if (look == null || art == null)
+        {
+            ShadeShadow(Shadow, 0f);
+            return;
+        }
+        if (CanGlitch(out float seconds))
+        {
+            Glitch(figure.gameObject, 1f, UiMotion.Amount.Still, 0f); // gone before the first frame: nothing pops
+            ShadeShadow(Shadow, 0f);
+            _formSeconds = seconds;
+            if (isActiveAndEnabled)
+                _forming = StartCoroutine(Form(seconds));
+        }
+        else
+            ShadeShadow(Shadow, 1f);
+    }
+
+    /// <summary>
+    /// The figure leaves the counter: a copy of it plays the exit (an approved traveller walks to the
+    /// portal ring first: a straight, eased path to its place on the screen, shrinking; then both break
+    /// up in the glitch; under Reduced Motion a plain fade in place), and the real figure clears at
+    /// once, so the next traveller is not delayed. With the glitch off the figure just clears.
+    /// </summary>
+    private void Depart()
+    {
+        Vector3? ring = _ring;
+        _ring = null;
+        if (figure != null && Shadow != null && Shadow.enabled && isActiveAndEnabled && CanGlitch(out float seconds) && figure.GetComponentInChildren<SpriteRenderer>(false) != null)
+        {
+            if (_ghost != null)
+                Destroy(_ghost);
+            _ghost = MakeGhost();
+            StartCoroutine(Exit(_ghost, ring, seconds));
+        }
+        Clear();
+    }
+
+    /// <summary>A copy of the figure's drawn sprites in their places (no look, no pose: it only fades), on the glitch material.</summary>
+    private GameObject MakeGhost()
+    {
+        Transform body = figure.transform;
+        var root = new GameObject("Traveller leaving");
+        root.transform.SetPositionAndRotation(body.position, body.rotation);
+        root.transform.localScale = body.lossyScale;
+        SortingGroup group = figure.GetComponent<SortingGroup>();
+        if (group != null)
+        {
+            SortingGroup copy = root.AddComponent<SortingGroup>();
+            copy.sortingLayerID = group.sortingLayerID;
+            copy.sortingOrder = group.sortingOrder - GhostBelow; // behind a next traveller who forms while this one walks away
+        }
+        foreach (SpriteRenderer r in figure.GetComponentsInChildren<SpriteRenderer>(false))
+        {
+            if (r.sprite == null)
+                continue;
+            var part = new GameObject("part");
+            part.layer = r.gameObject.layer;
+            part.transform.SetParent(root.transform, false);
+            part.transform.localPosition = r.transform.localPosition;
+            part.transform.localRotation = r.transform.localRotation;
+            part.transform.localScale = r.transform.localScale;
+            SpriteRenderer c = part.AddComponent<SpriteRenderer>();
+            c.sprite = r.sprite;
+            c.color = r.color;
+            c.flipX = r.flipX;
+            c.sortingLayerID = r.sortingLayerID;
+            c.sortingOrder = r.sortingOrder;
+            c.sharedMaterial = _glitchMaterial;
+        }
+        root.layer = figure.gameObject.layer;
+        return root;
+    }
+
+    /// <summary>The exit of <paramref name="ghost"/>: the walk to <paramref name="ring"/> (none: none), then the glitch out.</summary>
+    private IEnumerator Exit(GameObject ghost, Vector3? ring, float seconds)
+    {
+        MotionKnobs k = UiMotion.Knobs;
+        bool still = UiMotion.Amount.Still;
+        float seed = Random.value * 10f;
+        Transform t = ghost.transform;
+        Vector3 from = t.position;
+        Vector3 size = t.localScale;
+        Quaternion turn = transform.rotation;
+        SpriteRenderer shadow = MakeShadow(null);
+        PlaceShadow(shadow, from, turn, 1f, GhostBelow + 1);
+        Glitch(ghost, 0f, still, seed);
+        ShadeShadow(shadow, 1f);
+
+        Vector3? to = still || k.travellerWalkSeconds <= 0f ? null : WalkEnd(ring, from);
+        if (to.HasValue)
+            for (float w = 0f; w < k.travellerWalkSeconds; w += UiMotion.Delta(Time.unscaledDeltaTime))
+            {
+                float e = TravellerGlitch.Ease(w, k.travellerWalkSeconds);
+                float scale = TravellerGlitch.Scale(e, k.travellerWalkShrink);
+                t.position = Vector3.Lerp(from, to.Value, e);
+                t.localScale = size * scale;
+                PlaceShadow(shadow, t.position, turn, scale, GhostBelow + 1);
+                yield return null;
+            }
+
+        for (float g = 0f; g < seconds; g += UiMotion.Delta(Time.unscaledDeltaTime))
+        {
+            float amount = TravellerGlitch.Amount(g, seconds, false);
+            Glitch(ghost, amount, still, seed);
+            ShadeShadow(shadow, 1f - amount);
+            yield return null;
+        }
+        Destroy(shadow.gameObject);
+        if (_ghost == ghost)
+            _ghost = null;
+        Destroy(ghost);
+    }
+
+    /// <summary>Where the walking feet end: the ring's place on the screen at the traveller's own distance (so it does not slip behind the hall's picture), its feet a little below the ring's middle; null without a ring or a camera.</summary>
+    private Vector3? WalkEnd(Vector3? ring, Vector3 feet)
+    {
+        Camera cam = ring.HasValue ? Camera.main : null;
+        if (cam == null)
+            return null;
+        Vector3 eye = cam.transform.position;
+        Vector3 forward = cam.transform.forward;
+        float near = Vector3.Dot(feet - eye, forward);
+        float far = Vector3.Dot(ring.Value - eye, forward);
+        if (near <= 0.01f || far <= 0.01f)
+            return null;
+        Vector3 at = eye + (ring.Value - eye) * (near / far);
+        at.y -= _height * UiMotion.Knobs.travellerWalkDrop;
+        return at;
+    }
+
+    private void OnDisable()
+    {
+        if (_ghost != null)
+            Destroy(_ghost);
+        _ghost = null;
     }
 
     /// <summary>A premade's picture changes to what they say (TravellerWheel, as each line with an expression starts in the speech bubble).</summary>
@@ -171,6 +492,9 @@ public sealed class TravellerView : MonoBehaviour
     /// <summary>Hides the traveller (the decision, or no traveller yet).</summary>
     public void Clear()
     {
+        StopForming();
+        if (Shadow != null)
+            Shadow.enabled = false;
         if (figure != null)
             figure.Clear();
     }

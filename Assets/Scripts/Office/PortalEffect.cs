@@ -87,6 +87,9 @@ public sealed class PortalEffect : MonoBehaviour
     /// <summary>The hall's portals this effect was built from (AnimeHallPortalLink reads the rings from it).</summary>
     public HallPortalsSO Portals => portals;
 
+    /// <summary>The middle of the ring's opening in world space (an approved traveller walks to it, TravellerView).</summary>
+    public Vector3 Centre => transform.position;
+
     /// <summary>The gate's track: its state, chevrons, event horizon and kawoosh this frame (the QA rig's columns read it).</summary>
     public PortalGateTrack Gate => _gate;
 
