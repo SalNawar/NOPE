@@ -234,7 +234,7 @@ public class DeskViewPoseTests
         var t = new DeskViewTuning();
         foreach (float aspect in new[] { 16f / 9f, 5f / 4f })
         {
-            Assert.IsTrue(DeskViewPose.MatFit(t, Mat, null, t.fieldOfView, aspect, out var pose));
+            Assert.IsTrue(DeskViewPose.MatFit(t, Mat, t.fieldOfView, aspect, out var pose));
             Assert.AreEqual(t.matFill, MatShare(t, aspect, pose), 1e-3f, "aspect " + aspect);
             Assert.GreaterOrEqual(MatShare(t, aspect, pose), 0.88f, "D81: at least 88 percent of the width");
         }
@@ -245,7 +245,7 @@ public class DeskViewPoseTests
     {
         var t = new DeskViewTuning();
         float aspect = 16f / 9f;
-        DeskViewPose.MatFit(t, Mat, null, t.fieldOfView, aspect, out var pose);
+        DeskViewPose.MatFit(t, Mat, t.fieldOfView, aspect, out var pose);
         float tan = (float)System.Math.Tan(t.fieldOfView * System.Math.PI / 360.0);
         float viewW = 2f * pose.distance * tan * aspect, viewH = 2f * pose.distance * tan;
         float left = pose.aimX - viewW / 2f, right = pose.aimX + viewW / 2f;
@@ -259,30 +259,18 @@ public class DeskViewPoseTests
     }
 
     [Test]
-    public void MatFit_HoldsTheStampRackWhole_AtBothScreens()
+    public void RackPitch_IsStraightDownWithinADegree_AndUnderWhatTheOldSolveRefuses()
     {
-        var t = new DeskViewTuning();
-        DeskHome rack = DeskHomeMap.Find(DeskHomeMap.Approved(), DeskHomeMap.StampRack);
-        DeskRect f = rack.Footprint;
-        foreach (float aspect in new[] { 16f / 9f, 5f / 4f })
-        {
-            Assert.IsTrue(DeskViewPose.MatFit(t, Mat, DeskHomeMap.Approved(), t.fieldOfView, aspect, out var pose));
-            float tan = (float)System.Math.Tan(t.fieldOfView * System.Math.PI / 360.0);
-            float viewW = 2f * pose.distance * tan * aspect, viewH = 2f * pose.distance * tan;
-            float band = DeskViewPose.TopMargin(t, aspect) / 2f * viewH;
-            Assert.LessOrEqual(f.CentreX + f.Width / 2f, pose.aimX + viewW / 2f + 1e-4f, "the rack's right edge is on the screen at " + aspect);
-            Assert.LessOrEqual(f.CentreY + f.Height / 2f, pose.aimY + viewH / 2f - band + 1e-4f, "its far edge is under the top band at " + aspect);
-            Assert.GreaterOrEqual(f.CentreY - f.Height / 2f, pose.aimY - viewH / 2f, "its near edge is on the screen at " + aspect);
-            Assert.AreEqual(t.matFill, MatShare(t, aspect, pose), 1e-3f, "the mat's share stays the knob's");
-        }
+        Assert.Less(DeskViewPose.RackPitch, 90f, "LensFit.Reading refuses 90");
+        Assert.GreaterOrEqual(DeskViewPose.RackPitch, 89f, "D81: within a degree of straight down");
     }
 
     [Test]
     public void MatFit_IsOffWithoutTheKnob_AndRefusesABadLens()
     {
-        Assert.IsFalse(DeskViewPose.MatFit(new DeskViewTuning { matFill = 0f }, Mat, null, 47.5f, 1.7f, out _), "0 gives the old solve back");
-        Assert.IsFalse(DeskViewPose.MatFit(new DeskViewTuning(), Mat, null, 0f, 1.7f, out _));
-        Assert.IsFalse(DeskViewPose.MatFit(new DeskViewTuning(), Mat, null, 47.5f, 0f, out _));
+        Assert.IsFalse(DeskViewPose.MatFit(new DeskViewTuning { matFill = 0f }, Mat, 47.5f, 1.7f, out _), "0 gives the old solve back");
+        Assert.IsFalse(DeskViewPose.MatFit(new DeskViewTuning(), Mat, 0f, 1.7f, out _));
+        Assert.IsFalse(DeskViewPose.MatFit(new DeskViewTuning(), Mat, 47.5f, 0f, out _));
     }
 
     [Test]

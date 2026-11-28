@@ -24,14 +24,8 @@ public sealed class DeskViewTuning
     /// <summary>The share of the screen's width the mat fills in the desk view (D81, desk-top-view: 0.94, so a paper at rest shows at least 1.6 times as wide as in the old reading view, where the mat took 0.57); 0 or less gives the old solve (every framed home inside the margins) back.</summary>
     public float matFill = 0.94f;
 
-    /// <summary>Which share of the width left over beside the mat the view keeps on its right when no home asks for more (0.5 centres the mat, 1 pushes it to the left edge).</summary>
+    /// <summary>Which share of the width left over beside the mat the view keeps on its right, toward the machine rail (the stamp rack): 0.5 centres the mat, 1 pushes it to the left edge.</summary>
     public float railBias = 0.85f;
-
-    /// <summary>The homes the desk view shows whole (DeskHomeMap ids; the stamp rack: the daters are dragged from it, so it stays on the screen): the view's right edge and its far edge move out to hold them, so the mat is cut at its left and near edges instead.</summary>
-    public string[] keepWhole = { DeskHomeMap.StampRack };
-
-    /// <summary>The gap kept past a kept home's far edges (metres).</summary>
-    public float keepGap = 0.01f;
 
     /// <summary>The fallback pose's distance (metres from the aim point back along the view) when there is no desk home map to frame (an art office without it); the solved pose replaces it.</summary>
     public float distance = 0.8f;
@@ -98,6 +92,9 @@ public static class DeskViewPose
         return Math.Max(0f, Math.Min(1f, (1f - w) * shareOfA + w * shareOfB));
     }
 
+    /// <summary>The rack framing's pitch (the old solve, LensFit.Reading, refuses 90 degrees; 89.5 is straight down within a degree).</summary>
+    public const float RackPitch = 89.5f;
+
     /// <summary>The steepest pitch, in degrees below the horizon (90: straight down; the desk view keeps its yaw because its rotation is the desk's forward turned by the pitch; the old solve, LensFit.Reading, refuses 90).</summary>
     public const float MaxPitch = 90f;
 
@@ -151,15 +148,12 @@ public static class DeskViewPose
     /// <see cref="DeskViewTuning.matFill"/> of the screen's width at
     /// <paramref name="aspect"/>; the width left over keeps
     /// <see cref="DeskViewTuning.railBias"/> of itself on the right (the
-    /// machine rail), but at least as far as the kept homes' far edges
-    /// (<see cref="DeskViewTuning.keepWhole"/>, the stamp rack); the mat is cut
-    /// at its left edge by what that asks for. The mat is centred below the
-    /// overlay's top band of chrome (<see cref="TopMargin"/>), its far edge
-    /// held at the kept homes' far edge; on a screen too short for it, the
-    /// rest is cut off at its near edge. False when the knob is 0 or less, or
-    /// the lens or aspect is bad.
+    /// machine rail). The mat is centred below the overlay's top band of
+    /// chrome (<see cref="TopMargin"/>); on a screen too short for it, the
+    /// same share of the mat is cut off at its far and near edge. False when
+    /// the knob is 0 or less, or the lens or aspect is bad.
     /// </summary>
-    public static bool MatFit(DeskViewTuning tuning, DeskRect mat, IReadOnlyList<DeskHome> homes, float fov, float aspect, out (float aimX, float aimY, float distance) pose)
+    public static bool MatFit(DeskViewTuning tuning, DeskRect mat, float fov, float aspect, out (float aimX, float aimY, float distance) pose)
     {
         pose = default;
         if (tuning.matFill <= 0f || fov <= 0f || fov >= 179f || aspect <= 0f || mat.Width <= 0f || mat.Height <= 0f)
@@ -168,27 +162,12 @@ public static class DeskViewPose
         double fill = Math.Min(1.0, tuning.matFill);
         double distance = mat.Width / (fill * 2.0 * tan * aspect);
         double viewW = 2.0 * distance * tan * aspect, viewH = 2.0 * distance * tan;
-        double matLeft = mat.CentreX - mat.Width / 2.0, matFar = mat.CentreY + mat.Height / 2.0;
-        // the kept homes' far edges: the view's right and far edges hold them whole
-        double needRight = double.MinValue, needFar = double.MinValue, gap = Math.Max(0f, tuning.keepGap);
-        if (homes != null && tuning.keepWhole != null)
-            foreach (string id in tuning.keepWhole)
-            {
-                DeskHome home = DeskHomeMap.Find(homes, id);
-                if (home == null)
-                    continue;
-                DeskRect f = home.Footprint;
-                needRight = Math.Max(needRight, f.CentreX + f.Width / 2.0 + gap);
-                needFar = Math.Max(needFar, f.CentreY + f.Height / 2.0 + gap);
-            }
         double spare = viewW - mat.Width;
         double bias = Math.Max(0.0, Math.Min(1.0, tuning.railBias));
-        double right = Math.Max(matLeft + mat.Width + spare * bias, needRight);
-        double aimX = right - viewW / 2.0;
+        double aimX = mat.CentreX - mat.Width / 2.0 - spare * (1.0 - bias) + viewW / 2.0;
         double band = TopMargin(tuning, aspect) / 2.0 * viewH;
         double slack = viewH - band - mat.Height;
-        double regionTop = Math.Max(matFar + slack / 2.0, needFar);
-        double aimY = regionTop - viewH / 2.0 + band;
+        double aimY = mat.CentreY + mat.Height / 2.0 + slack / 2.0 - viewH / 2.0 + band;
         pose = ((float)aimX, (float)aimY, (float)distance);
         return true;
     }

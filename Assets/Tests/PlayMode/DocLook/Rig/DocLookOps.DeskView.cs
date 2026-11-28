@@ -18,6 +18,8 @@ using UnityEngine.InputSystem;
 /// the view down with inspect mode on. Asserts <c>deskViewOffice.&lt;name&gt;</c>.</item>
 /// <item><c>deskViewLift</c>: in the desk view a plain click lifts a paper, a second click and a click elsewhere put it back within
 /// 8 px of its rest, and one paper is lifted at a time. Asserts <c>deskViewLift.&lt;name&gt;</c>.</item>
+/// <item><c>deskViewRack</c>: the stamps' view (TAB) is the rack framing: straight down within 1 degree, and both daters whole on the
+/// screen. Asserts <c>deskViewRack.&lt;name&gt;</c>.</item>
 /// </list>
 /// </summary>
 public static partial class DocLookOps
@@ -28,6 +30,7 @@ public static partial class DocLookOps
         QaRunner.RegisterOp("deskViewClick", DeskViewClickOp);
         QaRunner.RegisterOp("deskViewOffice", DeskViewOfficeOp);
         QaRunner.RegisterOp("deskViewLift", DeskViewLiftOp);
+        QaRunner.RegisterOp("deskViewRack", DeskViewRackOp);
     }
 
     /// <summary>
@@ -341,6 +344,56 @@ public static partial class DocLookOps
             wrong.Add("no paper lifted");
         runner.Assert(id, "DESK-TOP-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}: {lifted} of {papers.Count} papers lifted at a click, {wrong.Count} wrong",
                       string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+
+    private static IEnumerator DeskViewRackOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string id = "deskViewRack." + (string.IsNullOrEmpty(step.name) ? "rack" : step.name);
+        DeskView view = QaGame.Find<DeskView>();
+        Camera camera = QaGame.PointerCamera();
+        var wrong = new List<string>();
+        var detail = new List<string>();
+        yield return QaGame.UntilCameraStill(10f);
+        if (view == null || camera == null || !view.IsOn || !view.RackFraming)
+        {
+            runner.Assert(id, "DESK-TOP-VIEW", false, "the rack framing is not on", $"view {(view != null && view.IsOn)}, rack framing {(view != null && view.RackFraming)}");
+            yield break;
+        }
+        float tilt = Vector3.Angle(camera.transform.forward, Vector3.down);
+        detail.Add(string.Format(CultureInfo.InvariantCulture, "camera {0:0.00} degrees from straight down", tilt));
+        if (tilt > 1f)
+            wrong.Add($"{tilt:0.0} degrees from straight down");
+        int daters = 0;
+        foreach (DeskDraggable d in Object.FindObjectsByType<DeskDraggable>(FindObjectsInactive.Exclude))
+        {
+            if (d.GetComponent<DeskDocument>() != null || !IsUnder(d.transform, "StampRack"))
+                continue;
+            Rect? r = QaGame.ScreenRect(d.gameObject);
+            if (r == null)
+            {
+                wrong.Add($"{d.name} is behind the camera");
+                continue;
+            }
+            daters++;
+            Rect b = r.Value;
+            detail.Add(string.Format(CultureInfo.InvariantCulture, "{0} at x {1:0}..{2:0}, y {3:0}..{4:0} of {5}x{6}", d.name, b.xMin, b.xMax, b.yMin, b.yMax, Screen.width, Screen.height));
+            if (b.xMin < 0f || b.yMin < 0f || b.xMax > Screen.width || b.yMax > Screen.height)
+                wrong.Add($"{d.name} is not whole on the screen");
+        }
+        if (daters < 2)
+            wrong.Add($"{daters} daters found, two wanted");
+        runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
+        yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+        runner.Assert(id, "DESK-TOP-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {daters} daters, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+
+    private static bool IsUnder(Transform t, string name)
+    {
+        for (; t != null; t = t.parent)
+            if (t.name == name)
+                return true;
+        return false;
     }
 }
 #endif
