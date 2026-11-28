@@ -392,6 +392,26 @@ public static class FlowQaOps
                     s.Rect.width.ToString("0"), s.Rect.height.ToString("0"), s.Cap.ToString("0.0"), s.Text.fontSize.ToString("0.#"), string.Join("; ", s.Flags), PathOf(s.Text), s.Words.Replace("\t", " ").Replace("\r", string.Empty).Replace("\n", " / ")));
         }
 
+        // The PC desktop is drawn by the clone camera into a render texture, so no camera of the office sees its texts: list them in canvas units
+        // (cap = font size * the face's cap line over its point size, times the nested scale); the glass shows 1440 canvas units over its width.
+        string pcFile = Path.Combine(runner.OutDir, $"pctexts_{name}_{UnityEngine.Screen.width}x{UnityEngine.Screen.height}.tsv");
+        using (var w = new StreamWriter(pcFile, false, new UTF8Encoding(false)))
+        {
+            w.WriteLine("capc\tfont\tpath\ttext");
+            foreach (TMP_Text t in Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (t.canvas == null || !t.isActiveAndEnabled || string.IsNullOrWhiteSpace(t.GetParsedText()) || t.color.a < 0.05f || GroupAlpha(t.transform) < 0.05f)
+                    continue;
+                string path = PathOf(t);
+                if (!path.Contains("PcDesktop"))
+                    continue;
+                UnityEngine.TextCore.FaceInfo face = t.font != null ? t.font.faceInfo : default;
+                float ratio = face.capLine > 0f && face.pointSize > 0f ? face.capLine / face.pointSize : 0.7f;
+                float nested = t.transform.lossyScale.y / Mathf.Max(1e-6f, t.canvas.rootCanvas.transform.lossyScale.y);
+                w.WriteLine(string.Join("\t", (t.fontSize * ratio * nested).ToString("0.0"), t.fontSize.ToString("0.#"), path, t.GetParsedText().Replace("\t", " ").Replace("\r", string.Empty).Replace("\n", " / ")));
+            }
+        }
+
         bool assert = step.n == 1;
         string where = $"{shown.Count} text(s) shown at {UnityEngine.Screen.width}x{UnityEngine.Screen.height} ({shown.Count(s => s.Screen)} on screen canvases); texts_{name}_*.tsv lists each";
         if (assert)
