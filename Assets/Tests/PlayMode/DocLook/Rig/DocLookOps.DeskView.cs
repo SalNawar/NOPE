@@ -198,7 +198,9 @@ public static partial class DocLookOps
         detail.Add($"a click on the {(onPaper ? "paper" : "bare mat")} at ({at.x:0},{at.y:0}): the view {(view.IsOn ? "is" : "is not")} the desk view; a paper lifted or tinted after it: {liftedAtOnce || litLater}");
         if (!view.IsOn)
             wrong.Add("the click did not take the view down");
-        if (liftedAtOnce || litLater)
+        // with inspect mode on, the paper under the pointer lifts and tints by hover as before (FEATURES: "In inspect mode the paper under the pointer also lifts"), so the rule holds with it off
+        DeskInspect inspect = QaGame.Find<DeskInspect>();
+        if ((liftedAtOnce || litLater) && !(inspect != null && inspect.IsOn))
             wrong.Add("the first click lifted or tinted a paper");
         yield return Pause(0.8f);
         runner.Assert(id, "DESK-TOP-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
