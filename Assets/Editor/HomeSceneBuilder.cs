@@ -761,8 +761,8 @@ public static class HomeSceneBuilder
     /// <summary>
     /// Re-applies the sleep prompt on every build (sheet 04's DAY 8: TURN IN):
     /// the kit's slate panel, the moon tile at the left, the heading and the
-    /// night's lines beside it in bone, and Sleep on the oxblood plate at the
-    /// foot right.
+    /// night's lines beside it in bone. It has no button: the bed ends the night
+    /// and HomeUIController adds the Night Slots plate and narrows the panel.
     /// </summary>
     private static void LayOutSleep(Transform panel, UiKitSO kit, TMP_Text title, TMP_Text body)
     {

@@ -3222,8 +3222,12 @@ MonoBehaviour:
     text: "\u7EE7\u7EED\u524D\u5F80\u623F\u5C4B"
     gloss: 0
     tier: 0
-  - key: home.next.slots
-    text: "\u7EE7\u7EED\u524D\u5F80\u8001\u864E\u673A"
+  - key: home.slots
+    text: "\u591C\u95F4\u8001\u864E\u673A"
+    gloss: 0
+    tier: 0
+  - key: home.turnin
+    text: "\u53BB\u7761\u89C9"
     gloss: 0
     tier: 0
   - key: adopt.title
@@ -6076,3 +6080,7 @@ MonoBehaviour:
     english: mark
   - native: "\u539F\u70B9"
     english: origin
+  - native: "\u591C\u95F4\u8001\u864E\u673A"
+    english: night slots
+  - native: "\u53BB\u7761\u89C9"
+    english: turn in

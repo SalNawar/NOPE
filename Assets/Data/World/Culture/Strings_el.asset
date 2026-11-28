@@ -3890,9 +3890,12 @@ MonoBehaviour:
     text: "\u03A3\u03C5\u03BD\u03AD\u03C7\u03B5\u03B9\u03B1 \u03C3\u03C4\u03BF \u03A3\u03C0\u03AF\u03C4\u03B9"
     gloss: 0
     tier: 0
-  - key: home.next.slots
-    text: "\u03A3\u03C5\u03BD\u03AD\u03C7\u03B5\u03B9\u03B1 \u03C3\u03C4\u03BF\u03BD
-      \u03BA\u03BF\u03C5\u03BB\u03BF\u03C7\u03AD\u03C1\u03B7"
+  - key: home.slots
+    text: "\u039D\u03C5\u03C7\u03C4\u03B5\u03C1\u03B9\u03BD\u03CC\u03C2 \u03BA\u03BF\u03C5\u03BB\u03BF\u03C7\u03AD\u03C1\u03B7\u03C2"
+    gloss: 0
+    tier: 0
+  - key: home.turnin
+    text: "\u038F\u03C1\u03B1 \u03B3\u03B9\u03B1 \u03CD\u03C0\u03BD\u03BF"
     gloss: 0
     tier: 0
   - key: adopt.title
@@ -7047,3 +7050,11 @@ MonoBehaviour:
     english: mark
   - native: "\u0391\u03C6\u03B5\u03C4\u03B7\u03C1\u03AF\u03B1"
     english: origin (the starting point)
+  - native: "\u03BD\u03C5\u03C7\u03C4\u03B5\u03C1\u03B9\u03BD\u03CC\u03C2"
+    english: nightly
+  - native: "\u03BA\u03BF\u03C5\u03BB\u03BF\u03C7\u03AD\u03C1\u03B7\u03C2"
+    english: slot machine
+  - native: "\u03CE\u03C1\u03B1"
+    english: time
+  - native: "\u03CD\u03C0\u03BD\u03BF"
+    english: sleep

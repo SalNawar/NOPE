@@ -3260,8 +3260,12 @@ MonoBehaviour:
     text: Continua verso la Casa
     gloss: 0
     tier: 0
-  - key: home.next.slots
-    text: Continua verso le Slot
+  - key: home.slots
+    text: Slot notturne
+    gloss: 0
+    tier: 0
+  - key: home.turnin
+    text: Vai a dormire
     gloss: 0
     tier: 0
   - key: adopt.title
@@ -6355,3 +6359,7 @@ MonoBehaviour:
     english: cells
   - native: segno
     english: mark
+  - native: "\u006E\u006F\u0074\u0074\u0075\u0072\u006E\u0065"
+    english: night
+  - native: "\u0064\u006F\u0072\u006D\u0069\u0072\u0065"
+    english: sleep
