@@ -17,7 +17,7 @@ using UnityEngine;
 /// paper on its visible click box and drags it onto the desk:
 /// <list type="bullet">
 /// <item>the paper: <c>target</c> "index:N" (paper N, on the counter or the
-/// desk), else the first counter paper the press can reach;</item>
+/// desk) or "frame:Card" (the paper with that form frame, DeskDocument.Frame), else the first counter paper the press can reach;</item>
 /// <item>the press: (<c>x</c>, <c>y</c>) on the click box, shares of its half
 /// width and half depth in the desk's frame (x to the right, y away from the
 /// chair: 0, 0 its middle, y -0.95 its near edge, 0.9 its far edge), pulled
@@ -107,6 +107,7 @@ public static class CounterDragOps
         string target = (step.target ?? string.Empty).Trim();
         if (target.StartsWith("index:", StringComparison.OrdinalIgnoreCase))
             int.TryParse(target.Substring(6), NumberStyles.Integer, CultureInfo.InvariantCulture, out wanted);
+        FormFrame? wantedFrame = target.StartsWith("frame:", StringComparison.OrdinalIgnoreCase) && Enum.TryParse(target.Substring(6), true, out FormFrame parsedFrame) ? parsedFrame : (FormFrame?)null;
         Camera camera = QaGame.PointerCamera();
         DeskDocument paper = null;
         Vector2 from = default, used = default;
@@ -114,7 +115,7 @@ public static class CounterDragOps
         while (paper == null && Time.realtimeSinceStartup < until)
         {
             camera = QaGame.PointerCamera();
-            foreach (DeskDocument p in Papers(wanted))
+            foreach (DeskDocument p in Papers(wanted, wantedFrame))
             {
                 if (camera == null || !ClickBox(p, out DeskRect box, out float lift))
                     break;
@@ -330,10 +331,10 @@ public static class CounterDragOps
                       how + "; the release's ray met on the sheet as it lies");
     }
 
-    /// <summary>The papers to press: paper <paramref name="wanted"/> wherever it lies, or (-1) every counter paper in order.</summary>
-    private static IEnumerable<DeskDocument> Papers(int wanted) =>
+    /// <summary>The papers to press: paper <paramref name="wanted"/> wherever it lies, the paper with <paramref name="frame"/> wherever it lies, or (-1, no frame) every counter paper in order.</summary>
+    private static IEnumerable<DeskDocument> Papers(int wanted, FormFrame? frame) =>
         UnityEngine.Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude)
-                   .Where(d => d.isActiveAndEnabled && !d.IsSliding && !d.IsDocked && (wanted >= 0 ? d.Index == wanted : d.Zone == DeskZone.Counter)).OrderBy(d => d.Index);
+                   .Where(d => d.isActiveAndEnabled && !d.IsSliding && !d.IsDocked && (frame != null ? d.Frame == frame : wanted >= 0 ? d.Index == wanted : d.Zone == DeskZone.Counter)).OrderBy(d => d.Index);
 
     /// <summary>The paper's click box in the desk's frame (its sheet's box collider, else its renderers) and the box's height over the desk's top.</summary>
     private static bool ClickBox(DeskDocument paper, out DeskRect box, out float lift)

@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "intercom_inform (night 2026-11-13, audit desk-interaction-02, D5: 'when you catch a mistake you should inform the traveller'): the intercom is clicked with the virtual mouse and every ring pill is pressed with it. Day 1 at 1920x1080 and 1280x1024, then day 12 at both. With no difference logged the hub shows no Tell entry; after a difference is logged the hub shows 'Tell them >' (cap height at least 11 px), which opens one option per difference, the newest first and at most three; pressing one makes the desk name the difference and the traveller answer in their voice, with no verdict and no evidence. RIG HELP (said in intercom_report.txt): a difference is logged by raising the workbench's Logged event with a proved deviation, because the honest travellers of day 1 give no real pair that disagrees."
+   "text": "intercom_inform (night 2026-11-13, audit desk-interaction-02, D5: 'when you catch a mistake you should inform the traveller', wave-c-rests). Day 1 at 1920x1080 and 1280x1024, then day 12 at both. Every step is real input: the intercom is clicked with the virtual mouse, every ring pill is pressed with it, and the difference is logged by two real compare picks (case 2 of seed 12345 has a photo that is not the traveller: the traveller's face, then the passport's Photo box, as person_d1 does). With no difference logged the hub shows no Tell entry; after the picks the hub shows 'Tell them >' (cap height at least 11 px), which opens one option per difference, the newest first and at most three (the order of several differences is pinned by ConfrontationsTests: the honest travellers of day 1 give one real pair); pressing one makes the traveller answer in their voice, with no verdict and no evidence. Day 12 has no real pair for this seed: RIG HELP there (said in intercom_report.txt): informLog raises the workbench's Logged event with proved deviations that carry the real long values of day 1 (a photo key, a destination), to measure the option's cap height on the fullest ring."
   },
   {
    "op": "title"
@@ -101,9 +101,70 @@
    "f": 0.5
   },
   {
-   "op": "informLog",
-   "name": "d1_one",
-   "text": "Currency"
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "counterDrag",
+   "name": "c2_passport",
+   "text": "office"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personFace",
+   "name": "c2_face"
+  },
+  {
+   "op": "personPick",
+   "text": "Photo",
+   "name": "c2_photo"
+  },
+  {
+   "op": "personReadout",
+   "text": "face vs photo",
+   "name": "c2_readout_photo"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
   },
   {
    "op": "click",
@@ -115,65 +176,21 @@
   },
   {
    "op": "informRead",
-   "name": "d1_one",
+   "name": "d1_photo",
    "text": "has"
   },
   {
    "op": "still",
-   "name": "d1_one_ring"
+   "name": "d1_photo_ring"
   },
   {
    "op": "informOpen",
-   "name": "d1_one",
-   "text": "Currency"
-  },
-  {
-   "op": "informPick",
-   "name": "d1_one"
+   "name": "d1_photo",
+   "text": "Photo"
   },
   {
    "op": "informBack",
-   "name": "d1_one"
-  },
-  {
-   "op": "informRead",
-   "name": "d1_one_told",
-   "text": "none"
-  },
-  {
-   "op": "call",
-   "target": "TravellerWheel.Close"
-  },
-  {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "informLog",
-   "name": "d1_four",
-   "text": "Language,Culture,Technology,Seal"
-  },
-  {
-   "op": "click",
-   "target": "Intercom"
-  },
-  {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "informRead",
-   "name": "d1_four",
-   "text": "has"
-  },
-  {
-   "op": "informOpen",
-   "name": "d1_four",
-   "text": "Seal,Technology,Culture"
-  },
-  {
-   "op": "informBack",
-   "name": "d1_four_end"
+   "name": "d1_photo"
   },
   {
    "op": "call",
@@ -212,7 +229,7 @@
   {
    "op": "informOpen",
    "name": "d1_1280",
-   "text": "Seal,Technology,Culture"
+   "text": "Photo"
   },
   {
    "op": "informPick",
@@ -221,6 +238,11 @@
   {
    "op": "informBack",
    "name": "d1_1280_end"
+  },
+  {
+   "op": "informRead",
+   "name": "d1_1280_told",
+   "text": "none"
   },
   {
    "op": "call",
@@ -302,7 +324,7 @@
   {
    "op": "informLog",
    "name": "d12_two",
-   "text": "Currency,Language"
+   "text": "Photo=m/skin4/face-c/grey,Destination=Periclean Athens (Ancient)"
   },
   {
    "op": "click",
@@ -324,7 +346,7 @@
   {
    "op": "informOpen",
    "name": "d12_has",
-   "text": "Language,Currency"
+   "text": "Destination,Photo"
   },
   {
    "op": "informPick",
@@ -367,7 +389,7 @@
   {
    "op": "informOpen",
    "name": "d12_1280",
-   "text": "Currency"
+   "text": "Photo"
   },
   {
    "op": "informPick",

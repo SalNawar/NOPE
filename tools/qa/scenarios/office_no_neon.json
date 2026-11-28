@@ -72,6 +72,24 @@
    "text": "expect=0"
   },
   {
+   "op": "pick",
+   "x": 944,
+   "y": 415,
+   "name": "neon_headphone_left"
+  },
+  {
+   "op": "pick",
+   "x": 976,
+   "y": 416,
+   "name": "neon_headphone_right"
+  },
+  {
+   "op": "pick",
+   "x": 565,
+   "y": 897,
+   "name": "neon_desk_book"
+  },
+  {
    "op": "call",
    "target": "DeskView.Toggle"
   },
