@@ -17,7 +17,7 @@ public sealed partial class GameManager
     private void HandleDecision(DeskStamp decision)
     {
         bool accepted = decision == DeskStamp.Approved;
-        Debug.Log($"[GameManager] >>> Entering HandleDecision (slot {_activeCaseIndex1Based}, verdict={decision}).");
+        Debug.Log($"[GameManager] >>> Entering HandleDecision (slot {_activeCaseIndex1Based}, verdict={decision}, t={Time.realtimeSinceStartup:F2}).");
         // The booth has no traveller from here (the wheel cannot open); the figure stays for their reaction (R4). The papers are handed back: the guide hears it.
         SetTravellerAtDesk(false, keepFigure: true);
         if (guide != null)

@@ -121,6 +121,7 @@ public sealed partial class GameManager
             travellerView.EndLinger();
         EndReaction();
         _characterArt?.PresentTraveller(inst.look);
+        Debug.Log($"[GameManager] Traveller shown (t={Time.realtimeSinceStartup:F2}).");
         SetTravellerAtDesk(true, inst.look);
 
         DayCycle.Present(_worldState, inst);
@@ -157,6 +158,7 @@ public sealed partial class GameManager
         _desk.SetDeparting(true);
         travellerView.Leave(linger, () =>
         {
+            Debug.Log($"[GameManager] Traveller left, the bell can call (t={Time.realtimeSinceStartup:F2}).");
             EndReaction();
             _desk.SetDeparting(false);
         });
