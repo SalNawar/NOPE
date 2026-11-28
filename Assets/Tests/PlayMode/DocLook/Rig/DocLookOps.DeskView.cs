@@ -136,7 +136,7 @@ public static partial class DocLookOps
                       string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
     }
 
-    private static IEnumerator DeskViewClickOp(QaRunner runner, QaStep step)
+    internal static IEnumerator DeskViewClickOp(QaRunner runner, QaStep step)
     {
         yield return null;
         string id = "deskViewClick." + (string.IsNullOrEmpty(step.name) ? "click" : step.name);

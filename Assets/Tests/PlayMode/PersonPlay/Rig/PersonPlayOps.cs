@@ -105,12 +105,23 @@ public static class PersonPlayOps
     private static bool Related(GameObject top, GameObject go) =>
         top != null && go != null && (top.transform.IsChildOf(go.transform) || go.transform.IsChildOf(top.transform));
 
-    /// <summary>The reading view (true) or the office view (false) by TAB, as a player turns it; then the camera's blend.</summary>
+    private static int _deskClicks;
+
+    /// <summary>The desk view (true: a click on the desk) or the office view (false: TAB), as a player turns it; then the camera's blend.</summary>
     private static IEnumerator ToView(QaRunner r, bool reading)
     {
         DeskView view = QaGame.Find<DeskView>();
         if (view == null || view.IsOn == reading)
             yield break;
+        if (reading)
+        {
+            // D81: a player enters the desk view by a click on the desk; the next click (the caller's press on the passport) lifts it
+            yield return DocLookOps.DeskViewClickOp(r, new QaStep { op = "deskViewClick", text = "mat", name = "person" + ++_deskClicks });
+            yield return QaGame.Until(() => view.IsOn, 3f, "the desk view");
+            yield return Secs(1.2f);
+            yield return QaGame.UntilCameraStill(8f);
+            yield break;
+        }
         // D81: TAB from the mat framing pans to the rack framing; a second TAB leaves
         for (int taps = 0; taps < 2 && view.IsOn != reading; taps++)
         {
