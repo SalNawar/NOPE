@@ -67,10 +67,6 @@ MonoBehaviour:
     text: AVVISO DI DEVIAZIONE TEMPORALE
     gloss: 0
     tier: 0
-  - key: citation.acknowledge
-    text: Preso atto
-    gloss: 0
-    tier: 0
   - key: window.settings
     text: Impostazioni
     gloss: 0

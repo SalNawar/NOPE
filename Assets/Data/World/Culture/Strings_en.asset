@@ -88,10 +88,6 @@ MonoBehaviour:
     text: TIMELINE DEVIATION NOTICE
     gloss: 0
     tier: 1
-  - key: citation.acknowledge
-    text: Acknowledge
-    gloss: 1
-    tier: 1
   - key: window.settings
     text: Settings
     gloss: 0
