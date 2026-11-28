@@ -1,0 +1,56 @@
+using System.Collections.Generic;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+/// <summary>
+/// Audit other-03 (Saleh, 2026-10-19: "there is a pink thing here?"): pink in Unity is a
+/// renderer with a missing material or an error shader. No renderer of a shipped scene or of
+/// an art prefab may have an empty material slot, an unsupported shader or the error shader.
+/// </summary>
+public class MissingMaterialTests
+{
+    private static readonly string[] Scenes =
+    {
+        "Assets/Scenes/TitleScene.unity", "Assets/Scenes/OfficeScene.unity",
+        "Assets/Scenes/OfficeGameplay.unity", "Assets/Scenes/HomeScene.unity",
+    };
+
+    private static void Scan(string where, GameObject root, List<string> faults)
+    {
+        foreach (Renderer r in root.GetComponentsInChildren<Renderer>(true))
+        {
+            // A particle or trail renderer with no slot is not drawn; only a slot that exists counts.
+            Material[] slots = r.sharedMaterials;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                Material m = slots[i];
+                string path = r.transform.name + "[" + i + "]";
+                for (Transform t = r.transform.parent; t != null; t = t.parent) path = t.name + "/" + path;
+                if (m == null) faults.Add($"{where}: {path} has a null material");
+                else if (m.shader == null || !m.shader.isSupported || m.shader.name == "Hidden/InternalErrorShader")
+                    faults.Add($"{where}: {path} material {m.name} has the shader {(m.shader == null ? "null" : m.shader.name)} (error or unsupported)");
+            }
+        }
+    }
+
+    [Test]
+    public void NoRendererOfAShippedSceneOrArtPrefab_HasAMissingMaterialOrErrorShader()
+    {
+        var faults = new List<string>();
+        foreach (string path in Scenes)
+        {
+            var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            foreach (GameObject root in scene.GetRootGameObjects()) Scan(path, root, faults);
+            EditorSceneManager.CloseScene(scene, true);
+        }
+        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Art" }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (prefab != null) Scan(path, prefab, faults);
+        }
+        Assert.IsEmpty(faults, string.Join("\n", faults));
+    }
+}
