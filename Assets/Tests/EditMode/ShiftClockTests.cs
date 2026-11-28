@@ -196,4 +196,21 @@ public class ShiftClockTests
         Assert.Throws<ArgumentOutOfRangeException>(() => new ShiftClock(-1, 1020, 60f));
         Assert.Throws<ArgumentOutOfRangeException>(() => new ShiftClock(540, 1441, 60f));
     }
+
+    /// <summary>The clock text of a normal day (09:00 to 17:00) and a shifted day (13:00 to 21:00) at start, middle and end (sweep 2 line 10).</summary>
+    [Test]
+    public void ClockText_NormalAndShiftedDay_AtStartMiddleAndEnd()
+    {
+        foreach ((int start, int end, string a, string b, string c) in new[] { (540, 1020, "09:00", "13:00", "17:00"), (780, 1260, "13:00", "17:00", "21:00") })
+        {
+            var clock = new ShiftClock(start, end, 480f);
+            clock.Start();
+            Assert.AreEqual(a, ShiftClock.Format(clock.CurrentMinute), "start");
+            clock.Tick(240f);
+            Assert.AreEqual(b, ShiftClock.Format(clock.CurrentMinute), "middle");
+            clock.Tick(500f);
+            Assert.AreEqual(c, ShiftClock.Format(clock.CurrentMinute), "end: the clock stops on the closing hour");
+            Assert.IsTrue(clock.IsClosed);
+        }
+    }
 }

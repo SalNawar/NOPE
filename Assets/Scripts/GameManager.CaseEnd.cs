@@ -147,6 +147,7 @@ public sealed partial class GameManager
         if (RunManager.HasInstance)
         {
             Debug.Log("[GameManager] <<< Exiting HandleEndingReached (loading title scene).");
+            RunManager.Instance.EndedAfterNight = false; // the shift close: Home has not charged the bills
             RunManager.Instance.LoadTitleScene();
         }
         else

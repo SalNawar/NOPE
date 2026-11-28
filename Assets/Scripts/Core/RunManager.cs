@@ -40,6 +40,9 @@ public sealed class RunManager : MonoBehaviour
     /// </summary>
     public int Mornings { get; private set; }
 
+    /// <summary>True when the run's ending came after the night (Sleep or a cheat route: Home already charged the bills), false when it came at the shift close (GameManager.HandleEndingReached). The evening edition reads it for the wallet.</summary>
+    public bool EndedAfterNight { get; set; }
+
     /// <summary>
     /// The day whose desk the run last left: the day a night's Sleep closes,
     /// or the day a cheat's route (a jump, a skip, a restart) starts from; 0
@@ -523,6 +526,7 @@ public sealed class RunManager : MonoBehaviour
     private void EndRunAt(EndingSO ending)
     {
         World.endingId = ending.id;
+        EndedAfterNight = true;
         SaveNow();
         LoadTitleScene();
     }

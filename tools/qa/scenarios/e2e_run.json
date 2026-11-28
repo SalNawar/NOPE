@@ -503,10 +503,6 @@
       "op": "startShift"
     },
     {
-      "op": "hour",
-      "f": 22
-    },
-    {
       "op": "sign"
     },
     {
