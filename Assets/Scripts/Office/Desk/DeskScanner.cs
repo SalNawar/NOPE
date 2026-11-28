@@ -205,7 +205,7 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
     {
         if (Sounds.Play(cue) || sound == null || placeholder == null)
             return;
-        sound.PlayOneShot(placeholder);
+        Sounds.PlayClip(cue, placeholder, 1f, sound.volume);
     }
 
     /// <summary>Sets the drop area (local XZ) and the bed (local).</summary>

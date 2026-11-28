@@ -1016,7 +1016,7 @@ public sealed partial class SwitchboardView
             _clips[sound] = clip;
         }
         float placeholder = Sounds.Bank != null ? Sounds.Bank.placeholderVolume : 0.5f;
-        _audio.PlayOneShot(clip, volume * placeholder * 2f);
+        Sounds.PlayClip(SwitchboardSounds.CueId(sound), clip, 1f, Mathf.Clamp01(volume * placeholder * 2f));
     }
 
     private void DestroySounds()

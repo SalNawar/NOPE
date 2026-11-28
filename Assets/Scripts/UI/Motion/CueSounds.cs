@@ -7,7 +7,7 @@ using UnityEngine;
 /// placeholder"): Play(id, source) plays the cue through the game's sound
 /// bank when it has a clip (Sounds.Play: each id is SoundCues' and a row
 /// of SOUND_LIST.md), else a short sound made in code once per id through
-/// the source (a click, a snap, a whoosh, a chirp) until its file
+/// the sound pool at the source's volume (a click, a snap, a whoosh, a chirp) until its file
 /// is delivered. Tone and Noise make the placeholders, also for the
 /// stamps' own refusal thunk.
 /// </summary>
@@ -26,8 +26,7 @@ public static class CueSounds
             Placeholders[cue] = clip = Make(cue);
         if (clip == null)
             return;
-        source.pitch = pitch;
-        source.PlayOneShot(clip);
+        Sounds.PlayClip(cue, clip, pitch, source.volume); // the pool's rules apply to a stand-in too
     }
 
     /// <summary>The placeholder of <paramref name="cue"/> (null for a cue that has none).</summary>

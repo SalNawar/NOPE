@@ -75,7 +75,7 @@ public sealed class DeskReaction : MonoBehaviour
         _animating = reaction.kind != ReactionKind.None;
         if (reaction.clip != null && audioSource != null)
         {
-            audioSource.PlayOneShot(reaction.clip);
+            Sounds.PlayClip("desk_reaction", reaction.clip, 1f, audioSource.volume);
             QaSignals.Sound(reaction.clip); // the QA rig's press-to-sound check (GATE-13): a reaction's clip is outside the sound bank
         }
         if (tooltip != null && !string.IsNullOrWhiteSpace(reaction.tooltipKey))
