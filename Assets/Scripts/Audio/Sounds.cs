@@ -172,7 +172,8 @@ public sealed class SoundPlayer : MonoBehaviour
         int voice = _book.Take(now, bank.voiceCap, clip.length / pitch, rank, out int fade);
         if (fade >= 0)
         {
-            Sounds.RaiseVoiced("fade", _cue[fade], _length[fade], fade, now - _start[fade]);
+            if (_cue[fade] != null)
+                Sounds.RaiseVoiced("fade", _cue[fade], _length[fade], fade, now - _start[fade]);
             _cue[fade] = null;
             _fadeFrom[fade] = _sources[fade].volume;
             _fadeStart[fade] = now;
