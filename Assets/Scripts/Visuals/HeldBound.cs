@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 /// <summary>
 /// The bound a held thing's root obeys while it is dragged (DeskDraggable.Bound,
@@ -24,6 +25,12 @@ using System;
 /// on.</item>
 /// <item>A zone change is not a pick-up: the paper starts free in its new
 /// zone and is held from the frame it lies wholly in the new area.</item>
+/// <item>It never enters what it may not lie over (a machine, an object
+/// standing on the desk: the keep-outs): it stops short of the edge on the side
+/// it came from and slides along it (<see cref="DropResolver.Slide"/>), so the
+/// release finds it clear and nothing moves it after (NO-SNAP; D67). Over a
+/// machine that takes a drop there the keep-outs give way with the rest of the
+/// bound.</item>
 /// <item>Over a machine that takes a drop there the bound gives way, so a
 /// paper's centre reaches the machine's bed (the bounce of 2026-11-07: the
 /// chip card at its 0.6 m reading size was held wholly in the reading view,
@@ -37,14 +44,18 @@ using System;
 public sealed class HeldBound
 {
     private DeskRect _area;
-    private bool _set, _onDesk;
-    private float _width, _height;
+    private bool _set, _onDesk, _placed;
+    private float _width, _height, _lastX, _lastY;
 
     /// <summary>True once the held paper has lain wholly in its area in this drag and zone: the bound keeps it there from then on.</summary>
     public bool Holding { get; private set; }
 
     /// <summary>A drag picked the thing up: the next step takes its area afresh and judges where it lay.</summary>
-    public void PickUp() => _set = false;
+    public void PickUp()
+    {
+        _set = false;
+        _placed = false;
+    }
 
     /// <summary>
     /// One follow: the move (desk frame, metres) the bound gives the root.
@@ -60,8 +71,13 @@ public sealed class HeldBound
     /// <paramref name="overMachine"/> is true when the footprint's centre
     /// lies over a machine that takes a drop there (DeskController.DockAt):
     /// the step then gives no move but still keeps the bound's state.
+    /// <paramref name="keepOut"/> lists what the footprint may not enter (null
+    /// for none). <paramref name="from"/> is where the thing lay before the
+    /// drag's first follow (the keep-outs are swept from there: a fast drag's
+    /// first follow can already lie deep inside one); null: the first follow's
+    /// own place.
     /// </summary>
-    public (float x, float y) Step(DeskRect footprint, float growX, float growY, bool onDesk, DeskRect? lies, Func<DeskRect, bool, DeskRect> area, bool overMachine = false)
+    public (float x, float y) Step(DeskRect footprint, float growX, float growY, bool onDesk, DeskRect? lies, Func<DeskRect, bool, DeskRect> area, bool overMachine = false, IReadOnlyList<DeskRect> keepOut = null, DeskRect? from = null)
     {
         var settled = new DeskRect(footprint.CentreX + growX, footprint.CentreY + growY, footprint.Width, footprint.Height);
         bool pickUp = !_set, crossed = _set && onDesk != _onDesk;
@@ -86,6 +102,28 @@ public sealed class HeldBound
         }
         else
             (x, y) = DropResolver.Inside(settled, _area);
-        return overMachine ? (0f, 0f) : (x - settled.CentreX, y - settled.CentreY);
+        if (overMachine)
+            x = y = 0f;
+        else
+        {
+            x -= settled.CentreX;
+            y -= settled.CentreY;
+        }
+        float goX = settled.CentreX + x, goY = settled.CentreY + y;
+        if (!_placed)
+        {
+            _lastX = from.HasValue ? from.Value.CentreX + growX : goX;
+            _lastY = from.HasValue ? from.Value.CentreY + growY : goY;
+        }
+        if (!overMachine)
+        {
+            (goX, goY) = DropResolver.Slide(_lastX, _lastY, goX, goY, settled.Width, settled.Height, keepOut);
+            x = goX - settled.CentreX;
+            y = goY - settled.CentreY;
+        }
+        _lastX = goX;
+        _lastY = goY;
+        _placed = true;
+        return (x, y);
     }
 }

@@ -374,4 +374,27 @@ public class DropResolverTests
         (_, float firstY, _) = DropResolver.Held(new DeskRect(x, lyingY + 0.05f, w, h), area, atOnce);
         Assert.AreEqual(BackStep - h / 2f, firstY, Eps, "its first frame past the lip: held with its top at the lip");
     }
+
+    /// <summary>NO-SNAP: a held thing stops short of a keep-out on the side it came from and slides along it, so the release finds it clear.</summary>
+    [Test]
+    public void Slide_StopsAtTheKeepOutOnTheSideItCameFrom_AndSlidesAlongIt()
+    {
+        var rail = new List<DeskRect> { new DeskRect(1f, 0f, 0.4f, 0.6f) }; // x 0.8 to 1.2, y -0.3 to 0.3
+        // Pulled right across the rail at the same height: it stops at the rail's left edge (half width 0.1), never jumps to its far side.
+        (float x, float y) = DropResolver.Slide(0.3f, 0f, 1.5f, 0f, 0.2f, 0.3f, rail);
+        Assert.AreEqual(0.7f, x, 0.002f);
+        Assert.AreEqual(0f, y, Eps);
+        // Pulled on diagonally: it keeps the y the pointer asks and slides along the edge.
+        (x, y) = DropResolver.Slide(0.3f, 0f, 1.5f, 0.2f, 0.2f, 0.3f, rail);
+        Assert.AreEqual(0.7f, x, 0.002f);
+        Assert.AreEqual(0.2f, y, Eps);
+        // Pulled in from below into the rail: it stops at its near edge.
+        (x, y) = DropResolver.Slide(1f, -0.8f, 1f, 0f, 0.2f, 0.3f, rail);
+        Assert.AreEqual(1f, x, Eps);
+        Assert.AreEqual(-0.45f, y, 0.002f);
+        // Clear of it: nothing moves; a thing that starts over a keep-out is not held fast by it.
+        Assert.AreEqual((0.5f, 0.1f), DropResolver.Slide(0.2f, 0.1f, 0.5f, 0.1f, 0.2f, 0.3f, rail));
+        Assert.AreEqual((1.5f, 0f), DropResolver.Slide(1f, 0f, 1.5f, 0f, 0.2f, 0.3f, rail));
+        Assert.AreEqual((0.4f, 0.4f), DropResolver.Slide(0.1f, 0.1f, 0.4f, 0.4f, 0.2f, 0.3f, null));
+    }
 }

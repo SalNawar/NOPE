@@ -211,6 +211,14 @@ public static class QaGame
     {
         if (pathOrName == NoChip)
             return NoChipPaper();
+        if (pathOrName != null && pathOrName.StartsWith("paper:", StringComparison.Ordinal) && int.TryParse(pathOrName.Substring(6), out int wanted))
+        {
+            // The case paper on the desk with this index (NO-SNAP: the several papers share one name).
+            foreach (DeskDocument paper in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+                if (paper.Index == wanted)
+                    return paper.gameObject;
+            throw new InvalidOperationException($"No case paper {wanted} is on the desk.");
+        }
         if (pathOrName == ChipPassport || pathOrName == ChipCard)
             return ChipPaper(pathOrName == ChipCard);
         for (int i = 0; i < SceneManager.sceneCount; i++)
