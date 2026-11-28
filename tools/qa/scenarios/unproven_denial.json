@@ -302,6 +302,19 @@
     },
     {
       "op": "personCitation",
+      "name": "u2_slip_1920",
+      "text": "finding"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "personCitation",
       "name": "u2_slip_desk_1920",
       "text": "desk"
     }
