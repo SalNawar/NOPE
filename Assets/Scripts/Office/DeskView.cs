@@ -89,6 +89,11 @@ public sealed class DeskView : MonoBehaviour
     /// <summary>The reading camera's share of the live camera state (0 the office pose, 1 the reading pose, the blend's eased weight between): the QA rig's steady check reads it (QaGame); nothing draws by it (D57).</summary>
     public static float ReadingBlend { get; private set; }
 
+    /// <summary>True while papers may be opened, lifted to read and tinted or picked (D82: only in the desk view); always true while no desk view is bound (a room without the art office's cameras cannot tilt).</summary>
+    public static bool PapersOpen => DeskViewRules.PapersOpen(_liveBound, _liveOn);
+
+    private static bool _liveBound, _liveOn;
+
     /// <summary>How deep a blend from the middle of another blend is followed (Cinemachine nests one per interrupted blend).</summary>
     private const int MaxNestedBlends = 8;
 
@@ -141,6 +146,7 @@ public sealed class DeskView : MonoBehaviour
         _hookOwner = null;
         _before = null;
         ReadingBlend = 0f;
+        _liveBound = _liveOn = false;
     }
 
     private void OnEnable() => CinemachineCore.CameraUpdatedEvent.AddListener(HandleCameraUpdated);
@@ -182,7 +188,7 @@ public sealed class DeskView : MonoBehaviour
     {
         if (mat != null)
         {
-            mat.onClick.AddListener(Toggle);
+            mat.onClick.AddListener(ClickIn);
             mat.gameObject.SetActive(false);
         }
         if (backButton != null)
@@ -198,7 +204,10 @@ public sealed class DeskView : MonoBehaviour
     private void OnDestroy()
     {
         if (_hookOwner == this)
+        {
             _hookOwner = null;
+            _liveBound = _liveOn = false;
+        }
         if (_desk != null)
             _desk.PaperExamined -= HandlePaperLanded;
     }
@@ -220,6 +229,8 @@ public sealed class DeskView : MonoBehaviour
             return;
 
         _office = office;
+        _liveBound = true;
+        _liveOn = IsOn;
         _matCentre = matCentre;
         Vector3 level = Vector3.ProjectOnPlane(office.transform.forward, Vector3.up);
         if (level.sqrMagnitude < 1e-6f)
@@ -261,9 +272,21 @@ public sealed class DeskView : MonoBehaviour
         float pitch = DeskViewPose.Pitch(tuning);
         Quaternion look = Quaternion.LookRotation(LevelForward, Vector3.up) * Quaternion.Euler(pitch, 0f, 0f);
 
-        if (DeskLayout.Bound && config.layout != null &&
-            LensFit.Reading(DeskViewPose.Targets(tuning, DeskLayout.Mat.Rect, config.layout.Homes), pitch, _readingFov, aspect,
-                            DeskViewPose.TopMargin(tuning, aspect), tuning.bottomMargin, tuning.sideMargin, FrontEdge(config.layout.deskTop.Rect), out ReadingPose pose))
+        ReadingPose pose = default;
+        bool solved = false;
+        if (DeskLayout.Bound && config.layout != null)
+        {
+            // D81: straight down on the mat, its width filling the knob's share; the old solve (every framed home inside the margins) when the knob is 0
+            if (DeskViewPose.MatFit(tuning, DeskLayout.Mat.Rect, _readingFov, aspect, out var fit))
+            {
+                pose = new ReadingPose(fit.aimX, fit.aimY, fit.distance, 0f);
+                solved = true;
+            }
+            else
+                solved = LensFit.Reading(DeskViewPose.Targets(tuning, DeskLayout.Mat.Rect, config.layout.Homes), pitch, _readingFov, aspect,
+                                         DeskViewPose.TopMargin(tuning, aspect), tuning.bottomMargin, tuning.sideMargin, FrontEdge(config.layout.deskTop.Rect), out pose);
+        }
+        if (solved)
         {
             DeskFrame frame = DeskLayout.Frame;
             float p = pitch * Mathf.Deg2Rad;
@@ -301,11 +324,18 @@ public sealed class DeskView : MonoBehaviour
         return along > 0f;
     }
 
-    /// <summary>The mat's click: tilts into the reading view, or back (only while the toggle is live).</summary>
+    /// <summary>The scenarios' and the QA rig's toggle: into the desk view, or back (only while the toggle is live).</summary>
     public void Toggle()
     {
         if (_toggleLive)
             Set(!IsOn, CameraMoveCause.ViewKey);
+    }
+
+    /// <summary>A plain click on the desk, the mat or a paper in the office view (D81: click the desk for the top view): eases into the desk view. In the desk view a click on the mat does nothing (Tab, Back or the wheel leave it); a drag or a drop never calls it (the EventSystem sends no click after a drag).</summary>
+    public void ClickIn()
+    {
+        if (_toggleLive && !IsOn)
+            Set(true, CameraMoveCause.ViewKey);
     }
 
     /// <summary>Tilts into the reading view for a document laid on the desk (D1: the drop tilt, tagged so when a paper landed this frame; from an older caller that names no cause and lands no paper, the move stays untagged so the QA camera logger shows it; no-op if it is on, or while the desk takes no input).</summary>
@@ -451,6 +481,7 @@ public sealed class DeskView : MonoBehaviour
             return;
 
         IsOn = on;
+        _liveOn = on;
         LastCause = cause;
         _sinceMove = 0f;
         _sinceMoveFrame = Time.frameCount;

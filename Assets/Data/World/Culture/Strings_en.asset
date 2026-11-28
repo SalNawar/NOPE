@@ -1609,8 +1609,8 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: keys.desk.stamps
-    text: Switch between the office view and the reading view (the stamp rack is
-      in the reading view)
+    text: Switch between the office view and the desk view (the stamp rack is
+      in the desk view)
     gloss: 0
     tier: 1
   - key: keys.desk.pc
@@ -1619,7 +1619,7 @@ MonoBehaviour:
     tier: 1
   - key: keys.desk.back
     text: 'Back out: a drag, the wheel, a held value, inspect mode, the stamp bar,
-      the switchboard, the city, the reading view. From the plain desk Esc opens
+      the switchboard, the city, the desk view. From the plain desk Esc opens
       Settings'
     gloss: 0
     tier: 1
@@ -2804,7 +2804,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: controls.stampsTab
-    text: READING VIEW
+    text: DESK VIEW
     gloss: 0
     tier: 1
   - key: stamp.zone.handBack

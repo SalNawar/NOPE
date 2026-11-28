@@ -19665,9 +19665,9 @@ MonoBehaviour:
     guidedThroughDay: 9
     basicsTitle: BASICS
     basics:
-    - 'Left-drag moves a paper: small on the counter, full size on the desk.'
+    - 'Left-drag moves a paper: small on the counter, full size on the desk. Click the desk for the desk view. Click a paper there to lift it and read it.'
     - '{inspect}: inspect. Click one value, then another, to compare them.'
-    - '{stamps} or the grey READING VIEW tab: the stamps. Drag one onto the Passport
+    - '{stamps} or the grey DESK VIEW tab: the stamps. Drag one onto the Passport
       and let go: one verdict per Passport.'
     - 'Once the Passport is stamped, drop a paper on the counter: the papers go back
       and the case is decided.'
@@ -20051,13 +20051,13 @@ MonoBehaviour:
       categories: 
       form: 
       target: paper:TC-101
-      text: Drag the Passport from the counter onto the desk to read it.
+      text: Drag the Passport from the counter onto the desk. Click the desk to look down at it.
     - id: inspect
       action: 3
       categories: 
       form: 
       target: paper:TC-101
-      text: Press {inspect} to inspect.
+      text: Click the Passport to lift it and read it. Press {inspect} to inspect.
     - id: destination
       action: 4
       categories: 0a000000

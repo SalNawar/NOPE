@@ -28855,7 +28855,7 @@
       },
       {
         "key": "keys.desk.stamps",
-        "text": "Switch between the office view and the reading view (the stamp rack is in the reading view)",
+        "text": "Switch between the office view and the desk view (the stamp rack is in the desk view)",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -28867,7 +28867,7 @@
       },
       {
         "key": "keys.desk.back",
-        "text": "Back out: a drag, the wheel, a held value, inspect mode, the stamp bar, the switchboard, the city, the reading view. From the plain desk Esc opens Settings",
+        "text": "Back out: a drag, the wheel, a held value, inspect mode, the stamp bar, the switchboard, the city, the desk view. From the plain desk Esc opens Settings",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -30619,7 +30619,7 @@
       },
       {
         "key": "controls.stampsTab",
-        "text": "READING VIEW",
+        "text": "DESK VIEW",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -64765,7 +64765,7 @@
           },
           {
             "native": "Leseansicht",
-            "english": "reading view"
+            "english": "desk view"
           },
           {
             "native": "lesen",
@@ -84313,9 +84313,9 @@
     "guidedThroughDay": 9,
     "basicsTitle": "BASICS",
     "basics": [
-      "Left-drag moves a paper: small on the counter, full size on the desk.",
+      "Left-drag moves a paper: small on the counter, full size on the desk. Click the desk for the desk view. Click a paper there to lift it and read it.",
       "{inspect}: inspect. Click one value, then another, to compare them.",
-      "{stamps} or the grey READING VIEW tab: the stamps. Drag one onto the Passport and let go: one verdict per Passport.",
+      "{stamps} or the grey DESK VIEW tab: the stamps. Drag one onto the Passport and let go: one verdict per Passport.",
       "Once the Passport is stamped, drop a paper on the counter: the papers go back and the case is decided.",
       "{pc} or the grey PC tab: your PC (from day 2 mail, notes and settings; from day 5 the Investigation app, the records and the books).",
       "{back}: back out of what you are doing.",
@@ -84746,7 +84746,7 @@
         "categories": [],
         "form": "",
         "target": "paper:TC-101",
-        "text": "Drag the Passport from the counter onto the desk to read it."
+        "text": "Drag the Passport from the counter onto the desk. Click the desk to look down at it."
       },
       {
         "id": "inspect",
@@ -84754,7 +84754,7 @@
         "categories": [],
         "form": "",
         "target": "paper:TC-101",
-        "text": "Press {inspect} to inspect."
+        "text": "Click the Passport to lift it and read it. Press {inspect} to inspect."
       },
       {
         "id": "destination",

@@ -189,7 +189,7 @@ public class LensFitTests
     [Test]
     public void Reading_CentresBetweenTheMargins_UnlessTheDeskEdgeHoldsItForward()
     {
-        var t = new DeskViewTuning();
+        var t = new DeskViewTuning { pitch = 80f }; // the old solve's pitch (the desk view's own is 89, D81)
         List<(float x, float y, float z)> targets = ApprovedTargets(t);
         ReadingPose pose = Solve(t, 16f / 9f, Front);
         float top = float.MinValue, bottom = float.MaxValue;

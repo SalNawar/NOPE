@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// A physical paper on the desk: a root on the desk plane carrying its
@@ -609,12 +610,20 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         int slot = Inspecting ? SlotUnder(eventData) : -1;
         if (slot >= 0)
             ReadTurns.Settle(GetInstanceID()); // a pick puts the paper down: the next target may lie under it
+        // D82: in the desk view a plain click lifts the paper to read and the next click puts it back (the office view opens nothing)
+        bool pin = DeskViewRules.LiftedAfterClick(_pinned, DeskView.PapersOpen, slot >= 0);
+        if (pin && eventData.enterEventCamera != null)
+            _readEye = eventData.enterEventCamera;
+        _pinned = pin && _readEye != null && ReadTurns.Want(GetInstanceID(), true);
+        if (!_pinned && slot < 0)
+            ReadTurns.Want(GetInstanceID(), false);
         Clicked?.Invoke(this, slot);
     }
 
     /// <summary>In inspect mode, the box under the pointer tints, and the paper asks for the read-close lift (not from the bottom band the lift keeps clear: there the lifted paper would leave the pointer and drop back under it again).</summary>
     public void OnPointerMove(PointerEventData eventData)
     {
+        _over = true;
         SetHovered(Inspecting && click != null && click.Interactable ? SlotUnder(eventData) : -1);
         _pointerOn = Inspecting && _config != null && eventData.position.y >= _config.readClose.bottomMargin * Screen.height;
         if (!_pointerOn)
@@ -686,6 +695,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>The pointer left the paper: no box tints, and a lifted paper settles back.</summary>
     public void OnPointerExit(PointerEventData eventData)
     {
+        _over = false;
         SetHovered(-1);
         _pointerOn = false;
         ReadTurns.Leave(GetInstanceID());
@@ -994,6 +1004,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>True while the pointer is over the paper above the lift's bottom band in inspect mode (OnPointerMove, OnPointerExit).</summary>
     private bool _pointerOn;
 
+    /// <summary>True while the pointer is over the paper (OnPointerMove, OnPointerExit), and while a click has lifted it to read and holds it there until the next click (D82; StepReadClose).</summary>
+    private bool _over, _pinned;
+
     /// <summary>The camera the pointer sees the paper through (the lift goes toward it).</summary>
     private Camera _readEye;
 
@@ -1005,12 +1018,16 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     private Quaternion _restTurn = Quaternion.identity;
 
     /// <summary>True when the paper takes the read-close lift now: it holds the turn, inspect mode is on, the pointer is over it, it lies on the desk, takes input and is not dragged, carried or docked.</summary>
-    private bool ReadWanted => _config != null && _readEye != null && ReadTurns.Lifted == GetInstanceID() && Inspecting && _pointerOn
+    private bool ReadWanted => _config != null && _readEye != null && ReadTurns.Lifted == GetInstanceID() && DeskView.PapersOpen && ((Inspecting && _pointerOn) || _pinned)
         && click != null && click.Interactable && (drag == null || !drag.IsDragging) && !_carry.Running && !_docked && Zone == DeskZone.Desk;
 
     /// <summary>Each frame: the lift's clock moves toward lifted or rest over readClose.seconds (at once under Reduced Motion); a paper that no longer takes the lift gives up its turn.</summary>
     private void StepReadClose(float dt)
     {
+        // D82: a click-lift ends at the next click (OnPointerClick), a press elsewhere, a drag, the turn going to another paper or the desk view ending
+        if (_pinned && (!DeskView.PapersOpen || ReadTurns.Lifted != GetInstanceID() || (drag != null && drag.IsDragging)
+            || (!_over && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)))
+            _pinned = false;
         bool wanted = ReadWanted;
         if (!wanted)
             ReadTurns.Want(GetInstanceID(), false);

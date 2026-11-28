@@ -18,8 +18,14 @@ using System.Collections.Generic;
 [Serializable]
 public sealed class DeskViewTuning
 {
-    /// <summary>Degrees the reading view looks below the horizon (80: nearly straight down onto the papers; kept between level and DeskViewPose.MaxPitch).</summary>
-    public float pitch = 80f;
+    /// <summary>Degrees the desk view looks below the horizon (89: straight down onto the papers, D81; kept between level and DeskViewPose.MaxPitch).</summary>
+    public float pitch = 89f;
+
+    /// <summary>The share of the screen's width the mat fills in the desk view (D81, desk-top-view: 0.93, so a paper at rest shows at least 1.6 times as wide as in the old reading view, where the mat took 0.57); 0 or less gives the old solve (every framed home inside the margins) back.</summary>
+    public float matFill = 0.93f;
+
+    /// <summary>Which share of the width left over beside the mat the view keeps on its right, toward the machine rail (the stamp rack): 0.5 centres the mat, 1 pushes it to the left edge.</summary>
+    public float railBias = 0.85f;
 
     /// <summary>The fallback pose's distance (metres from the aim point back along the view) when there is no desk home map to frame (an art office without it); the solved pose replaces it.</summary>
     public float distance = 0.8f;
@@ -133,6 +139,35 @@ public static class DeskViewPose
     /// <summary>The reading solve's top margin at <paramref name="aspect"/>: the knob's top band of chrome as a share of the half screen (0..1).</summary>
     public static float TopMargin(DeskViewTuning tuning, float aspect) =>
         Math.Min(1f, Math.Max(0f, tuning.topBand) / (CanvasRows(aspect) / 2f));
+
+    /// <summary>
+    /// The desk view's pose (D81): straight down on the mat, its width filling
+    /// <see cref="DeskViewTuning.matFill"/> of the screen's width at
+    /// <paramref name="aspect"/>; the width left over keeps
+    /// <see cref="DeskViewTuning.railBias"/> of itself on the right (the
+    /// machine rail). The mat is centred below the overlay's top band of
+    /// chrome (<see cref="TopMargin"/>); on a screen too short for it, the
+    /// same share of the mat is cut off at its far and near edge. False when
+    /// the knob is 0 or less, or the lens or aspect is bad.
+    /// </summary>
+    public static bool MatFit(DeskViewTuning tuning, DeskRect mat, float fov, float aspect, out (float aimX, float aimY, float distance) pose)
+    {
+        pose = default;
+        if (tuning.matFill <= 0f || fov <= 0f || fov >= 179f || aspect <= 0f || mat.Width <= 0f || mat.Height <= 0f)
+            return false;
+        double tan = Math.Tan(fov * Math.PI / 360.0);
+        double fill = Math.Min(1.0, tuning.matFill);
+        double distance = mat.Width / (fill * 2.0 * tan * aspect);
+        double viewW = 2.0 * distance * tan * aspect, viewH = 2.0 * distance * tan;
+        double spare = viewW - mat.Width;
+        double bias = Math.Max(0.0, Math.Min(1.0, tuning.railBias));
+        double aimX = mat.CentreX - mat.Width / 2.0 - spare * (1.0 - bias) + viewW / 2.0;
+        double band = TopMargin(tuning, aspect) / 2.0 * viewH;
+        double slack = viewH - band - mat.Height;
+        double aimY = mat.CentreY + mat.Height / 2.0 + slack / 2.0 - viewH / 2.0 + band;
+        pose = ((float)aimX, (float)aimY, (float)distance);
+        return true;
+    }
 
     /// <summary>
     /// What the reading pose frames, as points in the desk's frame (x metres

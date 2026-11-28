@@ -57,7 +57,8 @@ public class DeskViewPoseTests
     public void TheDefaults_AreSalehsTilt()
     {
         var t = new DeskViewTuning();
-        Assert.AreEqual(80f, t.pitch, Eps, "Saleh 2026-10-05: the tilt is 80 degrees");
+        Assert.AreEqual(89f, t.pitch, Eps, "D81, Saleh 2026-11-28: the desk view is 90 degrees on top (89: the yaw stays)");
+        Assert.AreEqual(0.93f, t.matFill, Eps, "the mat fills 93 percent of the width (at least 1.6 times the old 57 percent)");
         Assert.Less(t.distance, 1.2f, "the fallback: closer than the old view's 1.2 m to the mat");
         Assert.AreEqual(0.5f, t.seconds, Eps);
         Assert.AreEqual(47.5f, t.fieldOfView, Eps, "the lens main's reading view rested at (50 pushed in by 2.5)");
@@ -219,5 +220,66 @@ public class DeskViewPoseTests
         Assert.AreEqual(1f, DeskViewPose.ControlAlpha(0.6f, 0.6f), Eps, "in by the move's end");
         Assert.AreEqual(1f, DeskViewPose.ControlAlpha(9f, 0.6f), Eps);
         Assert.AreEqual(1f, DeskViewPose.ControlAlpha(0f, 0f), Eps, "a cut (Reduced Motion): at once");
+    }
+
+    private static readonly DeskRect Mat = new DeskRect(0f, 0f, 1.46f, 1.03f);
+
+    /// <summary>The mat's width on the screen as a share of the screen's width, from the pose's distance (straight down).</summary>
+    private static float MatShare(DeskViewTuning t, float aspect, (float aimX, float aimY, float distance) pose) =>
+        Mat.Width / (2f * pose.distance * (float)System.Math.Tan(t.fieldOfView * System.Math.PI / 360.0) * aspect);
+
+    [Test]
+    public void MatFit_FillsTheKnobsShareOfTheWidth_AtBothScreens()
+    {
+        var t = new DeskViewTuning();
+        foreach (float aspect in new[] { 16f / 9f, 5f / 4f })
+        {
+            Assert.IsTrue(DeskViewPose.MatFit(t, Mat, t.fieldOfView, aspect, out var pose));
+            Assert.AreEqual(t.matFill, MatShare(t, aspect, pose), 1e-3f, "aspect " + aspect);
+            Assert.GreaterOrEqual(MatShare(t, aspect, pose), 0.88f, "D81: at least 88 percent of the width");
+        }
+    }
+
+    [Test]
+    public void MatFit_KeepsTheLeftoverWidthOnTheRail_AndTheMatBelowTheTopBand()
+    {
+        var t = new DeskViewTuning();
+        float aspect = 16f / 9f;
+        DeskViewPose.MatFit(t, Mat, t.fieldOfView, aspect, out var pose);
+        float tan = (float)System.Math.Tan(t.fieldOfView * System.Math.PI / 360.0);
+        float viewW = 2f * pose.distance * tan * aspect, viewH = 2f * pose.distance * tan;
+        float left = pose.aimX - viewW / 2f, right = pose.aimX + viewW / 2f;
+        Assert.Less(left, -Mat.Width / 2f, "the mat's left edge is on the screen");
+        Assert.Greater(right, Mat.Width / 2f, "and its right edge");
+        Assert.AreEqual(t.railBias, (right - Mat.Width / 2f) / (viewW - Mat.Width), 1e-3f, "the leftover width sits by the rail");
+        float band = DeskViewPose.TopMargin(t, aspect) / 2f * viewH;
+        float underBand = pose.aimY + viewH / 2f - band; // the world y at the band's lower edge
+        float cutFar = Mat.Height / 2f - underBand, cutNear = (pose.aimY - viewH / 2f) - -Mat.Height / 2f;
+        Assert.AreEqual(cutFar, cutNear, 1e-3f, "a mat taller than the room is cut the same at both edges");
+    }
+
+    [Test]
+    public void MatFit_IsOffWithoutTheKnob_AndRefusesABadLens()
+    {
+        Assert.IsFalse(DeskViewPose.MatFit(new DeskViewTuning { matFill = 0f }, Mat, 47.5f, 1.7f, out _), "0 gives the old solve back");
+        Assert.IsFalse(DeskViewPose.MatFit(new DeskViewTuning(), Mat, 0f, 1.7f, out _));
+        Assert.IsFalse(DeskViewPose.MatFit(new DeskViewTuning(), Mat, 47.5f, 0f, out _));
+    }
+
+    [Test]
+    public void PapersOpen_OnlyInTheDeskView_OrWithoutOne()
+    {
+        Assert.IsFalse(DeskViewRules.PapersOpen(true, false), "D82: the office view opens nothing");
+        Assert.IsTrue(DeskViewRules.PapersOpen(true, true));
+        Assert.IsTrue(DeskViewRules.PapersOpen(false, false), "no desk view bound: nothing can tilt");
+    }
+
+    [Test]
+    public void LiftedAfterClick_TogglesInTheDeskView_AndNeverInTheOffice()
+    {
+        Assert.IsTrue(DeskViewRules.LiftedAfterClick(false, true, false), "a click lifts");
+        Assert.IsFalse(DeskViewRules.LiftedAfterClick(true, true, false), "the second click puts it back");
+        Assert.IsFalse(DeskViewRules.LiftedAfterClick(false, false, false), "the office view lifts nothing");
+        Assert.IsFalse(DeskViewRules.LiftedAfterClick(false, true, true), "a click that picks a value does not pin the paper");
     }
 }

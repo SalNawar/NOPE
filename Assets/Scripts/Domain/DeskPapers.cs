@@ -601,6 +601,20 @@ public static class PaperClicks
     }
 }
 
+/// <summary>
+/// Which of the paper actions the view allows (D82, Saleh 2026-11-28: "I should be able to move documents on the desk but not open them and
+/// highlight them until I go desk view"). Moving, dropping and handing back work in both views; opening, lifting to read, tinting and picking
+/// values work in the desk view only. Pure; DeskView keeps the state, DeskDocument and the booth read it.
+/// </summary>
+public static class DeskViewRules
+{
+    /// <summary>True when papers may be opened, lifted, tinted and picked: the desk view is on, or no desk view is bound (nothing can tilt).</summary>
+    public static bool PapersOpen(bool bound, bool deskViewOn) => !bound || deskViewOn;
+
+    /// <summary>The click-lift after a left-click on a paper (D82): a paper that lies lifted goes back; a paper at rest lifts when papers may open and the click picked no value. True: lifted after the click.</summary>
+    public static bool LiftedAfterClick(bool lifted, bool papersOpen, bool pickedValue) => papersOpen && !pickedValue && !lifted;
+}
+
 // <summary>When the day-1 desk notes show (their text and last day are DeskConfigSO knobs).</summary>
 public static class DeskHints
 {
