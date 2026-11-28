@@ -158,7 +158,8 @@ public static class PcPalette
             case ThemeRoleId.InputPlaceholder:
             case ThemeRoleId.Info:
                 return PcInk.InkMuted;
-            case ThemeRoleId.Tray:
+            case ThemeRoleId.Tray: // the tray clock lies on the tan bar: the theme's dark teal, not the phosphor (2.2 to 1)
+                return PcInk.Ink;
             case ThemeRoleId.TabActive:
             case ThemeRoleId.AcceptButton:
             case ThemeRoleId.FindingMatch:
