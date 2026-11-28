@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "day-jump-start (Saleh x3: 'whe i skip days with cheats i dont go to the begining of the day'; audit other-04, gameplay-progression-40). Days 2, 8, 12, 21 are reached by play's own route (Skip day, one day at a time) and measured at the briefing; then the cheat menu jumps to the same days and each must start the same: clock held at the day's own opening hour, briefing up, whole queue, same hall hour."
+      "text": "day-jump-start (Saleh x3: 'whe i skip days with cheats i dont go to the begining of the day'; audit other-04, gameplay-progression-40). Day T is reached by play's own night: the run stands at day T-1 (jumped there, every earlier day played), today closes as played and sleeps (Skip day), and the briefing of day T is measured. Then the cheat menu jumps to day T from elsewhere and its start must equal: clock held at the day's own opening hour, briefing up, whole queue, same hall hour."
     },
     {
       "op": "title"
@@ -30,7 +30,7 @@
     {
       "op": "waitOffice",
       "n": 2,
-      "f": 180
+      "f": 240
     },
     {
       "op": "wait",
@@ -47,49 +47,13 @@
       "w": 8
     },
     {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 3,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 4,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 5,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 6,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
+      "op": "jumpDay",
+      "n": 7
     },
     {
       "op": "waitOffice",
       "n": 7,
-      "f": 180
+      "f": 240
     },
     {
       "op": "cheat",
@@ -98,7 +62,7 @@
     {
       "op": "waitOffice",
       "n": 8,
-      "f": 180
+      "f": 240
     },
     {
       "op": "wait",
@@ -115,31 +79,13 @@
       "w": 8
     },
     {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 9,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 10,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
+      "op": "jumpDay",
+      "n": 11
     },
     {
       "op": "waitOffice",
       "n": 11,
-      "f": 180
+      "f": 240
     },
     {
       "op": "cheat",
@@ -148,7 +94,7 @@
     {
       "op": "waitOffice",
       "n": 12,
-      "f": 180
+      "f": 240
     },
     {
       "op": "wait",
@@ -165,76 +111,13 @@
       "w": 8
     },
     {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 13,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 14,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 15,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 16,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 17,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 18,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
-    },
-    {
-      "op": "waitOffice",
-      "n": 19,
-      "f": 180
-    },
-    {
-      "op": "cheat",
-      "name": "SkipDay"
+      "op": "jumpDay",
+      "n": 20
     },
     {
       "op": "waitOffice",
       "n": 20,
-      "f": 180
+      "f": 240
     },
     {
       "op": "cheat",
@@ -243,7 +126,7 @@
     {
       "op": "waitOffice",
       "n": 21,
-      "f": 180
+      "f": 240
     },
     {
       "op": "wait",
