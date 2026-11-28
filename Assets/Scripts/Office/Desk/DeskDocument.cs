@@ -754,7 +754,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _feelDirty = true;
     }
 
-    /// <summary>The paper's physics feel (Saleh 2026-10-17: "KEEP IT TOP DOWN BUT GIVE IT PHYSICS"; 1018a: "all documents are stiff"): its swing and bend while held, its settle and hop when let go, its refusal's shake.</summary>
+    /// <summary>The paper's physics feel (Saleh 2026-10-17: "KEEP IT TOP DOWN BUT GIVE IT PHYSICS"; 1018a: "all documents are stiff"): its swing while held, its hop when let go, its refusal's shake.</summary>
     private readonly PaperPhysics _physics = new PaperPhysics();
 
     /// <summary>The paper's kind (its solid: a sheet, a booklet, a card; every one rigid, D82).</summary>

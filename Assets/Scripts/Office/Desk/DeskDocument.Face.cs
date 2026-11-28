@@ -6,9 +6,9 @@ using UnityEngine.Rendering;
 /// <summary>
 /// The paper as one solid thing (D82, Saleh 2026-11-28: "my dude just make
 /// real 3d objects"; DeskDocument's face half): its solid (PaperSolid: a
-/// sheet 1.2 mm, a card 2 mm, a passport's two 4 mm halves; DeskConfigSO's
-/// thickness knobs), worn by its face (DeskPaperDepth.Wear), and its print
-/// baked each frame onto the solid's top face (FaceBake): the face art, the
+/// sheet 2 mm, a card 3 mm, a passport's two 6 mm halves (12 mm shut);
+/// DeskConfigSO's thickness knobs), worn by its face (DeskPaperDepth.Wear),
+/// and its print baked onto the solid's top face (FaceBake): the face art, the
 /// texts, the fills and lines, the seal and marks, the photo, the stamps, the
 /// box tints and the UV and microprint marks all land in the face texture and
 /// move with the solid as one. No printed part is drawn to the screen. The
@@ -19,7 +19,7 @@ using UnityEngine.Rendering;
 /// </summary>
 public sealed partial class DeskDocument
 {
-    /// <summary>The paper's face texture (its print, baked each frame), its command buffer and the parts it draws.</summary>
+    /// <summary>The paper's face texture (its print, baked when it changes and every 30 frames), its command buffer and the parts it draws.</summary>
     private RenderTexture _faceTexture;
     private CommandBuffer _bake;
     private readonly List<Renderer> _printParts = new List<Renderer>();
