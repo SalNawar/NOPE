@@ -300,6 +300,8 @@ public sealed class DeskSlideIn : MonoBehaviour
     /// <summary>Plays <paramref name="cue"/>'s sound (DeskSlides.Sound): its clip in the bank, else its stand-in through the house fallback (CueSounds: the stand-in's bank clip, else its placeholder), for every slider.</summary>
     private void Sound(SlideCue cue)
     {
+        if (!_slides.Sounds(cue.Kind, UiMotion.Amount.Still))
+            return;
         (string id, string standIn, float pitch) = _slides.Sound(cue.Kind);
         if (!Sounds.Play(id))
             CueSounds.Play(standIn, _sound, pitch);

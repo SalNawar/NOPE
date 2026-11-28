@@ -314,6 +314,26 @@ public sealed class DeskSlides
     /// <summary><paramref name="px"/> on a screen <paramref name="screenHeight"/> px high, as px at referenceHeight: the trigger and the hysteresis are set at 1080p and scale with the screen's height (UNITY_PLAN 5.2).</summary>
     public float ToReference(float px, float screenHeight) => px * referenceHeight / Math.Max(1f, screenHeight);
 
+    /// <summary>
+    /// True when the cue <paramref name="kind"/> sounds: a machine's move has ONE sound, the one that matches its motion (the out
+    /// shush, the way home's reversed shush; with Reduced Motion, which has no shush, the knock out and the clack home). The
+    /// unlatch tick, the knock and the clack of a moving machine stay silent, since they came within 50 ms of the shush.
+    /// A hand-off loser's way home has its own.
+    /// </summary>
+    public bool Sounds(SlideCueKind kind, bool still)
+    {
+        switch (kind)
+        {
+            case SlideCueKind.Unlatch:
+                return false;
+            case SlideCueKind.Peak:
+            case SlideCueKind.Seat:
+                return still;
+            default:
+                return true;
+        }
+    }
+
     /// <summary>The sound of <paramref name="kind"/>: its id in the sound list, the stand-in that sounds until the list delivers that clip, and the stand-in's pitch (the hand-off loser's is the reversed shush, cut short with its retract).</summary>
     public (string id, string standIn, float pitch) Sound(SlideCueKind kind)
     {
