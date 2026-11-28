@@ -83,15 +83,15 @@ public static class EveningEdition
 
     /// <summary>
     /// The items a run that ended early (fired, bankrupt, welfare) tells from its own record: the day reached, the cases decided with
-    /// the citations and detentions, the wallet. Facts only, no ranking (Saleh: no judgement). <paramref name="format"/> is the string
+    /// the citations and detentions, the wallet after tonight's <paramref name="bills"/> (the shift ledger's "Wallet after bills"). Facts only, no ranking (Saleh: no judgement). <paramref name="format"/> is the string
     /// table's lookup (key, arguments); the keys are <see cref="DeskKey"/>, <see cref="CasesKey"/> and <see cref="WalletKey"/>.
     /// </summary>
-    public static List<string> RunItems(int day, int cases, int citations, int detained, int money, string currency,
+    public static List<string> RunItems(int day, int cases, int citations, int detained, int money, int bills, string currency,
                                         System.Func<string, object[], string> format) => new List<string>
     {
         format(DeskKey, new object[] { day }),
         format(CasesKey, new object[] { cases, citations, detained }),
-        format(WalletKey, new object[] { money, currency })
+        format(WalletKey, new object[] { ShiftReport.From(null, 0, money, bills).WalletAfterBills, currency })
     };
 
     /// <summary>The string keys of <see cref="RunItems"/> (ui strings, world_source.json).</summary>
