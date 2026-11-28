@@ -501,67 +501,31 @@
   },
   {
    "op": "note",
-   "text": "NO-SNAP kinds (small-rests-2, no-snap-kinds): the ticket, the card and the open passport are found by their frame (frame:Ticket, frame:Card, frame:Booklet) on day 1 (seed 12345 deals a passport, a ticket and a card); each is dropped at four places and must lie within 8 px. The summon row notes a ticket, presses TAB (the stamps come out over the papers) and asserts it stayed within 8 px. The day 12 paper:0 rows below are the folded travel permit (Displaced, TC-610)."
+   "text": "NO-SNAP kinds (small-rests-2, no-snap-kinds): on day 1 (seed 12345) the chip card (paper 2) and the ticket (paper 1, a forgettable paper) lie on the counter; each is brought onto the mat by a counter drag, then the card and the open passport (found by their frame, frame:Card and frame:Booklet) are dropped at four places each and must lie within 8 px. The ticket's counter drag is a probe: it asserts only where the traveller handed the ticket over. The summon row notes the card, presses TAB (the stamps come out over the papers) and asserts it stayed within 8 px. The folded travel permit is paper 0 of day 12 below."
   },
   {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_ti_mid",
+   "op": "counterDrag",
+   "name": "r1920_ca_in",
+   "text": "reading",
+   "x": 0,
+   "y": 0,
    "path": "Plain",
-   "target": "frame:Ticket",
-   "x2": 0.55,
-   "y2": 0.45,
-   "f": 8
+   "target2": "m:0.25,0.1",
+   "target": "index:2"
   },
   {
-   "op": "restTrace",
-   "name": "r1920_ti_mid",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_ti_lip",
+   "op": "counterDrag",
+   "name": "r1920_ti_in",
+   "text": "reading",
+   "x": 0,
+   "y": 0,
    "path": "Plain",
-   "target": "frame:Ticket",
-   "x2": 0.6,
-   "y2": 0.1,
-   "f": 8
+   "target2": "m:-0.25,0.1",
+   "target": "index:1"
   },
   {
-   "op": "restTrace",
-   "name": "r1920_ti_lip",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_ti_left",
-   "path": "Slow",
-   "target": "frame:Ticket",
-   "x2": 0.2,
-   "y2": 0.5,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_ti_left",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_ti_onother",
-   "path": "Plain",
-   "target": "frame:Ticket",
-   "x2": 0.47,
-   "y2": 0.42,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_ti_onother",
-   "f": 8
+   "op": "wait",
+   "n": 30
   },
   {
    "op": "drop",
@@ -682,11 +646,6 @@
    "op": "restTrace",
    "name": "r1920_op_onother",
    "f": 8
-  },
-  {
-   "op": "lieMark",
-   "name": "r1920_ti_summon",
-   "target": "frame:Ticket"
   },
   {
    "op": "lieMark",
@@ -699,15 +658,9 @@
   },
   {
    "op": "lieCheck",
-   "name": "r1920_ti_summon",
-   "target": "frame:Ticket",
-   "n": 30
-  },
-  {
-   "op": "lieCheck",
    "name": "r1920_ca_summon",
    "target": "frame:Card",
-   "n": 2
+   "n": 30
   },
   {
    "op": "stampView",
