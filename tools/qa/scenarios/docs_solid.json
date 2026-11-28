@@ -453,6 +453,61 @@
       "op": "res",
       "w": 1920,
       "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "note",
+      "text": "The passport shuts as it is handed back on the counter: it is stamped first (the counter refuses an unstamped passport), then the hand-back's frames at full width."
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampTab",
+      "name": "solid"
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "solid"
+    },
+    {
+      "op": "recStart",
+      "name": "r_passport_handback",
+      "w": 1920
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "solid"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "r_passport_handback"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "o_passport_handback"
     }
   ]
 }
