@@ -337,7 +337,23 @@ public sealed class DeskStampTray : MonoBehaviour
             deskView.Changed += ShowTab;
         _handles = new[] { MakeHandle(DeskStamp.Approved, approvedStamp, approvedDie), MakeHandle(DeskStamp.Denied, deniedStamp, deniedDie) };
         _thunk = CueSounds.Tone("StampThunk", 70f, 0.16f, 0.7f);
+        CultureThemeService.LabelsChanged += PrintPlateWords;
         Show();
+    }
+
+    /// <summary>The verdict words on the plates (WearWord), as <c>(text, approved)</c>.</summary>
+    private readonly List<(TextMeshPro Text, bool Approved)> _plateWords = new List<(TextMeshPro, bool)>();
+
+    /// <summary>Prints the plates' words again in the papers' language and its font (CultureThemeService.LabelsChanged).</summary>
+    private void PrintPlateWords()
+    {
+        foreach ((TextMeshPro text, bool approved) in _plateWords)
+        {
+            if (text == null)
+                continue;
+            text.font = UiText.PaperFace(daterFont);
+            text.text = Word(approved);
+        }
     }
 
     /// <summary>A dater of the rack: its parts by the prop contract's names, its drag (carried stampHover over the desk, its die over the pointer's spot) and its side button (re-ink).</summary>
@@ -405,6 +421,7 @@ public sealed class DeskStampTray : MonoBehaviour
 
     private void OnDestroy()
     {
+        CultureThemeService.LabelsChanged -= PrintPlateWords;
         if (deskView != null)
             deskView.Changed -= ShowTab;
         if (_thunk != null)
@@ -518,7 +535,8 @@ public sealed class DeskStampTray : MonoBehaviour
         var word = new GameObject("Word").AddComponent<TextMeshPro>();
         word.transform.SetParent(holder, false);
         word.gameObject.layer = holder.gameObject.layer;
-        word.font = daterFont;
+        _plateWords.Add((word, approved));
+        word.font = UiText.PaperFace(daterFont);
         word.text = Word(approved);
         word.color = Ink(approved);
         word.alignment = TextAlignmentOptions.Midline;

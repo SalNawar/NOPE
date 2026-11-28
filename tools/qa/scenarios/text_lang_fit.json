@@ -1,0 +1,1272 @@
+{
+  "name": "text_lang_fit",
+  "owner": "TEXT-LANG",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "text_lang_fit (audit ui-text-03, greek-font): the reading language through the 7 languages (the culture leader greece, egypt, italy, germany, china, japan, none = English), one day each from day 12, at 1920x1080. Per language: the office view, the desk view rack framing, the open rulebook, the PC Lens screen, and Home. qaTexts asserts no truncated, overflowing or edge-crossing text; probe asserts no LiberationSans glyph on screen."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12,
+      "f": 240
+    },
+    {
+      "op": "briefingMemoClear"
+    },
+    {
+      "op": "cheat",
+      "name": "ForceLeader",
+      "text": "greece"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "el_office",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "el_office"
+    },
+    {
+      "op": "still",
+      "name": "el_office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "el_rack",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "el_rack"
+    },
+    {
+      "op": "still",
+      "name": "el_rack"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "call",
+      "target": "DeskRulebook.Open"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "el_rulebook",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "el_rulebook"
+    },
+    {
+      "op": "still",
+      "name": "el_rulebook"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "click",
+      "target": "StartButton"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "click",
+      "target": "App_investigation"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "el_lens",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "el_lens"
+    },
+    {
+      "op": "still",
+      "name": "el_lens"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "qaHome",
+      "name": "el_home",
+      "n": 1,
+      "f": 120
+    },
+    {
+      "op": "waitOffice",
+      "n": 13,
+      "f": 240
+    },
+    {
+      "op": "briefingMemoClear"
+    },
+    {
+      "op": "cheat",
+      "name": "ForceLeader",
+      "text": "egypt"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "ar_office",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "ar_office"
+    },
+    {
+      "op": "still",
+      "name": "ar_office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "ar_rack",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "ar_rack"
+    },
+    {
+      "op": "still",
+      "name": "ar_rack"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "call",
+      "target": "DeskRulebook.Open"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "ar_rulebook",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "ar_rulebook"
+    },
+    {
+      "op": "still",
+      "name": "ar_rulebook"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "click",
+      "target": "StartButton"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "click",
+      "target": "App_investigation"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "ar_lens",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "ar_lens"
+    },
+    {
+      "op": "still",
+      "name": "ar_lens"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "qaHome",
+      "name": "ar_home",
+      "n": 1,
+      "f": 120
+    },
+    {
+      "op": "waitOffice",
+      "n": 14,
+      "f": 240
+    },
+    {
+      "op": "briefingMemoClear"
+    },
+    {
+      "op": "cheat",
+      "name": "ForceLeader",
+      "text": "italy"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "it_office",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "it_office"
+    },
+    {
+      "op": "still",
+      "name": "it_office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "it_rack",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "it_rack"
+    },
+    {
+      "op": "still",
+      "name": "it_rack"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "call",
+      "target": "DeskRulebook.Open"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "it_rulebook",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "it_rulebook"
+    },
+    {
+      "op": "still",
+      "name": "it_rulebook"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "click",
+      "target": "StartButton"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "click",
+      "target": "App_investigation"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "it_lens",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "it_lens"
+    },
+    {
+      "op": "still",
+      "name": "it_lens"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "qaHome",
+      "name": "it_home",
+      "n": 1,
+      "f": 120
+    },
+    {
+      "op": "waitOffice",
+      "n": 15,
+      "f": 240
+    },
+    {
+      "op": "briefingMemoClear"
+    },
+    {
+      "op": "cheat",
+      "name": "ForceLeader",
+      "text": "germany"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "de_office",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "de_office"
+    },
+    {
+      "op": "still",
+      "name": "de_office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "de_rack",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "de_rack"
+    },
+    {
+      "op": "still",
+      "name": "de_rack"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "call",
+      "target": "DeskRulebook.Open"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "de_rulebook",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "de_rulebook"
+    },
+    {
+      "op": "still",
+      "name": "de_rulebook"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "click",
+      "target": "StartButton"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "click",
+      "target": "App_investigation"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "de_lens",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "de_lens"
+    },
+    {
+      "op": "still",
+      "name": "de_lens"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "qaHome",
+      "name": "de_home",
+      "n": 1,
+      "f": 120
+    },
+    {
+      "op": "waitOffice",
+      "n": 16,
+      "f": 240
+    },
+    {
+      "op": "briefingMemoClear"
+    },
+    {
+      "op": "cheat",
+      "name": "ForceLeader",
+      "text": "china"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "zhHans_office",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "zhHans_office"
+    },
+    {
+      "op": "still",
+      "name": "zhHans_office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "zhHans_rack",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "zhHans_rack"
+    },
+    {
+      "op": "still",
+      "name": "zhHans_rack"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "call",
+      "target": "DeskRulebook.Open"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "zhHans_rulebook",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "zhHans_rulebook"
+    },
+    {
+      "op": "still",
+      "name": "zhHans_rulebook"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "click",
+      "target": "StartButton"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "click",
+      "target": "App_investigation"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "zhHans_lens",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "zhHans_lens"
+    },
+    {
+      "op": "still",
+      "name": "zhHans_lens"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "qaHome",
+      "name": "zhHans_home",
+      "n": 1,
+      "f": 120
+    },
+    {
+      "op": "waitOffice",
+      "n": 17,
+      "f": 240
+    },
+    {
+      "op": "briefingMemoClear"
+    },
+    {
+      "op": "cheat",
+      "name": "ForceLeader",
+      "text": "japan"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "ja_office",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "ja_office"
+    },
+    {
+      "op": "still",
+      "name": "ja_office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "ja_rack",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "ja_rack"
+    },
+    {
+      "op": "still",
+      "name": "ja_rack"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "call",
+      "target": "DeskRulebook.Open"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "ja_rulebook",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "ja_rulebook"
+    },
+    {
+      "op": "still",
+      "name": "ja_rulebook"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "click",
+      "target": "StartButton"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "click",
+      "target": "App_investigation"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "ja_lens",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "ja_lens"
+    },
+    {
+      "op": "still",
+      "name": "ja_lens"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "qaHome",
+      "name": "ja_home",
+      "n": 1,
+      "f": 120
+    },
+    {
+      "op": "waitOffice",
+      "n": 18,
+      "f": 240
+    },
+    {
+      "op": "briefingMemoClear"
+    },
+    {
+      "op": "cheat",
+      "name": "ForceLeader"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "en_office",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "en_office"
+    },
+    {
+      "op": "still",
+      "name": "en_office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "en_rack",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "en_rack"
+    },
+    {
+      "op": "still",
+      "name": "en_rack"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "call",
+      "target": "DeskRulebook.Open"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "en_rulebook",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "en_rulebook"
+    },
+    {
+      "op": "still",
+      "name": "en_rulebook"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "click",
+      "target": "StartButton"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "click",
+      "target": "App_investigation"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "qaTexts",
+      "name": "en_lens",
+      "n": 1,
+      "f": 0
+    },
+    {
+      "op": "probe",
+      "name": "en_lens"
+    },
+    {
+      "op": "still",
+      "name": "en_lens"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "qaHome",
+      "name": "en_home",
+      "n": 1,
+      "f": 120
+    },
+    {
+      "op": "waitOffice",
+      "n": 19,
+      "f": 240
+    }
+  ]
+}
