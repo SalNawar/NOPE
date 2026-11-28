@@ -506,7 +506,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
                     PlaceSeal(item);
                     break;
                 case FormItemKind.Photo:
-                    PlacePhoto(item.Rect);
+                    PlacePhoto(item.Rect, item.Size);
                     break;
                 case FormItemKind.Emblem:
                     PlaceMark("Emblem", item.Rect, EmblemArt.Texture(item.Text), cover, TextLift);

@@ -198,6 +198,23 @@ public partial class FormLayoutTests
     }
 
     [Test]
+    public void Art_AWindowNarrowerThan4To5IsFilledByCover_AWideOneIsFitted()
+    {
+        FormSpec spec = ArtPassport();
+        spec.look.art.photo = Box(0.1f, 0.6f, 0.3f, 0.8f);
+        spec.look.art.fields = spec.look.art.fields.Where(f => f.field != 7).ToArray();
+        spec.blocks = spec.blocks.Select(b => b.kind == FormBlockKind.FieldRow ? new FormBlock { kind = b.kind, cells = b.cells.Where(c => !c.IsPhoto).ToArray() } : b).ToArray();
+        FormData data = BookletData();
+        data.HasPhoto = false;
+        FormItem narrow = OnArt(spec, data).Items.Single(i => i.Kind == FormItemKind.Photo);
+        Assert.AreEqual(LookCanvas.PhotoAspect, narrow.Rect.Width / narrow.Rect.Height, 1e-3f, "the box keeps its 4:5");
+        Assert.Greater(narrow.Size, 1f, "a narrow window is covered: its height over the box's");
+        spec.look.art.photo = Box(0.1f, 0.6f, 0.9f, 0.7f);
+        FormItem wide = OnArt(spec, data).Items.Single(i => i.Kind == FormItemKind.Photo);
+        Assert.AreEqual(0f, wide.Size, "a wide window is fitted, no cover");
+    }
+
+    [Test]
     public void Art_TheCheck_FindsAFieldWithoutAPlace_APlaceOffTheFace_AndAValueTooLong()
     {
         FormData probe = BookletData();

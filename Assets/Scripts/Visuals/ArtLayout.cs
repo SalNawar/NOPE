@@ -173,8 +173,7 @@ public static class ArtLayout
             {
                 if (!data.HasPhoto)
                     continue;
-                place = Photo(place);
-                items.Add(Item(FormItemKind.Photo, place, string.Empty, slot));
+                items.Add(PhotoItem(place, slot, out place));
             }
             else
             {
@@ -197,7 +196,7 @@ public static class ArtLayout
         }
 
         if (art.photo.IsSet && !data.HasPhoto)
-            items.Add(Item(FormItemKind.Photo, Photo(On(art.photo))));
+            items.Add(PhotoItem(On(art.photo), -1, out _));
         if (worded)
             foreach (ArtCaption c in art.captions ?? new ArtCaption[0])
                 if (c != null && c.rect.IsSet && !string.IsNullOrWhiteSpace(c.text))
@@ -405,6 +404,19 @@ public static class ArtLayout
     /// <summary>The art's fields in reading order (top to bottom, then left to right): the slots' order.</summary>
     private static IEnumerable<ArtField> Ordered(FormArt art) =>
         (art.fields ?? new ArtField[0]).Where(f => f != null).OrderBy(f => Math.Round(f.value.y0, 2)).ThenBy(f => f.value.x0);
+
+    /// <summary>
+    /// The photo item for <paramref name="window"/>: its 4:5 box (<paramref name="box"/>) as wide as the window
+    /// and centred in it; on a window narrower than 4:5 its Size is the cover, the window's height over the
+    /// box's (over 1), so the desk fills the window by cropping the photo's sides, not by leaving the art's
+    /// window showing above and below it. Size 0: the box is the window's fit (a window as wide as 4:5 or wider).
+    /// </summary>
+    private static FormItem PhotoItem(FaceRect window, int slot, out FaceRect box)
+    {
+        box = Photo(window);
+        float cover = window.Width * 1.001f < window.Height * LookCanvas.PhotoAspect ? window.Height / box.Height : 0f;
+        return new FormItem(FormItemKind.Photo, FormTextRole.Value, box, slot, string.Empty, cover, FormTextAlign.Left);
+    }
 
     /// <summary>The photo's 4:5 window (LookCanvas.PhotoAspect) as large as fits <paramref name="window"/>, centred in it.</summary>
     private static FaceRect Photo(FaceRect window)
