@@ -471,7 +471,7 @@ public sealed class InvestigationUIController : MonoBehaviour
     /// books built the first time and turned to the claim, the steps listed
     /// (the default set until the arrival paper is read, then the kind's; the
     /// papers handed over on arrival received),
-    /// the compare cleared. No window opens or closes.
+    /// the compare cleared. The app's BeginCase closes every PC window of the old case.
     /// </summary>
     private void ShowRich(CaseInstance inst, ContentLibrarySO lib)
     {

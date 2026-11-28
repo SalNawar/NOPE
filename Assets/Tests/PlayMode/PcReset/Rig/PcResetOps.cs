@@ -50,13 +50,14 @@ public static class PcResetOps
                 continue;
             }
             string want = m.Groups[3].Value;
+            bool atLeast = m.Groups[2].Value == ">="; // the operator is part of the check: windows>=1 must not mean windows==1
             bool ok;
             switch (m.Groups[1].Value.ToLowerInvariant())
             {
-                case "windows": ok = windows == int.Parse(want, CultureInfo.InvariantCulture); break;
+                case "windows": ok = Compare(windows, int.Parse(want, CultureInfo.InvariantCulture), atLeast); break;
                 case "sides": ok = empty == (want == "empty"); break;
-                case "river": ok = river >= float.Parse(want, CultureInfo.InvariantCulture); break;
-                case "overlaps": ok = overlaps == int.Parse(want, CultureInfo.InvariantCulture); break;
+                case "river": ok = atLeast ? river >= float.Parse(want, CultureInfo.InvariantCulture) : Mathf.Approximately(river, float.Parse(want, CultureInfo.InvariantCulture)); break;
+                case "overlaps": ok = Compare(overlaps, int.Parse(want, CultureInfo.InvariantCulture), atLeast); break;
                 default: ok = false; break;
             }
             if (!ok)
@@ -65,6 +66,8 @@ public static class PcResetOps
         runner.Assert("pcreset." + QaRunner.Safe(string.IsNullOrEmpty(s.name) ? "state" : s.name), Owner, bad.Count == 0, measured,
             bad.Count == 0 ? $"every check held: {s.text}" : $"expected {s.text}; failed: {string.Join(", ", bad)}");
     }
+
+    private static bool Compare(int value, int want, bool atLeast) => atLeast ? value >= want : value == want;
 
     /// <summary>How many of the CRT's other bands (status, strip, header; anchors in the same canvas) meet the river's box.</summary>
     private static int Overlaps(PaintedCrtReadout crt)
