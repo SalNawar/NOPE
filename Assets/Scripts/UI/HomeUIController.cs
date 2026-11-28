@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -104,7 +105,7 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>Buys the selected upgrade (interactable only while it is buyable).</summary>
     [SerializeField] private Button houseBuyButton;
 
-    /// <summary>Continues to the slot machine.</summary>
+    /// <summary>Continues to the sleep prompt.</summary>
     [SerializeField] private Button shopContinueButton;
 
     [Header("Slot Panel")]
@@ -127,8 +128,11 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>Sleep summary text.</summary>
     [SerializeField] private TMP_Text sleepBodyText;
 
-    /// <summary>Ends the day and advances to tomorrow.</summary>
-    [SerializeField] private Button sleepButton;
+    /// <summary>The bed on the room plate (<see cref="HomeProps.Bed"/>): a click on it ends the night. Built at runtime, a child of the backdrop.</summary>
+    private Button _bed;
+
+    /// <summary>The bed's hover glow (a sibling of <see cref="_bed"/>; off when the pointer leaves or the night ends).</summary>
+    private GameObject _bedGlow;
 
     /// <summary>Spawned bill rows (cleared/rebuilt on refresh).</summary>
     private readonly List<GameObject> _billRows = new();
@@ -175,6 +179,12 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>Pending callback for the sleep button.</summary>
     private Action _onSleep;
 
+    /// <summary>Opens the Night Slots machine from the sleep prompt (a copy of the Sleep plate at the foot left, made in Awake; the slots are a choice, never a step).</summary>
+    private Button _slotsButton;
+
+    /// <summary>Pending callback for the slots plate.</summary>
+    private Action _onSlots;
+
     /// <summary>True if the expenses panel and its continue button are wired, so it can be shown and left (audit R4-014: a panel without its button would strand the flow).</summary>
     public bool HasExpensesPanel => expensesPanel != null && expensesContinueButton != null;
 
@@ -188,7 +198,7 @@ public sealed class HomeUIController : MonoBehaviour
     public bool HasSlotPanel => slotPanel != null && slotContinueButton != null && slotMachine != null;
 
     /// <summary>True if the sleep panel is wired and can be shown.</summary>
-    public bool HasSleepPanel => sleepPanel != null && sleepButton != null;
+    public bool HasSleepPanel => sleepPanel != null && backdrop != null;
 
     /// <summary>Hides all panels on scene start and wires static buttons.</summary>
     private void Awake()
@@ -220,8 +230,51 @@ public sealed class HomeUIController : MonoBehaviour
         if (slotContinueButton != null)
             slotContinueButton.onClick.AddListener(HandleSlotContinueClicked);
 
-        if (sleepButton != null)
-            sleepButton.onClick.AddListener(HandleSleepClicked);
+        BuildBed();
+        LayOutSleepPrompt();
+        MakeSlotsButton();
+    }
+
+    /// <summary>The sleep prompt's width (reference px): narrow enough that the whole bed shows beside it.</summary>
+    private const float SleepPromptWidth = 470f;
+
+    /// <summary>The sleep prompt's x from the screen centre (reference px): its right edge stands left of the bed at 16:9 and at 5:4 (the bed starts at plate x 1330; the scene file holds the old 800 wide centred panel, and no batch job rebuilds Home UI).</summary>
+    private const float SleepPromptX = -200f;
+
+    /// <summary>Narrows the sleep prompt and moves it left of the bed (home-night-08: it covered the bed's left half at 16:9).</summary>
+    private void LayOutSleepPrompt()
+    {
+        if (sleepPanel == null)
+            return;
+        var rt = (RectTransform)sleepPanel.transform;
+        rt.sizeDelta = new Vector2(SleepPromptWidth, rt.sizeDelta.y);
+        rt.anchoredPosition = new Vector2(SleepPromptX, rt.anchoredPosition.y);
+    }
+
+    /// <summary>The slots plate: an oxblood plate (the expenses Continue copied) at the foot left of the sleep prompt, where the Sleep plate stood, so the machine is an object the player may open and never a step (audit gameplay-progression-19).</summary>
+    private void MakeSlotsButton()
+    {
+        if (expensesContinueButton == null || sleepPanel == null)
+            return;
+        _slotsButton = Instantiate(expensesContinueButton, sleepPanel.transform);
+        _slotsButton.name = "SlotsButton";
+        var rt = (RectTransform)_slotsButton.transform;
+        rt.anchorMin = rt.anchorMax = rt.pivot = Vector2.zero;
+        rt.anchoredPosition = new Vector2(36f, 30f);
+        rt.sizeDelta = new Vector2(300f, rt.sizeDelta.y);
+        TMP_Text label = _slotsButton.GetComponentInChildren<TMP_Text>(true);
+        if (label != null)
+            label.text = UiText.Get("home.slots");
+        _slotsButton.onClick.AddListener(HandleSlotsClicked);
+    }
+
+    /// <summary>The slots plate clicked: close the sleep prompt and open the machine.</summary>
+    private void HandleSlotsClicked()
+    {
+        if (sleepPanel != null)
+            sleepPanel.SetActive(false);
+
+        OneShot.Fire(ref _onSlots);
     }
 
     /// <summary>
@@ -543,7 +596,7 @@ public sealed class HomeUIController : MonoBehaviour
     /// dependants (brass once it is owned, dashed before), and the detail card
     /// for the selected card (price, upkeep, blurb, effects in words, Buy).
     /// Invokes onBuy(upgrade) when Buy is clicked, onContinue when the player
-    /// moves on to the slot machine (or immediately if unwired). The selection
+    /// moves on to the sleep prompt (or immediately if unwired). The selection
     /// is kept while the panel is shown again after a purchase.
     /// </summary>
     public void ShowShop(WorldState world, ContentLibrarySO lib, IReadOnlyList<UpgradeSO> upgrades, Action<UpgradeSO> onBuy, Action onContinue)
@@ -557,7 +610,7 @@ public sealed class HomeUIController : MonoBehaviour
         _onShopContinue = onContinue;
         TMP_Text continueLabel = shopContinueButton.GetComponentInChildren<TMP_Text>(true);
         if (continueLabel != null)
-            continueLabel.text = UiText.Get("home.next.slots");
+            continueLabel.text = UiText.Get("home.turnin");
         _houseWorld = world;
         _houseLib = lib;
         _houseUpgrades = upgrades ?? Array.Empty<UpgradeSO>();
@@ -871,7 +924,7 @@ public sealed class HomeUIController : MonoBehaviour
         return sum;
     }
 
-    /// <summary>Shop continue clicked: close and move to the slot machine.</summary>
+    /// <summary>Shop continue clicked: close and move to the sleep prompt.</summary>
     private void HandleShopContinueClicked()
     {
         if (shopPanel != null)
@@ -917,7 +970,7 @@ public sealed class HomeUIController : MonoBehaviour
     /// when the lever fires and returns what to show (its line, and for a spin
     /// that happened the outcome's place and whether it won money: the reels
     /// land on SlotReels' faces). <paramref name="onContinue"/> is invoked when
-    /// the player moves on to sleep (or immediately if unwired).
+    /// the player goes back to the sleep prompt (or immediately if unwired).
     /// </summary>
     public void ShowSlot(WorldState world, GameConfigSO config, IReadOnlyList<string> outcomeIds, Func<SpinView> onSpin, Action onContinue)
     {
@@ -935,7 +988,7 @@ public sealed class HomeUIController : MonoBehaviour
                          onSpin, ShowWallet);
     }
 
-    /// <summary>Slot continue clicked: close and move to the sleep prompt.</summary>
+    /// <summary>Slot continue clicked: close and go back to the sleep prompt.</summary>
     private void HandleSlotContinueClicked()
     {
         if (slotMachine != null)
@@ -954,10 +1007,11 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>
     /// Shows the sleep prompt, with <paramref name="radioLine"/> ("On the
     /// radio: ...") when the house owns the radio. Invokes onSleep when the
-    /// player clicks Sleep (or immediately if unwired): HomeManager then
-    /// advances to the next day.
+    /// player clicks the bed (or immediately if unwired): HomeManager then
+    /// advances to the next day. <paramref name="onSlots"/> opens the Night
+    /// Slots machine, which the prompt offers when it is wired.
     /// </summary>
-    public void ShowSleep(WorldState world, string radioLine, Action onSleep)
+    public void ShowSleep(WorldState world, string radioLine, Action onSleep, Action onSlots)
     {
         if (!HasSleepPanel || world == null)
         {
@@ -966,20 +1020,85 @@ public sealed class HomeUIController : MonoBehaviour
         }
 
         _onSleep = onSleep;
+        _onSlots = onSlots;
+        if (_slotsButton != null)
+            _slotsButton.gameObject.SetActive(HasSlotPanel && onSlots != null);
 
         if (sleepTitleText != null)
-            sleepTitleText.text = $"Day {world.day}: Turn In";
+            sleepTitleText.text = $"Day {world.day}: {UiText.Get("home.turnin")}";
 
         if (sleepBodyText != null)
-            sleepBodyText.text = "Get some rest. Tomorrow's briefing will reflect tonight's choices."
+            sleepBodyText.text = "Lie down on the bed to sleep. Tomorrow's briefing will reflect tonight's choices."
                                  + (string.IsNullOrEmpty(radioLine) ? string.Empty : $"\n\nOn the radio: \"{radioLine}\"");
 
         sleepPanel.SetActive(true);
+        _bed.gameObject.SetActive(true);
     }
 
-    /// <summary>Sleep clicked: close and advance to the next day.</summary>
-    private void HandleSleepClicked()
+    /// <summary>
+    /// Makes the bed's click target (D62: the plate shows the bed): an
+    /// invisible image over <see cref="HomeProps.Bed"/>; under the pointer a
+    /// soft pale glow lies over the whole bed (the part the prompt covers
+    /// too). It stays off until the sleep prompt shows.
+    /// </summary>
+    private void BuildBed()
     {
+        if (backdrop == null)
+            return;
+        var go = new GameObject("SleepBed", typeof(RectTransform), typeof(Image), typeof(Button), typeof(EventTrigger));
+        Place((RectTransform)go.transform, HomeProps.Bed);
+        go.GetComponent<Image>().color = Color.clear;
+        _bed = go.GetComponent<Button>();
+        _bed.transition = Selectable.Transition.None;
+        _bed.onClick.AddListener(HandleBedClicked);
+
+        var glowGo = new GameObject("SleepBedGlow", typeof(RectTransform), typeof(Image));
+        Place((RectTransform)glowGo.transform, HomeProps.KeepOut[1]);
+        Image glow = glowGo.GetComponent<Image>();
+        glow.raycastTarget = false;
+        glow.color = new Color(1f, 0.9f, 0.7f, 0.15f);
+        glow.sprite = SoftOval();
+        _bedGlow = glowGo;
+        glowGo.SetActive(false);
+        var trigger = go.GetComponent<EventTrigger>();
+        foreach (var (kind, on) in new[] { (EventTriggerType.PointerEnter, true), (EventTriggerType.PointerExit, false) })
+        {
+            var entry = new EventTrigger.Entry { eventID = kind };
+            entry.callback.AddListener(_ => glowGo.SetActive(on));
+            trigger.triggers.Add(entry);
+        }
+        go.SetActive(false);
+    }
+
+    /// <summary>Puts <paramref name="rect"/> on a box of the evening plate (x, y, w, h in plate px) as a child of the backdrop.</summary>
+    private void Place(RectTransform rect, int[] box)
+    {
+        rect.SetParent(backdrop.rectTransform, false);
+        rect.anchorMin = new Vector2((float)box[0] / HomeProps.PlateW, 1f - (float)(box[1] + box[3]) / HomeProps.PlateH);
+        rect.anchorMax = new Vector2((float)(box[0] + box[2]) / HomeProps.PlateW, 1f - (float)box[1] / HomeProps.PlateH);
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+    }
+
+    /// <summary>A white oval that fades to clear at its edge (the bed's hover glow).</summary>
+    private static Sprite SoftOval()
+    {
+        const int w = 64, h = 32;
+        var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                float dx = (x + 0.5f) / w * 2f - 1f, dy = (y + 0.5f) / h * 2f - 1f;
+                tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(1f - (dx * dx + dy * dy))));
+            }
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f));
+    }
+
+    /// <summary>The bed clicked: close the prompt and advance to the next day.</summary>
+    private void HandleBedClicked()
+    {
+        _bed.gameObject.SetActive(false);
+        _bedGlow.SetActive(false);
         if (sleepPanel != null)
             sleepPanel.SetActive(false);
 

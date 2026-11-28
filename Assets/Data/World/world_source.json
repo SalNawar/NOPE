@@ -31704,8 +31704,14 @@
         "tier": "Flavour"
       },
       {
-        "key": "home.next.slots",
-        "text": "Continue to Slots",
+        "key": "home.slots",
+        "text": "Night Slots",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "home.turnin",
+        "text": "Turn In",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -36258,8 +36264,12 @@
             "text": "تابع إلى البيت"
           },
           {
-            "key": "home.next.slots",
-            "text": "تابع إلى آلة الحظ"
+            "key": "home.slots",
+            "text": "آلة الحظ الليلية"
+          },
+          {
+            "key": "home.turnin",
+            "text": "إلى النوم"
           },
           {
             "key": "adopt.title",
@@ -41994,6 +42004,14 @@
           {
             "native": "المنشأ",
             "english": "origin"
+          },
+          {
+            "native": "الليلية",
+            "english": "nightly"
+          },
+          {
+            "native": "النوم",
+            "english": "sleep"
           }
         ]
       },
@@ -45194,8 +45212,12 @@
             "text": "Συνέχεια στο Σπίτι"
           },
           {
-            "key": "home.next.slots",
-            "text": "Συνέχεια στον κουλοχέρη"
+            "key": "home.slots",
+            "text": "Νυχτερινός κουλοχέρης"
+          },
+          {
+            "key": "home.turnin",
+            "text": "Ώρα για ύπνο"
           },
           {
             "key": "adopt.title",
@@ -50318,6 +50340,22 @@
           {
             "native": "Αφετηρία",
             "english": "origin (the starting point)"
+          },
+          {
+            "native": "νυχτερινός",
+            "english": "nightly"
+          },
+          {
+            "native": "κουλοχέρης",
+            "english": "slot machine"
+          },
+          {
+            "native": "ώρα",
+            "english": "time"
+          },
+          {
+            "native": "ύπνο",
+            "english": "sleep"
           }
         ]
       },
@@ -53518,8 +53556,12 @@
             "text": "Continua verso la Casa"
           },
           {
-            "key": "home.next.slots",
-            "text": "Continua verso le Slot"
+            "key": "home.slots",
+            "text": "Slot notturne"
+          },
+          {
+            "key": "home.turnin",
+            "text": "Vai a dormire"
           },
           {
             "key": "adopt.title",
@@ -58766,6 +58808,14 @@
           {
             "native": "segno",
             "english": "mark"
+          },
+          {
+            "native": "notturne",
+            "english": "night"
+          },
+          {
+            "native": "dormire",
+            "english": "sleep"
           }
         ]
       },
@@ -61966,8 +62016,12 @@
             "text": "Weiter zum Haus"
           },
           {
-            "key": "home.next.slots",
-            "text": "Weiter zu den Automaten"
+            "key": "home.slots",
+            "text": "Nachtautomat"
+          },
+          {
+            "key": "home.turnin",
+            "text": "Schlafen gehen"
           },
           {
             "key": "adopt.title",
@@ -67414,6 +67468,14 @@
           {
             "native": "Ursprung",
             "english": "origin"
+          },
+          {
+            "native": "nachtautomat",
+            "english": "night machine"
+          },
+          {
+            "native": "schlafen",
+            "english": "sleep"
           }
         ]
       },
@@ -70614,8 +70676,12 @@
             "text": "继续前往房屋"
           },
           {
-            "key": "home.next.slots",
-            "text": "继续前往老虎机"
+            "key": "home.slots",
+            "text": "夜间老虎机"
+          },
+          {
+            "key": "home.turnin",
+            "text": "去睡觉"
           },
           {
             "key": "adopt.title",
@@ -75418,6 +75484,14 @@
           {
             "native": "原点",
             "english": "origin"
+          },
+          {
+            "native": "夜间老虎机",
+            "english": "night slots"
+          },
+          {
+            "native": "去睡觉",
+            "english": "turn in"
           }
         ]
       },
@@ -78618,8 +78692,12 @@
             "text": "家へ進む"
           },
           {
-            "key": "home.next.slots",
-            "text": "スロットへ進む"
+            "key": "home.slots",
+            "text": "ナイトスロット"
+          },
+          {
+            "key": "home.turnin",
+            "text": "就寝する"
           },
           {
             "key": "adopt.title",
@@ -83462,6 +83540,14 @@
           {
             "native": "原点",
             "english": "origin"
+          },
+          {
+            "native": "ナイトスロット",
+            "english": "night slots"
+          },
+          {
+            "native": "就寝する",
+            "english": "turn in"
           }
         ]
       }

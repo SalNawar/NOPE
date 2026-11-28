@@ -3540,8 +3540,12 @@ MonoBehaviour:
     text: Continue to the House
     gloss: 0
     tier: 1
-  - key: home.next.slots
-    text: Continue to Slots
+  - key: home.slots
+    text: Night Slots
+    gloss: 0
+    tier: 1
+  - key: home.turnin
+    text: Turn In
     gloss: 0
     tier: 1
   - key: adopt.title

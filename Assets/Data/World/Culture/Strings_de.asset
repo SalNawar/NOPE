@@ -3254,8 +3254,12 @@ MonoBehaviour:
     text: Weiter zum Haus
     gloss: 0
     tier: 0
-  - key: home.next.slots
-    text: Weiter zu den Automaten
+  - key: home.slots
+    text: Nachtautomat
+    gloss: 0
+    tier: 0
+  - key: home.turnin
+    text: Schlafen gehen
     gloss: 0
     tier: 0
   - key: adopt.title
@@ -6447,3 +6451,7 @@ MonoBehaviour:
     english: insert
   - native: Ursprung
     english: origin
+  - native: "\u006E\u0061\u0063\u0068\u0074\u0061\u0075\u0074\u006F\u006D\u0061\u0074"
+    english: night machine
+  - native: "\u0073\u0063\u0068\u006C\u0061\u0066\u0065\u006E"
+    english: sleep
