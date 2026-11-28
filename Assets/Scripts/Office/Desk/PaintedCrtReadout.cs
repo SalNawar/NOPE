@@ -38,13 +38,16 @@ public sealed class PaintedCrtReadout : MonoBehaviour
     private static readonly Vector2 DesktopSize = new Vector2(1440f, 1080f);
 
     /// <summary>The status line's band, as shares of the visible glass (bottom, top).</summary>
-    private static readonly Vector2 StatusBand = new Vector2(0.44f, 0.74f);
+    private static readonly Vector2 StatusBand = new Vector2(0.26f, 0.40f);
 
     /// <summary>The readout strip along the bottom, as a share of the visible glass's height.</summary>
     private const float StripHeight = 0.26f;
 
-    /// <summary>The header band along the top (the Helix River and the credits), as shares of the visible glass (bottom, top).</summary>
-    private static readonly Vector2 HeaderBand = new Vector2(0.78f, 1f);
+    /// <summary>The header band along the top (the credits), as shares of the visible glass (bottom, top).</summary>
+    private static readonly Vector2 HeaderBand = new Vector2(0.86f, 1f);
+
+    /// <summary>The Helix River's band across the whole glass, between the status line and the credits (Saleh 2026-10-07: "the timeline helix needs to be bigger"), as shares of the visible glass (bottom, top).</summary>
+    public static readonly Vector2 RiverBand = new Vector2(0.40f, 0.86f);
 
     /// <summary>The phosphor's warm cream (the status line).</summary>
     private static readonly Color Cream = new Color(1f, 0.93f, 0.78f, 1f);
@@ -59,6 +62,7 @@ public sealed class PaintedCrtReadout : MonoBehaviour
     private static readonly Color Band = new Color(0.02f, 0.06f, 0.07f, 0.8f);
 
     private Canvas _canvas;
+    private Vector2 _glass;
     private PcFrame _frame;
     private Image _wallpaper;
     private Image _wallpaperSource;
@@ -148,6 +152,7 @@ public sealed class PaintedCrtReadout : MonoBehaviour
         // The glass's visible rectangle (shares of the desktop), a margin inside it for the tube's rounded corners.
         float sx = Mathf.Clamp01(visible.x) * 0.94f, sy = Mathf.Clamp01(visible.y) * 0.94f;
         var safe = new Rect((1f - sx) / 2f, (1f - sy) / 2f, sx, sy);
+        _glass = new Vector2(Mathf.Clamp01(visible.x), Mathf.Clamp01(visible.y));
 
         _wallpaper = Panel(transform, "Wallpaper", new Rect(0f, 0f, 1f, 1f), Color.white);
         var fitter = _wallpaper.gameObject.AddComponent<AspectRatioFitter>();
@@ -170,14 +175,26 @@ public sealed class PaintedCrtReadout : MonoBehaviour
         _day = Text(stripPanel.transform, "Day", new Rect(0.46f, 0.08f, 0.51f, 0.36f), font, 70f, Amber, TextAlignmentOptions.Right, FontStyles.UpperCase);
         _dateRect = new Rect(strip.x + strip.width * 0.46f, strip.y + strip.height * 0.08f, strip.width * 0.51f, strip.height * 0.84f);
 
-        // The header: the Helix River at the left, the credits at the right (the account's currency over the sum).
+        // The Helix River fills the glass's width between the status line and the header; the credits take one row at the top.
+        CopyRiver(river, transform, Inner(safe, 0f, RiverBand.x, 1f, RiverBand.y));
         Rect header = Inner(safe, 0f, HeaderBand.x, 1f, HeaderBand.y);
         Image headerPanel = Panel(transform, "Header", header, Band);
-        Panel(headerPanel.transform, "Rule", new Rect(0f, 0f, 1f, 0.03f), Amber);
-        CopyRiver(river, headerPanel.transform, new Rect(0.03f, 0.14f, 0.44f, 0.72f));
-        _currency = Text(headerPanel.transform, "Currency", new Rect(0.5f, 0.56f, 0.47f, 0.38f), font, 64f, Amber, TextAlignmentOptions.Right, FontStyles.UpperCase);
-        _credits = Text(headerPanel.transform, "Credits", new Rect(0.5f, 0.08f, 0.47f, 0.5f), font, 112f, Cream, TextAlignmentOptions.Right, FontStyles.Bold);
+        Panel(headerPanel.transform, "Rule", new Rect(0f, 0f, 1f, 0.05f), Amber);
+        _currency = Text(headerPanel.transform, "Currency", new Rect(0.03f, 0.12f, 0.4f, 0.78f), font, 64f, Amber, TextAlignmentOptions.Left, FontStyles.UpperCase);
+        _credits = Text(headerPanel.transform, "Credits", new Rect(0.45f, 0.08f, 0.52f, 0.84f), font, 100f, Cream, TextAlignmentOptions.Right, FontStyles.Bold);
         LateUpdate();
+    }
+
+    /// <summary>The Helix River's size as shares of the visible glass (width, height); zero without a river. Read by the QA rig (pc_reset_helix).</summary>
+    public Vector2 RiverShare
+    {
+        get
+        {
+            Transform t = transform.Find("River");
+            if (t == null || !(t is RectTransform r) || _glass.x <= 0f || _glass.y <= 0f)
+                return Vector2.zero;
+            return new Vector2((r.anchorMax.x - r.anchorMin.x) / _glass.x, (r.anchorMax.y - r.anchorMin.y) / _glass.y);
+        }
     }
 
     /// <summary>A copy of <paramref name="river"/> (its tuning, shader and shift come with it; it makes its own material) stretched over <paramref name="anchors"/> of <paramref name="parent"/>, on this canvas's layer; nothing without one.</summary>

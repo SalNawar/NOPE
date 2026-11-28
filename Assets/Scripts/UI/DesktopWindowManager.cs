@@ -164,6 +164,14 @@ public sealed class DesktopWindowManager : MonoBehaviour
             _stack.Close(Register(window));
     }
 
+    /// <summary>Closes every open window, shown or minimised, and the Start menu (a new case starts on the default screen; pc-08).</summary>
+    public void CloseAll()
+    {
+        _stack.CloseAll();
+        if (shell != null)
+            shell.CloseStartMenu();
+    }
+
     /// <summary>A window's title changed: its taskbar button reads the new one.</summary>
     public void Retitled(DesktopWindow window)
     {
