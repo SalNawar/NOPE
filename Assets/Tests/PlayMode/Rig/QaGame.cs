@@ -149,6 +149,45 @@ public static class QaGame
                 r.enabled = false;
     }
 
+    private static int _bandNext;
+    private static System.Collections.Generic.List<Renderer> _bandList;
+
+    /// <summary>Switches off the next renderer, nearest the eye first, that covers the pixel (640, 844 from the top) of a 1280x1024 view (the band of lighter patches under the desk front), and appends it to Library/QA/band_candidates.txt: a call target of the band's A/B, with a still after each call.</summary>
+    public static void HideNextBandRenderer()
+    {
+        Camera cam = Camera.main;
+        if (_bandList == null)
+        {
+            var point = new Vector3(cam.pixelWidth * 0.5f, cam.pixelHeight * (1f - 844f / 1024f), 0f);
+            _bandList = new System.Collections.Generic.List<Renderer>();
+            foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude))
+            {
+                if (!r.enabled || r.sharedMaterial == null || r.GetComponentInParent<Canvas>() != null || (cam.cullingMask & (1 << r.gameObject.layer)) == 0)
+                    continue;
+                Bounds b = r.bounds;
+                float x0 = 1e9f, y0 = 1e9f, x1 = -1e9f, y1 = -1e9f;
+                bool front = false;
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 c = cam.WorldToScreenPoint(b.center + Vector3.Scale(b.extents, new Vector3(i & 1, (i >> 1) & 1, (i >> 2) & 1) * 2f - Vector3.one));
+                    front |= c.z > 0f;
+                    x0 = Mathf.Min(x0, c.x); x1 = Mathf.Max(x1, c.x); y0 = Mathf.Min(y0, c.y); y1 = Mathf.Max(y1, c.y);
+                }
+                if (front && point.x >= x0 && point.x <= x1 && point.y >= y0 && point.y <= y1)
+                    _bandList.Add(r);
+            }
+            _bandList.Sort((a, c) => (a.bounds.center - cam.transform.position).sqrMagnitude.CompareTo((c.bounds.center - cam.transform.position).sqrMagnitude));
+            var lines = new System.Collections.Generic.List<string>();
+            for (int i = 0; i < _bandList.Count; i++)
+                lines.Add($"{i}	{GetPath(_bandList[i].transform)}	{_bandList[i].sharedMaterial.shader.name}	queue {_bandList[i].sharedMaterial.renderQueue}	{_bandList[i].bounds}");
+            System.IO.File.WriteAllLines(System.IO.Path.Combine(Application.dataPath, "..", "Library", "QA", "band_candidates.txt"), lines);
+        }
+        if (_bandNext < _bandList.Count)
+            _bandList[_bandNext++].enabled = false;
+    }
+
+    private static string GetPath(Transform t) => t.parent == null ? t.name : GetPath(t.parent) + "/" + t.name;
+
     private static GameObject NoChipPaper()
     {
         DeskHardware hardware = Find<DeskHardware>();
