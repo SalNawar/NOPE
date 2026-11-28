@@ -199,7 +199,7 @@ public static class DocLookOps
         Camera camera = QaGame.PointerCamera();
         float hold = step.f > 0f ? step.f : 0.5f;
         bool big = Screen.height >= 1080;
-        float valueBar = big ? 11f : 9f, labelBar = big ? 9f : 0f;
+        float valueBar = big ? 11f : 9f, labelBar = big ? 9f : 0f, wrapBar = big ? 9f : 8f; // D79: a wrapped value (two lines) reads at 9 px cap at 1080 lines and over, 8 under
         var wrong = new List<string>();
         var detail = new List<string>();
         var papers = new List<DeskDocument>();
@@ -240,7 +240,7 @@ public static class DocLookOps
             }
             lifted++;
             Rect top = up[up.Count - 1];
-            (float value, float label) = LeastCaps(paper, camera);
+            (float value, float label, float wrapped) = LeastCaps(paper, camera);
             float bottomPx = ((DeskConfigSO)QaGame.Field(paper, "_config")).readClose.bottomMargin * Screen.height;
             bool fills = top.width >= Screen.width * 0.97f || top.height >= (Screen.height - bottomPx) * 0.97f;
             float upStep = MostStep(rest, up);
@@ -269,6 +269,13 @@ public static class DocLookOps
                 wrong.Add($"{paper.name} value {value:0.0} px < {valueBar}");
             if (!fills && label + 1e-3f < labelBar)
                 wrong.Add($"{paper.name} label {label:0.0} px < {labelBar}");
+            if (wrapped > 0f)
+            {
+                detail.Add(string.Format(CultureInfo.InvariantCulture, "{0} wrapped value {1:0.0} px", paper.name, wrapped));
+                if (!fills && wrapped + 1e-3f < wrapBar)
+                    wrong.Add($"{paper.name} wrapped value {wrapped:0.0} px < {wrapBar}");
+                WrappedValueLines(paper, wrong, detail);
+            }
             if (top.xMin < 7f || top.xMax > Screen.width - 7f || top.yMax > Screen.height - 7f) // lift-whole-2: whole, with a margin of 8 px
                 wrong.Add($"{paper.name} leaves the screen (8 px margin)");
             if (top.yMin < bottomPx - 1f)
@@ -365,9 +372,9 @@ public static class DocLookOps
     }
 
     /// <summary>The smallest value's (Value or Hand) and the smallest label's cap height on the screen on <paramref name="paper"/> (pixels; 0: none).</summary>
-    private static (float value, float label) LeastCaps(DeskDocument paper, Camera camera)
+    private static (float value, float label, float wrapped) LeastCaps(DeskDocument paper, Camera camera)
     {
-        float value = float.MaxValue, label = float.MaxValue;
+        float value = float.MaxValue, label = float.MaxValue, wrapped = float.MaxValue;
         foreach (TMP_Text text in paper.Sheet.GetComponentsInChildren<TMP_Text>(false))
         {
             if (string.IsNullOrWhiteSpace(text.text) || !(text.GetComponent<Renderer>() is Renderer r) || !r.enabled || r.forceRenderingOff || text.font == null)
@@ -375,12 +382,31 @@ public static class DocLookOps
             float px = CapPixels(text, camera);
             if (px <= 0f)
                 continue;
-            if (text.name == nameof(FormTextRole.Value) || text.name == nameof(FormTextRole.Hand))
+            if (text.name == nameof(FormTextRole.Value) && text.lineSpacing < 0f) // TmpFormText.OnArt sets WrapLineSpacing on a value wrapped to two lines (D79)
+                wrapped = Mathf.Min(wrapped, px);
+            else if (text.name == nameof(FormTextRole.Value) || text.name == nameof(FormTextRole.Hand))
                 value = Mathf.Min(value, px);
             else if (text.name == nameof(FormTextRole.Label))
                 label = Mathf.Min(label, px);
         }
-        return (value == float.MaxValue ? 0f : value, label == float.MaxValue ? 0f : label);
+        return (value == float.MaxValue ? 0f : value, label == float.MaxValue ? 0f : label, wrapped == float.MaxValue ? 0f : wrapped);
+    }
+
+    /// <summary>
+    /// D79 for a value wrapped to two lines on <paramref name="paper"/>: it prints exactly two lines (the textInfo's count).
+    /// The pixel box (clear of the label above and the row below) is measured on the readLift still, not here: the mesh
+    /// bounds of a text read mid-lift gave the paper's rest size, four times too small.
+    /// </summary>
+    private static void WrappedValueLines(DeskDocument paper, List<string> wrong, List<string> detail)
+    {
+        foreach (TMP_Text value in paper.Sheet.GetComponentsInChildren<TMP_Text>(false))
+        {
+            if (value.name != nameof(FormTextRole.Value) || value.lineSpacing >= 0f || string.IsNullOrWhiteSpace(value.text))
+                continue;
+            detail.Add($"wrapped '{value.text.Replace('\n', ' ')}': {value.textInfo.lineCount} lines");
+            if (value.textInfo.lineCount != 2)
+                wrong.Add($"wrapped value '{value.text}' prints {value.textInfo.lineCount} lines, not 2");
+        }
     }
 
     private static IEnumerator CoverHitsOp(QaRunner runner, QaStep step)

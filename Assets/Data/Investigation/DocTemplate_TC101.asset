@@ -222,6 +222,7 @@ MonoBehaviour:
           relabel: 0
           labelText: DESTINATION (ERA)
           centre: 0
+          wraps: 1
         - field: 4
           value:
             x0: 0.5

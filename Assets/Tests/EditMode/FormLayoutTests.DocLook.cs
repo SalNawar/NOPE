@@ -229,5 +229,38 @@ public partial class FormLayoutTests
         Assert.IsEmpty(FormLayout.Check(ArtPassport(), words, M, new FakeMeasure()), "as long in words that each fit, it wraps whole");
     }
 
+    [Test]
+    public void Wrapped_AValueThatFitsOneLineStaysOneLine_ATooLongOneWrapsToTwoLargerLines()
+    {
+        Assert.IsFalse(TextFit.Wrapped(1f, 0.7f), "fits one line at full size: unchanged");
+        Assert.IsFalse(TextFit.Wrapped(0.75f, 0.7f), "one line at 0.75 is larger than two lines at 0.7: unchanged");
+        Assert.IsFalse(TextFit.Wrapped(0.7f, 0.7f), "no gain, no move");
+        Assert.IsTrue(TextFit.Wrapped(0.45f, 0.7f), "too long for one line: two lines at 0.7 are larger");
+    }
+
+    [Test]
+    public void Wrap_AWrappingStackedCell_GetsATallerBoxUnderTheLabelsLineDownToJustOverTheNextRow()
+    {
+        FormSpec spec = GrownPassport(1.3f, 1.5f);
+        ArtField destination = spec.look.art.fields.Single(f => f.field == 3);
+        destination.wraps = true;
+        spec.look.art.fields.Single(f => f.field == 4).label = Box(0.5f, 0.775f, 0.6f, 0.785f);
+        PlacedForm form = OnArt(spec, BookletData());
+        FormSlot slot = form.Slots.Single(s => s.Field == 3);
+        FormItem value = form.Items.Single(i => i.Kind == FormItemKind.Text && i.Slot == slot.Index && i.Role == FormTextRole.Value);
+        FormItem label = form.Items.Single(i => i.Kind == FormItemKind.Text && i.Slot == slot.Index && i.Role == FormTextRole.Label);
+
+        Assert.AreEqual(label.Rect.YMin + label.Size * ArtLayout.WrapLabelLine, value.Wrap.YMin, Eps, "the box starts a line under the label's top");
+        Assert.AreEqual((0.775f - ArtLayout.WrapGap) * 200f, value.Wrap.YMax, Eps, "and ends just over the next row's label");
+        Assert.AreEqual(value.Rect.XMin, value.Wrap.XMin, Eps);
+        Assert.AreEqual(value.Rect.XMax, value.Wrap.XMax, Eps);
+        Assert.Greater(value.Wrap.Height, value.Rect.Height, "taller than the place");
+        Assert.AreEqual(value.Wrap.YMin, value.Wrapped().Rect.YMin, Eps);
+        Assert.AreEqual(0f, value.Wrapped().Wrap.Width, "laid in it, an item has no second box");
+        FormItem name = form.Items.Single(i => i.Kind == FormItemKind.Text && i.Slot == form.Slots.Single(s => s.Field == 0).Index && i.Role == FormTextRole.Value);
+        Assert.AreEqual(0f, name.Wrap.Width, "a field that does not wrap keeps its one box");
+        Assert.AreEqual(0.76f * 200f, value.Rect.YMax, Eps, "the place stays as the art sets it");
+    }
+
     private static float Grow(float size, float growth, float room) => System.Math.Max(size, System.Math.Min(size * growth, room));
 }
