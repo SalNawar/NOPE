@@ -13,7 +13,7 @@ public class MissingMaterialTests
 {
     private static readonly string[] Scenes =
     {
-        "Assets/Scenes/TitleScene.unity", "Assets/Scenes/OfficeScene.unity",
+        "Assets/Scenes/TitleScene.unity", "Assets/Scenes/OfficeScene.unity", "Assets/Art/Office/AnimeHallLayers/AnimeHall.unity",
         "Assets/Scenes/OfficeGameplay.unity", "Assets/Scenes/HomeScene.unity",
     };
 

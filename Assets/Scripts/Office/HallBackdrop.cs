@@ -47,12 +47,6 @@ public sealed class HallBackdrop : MonoBehaviour
     private static readonly int BackdropTex = Shader.PropertyToID("_BackdropTex");
     private static readonly int BrightnessId = Shader.PropertyToID("_Brightness");
     private static readonly int GradeId = Shader.PropertyToID("_Grade");
-    private static readonly int CanvasEdgeId = Shader.PropertyToID("_CanvasEdge");
-
-    /// <summary>The bottom corners of the painted canvas (world space; its widest layers' lowest edge), found once the layers exist.</summary>
-    private Vector3 _edgeLeft, _edgeRight;
-    private bool _hasEdge;
-    private int _edgeSearchFrame = -1000;
 
     private Camera _camera;
     private RenderTexture _texture;
@@ -262,7 +256,6 @@ public sealed class HallBackdrop : MonoBehaviour
         _camera.orthographicSize = source.orthographicSize;
         _camera.backgroundColor = source.backgroundColor;
         _camera.depth = source.depth - 2f;
-        UpdateCanvasEdge();
 
         int width = Mathf.Max(16, Mathf.RoundToInt(source.pixelWidth * _scale));
         int height = Mathf.Max(16, Mathf.RoundToInt(source.pixelHeight * _scale));
@@ -287,57 +280,6 @@ public sealed class HallBackdrop : MonoBehaviour
             _material.SetTexture(BackdropTex, _texture);
         }
         _camera.aspect = source.aspect;
-    }
-
-    /// <summary>
-    /// Tells the composite where the painted canvas ends below, on screen, so the window never shows the empty gap under it as a black band
-    /// when the camera tilts (the desk view). The edge is the lowest bottom of the layers that span the canvas (found once, searched again
-    /// every second until the layers exist).
-    /// </summary>
-    private void UpdateCanvasEdge()
-    {
-        if (!_hasEdge && Time.frameCount - _edgeSearchFrame > 60)
-        {
-            _edgeSearchFrame = Time.frameCount;
-            var layers = new List<SpriteRenderer>();
-            float widest = 0f;
-            foreach (SpriteRenderer r in FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Exclude))
-            {
-                if (r.gameObject.layer != Layer || r.sprite == null)
-                    continue;
-                layers.Add(r);
-                widest = Mathf.Max(widest, r.bounds.size.x);
-            }
-            float low = float.MaxValue, left = float.MaxValue, right = float.MinValue, z = 0f;
-            foreach (SpriteRenderer r in layers)
-            {
-                Bounds b = r.bounds;
-                if (b.size.x < widest * 0.9f)
-                    continue;
-                left = Mathf.Min(left, b.min.x);
-                right = Mathf.Max(right, b.max.x);
-                if (b.min.y < low)
-                {
-                    low = b.min.y;
-                    z = b.center.z;
-                }
-            }
-            if (low != float.MaxValue)
-            {
-                _edgeLeft = new Vector3(left, low, z);
-                _edgeRight = new Vector3(right, low, z);
-                _hasEdge = true;
-            }
-        }
-        if (_material == null)
-            return;
-        if (!_hasEdge)
-        {
-            _material.SetVector(CanvasEdgeId, new Vector4(0f, -1f, 1f, -1f));
-            return;
-        }
-        Vector3 a = source.WorldToViewportPoint(_edgeLeft), b2 = source.WorldToViewportPoint(_edgeRight);
-        _material.SetVector(CanvasEdgeId, a.z > 0f && b2.z > 0f ? new Vector4(a.x, a.y, b2.x, b2.y) : new Vector4(0f, -1f, 1f, -1f));
     }
 
     /// <summary>The index of <paramref name="wanted"/> in the pipeline's renderer list, else of its first 2D Renderer, or -1.</summary>

@@ -17,7 +17,6 @@ Shader "TimeDesk/HallBackdrop"
         [NoScaleOffset] _BackdropTex ("The lit hall", 2D) = "black" {}
         _Brightness ("Brightness on screen (the sRGB values' scale; 1: as lit)", Range(0, 2)) = 1
         _Grade ("Grade on screen (the sRGB values' scale per channel; white: none)", Color) = (1, 1, 1, 1)
-        _CanvasEdge ("The painted canvas's bottom edge on screen (viewport x, y of its left end, then of its right end; y under 0: none)", Vector) = (0, -1, 1, -1)
     }
 
     SubShader
@@ -43,7 +42,6 @@ Shader "TimeDesk/HallBackdrop"
             CBUFFER_START(UnityPerMaterial)
                 float _Brightness;
                 float4 _Grade;
-                float4 _CanvasEdge;
             CBUFFER_END
 
             struct Attributes
@@ -68,14 +66,7 @@ Shader "TimeDesk/HallBackdrop"
 
             half4 Frag(Varyings input) : SV_Target
             {
-                // Under the painted canvas the 2D camera draws nothing: when the camera tilts (the desk view, TAB) the window shows that
-                // gap as a black band. Below the canvas's bottom edge the picture takes its first row above the edge.
-                float2 at = input.uv;
-                float along = (at.x - _CanvasEdge.x) / max(_CanvasEdge.z - _CanvasEdge.x, 0.0001);
-                float edgeY = lerp(_CanvasEdge.y, _CanvasEdge.w, saturate(along));
-                if (along >= 0.0 && along <= 1.0 && edgeY > 0.0 && edgeY < 0.99 && at.y < edgeY)
-                    at.y = edgeY + 0.003;
-                float3 hall = SAMPLE_TEXTURE2D(_BackdropTex, sampler_BackdropTex, at).rgb;
+                float3 hall = SAMPLE_TEXTURE2D(_BackdropTex, sampler_BackdropTex, input.uv).rgb;
                 // The brightness scales what the screen shows (the sRGB values the
                 // desk v3 review measured against the painting), not the light; at 1
                 // the picture passes untouched.
