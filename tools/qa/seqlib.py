@@ -208,9 +208,9 @@ def flicker(lumas, states=None, static_mask=None, th=24.0, back=8.0, within=3, w
 
 
 # KNOWN RED classes of the flicker check, each a box of a 1920x1080 frame (scaled to the frame) inside one scenario's sequences.
-# tv_*: the traveller figure box, where the time glitch toggles pixels by design (TravellerGlitch.shader); the box of the
-# BABEL rack's pet, whose idle animation blinks by design. A toggle outside these boxes stays red.
-KNOWN_FLICKER_BOXES = {'tv_': [(780, 240, 1140, 780), (1780, 390, 1840, 440)]}
+# tv_*: the traveller figure box, where the time glitch toggles pixels by design (TravellerGlitch.shader). A toggle outside
+# the box stays red.
+KNOWN_FLICKER_BOXES = {'tv_': [(780, 240, 1140, 780)]}
 
 
 def known_flicker_mask(seq_name, shape):
