@@ -308,7 +308,7 @@ public sealed class EveningEditionView : MonoBehaviour
         button.targetGraphic = face;
         button.transition = Selectable.Transition.SpriteSwap;
         kit.Show(face, "plate_ox", button);
-        text.color = kit.inkOn("plate_ox_rest");
+        text.color = kit.InkOn("plate_ox_rest");
     }
 
     /// <summary>Fixes <paramref name="go"/>'s row height (and width, when above 0) in its layout.</summary>

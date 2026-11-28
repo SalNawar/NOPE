@@ -143,8 +143,8 @@ public sealed class SlotMachineView : MonoBehaviour
     /// <summary>The line for a wallet that cannot pay for a spin (the LCD's, and HomeManager's refusal).</summary>
     public static string BrokeLine() => $"Not enough {UiText.Currency(UiText.WalletForm.Inline)} to spin.";
 
-    /// <summary>The smallest size (reference px) of the price plate's words and the key's: 21 draws a cap of 9.8 px at 1280x1024 (the canvas scale is 2/3); under it the labels read 8 px and 7 px.</summary>
-    private const float LabelFloor = 21f;
+    /// <summary>The smallest size (reference px) of the price plate's words and the key's: 23 draws a cap of 10 px or more at 1280x1024 (the canvas scale is 2/3); at 21 the labels read 8 and 9 px (ui-text-22).</summary>
+    private const float LabelFloor = 23f;
 
     /// <summary>A plate's size and place as built, before <see cref="FitPlate"/> grew it for its words.</summary>
     private struct PlateRest
@@ -187,7 +187,7 @@ public sealed class SlotMachineView : MonoBehaviour
             plate.at = plate.rect.anchoredPosition;
         }
         float width = Mathf.Clamp(words.Length * LabelFloor * 0.62f / 0.85f + 16f, plate.size.x, Mathf.Max(plate.size.x, maxWidth));
-        float height = Mathf.Max(plate.size.y, LabelFloor * 1.45f);
+        float height = Mathf.Max(plate.size.y, LabelFloor * 1.3f);
         plate.rect.sizeDelta = new Vector2(width, height);
         plate.rect.anchoredPosition = plate.at + new Vector2(centred ? -(width - plate.size.x) / 2f : 0f, (height - plate.size.y) / 2f);
     }
