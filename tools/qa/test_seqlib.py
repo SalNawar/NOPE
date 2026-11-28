@@ -565,5 +565,13 @@ class RainMotionTests(unittest.TestCase):
         self.assertGreater(seqlib.rain_motion(self.frames(0, 5), fps=30)['angle'], 20)
 
 
+class KnownFlickerTests(unittest.TestCase):
+    def test_traveller_box_is_ignored_and_the_rest_is_not(self):
+        mask = seqlib.known_flicker_mask('tv_leave_ok', (H, W))
+        self.assertTrue(mask[H // 2, W // 2])  # the figure box
+        self.assertFalse(mask[2, 2])  # a corner of the hall stays judged
+        self.assertIsNone(seqlib.known_flicker_mask('handover', (H, W)))
+
+
 if __name__ == '__main__':
     unittest.main()

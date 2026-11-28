@@ -162,7 +162,7 @@ public sealed partial class GameManager
             Debug.Log($"[GameManager] Traveller left, the bell can call (t={Time.realtimeSinceStartup:F2}).");
             EndReaction();
             _desk.SetDeparting(false);
-        }, ring);
+        }, ring, EndReaction);
     }
 
     private void EndReaction()
