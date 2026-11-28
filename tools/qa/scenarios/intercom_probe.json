@@ -1,0 +1,280 @@
+{
+ "name": "intercom_probe",
+ "owner": "INTERCOM-REAL-ASKABLE",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "jumpday",
+   "n": 19
+  },
+  {
+   "op": "waitOffice",
+   "n": 19,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "informPair",
+   "name": "case0",
+   "text": "probe"
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personVerdict",
+   "name": "p0"
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "informPair",
+   "name": "case1",
+   "text": "probe"
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personVerdict",
+   "name": "p1"
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "informPair",
+   "name": "case2",
+   "text": "probe"
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personVerdict",
+   "name": "p2"
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "informPair",
+   "name": "case3",
+   "text": "probe"
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personVerdict",
+   "name": "p3"
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "informPair",
+   "name": "case4",
+   "text": "probe"
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personVerdict",
+   "name": "p4"
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "informPair",
+   "name": "case5",
+   "text": "probe"
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personVerdict",
+   "name": "p5"
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "informPair",
+   "name": "case6",
+   "text": "probe"
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personVerdict",
+   "name": "p6"
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "informPair",
+   "name": "case7",
+   "text": "probe"
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personVerdict",
+   "name": "p7"
+  },
+  {
+   "op": "personWatch"
+  }
+ ]
+}
