@@ -259,7 +259,7 @@ public sealed partial class SwitchboardView
         {
             var shade = new Texture2D(1, 32, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
             for (int i = 0; i < 32; i++)
-                shade.SetPixel(0, i, new Color(1f, 1f, 1f, 0.95f * Mathf.Pow(i / 31f, 0.7f)));
+                shade.SetPixel(0, i, new Color(1f, 1f, 1f, 0.8f * Mathf.Pow(i / 31f, 0.7f)));
             shade.Apply(false, true);
             _padShade = UnityEngine.Sprite.Create(shade, new Rect(0f, 0f, 1f, 32f), new Vector2(0.5f, 0.5f), 100f);
         }

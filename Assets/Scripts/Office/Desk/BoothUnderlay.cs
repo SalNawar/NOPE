@@ -47,20 +47,18 @@ public sealed class BoothUnderlay : MonoBehaviour
     /// <summary>The hall floor's tone and the counter's shade at its foot (sRGB): the up-facing plate shows about 1.5 times brighter under the hour's light, so the far end lands on the painted floor's (85, 71, 53) just above the counter (the office still, day 1).</summary>
     private static readonly Color32 FloorFar = new Color32(56, 48, 38, 255), FloorNear = new Color32(45, 37, 29, 255);
 
-    /// <summary>The skirt's shade at the floor (sRGB).</summary>
-    private static readonly Color32 ApronBottomColour = new Color32(20, 12, 6, 255);
-
-    /// <summary>The skirt's tones (sRGB): its lip colour, and the colour a third of the way down, where the old apron showed its first row (calibrated on the 5:4 office still: the face's lip renders 90 48 27, the old seam 72 39 19).</summary>
-    private static readonly Color32 SkirtTopColour = new Color32(55, 34, 20, 255), SkirtMidColour = new Color32(44, 28, 14, 255);
-
-    /// <summary>Where on the skirt (0 foot, 1 lip) the mid tone lies.</summary>
-    private const float SkirtMid = 0.55f;
+    /// <summary>The skirt's tones (sRGB) from its foot (v 0) to its lip (v 1): the shade of the floor, then the render of the old apron's rows up through the face's tone at the lip (calibrated on the 5:4 office still: the face renders 88 47 27 at the lip, 72 39 19 at the old seam, 26 14 6 at the frame's foot).</summary>
+    private static readonly (float v, Color32 colour)[] SkirtStops =
+    {
+        (0f, new Color32(20, 12, 6, 255)), (0.3f, new Color32(27, 15, 7, 255)), (0.486f, new Color32(38, 23, 11, 255)),
+        (0.655f, new Color32(50, 31, 14, 255)), (0.857f, new Color32(74, 43, 21, 255)), (1f, new Color32(90, 52, 30, 255)),
+    };
 
     /// <summary>The gaps' shadow tone (sRGB): the desk's ink-line brown; the up-facing plate shows about 1.5 times brighter under the hour's light.</summary>
     private static readonly Color32 WellShadow = new Color32(24, 15, 9, 255);
 
-    /// <summary>How far the skirt hangs in front of the desk front face (m): the face's bevel never shows through.</summary>
-    private const float SkirtGap = 0.04f;
+    /// <summary>How far the skirt hangs in front of the desk front face (m; a larger gap drew the shader's edge line along its top) and where its top lies (world y, m: just under the desk's lip at about 1.145, so the lip's ink line stays above it).</summary>
+    private const float SkirtGap = 0.01f, SkirtTop = 1.14f;
 
     private const string PaintedShader = "NOPE/Desk Painted";
 
@@ -96,7 +94,7 @@ public sealed class BoothUnderlay : MonoBehaviour
         var apron = new[]
         {
             new Vector3(-ApronHalfWidth, ApronBottom, skirtZ), new Vector3(ApronHalfWidth, ApronBottom, skirtZ),
-            new Vector3(-ApronHalfWidth, ApronTop, skirtZ), new Vector3(ApronHalfWidth, ApronTop, skirtZ),
+            new Vector3(-ApronHalfWidth, SkirtTop, skirtZ), new Vector3(ApronHalfWidth, SkirtTop, skirtZ),
         };
         Surface(root.transform, "Desk front skirt", apron, SkirtPaint(), shader);
         // The desk's well floor: DeskPaintedMap's numbers (measured on the bake's meshes).
@@ -148,7 +146,10 @@ public sealed class BoothUnderlay : MonoBehaviour
         for (int y = 0; y < H; y++)
         {
             float v = y / (H - 1f);
-            Color32 shade = v < SkirtMid ? Color32.Lerp(ApronBottomColour, SkirtMidColour, v / SkirtMid) : Color32.Lerp(SkirtMidColour, SkirtTopColour, (v - SkirtMid) / (1f - SkirtMid));
+            int k = 1;
+            while (k < SkirtStops.Length - 1 && v > SkirtStops[k].v)
+                k++;
+            Color32 shade = Color32.Lerp(SkirtStops[k - 1].colour, SkirtStops[k].colour, Mathf.InverseLerp(SkirtStops[k - 1].v, SkirtStops[k].v, v));
             for (int x = 0; x < W; x++)
             {
                 float u = x / (W - 1f);
