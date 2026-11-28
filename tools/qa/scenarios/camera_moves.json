@@ -61,7 +61,8 @@
     },
     {
       "op": "recStart",
-      "name": "m1_office_to_desk"
+      "name": "m1_office_to_desk",
+      "w": 1920
     },
     {
       "op": "deskViewClick",
@@ -81,7 +82,8 @@
     },
     {
       "op": "recStart",
-      "name": "m2_mat_to_rack"
+      "name": "m2_mat_to_rack",
+      "w": 1920
     },
     {
       "op": "stampView",
@@ -100,7 +102,8 @@
     },
     {
       "op": "recStart",
-      "name": "m3_rack_to_mat"
+      "name": "m3_rack_to_mat",
+      "w": 1920
     },
     {
       "op": "stampView",
@@ -112,7 +115,8 @@
     },
     {
       "op": "recStart",
-      "name": "m4_paper_lift"
+      "name": "m4_paper_lift",
+      "w": 1920
     },
     {
       "op": "deskViewLift",
@@ -123,7 +127,8 @@
     },
     {
       "op": "recStart",
-      "name": "m5_desk_to_office"
+      "name": "m5_desk_to_office",
+      "w": 1920
     },
     {
       "op": "call",
@@ -138,7 +143,8 @@
     },
     {
       "op": "recStart",
-      "name": "m6_office_to_pc"
+      "name": "m6_office_to_pc",
+      "w": 1920
     },
     {
       "op": "key",
@@ -157,7 +163,8 @@
     },
     {
       "op": "recStart",
-      "name": "m7_pc_to_office"
+      "name": "m7_pc_to_office",
+      "w": 1920
     },
     {
       "op": "key",
@@ -172,7 +179,8 @@
     },
     {
       "op": "recStart",
-      "name": "m8_office_to_city"
+      "name": "m8_office_to_city",
+      "w": 1920
     },
     {
       "op": "key",
@@ -191,7 +199,8 @@
     },
     {
       "op": "recStart",
-      "name": "m9_city_to_office"
+      "name": "m9_city_to_office",
+      "w": 1920
     },
     {
       "op": "key",
@@ -206,7 +215,8 @@
     },
     {
       "op": "recStart",
-      "name": "m10_stamp_shakes"
+      "name": "m10_stamp_shakes",
+      "w": 1920
     },
     {
       "op": "camshake",
