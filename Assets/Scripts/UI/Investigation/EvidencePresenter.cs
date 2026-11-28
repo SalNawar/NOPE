@@ -107,6 +107,7 @@ public sealed class EvidencePresenter
             return;
         }
 
+        _entries.RemoveAll(e => e.Deviation.category == proof.category); // a paper's proof replaced an answer's hint of its category (DiscrepancyLog.Add): one row
         _entries.Add(ReportEntry.From(proof, _compare.SideA, _compare.SideB));
         RefreshReport();
 
