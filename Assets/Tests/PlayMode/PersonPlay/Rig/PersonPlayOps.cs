@@ -39,6 +39,7 @@ using Object = UnityEngine.Object;
 /// else approve); <c>stampAim</c> with the text "readout" stamps it.</item>
 /// <item><c>personVerdict</c> (name): asserts the case was scored correct and no citation slip came (text wrong: scored wrong, with a slip).</item>
 /// <item><c>personDecide</c> with the text wrong: the opposite of the readouts, on purpose (person_wrong).</item>
+/// <item><c>personDecide</c> with the text unproven: a denial with nothing read and nothing logged; <c>personVerdict</c> with the text unproven asserts it was scored an unproven denial with the slip's key citation.unproven (unproven_denial).</item>
 /// <item><c>personCitation</c> (name, n = the cap floor in px, default 11): reads the slip kept up by <c>stampHandBack</c> with the text keepSlip: shown, names the mistake, cap height, one penalty.</item>
 /// <item><c>personPenalties</c> (n = the count): the day's citation count, the ledger's slips and its wrong verdicts all equal n.</item>
 /// </list>
@@ -659,7 +660,11 @@ public static class PersonPlayOps
         bool wrong = string.Equals(s.text, "wrong", StringComparison.OrdinalIgnoreCase);
         if (wrong)
             Decision = _mismatch ? "Approved" : "Denied";
-        Rep(r, $"== decide{(wrong ? " (ON PURPOSE the opposite of the readouts)" : string.Empty)}: {Decision} from the readouts: {string.Join("; ", Readouts)}");
+        // text unproven (unproven_denial): a denial with nothing read and nothing logged
+        bool unproven = string.Equals(s.text, "unproven", StringComparison.OrdinalIgnoreCase);
+        if (unproven)
+            Decision = "Denied";
+        Rep(r, $"== decide{(wrong ? " (ON PURPOSE the opposite of the readouts)" : unproven ? " (UNPROVEN: nothing logged)" : string.Empty)}: {Decision} from the readouts: {string.Join("; ", Readouts)}");
         Readouts.Clear();
         _mismatch = false;
         yield return null;
@@ -673,10 +678,13 @@ public static class PersonPlayOps
         yield return QaGame.Until(() => _verdict != null, 5f, "the case's verdict");
         // text wrong (person_wrong): the call was wrong on purpose, so the verdict must be wrong and carry a citation
         bool wrong = string.Equals(s.text, "wrong", StringComparison.OrdinalIgnoreCase);
-        bool ok = _verdict != null && (wrong ? !_verdict.correct && _verdict.citationIssued : _verdict.correct && !_verdict.citationIssued);
+        // text unproven (unproven_denial): a liar denied with no logged evidence is wrong, carries a slip, and names the evidence rule
+        bool unproven = string.Equals(s.text, "unproven", StringComparison.OrdinalIgnoreCase);
+        bool ok = _verdict != null && (unproven ? !_verdict.correct && _verdict.citationIssued && _verdict.unprovenDenial && _verdict.MistakeKey == "citation.unproven"
+            : wrong ? !_verdict.correct && _verdict.citationIssued : _verdict.correct && !_verdict.citationIssued);
         string measured = _verdict == null ? "no verdict" : $"case {_verdict.caseIndex1Based} {_verdict.visitorName}: {(_accepted ? "Approved" : "Denied")}, correct {_verdict.correct}, citation {_verdict.citationIssued}, pay {_verdict.payAwarded}, penalty {_verdict.moneyPenalty}, decision from the readouts {Decision}";
         Rep(r, $"== verdict {name}: {measured}");
-        if (_verdict != null && _verdict.citationIssued && !wrong)
+        if (_verdict != null && _verdict.citationIssued && !wrong && !unproven)
             Find(r, "S1", "a citation slip came for a call that followed the tutorial and the readouts", measured);
         r.Assert("person.verdict." + name, Owner, ok, measured, string.Empty);
         _verdict = null;

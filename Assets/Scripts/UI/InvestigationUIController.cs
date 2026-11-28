@@ -118,8 +118,8 @@ public sealed class InvestigationUIController : MonoBehaviour
     /// <summary>The stamps whose decisions this listens to (null while detached; audit R4-003).</summary>
     private DeskStampTray _stampTrayListening;
 
-    /// <summary>The evidence documented for the current case (or the case just decided): the deviations proven (DiscrepancyLog) and the directive faults' findings (a rule broken, a date that fails: FindingLog.DirectiveEvidence, counted as the decision is made, before the case's findings clear), which a denial needs (VerdictRules.IsUnprovenDenial).</summary>
-    public int EvidenceCount => _evidence.Count + (_currentCase != null ? DirectiveEvidence : _directiveEvidenceDecided);
+    /// <summary>The evidence documented for the current case (or the case just decided): the deviations proven by papers (DiscrepancyLog; an answer only hints) and the directive faults' findings (a rule broken, a date that fails: FindingLog.DirectiveEvidence, counted as the decision is made, before the case's findings clear), which a denial needs (VerdictRules.IsUnprovenDenial).</summary>
+    public int EvidenceCount => _evidence.DenialEvidence + (_currentCase != null ? DirectiveEvidence : _directiveEvidenceDecided);
 
     /// <summary>The directive faults' findings logged for the case at the desk.</summary>
     private int DirectiveEvidence => Board != null ? Board.Log.DirectiveEvidence : 0;

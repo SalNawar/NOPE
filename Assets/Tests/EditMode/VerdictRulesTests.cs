@@ -139,4 +139,60 @@ public class VerdictRulesTests
     {
         Assert.AreEqual(expected, VerdictRules.IsUnproven(true, 0, verdict, true, false, false));
     }
+
+    // The four denials of the unproven-denial task (Saleh, 2026-09-26 and 2026-10-05): the evidence count is the log's papers.
+    private static void Log(DiscrepancyLog log, ClueCategory c, EvidenceKind source)
+    {
+        log.Add(new Discrepancy { category = c, documentValue = "a", expectedValue = "b", provedBy = DiscrepancyProof.CrossMismatch, source = source });
+    }
+
+    [Test]
+    public void ALiarDeniedWithTwoPapersThatDisagree_IsClean()
+    {
+        var log = new DiscrepancyLog();
+        Log(log, ClueCategory.Currency, EvidenceKind.DocumentField);
+        Assert.IsFalse(VerdictRules.IsUnprovenDenial(true, log.DenialEvidenceCount, false, true, false));
+    }
+
+    [Test]
+    public void ALiarDeniedWithNothingLogged_IsUnproven()
+    {
+        Assert.IsTrue(VerdictRules.IsUnprovenDenial(true, new DiscrepancyLog().DenialEvidenceCount, false, true, false));
+    }
+
+    [Test]
+    public void ALiarDeniedWithOnlyAnAnswerAgainstTheBook_IsUnproven_AnswersOnlyHint()
+    {
+        var log = new DiscrepancyLog();
+        Log(log, ClueCategory.Language, EvidenceKind.Answer);
+        Assert.AreEqual(1, log.Count, "the answer is still logged and shown");
+        Assert.AreEqual(0, log.DenialEvidenceCount);
+        Assert.IsTrue(VerdictRules.IsUnprovenDenial(true, log.DenialEvidenceCount, false, true, false));
+    }
+
+    [Test]
+    public void APaperProof_ReplacesAnAnswerHintOfTheSameCategory_AndCounts()
+    {
+        var log = new DiscrepancyLog();
+        Log(log, ClueCategory.Language, EvidenceKind.Answer);
+        Log(log, ClueCategory.Language, EvidenceKind.DocumentField);
+        Assert.AreEqual(1, log.Count, "one discrepancy per category");
+        Assert.AreEqual(1, log.DenialEvidenceCount);
+        Log(log, ClueCategory.Language, EvidenceKind.Answer);
+        Assert.AreEqual(1, log.DenialEvidenceCount, "an answer never replaces a paper");
+    }
+
+    [Test]
+    public void AnHonestTravellerDenied_IsAWrongDenial_NeverUnproven_WhateverIsLogged()
+    {
+        Assert.IsFalse(VerdictRules.IsUnprovenDenial(true, 0, false, false, false));
+        Assert.IsFalse(VerdictRules.IsCorrect(false, true, false), "a wrong denial: its own citation, once");
+    }
+
+    [Test]
+    public void AnUnprovenDenial_CostsTheOnePenalty_AFreeWarningFirst()
+    {
+        Assert.AreEqual(0, VerdictRules.WrongDecisionPenalty(1, 1, 20), "the day's first citation is the free warning");
+        Assert.AreEqual(20, VerdictRules.WrongDecisionPenalty(2, 1, 20), "the second one deducts");
+    }
 }
