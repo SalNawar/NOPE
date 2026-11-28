@@ -25,9 +25,9 @@ def bank_text():
 
 
 def voice_cap():
-    """The cap of one-shots at once: voiceCap of the sound bank (6 when it is not written there)."""
+    """The cap of one-shots at once: voiceCap of the sound bank (8 when it is not written there)."""
     m = re.search(r'^  voiceCap: (\d+)$', bank_text(), re.M)
-    return int(m.group(1)) if m else 6
+    return int(m.group(1)) if m else 8
 
 
 def never_drop():

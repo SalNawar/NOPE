@@ -947,7 +947,7 @@ MonoBehaviour:
   musicGroup: {fileID: -1754541378430565272, guid: 88350525a2851204c89298cb9417e5c4, type: 2}
   placeholderVolume: 0.5
   pitchJitter: 0.04
-  voiceCap: 6
+  voiceCap: 8
   duckLevel: 0.35
   duckHold: 0.5
   duckFade: 0.25
