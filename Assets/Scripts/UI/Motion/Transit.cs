@@ -72,24 +72,23 @@ public static class Transit
 
 /// <summary>
 /// The scene change with its transition (owner FLOW; BUG-31a, BUG-32a, the
-/// bible's J5): the booth's roll shutter comes down over the screen
-/// (TransitShutter, in <see cref="Transit.Seconds"/>), the scene loads
+/// bible's J5; Saleh 2026-11-28 dropped the roll shutter): the screen fades to
+/// full black (TransitFade, in <see cref="Transit.Seconds"/>), the scene loads
 /// asynchronously behind it (the office's gameplay layer too: OfficeScenes),
-/// and the shutter goes up once every loaded scene has loaded and run its
+/// and the black fades away once every loaded scene has loaded and run its
 /// first frames, so a load never shows a frozen frame of the scene being
-/// left nor a half-built one; while it is down the light moves through its
-/// slats, so no frame is held without motion. Clicks are blocked while it is
-/// down. Outside play mode, or for a scene that cannot load, it is
-/// SceneManager.LoadScene (its own error for a missing scene). RunManager's
-/// loads (the office, Home, the Title) all come through it (RUN-SAFE).
-/// The shutter's light moves on real time, but a long frame on the main
-/// thread (a scene's activation, GameManager.Start making the day's cases)
-/// still holds the screen for that frame: the QA rig's real-time load watch
-/// (FlowLoadWatch, flow_load) measures the worst frame of each load against
-/// 250 ms, from the transit events marked here (QaSignals "transit":
-/// start, rise, up). The scenes a change replaces stay alive behind the
-/// shutter, so it says so as each load is asked for (<see cref="Asked"/>):
-/// the office being replaced then stops being the cheat menu's live shift.
+/// left nor a half-built one. Reduced Motion cuts instead of fading. Clicks
+/// are blocked while it is shown. Outside play mode, or for a scene that
+/// cannot load, it is SceneManager.LoadScene (its own error for a missing
+/// scene). RunManager's loads (the office, Home, the Title) all come through
+/// it (RUN-SAFE). A long frame on the main thread (a scene's activation,
+/// GameManager.Start making the day's cases) still holds the screen for that
+/// frame: the QA rig's real-time load watch (FlowLoadWatch, flow_load)
+/// measures the worst frame of each load against 250 ms, from the transit
+/// events marked here (QaSignals "transit": start, rise, up). The scenes a
+/// change replaces stay alive behind the black, so it says so as each load is
+/// asked for (<see cref="Asked"/>): the office being replaced then stops being
+/// the cheat menu's live shift.
 /// </summary>
 public static class SceneTransit
 {
@@ -97,9 +96,9 @@ public static class SceneTransit
     /// Raised as a load is asked for in play, before anything loads: a load
     /// that starts a scene change and one queued behind another alike. Every
     /// scene loaded now is to be replaced, though it stays alive behind the
-    /// shutter for the lowering and the load. GameManager answers it: the
+    /// black for the fading and the load. GameManager answers it: the
     /// office being replaced stops being GameManager.Current at once, so a
-    /// second day-changing cheat under the shutter (RunManager's routes take
+    /// second day-changing cheat under the black (RunManager's routes take
     /// the live shift from Current) closes the landing day as from its
     /// briefing, never the replaced office's day again on the landing world
     /// (FLOW round 5).
@@ -109,21 +108,21 @@ public static class SceneTransit
     /// <summary>True while a load asked for during the scene change waits to follow it: the scene loading now is to be replaced as well (an office starting then never becomes GameManager.Current).</summary>
     public static bool NextWaiting => TransitRunner.SceneQueued;
 
-    /// <summary>True from the frame a Load starts lowering the shutter until the new scene has settled (Esc opens nothing meanwhile: PauseMenu). It clears before the shutter rises; <see cref="Changing"/> holds until the shutter is off.</summary>
+    /// <summary>True from the frame a Load starts fading to black until the new scene has settled (Esc opens nothing meanwhile: PauseMenu). It clears before the black clears; <see cref="Changing"/> holds until the veil is off.</summary>
     public static bool Loading => TransitRunner.SceneLoading;
 
     /// <summary>
     /// True for the whole scene change: from the frame a Load is accepted
-    /// until the shutter is off again, a load queued behind it included
+    /// until the veil is off again, a load queued behind it included
     /// (<see cref="Loading"/> clears before the rise). The scene being left
-    /// stays loaded under the shutter for the lowering and the load, while
+    /// stays loaded under the black for the lowering and the load, while
     /// RunManager's world has already moved on, so the QA rig waits on this
     /// after a cheat that reloads the office: a wait on the office's day and
     /// briefing alone passes on the office being replaced.
     /// </summary>
     public static bool Changing => TransitRunner.SceneChanging;
 
-    /// <summary>Loads <paramref name="scene"/> (by name, replacing every loaded scene) behind the booth's roll shutter (TransitShutter), raising <see cref="Asked"/> first. A Load while another scene change runs is never dropped: it loads next behind the same shutter, and the latest request wins (RunManager has already moved its world for it).</summary>
+    /// <summary>Loads <paramref name="scene"/> (by name, replacing every loaded scene) behind the black fade (TransitFade), raising <see cref="Asked"/> first. A Load while another scene change runs is never dropped: it loads next behind the same fade, and the latest request wins (RunManager has already moved its world for it).</summary>
     public static void Load(string scene)
     {
         if (!Application.isPlaying || !Application.CanStreamedLevelBeLoaded(scene))
@@ -143,13 +142,13 @@ public static class SceneTransit
 /// <summary>
 /// Plays Transit's transitions and SceneTransit's loads: a hidden persistent
 /// object (made on first use in play mode) with one coroutine per target, and
-/// the veil of a scene change (TransitShutter, an overlay canvas over
+/// the veil of a scene change (TransitFade, an overlay canvas over
 /// everything, off while unused). Real time (UiMotion.Delta: the capture's
 /// step while one records), so hit-stop never stretches a transition.
 /// </summary>
 public sealed class TransitRunner : MonoBehaviour
 {
-    /// <summary>The veil's sorting order: above every scene canvas, and one under RUN-SAFE's SaveNotice (32000), so a failed-save strip raised just before a load (GoHomeOrAdvance's save, the morning's, an ending's) stays readable over the shutter.</summary>
+    /// <summary>The veil's sorting order: above every scene canvas, and one under RUN-SAFE's SaveNotice (32000), so a failed-save strip raised just before a load (GoHomeOrAdvance's save, the morning's, an ending's) stays readable over the fade.</summary>
     private const int VeilOrder = 31999;
 
     /// <summary>The longest a load waits for the scenes it brings to finish loading (real seconds) before the veil lifts anyway.</summary>
@@ -161,7 +160,7 @@ public sealed class TransitRunner : MonoBehaviour
     /// <summary>
     /// The QA channel of a scene change's moments (QaSignals.Event, free when
     /// nothing listens): "start:&lt;scene&gt;" as the load is accepted (the
-    /// click's frame), "rise:&lt;scene&gt;" as the shutter starts up over the
+    /// click's frame), "rise:&lt;scene&gt;" as the black starts to clear over the
     /// settled scene, "up:&lt;scene&gt;" once it is off. FLOW's load watch and
     /// the recorder's events.tsv read them.
     /// </summary>
@@ -172,10 +171,10 @@ public sealed class TransitRunner : MonoBehaviour
     /// <summary>Each target's running transition (a new one of the same target replaces it).</summary>
     private readonly Dictionary<UnityEngine.Object, Coroutine> _running = new Dictionary<UnityEngine.Object, Coroutine>();
 
-    /// <summary>The scene change's veil, the drawn booth shutter (made on the first load).</summary>
-    private TransitShutter _veil;
+    /// <summary>The scene change's veil, the black fade (made on the first load).</summary>
+    private TransitFade _veil;
 
-    /// <summary>The scene being loaded (null when none, and while the shutter rises).</summary>
+    /// <summary>The scene being loaded (null when none, and while the black clears).</summary>
     private string _loading;
 
     /// <summary>The scene changes, one at a time: a request during one waits, the latest winning (SceneChangeQueue).</summary>
@@ -184,7 +183,7 @@ public sealed class TransitRunner : MonoBehaviour
     /// <summary>True while a scene change runs, until the new scene has settled (SceneTransit.Loading).</summary>
     public static bool SceneLoading => _runner != null && _runner._loading != null;
 
-    /// <summary>True while a scene change runs, until the shutter is off (SceneTransit.Changing).</summary>
+    /// <summary>True while a scene change runs, until the veil is off (SceneTransit.Changing).</summary>
     public static bool SceneChanging => _runner != null && _runner._scenes.Changing;
 
     /// <summary>True while a load asked for during the scene change waits to follow it (SceneTransit.NextWaiting).</summary>
@@ -206,7 +205,7 @@ public sealed class TransitRunner : MonoBehaviour
     /// the request is queued instead (a later one replaces it): RunManager has
     /// already moved its world for it (a second cheat while the first one's
     /// office loads), so the scene asked for last is the one that must end up
-    /// loaded. It loads behind the same shutter, or the shutter comes down
+    /// loaded. It loads behind the same fade, or the fade comes down
     /// again for it when it was already rising.
     /// </summary>
     public static void LoadScene(string scene)
@@ -215,7 +214,7 @@ public sealed class TransitRunner : MonoBehaviour
         string waiting = runner._scenes.Queued;
         if (!runner._scenes.Request(scene))
         {
-            Debug.Log($"[SceneTransit] '{scene}' was asked for during a scene change; it loads next, behind the same shutter{(waiting != null ? $" (instead of '{waiting}', asked for earlier)" : string.Empty)}.");
+            Debug.Log($"[SceneTransit] '{scene}' was asked for during a scene change; it loads next, behind the same fade{(waiting != null ? $" (instead of '{waiting}', asked for earlier)" : string.Empty)}.");
             return;
         }
         runner._loading = scene;
@@ -264,16 +263,16 @@ public sealed class TransitRunner : MonoBehaviour
     }
 
     /// <summary>
-    /// The scene change: the shutter comes down, the scene loads behind it,
-    /// every scene settles, the shutter goes up. A request queued meanwhile
-    /// (LoadScene) is loaded before the shutter rises (one asked for while it
+    /// The scene change: the screen fades to black, the scene loads behind it,
+    /// every scene settles, the black fades away. A request queued meanwhile
+    /// (LoadScene) is loaded before the black clears (one asked for while it
     /// came down replaces the scene before any load), and one asked for while
     /// it rose brings it down again.
     /// </summary>
     private IEnumerator LoadRoutine(string scene)
     {
         if (_veil == null)
-            _veil = TransitShutter.Build(transform, VeilOrder);
+            _veil = TransitFade.Build(transform, VeilOrder);
         float seconds = Transit.Seconds;
         while (scene != null)
         {

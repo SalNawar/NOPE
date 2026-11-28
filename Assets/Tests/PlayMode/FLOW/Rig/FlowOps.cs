@@ -563,17 +563,17 @@ public static class FlowOps
             "BUG-31a / J5: a scene change brings the booth's shutter down, loads behind it and lifts it once the scenes have settled");
     }
 
-    /// <summary>True while the scene change's shutter (TransitShutter) is shown.</summary>
+    /// <summary>True while the scene change's shutter (TransitFade) is shown.</summary>
     private static bool ShutterShown()
     {
-        TransitShutter veil = QaGame.Find<TransitShutter>();
+        TransitFade veil = QaGame.Find<TransitFade>();
         return veil != null && veil.gameObject.activeInHierarchy;
     }
 
     /// <summary>How far down the shutter is (0 up out of view, 1 covering the screen), or -1 without one.</summary>
     private static float ShutterCover()
     {
-        TransitShutter veil = QaGame.Find<TransitShutter>();
+        TransitFade veil = QaGame.Find<TransitFade>();
         return veil != null ? (float)QaGame.Field(veil, "_cover") : -1f;
     }
 

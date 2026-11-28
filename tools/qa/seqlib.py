@@ -441,11 +441,13 @@ def sound(events_rows, max_frames=1, window=6, need_cue=False, cue_channels=CUE_
 # ----------------------------------------------------------------------------------------------------------------------
 # Frozen frames (BUG-31) and single-frame cuts (BUG-32)
 
-def frozen(lumas, still=0.5, fps=FPS):
-    """The longest run of frames that do not change (mean |diff| < still), in frames and seconds, and where."""
+def frozen(lumas, still=0.5, fps=FPS, black=2.0):
+    """The longest run of frames that do not change (mean |diff| < still), in frames and seconds, and where. A fully black
+    frame (mean luma under `black`) is never part of a run: since 2026-11-28 a scene change is a plain fade and the black held
+    while the scene loads is the transition itself, not a frozen frame (a still of the old or half-built scene is still caught)."""
     best, run, start, best_start = 0, 0, 0, 0
     for i in range(1, len(lumas)):
-        if float(np.abs(lumas[i] - lumas[i - 1]).mean()) < still:
+        if float(np.abs(lumas[i] - lumas[i - 1]).mean()) < still and float(np.asarray(lumas[i]).mean()) >= black:
             if run == 0:
                 start = i - 1
             run += 1

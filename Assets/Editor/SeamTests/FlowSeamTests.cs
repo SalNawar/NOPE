@@ -327,12 +327,12 @@ public class FlowSeamTests
     /// reads). Rolled over no time, so the enumerators end at once.
     /// </summary>
     [Test, Category("NeedsEditor")]
-    public void TransitShutter_BlocksClicksFromItsFirstFrameDown_AndNotOnceItIsUpAndOff()
+    public void TransitFade_BlocksClicksFromItsFirstFrameDown_AndNotOnceItIsUpAndOff()
     {
         var host = new GameObject("FlowSeamTests shutter host", typeof(RectTransform));
         try
         {
-            TransitShutter veil = TransitShutter.Build(host.transform, 100);
+            TransitFade veil = TransitFade.Build(host.transform, 100);
             Assert.IsFalse(veil.BlocksClicks, "built rolled up and off: no click taken");
             Assert.IsFalse(veil.gameObject.activeSelf);
             IEnumerator lower = veil.Lower(0f);

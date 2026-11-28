@@ -231,6 +231,12 @@ class FrozenCutsBlockTests(unittest.TestCase):
         self.assertEqual(12, r['frames'])
         self.assertAlmostEqual(0.4, r['seconds'], places=3)
 
+    def test_frozen_ignores_the_black_of_a_fade_but_not_a_still_scene(self):
+        black = flat(10, 3) + [np.zeros((H, W), dtype=np.float32)] * 12 + flat(100, 3)
+        self.assertEqual(0, seqlib.frozen([f + (i % 2) * 5 if i < 3 or i >= 15 else f for i, f in enumerate(black)])['frames'])
+        still = flat(10, 3) + [np.full((H, W), 60.0, dtype=np.float32)] * 12 + flat(100, 3)
+        self.assertEqual(12, seqlib.frozen(still)['frames'])
+
     def test_cuts_finds_a_full_screen_jump(self):
         frames = flat(10, 5) + flat(200, 5)
         self.assertEqual([5], [i for i, _ in seqlib.cuts(frames)])
