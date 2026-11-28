@@ -31,6 +31,7 @@ public static partial class DocLookOps
         QaRunner.RegisterOp("deskViewOffice", DeskViewOfficeOp);
         QaRunner.RegisterOp("deskViewLift", DeskViewLiftOp);
         QaRunner.RegisterOp("deskViewRack", DeskViewRackOp);
+        QaRunner.RegisterOp("deskViewObjects", DeskViewObjectsOp);
     }
 
     /// <summary>
@@ -388,6 +389,46 @@ public static partial class DocLookOps
         runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
         runner.Assert(id, "DESK-TOP-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {daters} daters, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+
+    /// <summary>The painted objects desk-view-objects measures (scene names): the scanner, the glasses and their stand, the mat, and the switchboard on the wall.</summary>
+    private static readonly string[] ObjectNames = { "Desk_Scanner", "Desk_Glasses", "Desk_GlassesStand", "DeskMat", "Board" };
+
+    /// <summary>
+    /// <c>deskViewObjects</c> (desk-view-objects, Saleh 2026-11-07 "Scanner is fading on top view from the right side", 2026-10-28 "glasses
+    /// misplaces", "Switchboard isnt visible instead it looks weird from the desk"): in the desk view, after the camera rests, takes a still
+    /// and writes the screen box of the painted scanner, the glasses, their stand, the mat and the switchboard board. Asserts the scanner,
+    /// the glasses and the stand lie whole on the screen (<c>deskViewObjects.&lt;name&gt;</c>); the mat and the board are in the detail.
+    /// </summary>
+    private static IEnumerator DeskViewObjectsOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string id = "deskViewObjects." + (string.IsNullOrEmpty(step.name) ? "objects" : step.name);
+        yield return QaGame.UntilCameraStill(10f);
+        var wrong = new List<string>();
+        var detail = new List<string>();
+        foreach (string n in ObjectNames)
+        {
+            GameObject go = null;
+            foreach (Transform t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude))
+                if (t.name == n && (n != "Board" || (t.parent != null && t.parent.name.StartsWith("Switchboard on the wall"))))
+                    go = t.gameObject;
+            Rect? r = go != null ? QaGame.ScreenRect(go) : null;
+            if (r == null)
+            {
+                detail.Add($"{n}: not on the screen or not found");
+                if (n != "Board")
+                    wrong.Add($"{n} not seen");
+                continue;
+            }
+            Rect b = r.Value;
+            detail.Add(string.Format(CultureInfo.InvariantCulture, "{0} x {1:0}..{2:0}, y {3:0}..{4:0} ({5:0} wide) of {6}x{7}", n, b.xMin, b.xMax, b.yMin, b.yMax, b.width, Screen.width, Screen.height));
+            if (n != "Board" && n != "DeskMat" && (b.xMin < 0f || b.yMin < 0f || b.xMax > Screen.width || b.yMax > Screen.height))
+                wrong.Add($"{n} is cut by the screen edge");
+        }
+        runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
+        yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+        runner.Assert(id, "DESK-VIEW-OBJECTS", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
     }
 
     private static bool IsUnder(Transform t, string name)
