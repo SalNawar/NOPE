@@ -33,14 +33,14 @@ public static partial class OfficeSceneUIBuilder
     /// <summary>The dock's height, its distance from the bottom edge and its gap to the sides.</summary>
     private const float LensDockHeight = 76f, LensDockBottom = 22f, LensDockGap = 16f;
 
-    /// <summary>The answer plate's size.</summary>
-    private static readonly Vector2 LensPlateSize = new Vector2(800f, 100f);
+    /// <summary>The answer plate's band: its height and the gap above and below it, between the dock and the sides (the plate covers no dock label and no paper).</summary>
+    private const float LensPlateHeight = 64f, LensPlateGap = 8f;
 
-    /// <summary>The answer plate's bottom edge: 8 units under the dock's bottom edge, so the plate lies over the dock row and its top edge meets the sides' bottom edge (it covers no paper).</summary>
-    private const float LensPlateBottom = LensDockBottom - 8f;
+    /// <summary>The answer plate's bottom edge: just above the dock.</summary>
+    private const float LensPlateBottom = LensDockBottom + LensDockHeight + LensPlateGap;
 
-    /// <summary>The answer plate's headline band: its height (the line gets the rest).</summary>
-    private const float LensHeadlineBand = 38f;
+    /// <summary>The answer plate's headline column: its width (the line gets the rest of the row).</summary>
+    private const float LensHeadlineWidth = 280f;
 
     /// <summary>The findings list under the chip: its size.</summary>
     private static readonly Vector2 LensFindingsSize = new Vector2(420f, 480f);
@@ -165,7 +165,7 @@ public static partial class OfficeSceneUIBuilder
     private static Transform BuildLensSides(Transform body)
     {
         Transform sides = Panel(body, "Sides", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, null);
-        PlaceRect(sides, Vector2.zero, Vector2.one, new Vector2(LensPad, LensDockBottom + LensDockHeight + LensDockGap), new Vector2(-LensPad, -(LensHeaderHeight + 14f)));
+        PlaceRect(sides, Vector2.zero, Vector2.one, new Vector2(LensPad, LensPlateBottom + LensPlateHeight + LensPlateGap), new Vector2(-LensPad, -(LensHeaderHeight + 14f)));
         return sides;
     }
 
@@ -177,13 +177,13 @@ public static partial class OfficeSceneUIBuilder
     }
 
     /// <summary>
-    /// The answer plate: centred over the dock row (its top edge at the sides' bottom edge, so it covers no paper), one plate on at a time
+    /// The answer plate: centred over the dock row (a band between the dock and the sides, so it covers no dock label and no paper), one plate on at a time
     /// (MatchBoard): holding ("Pick a second thing."), a match, a difference or a note,
     /// each with a headline (static, bold) over its line (what MatchBoard writes).
     /// </summary>
     private static LensPlateParts BuildAnswerPlate(Transform body)
     {
-        Transform root = Panel(body, "AnswerPlate", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, LensPlateBottom + LensPlateSize.y / 2f), LensPlateSize, null); // over the dock row, its top edge at the sides' bottom edge; built after the sides, so it draws over them
+        Transform root = Panel(body, "AnswerPlate", Vector2.zero, new Vector2(1f, 0f), new Vector2(0f, LensPlateBottom + LensPlateHeight / 2f), new Vector2(-2f * LensPad, LensPlateHeight), null); // a band between the dock and the sides: it covers no dock label and no paper
         var parts = new LensPlateParts
         {
             Hold = AnswerPlate(root, "Hold", WbHoldBg, WbHold, ThemeRoleId.Holding, null),
@@ -206,13 +206,13 @@ public static partial class OfficeSceneUIBuilder
         {
             TMP_Text headline = WbText(plate, "Headline", headlineKey, null, LensHeadlineText, role, TextAlignmentOptions.Center, FontStyles.Bold);
             headline.color = ink;
-            PlaceRect(headline.transform, new Vector2(0f, 1f), Vector2.one, new Vector2(PcSize.L, -LensHeadlineBand), new Vector2(-PcSize.L, -2f)); // the band is taller than a 26 unit line, or the headline is cut
+            PlaceRect(headline.transform, Vector2.zero, new Vector2(0f, 1f), new Vector2(PcSize.L, 0f), new Vector2(LensHeadlineWidth, 0f)); // a column at the left of the row
         }
         TMP_Text line = WbText(plate, "Text", null, string.Empty, headlineKey != null ? LensLineText : LensHoldText, role, TextAlignmentOptions.Center, FontStyles.Normal, true);
         line.overflowMode = TextOverflowModes.Overflow; // the whole sentence shows, on up to two lines
         line.color = ink;
         line.richText = true;
-        PlaceRect(line.transform, Vector2.zero, headlineKey != null ? new Vector2(1f, 1f) : Vector2.one, new Vector2(PcSize.L, headlineKey != null ? 4f : 0f), new Vector2(-PcSize.L, headlineKey != null ? -LensHeadlineBand : 0f));
+        PlaceRect(line.transform, Vector2.zero, Vector2.one, new Vector2(headlineKey != null ? LensHeadlineWidth : PcSize.L, 0f), new Vector2(-PcSize.L, 0f));
         return line;
     }
 
@@ -290,10 +290,10 @@ public static partial class OfficeSceneUIBuilder
         LayoutElement labelRoom = GetOrAdd<LayoutElement>(label.gameObject);
         labelRoom.minWidth = 0f;
         labelRoom.flexibleWidth = 1f;
-        Transform side = Panel(item.transform, "Side", Vector2.one, Vector2.one, new Vector2(-11f, -10f), new Vector2(22f, 20f), WbAction, ThemeRoleId.PrimaryAction); // a badge on the top right corner, over the band
+        Transform side = Panel(item.transform, "Side", Vector2.one, Vector2.one, new Vector2(-14f, 2f), new Vector2(24f, 20f), WbAction, ThemeRoleId.PrimaryAction); // a badge on the top right corner: it spans the band and 12 units above the item, never the name (the name starts 8 units under the top edge)
         side.GetComponent<Image>().raycastTarget = false;
         GetOrAdd<LayoutElement>(side.gameObject).ignoreLayout = true;
-        TMP_Text sideText = WbText(side, "Text", null, "L", LensLineText, ThemeRoleId.PrimaryAction, TextAlignmentOptions.Center, FontStyles.Bold);
+        TMP_Text sideText = WbText(side, "Text", null, "L", 20, ThemeRoleId.PrimaryAction, TextAlignmentOptions.Center, FontStyles.Bold);
         sideText.overflowMode = TextOverflowModes.Overflow;
         side.gameObject.SetActive(false);
         HairlineFrame(item.transform);

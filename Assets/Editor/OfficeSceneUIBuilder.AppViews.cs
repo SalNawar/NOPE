@@ -103,7 +103,7 @@ public static partial class OfficeSceneUIBuilder
     }
 
     /// <summary>The Transcript tab's "Answers only" toggle's width (desktop units).</summary>
-    private const float TranscriptToggleWidth = 196f;
+    private const float TranscriptToggleWidth = 216f;
 
     /// <summary>The Transcript tab (§2.7): "Answers only" (off) at its top right and the "New line" pill (hidden) beside it, over the Interview Record.</summary>
     private static TranscriptView BuildTranscriptView(Transform content)

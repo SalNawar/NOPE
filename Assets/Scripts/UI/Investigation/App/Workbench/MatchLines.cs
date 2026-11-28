@@ -194,7 +194,7 @@ public sealed class MatchLines : MaskableGraphic
             return;
         labelPlate.color = Colour(_look);
         Rect ra = Local(_a), rb = Local(_b);
-        Curve(Anchor(ra, rb.center.x), Anchor(rb, ra.center.x));
+        Route(Anchor(ra, rb.center.x), Anchor(rb, ra.center.x));
         var plate = (RectTransform)labelPlate.transform;
         bool gutter = gutterPane != null && gutterPane.activeInHierarchy;
         if (plate.TryGetComponent(out ContentSizeFitter fit))
@@ -266,7 +266,7 @@ public sealed class MatchLines : MaskableGraphic
         Rect ra = Local(_a), rb = Local(_b);
         Color colour = Colour(_look);
         Vector2 p = Anchor(ra, rb.center.x), q = Anchor(rb, ra.center.x);
-        Curve(p, q);
+        Route(p, q);
         Stroke(vh, colour, dashResults || (dashNotes && _look == FindingLook.Info) || IsHint);
         Box(vh, ra, colour);
         Box(vh, rb, colour);
@@ -321,6 +321,27 @@ public sealed class MatchLines : MaskableGraphic
             return false; // the desktop takes no input: the PC is closed, and the office's mouse is not the PC's
         Camera cam = canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.rootCanvas.worldCamera;
         return RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, mouse.position.ReadValue(), cam, out local);
+    }
+
+    /// <summary>
+    /// The link's path from <paramref name="p"/> to <paramref name="q"/>: when the two lie on the two sides of the screen's middle (the gutter between the panes), it runs
+    /// along p's row to the gutter, down the gutter and along q's row, so it crosses no value box between the two panes; else the curve.
+    /// </summary>
+    private void Route(Vector2 p, Vector2 q)
+    {
+        float gx = rectTransform.rect.center.x;
+        if (!(p.x < gx && gx < q.x) && !(q.x < gx && gx < p.x))
+        {
+            Curve(p, q);
+            return;
+        }
+        Vector2 a = new Vector2(gx, p.y), b = new Vector2(gx, q.y);
+        float l1 = Vector2.Distance(p, a), l2 = Vector2.Distance(a, b), total = l1 + l2 + Vector2.Distance(b, q);
+        for (int i = 0; i <= Samples; i++)
+        {
+            float d = total * i / Samples;
+            _points[i] = d <= l1 ? Vector2.Lerp(p, a, l1 > 0f ? d / l1 : 0f) : d <= l1 + l2 ? Vector2.Lerp(a, b, l2 > 0f ? (d - l1) / l2 : 0f) : Vector2.Lerp(b, q, (d - l1 - l2) / Mathf.Max(0.0001f, total - l1 - l2));
+        }
     }
 
     /// <summary>Samples the curve from <paramref name="p"/> to <paramref name="q"/> (horizontal tangents, as the prototype's) into the points.</summary>
