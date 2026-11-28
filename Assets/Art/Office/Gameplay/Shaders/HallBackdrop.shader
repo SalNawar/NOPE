@@ -17,6 +17,7 @@ Shader "TimeDesk/HallBackdrop"
         [NoScaleOffset] _BackdropTex ("The lit hall", 2D) = "black" {}
         _Brightness ("Brightness on screen (the sRGB values' scale; 1: as lit)", Range(0, 2)) = 1
         _Grade ("Grade on screen (the sRGB values' scale per channel; white: none)", Color) = (1, 1, 1, 1)
+        _CanvasEdge ("The painted canvas's bottom edge on screen (viewport x, y of its left end, then of its right end; y under 0: none)", Vector) = (0, -1, 1, -1)
     }
 
     SubShader
@@ -42,6 +43,7 @@ Shader "TimeDesk/HallBackdrop"
             CBUFFER_START(UnityPerMaterial)
                 float _Brightness;
                 float4 _Grade;
+                float4 _CanvasEdge;
             CBUFFER_END
 
             struct Attributes
@@ -66,26 +68,14 @@ Shader "TimeDesk/HallBackdrop"
 
             half4 Frag(Varyings input) : SV_Target
             {
-                float4 picture = SAMPLE_TEXTURE2D_LOD(_BackdropTex, sampler_BackdropTex, input.uv, 0);
-                // Below the painted canvas the 2D camera drew nothing (alpha 0, HallBackdrop clears it so): when the camera tilts
-                // (the desk view, TAB) the window shows that gap as a black band. Take the colour of the nearest painted texel above it.
-                UNITY_BRANCH
-                if (picture.a < 0.02)
-                {
-                    for (int k = 0; k < 24; k++)
-                    {
-                        float2 up = float2(input.uv.x, input.uv.y + 0.006 * pow(1.28, k));
-                        if (up.y > 1.0)
-                            break;
-                        float4 above = SAMPLE_TEXTURE2D_LOD(_BackdropTex, sampler_BackdropTex, up, 0);
-                        if (above.a >= 0.98)
-                        {
-                            picture = above;
-                            break;
-                        }
-                    }
-                }
-                float3 hall = picture.rgb;
+                // Under the painted canvas the 2D camera draws nothing: when the camera tilts (the desk view, TAB) the window shows that
+                // gap as a black band. Below the canvas's bottom edge the picture takes its first row above the edge.
+                float2 at = input.uv;
+                float along = (at.x - _CanvasEdge.x) / max(_CanvasEdge.z - _CanvasEdge.x, 0.0001);
+                float edgeY = lerp(_CanvasEdge.y, _CanvasEdge.w, saturate(along));
+                if (along >= 0.0 && along <= 1.0 && edgeY > 0.0 && edgeY < 0.99 && at.y < edgeY)
+                    at.y = edgeY + 0.003;
+                float3 hall = SAMPLE_TEXTURE2D(_BackdropTex, sampler_BackdropTex, at).rgb;
                 // The brightness scales what the screen shows (the sRGB values the
                 // desk v3 review measured against the painting), not the light; at 1
                 // the picture passes untouched.
