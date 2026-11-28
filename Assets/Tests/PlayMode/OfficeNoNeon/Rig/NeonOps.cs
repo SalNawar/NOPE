@@ -33,6 +33,7 @@ public static class NeonOps
     {
         yield return QaGame.Frames(3);
         var rows = new List<string[]>();
+        var all = new StringBuilder("path\tsprite_or_material\tw_px\th_px\tx\ty\torder\n");
         foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude))
         {
             if (!r.enabled || !r.gameObject.activeInHierarchy)
@@ -41,6 +42,7 @@ public static class NeonOps
             if (px == null || !(r is MeshRenderer || r is SpriteRenderer || r is SkinnedMeshRenderer))
                 continue;
             var sr = r as SpriteRenderer;
+            all.AppendLine($"{QaGame.Where(r.gameObject)}\t{(sr != null && sr.sprite != null ? sr.sprite.name : r.sharedMaterial != null ? r.sharedMaterial.name : "")}\t{px.Value.width:0}\t{px.Value.height:0}\t{px.Value.x:0}\t{px.Value.y:0}\t{r.sortingOrder}");
             if (sr != null)
                 Add(rows, r.gameObject, "sprite", sr.sharedMaterial != null ? sr.sharedMaterial.name : "", sr.color, false, px.Value);
             foreach (Material m in r.sharedMaterials)
@@ -70,6 +72,7 @@ public static class NeonOps
                 neon++;
         }
         File.WriteAllText(Path.Combine(runner.OutDir, $"neon_{QaRunner.Safe(s.name)}_{Screen.width}x{Screen.height}.tsv"), sb.ToString());
+        File.WriteAllText(Path.Combine(runner.OutDir, $"objects_{QaRunner.Safe(s.name)}_{Screen.width}x{Screen.height}.tsv"), all.ToString());
         if ((s.text ?? string.Empty).Contains("expect=0"))
             runner.Assert("neon." + QaRunner.Safe(s.name), Owner, neon == 0, $"{neon} neon objects over {MinPx:0} px, {rows.Count} rows listed", "no neon object in the office view");
     }
