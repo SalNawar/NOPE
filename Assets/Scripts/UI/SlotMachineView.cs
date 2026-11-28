@@ -172,7 +172,10 @@ public sealed class SlotMachineView : MonoBehaviour
     }
 
     /// <summary>How far the credits display may grow to its left and right (reference px): the coin slot and the SPIN plate stand 43 and 30 apart from it.</summary>
-    private const float CreditsGrowLeft = 40f, CreditsGrowRight = 26f;
+    private const float CreditsGrowLeft = 41f, CreditsGrowRight = 28f;
+
+    private string _creditsFitted;
+    private float _creditsScale;
 
     /// <summary>The smallest size (reference px) of the credits words: the readout role's floor in the type scale.</summary>
     private const float CreditsFloor = 14f;
@@ -197,8 +200,9 @@ public sealed class SlotMachineView : MonoBehaviour
         float words = creditsText.GetPreferredValues(creditsText.text).x;
         creditsText.enableAutoSizing = auto;
         creditsText.fontSize = size;
-        float scale = creditsText.canvas != null ? Mathf.Max(0.1f, creditsText.canvas.scaleFactor) : 1f;
-        float width = KitTypeScale.RoomFor(words, 6f / scale + 1f, _creditsPlate.size.x, _creditsPlate.size.x + CreditsGrowLeft + CreditsGrowRight);
+        _creditsFitted = creditsText.text;
+        _creditsScale = CanvasScale();
+        float width = KitTypeScale.RoomFor(words, 6f / Mathf.Max(0.1f, _creditsScale) + 1f, _creditsPlate.size.x, _creditsPlate.size.x + CreditsGrowLeft + CreditsGrowRight);
         float left = Mathf.Min(width - _creditsPlate.size.x, CreditsGrowLeft);
         lcd.sizeDelta = new Vector2(width, _creditsPlate.size.y);
         lcd.anchoredPosition = _creditsPlate.at + new Vector2(-left, 0f);
@@ -261,13 +265,6 @@ public sealed class SlotMachineView : MonoBehaviour
     }
 
     /// <summary>The panel closed mid-spin: the reels and the wallet cut to the result.</summary>
-    /// <summary>Fits the credits display once the panel is on screen (its words may have been set while the panel was hidden).</summary>
-    private void OnEnable()
-    {
-        if (creditsText != null && !string.IsNullOrEmpty(creditsText.text))
-            FitCredits();
-    }
-
     private void OnDisable() => Finish();
 
     /// <summary>
@@ -466,6 +463,8 @@ public sealed class SlotMachineView : MonoBehaviour
 
     private void Update()
     {
+        if (creditsText != null && (creditsText.text != _creditsFitted || CanvasScale() != _creditsScale))
+            FitCredits(); // also once the canvas has its scale (the first fit may run before it)
         float dt = Time.unscaledDeltaTime;
         _since += dt;
         MotionKnobs motion = UiMotion.Knobs;
