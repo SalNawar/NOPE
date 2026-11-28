@@ -34,6 +34,12 @@ public static class ArtLayout
     /// <summary>A printed label's line over its size (the art's label face, Big Shoulders: 1.2 em, and a hair): the band a re-laid label takes at its cell's top.</summary>
     public const float LabelLine = 1.25f;
 
+    /// <summary>The label's line over its size where a wrapped value (ArtField.wraps) starts under it: the capitals have no descender, so the value's box starts a line (1 em) under the label's top.</summary>
+    public const float WrapLabelLine = 1f;
+
+    /// <summary>The room, as a share of the face's height, kept between a wrapped value's box and the next row's label (about the painted rule's thickness).</summary>
+    public const float WrapGap = 0.0015f;
+
     /// <summary>The most of its place's height a grown value's size takes (the art's value face, Geist Mono, sets a line 1.3 em tall: a larger size would wrap or shrink).</summary>
     public const float ValueFill = 0.74f;
 
@@ -179,11 +185,14 @@ public static class ArtLayout
             {
                 string value = Value(data, f.field);
                 bool hand = signed.Contains(f.field);
+                FaceRect wrap = default;
+                if (cell && f.wraps && !hand)
+                    wrap = new FaceRect(place.XMin, labelPlace.YMin + labelPlace.Height * WrapLabelLine / LabelLine, place.XMax, Math.Max(place.YMax, WrapFoot(art, f) * height));
                 float size = Grown(art.valueShare * valueHeight, art.valueGrowth, ValueFill * place.Height);
                 if (hand && string.IsNullOrWhiteSpace(value))
                     items.Add(new FormItem(FormItemKind.Text, FormTextRole.Caption, place, slot, data.Word(FormLayout.Unsigned), UnsignedShare * size, FormTextAlign.Left));
                 else if (!string.IsNullOrEmpty(value))
-                    items.Add(new FormItem(FormItemKind.Text, hand ? FormTextRole.Hand : FormTextRole.Value, place, slot, value, size, FormTextAlign.Left));
+                    items.Add(new FormItem(FormItemKind.Text, hand ? FormTextRole.Hand : FormTextRole.Value, place, slot, value, size, FormTextAlign.Left, null, wrap));
                 if ((f.relabel || worded) && f.label.IsSet && !Hidden(data, f.field))
                 {
                     FaceRect label = cell ? labelPlace : On(f.label);
@@ -373,6 +382,17 @@ public static class ArtLayout
             size = Grown(size, art.labelGrowth, place.Height / LabelLine);
         return new FormItem(FormItemKind.Text, role, place, -1, paragraph ? words : Capitals(words), size,
                             c.centre ? FormTextAlign.Centre : FormTextAlign.Left, string.IsNullOrEmpty(c.ink) ? null : c.ink);
+    }
+
+    /// <summary>The foot (a share of the face's height) a wrapped value of <paramref name="f"/> may reach: just over the nearest label under its value that shares some of its width (WrapGap clear of it), else the value's own foot.</summary>
+    public static float WrapFoot(FormArt art, ArtField f)
+    {
+        float foot = f.value.y1;
+        float next = float.MaxValue;
+        foreach (ArtField g in art.fields ?? new ArtField[0])
+            if (g != null && g != f && g.label.IsSet && g.label.y0 >= f.value.y1 && g.label.x0 < f.value.x1 && g.label.x1 > f.value.x0)
+                next = Math.Min(next, g.label.y0);
+        return next == float.MaxValue ? foot : Math.Max(foot, next - WrapGap);
     }
 
     /// <summary>True when <paramref name="f"/>'s label stands above its value (a cell to re-lay: the label a band at its top, ArtLayout.Cell); a label beside its value keeps its place, and each grows inside its own.</summary>

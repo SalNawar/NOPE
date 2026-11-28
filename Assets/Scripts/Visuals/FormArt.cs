@@ -70,6 +70,9 @@ public sealed class ArtField
 
     /// <summary>The words the art's own label prints, in English ("SURNAME / GIVEN NAMES"; blank: the field's label): printed in the reading language over the art's clean face (FormArt.captions) when a culture's language is read.</summary>
     public string labelText = string.Empty;
+
+    /// <summary>True when a value that does not fit one line wraps to two in a taller box (D79: a long destination): the box runs from just under the label's line to just over the next row (ArtLayout.WrapFoot), on a stacked cell only.</summary>
+    public bool wraps;
 }
 
 /// <summary>How an art caption is set (ArtCaption.kind): append only (serialized).</summary>

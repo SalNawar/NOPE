@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,6 +36,8 @@ public sealed class FormPage : MonoBehaviour
     private Func<FormSlot, int, string> _cellLinkHint;
     private Func<string, TMP_FontAsset> _scriptOf;
     private float _drawnWidth = -1f;
+    private readonly List<(float top, float bottom)> _lines = new List<(float, float)>();
+    private bool _linesStale = true;
 
     /// <summary>Raised after the form was drawn again for a new width (its slots' buttons are new: a view marks its rows again).</summary>
     public event Action Redrawn;
@@ -47,6 +50,34 @@ public sealed class FormPage : MonoBehaviour
     {
         if (scroll != null)
             scroll.onValueChanged.AddListener(_ => Scrolled?.Invoke());
+    }
+
+    /// <summary>The viewport's edges move in past any text line they would cut (LineClip), so a line at the edge shows whole or not at all.</summary>
+    private void LateUpdate()
+    {
+        RectMask2D mask = Viewport != null ? Viewport.GetComponent<RectMask2D>() : null;
+        if (mask == null || scroll == null || scroll.content == null || form == null)
+            return;
+        RectTransform content = scroll.content;
+        if (_linesStale)
+        {
+            _linesStale = false;
+            _lines.Clear();
+            foreach (TMP_Text text in form.GetComponentsInChildren<TMP_Text>(false))
+            {
+                if (string.IsNullOrEmpty(text.text))
+                    continue;
+                text.ForceMeshUpdate();
+                foreach (TMP_LineInfo line in text.textInfo.lineInfo)
+                    if (line.characterCount > 0)
+                        _lines.Add((content.InverseTransformPoint(text.transform.TransformPoint(0f, line.ascender, 0f)).y,
+                                    content.InverseTransformPoint(text.transform.TransformPoint(0f, line.descender, 0f)).y));
+            }
+        }
+        var corners = new Vector3[4];
+        Viewport.GetWorldCorners(corners);
+        (float top, float bottom) = LineClip.Insets(_lines, content.InverseTransformPoint(corners[1]).y, content.InverseTransformPoint(corners[0]).y);
+        mask.padding = new Vector4(0f, bottom, 0f, top);
     }
 
     /// <summary>The form (its picks, links, texts and marks).</summary>
@@ -162,6 +193,7 @@ public sealed class FormPage : MonoBehaviour
         float width = Width;
         PlacedForm placed = form.Show(_spec, _data, _pickable, width, _linkHint, _cellLinkHint, _scriptOf);
         _drawnWidth = width;
+        _linesStale = true;
         Redrawn?.Invoke();
         return placed;
     }
