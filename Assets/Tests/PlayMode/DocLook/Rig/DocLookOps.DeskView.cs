@@ -290,7 +290,7 @@ public static partial class DocLookOps
             }
             lifted++;
             Rect top = SheetRect(paper, camera);
-            (float value, float label) = LeastCaps(paper, camera);
+            (float value, float label, _) = LeastCaps(paper, camera);
             runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id + "_" + papers.IndexOf(paper) + "_" + QaGame.Field(paper, "_frame"))}_{Screen.width}x{Screen.height}.png"));
             yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
             // the second click, on the lifted paper, puts it back
