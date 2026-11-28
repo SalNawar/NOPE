@@ -18774,7 +18774,8 @@
       ]
     },
     "confront": {
-      "entryLabel": "{category}: {value}?",
+      "informLabel": "Tell them >",
+      "entryLabel": "{category}: {value}",
       "prompts": [
         {
           "proof": "ClaimMismatch",
@@ -27745,7 +27746,7 @@
       },
       {
         "key": "steps.hint.wheel",
-        "text": "Use the traveller wheel: click the traveller at the desk.",
+        "text": "Use the intercom to talk: click the intercom on the desk.",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -30487,7 +30488,7 @@
       },
       {
         "key": "desk.wheelHint",
-        "text": "Click the traveller to talk and ask for papers.",
+        "text": "Press the intercom to talk and ask for papers.",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -33853,7 +33854,7 @@
           },
           {
             "key": "steps.hint.wheel",
-            "text": "استخدم عجلة المسافر: انقر المسافر عند المكتب."
+            "text": "استخدم جهاز الاتصال الداخلي: انقر جهاز الاتصال الداخلي على المكتب."
           },
           {
             "key": "app.link.seal",
@@ -35513,7 +35514,7 @@
           },
           {
             "key": "desk.wheelHint",
-            "text": "انقر المسافر للحديث وطلب الأوراق."
+            "text": "اضغط جهاز الاتصال الداخلي للحديث وطلب الأوراق."
           },
           {
             "key": "desk.readyCaption",
@@ -42833,7 +42834,7 @@
           },
           {
             "key": "steps.hint.wheel",
-            "text": "Χρησιμοποίησε τον τροχό ταξιδιώτη: κάνε κλικ στον ταξιδιώτη στο γραφείο."
+            "text": "Χρησιμοποίησε την ενδοεπικοινωνία: κάνε κλικ στην ενδοεπικοινωνία στο γραφείο."
           },
           {
             "key": "app.link.seal",
@@ -44493,7 +44494,7 @@
           },
           {
             "key": "desk.wheelHint",
-            "text": "Κάνε κλικ στον ταξιδιώτη για να μιλήσεις και να ζητήσεις έγγραφα."
+            "text": "Πάτησε την ενδοεπικοινωνία για να μιλήσεις και να ζητήσεις έγγραφα."
           },
           {
             "key": "desk.readyCaption",
@@ -51205,7 +51206,7 @@
           },
           {
             "key": "steps.hint.wheel",
-            "text": "Usa la ruota del viaggiatore: clicca il viaggiatore alla scrivania."
+            "text": "Usa l'interfono: clicca l'interfono sulla scrivania."
           },
           {
             "key": "app.link.seal",
@@ -52865,7 +52866,7 @@
           },
           {
             "key": "desk.wheelHint",
-            "text": "Clicca il viaggiatore per parlare e chiedere i documenti."
+            "text": "Premi l'interfono per parlare e chiedere i documenti."
           },
           {
             "key": "desk.readyCaption",
@@ -59689,7 +59690,7 @@
           },
           {
             "key": "steps.hint.wheel",
-            "text": "Nutze das Reisendenrad: klicke den Reisenden am Schreibtisch."
+            "text": "Nutze die Sprechanlage: klicke die Sprechanlage am Schreibtisch."
           },
           {
             "key": "app.link.seal",
@@ -61349,7 +61350,7 @@
           },
           {
             "key": "desk.wheelHint",
-            "text": "Klicke den Reisenden, um zu sprechen und Papiere zu verlangen."
+            "text": "Drücke die Sprechanlage, um zu sprechen und Papiere zu verlangen."
           },
           {
             "key": "desk.readyCaption",
@@ -68385,7 +68386,7 @@
           },
           {
             "key": "steps.hint.wheel",
-            "text": "使用旅客轮盘：点击桌前的旅客。"
+            "text": "使用对讲机：点击桌上的对讲机。"
           },
           {
             "key": "app.link.seal",
@@ -70045,7 +70046,7 @@
           },
           {
             "key": "desk.wheelHint",
-            "text": "点击旅客进行交谈并索要证件。"
+            "text": "按下对讲机进行交谈并索要证件。"
           },
           {
             "key": "desk.readyCaption",
@@ -76425,7 +76426,7 @@
           },
           {
             "key": "steps.hint.wheel",
-            "text": "渡航者ホイールを使う: デスクの渡航者をクリック。"
+            "text": "インターホンを使う: デスクのインターホンをクリック。"
           },
           {
             "key": "app.link.seal",
@@ -78085,7 +78086,7 @@
           },
           {
             "key": "desk.wheelHint",
-            "text": "渡航者をクリックして話し、書類を求める。"
+            "text": "インターホンを押して話し、書類を求める。"
           },
           {
             "key": "desk.readyCaption",

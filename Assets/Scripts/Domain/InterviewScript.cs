@@ -71,6 +71,12 @@ public static class InterviewScript
     /// <summary>The ask menu's id.</summary>
     public const string AskNodeId = "ask";
 
+    /// <summary>The tell menu's id (Saleh 2026-10-20, D5: "when you catch a mistake you should inform the traveller"): one entry per logged difference, newest first, at most <see cref="InformShown"/>.</summary>
+    public const string InformNodeId = "inform";
+
+    /// <summary>The most differences the tell menu shows (the newest; an older one leaves it).</summary>
+    public const int InformShown = 3;
+
     /// <summary>The papers menu's id (traveller types I2): the documents a traveller hands over on request, when there are two or more.</summary>
     public const string PapersNodeId = "papers";
 
@@ -219,8 +225,9 @@ public static class InterviewScript
     /// visible garment or a face to look at, then "dlg:{id}" per dialog
     /// (one-shot). Ask: "back" first (so an overlong menu can never hide the
     /// way back), then "q:{id}" per question the traveller has an answer for
-    /// (one-shot, locked until a finding about its category); a question about
-    /// a logged difference joins it (AddConfront). Look: "back" first,
+    /// (one-shot, locked until a finding about its category). Tell: made by
+    /// AddConfront when the clerk logs a difference (the hub's "inform" entry,
+    /// shown while a difference is left to tell). Look: "back" first,
     /// then "look:face" when a paper shows a photo (InspectFace, never
     /// one-shot, no line; the document design spec, D8), then "look:{i}"
     /// per garment, labelled with the item's name (InspectGarment, never
@@ -366,7 +373,7 @@ public static class InterviewScript
 
     /// <summary>
     /// The question about one logged <paramref name="difference"/> (wave 5,
-    /// lesson 3; it joins the ask menu: AddConfront), the same verb for every traveller: "confront:{category}",
+    /// lesson 3; it joins the tell menu: AddConfront), the same verb for every traveller: "confront:{category}",
     /// one-shot, a Question labelled with interview.confront.entryLabel; the
     /// desk asks (the prompt's line, then its then line when it has one) with
     /// the prompt of its proof and statement kind
@@ -415,26 +422,36 @@ public static class InterviewScript
 
     /// <summary>
     /// Adds a difference's question (Confront) to <paramref name="graph"/>'s
-    /// ask menu, after the questions already there (wave 5, lesson 3; one ask
-    /// menu since the desk-first redesign, so the hub keeps one entry for every
-    /// question). The hub gains its ask entry when it has none yet (a traveller
-    /// with no trip question); it shows only while a question is still to be
-    /// asked (DialogChoice.HideWhenSpent). False, adding nothing, for a null
-    /// graph, hub, ask menu or question, a question of that id already there,
-    /// or a menu that already holds <paramref name="capacity"/> choices (Back
-    /// and every question, locked or not; 0 or less: no cap).
+    /// tell menu, as its newest entry (Saleh 2026-10-20, D5: the intercom
+    /// offers to inform the traveller of a caught mistake). The hub gains its
+    /// tell entry (interview.confront.informLabel) with the first difference;
+    /// it shows only while a question is still to be told
+    /// (DialogChoice.HideWhenSpent). The menu keeps the newest
+    /// <see cref="InformShown"/> differences. False, adding nothing, for a null
+    /// graph, hub or question, a question of that id already there, or a hub
+    /// that already holds <paramref name="capacity"/> choices when the tell
+    /// entry has to join it (0 or less: no cap).
     /// </summary>
     public static bool AddConfront(DialogGraph graph, InterviewLines lines, DialogChoice question, int capacity)
     {
         DialogNode hub = graph != null ? graph.Node(HubNodeId) : null;
-        DialogNode menu = graph != null ? graph.Node(AskNodeId) : null;
-        if (hub == null || menu == null || question == null)
+        if (hub == null || question == null)
             return false;
-        if (menu.Choices.Exists(c => c != null && c.Id == question.Id) || (capacity > 0 && menu.Choices.Count >= capacity))
+        DialogNode menu = graph.Node(InformNodeId);
+        if (menu != null && menu.Choices.Exists(c => c != null && c.Id == question.Id))
             return false;
-        if (!hub.Choices.Exists(c => c != null && c.Id == AskNodeId))
-            hub.Choices.Add(AskEntry(lines));
-        menu.Choices.Add(question);
+        if (menu == null)
+        {
+            if (capacity > 0 && hub.Choices.Count >= capacity)
+                return false;
+            menu = new DialogNode { Id = InformNodeId };
+            menu.Choices.Add(new DialogChoice { Id = "back", Label = lines != null ? lines.backLabel : null, Next = HubNodeId, Kind = DialogChoiceKind.Back });
+            graph.Add(menu);
+            hub.Choices.Add(new DialogChoice { Id = InformNodeId, Label = lines?.confront?.informLabel, Next = InformNodeId, Kind = DialogChoiceKind.Question, HideWhenSpent = true });
+        }
+        menu.Choices.Insert(1, question);
+        if (menu.Choices.Count > 1 + InformShown)
+            menu.Choices.RemoveAt(menu.Choices.Count - 1);
         return true;
     }
 
@@ -762,7 +779,7 @@ public static class DialogChecks
     /// FormRequests.Count) or the hub (one entry for those requests, a
     /// direct request or the papers menu, + every spoken request + small talk
     /// (the desk-first redesign: the greeting moved to the hub) + the ask
-    /// entry (the questions about logged differences join its menu) + the look entry + every dialog bound to no premade, counted as
+    /// entry + the tell entry (the logged differences' questions: AddConfront) + the look entry + every dialog bound to no premade, counted as
     /// offered at once, + 1 when any dialog is bound to a premade: at most one
     /// premade stands at the desk). The waiver pad (<paramref name="pad"/>: some
     /// day offers it, InterviewScript.OffersPad) is one more entry of the papers
@@ -791,9 +808,9 @@ public static class DialogChecks
         string paperEntry = maxRequests > 1 ? "the papers menu" : maxRequests == 1 ? "1 document request" : "no document request";
         if (pad && !padInPapers)
             paperEntry += ", the waiver pad";
-        int hub = (maxRequests > 0 ? 1 : 0) + (pad && !padInPapers ? 1 : 0) + spokenRequests + (smallTalk ? 1 : 0) + 2 + dialogs + (premadeDialogs > 0 ? 1 : 0);
+        int hub = (maxRequests > 0 ? 1 : 0) + (pad && !padInPapers ? 1 : 0) + spokenRequests + (smallTalk ? 1 : 0) + 3 + dialogs + (premadeDialogs > 0 ? 1 : 0);
         if (hub > maxChoices)
-            problems.Add($"The hub holds {hub} choices ({paperEntry}, {spokenRequests} spoken request(s), {(smallTalk ? "small talk, " : string.Empty)}the ask and look entries, {dialogs} dialog(s){(premadeDialogs > 0 ? ", one premade's dialog" : string.Empty)}); the traveller wheel shows at most {maxChoices}.");
+            problems.Add($"The hub holds {hub} choices ({paperEntry}, {spokenRequests} spoken request(s), {(smallTalk ? "small talk, " : string.Empty)}the ask, tell and look entries, {dialogs} dialog(s){(premadeDialogs > 0 ? ", one premade's dialog" : string.Empty)}); the traveller wheel shows at most {maxChoices}.");
 
         return problems;
     }

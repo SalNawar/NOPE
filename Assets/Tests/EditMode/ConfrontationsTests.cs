@@ -12,7 +12,7 @@ public static class ConfrontFixture
     /// <summary>A sound interview.confront.</summary>
     public static ConfrontWording Wording()
     {
-        var w = new ConfrontWording { entryLabel = "{category}: {value}?" };
+        var w = new ConfrontWording { informLabel = "Tell them >", entryLabel = "{category}: {value}?" };
         int n = 0;
         foreach ((DiscrepancyProof proof, EvidenceKind source) in Confrontations.Kinds)
         {
@@ -222,38 +222,41 @@ public class ConfrontationsTests
     }
 
     [Test]
-    public void AddConfront_JoinsTheAskMenu_ItsEntryShowingWhileAQuestionIsLeft()
+    public void AddConfront_TheHubOffersToTell_NewestFirst_AtMostThree_OnlyWhileADifferenceIsLeft()
     {
         InterviewLines lines = Lines();
-        var hub = new DialogNode { Id = InterviewScript.HubNodeId };
-        var ask = new DialogNode { Id = InterviewScript.AskNodeId };
-        ask.Choices.Add(new DialogChoice { Id = "back", Next = InterviewScript.HubNodeId, Kind = DialogChoiceKind.Back });
         var graph = new DialogGraph(InterviewScript.HubNodeId);
-        graph.Add(hub);
-        graph.Add(ask);
+        graph.Add(new DialogNode { Id = InterviewScript.HubNodeId });
         var runner = new DialogRunner(graph, null);
         CollectionAssert.IsEmpty(runner.Choices, "no difference logged: no entry");
 
         DialogChoice first = InterviewScript.Confront(lines, Case(), Record(), "VISA CLASS", ConfrontOutcome.Crack, Faults.Forged, null);
         Assert.IsTrue(InterviewScript.AddConfront(graph, lines, first, 9));
         Assert.IsFalse(InterviewScript.AddConfront(graph, lines, first, 9), "one question per difference");
-        CollectionAssert.AreEqual(new[] { InterviewScript.AskNodeId }, runner.Choices.Select(c => c.Id).ToArray(), "the ask entry joins the hub with the first question");
-        Assert.AreEqual(lines.askLabel, runner.Choices[0].Label);
+        CollectionAssert.AreEqual(new[] { InterviewScript.InformNodeId }, runner.Choices.Select(c => c.Id).ToArray(), "the tell entry joins the hub with the first difference");
+        Assert.AreEqual("Tell them >", runner.Choices[0].Label);
 
-        runner.Choose(InterviewScript.AskNodeId);
+        runner.Choose(InterviewScript.InformNodeId);
         CollectionAssert.AreEqual(new[] { "back", "confront:AccountStatus" }, runner.Choices.Select(c => c.Id).ToArray());
         runner.Choose("confront:AccountStatus");
         CollectionAssert.AreEqual(new[] { "Your Leisure Departure Visa says Premium.", "Your account says Economy.", "Fine. Economy. Happy?" }, runner.Transcript.Select(l => l.Text).ToArray());
         runner.Choose("back");
-        CollectionAssert.IsEmpty(runner.Choices, "every difference asked: the entry is gone");
+        CollectionAssert.IsEmpty(runner.Choices, "every difference told: the entry is gone");
 
-        var culture = new Discrepancy { category = ClueCategory.Culture, documentValue = "top hat", expectedValue = "chiton", provedBy = DiscrepancyProof.ClaimMismatch, source = EvidenceKind.Appearance };
-        Assert.IsTrue(InterviewScript.AddConfront(graph, lines, InterviewScript.Confront(lines, Case(), culture, "DRESS", ConfrontOutcome.Crack, Faults.Disguised, null), 9));
-        CollectionAssert.AreEqual(new[] { InterviewScript.AskNodeId }, runner.Choices.Select(c => c.Id).ToArray(), "a new difference: the entry is back");
+        Discrepancy Of(ClueCategory c) => new Discrepancy { category = c, documentValue = "a", expectedValue = "b", provedBy = DiscrepancyProof.ClaimMismatch, source = EvidenceKind.Answer };
+        foreach (ClueCategory c in new[] { ClueCategory.Culture, ClueCategory.Technology, ClueCategory.Currency })
+            Assert.IsTrue(InterviewScript.AddConfront(graph, lines, InterviewScript.Confront(lines, Case(), Of(c), "X", ConfrontOutcome.Crack, Faults.Disguised, null), 9));
+        CollectionAssert.AreEqual(new[] { InterviewScript.InformNodeId }, runner.Choices.Select(c => c.Id).ToArray(), "a new difference: the entry is back");
+        runner.Choose(InterviewScript.InformNodeId);
+        CollectionAssert.AreEqual(new[] { "back", "confront:Currency", "confront:Technology", "confront:Culture" }, runner.Choices.Select(c => c.Id).ToArray(),
+                                  "the newest first, three shown (the first, told already, left)");
 
-        var tech = new Discrepancy { category = ClueCategory.Technology, documentValue = "a", expectedValue = "b", provedBy = DiscrepancyProof.ClaimMismatch, source = EvidenceKind.Answer };
-        Assert.IsFalse(InterviewScript.AddConfront(graph, lines, InterviewScript.Confront(lines, Case(), tech, "DEVICE", ConfrontOutcome.Crack, Faults.Disguised, null), 3),
-                       "a full menu (Back and two questions at a capacity of 3) takes no more");
+        var fresh = new DialogGraph(InterviewScript.HubNodeId);
+        var full = new DialogNode { Id = InterviewScript.HubNodeId };
+        for (int i = 0; i < 3; i++)
+            full.Choices.Add(new DialogChoice { Id = "h" + i });
+        fresh.Add(full);
+        Assert.IsFalse(InterviewScript.AddConfront(fresh, lines, first, 3), "a full hub (three at a capacity of 3) takes no tell entry");
         Assert.IsFalse(InterviewScript.AddConfront(null, lines, first, 9));
         Assert.IsFalse(InterviewScript.AddConfront(graph, lines, null, 9));
     }

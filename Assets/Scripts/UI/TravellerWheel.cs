@@ -283,7 +283,7 @@ public sealed class TravellerWheel : MonoBehaviour, IPointerClickHandler
     /// <summary>The office camera the ring and the bubble are placed through (the office binder's, from the art office).</summary>
     public void SetCamera(Camera office) => _camera = office;
 
-    /// <summary>The note floating over the traveller's head ("Click the traveller to talk...", the office binder's WheelHint): the bubble keeps clear of it while it shows (leftover 2026-10-08: on day 1 the note sat half under the bubble).</summary>
+    /// <summary>The note floating over the traveller's head ("Press the intercom to talk...", the office binder's WheelHint): the bubble keeps clear of it while it shows (leftover 2026-10-08: on day 1 the note sat half under the bubble).</summary>
     private TMP_Text _note;
 
     /// <summary>The office binder hands over the note floating over the traveller's head, which the bubble keeps clear of.</summary>

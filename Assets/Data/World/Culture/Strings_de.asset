@@ -788,7 +788,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: steps.hint.wheel
-    text: 'Nutze das Reisendenrad: klicke den Reisenden am Schreibtisch.'
+    text: "Nutze die Sprechanlage: klicke die Sprechanlage am Schreibtisch."
     gloss: 0
     tier: 0
   - key: app.link.seal
@@ -2482,7 +2482,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: desk.wheelHint
-    text: Klicke den Reisenden, um zu sprechen und Papiere zu verlangen.
+    text: "Dr\u00fccke die Sprechanlage, um zu sprechen und Papiere zu verlangen."
     gloss: 0
     tier: 0
   - key: desk.readyCaption
