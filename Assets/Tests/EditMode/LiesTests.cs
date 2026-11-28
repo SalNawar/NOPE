@@ -205,15 +205,18 @@ public class LiesTests
     public void Smuggling_GoldenOrder_TheHomeThenOneTell_TheFilterKeepsTheOptionsOrder()
     {
         // Options after the filter, in order: P:Currency, P:Technology, then the asked A:Technology, A:Currency; R(2) picks the spoken device.
-        LiePlan plan = Smuggle(Script(R(0), R(2)), Both, new[] { ClueCategory.Technology, ClueCategory.Currency });
+        // A spoken tell alone gets one paper partner (answers only hint): the last draw picks it among the paper options.
+        LiePlan plan = Smuggle(Script(R(0), R(2), R(0)), Both, new[] { ClueCategory.Technology, ClueCategory.Currency });
         Assert.AreEqual(LieOutcome.Liar, plan.Outcome);
-        CollectionAssert.AreEqual(new[] { ClueCategory.Technology }, plan.Tells);
+        CollectionAssert.AreEqual(new[] { ClueCategory.Technology, ClueCategory.Currency }, plan.Tells);
         Assert.AreEqual(TellChannel.Answer, plan.ChannelOf(ClueCategory.Technology));
+        Assert.AreEqual(TellChannel.Papers, plan.ChannelOf(ClueCategory.Currency), "the partner");
         Assert.AreEqual("Wrist comm", plan.TellValue(ClueCategory.Technology));
 
-        plan = Smuggle(Script(R(0), R(3)), Both, new[] { ClueCategory.Technology, ClueCategory.Currency });
-        CollectionAssert.AreEqual(new[] { ClueCategory.Currency }, plan.Tells);
+        plan = Smuggle(Script(R(0), R(3), R(1)), Both, new[] { ClueCategory.Technology, ClueCategory.Currency });
+        CollectionAssert.AreEqual(new[] { ClueCategory.Currency, ClueCategory.Technology }, plan.Tells);
         Assert.AreEqual(TellChannel.Answer, plan.ChannelOf(ClueCategory.Currency), "the fourth option is the spoken currency");
+        Assert.AreEqual(TellChannel.Papers, plan.ChannelOf(ClueCategory.Technology), "the partner");
         Assert.AreEqual("Credits", plan.TellValue(ClueCategory.Currency));
     }
 
@@ -689,37 +692,38 @@ public class LiesTests
     public void GoldenOrder_Answer_TheOptionsArePapersThenAnswers()
     {
         // Iraq's options: P:BirthDate, P:Currency, P:Language, P:Technology, A:Currency, A:Geography.
-        ScriptedRandom rng = Script(R(0), R(5));
+        // The third draw is the paper partner of the spoken tell (R(1): P:Currency).
+        ScriptedRandom rng = Script(R(0), R(5), R(1));
         List<DocumentField> papers = Papers();
         LiePlan plan = PlanSpoken(rng, new[] { ClueCategory.Currency, ClueCategory.Geography }, Both, papers: papers);
 
         Assert.AreEqual(LieOutcome.Liar, plan.Outcome);
         Assert.AreEqual(2, plan.HomeIndex);
-        CollectionAssert.AreEqual(new[] { ClueCategory.Geography }, plan.Tells);
+        CollectionAssert.AreEqual(new[] { ClueCategory.Geography, ClueCategory.Currency }, plan.Tells);
         Assert.AreEqual(TellChannel.Answer, plan.ChannelOf(ClueCategory.Geography));
         Assert.AreEqual("Babylon", plan.TellValue(ClueCategory.Geography));
-        Assert.IsNull(plan.ChannelOf(ClueCategory.Currency), "not a tell");
-        Assert.IsNull(plan.TellValue(ClueCategory.Currency), "not a tell");
-        Assert.IsTrue(rng.Done, "exactly two draws");
+        Assert.AreEqual(TellChannel.Papers, plan.ChannelOf(ClueCategory.Currency), "the partner");
+        Assert.IsTrue(rng.Done, "home, the spoken tell, its partner: three draws");
 
         plan.ApplyTo(Docs(papers));
-        AssertPapersAreTheCover(papers);
+        Assert.IsFalse(papers.Any(f => f.isAnachronism && f.category != ClueCategory.Currency), "only the partner's paper moves");
     }
 
     [Test]
     public void AnAnswerTell_InAPrintedCategory_LeavesThePapersOnTheCover()
     {
-        ScriptedRandom rng = Script(R(0), R(4));
+        ScriptedRandom rng = Script(R(0), R(4), R(2));
         List<DocumentField> papers = Papers();
         LiePlan plan = PlanSpoken(rng, new[] { ClueCategory.Currency, ClueCategory.Geography }, Both, papers: papers);
 
-        CollectionAssert.AreEqual(new[] { ClueCategory.Currency }, plan.Tells);
+        CollectionAssert.AreEqual(new[] { ClueCategory.Currency, ClueCategory.Language }, plan.Tells, "the spoken currency and its paper partner, the tongue");
         Assert.AreEqual(TellChannel.Answer, plan.ChannelOf(ClueCategory.Currency));
         Assert.AreEqual("Silver shekel", plan.TellValue(ClueCategory.Currency));
         Assert.IsTrue(rng.Done);
 
         plan.ApplyTo(Docs(papers));
-        AssertPapersAreTheCover(papers);
+        Assert.IsFalse(papers.Where(f => f.category == ClueCategory.Currency).Any(f => f.isAnachronism || f.value != "Deben"), "the spoken category stays on the cover");
+        Assert.IsTrue(papers.Where(f => f.category == ClueCategory.Language).All(f => f.isAnachronism), "the partner's paper shows the home");
     }
 
     [Test]
@@ -755,6 +759,30 @@ public class LiesTests
     }
 
     [Test]
+    public void AnAnswerAlone_NeverStandsAsTheOnlyTell_WhenPapersOrDressAreOpen()
+    {
+        // Days 20 and 21 (tell channels Papers, Answer, Appearance; one tell): answers only hint, so every liar has a provable tell.
+        var asked = new[] { ClueCategory.Currency, ClueCategory.Geography };
+        int liars = 0, spoken = 0;
+        for (int seed = 0; seed < 500; seed++)
+            foreach (var channels in new[] { Both, All3 })
+                foreach (int tellCount in new[] { 1, 2 })
+                {
+                    LiePlan plan = PlanSpoken(new SeededRandom(seed), asked, channels, tellCount);
+                    if (plan.Outcome != LieOutcome.Liar)
+                        continue;
+
+                    liars++;
+                    Assert.IsTrue(plan.Tells.Any(t => plan.ChannelOf(t) != TellChannel.Answer), $"seed {seed}: an answer-only liar");
+                    if (plan.Tells.Any(t => plan.ChannelOf(t) == TellChannel.Answer))
+                        spoken++;
+                }
+
+        Assert.Greater(liars, 0);
+        Assert.Greater(spoken, 0, "spoken tells still appear, beside a paper");
+    }
+
+    [Test]
     public void AnswerOnly_WithNoTellCarryingQuestion_IsNoPossibleLie_WithNoDraw()
     {
         ScriptedRandom rng = Script();
@@ -774,8 +802,13 @@ public class LiesTests
         facts.Add("syria", "ancient", "Ugarit (Ancient)", ClueCategory.Geography, "Ugarit");
         var todays = new[] { Egypt, syria };
 
+        // With a paper channel open this home cannot be proved (answers only hint), so it is no candidate.
+        ScriptedRandom both = Script();
+        Assert.AreEqual(LieOutcome.NoPossibleLie, PlanSpoken(both, new[] { ClueCategory.Geography }, Both, todays: todays, facts: facts).Outcome);
+        Assert.IsTrue(both.Done);
+
         ScriptedRandom spoken = Script(R(0), R(0));
-        LiePlan plan = PlanSpoken(spoken, new[] { ClueCategory.Geography }, Both, todays: todays, facts: facts);
+        LiePlan plan = PlanSpoken(spoken, new[] { ClueCategory.Geography }, AnswerOnly, todays: todays, facts: facts);
         Assert.AreEqual(LieOutcome.Liar, plan.Outcome);
         Assert.AreEqual(1, plan.HomeIndex);
         Assert.AreEqual(TellChannel.Answer, plan.ChannelOf(ClueCategory.Geography));
@@ -967,7 +1000,7 @@ public class LiesTests
     public void APremadeLiar_OneCandidate_KeepsTheAnswerOptions()
     {
         // Iraq's options: Papers BirthDate, Currency, Language, Technology, then Answer Currency.
-        ScriptedRandom rng = Script(R(0), R(4));
+        ScriptedRandom rng = Script(R(0), R(4), R(2));
         LiePlan plan = Lies.Plan(1, "egypt", "ancient", Cover, new[] { Iraq }, Papers(), new[] { ClueCategory.Currency }, Both, Facts(), Books, rng);
         Assert.AreEqual(LieOutcome.Liar, plan.Outcome);
         Assert.AreEqual(0, plan.HomeIndex);

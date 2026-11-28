@@ -20,6 +20,7 @@ using Object = UnityEngine.Object;
 /// <list type="bullet">
 /// <item><c>personWatch</c>: starts listening for the verdict of each case (GameManager.Resolved) and clears the
 /// readouts and the decision.</item>
+/// <item><c>personQueue</c>: lists today's queue in person_report.txt (case number, traveller, liar, lie, fault), so a scenario names the case it plays.</item>
 /// <item><c>personStep</c> (n = the tutorial step the plate must show, name = the still): writes the plate's header,
 /// line and arrow, the size of each paper's click box on the screen, and takes the still.</item>
 /// <item><c>personPick</c> (text = Destination or Valid Until, name): in inspect mode the pointer goes onto the
@@ -39,6 +40,7 @@ using Object = UnityEngine.Object;
 /// else approve); <c>stampAim</c> with the text "readout" stamps it.</item>
 /// <item><c>personVerdict</c> (name): asserts the case was scored correct and no citation slip came (text wrong: scored wrong, with a slip).</item>
 /// <item><c>personDecide</c> with the text wrong: the opposite of the readouts, on purpose (person_wrong).</item>
+/// <item><c>personDecide</c> with the text unproven: a denial with nothing read and nothing logged; <c>personVerdict</c> with the text unproven asserts it was scored an unproven denial with the slip's key citation.unproven (unproven_denial; n = 1 also asserts the case is a liar: unproven_liar).</item>
 /// <item><c>personCitation</c> (name, n = the cap floor in px, default 11): reads the slip kept up by <c>stampHandBack</c> with the text keepSlip: shown, names the mistake, cap height, one penalty.</item>
 /// <item><c>personPenalties</c> (n = the count): the day's citation count, the ledger's slips and its wrong verdicts all equal n.</item>
 /// </list>
@@ -53,6 +55,9 @@ public static class PersonPlayOps
     private static readonly List<string> Readouts = new List<string>();
     private static bool _mismatch;
     private static CaseVerdict _verdict;
+
+    /// <summary>Whether the case just decided is a liar (CaseInstance.IsLiar): unproven_denial asserts it plays a real liar.</summary>
+    private static bool _liar;
     private static bool _accepted;
     private static float _stabilityBefore;
     private static CaseVerdict _lastVerdict;
@@ -65,6 +70,7 @@ public static class PersonPlayOps
     private static void Register()
     {
         QaRunner.RegisterOp("personWatch", Watch);
+        QaRunner.RegisterOp("personQueue", QueueOp);
         QaRunner.RegisterOp("personStep", StepOp);
         QaRunner.RegisterOp("personPick", PickOp);
         QaRunner.RegisterOp("personRulebook", RulebookOp);
@@ -172,9 +178,25 @@ public static class PersonPlayOps
     private static void OnResolved(CaseInstance inst, CaseVerdict verdict, bool accepted, float stabilityBefore)
     {
         _verdict = verdict;
+        _liar = inst != null && inst.IsLiar;
         _lastVerdict = verdict;
         _accepted = accepted;
         _stabilityBefore = stabilityBefore;
+    }
+
+    /// <summary>personQueue: one report line per case of today's queue (DayOrchestrator's cases), read by reflection.</summary>
+    private static IEnumerator QueueOp(QaRunner r, QaStep s)
+    {
+        yield return null;
+        var orchestrator = QaGame.Find<DayOrchestrator>();
+        if (!(QaGame.Field(orchestrator, "_cases") is IReadOnlyList<CaseInstance> cases))
+        {
+            Rep(r, "== queue: no DayOrchestrator cases");
+            yield break;
+        }
+
+        foreach (CaseInstance c in cases)
+            Rep(r, $"== queue case {c.caseIndex} {c.visitorDisplayName}: liar {c.IsLiar}, lie {c.lie}, directive {c.directiveFault}, forger {c.IsForger}, shouldAccept {c.ShouldAccept}");
     }
 
     // ---------------- personStep ----------------
@@ -659,7 +681,11 @@ public static class PersonPlayOps
         bool wrong = string.Equals(s.text, "wrong", StringComparison.OrdinalIgnoreCase);
         if (wrong)
             Decision = _mismatch ? "Approved" : "Denied";
-        Rep(r, $"== decide{(wrong ? " (ON PURPOSE the opposite of the readouts)" : string.Empty)}: {Decision} from the readouts: {string.Join("; ", Readouts)}");
+        // text unproven (unproven_denial): a denial with nothing read and nothing logged
+        bool unproven = string.Equals(s.text, "unproven", StringComparison.OrdinalIgnoreCase);
+        if (unproven)
+            Decision = "Denied";
+        Rep(r, $"== decide{(wrong ? " (ON PURPOSE the opposite of the readouts)" : unproven ? " (UNPROVEN: nothing logged)" : string.Empty)}: {Decision} from the readouts: {string.Join("; ", Readouts)}");
         Readouts.Clear();
         _mismatch = false;
         yield return null;
@@ -673,10 +699,13 @@ public static class PersonPlayOps
         yield return QaGame.Until(() => _verdict != null, 5f, "the case's verdict");
         // text wrong (person_wrong): the call was wrong on purpose, so the verdict must be wrong and carry a citation
         bool wrong = string.Equals(s.text, "wrong", StringComparison.OrdinalIgnoreCase);
-        bool ok = _verdict != null && (wrong ? !_verdict.correct && _verdict.citationIssued : _verdict.correct && !_verdict.citationIssued);
-        string measured = _verdict == null ? "no verdict" : $"case {_verdict.caseIndex1Based} {_verdict.visitorName}: {(_accepted ? "Approved" : "Denied")}, correct {_verdict.correct}, citation {_verdict.citationIssued}, pay {_verdict.payAwarded}, penalty {_verdict.moneyPenalty}, decision from the readouts {Decision}";
+        // text unproven (unproven_denial): a liar denied with no logged evidence is wrong, carries a slip, and names the evidence rule
+        bool unproven = string.Equals(s.text, "unproven", StringComparison.OrdinalIgnoreCase);
+        bool ok = _verdict != null && (unproven ? !_verdict.correct && _verdict.citationIssued && (_liar || s.n != 1) && _verdict.unprovenDenial && _verdict.MistakeKey == "citation.unproven"
+            : wrong ? !_verdict.correct && _verdict.citationIssued : _verdict.correct && !_verdict.citationIssued);
+        string measured = _verdict == null ? "no verdict" : $"case {_verdict.caseIndex1Based} {_verdict.visitorName}: {(_accepted ? "Approved" : "Denied")}, liar {_liar}, correct {_verdict.correct}, citation {_verdict.citationIssued}, pay {_verdict.payAwarded}, penalty {_verdict.moneyPenalty}, decision from the readouts {Decision}";
         Rep(r, $"== verdict {name}: {measured}");
-        if (_verdict != null && _verdict.citationIssued && !wrong)
+        if (_verdict != null && _verdict.citationIssued && !wrong && !unproven)
             Find(r, "S1", "a citation slip came for a call that followed the tutorial and the readouts", measured);
         r.Assert("person.verdict." + name, Owner, ok, measured, string.Empty);
         _verdict = null;

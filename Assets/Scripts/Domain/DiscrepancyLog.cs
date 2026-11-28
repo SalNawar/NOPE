@@ -560,11 +560,37 @@ public sealed class DiscrepancyLog
     /// </summary>
     public bool Add(Discrepancy proof)
     {
-        if (proof == null || !_categories.Add(proof.category))
+        if (proof == null)
             return false;
+        if (!_categories.Add(proof.category))
+        {
+            // A paper's proof replaces a hint of the same category (an answer proves nothing, so it must not hide the paper that does).
+            int hint = _items.FindIndex(d => d.category == proof.category && d.source == EvidenceKind.Answer);
+            if (hint < 0 || proof.source == EvidenceKind.Answer)
+                return false;
+            _items[hint] = proof;
+            return true;
+        }
 
         _items.Add(proof);
         return true;
+    }
+
+    /// <summary>
+    /// The evidence a denial counts (Saleh, 2026-09-26: "two papers that disagree prove a lie; answers only
+    /// hint"): the discrepancies that do not rest on a spoken answer. An answer is still logged and shown, but
+    /// a denial resting on answers alone is unproven (VerdictRules.IsUnprovenDenial).
+    /// </summary>
+    public int DenialEvidenceCount
+    {
+        get
+        {
+            int n = 0;
+            foreach (Discrepancy d in _items)
+                if (d.source != EvidenceKind.Answer)
+                    n++;
+            return n;
+        }
     }
 
     /// <summary>True for a statement row: a document field, a spoken answer or a worn garment.</summary>

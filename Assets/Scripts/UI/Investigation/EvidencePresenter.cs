@@ -49,6 +49,9 @@ public sealed class EvidencePresenter
     /// <summary>Number of discrepancies documented for the current case.</summary>
     public int Count => _discrepancies.Count;
 
+    /// <summary>The documented discrepancies a denial may rest on: papers prove, answers only hint (DiscrepancyLog.DenialEvidenceCount).</summary>
+    public int DenialEvidence => _discrepancies.DenialEvidenceCount;
+
     /// <summary>The documented categories of the current case (the Deviation Report's): what the Analysis Scanner no longer marks (CaseDocumentsPresenter).</summary>
     public IReadOnlyCollection<ClueCategory> DocumentedCategories => _discrepancies.Categories;
 
@@ -104,6 +107,7 @@ public sealed class EvidencePresenter
             return;
         }
 
+        _entries.RemoveAll(e => e.Deviation.category == proof.category); // a paper's proof replaced an answer's hint of its category (DiscrepancyLog.Add): one row
         _entries.Add(ReportEntry.From(proof, _compare.SideA, _compare.SideB));
         RefreshReport();
 

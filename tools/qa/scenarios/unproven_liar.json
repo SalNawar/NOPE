@@ -1,0 +1,187 @@
+{
+ "name": "unproven_liar",
+ "owner": "PERSON-PLAY",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "unproven_liar (2026-11-28, unproven-denial, round 1): day 19 from a fresh start (the day jump is rig help, as in person_d2); personQueue lists the queue. Case 1 (Laila, honest) is decided right by the DecideCorrectly cheat (rig help: the stamp press of day 19 gives Nothing in this rig, an open item). Case 2 (Nazik, a real liar: lie FalseOrigin, a Papers tell, liar True) is DENIED with nothing read and nothing logged, by real stamp and hand-back drags. Asserts: the case is a liar; the verdict is wrong, carries a slip and is flagged an unproven denial with the key citation.unproven; the slip lies on the desk with that reason and a lifted cap height of at least 10 px at 1920x1080; exactly one penalty is counted (the day's first citation is a free warning, so no money is deducted; the second would deduct). OPEN: on day 19 the rig's stamp press gives Nothing (the die stops 17 mm above the paper), so this run is red at the stamp until that is solved (not a game rule fault, the same drag works on day 1 and 2)."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "jumpday",
+   "n": 19
+  },
+  {
+   "op": "waitOffice",
+   "n": 19,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "d19_briefing"
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personVerdict",
+   "name": "d19c1"
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "counterDrag",
+   "name": "u2_passport",
+   "text": "office"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personDecide",
+   "text": "unproven"
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "personSettle"
+  },
+  {
+   "op": "stampAim",
+   "text": "readout",
+   "n": -1,
+   "x": 0.5,
+   "y": 0.73,
+   "name": "u2_stamp"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "u2_stamped"
+  },
+  {
+   "op": "stampView",
+   "n": 0
+  },
+  {
+   "op": "personSettle"
+  },
+  {
+   "op": "stampHandBack",
+   "n": 0,
+   "name": "u2"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personVerdict",
+   "text": "unproven",
+   "name": "u2",
+   "n": 1
+  },
+  {
+   "op": "personCitation",
+   "name": "u2_slip_1920",
+   "text": "finding"
+  },
+  {
+   "op": "key",
+   "key": "Tab"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personCitation",
+   "name": "u2_slip_desk_1920",
+   "text": "desk"
+  }
+ ]
+}
