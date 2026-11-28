@@ -83,7 +83,7 @@ public class PcSkinRulesTests
         Assert.AreEqual(PcInk.Glass, PcPalette.Of(ThemeRoleId.WindowBody, false));
         Assert.AreEqual(PcInk.Ink, PcPalette.Of(ThemeRoleId.WindowBody, true));
         Assert.AreEqual(PcInk.InkMuted, PcPalette.Of(ThemeRoleId.SurfaceMuted, true));
-        Assert.AreEqual(PcInk.Ink, PcPalette.Of(ThemeRoleId.Tray, true));
+        Assert.AreEqual(PcInk.InkDeep, PcPalette.Of(ThemeRoleId.Tray, true));
         Assert.AreEqual(PcInk.Keep, PcPalette.Of(ThemeRoleId.Desktop, false), "the wallpaper is the skin's own");
     }
 

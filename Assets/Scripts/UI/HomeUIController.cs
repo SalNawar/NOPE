@@ -1059,8 +1059,8 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>The kit's sprite called <paramref name="name"/>, or null without the kit or the sprite.</summary>
     private Sprite Kit(string name) => kit != null ? kit.Get(name) : null;
 
-    /// <summary>The ink of the PET plate's label: near white on the slate plate (cream gave 4.2 to 1; this gives 5 to 1 or more).</summary>
-    private static readonly Color PetPlateInk = new Color(1f, 0.98f, 0.94f, 1f);
+    /// <summary>The ink of the PET plate's label: white on the slate plate (cream gave 4.2 to 1; white gives 4.5 to 1 even against the plate's lightest edge).</summary>
+    private static readonly Color PetPlateInk = Color.white;
 
     /// <summary>The ink of a label on a disabled plate: near black on the locked plate's grey (the cream ink of a live plate gave 2.1 to 1; this gives 5 to 1 or more, and the plate still reads as locked).</summary>
     private static readonly Color DisabledPlateInk = new Color(0.07f, 0.06f, 0.055f, 1f);

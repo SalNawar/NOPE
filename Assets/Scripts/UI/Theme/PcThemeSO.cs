@@ -54,6 +54,9 @@ public sealed class PcThemeSO : ScriptableObject
     /// <summary>Quiet text on glass (captions, hints, placeholders).</summary>
     public Color inkMuted = new Color(0.541f, 0.655f, 0.741f, 1f);
 
+    /// <summary>Text on the task bar's body (the tray clock): the glass's own phosphor in the cel look, a dark tone of it on the tan bar of the warm look (4.5 to 1 or more).</summary>
+    public Color inkDeep = new Color(0.239f, 0.949f, 1f, 1f);
+
     /// <summary>The quiet frame line round panels and plates.</summary>
     public Color edge = new Color(0.141f, 0.251f, 0.369f, 1f);
 
@@ -148,6 +151,7 @@ public sealed class PcThemeSO : ScriptableObject
             case PcInk.Amber: return amber;
             case PcInk.Danger: return danger;
             case PcInk.Edge: return edge;
+            case PcInk.InkDeep: return inkDeep;
             default: return Color.clear;
         }
     }
