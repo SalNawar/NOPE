@@ -50,6 +50,13 @@ public static class TextFit
         return Math.Max(WordLeast, width / widestWord * WidthSlack);
     }
 
+    /// <summary>
+    /// True when a text <paramref name="oneLineWidth"/> wide on one line at full size does not fit one line of a box
+    /// <paramref name="width"/> wide at <see cref="Floor"/> of its size or more (D79): it then wraps to two lines at
+    /// the size those lines allow, not shrinks on one line.
+    /// </summary>
+    public static bool Wraps(float oneLineWidth, float width) => width > 0f && oneLineWidth * Floor > width * WidthSlack;
+
     /// <summary>The least share of a grown text's size it may shrink to: <paramref name="least"/> of the art's own size, so <paramref name="least"/> over the <paramref name="growth"/> (1 or less: as it is).</summary>
     public static float LeastOf(float least, float growth) => least / Math.Max(1f, growth);
 

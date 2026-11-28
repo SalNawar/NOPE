@@ -370,8 +370,9 @@ public static class FormTextStyles
 public readonly struct FormItem
 {
     /// <summary>An item from its parts (<paramref name="ink"/>: a text's own ink, "#RRGGBB", or null for its role's).</summary>
-    public FormItem(FormItemKind kind, FormTextRole role, FaceRect rect, int slot, string text, float size, FormTextAlign align, string ink = null)
+    public FormItem(FormItemKind kind, FormTextRole role, FaceRect rect, int slot, string text, float size, FormTextAlign align, string ink = null, FaceRect wrap = default)
     {
+        Wrap = wrap;
         Kind = kind;
         Role = role;
         Rect = rect;
@@ -384,6 +385,12 @@ public readonly struct FormItem
 
     /// <summary>A text's own ink ("#RRGGBB": an art caption's, ArtCaption.ink), or null: its role's.</summary>
     public string Ink { get; }
+
+    /// <summary>The taller box (D79) the text takes when it does not fit one line (TextFit.Wraps), two lines at a tighter pitch; width 0: none, the text keeps Rect.</summary>
+    public FaceRect Wrap { get; }
+
+    /// <summary>This item laid in its Wrap box (which it then no longer has).</summary>
+    public FormItem Wrapped() => new FormItem(Kind, Role, Wrap, Slot, Text, Size, Align, Ink);
 
     /// <summary>What it is.</summary>
     public FormItemKind Kind { get; }

@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "passport-long-dest (paper-details, 2026-11-28): the passport with the longest destination of the data (43 characters), in the reading view and lifted in inspect mode, at 1920x1080 and 1280x1024. Same steps as read_passport_d1."
+      "text": "passport-long-dest (paper-details, 2026-11-28): the passport with the longest destination of the data (43 characters), in the reading view and lifted in inspect mode, at 1920x1080 and 1280x1024. Same steps as read_passport_d1. D79: the value wraps to two lines; the readLift asserts the wrapped bar (9 px cap at 1080 lines, 8 under) and the pixel box of its two lines (inside its box, clear of the label and the Travel Class row)."
     },
     {
       "op": "title"

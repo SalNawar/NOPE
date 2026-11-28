@@ -132,7 +132,7 @@ public sealed class TmpFormText : ITextMeasure
     /// few millimetres tall measures taller than it draws). The desk paper and
     /// the PC's copy print every text on the art through it.
     /// </summary>
-    public static void OnArt(TMP_Text text, FormItem item, FormStyleSO style, FormArt art, TMP_Text measure)
+    public static FormItem OnArt(TMP_Text text, FormItem item, FormStyleSO style, FormArt art, TMP_Text measure)
     {
         bool label = IsArtLabel(item.Role);
         TMP_FontAsset culture = label && CultureThemeService.Instance != null ? CultureThemeService.Instance.CultureFont : null;
@@ -142,21 +142,28 @@ public sealed class TmpFormText : ITextMeasure
             text.font = font;
             text.fontSharedMaterial = font.material;
         }
-        text.fontSize *= ArtFit(measure, item, font, ArtLayout.FitFloorOf(art, item.Role));
+        text.fontSize *= ArtFit(measure, item, font, ArtLayout.FitFloorOf(art, item.Role), out FormItem laid);
+        bool wrapped = item.Wrap.Width > 0f && laid.Wrap.Width <= 0f;
+        text.lineSpacing = wrapped ? WrapLineSpacing : measure != null ? measure.lineSpacing : 0f;
         text.enableAutoSizing = false;
         text.alignment = item.Align == FormTextAlign.Centre ? TextAlignmentOptions.Center : TextAlignmentOptions.Left;
         text.color = ArtInk(art, item, style);
+        return laid;
     }
 
     /// <summary>True for a role printed in the art's label face (a label, a caption, an art caption's title or paragraph); a value or a hand takes the value face.</summary>
     private static bool IsArtLabel(FormTextRole role) => role != FormTextRole.Value && role != FormTextRole.Hand;
 
+    /// <summary>The line spacing (percent of the size, TextMeshPro's) of a value wrapped to two lines in its Wrap box (D79): Geist Mono's line is 1.3 em, so two lines at the cap bar need a tighter pitch.</summary>
+    public const float WrapLineSpacing = -20f;
+
     /// <summary>The steps ArtFit tries between the floor and the full size.</summary>
     private const int FitSteps = 8;
 
-    /// <summary>The largest share of <paramref name="item"/>'s size, from 1 down to <paramref name="least"/> (ArtLayout.FitFloorOf; the least when none fits), at which its words in <paramref name="font"/> (null: the measure's own), wrapped at its place's width, are no taller than its place and none of them is wider than it (a word TextMeshPro would break mid-word fits nothing: Unbreak would cut it; ArtLayout.CutWords keeps the content's words clear of that at the least size), measured on <paramref name="measure"/> in the item's units (its font put back after; its style is the last tried).</summary>
-    public static float ArtFit(TMP_Text measure, FormItem item, TMP_FontAsset font, float least)
+    /// <summary>The largest share of <paramref name="item"/>'s size, from 1 down to <paramref name="least"/> (ArtLayout.FitFloorOf; the least when none fits), at which its words in <paramref name="font"/> (null: the measure's own), wrapped at its place's width, are no taller than its place and none of them is wider than it (a word TextMeshPro would break mid-word fits nothing: Unbreak would cut it; ArtLayout.CutWords keeps the content's words clear of that at the least size), measured on <paramref name="measure"/> in the item's units (a font put back after; its style is the last tried). An item with a Wrap box (D79) that does not fit one line (TextFit.Wraps) is fitted in that box at WrapLineSpacing, and <paramref name="laid"/> is that item; else <paramref name="laid"/> is <paramref name="item"/>.</summary>
+    public static float ArtFit(TMP_Text measure, FormItem item, TMP_FontAsset font, float least, out FormItem laid)
     {
+        laid = item;
         if (measure == null || string.IsNullOrEmpty(item.Text))
             return 1f;
         TMP_FontAsset own = measure.font;
@@ -170,18 +177,25 @@ public sealed class TmpFormText : ITextMeasure
         float widest = 0f;
         foreach (string word in TextFit.Words(item.Text))
             widest = Mathf.Max(widest, Width(measure, word));
+        float spacing = measure.lineSpacing;
+        if (item.Wrap.Width > 0f && TextFit.Wraps(Width(measure, item.Text), item.Rect.Width))
+        {
+            laid = item.Wrapped();
+            measure.lineSpacing = WrapLineSpacing;
+        }
         float fit = least;
         for (int i = 0; i <= FitSteps; i++)
         {
             float share = 1f - (1f - least) * i / FitSteps;
             Style(measure, item.Role, item.Size * share);
-            Vector2 need = measure.GetPreferredValues(item.Text, item.Rect.Width, float.PositiveInfinity);
-            if (need.y <= item.Rect.Height * 1.02f && need.x <= item.Rect.Width * 1.02f && widest * share <= item.Rect.Width * TextFit.WidthSlack)
+            Vector2 need = measure.GetPreferredValues(item.Text, laid.Rect.Width, float.PositiveInfinity);
+            if (need.y <= laid.Rect.Height * 1.02f && need.x <= laid.Rect.Width * 1.02f && widest * share <= laid.Rect.Width * TextFit.WidthSlack)
             {
                 fit = share;
                 break;
             }
         }
+        measure.lineSpacing = spacing;
         if (measure.font != own)
         {
             measure.font = own;
