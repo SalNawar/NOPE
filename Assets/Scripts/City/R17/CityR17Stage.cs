@@ -428,12 +428,14 @@ public sealed class CityR17Stage : IDisposable
     private Texture2D[] _rain;
 
     /// <summary>
-    /// A layer's streak tile (alpha only, wrapping on both edges, drawn once from a seed): slanted streaks of random length,
+    /// A layer's streak tile (white, its alpha the streak; wrapping on both edges, drawn once from a seed): slanted streaks of random length,
     /// width-wide, each brightest at its middle and fading at both ends, each with its own brightness, so no two look alike.
     /// </summary>
     private static Texture2D RainTile(CityR17ConfigSO.RainLayer layer, int seed)
     {
-        var a = new byte[RainTileSize * RainTileSize];
+        var px = new Color32[RainTileSize * RainTileSize];
+        for (int i = 0; i < px.Length; i++)
+            px[i] = new Color32(255, 255, 255, 0);   // white under the clear pixels, so the filter never darkens a streak's edge
         var rng = new System.Random(seed);
         int lo = Mathf.Max(2, (int)layer.length.x), hi = Mathf.Max(lo, (int)layer.length.y);
         for (int i = 0; i < layer.streaks; i++)
@@ -446,18 +448,18 @@ public sealed class CityR17Stage : IDisposable
                 for (int w = 0; w < Mathf.Max(1, layer.width); w++)
                 {
                     int cx = (x + w + k / CityWeather.RainSlantRun) % RainTileSize, py = (y + k) % RainTileSize;
-                    a[py * RainTileSize + cx] = (byte)Mathf.Max(a[py * RainTileSize + cx], v);
+                    px[py * RainTileSize + cx].a = (byte)Mathf.Max(px[py * RainTileSize + cx].a, v);
                 }
             }
         }
-        var tex = new Texture2D(RainTileSize, RainTileSize, TextureFormat.Alpha8, false, true)
+        var tex = new Texture2D(RainTileSize, RainTileSize, TextureFormat.RGBA32, false, true)
         {
             name = "City R17 rain tile",
             wrapMode = TextureWrapMode.Repeat,
             filterMode = FilterMode.Bilinear,
             hideFlags = HideFlags.DontSave,
         };
-        tex.SetPixelData(a, 0);
+        tex.SetPixels32(px);
         tex.Apply(false, true);
         return tex;
     }

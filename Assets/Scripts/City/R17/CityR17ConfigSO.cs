@@ -104,7 +104,7 @@ public sealed class CityR17ConfigSO : ScriptableObject
 
     [Header("Rain")]
     [Tooltip("A rainy day's light cooler tint over the whole city (rgb the colour, alpha how much it covers; the view and the hall windows both show it). Alpha 0: no tint.")]
-    public Color rainTint = new Color(0.45f, 0.55f, 0.68f, 0.07f);
+    public Color rainTint = new Color(0.40f, 0.50f, 0.64f, 0.05f);
 
     /// <summary>One depth layer of the rain (CITY-RAIN-LOOK): a streak tile drawn after a plane, so nearer planes hide it.</summary>
     [System.Serializable]
@@ -144,9 +144,9 @@ public sealed class CityR17ConfigSO : ScriptableObject
     [Tooltip("The rain's depth layers, far to near: fine slow streaks behind the far planes, longer faster ones in front, a sparse near one over all. All share one slant.")]
     public RainLayer[] rainLayers =
     {
-        new RainLayer { afterPlane = 3, speed = 380f, scale = 2f, color = new Color(0.62f, 0.70f, 0.80f), alpha = 0.55f, veil = 0.10f, parallax = 0.18f, streaks = 1500, length = new Vector2(8f, 16f), width = 1 },
-        new RainLayer { afterPlane = 7, speed = 700f, scale = 1f, color = new Color(0.74f, 0.81f, 0.90f), alpha = 0.7f, veil = 0.04f, parallax = 0.42f, streaks = 520, length = new Vector2(16f, 34f), width = 1 },
-        new RainLayer { afterPlane = 10, speed = 1150f, scale = 0.5f, color = new Color(0.86f, 0.91f, 0.97f), alpha = 0.85f, veil = 0f, parallax = 1f, streaks = 110, length = new Vector2(30f, 60f), width = 2 },
+        new RainLayer { afterPlane = 3, speed = 380f, scale = 1.5f, color = new Color(0.70f, 0.78f, 0.88f), alpha = 0.55f, veil = 0.07f, parallax = 0.18f, streaks = 2600, length = new Vector2(14f, 28f), width = 1 },
+        new RainLayer { afterPlane = 7, speed = 700f, scale = 1f, color = new Color(0.80f, 0.87f, 0.95f), alpha = 0.65f, veil = 0.02f, parallax = 0.42f, streaks = 700, length = new Vector2(20f, 40f), width = 1 },
+        new RainLayer { afterPlane = 10, speed = 1150f, scale = 0.5f, color = new Color(0.90f, 0.95f, 1f), alpha = 0.8f, veil = 0f, parallax = 1f, streaks = 100, length = new Vector2(36f, 70f), width = 1 },
     };
 
     [Header("Budget")]
