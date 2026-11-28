@@ -136,7 +136,7 @@ public static class GatePaint
     public static readonly GateColour Ink = new GateColour(18, 14, 12), Slate = new GateColour(48, 52, 57), SlateDeep = new GateColour(31, 34, 38),
         SlateWell = new GateColour(22, 24, 27), Brass = new GateColour(205, 160, 84), BrassDeep = new GateColour(118, 84, 38),
         BrassLight = new GateColour(236, 198, 122), Oxblood = new GateColour(112, 32, 26), Cream = new GateColour(240, 230, 204),
-        Hazard = new GateColour(232, 186, 44), Danger = new GateColour(176, 42, 32), CellCore = new GateColour(255, 222, 156),
+        Hazard = new GateColour(220, 182, 96), Danger = new GateColour(176, 42, 32), CellCore = new GateColour(255, 222, 156),
         DiscBrass = new GateColour(210, 182, 126), DiscBrassDeep = new GateColour(166, 126, 66), Lit = new GateColour(255, 250, 234), LitDeep = new GateColour(250, 236, 200);
 
     // ------------------------------------------------------------------ shapes

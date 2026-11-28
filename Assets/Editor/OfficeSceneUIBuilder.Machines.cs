@@ -216,9 +216,9 @@ public static partial class OfficeSceneUIBuilder
             case "Chip_SlotLabel": return DecalMaterial("ChipArt_SlotLabel", "ChipReader_SlotLabel.png", Hex("#464C56"));
             case "Chip_VFD": return UnlitMaterial("ChipArt_VFD", Hex("#061A12"));
             case "Chip_VFDGlass": return GlassMaterial("ChipArt_VFDGlass", Hex("#203A30", 0.3f));
-            case "Chip_LEDGreen": return UnlitMaterial("ChipArt_LEDGreen", Hex("#3CFF86"));
-            case "Chip_LEDAmber": return UnlitMaterial("ChipArt_LEDAmber", Hex("#FFB23C"));
-            case "Chip_LEDRed": return UnlitMaterial("ChipArt_LEDRed", Hex("#FF3A2A"));
+            case "Chip_LEDGreen": return UnlitMaterial("ChipArt_LEDGreen", Hex("#8CD9A0"));
+            case "Chip_LEDAmber": return UnlitMaterial("ChipArt_LEDAmber", Hex("#F2B86B"));
+            case "Chip_LEDRed": return UnlitMaterial("ChipArt_LEDRed", Hex("#E67363"));
             default: return AnimeMaterial("ChipArt_Gunmetal", Hex("#4E5560"));
         }
     }

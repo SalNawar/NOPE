@@ -28,9 +28,9 @@ public sealed partial class SwitchboardView
     private static readonly Color MatteColor = new Color(0.055f, 0.035f, 0.025f, 1f);
     private static readonly Color NameInk = new Color32(0x28, 0x19, 0x0f, 0xff);
     private static readonly Color TagInk = new Color32(0x3e, 0x1f, 0x0e, 0xff);
-    private static readonly Color LampAmber = new Color(1f, 0.68f, 0.24f, 1f);
-    private static readonly Color LampGreen = new Color(0.42f, 1f, 0.52f, 1f);
-    private static readonly Color LampRed = new Color(1f, 0.32f, 0.26f, 1f);
+    private static readonly Color LampAmber = new Color(0.95f, 0.72f, 0.42f, 1f);
+    private static readonly Color LampGreen = new Color(0.55f, 0.85f, 0.58f, 1f);
+    private static readonly Color LampRed = new Color(0.9f, 0.45f, 0.38f, 1f);
     private static readonly Color LampWarm = new Color(1f, 0.92f, 0.72f, 1f);
     private static readonly Color DisplayGlass = new Color(0.045f, 0.03f, 0.022f, 0.94f);
     private static readonly Color VeilColor = new Color(0.04f, 0.025f, 0.018f, 0.5f);

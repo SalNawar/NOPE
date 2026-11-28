@@ -29,7 +29,7 @@ public static partial class OfficeSceneUIBuilder
 
     /// <summary>The cyan glow leaking from the shut lid's edges: its strips' width (metres) and colour (bright enough to read from the chair through the room's light).</summary>
     private const float ScannerSpillWidth = 0.012f;
-    private static readonly Color ScannerSpillColour = new Color(0.25f, 0.95f, 0.9f, 0.85f);
+    private static readonly Color ScannerSpillColour = new Color(0.55f, 0.82f, 0.78f, 0.85f);
 
     /// <summary>How much wider the sweep bar runs than the art's (along its travel): a broad band of light that reads through the smoked glass from the chair.</summary>
     private const float ScannerSweepWidth = 3f;
@@ -190,11 +190,11 @@ public static partial class OfficeSceneUIBuilder
                         x.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(ScannerBadge));
                     })
                     : LitMaterial("ScannerArt_Badge", Hex("#2C2C30"), 0.3f);
-            case "Scanner_BedGlow": return UnlitMaterial("ScannerArt_BedGlow", Hex("#33D9CC"));
+            case "Scanner_BedGlow": return UnlitMaterial("ScannerArt_BedGlow", Hex("#7FC4BC"));
             case "Scanner_Sweep": return UnlitMaterial("ScannerArt_Sweep", Hex("#DFFFFA"));
             case "Scanner_Readout": return UnlitMaterial("ScannerArt_Readout", Hex("#0A2414"));
-            case "Scanner_ReadoutGreen": return UnlitMaterial("ScannerArt_ReadoutGreen", Hex("#3CFF86"));
-            case "Scanner_LED": return UnlitMaterial("ScannerArt_LED", Hex("#FF2A1A"));
+            case "Scanner_ReadoutGreen": return UnlitMaterial("ScannerArt_ReadoutGreen", Hex("#8CD9A0"));
+            case "Scanner_LED": return UnlitMaterial("ScannerArt_LED", Hex("#E67363"));
             case "Scanner_LidSmoke": return GlassMaterial("ScannerArt_LidSmoke", Hex("#262C31", 0.6f));
             case "Scanner_Glass": return GlassMaterial("ScannerArt_Glass", Hex("#A8EEE8", 0.22f));
             default: return AnimeMaterial("ScannerArt_Cream", Hex("#DCD0B4"));
