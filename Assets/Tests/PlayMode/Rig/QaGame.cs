@@ -219,6 +219,14 @@ public static class QaGame
                     return paper.gameObject;
             throw new InvalidOperationException($"No case paper {wanted} is on the desk.");
         }
+        if (pathOrName != null && pathOrName.StartsWith("frame:", StringComparison.Ordinal) && Enum.TryParse(pathOrName.Substring(6), out FormFrame frame))
+        {
+            // The case paper on the desk with this frame (NO-SNAP: the ticket, the card, the open passport, the folded permit).
+            foreach (DeskDocument paper in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+                if (paper.Frame == frame)
+                    return paper.gameObject;
+            throw new InvalidOperationException($"No paper with the frame {frame} is on the desk.");
+        }
         if (pathOrName == ChipPassport || pathOrName == ChipCard)
             return ChipPaper(pathOrName == ChipCard);
         for (int i = 0; i < SceneManager.sceneCount; i++)

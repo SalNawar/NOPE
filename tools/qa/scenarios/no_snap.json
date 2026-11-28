@@ -500,6 +500,224 @@
    "f": 8
   },
   {
+   "op": "note",
+   "text": "NO-SNAP kinds (small-rests-2, no-snap-kinds): the ticket, the card and the open passport are found by their frame (frame:Ticket, frame:Card, frame:Booklet) on day 1 (seed 12345 deals a passport, a ticket and a card); each is dropped at four places and must lie within 8 px. The summon row notes a ticket, presses TAB (the stamps come out over the papers) and asserts it stayed within 8 px. The day 12 paper:0 rows below are the folded travel permit (Displaced, TC-610)."
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_ti_mid",
+   "path": "Plain",
+   "target": "frame:Ticket",
+   "x2": 0.55,
+   "y2": 0.45,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_ti_mid",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_ti_lip",
+   "path": "Plain",
+   "target": "frame:Ticket",
+   "x2": 0.6,
+   "y2": 0.1,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_ti_lip",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_ti_left",
+   "path": "Slow",
+   "target": "frame:Ticket",
+   "x2": 0.2,
+   "y2": 0.5,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_ti_left",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_ti_onother",
+   "path": "Plain",
+   "target": "frame:Ticket",
+   "x2": 0.47,
+   "y2": 0.42,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_ti_onother",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_ca_mid",
+   "path": "Plain",
+   "target": "frame:Card",
+   "x2": 0.55,
+   "y2": 0.45,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_ca_mid",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_ca_lip",
+   "path": "Plain",
+   "target": "frame:Card",
+   "x2": 0.6,
+   "y2": 0.1,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_ca_lip",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_ca_left",
+   "path": "Slow",
+   "target": "frame:Card",
+   "x2": 0.2,
+   "y2": 0.5,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_ca_left",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_ca_onother",
+   "path": "Plain",
+   "target": "frame:Card",
+   "x2": 0.47,
+   "y2": 0.42,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_ca_onother",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_op_mid",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "x2": 0.55,
+   "y2": 0.45,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_op_mid",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_op_lip",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "x2": 0.6,
+   "y2": 0.1,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_op_lip",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_op_left",
+   "path": "Slow",
+   "target": "frame:Booklet",
+   "x2": 0.2,
+   "y2": 0.5,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_op_left",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1920_op_onother",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "x2": 0.47,
+   "y2": 0.42,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1920_op_onother",
+   "f": 8
+  },
+  {
+   "op": "lieMark",
+   "name": "r1920_ti_summon",
+   "target": "frame:Ticket"
+  },
+  {
+   "op": "lieMark",
+   "name": "r1920_ca_summon",
+   "target": "frame:Card"
+  },
+  {
+   "op": "stampTab",
+   "name": "r1920_summon"
+  },
+  {
+   "op": "lieCheck",
+   "name": "r1920_ti_summon",
+   "target": "frame:Ticket",
+   "n": 30
+  },
+  {
+   "op": "lieCheck",
+   "name": "r1920_ca_summon",
+   "target": "frame:Card",
+   "n": 2
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "n": 20
+  },
+  {
    "op": "lieMark",
    "name": "r1920_pa_view",
    "target": "PaperTemplate(Clone)"
