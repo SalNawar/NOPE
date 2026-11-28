@@ -55,6 +55,14 @@ MonoBehaviour:
     clips: []
     placeholder: 0
     volume: 1
+  - id: stamp_thunk
+    bus: 1
+    loop: 0
+    priority: 1
+    rank: 1
+    clips: []
+    placeholder: 0
+    volume: 1
   - id: stamp_lift
     bus: 1
     loop: 0
