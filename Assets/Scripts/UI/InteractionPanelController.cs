@@ -80,17 +80,42 @@ public sealed class InteractionPanelController : MonoBehaviour
             if (label != null)
             {
                 label.text = action.label;
-                label.textWrappingMode = TextWrappingModes.Normal; // the culture theme sets NoWrap and a size down to 0.55 of the first
-                label.fontSizeMin = Mathf.Min(labelMinSize, label.fontSizeMax);
-                label.overflowMode = TextOverflowModes.Ellipsis;
             }
 
             if (action.icon != null && !round)
                 AddIcon(btn.transform, label, action.icon);
 
+            if (label != null && !round)
+                FitOnPlate(label);
+
             Action execute = action.execute;
             btn.onClick.AddListener(() => execute?.Invoke());
         }
+    }
+
+    /// <summary>
+    /// Sizes a pill's label by hand (no auto-size): the largest whole size, from its authored maximum down to <see cref="labelMinSize"/>,
+    /// at which the text wraps within the plate (the ring's item size less the icon); past that it keeps the least size and ends in an
+    /// ellipsis. A long value so wraps to two lines on the existing plate and its cap height stays at least 11 px at 1280x1024.
+    /// </summary>
+    private void FitOnPlate(TMP_Text label)
+    {
+        RadialLayoutGroup ring = GetComponent<RadialLayoutGroup>();
+        if (ring == null)
+            return;
+        RectTransform rect = label.rectTransform;
+        float width = ring.ItemSize.x - rect.offsetMin.x + rect.offsetMax.x, height = ring.ItemSize.y - rect.offsetMin.y + rect.offsetMax.y;
+        float size = label.enableAutoSizing ? label.fontSizeMax : label.fontSize, least = Mathf.Min(labelMinSize, size);
+        label.enableAutoSizing = false;
+        label.textWrappingMode = TextWrappingModes.Normal;
+        label.overflowMode = TextOverflowModes.Ellipsis;
+        for (; size > least; size -= 1f)
+        {
+            label.fontSize = size;
+            if (label.GetPreferredValues(label.text, width, 0f).y <= height)
+                return;
+        }
+        label.fontSize = least;
     }
 
     /// <summary>

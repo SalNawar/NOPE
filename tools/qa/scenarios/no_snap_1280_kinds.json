@@ -315,6 +315,14 @@
    "f": 8
   },
   {
+   "op": "stampView",
+   "n": 0
+  },
+  {
+   "op": "wait",
+   "n": 30
+  },
+  {
    "op": "lieMark",
    "name": "k18_ca_summon",
    "target": "frame:Card"
