@@ -180,7 +180,7 @@ public static class StampRig
         distance = float.MaxValue;
         bool hit = false;
         foreach (BoxCollider box in thing.GetComponentsInChildren<BoxCollider>(true))
-            if (box.gameObject.activeInHierarchy && RayBox(ray, box.transform, box.center, box.size, out float d) && d < distance)
+            if (box.enabled && box.gameObject.activeInHierarchy && RayBox(ray, box.transform, box.center, box.size, out float d) && d < distance) // a disabled box is no part of the paper (day 19: a larger disabled Sheet sat beside the live one)
             {
                 distance = d;
                 hit = true;
@@ -265,7 +265,7 @@ public static class StampRig
     /// <summary>A point on <paramref name="paper"/>'s face: (<paramref name="fx"/>, <paramref name="fy"/>) across its largest box's two widest sides, on the side facing the desk's up.</summary>
     private static Vector3 FacePoint(DeskStampTray tray, DeskDocument paper, float fx, float fy)
     {
-        BoxCollider box = paper.GetComponentsInChildren<BoxCollider>(true).Where(b => b.gameObject.activeInHierarchy)
+        BoxCollider box = paper.GetComponentsInChildren<BoxCollider>(true).Where(b => b.enabled && b.gameObject.activeInHierarchy)
                                .OrderByDescending(b => Mathf.Abs(b.size.x * b.size.y * b.size.z) + Mathf.Abs(b.size.x * b.size.y) + Mathf.Abs(b.size.x * b.size.z) + Mathf.Abs(b.size.y * b.size.z))
                                .FirstOrDefault() ?? throw new InvalidOperationException($"stamp: paper {paper.Index} has no box collider.");
         Vector3 s = box.size;
