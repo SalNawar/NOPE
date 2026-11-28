@@ -519,19 +519,20 @@ public sealed class GuideDirector : MonoBehaviour
 
     /// <summary>The paper wearing the guide's rim now and the face it is drawn round (HoverHighlighter.SetGuided).</summary>
     private DeskDocument _guided;
-    private Renderer _guidedFace;
+    private Renderer _guidedFace, _guidedUpper;
 
     /// <summary>Puts the guide's rim on <paramref name="paper"/> (null: off), round what it draws (DeskDocument.PaperFace: a booklet opened on the counter changes it), only when that changes.</summary>
     private void ShowRim(DeskDocument paper)
     {
-        Renderer face = paper != null ? paper.PaperFace : null;
-        if (paper == _guided && face == _guidedFace)
+        Renderer face = paper != null ? paper.PaperFace : null, upper = paper != null ? paper.PaperFaceUpper : null;
+        if (paper == _guided && face == _guidedFace && upper == _guidedUpper)
             return;
         _guided = paper;
         _guidedFace = face;
+        _guidedUpper = upper;
         HoverHighlighter rim = FindFirstObjectByType<HoverHighlighter>();
         if (rim != null)
-            rim.SetGuided(face, _camera);
+            rim.SetGuided(face, _camera, upper);
     }
 
     private bool TryUi(string target, out RectTransform ui)

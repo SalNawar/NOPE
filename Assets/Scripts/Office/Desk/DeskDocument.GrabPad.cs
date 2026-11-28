@@ -13,6 +13,9 @@ public sealed partial class DeskDocument
     /// <summary>The paper's face mesh as drawn (the guide's rim is drawn round it): a shut booklet's cover (one page high), else the face (D66: the rim of the open booklet framed empty mat over the shut passport).</summary>
     public Renderer PaperFace => cover != null && cover.ShutFace != null ? cover.ShutFace : paperQuad;
 
+    /// <summary>The second solid of an open booklet (its inside page above the data page), else null: the guide's rim goes round it as well, so it follows the whole open booklet (documents-24).</summary>
+    public Renderer PaperFaceUpper => cover != null ? cover.OpenFace : null;
+
     /// <summary>The world point on the left or the <paramref name="right"/> edge of what shows of the paper, at its middle row and on its top: a shut passport's cover over its data page, else the whole face.</summary>
     public Vector3 FaceEdge(bool right)
     {

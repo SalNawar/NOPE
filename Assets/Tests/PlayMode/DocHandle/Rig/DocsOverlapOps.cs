@@ -70,11 +70,25 @@ public static class DocsOverlapOps
             yield break;
         }
         Renderer face = target.PaperFace;
-        rim.SetGuided(face, eye);
+        rim.SetGuided(face, eye, target.PaperFaceUpper);
         for (int f = 0; f < 3; f++)
             yield return null;
-        Rect hull = Enclose(Verts(face.transform, face), eye);
-        Rect whole = Enclose(Verts(target.Sheet, null), eye);
+        var hullVerts = Verts(face.transform, face);
+        if (target.PaperFaceUpper != null)
+            hullVerts.AddRange(Verts(target.PaperFaceUpper.transform, target.PaperFaceUpper));
+        Rect hull = Enclose(hullVerts, eye);
+        // the paper's solids: every mesh under the sheet but the printed text and the shadow (each listed in docsrim.tsv)
+        var solid = new List<Vector3>();
+        foreach (MeshFilter mf in target.Sheet.GetComponentsInChildren<MeshFilter>(false))
+        {
+            Renderer r = mf.GetComponent<Renderer>();
+            bool skip = mf.sharedMesh == null || r == null || !r.enabled || mf.GetComponent<TMPro.TMP_Text>() != null || mf.name.Contains("hadow");
+            File.AppendAllText(Path.Combine(runner.OutDir, "docsrim_parts.tsv"), string.Join("	", name, Screen.width + "x" + Screen.height, mf.name, skip ? "skip" : "solid", skip ? "-" : Enclose(Verts(mf.transform, r), eye).ToString()) + "
+");
+            if (!skip)
+                solid.AddRange(Verts(mf.transform, r));
+        }
+        Rect whole = Enclose(solid, eye);
         // per side: how far the whole solid reaches past the rim's mesh (px)
         float l = hull.xMin - whole.xMin, r = whole.xMax - hull.xMax, b = hull.yMin - whole.yMin, t = whole.yMax - hull.yMax;
         float scale = Screen.height / 1080f;
@@ -86,6 +100,8 @@ public static class DocsOverlapOps
     /// <summary>The screen points of every vertex of the meshes under <paramref name="root"/> (only <paramref name="only"/>'s when given).</summary>
     private static List<Vector3> Verts(Transform root, Renderer only)
     {
+        if (only != null && root == only.transform)
+            return OwnVerts(only);
         var world = new List<Vector3>();
         var buffer = new List<Vector3>();
         foreach (MeshFilter mf in root.GetComponentsInChildren<MeshFilter>(false))
@@ -97,6 +113,15 @@ public static class DocsOverlapOps
             foreach (Vector3 v in buffer)
                 world.Add(mf.transform.TransformPoint(v));
         }
+        return world;
+    }
+
+    private static List<Vector3> OwnVerts(Renderer r)
+    {
+        var world = new List<Vector3>();
+        if (r.TryGetComponent(out MeshFilter mf) && mf.sharedMesh != null)
+            foreach (Vector3 v in mf.sharedMesh.vertices)
+                world.Add(mf.transform.TransformPoint(v));
         return world;
     }
 

@@ -284,6 +284,99 @@
    "name": "a4_folder_open"
   },
   {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "cheat",
+   "name": "RestartShift"
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "still",
+   "name": "d12_deal"
+  },
+  {
+   "op": "paperPairs",
+   "name": "d12_deal"
+  },
+  {
+   "op": "drag",
+   "name": "d12_counter_to_scanner",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "target2": "Scanner"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "paperPairs",
+   "name": "d12_scan_in"
+  },
+  {
+   "op": "wait",
+   "f": 12
+  },
+  {
+   "op": "still",
+   "name": "d12_scan_done"
+  },
+  {
+   "op": "paperPairs",
+   "name": "d12_scan_out"
+  },
+  {
+   "op": "drag",
+   "name": "d12_card_to_reader",
+   "path": "Plain",
+   "target": "chip:card",
+   "target2": "ChipReader"
+  },
+  {
+   "op": "wait",
+   "f": 10
+  },
+  {
+   "op": "still",
+   "name": "d12_reader_done"
+  },
+  {
+   "op": "paperPairs",
+   "name": "d12_reader_out"
+  },
+  {
    "op": "probe",
    "name": "end"
   }
