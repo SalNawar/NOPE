@@ -57,8 +57,8 @@ public class DeskViewPoseTests
     public void TheDefaults_AreSalehsTilt()
     {
         var t = new DeskViewTuning();
-        Assert.AreEqual(89f, t.pitch, Eps, "D81, Saleh 2026-11-28: the desk view is 90 degrees on top (89: the yaw stays)");
-        Assert.AreEqual(0.93f, t.matFill, Eps, "the mat fills 93 percent of the width (at least 1.6 times the old 57 percent)");
+        Assert.AreEqual(90f, t.pitch, Eps, "D81, Saleh 2026-11-28: the desk view is 90 degrees on top");
+        Assert.AreEqual(0.94f, t.matFill, Eps, "the mat fills 94 percent of the width (at least 1.6 times the old 57 percent)");
         Assert.Less(t.distance, 1.2f, "the fallback: closer than the old view's 1.2 m to the mat");
         Assert.AreEqual(0.5f, t.seconds, Eps);
         Assert.AreEqual(47.5f, t.fieldOfView, Eps, "the lens main's reading view rested at (50 pushed in by 2.5)");

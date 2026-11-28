@@ -102,7 +102,7 @@ public class LensFitTests
     [Test]
     public void Reading_FramesTheMatTheRackTheIntercomTheSideStripsAndTheTray_InsideTheMargins_AtEveryAspect()
     {
-        var t = new DeskViewTuning();
+        var t = new DeskViewTuning { pitch = 80f };
         AssertFramed(t, ApprovedTargets(t), "the plan's map");
     }
 
@@ -112,7 +112,7 @@ public class LensFitTests
         // The night of 2026-10-28 (integrate/night 80f6335: the painted desk on): the pose read the plan's map and left 4 of the
         // painted rack's 24 corners off screen (its outer edge 109 px past the screen's right at 1080p). On the map in use, the rack
         // (x 0.815 to 1.11, 24 cm tall) and the intercom (-1.09 to -0.80) are whole at every aspect.
-        var t = new DeskViewTuning();
+        var t = new DeskViewTuning { pitch = 80f };
         List<(float x, float y, float z)> targets = PaintedTargets(t);
         AssertFramed(t, targets, "the painted map");
         DeskHome rack = DeskHomeMap.Find(PaintedDeskFixture.Map(), DeskHomeMap.StampRack);
@@ -134,7 +134,7 @@ public class LensFitTests
     [Test]
     public void Reading_BacksOutNoFurtherThanItMust()
     {
-        var t = new DeskViewTuning();
+        var t = new DeskViewTuning { pitch = 80f };
         List<(float x, float y, float z)> targets = ApprovedTargets(t);
         foreach (float aspect in Aspects)
         {
@@ -158,7 +158,7 @@ public class LensFitTests
         // 16:10, 41% at 5:4 (CAM.md: Needs Saleh). These pin the solve, so a change to it shows here. On the landed map (DESK-PLAN
         // ffa5ce5: the scanner 8 cm further right, its inner strip now the frame's right) the solve gives 54% at 16:9, 50% at 16:10
         // and 39% at 5:4 (CAM's landing, 2026-10-27).
-        var t = new DeskViewTuning();
+        var t = new DeskViewTuning { pitch = 80f };
         ReadingPose wide = Solve(t, 16f / 9f, Front);
         Assert.That(DeskViewPose.PaperShare(wide.Distance, t.fieldOfView), Is.InRange(0.53f, 0.57f), "papers against the old reading view at 16:9");
         Assert.That(DeskViewPose.PaperShare(Solve(t, 16f / 10f, Front).Distance, t.fieldOfView), Is.InRange(0.48f, 0.52f), "at 16:10");
@@ -175,7 +175,7 @@ public class LensFitTests
         // is framed by its 8 cm mouth: the solve backs out to 1.66 m at 16:9 (the plan's 1.47): papers 48% at 16:9, 44% at 16:10,
         // 51% at 21:9, 35% at 5:4 of the old reading view (fix/night-cam-pose, 2026-10-28; the plan's map: 54%, 50%, 55%, 39%).
         // Framed whole, the slot would have put them at 36% at every aspect. These pin the solve on the prefab's measured homes.
-        var t = new DeskViewTuning();
+        var t = new DeskViewTuning { pitch = 80f };
         List<(float x, float y, float z)> targets = PaintedTargets(t);
         ReadingPose wide = Solve(t, 16f / 9f, Front, targets);
         Assert.That(DeskViewPose.PaperShare(wide.Distance, t.fieldOfView), Is.InRange(0.46f, 0.50f), "papers against the old reading view at 16:9");
@@ -211,7 +211,7 @@ public class LensFitTests
     [Test]
     public void Reading_RefusesNothingToFrameOrABadLens()
     {
-        var t = new DeskViewTuning();
+        var t = new DeskViewTuning { pitch = 80f };
         Assert.IsFalse(LensFit.Reading(new List<(float, float, float)>(), 80f, 50f, 1.7f, 0f, 0f, 0f, -1f, out _));
         Assert.IsFalse(LensFit.Reading(ApprovedTargets(t), 90f, 50f, 1.7f, 0f, 0f, 0f, -1f, out _), "straight down loses the yaw");
         Assert.IsFalse(LensFit.Reading(ApprovedTargets(t), 80f, 0f, 1.7f, 0f, 0f, 0f, -1f, out _));

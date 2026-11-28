@@ -29,7 +29,7 @@ using UnityEngine.TextCore;
 /// (the re-verify of ce69276, point 1: a missed open or shut, or a day with no
 /// passport on the counter, is red, never a second look at the state before).
 /// </summary>
-public static class DocLookOps
+public static partial class DocLookOps
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 #if UNITY_EDITOR
@@ -43,6 +43,7 @@ public static class DocLookOps
         QaRunner.RegisterOp("readLift", ReadLiftOp);
         QaRunner.RegisterOp("readPick", ReadPickOp);
         QaRunner.RegisterOp("readSpread", ReadSpreadOp);
+        RegisterDeskView();
     }
 
     /// <summary>

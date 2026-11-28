@@ -1,0 +1,329 @@
+#if UNITY_EDITOR || TIMEDESK_QA
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>
+/// desk-top-view's rig ops (D81, D82; Saleh 2026-11-28: "when I click on the desk its 90 degrees on top", "I should be able to move
+/// documents on the desk but not open them and highlight them until I go desk view"):
+/// <list type="bullet">
+/// <item><c>deskViewAssert</c> (n 1 the desk view, n 0 the office view): the view is as asked, the camera looks within 1 degree of
+/// straight down, the mat fills at least 88 percent of the screen's width and, on a 5:4 screen, its height fits; every desk paper at
+/// rest is at least 1.6 times as wide on the screen as in the old reading view (OldRestWidth). Asserts <c>deskView.&lt;name&gt;</c>.</item>
+/// <item><c>deskViewClick</c> (text "mat" or "paper"): a plain click in the office view takes the view down, and lifts nothing.
+/// Asserts <c>deskViewClick.&lt;name&gt;</c>.</item>
+/// <item><c>deskViewOffice</c>: in the office view the pointer rests on every desk paper and nothing lifts or tints; SPACE then takes
+/// the view down with inspect mode on. Asserts <c>deskViewOffice.&lt;name&gt;</c>.</item>
+/// <item><c>deskViewLift</c>: in the desk view a plain click lifts a paper, a second click and a click elsewhere put it back within
+/// 8 px of its rest, and one paper is lifted at a time. Asserts <c>deskViewLift.&lt;name&gt;</c>.</item>
+/// </list>
+/// </summary>
+public static partial class DocLookOps
+{
+    private static void RegisterDeskView()
+    {
+        QaRunner.RegisterOp("deskViewAssert", DeskViewAssertOp);
+        QaRunner.RegisterOp("deskViewClick", DeskViewClickOp);
+        QaRunner.RegisterOp("deskViewOffice", DeskViewOfficeOp);
+        QaRunner.RegisterOp("deskViewLift", DeskViewLiftOp);
+    }
+
+    /// <summary>
+    /// A desk paper's width at rest in the old reading view (pixels): the doc_read_close run of 2026-11-28 08:21 (a1_reading and a4_reading,
+    /// readRest), by kind, at a screen 1080 lines tall and under. The open passport's is the permit's scaled by their table widths
+    /// (207 of 245 mm), as the run had no passport on its desk.
+    /// </summary>
+    private static float OldRestWidth(FormFrame frame, bool big)
+    {
+        switch (frame)
+        {
+            case FormFrame.Card: return big ? 105f : 73f;
+            case FormFrame.Ticket: return big ? 241f : 165f;
+            case FormFrame.Booklet: return big ? 154f : 105f;
+            default: return big ? 182f : 125f;
+        }
+    }
+
+    private static List<DeskDocument> DeskPapers()
+    {
+        var papers = new List<DeskDocument>();
+        foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+            if (p.Sheet != null && p.Zone == DeskZone.Desk)
+                papers.Add(p);
+        return papers;
+    }
+
+    /// <summary>The sheet's width on the screen (pixels): the distance between its two side edges' middles, whatever its turn.</summary>
+    private static float SheetWidthPx(DeskDocument paper, Camera camera)
+    {
+        Vector3 a = camera.WorldToScreenPoint(paper.Sheet.TransformPoint(new Vector3(-0.5f * paper.Size.x, 0f, 0f)));
+        Vector3 b = camera.WorldToScreenPoint(paper.Sheet.TransformPoint(new Vector3(0.5f * paper.Size.x, 0f, 0f)));
+        return Vector2.Distance(a, b);
+    }
+
+    private static bool AnyLifted(List<DeskDocument> papers)
+    {
+        foreach (DeskDocument p in papers)
+            if (p != null && ((float)QaGame.Field(p, "_readNow") > 0f || (bool)QaGame.Field(p, "_pinned") || p.Inspecting))
+                return true;
+        return false;
+    }
+
+    private static IEnumerator Pause(float seconds)
+    {
+        for (float end = Time.unscaledTime + seconds; Time.unscaledTime < end;)
+            yield return null;
+    }
+
+    private static IEnumerator DeskViewAssertOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string id = "deskView." + (string.IsNullOrEmpty(step.name) ? "view" : step.name);
+        DeskView view = QaGame.Find<DeskView>();
+        bool want = step.n != 0;
+        bool still = false;
+        yield return QaGame.UntilCameraStill(10f, ok => still = ok);
+        Camera camera = QaGame.PointerCamera();
+        var wrong = new List<string>();
+        var detail = new List<string>();
+        if (view == null || camera == null)
+        {
+            runner.Assert(id, "DESK-TOP-VIEW", false, "no desk view or camera", string.Empty);
+            yield break;
+        }
+        if (!still)
+            wrong.Add("the camera never settled");
+        if (view.IsOn != want)
+            wrong.Add($"the view is {(view.IsOn ? "desk" : "office")}, wanted {(want ? "desk" : "office")}");
+        if (want)
+        {
+            float tilt = Vector3.Angle(camera.transform.forward, Vector3.down);
+            detail.Add(string.Format(CultureInfo.InvariantCulture, "camera {0:0.00} degrees from straight down", tilt));
+            if (tilt > 1f)
+                wrong.Add($"{tilt:0.0} degrees from straight down");
+            DeskRect mat = DeskLayout.Mat.Rect;
+            float x0 = float.MaxValue, x1 = float.MinValue, y0 = float.MaxValue, y1 = float.MinValue;
+            for (int i = 0; i < 4; i++)
+            {
+                (float mx, float my) = mat.PointAt(i % 2, i / 2);
+                Vector3 s = camera.WorldToScreenPoint(DeskLayout.Frame.Point(new Vector2(mx, my)));
+                x0 = Mathf.Min(x0, s.x); x1 = Mathf.Max(x1, s.x); y0 = Mathf.Min(y0, s.y); y1 = Mathf.Max(y1, s.y);
+            }
+            float share = (x1 - x0) / Screen.width;
+            detail.Add(string.Format(CultureInfo.InvariantCulture, "mat {0:0}x{1:0} px = {2:0.0}% of the width, x {3:0}..{4:0}, y {5:0}..{6:0} of {7}x{8}", x1 - x0, y1 - y0, share * 100f, x0, x1, y0, y1, Screen.width, Screen.height));
+            if (share < 0.88f)
+                wrong.Add($"the mat fills {share * 100f:0.0}% of the width, under 88%");
+            if (Screen.width < Screen.height * 1.5f && (y0 < -1f || y1 > Screen.height + 1f))
+                wrong.Add($"the mat's height ({y0:0}..{y1:0}) does not fit {Screen.height}");
+            bool big = Screen.height >= 1080;
+            foreach (DeskDocument paper in DeskPapers())
+            {
+                FormFrame frame = (FormFrame)QaGame.Field(paper, "_frame");
+                float px = SheetWidthPx(paper, camera), old = OldRestWidth(frame, big);
+                detail.Add(string.Format(CultureInfo.InvariantCulture, "{0}: {1:0} px wide at rest, {2:0.00} times the old {3:0} px", frame, px, px / old, old));
+                if (px < 1.6f * old - 0.5f)
+                    wrong.Add($"{frame} rest {px:0} px under 1.6 times {old:0}");
+            }
+            runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
+            yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+        }
+        runner.Assert(id, "DESK-TOP-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}, view {(view.IsOn ? "desk" : "office")}, {wrong.Count} wrong",
+                      string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+
+    private static IEnumerator DeskViewClickOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string id = "deskViewClick." + (string.IsNullOrEmpty(step.name) ? "click" : step.name);
+        DeskView view = QaGame.Find<DeskView>();
+        Camera camera = QaGame.PointerCamera();
+        var wrong = new List<string>();
+        var detail = new List<string>();
+        if (view == null || camera == null)
+        {
+            runner.Assert(id, "DESK-TOP-VIEW", false, "no desk view or camera", string.Empty);
+            yield break;
+        }
+        yield return QaGame.UntilCameraStill(10f);
+        if (view.IsOn)
+            wrong.Add("the view was already on");
+        List<DeskDocument> papers = DeskPapers();
+        bool onPaper = string.Equals(step.text, "paper", System.StringComparison.OrdinalIgnoreCase);
+        Vector2 at = default;
+        bool found = false;
+        if (onPaper)
+        {
+            foreach (DeskDocument p in papers)
+                if (TopPoint(p, camera, out at))
+                {
+                    found = true;
+                    break;
+                }
+        }
+        else
+        {
+            GameObject catcher = (QaGame.Field(view, "mat") as Component)?.gameObject;
+            DeskRect mat = DeskLayout.Mat.Rect;
+            for (int k = 0; k < 40 && !found; k++)
+            {
+                float u = 0.15f + 0.7f * ((k * 7) % 10) / 9f, v = 0.1f + 0.8f * (k / 10) / 3f;
+                (float mx, float my) = mat.PointAt(u, v);
+                Vector3 s = camera.WorldToScreenPoint(DeskLayout.Frame.Point(new Vector2(mx, my)));
+                at = new Vector2(s.x, s.y);
+                GameObject hit = QaGame.TopAt(at);
+                found = s.z > 0f && at.x > 0f && at.y > 0f && at.x < Screen.width && at.y < Screen.height && hit != null && catcher != null && hit == catcher;
+            }
+        }
+        if (!found)
+        {
+            runner.Assert(id, "DESK-TOP-VIEW", false, "no point to click", onPaper ? "no paper on top anywhere" : "no bare mat point");
+            yield break;
+        }
+        yield return runner.Input.MoveTo(at, 3);
+        yield return runner.Input.Play(QaPaths.Click(at));
+        yield return null;
+        bool liftedAtOnce = AnyLifted(papers);
+        yield return QaGame.Until(() => view.IsOn, 2f, "the desk view");
+        bool litLater = false;
+        for (int i = 0; i < 20; i++)
+        {
+            yield return null;
+            litLater |= AnyLifted(papers);
+        }
+        detail.Add($"a click on the {(onPaper ? "paper" : "bare mat")} at ({at.x:0},{at.y:0}): the view {(view.IsOn ? "is" : "is not")} the desk view; a paper lifted or tinted after it: {liftedAtOnce || litLater}");
+        if (!view.IsOn)
+            wrong.Add("the click did not take the view down");
+        if (liftedAtOnce || litLater)
+            wrong.Add("the first click lifted or tinted a paper");
+        yield return Pause(0.8f);
+        runner.Assert(id, "DESK-TOP-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+
+    private static IEnumerator DeskViewOfficeOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string id = "deskViewOffice." + (string.IsNullOrEmpty(step.name) ? "office" : step.name);
+        DeskView view = QaGame.Find<DeskView>();
+        DeskInspect inspect = QaGame.Find<DeskInspect>();
+        Camera camera = QaGame.PointerCamera();
+        var wrong = new List<string>();
+        var detail = new List<string>();
+        if (view == null || inspect == null || camera == null)
+        {
+            runner.Assert(id, "DESK-TOP-VIEW", false, "no desk view, inspect or camera", string.Empty);
+            yield break;
+        }
+        yield return QaGame.UntilCameraStill(10f);
+        if (view.IsOn)
+            wrong.Add("the view was not the office view");
+        List<DeskDocument> papers = DeskPapers();
+        int hovered = 0;
+        foreach (DeskDocument p in papers)
+        {
+            if (!TopPoint(p, camera, out Vector2 on))
+                continue;
+            yield return runner.Input.MoveTo(on, 3);
+            bool lifted = false;
+            for (float end = Time.unscaledTime + 0.5f; Time.unscaledTime < end;)
+            {
+                yield return null;
+                lifted |= AnyLifted(papers);
+            }
+            hovered++;
+            if (lifted)
+                wrong.Add($"{p.name} lifted or tinted under the pointer in the office view");
+        }
+        detail.Add($"the pointer rested on {hovered} of {papers.Count} desk papers in the office view; PapersOpen {DeskView.PapersOpen}");
+        if (DeskView.PapersOpen)
+            wrong.Add("PapersOpen is true in the office view");
+        yield return runner.Input.MoveTo(new Vector2(Screen.width * 0.5f, Screen.height * 0.03f), 3);
+        yield return runner.Input.Tap(Key.Space);
+        yield return QaGame.Until(() => view.IsOn, 2f, "SPACE takes the view down");
+        detail.Add($"SPACE in the office view: the view {(view.IsOn ? "went down" : "stayed")}, inspect mode {(inspect.IsOn ? "on" : "off")}");
+        if (!view.IsOn || !inspect.IsOn)
+            wrong.Add("SPACE did not take the view down with inspect mode on");
+        yield return QaGame.UntilCameraStill(10f);
+        runner.Assert(id, "DESK-TOP-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {hovered} papers hovered, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+
+    private static IEnumerator DeskViewLiftOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string id = "deskViewLift." + (string.IsNullOrEmpty(step.name) ? "lift" : step.name);
+        DeskView view = QaGame.Find<DeskView>();
+        Camera camera = QaGame.PointerCamera();
+        var wrong = new List<string>();
+        var detail = new List<string>();
+        if (view == null || camera == null || !view.IsOn)
+        {
+            runner.Assert(id, "DESK-TOP-VIEW", false, "the desk view is not on", string.Empty);
+            yield break;
+        }
+        yield return QaGame.UntilCameraStill(10f);
+        List<DeskDocument> papers = DeskPapers();
+        Vector2 away = new Vector2(Screen.width * 0.5f, Screen.height * 0.03f);
+        int lifted = 0;
+        foreach (DeskDocument paper in papers)
+        {
+            yield return runner.Input.MoveTo(away, 1);
+            yield return Settle(paper, camera);
+            if (!TopPoint(paper, camera, out Vector2 on))
+            {
+                detail.Add($"{paper.name}: no point where it is on top");
+                continue;
+            }
+            Rect rest = SheetRect(paper, camera);
+            yield return runner.Input.MoveTo(on, 2);
+            yield return runner.Input.Play(QaPaths.Click(on));
+            yield return Pause(0.7f);
+            float now = (float)QaGame.Field(paper, "_readNow");
+            int most = 0;
+            foreach (DeskDocument p in papers)
+                if ((float)QaGame.Field(p, "_readNow") > 0f)
+                    most++;
+            if (now < 1f)
+            {
+                wrong.Add($"{paper.name} did not lift at a plain click (clock {now:0.00})");
+                continue;
+            }
+            lifted++;
+            Rect top = SheetRect(paper, camera);
+            (float value, float label) = LeastCaps(paper, camera);
+            runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id + "_" + papers.IndexOf(paper) + "_" + QaGame.Field(paper, "_frame"))}_{Screen.width}x{Screen.height}.png"));
+            yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+            // the second click, on the lifted paper, puts it back
+            yield return runner.Input.Play(QaPaths.Click(top.center));
+            yield return Pause(0.7f);
+            float afterSecond = (float)QaGame.Field(paper, "_readNow");
+            float back = Travel(SheetRect(paper, camera), rest);
+            // a click elsewhere puts a lifted paper back too
+            yield return runner.Input.MoveTo(on, 2);
+            yield return runner.Input.Play(QaPaths.Click(on));
+            yield return Pause(0.7f);
+            bool liftedAgain = (float)QaGame.Field(paper, "_readNow") >= 1f;
+            yield return runner.Input.MoveTo(away, 2);
+            yield return runner.Input.Play(QaPaths.Click(away));
+            yield return Pause(0.7f);
+            float afterElsewhere = (float)QaGame.Field(paper, "_readNow");
+            float back2 = Travel(SheetRect(paper, camera), rest);
+            detail.Add(string.Format(CultureInfo.InvariantCulture,
+                "{0}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px, value {5:0.0} px, label {6:0.0} px; second click: clock {7:0.00}, {8:0.0} px from rest; click elsewhere: lifted again {9}, then clock {10:0.00}, {11:0.0} px from rest",
+                paper.name, rest.width, rest.height, top.width, top.height, value, label, afterSecond, back, liftedAgain, afterElsewhere, back2));
+            if (most > 1)
+                wrong.Add($"{most} papers lifted at once");
+            if (afterSecond > 0f || back > 8f)
+                wrong.Add($"{paper.name}: the second click left it lifted ({afterSecond:0.00}) or {back:0.0} px from rest");
+            if (!liftedAgain)
+                wrong.Add($"{paper.name} did not lift again");
+            if (afterElsewhere > 0f || back2 > 8f)
+                wrong.Add($"{paper.name}: a click elsewhere left it lifted ({afterElsewhere:0.00}) or {back2:0.0} px from rest");
+        }
+        if (lifted == 0)
+            wrong.Add("no paper lifted");
+        runner.Assert(id, "DESK-TOP-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}: {lifted} of {papers.Count} papers lifted at a click, {wrong.Count} wrong",
+                      string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+}
+#endif

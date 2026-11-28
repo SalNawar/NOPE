@@ -1,0 +1,161 @@
+{
+  "name": "desk_top_view",
+  "owner": "DESK-TOP-VIEW",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "desk-top-view (D81, D82, Saleh 2026-11-28: 'when I click on the desk its 90 degrees on top'; 'move documents on the desk but not open them until desk view'). Day 1, case 1, no tutorial. The passport is dragged onto the desk in the office view: the view stays. A plain click on the bare mat, then on the passport, takes the view straight down (within 1 degree; the mat 88 percent of the width or more; the passport at least 1.6 times as wide at rest as in the old reading view). In the office view nothing lifts or tints under the pointer; SPACE takes the view down with inspect mode on. In the desk view a plain click lifts the passport and a second click or a click elsewhere puts it back within 8 px. At 1920x1080 and 1280x1024."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "d1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "deskViewAssert",
+      "n": 0,
+      "name": "d1_after_drop"
+    },
+    {
+      "op": "still",
+      "name": "d1_office_after_drop"
+    },
+    {
+      "op": "deskViewClick",
+      "text": "mat",
+      "name": "d1_mat"
+    },
+    {
+      "op": "deskViewAssert",
+      "n": 1,
+      "name": "d1_1920_mat"
+    },
+    {
+      "op": "deskViewLift",
+      "name": "d1_1920"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "deskViewClick",
+      "text": "paper",
+      "name": "d1_paper"
+    },
+    {
+      "op": "deskViewAssert",
+      "n": 1,
+      "name": "d1_1920_paper"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "deskViewOffice",
+      "name": "d1_1920"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "deskViewAssert",
+      "n": 0,
+      "name": "d1_1280_office"
+    },
+    {
+      "op": "deskViewClick",
+      "text": "mat",
+      "name": "d1_1280_mat"
+    },
+    {
+      "op": "deskViewAssert",
+      "n": 1,
+      "name": "d1_1280_mat"
+    },
+    {
+      "op": "deskViewLift",
+      "name": "d1_1280"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}

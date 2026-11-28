@@ -18,11 +18,11 @@ using System.Collections.Generic;
 [Serializable]
 public sealed class DeskViewTuning
 {
-    /// <summary>Degrees the desk view looks below the horizon (89: straight down onto the papers, D81; kept between level and DeskViewPose.MaxPitch).</summary>
-    public float pitch = 89f;
+    /// <summary>Degrees the desk view looks below the horizon (90: straight down onto the papers, D81; kept between level and DeskViewPose.MaxPitch).</summary>
+    public float pitch = 90f;
 
-    /// <summary>The share of the screen's width the mat fills in the desk view (D81, desk-top-view: 0.93, so a paper at rest shows at least 1.6 times as wide as in the old reading view, where the mat took 0.57); 0 or less gives the old solve (every framed home inside the margins) back.</summary>
-    public float matFill = 0.93f;
+    /// <summary>The share of the screen's width the mat fills in the desk view (D81, desk-top-view: 0.94, so a paper at rest shows at least 1.6 times as wide as in the old reading view, where the mat took 0.57); 0 or less gives the old solve (every framed home inside the margins) back.</summary>
+    public float matFill = 0.94f;
 
     /// <summary>Which share of the width left over beside the mat the view keeps on its right, toward the machine rail (the stamp rack): 0.5 centres the mat, 1 pushes it to the left edge.</summary>
     public float railBias = 0.85f;
@@ -92,8 +92,8 @@ public static class DeskViewPose
         return Math.Max(0f, Math.Min(1f, (1f - w) * shareOfA + w * shareOfB));
     }
 
-    /// <summary>The steepest pitch, in degrees below the horizon (straight down would lose the view's yaw).</summary>
-    public const float MaxPitch = 89f;
+    /// <summary>The steepest pitch, in degrees below the horizon (90: straight down; the desk view keeps its yaw because its rotation is the desk's forward turned by the pitch; the old solve, LensFit.Reading, refuses 90).</summary>
+    public const float MaxPitch = 90f;
 
     /// <summary>The share of a camera move after which the destination's controls start fading in (BUG-32b: "alpha stays 0 until 2/3 of the blend has elapsed").</summary>
     public const float ControlsFrom = 2f / 3f;
