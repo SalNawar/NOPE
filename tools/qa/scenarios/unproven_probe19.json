@@ -1,0 +1,57 @@
+{
+ "name": "unproven_probe19",
+ "owner": "PERSON-PLAY",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "probe day 19"
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "jumpday",
+   "n": 19
+  },
+  {
+   "op": "waitOffice",
+   "n": 19,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
+  }
+ ]
+}
