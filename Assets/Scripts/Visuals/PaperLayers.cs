@@ -40,18 +40,21 @@ public static class PaperLayers
     /// folder): the lowest at least <see cref="DeskClearance"/> over the desk with
     /// its whole thickness under its face, and each next one's bottom at least
     /// <see cref="StackGap"/> over every part of the one below (its face plus
-    /// <see cref="PartsDepth"/>); never closer than <see cref="StackStep"/>
-    /// of <paramref name="configured"/> apart. So no paper meets the desk or
-    /// the paper under it, at any thickness.
+    /// <see cref="PartsDepth"/>, or plus its <paramref name="rise"/> when that
+    /// is more: what stands over its face, a shut passport's front half);
+    /// never closer than <see cref="StackStep"/> of <paramref name="configured"/>
+    /// apart. So no paper meets the desk or the thing under it, at any
+    /// thickness (D82: a document rests on another by its real height).
     /// </summary>
-    public static float[] Lifts(IReadOnlyList<float> thickness, float configured)
+    public static float[] Lifts(IReadOnlyList<float> thickness, float configured, IReadOnlyList<float> rise = null)
     {
         var lifts = new float[thickness != null ? thickness.Count : 0];
         float step = StackStep(configured);
         for (int i = 0; i < lifts.Length; i++)
         {
             float t = Math.Max(0f, thickness[i]);
-            lifts[i] = i == 0 ? Math.Max(step, DeskClearance + t) : lifts[i - 1] + Math.Max(step, PartsDepth + StackGap + t);
+            float below = i > 0 && rise != null && i - 1 < rise.Count ? Math.Max(PartsDepth, rise[i - 1]) : PartsDepth;
+            lifts[i] = i == 0 ? Math.Max(step, DeskClearance + t) : lifts[i - 1] + Math.Max(step, below + StackGap + t);
         }
         return lifts;
     }
