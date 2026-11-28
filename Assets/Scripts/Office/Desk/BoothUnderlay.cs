@@ -57,8 +57,8 @@ public sealed class BoothUnderlay : MonoBehaviour
     /// <summary>The gaps' shadow tone (sRGB): the desk's ink-line brown; the up-facing plate shows about 1.5 times brighter under the hour's light.</summary>
     private static readonly Color32 WellShadow = new Color32(24, 15, 9, 255);
 
-    /// <summary>How far the skirt hangs in front of the desk front face (m; a larger gap drew the shader's edge line along its top) and where its top lies (world y, m: just under the desk's lip at about 1.145, so the lip's ink line stays above it).</summary>
-    private const float SkirtGap = 0.01f, SkirtTop = 1.14f;
+    /// <summary>How far the skirt hangs in front of the desk front face (m; a larger gap drew the shader's edge line along its top) where its top lies (world y, m: just under the desk's lip at about 1.145, so the lip's ink line stays above it) and how far its foot leans toward the eye per metre of drop (tan 16 degrees: a lifted paper lies parallel to it, 8 cm nearer, so it is never behind the skirt).</summary>
+    private const float SkirtGap = 0.01f, SkirtTop = 1.14f, SkirtLean = 0.29f;
 
     private const string PaintedShader = "NOPE/Desk Painted";
 
@@ -90,11 +90,12 @@ public sealed class BoothUnderlay : MonoBehaviour
             };
             Surface(root.transform, "Counter floor", floor, Gradient(FloorNear, FloorFar), shader);
         }
-        float skirtZ = ApronZ - SkirtGap;
+        // The face leans (its foot nearer the eye, as the booth's front does: parallel to the sight's image plane), so the skirt leans with it: a vertical one crossed the face a quarter of the way down (measured on the 5:4 still).
+        float topZ = ApronZ - SkirtGap, footZ = topZ - (SkirtTop - ApronBottom) * SkirtLean;
         var apron = new[]
         {
-            new Vector3(-ApronHalfWidth, ApronBottom, skirtZ), new Vector3(ApronHalfWidth, ApronBottom, skirtZ),
-            new Vector3(-ApronHalfWidth, SkirtTop, skirtZ), new Vector3(ApronHalfWidth, SkirtTop, skirtZ),
+            new Vector3(-ApronHalfWidth, ApronBottom, footZ), new Vector3(ApronHalfWidth, ApronBottom, footZ),
+            new Vector3(-ApronHalfWidth, SkirtTop, topZ), new Vector3(ApronHalfWidth, SkirtTop, topZ),
         };
         Surface(root.transform, "Desk front skirt", apron, SkirtPaint(), shader);
         // The desk's well floor: DeskPaintedMap's numbers (measured on the bake's meshes).
