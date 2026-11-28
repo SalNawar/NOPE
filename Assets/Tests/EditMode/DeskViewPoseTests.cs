@@ -64,6 +64,7 @@ public class DeskViewPoseTests
         Assert.AreEqual(47.5f, t.fieldOfView, Eps, "the lens main's reading view rested at (50 pushed in by 2.5)");
         Assert.GreaterOrEqual(t.sideReach, 0.08f, "the desk plan's §6: at least 8 x 8 cm of each other side home");
         CollectionAssert.AreEquivalent(new[] { DeskHomeMap.StampRack, DeskHomeMap.Intercom }, t.whole, "the desk plan's §6: rack and intercom 100% in frame");
+        CollectionAssert.AreEquivalent(new[] { DeskHomeMap.Scanner, DeskHomeMap.Glasses }, t.body, "desk-view-objects: the scanner and the glasses whole at their body's height");
         CollectionAssert.IsSubsetOf(new[] { DeskHomeMap.ChipReader, DeskHomeMap.Scanner, DeskHomeMap.StampRack, DeskHomeMap.Intercom,
                                             DeskHomeMap.BabelTuner, DeskHomeMap.RulebookPocket, DeskHomeMap.UvTorch, DeskHomeMap.DealTray }, t.homes);
     }
@@ -93,12 +94,12 @@ public class DeskViewPoseTests
             if (p.y >= scanner.CentreY - scanner.Height / 2f && p.y <= scanner.CentreY + scanner.Height / 2f && p.x > inner)
                 scannerFar = System.Math.Max(scannerFar, p.x);
         }
-        Assert.AreEqual(inner + t.sideReach, scannerFar, Eps, "the scanner shows by its inner 8 cm");
+        Assert.AreEqual(scanner.CentreX + scanner.Width / 2f, scannerFar, Eps, "the scanner shows whole (desk-view-objects: it was cut at the right screen edge)");
         DeskRect rack = DeskHomeMap.Find(homes, DeskHomeMap.StampRack).Footprint;
         Assert.IsTrue(Has(points, rack.CentreX + rack.Width / 2f, rack.CentreY + rack.Height / 2f, 0f), "the stamp rack whole: its outer edge is framed");
         // On the landed map (DESK-PLAN ffa5ce5: the scanner stands 8 cm further right, its Auto-Feed tray clear of the mat) the
         // scanner's inner 8 cm reach 6 cm past the rack's outer edge, so the frame's right is the scanner's strip (CAM's landing, 2026-10-27).
-        Assert.AreEqual(System.Math.Max(rack.CentreX + rack.Width / 2f, inner + t.sideReach), right, Eps, "the frame's right: the rack's outer edge or the scanner's inner strip, whichever is further");
+        Assert.AreEqual(System.Math.Max(rack.CentreX + rack.Width / 2f, scanner.CentreX + scanner.Width / 2f), right, Eps, "the frame's right: the rack's or the scanner's outer edge, whichever is further");
         DeskRect intercom = DeskHomeMap.Find(homes, DeskHomeMap.Intercom).Footprint;
         Assert.AreEqual(intercom.CentreX - intercom.Width / 2f, left, Eps, "the intercom whole: its outer edge is the frame's left");
         DeskRect babel = DeskHomeMap.Find(homes, DeskHomeMap.BabelTuner).Footprint;
@@ -135,10 +136,10 @@ public class DeskViewPoseTests
         float rackOuter = rack.CentreX + rack.Width / 2f;
         Assert.That(rackOuter, Is.EqualTo(1.11f).Within(1e-3f), "desk v3's rack: x 0.815 to 1.11");
         Assert.Greater(rackOuter, inner + t.sideReach, "the painted rack stands past the scanner's inner strip (the plan's map had it the other way)");
-        Assert.AreEqual(rackOuter, right, Eps, "the frame's right: the painted rack's outer edge");
+        Assert.AreEqual(scanner.CentreX + scanner.Width / 2f, right, Eps, "the frame's right: the painted scanner's outer edge (whole, desk-view-objects)");
         Assert.IsTrue(Has(points, rackOuter, rack.CentreY + rack.Height / 2f, rackHome.height), "the rack whole, to its measured top");
         Assert.Greater(rackHome.height, 0.2f, "the painted rack's measured height (its two steps and the daters)");
-        Assert.IsTrue(Has(points, inner + t.sideReach, scanner.CentreY - scanner.Height / 2f, 0f), "the scanner by its inner 8 cm");
+        Assert.IsTrue(Has(points, scanner.CentreX + scanner.Width / 2f, scanner.CentreY - scanner.Height / 2f, 0f), "the scanner whole");
 
         DeskRect intercom = DeskHomeMap.Find(homes, DeskHomeMap.Intercom).Footprint;
         Assert.AreEqual(intercom.CentreX - intercom.Width / 2f, left, Eps, "the intercom whole: its outer edge is the frame's left");
@@ -151,7 +152,8 @@ public class DeskViewPoseTests
         Assert.Greater(tray.Height, 0.5f, "the painted deal tray is the slot under the counter");
         Assert.GreaterOrEqual(trayNear, DeskHomeMap.Mat.CentreY + DeskHomeMap.Mat.Height / 2f, "beyond the mat's far edge");
         Assert.IsTrue(Has(points, tray.CentreX - tray.Width / 2f, trayNear + t.sideReach, 0f), "the tray by its 8 cm strip nearest the mat (its mouth)");
-        Assert.AreEqual(trayNear + t.sideReach, far, Eps, "nothing framed past the tray's mouth");
+        DeskRect glasses = DeskHomeMap.Find(homes, DeskHomeMap.Glasses).Footprint;
+        Assert.AreEqual(System.Math.Max(trayNear + t.sideReach, glasses.CentreY + glasses.Height / 2f), far, Eps, "nothing framed past the tray's mouth or the glasses' tray (whole, desk-view-objects)");
         Assert.IsFalse(points.Exists(p => System.Math.Abs(p.y - trayFar) < 1e-4f), "not the slot's far end behind the counter's wall");
     }
 

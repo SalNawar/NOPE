@@ -413,7 +413,7 @@ public static partial class DocLookOps
             foreach (Transform t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude))
                 if (t.name == n && (n != "Board" || (t.parent != null && t.parent.name.StartsWith("Switchboard on the wall"))))
                     go = t.gameObject;
-            Rect? r = go != null ? QaGame.ScreenRect(go) : null;
+            Rect? r = go != null ? RenderedRect(go) : null;
             if (r == null)
             {
                 detail.Add($"{n}: not on the screen or not found");
@@ -429,6 +429,31 @@ public static partial class DocLookOps
         runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
         runner.Assert(id, "DESK-VIEW-OBJECTS", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+
+    /// <summary>The screen rect of what <paramref name="go"/> draws (its enabled renderers' bounds, no click boxes, text excluded), or null.</summary>
+    private static Rect? RenderedRect(GameObject go)
+    {
+        Camera cam = QaGame.PointerCamera();
+        if (cam == null)
+            return null;
+        bool any = false;
+        float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+        foreach (Renderer rd in go.GetComponentsInChildren<Renderer>(false))
+        {
+            if (!rd.enabled || rd is TextMesh || rd.GetType().Name.Contains("Text"))
+                continue;
+            Bounds b = rd.bounds;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 s = cam.WorldToScreenPoint(new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z));
+                if (s.z <= 0f)
+                    continue;
+                any = true;
+                x0 = Mathf.Min(x0, s.x); y0 = Mathf.Min(y0, s.y); x1 = Mathf.Max(x1, s.x); y1 = Mathf.Max(y1, s.y);
+            }
+        }
+        return any ? Rect.MinMaxRect(x0, y0, x1, y1) : (Rect?)null;
     }
 
     private static bool IsUnder(Transform t, string name)

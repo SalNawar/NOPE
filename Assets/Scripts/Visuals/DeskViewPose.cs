@@ -54,6 +54,9 @@ public sealed class DeskViewTuning
     /// <summary>How much of a framed home beside the mat (left or right of it, or beyond its far edge) the reading view shows (metres, its strip along the edge nearest the mat; the desk plan's "≥ 8 x 8 cm of 2, 3, 7, 8 and 9"), unless it is framed whole. The plan's 6 cm deal tray is whole within it; the painted desk's tray is a 60 cm slot under the counter, framed by its near strip.</summary>
     public float sideReach = 0.08f;
 
+    /// <summary>How high above the desk a body home counts (metres): the painted scanner measures 0.36 m with its lid, and that height pushes the whole frame out by its perspective (the mat would lose a seventh of its width); the body (0.13 m) is what the frame keeps in.</summary>
+    public float bodyHeight = 0.13f;
+
     /// <summary>How high above the desk the papers' stack is framed (metres).</summary>
     public float paperLift = 0.03f;
 
@@ -62,11 +65,14 @@ public sealed class DeskViewTuning
     {
         DeskHomeMap.ChipReader, DeskHomeMap.Scanner, DeskHomeMap.StampRack,
         DeskHomeMap.Intercom, DeskHomeMap.BabelTuner, DeskHomeMap.RulebookPocket, DeskHomeMap.UvTorch,
-        DeskHomeMap.DealTray,
+        DeskHomeMap.DealTray, DeskHomeMap.Glasses,
     };
 
     /// <summary>The framed homes shown whole even beside the mat (the desk plan's §6: "rack and intercom 100% in frame" in the reading view).</summary>
     public string[] whole = { DeskHomeMap.StampRack, DeskHomeMap.Intercom };
+
+    /// <summary>The homes shown whole at their body's height (<see cref="bodyHeight"/>): the scanner, which the strip cut at the right screen edge ("Scanner is fading on top view from the right side"), and the glasses in their stand, which the counter's top edge cut ("glasses misplaces"; desk-view-objects).</summary>
+    public string[] body = { DeskHomeMap.Scanner, DeskHomeMap.Glasses };
 }
 
 /// <summary>
@@ -205,9 +211,10 @@ public static class DeskViewPose
             DeskRect f = home.Footprint;
             float x0 = f.CentreX - f.Width / 2f, x1 = f.CentreX + f.Width / 2f;
             float y0 = f.CentreY - f.Height / 2f, y1 = f.CentreY + f.Height / 2f;
-            if (!IsWhole(tuning, id))
+            bool body = tuning.body != null && Array.IndexOf(tuning.body, id) >= 0;
+            if (!body && !IsWhole(tuning, id))
                 (x0, x1, y0, y1) = Strip(x0, x1, y0, y1, matLeft, matRight, matNear, matFar, reach);
-            Box(points, x0, x1, y0, y1, Math.Max(0f, home.height));
+            Box(points, x0, x1, y0, y1, Math.Max(0f, body ? Math.Min(home.height, tuning.bodyHeight) : home.height));
         }
         return points;
     }

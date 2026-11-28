@@ -158,7 +158,7 @@ public class LensFitTests
         // 16:10, 41% at 5:4 (CAM.md: Needs Saleh). These pin the solve, so a change to it shows here. On the landed map (DESK-PLAN
         // ffa5ce5: the scanner 8 cm further right, its inner strip now the frame's right) the solve gives 54% at 16:9, 50% at 16:10
         // and 39% at 5:4 (CAM's landing, 2026-10-27).
-        var t = new DeskViewTuning { pitch = 80f };
+        var t = Legacy80();
         ReadingPose wide = Solve(t, 16f / 9f, Front);
         Assert.That(DeskViewPose.PaperShare(wide.Distance, t.fieldOfView), Is.InRange(0.53f, 0.57f), "papers against the old reading view at 16:9");
         Assert.That(DeskViewPose.PaperShare(Solve(t, 16f / 10f, Front).Distance, t.fieldOfView), Is.InRange(0.48f, 0.52f), "at 16:10");
@@ -175,7 +175,7 @@ public class LensFitTests
         // is framed by its 8 cm mouth: the solve backs out to 1.66 m at 16:9 (the plan's 1.47): papers 48% at 16:9, 44% at 16:10,
         // 51% at 21:9, 35% at 5:4 of the old reading view (fix/night-cam-pose, 2026-10-28; the plan's map: 54%, 50%, 55%, 39%).
         // Framed whole, the slot would have put them at 36% at every aspect. These pin the solve on the prefab's measured homes.
-        var t = new DeskViewTuning { pitch = 80f };
+        var t = Legacy80();
         List<(float x, float y, float z)> targets = PaintedTargets(t);
         ReadingPose wide = Solve(t, 16f / 9f, Front, targets);
         Assert.That(DeskViewPose.PaperShare(wide.Distance, t.fieldOfView), Is.InRange(0.46f, 0.50f), "papers against the old reading view at 16:9");
@@ -189,7 +189,7 @@ public class LensFitTests
     [Test]
     public void Reading_CentresBetweenTheMargins_UnlessTheDeskEdgeHoldsItForward()
     {
-        var t = new DeskViewTuning { pitch = 80f }; // the old solve's pitch (the desk view's own is 89, D81)
+        var t = Legacy80(); // the old solve's pitch (the desk view's own is 89, D81)
         List<(float x, float y, float z)> targets = ApprovedTargets(t);
         ReadingPose pose = Solve(t, 16f / 9f, Front);
         float top = float.MinValue, bottom = float.MaxValue;
@@ -216,5 +216,64 @@ public class LensFitTests
         Assert.IsFalse(LensFit.Reading(ApprovedTargets(t), 90f, 50f, 1.7f, 0f, 0f, 0f, -1f, out _), "straight down loses the yaw");
         Assert.IsFalse(LensFit.Reading(ApprovedTargets(t), 80f, 0f, 1.7f, 0f, 0f, 0f, -1f, out _));
         Assert.IsFalse(LensFit.Reading(ApprovedTargets(t), 80f, 50f, 0f, 0f, 0f, 0f, -1f, out _));
+    }
+
+    /// <summary>The old solve's tuning (pitch 80, the scanner and glasses not framed whole): the pins above describe it.</summary>
+    private static DeskViewTuning Legacy80()
+    {
+        DeskViewTuning t = OldRackTuning();
+        t.pitch = 80f;
+        return t;
+    }
+
+    /// <summary>The desk view's tuning before desk-view-objects: the scanner and the glasses framed by a strip or not at all.</summary>
+    private static DeskViewTuning OldRackTuning()
+    {
+        var t = new DeskViewTuning();
+        t.body = new string[0];
+        t.homes = System.Array.FindAll(t.homes, h => h != DeskHomeMap.Glasses);
+        return t;
+    }
+
+    /// <summary>The share of the screen's width the mat's near edge takes in the rack framing at <paramref name="aspect"/>.</summary>
+    private static float RackMatShare(DeskViewTuning t, float aspect)
+    {
+        Assert.IsTrue(LensFit.Reading(PaintedTargets(t), DeskViewPose.RackPitch, t.fieldOfView, aspect, DeskViewPose.TopMargin(t, aspect), t.bottomMargin, t.sideMargin, Front, out ReadingPose pose));
+        DeskRect mat = DeskHomeMap.Mat;
+        Assert.IsTrue(LensFit.Project(pose, DeskViewPose.RackPitch, t.fieldOfView, aspect, (mat.CentreX - mat.Width / 2f, mat.CentreY, 0f), out (float x, float y) l));
+        Assert.IsTrue(LensFit.Project(pose, DeskViewPose.RackPitch, t.fieldOfView, aspect, (mat.CentreX + mat.Width / 2f, mat.CentreY, 0f), out (float x, float y) r));
+        return (r.x - l.x) / 2f;
+    }
+
+    [Test]
+    public void RackFraming_ShowsTheScannerAndTheGlassesWhole_AndTheMatKeepsNinetyPercentOfItsWidth()
+    {
+        // Saleh 2026-11-07 "Scanner is fading on top view from the right side", 2026-10-28 "glasses misplaces": the rack framing cut the scanner at the
+        // right screen edge and the glasses at the top (each framed by a strip or not at all). Both stand whole now; D81: the mat keeps 90 percent of its width.
+        var t = new DeskViewTuning();
+        DeskHome[] map = PaintedDeskFixture.Map();
+        foreach (float aspect in Aspects)
+        {
+            Assert.IsTrue(LensFit.Reading(PaintedTargets(t), DeskViewPose.RackPitch, t.fieldOfView, aspect, DeskViewPose.TopMargin(t, aspect), t.bottomMargin, t.sideMargin, Front, out ReadingPose pose));
+            float top = DeskViewPose.TopMargin(t, aspect);
+            foreach (string id in new[] { DeskHomeMap.Scanner, DeskHomeMap.Glasses })
+            {
+                DeskHome home = DeskHomeMap.Find(map, id);
+                Assert.IsNotNull(home, id + " home on the painted map");
+                DeskRect f = home.Footprint;
+                foreach (float x in new[] { f.CentreX - f.Width / 2f, f.CentreX + f.Width / 2f })
+                    foreach (float y in new[] { f.CentreY - f.Height / 2f, f.CentreY + f.Height / 2f })
+                        foreach (float z in new[] { 0f, System.Math.Min(home.height, t.bodyHeight) })
+                        {
+                            Assert.IsTrue(LensFit.Project(pose, DeskViewPose.RackPitch, t.fieldOfView, aspect, (x, y, z), out (float x, float y) n));
+                            Assert.LessOrEqual(System.Math.Abs(n.x), 1f - t.sideMargin + 1e-3f, $"{id} whole across at {aspect}");
+                            Assert.LessOrEqual(n.y, 1f - top + 1e-3f, $"{id} under the top band at {aspect}");
+                            Assert.GreaterOrEqual(n.y, -(1f - t.bottomMargin) - 1e-3f, $"{id} over the bottom margin at {aspect}");
+                        }
+            }
+            // 21:9 (the counter's top edge, framed whole for the glasses, binds there) keeps 85 percent: a decision for Saleh (REPORT.md of desk-view-objects).
+            if (aspect < 2f)
+                Assert.GreaterOrEqual(RackMatShare(t, aspect), 0.9f * RackMatShare(OldRackTuning(), aspect), $"the mat keeps 90 percent of its width at {aspect}");
+        }
     }
 }
