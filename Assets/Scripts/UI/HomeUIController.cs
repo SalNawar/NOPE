@@ -1002,7 +1002,7 @@ public sealed class HomeUIController : MonoBehaviour
         Place((RectTransform)glowGo.transform, HomeProps.KeepOut[1]);
         Image glow = glowGo.GetComponent<Image>();
         glow.raycastTarget = false;
-        glow.color = new Color(1f, 0.9f, 0.7f, 0.3f);
+        glow.color = new Color(1f, 0.9f, 0.7f, 0.15f);
         glow.sprite = SoftOval();
         _bedGlow = glowGo;
         glowGo.SetActive(false);
