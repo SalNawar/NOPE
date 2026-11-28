@@ -42,6 +42,26 @@ public static class DeskZones
         return (x, far - inset - row * rowDepth);
     }
 
+    /// <summary>
+    /// The first spot, from <paramref name="first"/> on (at most <paramref name="tries"/> spots), where a paper
+    /// <paramref name="w"/> by <paramref name="h"/> lies clear, by <paramref name="gap"/>, of every rectangle in
+    /// <paramref name="taken"/> (centre x, centre y, width, height); <paramref name="first"/> when none is clear
+    /// (documents-15: papers the game hands over do not lie over each other while a free spot exists).
+    /// </summary>
+    public static int FirstClear(Func<int, (float x, float y)> spot, int first, int tries, System.Collections.Generic.IReadOnlyList<(float x, float y, float w, float h)> taken, float w, float h, float gap)
+    {
+        for (int k = first; k < first + Math.Max(1, tries); k++)
+        {
+            (float x, float y) = spot(k);
+            bool clear = true;
+            for (int i = 0; i < taken.Count && clear; i++)
+                clear = Math.Abs(x - taken[i].x) >= (w + taken[i].w) / 2f + gap || Math.Abs(y - taken[i].y) >= (h + taken[i].h) / 2f + gap;
+            if (clear)
+                return k;
+        }
+        return first;
+    }
+
     /// <summary>Smoothstep over [0, 1] (clamped): the stamp bar's slide and a document's change of size.</summary>
     public static float Ease(float t)
     {

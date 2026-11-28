@@ -309,6 +309,18 @@
    "n": 12
   },
   {
+   "op": "cheat",
+   "name": "ForceAppearance",
+   "text": "premade:ines"
+  },
+  {
+   "op": "flowSettled"
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
    "op": "startShift"
   },
   {
@@ -320,7 +332,7 @@
   },
   {
    "op": "wait",
-   "f": 5
+   "f": 6
   },
   {
    "op": "still",
@@ -331,8 +343,116 @@
    "name": "d12_deal"
   },
   {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "cheat",
+   "name": "RestartShift"
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "jumpDay",
+   "n": 15
+  },
+  {
+   "op": "waitOffice",
+   "n": 15
+  },
+  {
+   "op": "flowSettled"
+  },
+  {
+   "op": "waitOffice",
+   "n": 15
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 6
+  },
+  {
+   "op": "still",
+   "name": "d15_deal"
+  },
+  {
+   "op": "paperPairs",
+   "name": "d15_deal"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "cheat",
+   "name": "RestartShift"
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "jumpDay",
+   "n": 20
+  },
+  {
+   "op": "waitOffice",
+   "n": 20
+  },
+  {
+   "op": "flowSettled"
+  },
+  {
+   "op": "waitOffice",
+   "n": 20
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 6
+  },
+  {
+   "op": "still",
+   "name": "d20_deal"
+  },
+  {
+   "op": "paperPairs",
+   "name": "d20_deal"
+  },
+  {
    "op": "drag",
-   "name": "d12_counter_to_scanner",
+   "name": "d20_counter_to_scanner",
    "path": "Plain",
    "target": "PaperTemplate(Clone)",
    "target2": "Scanner"
@@ -343,7 +463,7 @@
   },
   {
    "op": "paperPairs",
-   "name": "d12_scan_in"
+   "name": "d20_scan_in"
   },
   {
    "op": "wait",
@@ -351,30 +471,46 @@
   },
   {
    "op": "still",
-   "name": "d12_scan_done"
+   "name": "d20_scan_done"
   },
   {
    "op": "paperPairs",
-   "name": "d12_scan_out"
+   "name": "d20_scan_out"
   },
   {
-   "op": "drag",
-   "name": "d12_card_to_reader",
-   "path": "Plain",
-   "target": "chip:card",
-   "target2": "ChipReader"
+   "op": "res",
+   "w": 1280,
+   "h": 1024
   },
   {
    "op": "wait",
-   "f": 10
+   "f": 1
   },
   {
-   "op": "still",
-   "name": "d12_reader_done"
+   "op": "cheat",
+   "name": "RestartShift"
+  },
+  {
+   "op": "waitOffice",
+   "n": 20
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 6
   },
   {
    "op": "paperPairs",
-   "name": "d12_reader_out"
+   "name": "d20_deal_1280"
   },
   {
    "op": "probe",

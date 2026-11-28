@@ -77,12 +77,12 @@ public static class DocsOverlapOps
         if (target.PaperFaceUpper != null)
             hullVerts.AddRange(Verts(target.PaperFaceUpper.transform, target.PaperFaceUpper));
         Rect hull = Enclose(hullVerts, eye);
-        // the paper's solids: every mesh under the sheet but the printed text and the shadow (each listed in docsrim.tsv)
+        // the paper's two solids: the data page (Paper) and the cover's front half (Front); the printed layers under them (Fills, Lines) show nothing past a shut cover
         var solid = new List<Vector3>();
         foreach (MeshFilter mf in target.Sheet.GetComponentsInChildren<MeshFilter>(false))
         {
             Renderer rd = mf.GetComponent<Renderer>();
-            bool skip = mf.sharedMesh == null || rd == null || !rd.enabled || mf.GetComponent<TMPro.TMP_Text>() != null || mf.name.Contains("hadow");
+            bool skip = mf.sharedMesh == null || rd == null || !rd.enabled || (mf.name != "Paper" && mf.name != "Front");
             File.AppendAllText(Path.Combine(runner.OutDir, "docsrim_parts.tsv"), string.Join(Tab, name, Screen.width + "x" + Screen.height, mf.name, skip ? "skip" : "solid", skip ? "-" : Enclose(Verts(mf.transform, rd), eye).ToString()) + System.Environment.NewLine);
             if (!skip)
                 solid.AddRange(Verts(mf.transform, rd));

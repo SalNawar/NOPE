@@ -57,6 +57,17 @@ public class DeskZonesTests
     }
 
     [Test]
+    public void FirstClear_SkipsASpotATakenPaperCovers_AndKeepsTheFirstWhenNoneIsClear()
+    {
+        (float, float) Spot(int k) => (k * 0.17f, 0f);
+        var taken = new System.Collections.Generic.List<(float x, float y, float w, float h)> { (0f, 0f, 0.19f, 0.25f) };
+        Assert.AreEqual(2, DeskZones.FirstClear(Spot, 1, 4, taken, 0.19f, 0.25f, 0.005f), "a wide sheet beside a wide sheet (0.17 apart, 0.19 wide) skips to the next spot");
+        Assert.AreEqual(1, DeskZones.FirstClear(Spot, 1, 4, new System.Collections.Generic.List<(float x, float y, float w, float h)> { (0f, 0f, 0.14f, 0.2f) }, 0.15f, 0.2f, 0.005f), "narrower papers fit the next spot");
+        Assert.AreEqual(1, DeskZones.FirstClear(Spot, 1, 1, taken, 0.19f, 0.25f, 0.005f), "no spot tried is clear: the first");
+        Assert.AreEqual(0, DeskZones.FirstClear(Spot, 0, 4, new System.Collections.Generic.List<(float x, float y, float w, float h)>(), 0.19f, 0.25f, 0.005f), "nothing taken: the first");
+    }
+
+    [Test]
     public void Ease_IsSmoothstep_Clamped()
     {
         Assert.AreEqual(0f, DeskZones.Ease(-1f));
