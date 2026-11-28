@@ -217,4 +217,26 @@ public class WindowStackTests
         Assert.AreEqual("b", stack.Focused);
         Assert.AreEqual(2, changes[0]);
     }
+
+    [Test]
+    public void CloseAll_ClosesShownAndMinimisedWindows_WithOneChange()
+    {
+        var (stack, changes) = Watch("a", "b", "c");
+        stack.Minimise("b");
+        changes[0] = 0;
+        stack.CloseAll();
+        AssertTaskbar(stack);
+        AssertZ(stack);
+        Assert.IsNull(stack.Focused);
+        Assert.IsFalse(stack.IsOpen("b"));
+        Assert.AreEqual(1, changes[0]);
+    }
+
+    [Test]
+    public void CloseAll_OnAnEmptyStack_ChangesNothing()
+    {
+        var (stack, changes) = Watch();
+        stack.CloseAll();
+        Assert.AreEqual(0, changes[0]);
+    }
 }

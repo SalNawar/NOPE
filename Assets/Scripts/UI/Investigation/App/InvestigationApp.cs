@@ -158,6 +158,9 @@ public sealed partial class InvestigationApp : MonoBehaviour
     public void BeginCase(string travellerName)
     {
         Init();
+        // Every new case starts on the PC's default screen (Saleh 2026-07-03, pc-08): no window of the old case stays open.
+        if (_manager != null)
+            _manager.CloseAll();
         ResetSearchCase();
         CancelDrag();
         _traveller = travellerName ?? string.Empty;
@@ -170,7 +173,8 @@ public sealed partial class InvestigationApp : MonoBehaviour
             pane.DropCaseHistory();
         }
         SetInspect(false);
-        _sides.RemoveWhere(t => TabOrder.IsCaseSource(t.Tab));
+        _sides.RemoveWhere(_ => true); // the Rules, Records and the like leave too: both sides empty
+        _sides.Select(LensSide.Left);
         ApplySides();
         if (icons != null)
             icons.SetBadge(DesktopAppIds.Investigation, 0);

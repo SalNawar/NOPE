@@ -83,6 +83,19 @@ public sealed class WindowStack
         Changed?.Invoke();
     }
 
+    /// <summary>Closes every window, minimised ones too (a new case; pc-08). One change event.</summary>
+    public void CloseAll()
+    {
+        if (_taskbar.Count == 0)
+            return;
+
+        _taskbar.Clear();
+        _minimised.Clear();
+        _z.Clear();
+        Focused = null;
+        Changed?.Invoke();
+    }
+
     /// <summary>A taskbar button's click: minimises the focused window, else restores, raises and focuses it.</summary>
     public void TaskbarClick(string id)
     {
