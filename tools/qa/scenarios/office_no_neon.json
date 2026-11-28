@@ -1,0 +1,289 @@
+{
+ "name": "office_no_neon",
+ "owner": "office-no-neon",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "office-no-neon (audit pc-19, Saleh 2026-11-11 and 2026-11-12: 'Nothing in the office should have neon colors'). Day 12 with every item. Stills and a neonScan (tsv of every neon object with its screen size) of the office, the desk view (reading and mat) and the PC at day (hour 12) and night (hour 23), then the switchboard at night and day. 1920x1080. tools/qa/neon_pixels.py measures the pixels: 0 regions over 200 px in the office."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "hour",
+   "f": 12
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "day_office"
+  },
+  {
+   "op": "neonScan",
+   "name": "day_office",
+   "text": "expect=0"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "day_reading"
+  },
+  {
+   "op": "neonScan",
+   "name": "day_reading",
+   "text": "expect=0"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "deskViewClick",
+   "text": "mat",
+   "name": "day_mat"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "day_mat"
+  },
+  {
+   "op": "neonScan",
+   "name": "day_mat",
+   "text": "expect=0"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "day_pc"
+  },
+  {
+   "op": "neonScan",
+   "name": "day_pc",
+   "text": "expect=0"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "hour",
+   "f": 23
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "night_office"
+  },
+  {
+   "op": "neonScan",
+   "name": "night_office",
+   "text": "expect=0"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "night_reading"
+  },
+  {
+   "op": "neonScan",
+   "name": "night_reading",
+   "text": "expect=0"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "deskViewClick",
+   "text": "mat",
+   "name": "night_mat"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "night_mat"
+  },
+  {
+   "op": "neonScan",
+   "name": "night_mat",
+   "text": "expect=0"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "night_pc"
+  },
+  {
+   "op": "neonScan",
+   "name": "night_pc",
+   "text": "expect=0"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "boardOpen"
+  },
+  {
+   "op": "wait",
+   "n": 20
+  },
+  {
+   "op": "still",
+   "name": "night_board"
+  },
+  {
+   "op": "neonScan",
+   "name": "night_board",
+   "text": "expect=0"
+  },
+  {
+   "op": "hour",
+   "f": 12
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "day_board"
+  },
+  {
+   "op": "neonScan",
+   "name": "day_board",
+   "text": "expect=0"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  }
+ ]
+}
