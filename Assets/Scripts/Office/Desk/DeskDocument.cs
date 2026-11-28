@@ -977,6 +977,17 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>True while a paper is lifted to read: the office's edge tabs hide, so the top tab never covers its print (CityView.ShowControls).</summary>
     public static bool ReadLifted => ReadTurns.Lifted != -1; // instance ids of runtime objects are negative: only -1 is none (ReadTurn)
 
+    /// <summary>The screen box (pixels, y up) the lifted paper fills when it has settled, and the paper it was last set for (ReadPose).</summary>
+    private static Rect _readBox;
+    private static int _readBoxOwner;
+
+    /// <summary>The screen box (pixels, y up) of the paper lifted to read now, for the guide's plate to keep clear of it; false while none is lifted.</summary>
+    public static bool TryReadBox(out Rect box)
+    {
+        box = _readBox;
+        return ReadLifted && ReadTurns.Lifted == _readBoxOwner;
+    }
+
     /// <summary>How far in front of the apron plane the desk's front face lies (m), and the share of the depth to it a lifted paper keeps (never touching it).</summary>
     private const float DeskFrontMargin = 0.05f, DeskFrontShare = 0.95f;
 
@@ -1040,6 +1051,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         float bottom = knobs.bottomMargin * Screen.height;
         magnify = ReadClose.Magnify(valueShare * h, labelShare * h, knobs.valueCapPx, knobs.labelCapPx, w, h, Screen.width - 2f * margin, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
         (float x, float y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f + margin, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
+        _readBox = Rect.MinMaxRect(x - w * magnify / 2f, y - h * magnify / 2f, x + w * magnify / 2f, y + h * magnify / 2f);
+        _readBoxOwner = GetInstanceID();
         ratio = OnTopRatio(eye);
         // the sheet faces the eye: it must lie nearer than the desk front's top edge, or at 5:4 the front's face and its edge line cover the sheet's foot
         float lip = Vector3.Dot(new Vector3(eye.transform.position.x, BoothUnderlay.ApronTop, BoothUnderlay.ApronZ - DeskFrontMargin) - eye.transform.position, eye.transform.forward);

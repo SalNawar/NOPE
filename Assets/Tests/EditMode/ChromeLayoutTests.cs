@@ -93,4 +93,24 @@ public class ChromeLayoutTests
         Assert.IsTrue(plate.Inside(ChromeLayout.ReferenceWidth, canvasHeight), $"the plate {plate} on the canvas");
         Assert.IsFalse(plate.Overlaps(ChromeLayout.VerdictStrip(ChromeLayout.ReferenceWidth, 820f, 72f, 16f)), "the plate clears the verdict ribbon");
     }
+
+    [TestCase(1920f, 666f, 1236f)] // the passport at 1920x1080: the plate shrinks and moves to its right
+    [TestCase(1920f, 642f, 1390f)] // the TC-520: the left side is roomier
+    [TestCase(1920f, 341f, 1422f)] // a ticket: 0.66 of the plate on the right
+    [TestCase(1920f, 100f, 400f)] // a paper clear of the plate's place: the plate stays
+    public void TheGuidePlate_ClearsALiftedPaper(float canvasWidth, float paperLeft, float paperRight)
+    {
+        (float left, float scale) = ChromeLayout.PlateBesideLifted(canvasWidth, paperLeft, paperRight);
+        Assert.GreaterOrEqual(scale, ChromeLayout.LiftedPlateLeast);
+        float right = left + ChromeLayout.GuidePlateWidth * scale;
+        Assert.IsTrue(right <= paperLeft || left >= paperRight, $"the plate {left:0}-{right:0} over the paper {paperLeft:0}-{paperRight:0}");
+        Assert.LessOrEqual(right, canvasWidth - ChromeLayout.QuietMargin + 0.01f);
+    }
+
+    [Test]
+    public void TheGuidePlate_HidesBesideAPaperThatLeavesNoRoom()
+    {
+        (_, float scale) = ChromeLayout.PlateBesideLifted(1920f, 250f, 1650f);
+        Assert.AreEqual(0f, scale);
+    }
 }

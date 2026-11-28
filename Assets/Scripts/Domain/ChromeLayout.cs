@@ -105,6 +105,24 @@ public static class ChromeLayout
         return top + GuidePlateTall * QuietPlateScale <= canvasHeight - QuietMargin ? top : QuietMargin;
     }
 
+    /// <summary>The least scale the guide's plate keeps beside a lifted paper; under it the plate hides (the arrow stays).</summary>
+    public const float LiftedPlateLeast = 0.6f;
+
+    /// <summary>
+    /// The guide's plate beside a paper lifted to read, which spans <paramref name="paperLeft"/> to <paramref name="paperRight"/> on a canvas
+    /// <paramref name="canvasWidth"/> wide: the plate stays at its quiet place when it clears the paper, else it moves to the paper's roomier side and shrinks
+    /// to fit it (never under <see cref="LiftedPlateLeast"/>: scale 0 then, the plate hides). Returns its left edge and scale.
+    /// </summary>
+    public static (float left, float scale) PlateBesideLifted(float canvasWidth, float paperLeft, float paperRight)
+    {
+        float freeLeft = paperLeft - ClearGap - QuietMargin, freeRight = canvasWidth - paperRight - ClearGap - QuietMargin;
+        if (freeLeft >= GuidePlateWidth * QuietPlateScale)
+            return (QuietMargin, QuietPlateScale);
+        bool right = freeRight > freeLeft;
+        float scale = Math.Min(QuietPlateScale, (right ? freeRight : freeLeft) / GuidePlateWidth);
+        return scale < LiftedPlateLeast ? (QuietMargin, 0f) : (right ? paperRight + ClearGap : QuietMargin, scale);
+    }
+
     /// <summary>A tab on the left edge: its centre at <paramref name="share"/> of the height from the bottom, <paramref name="inset"/> from the edge.</summary>
     private static Box LeftEdge(float share, float inset, float width, float tall, float canvasHeight)
     {

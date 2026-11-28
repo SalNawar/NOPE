@@ -462,9 +462,9 @@ public sealed class GuideDirector : MonoBehaviour
             ShowRim(null);
             return;
         }
-        if (OfficeUIController.CitationShowing || DeskDocument.ReadLifted)
+        if (OfficeUIController.CitationShowing)
         {
-            // The plate waits until the citation slip is acknowledged or the lifted paper settles (it then shows again below).
+            // The plate waits until the citation slip is acknowledged (it then shows again below).
             ShowRim(null);
             prompt.Hide();
             return;
@@ -479,7 +479,10 @@ public sealed class GuideDirector : MonoBehaviour
                 prompt.Hide();
             return;
         }
-        if (!prompt.IsShown)
+        // A paper lifted to read keeps the plate off its print (it moves beside it, or hides); the arrow and the rim stay on it.
+        bool lifted = DeskDocument.TryReadBox(out Rect paper);
+        prompt.KeepClearOfPaper(lifted, paper);
+        if (!prompt.IsShown && !prompt.Dodged)
             prompt.Show(prompt.Header, prompt.Line, _showing == Showing.Step, _showing != Showing.Reminder);
         if (sign != null && sign.TryGetComponent(out Collider signBox))
             prompt.KeepClear(_camera, signBox); // the plate never lies over the AVAILABLE sign's press point
