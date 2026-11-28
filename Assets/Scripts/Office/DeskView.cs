@@ -382,12 +382,12 @@ public sealed class DeskView : MonoBehaviour
         ShowBack();
     }
 
-    /// <summary>The Back control's opacity: in only over the last third of the move into the view (DeskViewPose.ControlAlpha), none while something is held; it takes clicks once it shows.</summary>
+    /// <summary>The Back control's opacity: in only over the last third of the move into the view (DeskViewPose.ControlAlpha), none while something is held or a paper is lifted to read (D76); it takes clicks once it shows.</summary>
     private void ShowBack()
     {
         if (_backGroup == null || !backButton.gameObject.activeSelf)
             return;
-        float alpha = IsOn && !HoldRegistry.Desk.IsHolding ? DeskViewPose.ControlAlpha(MoveClock(), _moveSeconds) : 0f;
+        float alpha = IsOn && !HoldRegistry.Desk.IsHolding && !DeskDocument.ReadLifted ? DeskViewPose.ControlAlpha(MoveClock(), _moveSeconds) : 0f;
         if (_backGroup.alpha != alpha)
         {
             _backGroup.alpha = alpha;

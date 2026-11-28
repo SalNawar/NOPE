@@ -462,9 +462,9 @@ public sealed class GuideDirector : MonoBehaviour
             ShowRim(null);
             return;
         }
-        if (OfficeUIController.CitationShowing)
+        if (OfficeUIController.CitationShowing || DeskDocument.ReadLifted)
         {
-            // The plate waits until the citation slip is acknowledged (it then shows again below).
+            // The plate waits until the citation slip is acknowledged or the lifted paper settles (it then shows again below).
             ShowRim(null);
             prompt.Hide();
             return;

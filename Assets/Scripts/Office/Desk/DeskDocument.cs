@@ -1034,11 +1034,12 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         float h = worldH * perMetre, w = sheet.TransformVector(Size.x, 0f, 0f).magnitude * perMetre;
         (float valueShare, float labelShare) = LeastCapShares(worldH);
         PaperRealSizes knobs = _config.readClose;
-        // D74: the open passport lies whole on the screen (a margin above it, no crop, the band still clear)
-        bool whole = _frame == FormFrame.Booklet && knobs.passportMarginPx > 0f;
+        // D74 for every paper kind (lift-whole-2): the lifted paper lies whole on the screen (a margin round it, no crop, the band still clear)
+        bool whole = knobs.passportMarginPx > 0f;
+        float margin = whole ? knobs.passportMarginPx : 0f;
         float bottom = knobs.bottomMargin * Screen.height;
-        magnify = ReadClose.Magnify(valueShare * h, labelShare * h, knobs.valueCapPx, knobs.labelCapPx, w, h, Screen.width, Screen.height - (whole ? knobs.passportMarginPx : 0f), bottom, whole ? 0f : knobs.topCrop);
-        (float x, float y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f, h * magnify / 2f, Screen.width, Screen.height, bottom);
+        magnify = ReadClose.Magnify(valueShare * h, labelShare * h, knobs.valueCapPx, knobs.labelCapPx, w, h, Screen.width - 2f * margin, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
+        (float x, float y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f + margin, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
         ratio = OnTopRatio(eye);
         // the sheet faces the eye: it must lie nearer than the desk front's top edge, or at 5:4 the front's face and its edge line cover the sheet's foot
         float lip = Vector3.Dot(new Vector3(eye.transform.position.x, BoothUnderlay.ApronTop, BoothUnderlay.ApronZ - DeskFrontMargin) - eye.transform.position, eye.transform.forward);
