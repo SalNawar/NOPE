@@ -44,6 +44,7 @@ public static partial class DocLookOps
         QaRunner.RegisterOp("readPick", ReadPickOp);
         QaRunner.RegisterOp("readSpread", ReadSpreadOp);
         RegisterDeskView();
+        RegisterMachines();
     }
 
     /// <summary>

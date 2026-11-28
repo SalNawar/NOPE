@@ -1,0 +1,194 @@
+{
+ "name": "machines_desk_view",
+ "owner": "MACHINES-DESK-VIEW",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "machines-desk-view (Saleh 2026-10-28, said twice: 'flashlight and other machiences should only be usable on overhead camera'; D81 desk view). Day 12 with every machine, a traveller at the desk. In the office view a real press on the UV torch, the scanner, the chip reader, the BABEL rack and a dater acts on nothing (no hold, no carry, no scan, no live click box) and takes the view to the desk view (rack framing). In the desk view the same presses leave the view, the torch and a dater act, the others hold a live click box. 1920x1080."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "still",
+   "name": "m0_office"
+  },
+  {
+   "op": "machinePress",
+   "text": "torch",
+   "n": 0
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "machinePress",
+   "text": "scanner",
+   "n": 0
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "machinePress",
+   "text": "reader",
+   "n": 0
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "machinePress",
+   "text": "babel",
+   "n": 0
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "machinePress",
+   "text": "dater",
+   "n": 0
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "torch",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "scanner",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "reader",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "babel",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "dater",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}
