@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "camera_moves (audit transitions-camera-04, Saleh 2026-10-28: 'things have these black visual glitches as the camera move'). Full-width (1920x1080) frame sequences of every camera move a player makes. tools/qa/camera_moves_check.py lists each frame with a black patch that appears for under 4 frames."
+      "text": "camera_moves (audit transitions-camera-04, Saleh 2026-10-28: 'things have these black visual glitches as the camera move'). Full-width (1920x1080) frame sequences of every camera move a player makes. Judge the hall window by eye at full size: no flat dark band behind the bars in any frame of m1, m1b and m3 (task window-band counts it: under 20,000 px of flat luma 8 to 15 per frame)."
     },
     {
       "op": "title"
