@@ -67,6 +67,7 @@ public sealed class QaRunner : MonoBehaviour
     private int _errors, _warnings;
     private StreamWriter _warningLog;
     private StreamWriter _drags;
+    private StreamWriter _cues;
     private int? _oldSeed;
     private bool _hourForced;
     private string _started;
@@ -186,6 +187,10 @@ public sealed class QaRunner : MonoBehaviour
 
     private void Update() => Input?.Poll();
 
+    /// <summary>Writes a voice event of the one-shots to cues.tsv (the sound mix's cue log: start, end, fade of a voice that makes room, gap refusal, drop; python tools/qa/cuelog.py lists the CUT and PILE lines).</summary>
+    private void OnVoice(string kind, string cue, float seconds, int voice, float played) =>
+        _cues?.WriteLine(string.Join("	", Time.unscaledTime.ToString("0.000", CultureInfo.InvariantCulture), kind, cue, seconds.ToString("0.000", CultureInfo.InvariantCulture), voice, played.ToString("0.000", CultureInfo.InvariantCulture)));
+
     private IEnumerator Run()
     {
         Directory.CreateDirectory(OutDir);
@@ -194,6 +199,9 @@ public sealed class QaRunner : MonoBehaviour
         _warningLog = new StreamWriter(Path.Combine(OutDir, "warnings.txt"));
         _drags = new StreamWriter(Path.Combine(OutDir, "drags.tsv"));
         _drags.WriteLine("name\tpath\tpressX\tpressY\tendX\tendY\tpressFrame\treleaseFrame\tscreenW\tscreenH");
+        _cues = new StreamWriter(Path.Combine(OutDir, "cues.tsv"));
+        _cues.WriteLine("unscaled	kind	cue	clipSeconds	voice	playedSeconds");
+        Sounds.Voiced += OnVoice;
         Application.logMessageReceived += OnLog;
         Application.runInBackground = true;
         Input = new QaInput();
@@ -1015,6 +1023,9 @@ public sealed class QaRunner : MonoBehaviour
         Application.logMessageReceived -= OnLog;
         _warningLog?.Dispose();
         _drags?.Dispose();
+        Sounds.Voiced -= OnVoice;
+        _cues?.Dispose();
+        _cues = null;
         if (_oldSeed.HasValue && RunManager.HasInstance && RunManager.Instance.Config != null)
             RunManager.Instance.Config.fixedRunSeed = _oldSeed.Value;
         if (_hourForced)

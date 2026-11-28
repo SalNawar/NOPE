@@ -97,7 +97,7 @@ public sealed class OfficeReadouts : MonoBehaviour
         if (_hasLast && world.money > _lastMoney &&
             creditsDing != null && creditsDing.clip != null)
         {
-            creditsDing.Play();
+            creditsDing.PlayOneShot(creditsDing.clip); // Play() would restart the ding and cut its tail
             QaSignals.Sound(creditsDing.clip); // the QA rig's press-to-sound check (GATE-13): the ding is outside the sound bank
         }
 
