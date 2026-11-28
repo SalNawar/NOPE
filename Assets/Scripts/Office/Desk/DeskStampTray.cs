@@ -451,6 +451,7 @@ public sealed class DeskStampTray : MonoBehaviour
         rack.localScale = Vector3.one * config.stampDrawerScale;
         rack.position -= Vector3.up * Underside();
         _laidAt = rack.position;
+        _laidRight = rack.right;
         _laid = true;
         rack.gameObject.SetActive(true);
         LayShadow();
@@ -1493,11 +1494,11 @@ public sealed class DeskStampTray : MonoBehaviour
         handle.Returning = true;
     }
 
-    /// <summary>The drawer's slide: 0 closed (sunk under the desk's top), 1 out.</summary>
+    /// <summary>The drawer's slide: 0 closed (aside, unseen), 1 out.</summary>
     private Spring _slide = Spring.At(0f);
 
     /// <summary>Where the rack was laid (its place when out), and whether it was laid.</summary>
-    private Vector3 _laidAt;
+    private Vector3 _laidAt, _laidRight;
     private bool _laid, _wasOpen, _out, _hidden;
 
     /// <summary>The rack's renderers (gathered when the drawer opens or closes; the painted look is worn after Lay).</summary>
@@ -1506,7 +1507,7 @@ public sealed class DeskStampTray : MonoBehaviour
     /// <summary>
     /// The stamp drawer (Saleh: "the stamp drawer is always visible??", "a heavy
     /// brass drawer ... as the drawer opens when you summon the stamps"): it
-    /// rests closed, sunk under the desk's top and unseen, until the desk view
+    /// rests closed, aside to the right of its place and unseen, until the desk view
     /// is on with a case open (<paramref name="open"/>; <paramref name="away"/>:
     /// a dater is out, so it stays out). It slides up on a heavy spring and one
     /// drawer_open cue plays as it starts; the daters take input once it is out.
@@ -1516,11 +1517,12 @@ public sealed class DeskStampTray : MonoBehaviour
         if (!_laid || config == null)
             return;
         bool want = open || away;
-        if (want != _wasOpen)
+        if (want != _wasOpen || _rackRenderers.Length == 0)
         {
+            bool opening = want && !_wasOpen;
             _wasOpen = want;
             _rackRenderers = rack.GetComponentsInChildren<Renderer>(true);
-            if (want)
+            if (opening)
                 Sounds.Play(SoundCues.DrawerOpen);
         }
         _slide.Target = want ? 1f : 0f;
@@ -1529,7 +1531,7 @@ public sealed class DeskStampTray : MonoBehaviour
         else
             _slide.Step(dt, config.stampDrawerSlide);
         float out01 = Mathf.Clamp01(_slide.Value);
-        rack.position = _laidAt - Vector3.up * (config.stampDrawerSink * (1f - out01));
+        rack.position = _laidAt + _laidRight * (config.stampDrawerReach * (1f - out01));
         bool hide = !want && out01 < 0.002f;
         if (hide != _hidden)
         {

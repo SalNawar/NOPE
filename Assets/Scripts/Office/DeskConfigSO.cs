@@ -311,8 +311,8 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>The stamp rack's size against the model's (the brass drawer standing open as a fixed rack, its mechanism and its daters; the desk layout spec §2; where it stands is DeskLayoutSettings.stampRack).</summary>
     [Range(0.3f, 1f)] public float stampDrawerScale = 0.58f;
 
-    /// <summary>How far the stamp drawer rests below the desk's top while it is closed (metres): it slides up out of the desk when the desk view is on and down again when it ends (sound-02, desk-interaction-23).</summary>
-    [Range(0.02f, 0.5f)] public float stampDrawerSink = 0.14f;
+    /// <summary>How far the stamp drawer rests to the right of its place while it is closed (metres, along the desk's right): it slides in from there when the desk view is on and back out of sight when it ends (sound-02, desk-interaction-23).</summary>
+    [Range(0.05f, 1f)] public float stampDrawerReach = 0.4f;
 
     /// <summary>The stamp drawer's slide (a heavy drawer: it does not overshoot; about half a second to come out).</summary>
     public SpringTuning stampDrawerSlide = SpringTuning.WithRatio(120f, 1.05f, 2f);
