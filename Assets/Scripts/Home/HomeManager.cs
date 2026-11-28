@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Drives the Home phase (Phase 4; the Home pet spec): on scene load, the
 /// night's break-in and the fixed bill (DayCycle.OpenHome), then walks the
-/// player through Bills -> the pet's corner -> House -> Slot Machine -> Sleep.
+/// player through Bills -> the pet's corner -> House -> Sleep (the Night Slots machine opens from the sleep prompt, a choice).
 /// The bills step offers the night's optional bills (food, heating,
 /// electricity, TV, medicine; each paid or skipped, electricity powering the
 /// heating and the TV) with the pet's needs in words; the corner shows the pet
@@ -253,7 +253,7 @@ public sealed class HomeManager : MonoBehaviour
         string body = NeedsText(tonight, "\n") + (_care.Electricity ? string.Empty : "\n" + UiText.Get("home.pet.dark"));
         homeUI.ShowPet(UiText.Format("home.pet.title", Pet.name), body, Pet.kind, Pet.coat, PetRules.Look(tonight), _care.Electricity, reaction,
                        UiText.Format("home.pet.pat", Pet.name), HandlePat, toys, UiText.Get("home.pet.noToys"),
-                       UiText.Get(ShopNext ? "home.next.house" : "home.next.slots"), ShowShop, played, _care.Food);
+                       ShopNext ? UiText.Get("home.next.house") : "Turn In", ShowShop, played, _care.Food);
     }
 
     /// <summary>A pat: the kind's next reaction line (PetContent.InTurn), no change to its needs.</summary>
@@ -303,11 +303,11 @@ public sealed class HomeManager : MonoBehaviour
         RefreshHud();
 
         if (ShopNext)
-            homeUI.ShowShop(_world, _lib, HomeEconomy.HouseUpgrades(_lib), HandleBuyUpgrade, ShowSlot);
+            homeUI.ShowShop(_world, _lib, HomeEconomy.HouseUpgrades(_lib), HandleBuyUpgrade, ShowSleep);
         else
         {
-            Debug.Log("[HomeManager] ShowShop: no shop panel or no Home upgrade stocked (the office's are in the PC's Orders app), skipping to Slot.");
-            ShowSlot();
+            Debug.Log("[HomeManager] ShowShop: no shop panel or no Home upgrade stocked (the office's are in the PC's Orders app), skipping to Sleep.");
+            ShowSleep();
         }
     }
 
@@ -331,16 +331,16 @@ public sealed class HomeManager : MonoBehaviour
 
         // Re-show to refresh rows (costs/owned state) without advancing the flow.
         if (homeUI != null && homeUI.HasShopPanel)
-            homeUI.ShowShop(_world, _lib, HomeEconomy.HouseUpgrades(_lib), HandleBuyUpgrade, ShowSlot);
+            homeUI.ShowShop(_world, _lib, HomeEconomy.HouseUpgrades(_lib), HandleBuyUpgrade, ShowSleep);
 
         Debug.Log($"[HomeManager] <<< Exiting HandleBuyUpgrade (bought '{upgrade.displayName}' for {cost}, money={_world.money}).");
     }
 
     // ---------------------------------------------------------------
-    // Step 4: the slot machine; step 5: sleep
+    // Step 4: sleep; the slot machine is a side room of the sleep prompt
     // ---------------------------------------------------------------
 
-    /// <summary>Step 4: slot machine.</summary>
+    /// <summary>The Night Slots machine, opened by the player from the sleep prompt; Continue goes back to it.</summary>
     private void ShowSlot()
     {
         Debug.Log("[HomeManager] >>> Entering ShowSlot.");
@@ -445,7 +445,7 @@ public sealed class HomeManager : MonoBehaviour
     private void RecordStatement() =>
         ClerkAccountSource.RecordHome(_world, _household, _purchases, _lib, _config);
 
-    /// <summary>Step 5: sleep prompt.</summary>
+    /// <summary>Step 5: sleep prompt (with the plate that opens the Night Slots machine).</summary>
     private void ShowSleep()
     {
         Debug.Log("[HomeManager] >>> Entering ShowSleep.");
@@ -453,7 +453,7 @@ public sealed class HomeManager : MonoBehaviour
         RefreshHud();
 
         if (homeUI != null && homeUI.HasSleepPanel)
-            homeUI.ShowSleep(_world, RadioLine(), HandleSleep);
+            homeUI.ShowSleep(_world, RadioLine(), HandleSleep, ShowSlot);
         else
         {
             Debug.Log("[HomeManager] ShowSleep: no sleep panel, sleeping immediately.");

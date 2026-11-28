@@ -73,8 +73,8 @@ public static class FlowQaOps
     /// <summary>The parts qaSnap compares when the step names none (the world in memory is compared only when named).</summary>
     private static readonly string[] DefaultParts = { "scene", "day", "phase", "money", "stability", "ending", "hour", "save", "board", "desk", "papers", "pet", "home" };
 
-    /// <summary>Home's continue buttons in the evening's order, Sleep last (HomeUIController's fields).</summary>
-    private static readonly string[] HomeButtons = { "expensesContinueButton", "petContinueButton", "shopContinueButton", "slotContinueButton", "sleepButton" };
+    /// <summary>Home's buttons in the evening's order, Sleep last (HomeUIController's fields; the slots plate is the sleep prompt's choice, opened once and left with the machine's Continue).</summary>
+    private static readonly string[] HomeButtons = { "expensesContinueButton", "petContinueButton", "shopContinueButton", "_slotsButton", "slotContinueButton", "sleepButton" };
 
     /// <summary>This play session's snapshots, by name.</summary>
     private static readonly Dictionary<string, Dictionary<string, string>> Snaps = new Dictionary<string, Dictionary<string, string>>();
@@ -706,6 +706,7 @@ public static class FlowQaOps
     // qaHome
     // -----------------------------------------------------------------
 
+    /// <summary>qaHome (name, f; text "noSlots" leaves the Night Slots unopened and asserts the machine never showed: the slots are a choice).</summary>
     private static IEnumerator Home(QaRunner runner, QaStep step)
     {
         string name = string.IsNullOrEmpty(step.name) ? "home" : step.name;
@@ -714,12 +715,15 @@ public static class FlowQaOps
         var pressed = new List<string>();
         var blocked = new List<string>();
         bool slept = false;
+        bool skipSlots = step.text == "noSlots";
+        bool slotsShown = false;
         while (!slept && Time.realtimeSinceStartup < end && ui != null)
         {
+            slotsShown |= QaGame.Field(ui, "slotPanel") is GameObject sp && sp != null && sp.activeInHierarchy;
             Button next = null;
             string which = null;
             foreach (string field in HomeButtons)
-                if (QaGame.Field(ui, field) is Button b && b != null && b.isActiveAndEnabled && b.IsInteractable() && GroupAlpha(b.transform) > 0.95f)
+                if (!pressed.Contains(field) && !(skipSlots && field == "_slotsButton") && QaGame.Field(ui, field) is Button b && b != null && b.isActiveAndEnabled && b.IsInteractable() && GroupAlpha(b.transform) > 0.95f)
                 {
                     next = b;
                     which = field;
@@ -752,8 +756,8 @@ public static class FlowQaOps
             if (which == "expensesContinueButton")
                 runner.LedgerCompare(name); // Home has charged the night: the ledger's bills must be what it charged
         }
-        runner.Assert($"home.{name}", Owner, slept && blocked.Count == 0,
-            $"pressed {string.Join(" > ", pressed)}; slept {slept}; {blocked.Count} blocked",
+        runner.Assert($"home.{name}", Owner, slept && blocked.Count == 0 && (!skipSlots || !slotsShown),
+            $"pressed {string.Join(" > ", pressed)}; slept {slept}; {blocked.Count} blocked; slot machine shown {slotsShown} (wanted {!skipSlots})",
             "Home's evening played by the virtual mouse, each panel's button where it shows, through Sleep" + (blocked.Count > 0 ? ". Blocked: " + string.Join(" | ", blocked) : string.Empty));
     }
 }

@@ -104,7 +104,7 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>Buys the selected upgrade (interactable only while it is buyable).</summary>
     [SerializeField] private Button houseBuyButton;
 
-    /// <summary>Continues to the slot machine.</summary>
+    /// <summary>Continues to the sleep prompt.</summary>
     [SerializeField] private Button shopContinueButton;
 
     [Header("Slot Panel")]
@@ -175,6 +175,12 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>Pending callback for the sleep button.</summary>
     private Action _onSleep;
 
+    /// <summary>Opens the Night Slots machine from the sleep prompt (a copy of the Sleep plate at the foot left, made in Awake; the slots are a choice, never a step).</summary>
+    private Button _slotsButton;
+
+    /// <summary>Pending callback for the slots plate.</summary>
+    private Action _onSlots;
+
     /// <summary>True if the expenses panel and its continue button are wired, so it can be shown and left (audit R4-014: a panel without its button would strand the flow).</summary>
     public bool HasExpensesPanel => expensesPanel != null && expensesContinueButton != null;
 
@@ -221,7 +227,34 @@ public sealed class HomeUIController : MonoBehaviour
             slotContinueButton.onClick.AddListener(HandleSlotContinueClicked);
 
         if (sleepButton != null)
+        {
             sleepButton.onClick.AddListener(HandleSleepClicked);
+            MakeSlotsButton();
+        }
+    }
+
+    /// <summary>The slots plate: the Sleep plate copied to the foot left of the sleep prompt (same size and skin), so the machine is an object the player may open and never a step (audit gameplay-progression-19).</summary>
+    private void MakeSlotsButton()
+    {
+        _slotsButton = Instantiate(sleepButton, sleepButton.transform.parent);
+        _slotsButton.name = "SlotsButton";
+        var rt = (RectTransform)_slotsButton.transform;
+        var from = (RectTransform)sleepButton.transform;
+        rt.anchorMin = rt.anchorMax = rt.pivot = Vector2.zero;
+        rt.anchoredPosition = new Vector2(-from.anchoredPosition.x, from.anchoredPosition.y);
+        TMP_Text label = _slotsButton.GetComponentInChildren<TMP_Text>(true);
+        if (label != null)
+            label.text = "Night Slots";
+        _slotsButton.onClick.AddListener(HandleSlotsClicked);
+    }
+
+    /// <summary>The slots plate clicked: close the sleep prompt and open the machine.</summary>
+    private void HandleSlotsClicked()
+    {
+        if (sleepPanel != null)
+            sleepPanel.SetActive(false);
+
+        OneShot.Fire(ref _onSlots);
     }
 
     /// <summary>
@@ -543,7 +576,7 @@ public sealed class HomeUIController : MonoBehaviour
     /// dependants (brass once it is owned, dashed before), and the detail card
     /// for the selected card (price, upkeep, blurb, effects in words, Buy).
     /// Invokes onBuy(upgrade) when Buy is clicked, onContinue when the player
-    /// moves on to the slot machine (or immediately if unwired). The selection
+    /// moves on to the sleep prompt (or immediately if unwired). The selection
     /// is kept while the panel is shown again after a purchase.
     /// </summary>
     public void ShowShop(WorldState world, ContentLibrarySO lib, IReadOnlyList<UpgradeSO> upgrades, Action<UpgradeSO> onBuy, Action onContinue)
@@ -557,7 +590,7 @@ public sealed class HomeUIController : MonoBehaviour
         _onShopContinue = onContinue;
         TMP_Text continueLabel = shopContinueButton.GetComponentInChildren<TMP_Text>(true);
         if (continueLabel != null)
-            continueLabel.text = UiText.Get("home.next.slots");
+            continueLabel.text = "Turn In";
         _houseWorld = world;
         _houseLib = lib;
         _houseUpgrades = upgrades ?? Array.Empty<UpgradeSO>();
@@ -871,7 +904,7 @@ public sealed class HomeUIController : MonoBehaviour
         return sum;
     }
 
-    /// <summary>Shop continue clicked: close and move to the slot machine.</summary>
+    /// <summary>Shop continue clicked: close and move to the sleep prompt.</summary>
     private void HandleShopContinueClicked()
     {
         if (shopPanel != null)
@@ -917,7 +950,7 @@ public sealed class HomeUIController : MonoBehaviour
     /// when the lever fires and returns what to show (its line, and for a spin
     /// that happened the outcome's place and whether it won money: the reels
     /// land on SlotReels' faces). <paramref name="onContinue"/> is invoked when
-    /// the player moves on to sleep (or immediately if unwired).
+    /// the player goes back to the sleep prompt (or immediately if unwired).
     /// </summary>
     public void ShowSlot(WorldState world, GameConfigSO config, IReadOnlyList<string> outcomeIds, Func<SpinView> onSpin, Action onContinue)
     {
@@ -935,7 +968,7 @@ public sealed class HomeUIController : MonoBehaviour
                          onSpin, ShowWallet);
     }
 
-    /// <summary>Slot continue clicked: close and move to the sleep prompt.</summary>
+    /// <summary>Slot continue clicked: close and go back to the sleep prompt.</summary>
     private void HandleSlotContinueClicked()
     {
         if (slotMachine != null)
@@ -955,9 +988,10 @@ public sealed class HomeUIController : MonoBehaviour
     /// Shows the sleep prompt, with <paramref name="radioLine"/> ("On the
     /// radio: ...") when the house owns the radio. Invokes onSleep when the
     /// player clicks Sleep (or immediately if unwired): HomeManager then
-    /// advances to the next day.
+    /// advances to the next day. <paramref name="onSlots"/> opens the Night
+    /// Slots machine, which the prompt offers when it is wired.
     /// </summary>
-    public void ShowSleep(WorldState world, string radioLine, Action onSleep)
+    public void ShowSleep(WorldState world, string radioLine, Action onSleep, Action onSlots)
     {
         if (!HasSleepPanel || world == null)
         {
@@ -966,6 +1000,9 @@ public sealed class HomeUIController : MonoBehaviour
         }
 
         _onSleep = onSleep;
+        _onSlots = onSlots;
+        if (_slotsButton != null)
+            _slotsButton.gameObject.SetActive(HasSlotPanel && onSlots != null);
 
         if (sleepTitleText != null)
             sleepTitleText.text = $"Day {world.day}: Turn In";
