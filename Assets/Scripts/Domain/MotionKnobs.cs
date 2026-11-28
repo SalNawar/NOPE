@@ -221,7 +221,7 @@ public sealed class MotionKnobs
     public float travellerWalkSeconds = 1.2f, travellerWalkShrink = 0.3f, travellerWalkDrop = 0.1f;
 
     /// <summary>The traveller's contact shadow: how dark it is at its centre (0 to 1), its width and its height in metres (a soft band standing at the sill line).</summary>
-    public float travellerShadowAlpha = 0.6f, travellerShadowWidth = 2.2f, travellerShadowHeight = 0.5f;
+    public float travellerShadowAlpha = 0.9f, travellerShadowWidth = 2.2f, travellerShadowHeight = 0.5f;
 
     /// <summary>A spring settles (stops and leaves the motion driver) within this of its target and slower than settleSpeed.</summary>
     public float settleValue = 0.0005f, settleSpeed = 0.005f;

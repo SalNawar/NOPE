@@ -31,8 +31,8 @@ Shader "NOPE/Traveller Glitch"
                 float2 uv = float2(v.uv.x + slip, v.uv.y);
                 half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv) * v.colour;
                 float inside = step(0.0, uv.x) * step(uv.x, 1.0);
-                // each slice drops out over a quarter of the glitch, on its own turn; whole at 0, gone at 1
-                float keep = lerp(saturate((turn - _Glitch * 1.25 + 0.25) / 0.25), 1.0 - _Glitch, _Plain);
+                // each slice drops out over half of the glitch, on its own turn (a soft dissolve: no frame changes much); whole at 0, gone at 1
+                float keep = lerp(saturate((turn - _Glitch * 1.5 + 0.5) / 0.5), 1.0 - _Glitch, _Plain);
                 c.a *= keep * inside;
                 return c;
             }
