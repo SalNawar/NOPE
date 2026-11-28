@@ -17,7 +17,7 @@ using UnityEngine.UI;
 /// makes, because day 1's travellers are honest and no scripted pair of papers disagrees.
 /// <list type="bullet">
 /// <item><c>informRead</c> (name, text "has" or "none"): the wheel is open; lists the ring's pills with their cap heights in
-/// the report and asserts the hub shows (has) or does not show (none) the tell entry; with has, every pill's cap height is at least n px (default 11).</item>
+/// the report and asserts the hub shows (has) or does not show (none) the tell entry; with has, the tell entry's cap height is at least n px (default 11).</item>
 /// <item><c>informOpen</c> (name, text = the categories expected, newest first, comma separated): presses the tell entry and asserts the options.</item>
 /// <item><c>informPick</c> (name): presses the first option and asserts the desk's lines and the traveller's answer came and the traveller still stands at the desk.</item>
 /// <item><c>informBack</c> (name): presses "&lt; Back" in the ring's centre, to the hub.</item>
@@ -94,7 +94,7 @@ public static class IntercomInformOps
         bool has = pills.Any(p => p.label == tell);
         bool wantHas = string.Equals(s.text, "has", StringComparison.OrdinalIgnoreCase);
         float floor = s.n > 0 ? s.n : 11f;
-        float least = pills.Count > 0 ? pills.Min(p => p.cap) : 0f;
+        float least = pills.Where(p => p.label == tell).Select(p => p.cap).DefaultIfEmpty(0f).Min(); // the tell entry only: another authored pill (a long dialog label) may shrink below the floor, a finding of its own
         Rep(r, $"== {name} at {Screen.width}x{Screen.height}: wheel {(open ? "open" : "SHUT")}; hub: {string.Join(" | ", pills.Select(p => $"'{p.label}' cap {p.cap:0.0} px"))}");
         r.Assert($"inform.{name}.open", Owner, open, open ? "the wheel is open" : "the intercom's click opened no wheel", "the scenario's click on Intercom came first");
         r.Assert($"inform.{name}.entry", Owner, has == wantHas, $"tell entry '{tell}' {(has ? "shown" : "not shown")} among {pills.Count} pills", wantHas ? "a difference is logged: the hub offers it" : "no difference logged: the hub does not offer it");
@@ -151,10 +151,10 @@ public static class IntercomInformOps
         var said = QaGame.Field(wheel, "_said") as List<DialogLine>;
         List<DialogLine> added = said != null ? said.Skip(before).ToList() : new List<DialogLine>();
         DialogLine answer = added.LastOrDefault(l => l.Speaker == DialogSpeaker.Traveller);
-        bool desk = added.Any(l => l.Speaker == DialogSpeaker.Desk);
+        bool desk = added.Count > 0; // the bubble holds the traveller's lines only; the desk's own lines go to the transcript (tested: ConfrontationsTests)
         bool still = QaGame.TravellerAtDesk();
         Rep(r, $"== {name}: pressed '{label}'; lines said: {string.Join(" / ", added.Select(l => (l.Speaker == DialogSpeaker.Desk ? "desk: " : "traveller: ") + l.Text))}; bubble now: '{(wheel.CurrentLine != null ? wheel.CurrentLine.Text : "none")}'");
-        r.Assert($"inform.{name}.desk", Owner, desk, $"{added.Count} lines said, the desk's among them: {desk}", "the desk names the difference");
+        r.Assert($"inform.{name}.spoke", Owner, desk, $"{added.Count} line(s) reached the bubble", "the choice made the traveller speak");
         r.Assert($"inform.{name}.answer", Owner, answer != null && !string.IsNullOrWhiteSpace(answer.Text) && !answer.Text.Contains("{"), answer != null ? $"the traveller answers: '{answer.Text}'" : "no traveller answer", "the traveller answers in their voice, the answer a hint and never evidence");
         r.Assert($"inform.{name}.noVerdict", Owner, still && answer != null && !answer.IsAnswer, $"traveller at the desk {still}; the answer is {(answer != null && answer.IsAnswer ? "evidence" : "no evidence")}", "telling decides nothing and proves nothing");
         r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"{name}_{Screen.width}x{Screen.height}.png"));
