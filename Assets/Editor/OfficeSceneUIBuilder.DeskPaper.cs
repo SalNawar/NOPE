@@ -81,7 +81,7 @@ public static partial class OfficeSceneUIBuilder
         var soDrag = new SerializedObject(drag);
         SetRef(soDrag, "proxy", box);
         soDrag.ApplyModifiedProperties();
-        DeskPaperDepth paperDepth = DepthParts(paper.transform, drag, null, true);
+        DeskPaperDepth paperDepth = DepthParts(paper.transform, drag, null);
 
         DeskDocument doc = root.gameObject.AddComponent<DeskDocument>();
         var so = new SerializedObject(doc);
@@ -112,13 +112,12 @@ public static partial class OfficeSceneUIBuilder
 
     /// <summary>
     /// The passport's cover on the paper template's sheet (PaperCover; D3:
-    /// the passport arrives closed and opens): a hinge on the spine (placed
-    /// when a booklet binds) carrying the front (the cel material in white,
-    /// tinted the nation's colour), the emblem over it (the seal's
-    /// material: the emblem's art in gold) and, back to back with the front,
-    /// the visa page (the cel material showing the face's upper half). No
-    /// collider: the sheet's click box takes the clicks. Inactive until a
-    /// booklet binds.
+    /// the passport arrives closed and opens; D82: a hinged booklet of solid
+    /// parts): a hinge on the spine (placed when a booklet binds) carrying the
+    /// front half (the cel material; its solid is made when a booklet binds)
+    /// and the emblem (the seal's material: the emblem's art in gold, baked
+    /// into the cover). No collider: the sheet's click box takes the clicks.
+    /// Inactive until a booklet binds.
     /// </summary>
     private static PaperCover BuildPassportCover(Transform sheet)
     {
@@ -127,15 +126,13 @@ public static partial class OfficeSceneUIBuilder
         Material cel = CelMaterial("Passport_Cover", null, 0f);
         GameObject front = PrimitivePart(hinge, "Front", PrimitiveType.Quad, Vector3.zero, Vector3.one, cel);
         GameObject emblem = PrimitivePart(hinge, "Emblem", PrimitiveType.Quad, Vector3.zero, Vector3.one, FormSealMaterial());
-        GameObject back = PrimitivePart(hinge, "Back", PrimitiveType.Quad, Vector3.zero, Vector3.one, CelMaterial("Passport_CoverInside", null, 0f));
-        foreach (GameObject part in new[] { front, emblem, back })
+        foreach (GameObject part in new[] { front, emblem })
             part.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
         PaperCover cover = GetOrAdd<PaperCover>(root.gameObject);
         var so = new SerializedObject(cover);
         SetRef(so, "hinge", hinge);
         SetRef(so, "front", front.GetComponent<Renderer>());
         SetRef(so, "emblem", emblem.GetComponent<Renderer>());
-        SetRef(so, "back", back.GetComponent<Renderer>());
         so.ApplyModifiedProperties();
         root.gameObject.SetActive(false);
         return cover;
@@ -381,12 +378,11 @@ public static partial class OfficeSceneUIBuilder
     /// Saleh 2026-10-17: "use canva and blender to make actual 3d documents"):
     /// a Depth child with its DeskPaperDepth (lifting its shadow while
     /// <paramref name="drag"/> holds it, if any), its Body (the model's sides,
-    /// <paramref name="body"/>; a paper's is chosen when it binds) and its
-    /// Shadow (runtime-built), casting and taking no shadow and taking no
-    /// click. A paper's (<paramref name="paper"/>) also carries the papers'
-    /// models, and its face takes its kind's Top when it binds.
+    /// <paramref name="body"/>; none for a paper, whose face wears its whole
+    /// solid when it binds, D82) and its Shadow (runtime-built), casting and
+    /// taking no shadow and taking no click.
     /// </summary>
-    private static DeskPaperDepth DepthParts(Transform face, DeskDraggable drag, Mesh body, bool paper)
+    private static DeskPaperDepth DepthParts(Transform face, DeskDraggable drag, Mesh body)
     {
         var host = new GameObject("Depth");
         host.transform.SetParent(face, false);
@@ -409,17 +405,7 @@ public static partial class OfficeSceneUIBuilder
         SetRef(so, "body", Part("Body", EdgesMaterial(), body));
         SetRef(so, "shadow", Part("Shadow", ShadowMaterial(), null));
         SetRef(so, "drag", drag);
-        SetRef(so, "face", face.GetComponent<MeshFilter>()); // its Top: a paper's takes its kind's when it binds; every model sags through it while it moves
-        if (paper)
-        {
-            SetRef(so, "sheetTop", DocumentMesh("Sheet", "SheetTop"));
-            SetRef(so, "sheetBody", DocumentMesh("Sheet", "SheetBody"));
-            SetRef(so, "bookletTop", DocumentMesh("Booklet", "BookletTop"));
-            SetRef(so, "bookletBody", DocumentMesh("Booklet", "BookletBody"));
-            SetRef(so, "cardTop", DocumentMesh("Card", "CardTop"));
-            SetRef(so, "cardBody", DocumentMesh("Card", "CardBody"));
-            SetRef(so, "bookletShade", AssetDatabase.LoadAssetAtPath<Texture2D>($"{DocumentsFolder}/booklet_shade.png"));
-        }
+        SetRef(so, "face", face.GetComponent<MeshFilter>()); // its Top: a paper's whole solid when it binds (D82)
         so.ApplyModifiedProperties();
         return depth;
     }
@@ -491,7 +477,7 @@ public static partial class OfficeSceneUIBuilder
             plate.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
             plate.GetComponent<MeshFilter>().sharedMesh = DocumentMesh("FolderTab", "FolderTabTop");
             plates.Add(plate.GetComponent<Renderer>());
-            tabDepths.Add(DepthParts(plate.transform, null, DocumentMesh("FolderTab", "FolderTabBody"), false));
+            tabDepths.Add(DepthParts(plate.transform, null, DocumentMesh("FolderTab", "FolderTabBody")));
             Clickable tab = EnsureClickBox(booklet, "Tab" + (i + 1));
             tab.transform.localPosition = at + new Vector3(0f, 0.0004f, 0f); // the click box over the folder's own (CardClick, at its plane), so a tab takes its clicks
             var box = tab.GetComponent<BoxCollider>();
@@ -631,7 +617,7 @@ public static partial class OfficeSceneUIBuilder
         var soDrag = new SerializedObject(drag);
         SetRef(soDrag, "proxy", cardBox);
         soDrag.ApplyModifiedProperties();
-        DeskPaperDepth folderDepth = DepthParts(card.transform, drag, DocumentMesh("Folder", "FolderBody"), false);
+        DeskPaperDepth folderDepth = DepthParts(card.transform, drag, DocumentMesh("Folder", "FolderBody"));
 
         DeskRulebook rulebook = GetOrAdd<DeskRulebook>(book.gameObject);
         var so = new SerializedObject(rulebook);

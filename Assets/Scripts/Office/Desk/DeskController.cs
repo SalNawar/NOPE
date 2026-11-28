@@ -1818,9 +1818,13 @@ public sealed class DeskController : MonoBehaviour
     {
         // One stacking rule (PaperLayers): each one's bottom lies over every part of the one under it, so the paper on top hides all of each paper under it.
         _stackThickness.Clear();
+        _stackRise.Clear();
         for (int i = 0; i < _stack.Count; i++)
+        {
             _stackThickness.Add(Thickness(_stack[i]));
-        float[] lifts = PaperLayers.Lifts(_stackThickness, config.paperStackStep);
+            _stackRise.Add(_stack[i] >= 0 && _stack[i] < _papers.Count && _papers[_stack[i]] != null ? _papers[_stack[i]].Rise : 0f);
+        }
+        float[] lifts = PaperLayers.Lifts(_stackThickness, config.paperStackStep, _stackRise);
         if (lifts.Length > 0)
             lifts[lifts.Length - 1] += config.topLift;
         float top = lifts.Length > 0 ? lifts[lifts.Length - 1] + PaperLayers.PartsDepth : PaperLayers.StackStep(config.paperStackStep);
@@ -1851,8 +1855,8 @@ public sealed class DeskController : MonoBehaviour
         }
     }
 
-    /// <summary>The thicknesses of the stack, bottom first (reused).</summary>
-    private readonly List<float> _stackThickness = new List<float>();
+    /// <summary>The thicknesses of the stack and what stands over each one's face (a shut passport's front half), bottom first (reused).</summary>
+    private readonly List<float> _stackThickness = new List<float>(), _stackRise = new List<float>();
 
     /// <summary>The thickness of stack id <paramref name="id"/>: the rulebook's, or a paper's.</summary>
     private float Thickness(int id)

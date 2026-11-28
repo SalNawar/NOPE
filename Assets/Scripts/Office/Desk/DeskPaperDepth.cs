@@ -5,16 +5,15 @@ using UnityEngine;
 /// <summary>
 /// The modelled body of one thing lying on the desk (Saleh 2026-10-17: "use
 /// canva and blender to make actual 3d documents"): a paper, the rulebook
-/// folder, a folder's tab. The models are Blender's
-/// (Assets/Art/Office/Gameplay/Documents, made by tools/props/documents), each
-/// a Top (the readable face, mapped so the face art lands where the flat quad
-/// showed it, printed over by the paper's texts) and a Body (its sides, page
-/// blocks, stitches and rims, in the edge atlas), in the face quad's unit
-/// space, drawn in the cel shader TimeDesk/DocumentCel (no hour's light
-/// crosses the text; the desk light's level and tint, DeskLight.hlsl, do). A
-/// paper wears its kind's model when it binds (Wear: a sheet with a gentle
-/// curl and a lifted corner, an open passport booklet, a thick card); the
-/// folder and its tabs wear theirs from Build Office UI.
+/// folder, a folder's tab. A paper is one closed solid (D82, Saleh
+/// 2026-11-28: "my dude just make real 3d objects"; PaperSolid): its face's
+/// mesh is the whole slab, its print baked onto its top face
+/// (DeskDocument.Face), its walls and bottom plain, rigid; a passport's face
+/// is its back half (PaperCover carries the front half on its hinge). The
+/// folder and its tabs wear Blender's models (Assets/Art/Office/Gameplay/
+/// Documents, a Top and a Body in the edge atlas) from Build Office UI. All
+/// are drawn in the cel shader TimeDesk/DocumentCel (no hour's light
+/// crosses the text; the desk light's level and tint, DeskLight.hlsl, do).
 /// Under it lies a soft contact shadow in the cel kit's ink
 /// (PaperDepth.Shadow): tight at rest, and while its drag holds it up wider,
 /// softer and further to the bottom right, easing back when it is dropped
@@ -23,16 +22,16 @@ using UnityEngine;
 /// (BUG-40c: DeskEvents.StackChanged, PaperDepth.RankStrength). A page turn
 /// flicks its loose sheets (Flick: D3 retires "the folder never bends"), and
 /// every bend it shows is reported (Bent) so the folder's printed rows ride it
-/// (DeskRulebook). A shut cover hides the page it folded off (a booklet's visa
-/// page, ClipAbove; the folder's left board, ClipLeftOf). Nothing here takes
-/// a click: the click boxes are the face's own.
+/// (DeskRulebook). The folder's shut cover hides the board it folded off
+/// (ClipLeftOf). Nothing here takes a click: the click boxes are the face's
+/// own.
 /// </summary>
 public sealed class DeskPaperDepth : MonoBehaviour
 {
-    /// <summary>The face's mesh filter (a paper's quad): Wear gives it its kind's Top.</summary>
+    /// <summary>The face's mesh filter: a paper's solid (Wear), the folder's Top.</summary>
     [SerializeField] private MeshFilter face;
 
-    /// <summary>The body's mesh filter (the model's sides, in the edge atlas): Wear gives it its kind's Body.</summary>
+    /// <summary>The body's mesh filter (the folder model's sides, in the edge atlas; a paper's solid needs none).</summary>
     [SerializeField] private MeshFilter body;
 
     /// <summary>The contact shadow (Paper_Shadow: blended over whatever lies under it).</summary>
@@ -41,13 +40,6 @@ public sealed class DeskPaperDepth : MonoBehaviour
     /// <summary>The thing's drag (optional): while it holds the thing up the shadow lifts with it.</summary>
     [SerializeField] private DeskDraggable drag;
 
-    /// <summary>The papers' models (Top, then Body): a single sheet, an open passport booklet, a thick card.</summary>
-    [SerializeField] private Mesh sheetTop, sheetBody, bookletTop, bookletBody, cardTop, cardBody;
-
-    /// <summary>The booklet's baked shadows on itself (its page blocks on its covers, its pages into its gutter): the face's _ShadeMap while it wears the booklet.</summary>
-    [SerializeField] private Texture2D bookletShade;
-
-    private static readonly int ShadeMapId = Shader.PropertyToID("_ShadeMap");
     private static readonly int FlexId = Shader.PropertyToID("_Flex"), Flex2Id = Shader.PropertyToID("_Flex2"), FlexSizeId = Shader.PropertyToID("_FlexSize");
     private static readonly int ClipId = Shader.PropertyToID("_Clip");
 
@@ -122,21 +114,62 @@ public sealed class DeskPaperDepth : MonoBehaviour
         ShowShadow();
     }
 
-    /// <summary>A paper takes its kind's model (<paramref name="kind"/>: a sheet, a booklet, a card; the folder wears its own from the builder).</summary>
-    public void Wear(PaperKind kind)
+    /// <summary>The paper's solid as worn (its face's mesh; destroyed with it).</summary>
+    private Mesh _solid;
+
+    /// <summary>
+    /// A paper wears <paramref name="solid"/> (PaperSolid, metres) as its
+    /// face's mesh, in the face's unit space (the face is scaled to
+    /// <paramref name="size"/>), its three groups as three submeshes in the
+    /// face's one cel material (the print, the walls, the bottom); no
+    /// separate body.
+    /// </summary>
+    public void Wear(SolidMesh solid, Vector2 size)
     {
-        (Mesh top, Mesh side) = kind == PaperKind.Booklet ? (bookletTop, bookletBody) : kind == PaperKind.Card ? (cardTop, cardBody) : (sheetTop, sheetBody);
-        if (face != null && top != null)
-            face.sharedMesh = top;
+        if (face == null || solid == null)
+            return;
+        _solid ??= new Mesh { name = "PaperSolid" };
+        Fill(_solid, solid, size);
+        face.sharedMesh = _solid;
         if (body != null)
-            body.sharedMesh = side;
-        if (face != null && face.TryGetComponent(out Renderer faceRenderer))
+            body.sharedMesh = null;
+        if (face.TryGetComponent(out Renderer faceRenderer))
+            faceRenderer.sharedMaterials = new[] { faceRenderer.sharedMaterial, faceRenderer.sharedMaterial, faceRenderer.sharedMaterial };
+    }
+
+    /// <summary>
+    /// Puts <paramref name="solid"/> (metres) into <paramref name="mesh"/>,
+    /// each corner divided by <paramref name="per"/> (the unit space of a face
+    /// scaled to it; (1, 1): metres), its walls' normals kept true once
+    /// scaled, every corner rigid (vertex alpha 0: DocumentCel never bends
+    /// it), its Top, Sides and Under groups as submeshes 0, 1 and 2.
+    /// </summary>
+    public static void Fill(Mesh mesh, SolidMesh solid, Vector2 per)
+    {
+        float px = Mathf.Max(per.x, 1e-6f), py = Mathf.Max(per.y, 1e-6f);
+        var vertices = new List<Vector3>(solid.Vertices.Count);
+        var normals = new List<Vector3>(solid.Vertices.Count);
+        var uvs = new List<Vector2>(solid.Vertices.Count);
+        var colours = new List<Color>(solid.Vertices.Count);
+        for (int i = 0; i < solid.Vertices.Count; i++)
         {
-            var block = new MaterialPropertyBlock();
-            faceRenderer.GetPropertyBlock(block);
-            block.SetTexture(ShadeMapId, kind == PaperKind.Booklet && bookletShade != null ? bookletShade : Texture2D.whiteTexture);
-            faceRenderer.SetPropertyBlock(block);
+            (float x, float y, float z) v = solid.Vertices[i], n = solid.Normals[i];
+            vertices.Add(new Vector3(v.x / px, v.y / py, v.z));
+            normals.Add(new Vector3(n.x * px, n.y * py, n.z).normalized);
+            uvs.Add(new Vector2(solid.Uvs[i].u, solid.Uvs[i].v));
+            Rgba c = solid.Colours[i];
+            colours.Add(new Color(c.R, c.G, c.B, 0f));
         }
+        mesh.Clear();
+        mesh.SetVertices(vertices);
+        mesh.SetNormals(normals);
+        mesh.SetUVs(0, uvs);
+        mesh.SetColors(colours);
+        mesh.subMeshCount = 3;
+        mesh.SetTriangles(solid.Top, 0);
+        mesh.SetTriangles(solid.Sides, 1);
+        mesh.SetTriangles(solid.Under, 2);
+        mesh.RecalculateBounds();
     }
 
     /// <summary>
@@ -179,14 +212,6 @@ public sealed class DeskPaperDepth : MonoBehaviour
         _flickElapsed = 0f;
         SetBend(bend, size);
     }
-
-    /// <summary>
-    /// Hides the face and the body above <paramref name="y"/> (the face's unit
-    /// space, up the page; DocumentCel's _Clip): a booklet's visa page while
-    /// its cover is shut over the data page (PaperCover); a value past the
-    /// face's top edge shows it whole.
-    /// </summary>
-    public void ClipAbove(float y) => Clip(new Vector4(0f, 1f, y, 0f));
 
     /// <summary>Hides the face and the body left of <paramref name="x"/> (the face's unit space, across): the folder's left board while it is shut over the right sheet (FolderCover); a value past the face's left edge shows it whole.</summary>
     public void ClipLeftOf(float x) => Clip(new Vector4(-1f, 0f, -x, 0f));
@@ -301,5 +326,7 @@ public sealed class DeskPaperDepth : MonoBehaviour
     {
         if (_shadowMesh != null)
             Destroy(_shadowMesh);
+        if (_solid != null)
+            Destroy(_solid);
     }
 }

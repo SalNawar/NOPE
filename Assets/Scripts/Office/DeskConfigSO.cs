@@ -182,11 +182,14 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>The papers' real sizes on the desk (millimetres, one common scale: its one size on the desk, in the office view and the reading view alike, Saleh's D1) and the read-close lift in inspect mode (its type bars, its time, its bottom band): doc-read-close, Saleh 2026-11-11, "A: lift to read".</summary>
     public PaperRealSizes readClose = new PaperRealSizes();
 
-    /// <summary>How thick each thing lying on the desk is (metres; Saleh's 1007d playtest: "too flat when you see them from the side"; 2026-10-17: "use canva and blender to make actual 3d documents"): a sheet of paper, a plastic card, a passport booklet (its covers and pages), the rulebook's folder (its boards and loose sheets), each as deep as its model under its face (DeskPaperDepth). The stack makes room for it (PaperLayers.Lifts) and the contact shadow lies at its foot.</summary>
-    [Min(0.0001f)] public float paperThickness = 0.0007f, cardThickness = 0.0012f, bookletThickness = 0.004f, folderThickness = 0.0055f;
+    /// <summary>How thick each thing lying on the desk is (metres; Saleh's 1007d playtest: "too flat when you see them from the side"; D82, 2026-11-28: "my dude just make real 3d objects"): a sheet of paper (a ticket, a permit, a form: at least 1.2 mm), a plastic card (at least 2 mm), the shut passport (at least 7 mm: each of its two halves, a board and its pages, is half of it), the rulebook's folder (its boards and loose sheets), each one solid (PaperSolid). The stack makes room for it (PaperLayers.Lifts) and the contact shadow lies at its foot.</summary>
+    [Min(0.0001f)] public float paperThickness = 0.0012f, cardThickness = 0.002f, bookletThickness = 0.008f, folderThickness = 0.0055f;
 
-    /// <summary>How far a held document's ends droop under the hand (metres; D63: a card, a ticket, a form bends when held and lies flat at rest; PaperPhysics.HeldSag) and how long the sag takes to come in or go out (seconds).</summary>
-    [Min(0f)] public float heldSag = 0.005f, heldSagSeconds = 0.12f;
+    /// <summary>The passport's outer corners' radius (metres; its pages' corners at the gutter stay square).</summary>
+    [Min(0f)] public float bookletCorner = 0.003f;
+
+    /// <summary>The long side of a paper's face texture (texels: its print baked onto its solid, DeskDocument.Face; read close in a lift, so about twice the lifted paper's long side on the screen).</summary>
+    [Min(16)] public int faceTexels = 2048;
 
     /// <summary>The contact shadow of a thing lying on the desk (DeskPaperDepth): how far it reaches outside the outline and how far it falls toward the bottom right (metres), and its darkness (0 to 1).</summary>
     [Min(0f)] public float shadowSpread = 0.005f, shadowOffset = 0.007f;
