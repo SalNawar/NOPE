@@ -14,7 +14,8 @@ public class PaperDepthTests
     {
         List<(float x, float y)> square = PaperEdge.Rectangle(1f, 1f);
         DepthMesh shadow = PaperDepth.Shadow(square, 0.2f, 0.3f, 0.002f, 0.01f, 0.003f, -0.004f, 0.4f);
-        Assert.AreEqual(1 + 3 * square.Count, shadow.Vertices.Count, "its centre and three rings");
+        int k = PaperDepth.ShadowDivisions;
+        Assert.AreEqual(1 + 3 * square.Count + square.Count * ((k - 1) * (k + 2) / 2 + (k - 1) + 3 * (k - 1)), shadow.Vertices.Count, "its centre, three rings and the corners that cut the fan and the strips");
         Assert.AreEqual(0, shadow.Triangles.Count % 3);
         float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
         for (int i = 0; i < shadow.Vertices.Count; i++)
@@ -85,6 +86,25 @@ public class PaperDepthTests
             Assert.LessOrEqual(System.Math.Abs(core.x), System.Math.Abs(outline[i].x) + 1e-5f, "each core point lies between its outline point and the centre");
             Assert.LessOrEqual(System.Math.Abs(core.y), System.Math.Abs(outline[i].y) + 1e-5f);
         }
-        Assert.AreEqual(3 * (outline.Count + 4 * outline.Count), shadow.Triangles.Count, "each triangle once (the shader draws both sides)");
+        int k = PaperDepth.ShadowDivisions;
+        Assert.AreEqual(3 * outline.Count * (k * k + 4 * k), shadow.Triangles.Count, "each triangle once (the shader draws both sides)");
+    }
+
+    [Test]
+    public void Shadow_ItsFanAndStripsAreCut_SoTheyFollowABend_NeverLyingStraightAcrossASide()
+    {
+        // desk-54-rests: a triangle across a whole side lay straight where the face bowed and drew a dark wedge over the paper
+        List<(float x, float y)> square = PaperEdge.Rectangle(1f, 1f);
+        DepthMesh shadow = PaperDepth.Shadow(square, 0.2f, 0.3f, 0.002f, 0.01f, 0f, 0f, 0.4f);
+        float longest = 0f;
+        for (int t = 0; t < shadow.Triangles.Count; t += 3)
+            for (int e = 0; e < 3; e++)
+            {
+                (float x, float y, float z) p = shadow.Vertices[shadow.Triangles[t + e]], q = shadow.Vertices[shadow.Triangles[t + (e + 1) % 3]];
+                longest = System.Math.Max(longest, System.Math.Abs(p.x - q.x));
+            }
+        Assert.LessOrEqual(longest, 1f / PaperDepth.ShadowDivisions + 0.2f, "no edge spans a side whole (the paper is 1 unit across)");
+        foreach (int index in shadow.Triangles)
+            Assert.Less(index, shadow.Vertices.Count);
     }
 }

@@ -1,0 +1,244 @@
+{
+  "name": "office_54_band_ab",
+  "owner": "DESK-54-RESTS",
+  "steps": [
+    {
+      "op": "note",
+      "text": "office-54-patch-band: hides the renderers over pixel (640,844) one by one, nearest first; Library/QA/band_candidates.txt lists them; the still where row 844 turns flat shows which one draws the band."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "band_00"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_01"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_02"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_03"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_04"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_05"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_06"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_07"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_08"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_09"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_10"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_11"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_12"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_13"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_14"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_15"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_16"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_17"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_18"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_19"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_20"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_21"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_22"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_23"
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideNextBandRenderer"
+    },
+    {
+      "op": "still",
+      "name": "band_24"
+    }
+  ]
+}

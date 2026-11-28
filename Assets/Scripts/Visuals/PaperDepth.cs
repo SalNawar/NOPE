@@ -64,6 +64,63 @@ public static class PaperDepth
     public static readonly Rgba Ink = new Rgba(0.169f, 0.11f, 0.141f, 1f);
 
     /// <summary>
+    /// How many steps the shadow's fan and its ring strips are cut into along an outline segment (desk-54-rests: the bend moves the
+    /// shadow's corners by the same height field as the face, so a triangle that spans a whole side lies straight where the face
+    /// bows, and the part of it nearer the eye than the face drew a dark wedge over the paper; at this many steps the gap is under
+    /// ShadowGap, 50 microns, for a 3 mm bend).
+    /// </summary>
+    public const int ShadowDivisions = 8;
+
+    /// <summary>The corner of the fan row <paramref name="r"/> (0 the centre, <see cref="ShadowDivisions"/> the base a to b), place <paramref name="j"/>, whose new corners were added from <paramref name="start"/>.</summary>
+    private static int FanCorner(int start, int centre, int a, int b, int r, int j)
+    {
+        if (r == 0)
+            return centre;
+        if (r == ShadowDivisions)
+            return j == 0 ? a : j == r ? b : start + (r - 1) * (r + 2) / 2 + j - 1;
+        return start + (r - 1) * (r + 2) / 2 + j;
+    }
+
+    /// <summary>The solid fan from <paramref name="centre"/> over the base <paramref name="a"/> to <paramref name="b"/> as rows of triangles, so its depth follows the bend (see <see cref="ShadowDivisions"/>).</summary>
+    private static void SubdividedFan(DepthMesh mesh, int centre, int a, int b)
+    {
+        int k = ShadowDivisions, start = mesh.Vertices.Count;
+        (float cx, float cy, float cz) = mesh.Vertices[centre];
+        (float ax, float ay, float az) = mesh.Vertices[a];
+        (float bx, float by, float bz) = mesh.Vertices[b];
+        Rgba solid = mesh.Colours[centre];
+        for (int r = 1; r <= k; r++)
+            for (int j = 0; j <= r; j++)
+            {
+                if (r == k && (j == 0 || j == r))
+                    continue;
+                float u = r / (float)k, w = j / (float)k;
+                mesh.Add(cx + (ax - cx) * u + (bx - ax) * w, cy + (ay - cy) * u + (by - ay) * w, cz + (az - cz) * u + (bz - az) * w, solid);
+            }
+        for (int r = 1; r <= k; r++)
+        {
+            for (int j = 0; j < r; j++)
+                mesh.Tri(FanCorner(start, centre, a, b, r - 1, j), FanCorner(start, centre, a, b, r, j), FanCorner(start, centre, a, b, r, j + 1));
+            for (int j = 0; j < r - 1; j++)
+                mesh.Tri(FanCorner(start, centre, a, b, r - 1, j), FanCorner(start, centre, a, b, r, j + 1), FanCorner(start, centre, a, b, r - 1, j + 1));
+        }
+    }
+
+    /// <summary>Adds the corner at <paramref name="t"/> (0 to 1) of the way from corner <paramref name="from"/> to corner <paramref name="to"/>, its colour blended the same.</summary>
+    private static void AddBetween(DepthMesh mesh, int from, int to, float t)
+    {
+        (float x0, float y0, float z0) = mesh.Vertices[from];
+        (float x1, float y1, float z1) = mesh.Vertices[to];
+        Rgba c0 = mesh.Colours[from], c1 = mesh.Colours[to];
+        mesh.Add(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t,
+                 new Rgba(c0.R + (c1.R - c0.R) * t, c0.G + (c1.G - c0.G) * t, c0.B + (c1.B - c0.B) * t, c0.A + (c1.A - c0.A) * t));
+    }
+
+    /// <summary>Corner <paramref name="j"/> (0 to <see cref="ShadowDivisions"/>) along ring rail <paramref name="rail"/> of a segment from <paramref name="a"/> to <paramref name="b"/>; its inner corners were added from <paramref name="rails"/>.</summary>
+    private static int Rail(int rails, int a, int b, int rail, int j) =>
+        j == 0 ? a + rail : j == ShadowDivisions ? b + rail : rails + rail * (ShadowDivisions - 1) + j - 1;
+
+    /// <summary>
     /// A soft contact shadow under <paramref name="outline"/> (unit space of a
     /// face <paramref name="width"/> by <paramref name="height"/> metres),
     /// <paramref name="depth"/> metres under the face: a solid core of
@@ -117,12 +174,19 @@ public static class PaperDepth
         for (int i = 0; i < n; i++)
         {
             int a = first + i * 3, b = first + (i + 1) % n * 3;
-            mesh.Tri(centre, a, b);
+            SubdividedFan(mesh, centre, a, b);
+            int rails = mesh.Vertices.Count;
+            for (int rail = 0; rail < 3; rail++)
+                for (int j = 1; j < ShadowDivisions; j++)
+                    AddBetween(mesh, a + rail, b + rail, j / (float)ShadowDivisions);
             for (int ring = 0; ring < 2; ring++)
-            {
-                mesh.Tri(a + ring, b + ring, b + ring + 1);
-                mesh.Tri(a + ring, b + ring + 1, a + ring + 1);
-            }
+                for (int j = 0; j < ShadowDivisions; j++)
+                {
+                    int p0 = Rail(rails, a, b, ring, j), p1 = Rail(rails, a, b, ring, j + 1);
+                    int q0 = Rail(rails, a, b, ring + 1, j), q1 = Rail(rails, a, b, ring + 1, j + 1);
+                    mesh.Tri(p0, p1, q1);
+                    mesh.Tri(p0, q1, q0);
+                }
         }
         return mesh;
     }
