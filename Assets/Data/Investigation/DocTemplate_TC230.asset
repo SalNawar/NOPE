@@ -134,9 +134,9 @@ MonoBehaviour:
             y1: 0.6128
           label:
             x0: 0.06917
-            y0: 0.55633
+            y0: 0.5513
             x1: 0.2525
-            y1: 0.6027
+            y1: 0.6088
           relabel: 0
           labelText: CITIZEN ID
           centre: 0
@@ -148,9 +148,9 @@ MonoBehaviour:
             y1: 0.54326
           label:
             x0: 0.06917
-            y0: 0.48625
+            y0: 0.48176
             x1: 0.2525
-            y1: 0.53315
+            y1: 0.53926
           relabel: 1
           labelText: 
           centre: 0
@@ -162,9 +162,9 @@ MonoBehaviour:
             y1: 0.89528
           label:
             x0: 0.06917
-            y0: 0.83827
+            y0: 0.83378
             x1: 0.2525
-            y1: 0.88518
+            y1: 0.89128
           relabel: 1
           labelText: 
           centre: 0
@@ -176,9 +176,9 @@ MonoBehaviour:
             y1: 0.68288
           label:
             x0: 0.06917
-            y0: 0.62642
+            y0: 0.62139
             x1: 0.2525
-            y1: 0.67278
+            y1: 0.67888
           relabel: 1
           labelText: 
           centre: 0
@@ -190,9 +190,9 @@ MonoBehaviour:
             y1: 0.75404
           label:
             x0: 0.06917
-            y0: 0.69757
+            y0: 0.69254
             x1: 0.2525
-            y1: 0.74394
+            y1: 0.75004
           relabel: 1
           labelText: 
           centre: 0
@@ -204,9 +204,9 @@ MonoBehaviour:
             y1: 0.82412
           label:
             x0: 0.06917
-            y0: 0.76712
+            y0: 0.76263
             x1: 0.2525
-            y1: 0.81402
+            y1: 0.82012
           relabel: 0
           labelText: DEPARTURE DATE
           centre: 0
