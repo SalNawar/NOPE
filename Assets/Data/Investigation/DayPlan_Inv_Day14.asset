@@ -16,8 +16,7 @@ MonoBehaviour:
   visitorsCount: 17
   shiftStartMinute: 780
   shiftEndMinute: 1260
-  bulletin: 'NOTICE: no new rule today. The queue grows to 17. Hold every traveller
-    to every check in the GUIDE.'
+  bulletin: 'NOTICE: the queue grows to 17. Hold every traveller to every check in the GUIDE.'
   papers:
   - TC-101
   - TC-230

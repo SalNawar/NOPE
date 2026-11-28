@@ -16,9 +16,7 @@ MonoBehaviour:
   visitorsCount: 18
   shiftStartMinute: 960
   shiftEndMinute: 1440
-  bulletin: 'NEW: the return home. The displaced now declare their home on an Intake
-    Declaration: its currency, language and technology must match the books (Tongues,
-    Capitals, Rulers) for the home they claim.'
+  bulletin: 'ORDER: the return home. The displaced declare their home on an Intake Declaration: its currency, language and technology must match the books (Tongues, Capitals, Rulers) for the home they claim.'
   papers:
   - TC-101
   - TC-230

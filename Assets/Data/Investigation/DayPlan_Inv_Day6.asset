@@ -16,10 +16,7 @@ MonoBehaviour:
   visitorsCount: 14
   shiftStartMinute: -1
   shiftEndMinute: -1
-  bulletin: 'NEW: the Travel Permit. The displaced now come home through your desk
-    with a Travel Permit: check its Displacement No. and incident against the Displacement
-    Registry on your PC. Priority arrivals begin: famous travellers from every age
-    come through this desk. Their papers take the same checks as anyone''s.'
+  bulletin: 'ORDER: the Travel Permit. The displaced come home through your desk with a Travel Permit: check its Displacement No. and incident against the Displacement Registry on your PC. Priority arrivals begin: famous travellers from every age come through this desk. Their papers take the same checks as anyone''s.'
   papers:
   - TC-101
   - TC-230

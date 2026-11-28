@@ -10122,7 +10122,7 @@
       "asset": "DayPlan_Inv_Day1",
       "day": 1,
       "queue": 8,
-      "bulletin": "NEW: your desk. Each traveller hands you a Passport. Approve only the destination open today (the rulebook names it), a Passport still valid (its Valid Until against the calendar) and a photo of the person at the desk.",
+      "bulletin": "ORDER: Desk 3 opens. Each traveller hands you a Passport. Approve only the destination open today (the rulebook names it), a Passport still valid (its Valid Until against the calendar) and a photo of the person at the desk.",
       "papers": [
         "TC-101"
       ],
@@ -10201,7 +10201,7 @@
       "asset": "DayPlan_Inv_Day2",
       "day": 2,
       "queue": 10,
-      "bulletin": "NEW: the PC apps. Mail, Notes and Settings now show on your PC (the grey PC tab). Esc still opens Settings at any time. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk. Hold every Passport to the same checks: the destination open today, its Valid Until against the calendar, its photo against the face.",
+      "bulletin": "ORDER: Mail, Notes and Settings. The Bureau connects Mail, Notes and Settings to your PC. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk. Hold every Passport to the same checks: the destination open today, its Valid Until against the calendar, its photo against the face.",
       "papers": [
         "TC-101"
       ],
@@ -10283,7 +10283,7 @@
       "asset": "DayPlan_Inv_Day3",
       "day": 3,
       "queue": 12,
-      "bulletin": "NEW: the Entry Ticket and the Departure Board. Most travellers hand the ticket over with their Passport; ask for it when one forgets. Its Citizen ID must match the Passport's, and its departure date must be today. A second destination opens: a traveller may leave only for a route the Departure Board shows.",
+      "bulletin": "ORDER: the Entry Ticket and the Departure Board. Most travellers hand the ticket over with their Passport; ask for it when one forgets. Its Citizen ID must match the Passport's, and its departure date must be today. A second destination opens: a traveller may leave only for a route the Departure Board shows.",
       "papers": [
         "TC-101",
         "TC-230"
@@ -10368,7 +10368,7 @@
       "asset": "DayPlan_Inv_Day4",
       "day": 4,
       "queue": 12,
-      "bulletin": "NOTICE: no new rule today. The Industrial age joins the board. A traveller you denied may come back with better papers: check them again from the top.",
+      "bulletin": "NOTICE: the Industrial age joins the board. A traveller you denied may come back with better papers: check them again from the top.",
       "papers": [
         "TC-101",
         "TC-230"
@@ -10449,7 +10449,7 @@
       "asset": "DayPlan_Inv_Day5",
       "day": 5,
       "queue": 13,
-      "bulletin": "NEW: the scanner and the records. Scan a paper to read it in the Investigation app, now on your PC: it must match the traveller's record in the Citizen Account.",
+      "bulletin": "ORDER: the scanner and the records. Scan a paper to read it in the Investigation app on your PC: it must match the traveller's record in the Citizen Account.",
       "papers": [
         "TC-101",
         "TC-230"
@@ -10542,7 +10542,7 @@
       "asset": "DayPlan_Inv_Day6",
       "day": 6,
       "queue": 14,
-      "bulletin": "NEW: the Travel Permit. The displaced now come home through your desk with a Travel Permit: check its Displacement No. and incident against the Displacement Registry on your PC. Priority arrivals begin: famous travellers from every age come through this desk. Their papers take the same checks as anyone's.",
+      "bulletin": "ORDER: the Travel Permit. The displaced come home through your desk with a Travel Permit: check its Displacement No. and incident against the Displacement Registry on your PC. Priority arrivals begin: famous travellers from every age come through this desk. Their papers take the same checks as anyone's.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -10689,7 +10689,7 @@
       "asset": "DayPlan_Inv_Day7",
       "day": 7,
       "queue": 14,
-      "bulletin": "NEW: the Transponder Card and travel class. A Premium passport travels on a Premium transponder, a Standard passport on an Economy one: hold the Passport's class against the card's. And issuing seals: every paper's seal must match its office's in the Seal Register, now in your rulebook (the SEALS tab).",
+      "bulletin": "ORDER: the Transponder Card and travel class. A Premium passport travels on a Premium transponder, a Standard passport on an Economy one: hold the Passport's class against the card's. And issuing seals: every paper's seal must match its office's in the Seal Register of your rulebook (the SEALS tab).",
       "papers": [
         "TC-101",
         "TC-230",
@@ -10849,7 +10849,7 @@
       "queue": 14,
       "shiftStart": "13:00",
       "shiftEnd": "21:00",
-      "bulletin": "NOTICE: no new rule today. The Bureau extends the hours: from today the desk opens at 13:00 and closes at 21:00. The Drive cannot wait for morning.",
+      "bulletin": "NOTICE: the Bureau extends the hours. From today the desk opens at 13:00 and closes at 21:00. The Drive cannot wait for morning.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -11002,7 +11002,7 @@
       "queue": 14,
       "shiftStart": "13:00",
       "shiftEnd": "21:00",
-      "bulletin": "NEW: the Stranding Waiver. A Standard passport on an Economy transponder also needs a signed waiver: ask for it. The Bureau issues a UV torch: press it and drag it over a paper to see its hidden marks.",
+      "bulletin": "ORDER: the Stranding Waiver. A Standard passport on an Economy transponder also needs a signed waiver: ask for it. The Bureau issues you a UV torch: pass it over a paper to see its hidden marks.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -11162,7 +11162,7 @@
       "queue": 16,
       "shiftStart": "13:00",
       "shiftEnd": "21:00",
-      "bulletin": "NOTICE: no new rule today. Desk 4 is closed for the Drive and its queue joins yours. Expect washed papers: the UV torch shows what was written before.",
+      "bulletin": "NOTICE: Desk 4 is closed for the Drive and its queue joins yours. Expect washed papers: the UV torch shows what was written before.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -11326,7 +11326,7 @@
       "queue": 16,
       "shiftStart": "13:00",
       "shiftEnd": "21:00",
-      "bulletin": "NEW: Debt Relief labourers. They carry a registered Work Permit, an Economy transponder and a signed Stranding Waiver. And from today the papers on your desk read the world's language: the Bureau issues you a Translation Lens. Hover a word to read it. Your PC stays in English: scan a paper to read its copy cleanly.",
+      "bulletin": "ORDER: Debt Relief labourers. They carry a registered Work Permit, an Economy transponder and a signed Stranding Waiver. From today the papers on your desk carry the world's language: the Bureau issues you a Translation Lens. Hold it over a word to read it. Your PC stays in English: scan a paper to read its copy cleanly.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -11495,7 +11495,7 @@
       "queue": 16,
       "shiftStart": "13:00",
       "shiftEnd": "21:00",
-      "bulletin": "NOTICE: no new rule today. Hold every traveller to every check in the GUIDE.",
+      "bulletin": "NOTICE: hold every traveller to every check in the GUIDE.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -11664,7 +11664,7 @@
       "queue": 16,
       "shiftStart": "13:00",
       "shiftEnd": "21:00",
-      "bulletin": "NEW: dress for the destination. Look at their clothes (the wheel's Look menu): an item from another time or place causes a panic. Check it against the Costume Guide on your shelf.",
+      "bulletin": "ORDER: dress for the destination. Look at their clothes: an item from another time or place causes a panic. Check it against the Costume Guide on your shelf.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -11833,7 +11833,7 @@
       "queue": 17,
       "shiftStart": "13:00",
       "shiftEnd": "21:00",
-      "bulletin": "NOTICE: no new rule today. The queue grows to 17. Hold every traveller to every check in the GUIDE.",
+      "bulletin": "NOTICE: the queue grows to 17. Hold every traveller to every check in the GUIDE.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -12000,7 +12000,7 @@
       "queue": 17,
       "shiftStart": "16:00",
       "shiftEnd": "24:00",
-      "bulletin": "NEW: debt standing. Citizens in debt depart only on Debt Relief, and a Frozen account may not depart at all.",
+      "bulletin": "ORDER: debt standing. Citizens in debt depart only on Debt Relief, and a Frozen account may not depart at all.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -12171,7 +12171,7 @@
       "queue": 17,
       "shiftStart": "16:00",
       "shiftEnd": "24:00",
-      "bulletin": "NOTICE: no new rule today. Debt Relief labourers now fill most of the queue: hold every Work Permit to the record.",
+      "bulletin": "NOTICE: Debt Relief labourers fill most of the queue. Hold every Work Permit to the record.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -12345,7 +12345,7 @@
       "queue": 18,
       "shiftStart": "16:00",
       "shiftEnd": "24:00",
-      "bulletin": "NEW: the Driftbox 3 recall. Every Driftbox 3 transponder is grounded: refuse any departure on one. The Bureau issues a chip reader: drop a passport or a card on it to read its chip.",
+      "bulletin": "ORDER: the Driftbox 3 recall. Every Driftbox 3 transponder is grounded: refuse any departure on one. The Bureau issues you a chip reader: drop a passport or a card on it to read its chip.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -12516,7 +12516,7 @@
       "queue": 18,
       "shiftStart": "16:00",
       "shiftEnd": "24:00",
-      "bulletin": "NOTICE: no new rule today. Cloned passport chips are in circulation: read every chip on the reader and hold its Citizen ID to the print.",
+      "bulletin": "NOTICE: cloned passport chips are in circulation. Read every chip on the reader and hold its Citizen ID to the print.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -12728,7 +12728,7 @@
       "queue": 18,
       "shiftStart": "16:00",
       "shiftEnd": "24:00",
-      "bulletin": "NEW: the return home. The displaced now declare their home on an Intake Declaration: its currency, language and technology must match the books (Tongues, Capitals, Rulers) for the home they claim.",
+      "bulletin": "ORDER: the return home. The displaced declare their home on an Intake Declaration: its currency, language and technology must match the books (Tongues, Capitals, Rulers) for the home they claim.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -13118,7 +13118,7 @@
       "queue": 18,
       "shiftStart": "16:00",
       "shiftEnd": "24:00",
-      "bulletin": "NEW: the Return Order and the range limit. The displaced now carry a Return Order, and depart only on its date. Economy units no longer reach the Ancient era: refuse poor tourists and labourers bound for it.",
+      "bulletin": "ORDER: the Return Order and the range limit. The displaced carry a Return Order, and depart only on its date. Economy units no longer reach the Ancient era: refuse poor tourists and labourers bound for it.",
       "papers": [
         "TC-101",
         "TC-230",
@@ -30475,13 +30475,13 @@
       },
       {
         "key": "desk.uvHint",
-        "text": "NEW: the UV torch. Press it, drag it over a paper, let go.",
+        "text": "The UV torch. Press it, drag it over a paper, let go.",
         "gloss": "None",
         "tier": "Flavour"
       },
       {
         "key": "desk.chipHint",
-        "text": "NEW: the chip reader. Drop a passport or a card on it.",
+        "text": "The chip reader. Drop a passport or a card on it.",
         "gloss": "None",
         "tier": "Flavour"
       },

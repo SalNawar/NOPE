@@ -141,10 +141,23 @@ private const int MaxIntroducesPerDay = 6;
             CollectionAssert.IsEmpty(day.Introduces, $"day {day.Number} (mastery) introduces no named key");
             CollectionAssert.AreEquivalent(before.Rules.Select(r => ruleKeys[r]).Distinct(), day.Rules.Select(r => ruleKeys[r]).Distinct(), $"day {day.Number} (mastery) keeps yesterday's checks");
             Assert.LessOrEqual(lies[i].Count, 1, $"day {day.Number} (mastery) brings a lie at most: {string.Join(", ", lies[i])}");
-            StringAssert.DoesNotStartWith("NEW:", day.Bulletin, $"day {day.Number} (mastery) carries a notice, never a NEW line");
+            StringAssert.DoesNotStartWith("ORDER:", day.Bulletin, $"day {day.Number} (mastery) carries a notice, never an order for something new");
         }
         foreach (int number in FeatureDays.Skip(1))
-            StringAssert.StartsWith("NEW:", days[number - 1].Bulletin, $"day {number} (feature) opens its briefing with its new thing");
+            StringAssert.StartsWith("ORDER:", days[number - 1].Bulletin, $"day {number} (feature) opens its briefing with its new thing");
+    }
+
+    /// <summary>Saleh 2026-10-07: "newspaper shouldnt mention my work stuff like its a new desk". The paper, memo and briefing lines speak as the Bureau, never as the developer.</summary>
+    [Test]
+    public void PaperMemoAndBriefingLines_NeverSpeakAsTheDeveloper()
+    {
+        var voice = new System.Text.RegularExpressions.Regex(@"NEW:|no new rule|\bnow (on|in|show)|PC tab|\bEsc\b|\bhover\b|Look menu|\bthe wheel\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        foreach (string line in Read(SourcePath).Split('\n'))
+        {
+            string l = line.TrimStart();
+            if (l.StartsWith("\"bulletin\":", StringComparison.Ordinal) || l.StartsWith("\"news\":", StringComparison.Ordinal))
+                Assert.IsFalse(voice.IsMatch(l), "developer voice in a paper line: " + l);
+        }
     }
 
     [Test]

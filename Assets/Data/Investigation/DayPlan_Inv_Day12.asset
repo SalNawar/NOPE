@@ -16,8 +16,7 @@ MonoBehaviour:
   visitorsCount: 16
   shiftStartMinute: 780
   shiftEndMinute: 1260
-  bulletin: 'NOTICE: no new rule today. Hold every traveller to every check in the
-    GUIDE.'
+  bulletin: 'NOTICE: hold every traveller to every check in the GUIDE.'
   papers:
   - TC-101
   - TC-230

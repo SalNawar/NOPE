@@ -2708,11 +2708,11 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: desk.uvHint
-    text: 'NEW: the UV torch. Press it, drag it over a paper, let go.'
+    text: 'The UV torch. Press it, drag it over a paper, let go.'
     gloss: 0
     tier: 1
   - key: desk.chipHint
-    text: 'NEW: the chip reader. Drop a passport or a card on it.'
+    text: 'The chip reader. Drop a passport or a card on it.'
     gloss: 0
     tier: 1
   - key: desk.wheelHint

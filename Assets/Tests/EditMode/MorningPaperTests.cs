@@ -27,7 +27,7 @@ public class MorningPaperTests
     [Test]
     public void NoNewsNoNotes_TheQuietDaysStoryLeads()
     {
-        // Day 1 (Saleh 2026-10-07): the world's paper, never "NEW: your desk".
+        // Day 1 (Saleh 2026-10-07): the world's paper, never "NEW: your desk" (a developer line).
         MorningPaper p = MorningPaper.Compose(null, None, None, "  Debt Relief Departures reach a record high.  ");
         Assert.AreEqual("Debt Relief Departures reach a record high", p.Headline);
         Assert.AreEqual(string.Empty, p.Deck);
@@ -46,9 +46,9 @@ public class MorningPaperTests
     [Test]
     public void Memo_TheBulletinsFirstSentenceIsItsTitle_TheRestItsBody()
     {
-        BureauMemo m = BureauMemo.Of("NEW: Debt Relief labourers. They carry a Work Permit. New hours from today: the desk opens at 09:00 and closes at 18:00.");
+        BureauMemo m = BureauMemo.Of("ORDER: Debt Relief labourers. They carry a Work Permit. New hours from today: the desk opens at 09:00 and closes at 18:00.");
         Assert.IsFalse(m.IsEmpty);
-        Assert.AreEqual("NEW: Debt Relief labourers", m.Title);
+        Assert.AreEqual("ORDER: Debt Relief labourers", m.Title);
         Assert.AreEqual("They carry a Work Permit. New hours from today: the desk opens at 09:00 and closes at 18:00.", m.Body);
         BureauMemo one = BureauMemo.Of("  Gate 3 is closed today.  ");
         Assert.AreEqual("Gate 3 is closed today", one.Title);
