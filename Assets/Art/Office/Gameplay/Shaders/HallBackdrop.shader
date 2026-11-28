@@ -66,7 +66,26 @@ Shader "TimeDesk/HallBackdrop"
 
             half4 Frag(Varyings input) : SV_Target
             {
-                float3 hall = SAMPLE_TEXTURE2D(_BackdropTex, sampler_BackdropTex, input.uv).rgb;
+                float4 picture = SAMPLE_TEXTURE2D_LOD(_BackdropTex, sampler_BackdropTex, input.uv, 0);
+                // Below the painted canvas the 2D camera drew nothing (alpha 0, HallBackdrop clears it so): when the camera tilts
+                // (the desk view, TAB) the window shows that gap as a black band. Take the colour of the nearest painted texel above it.
+                UNITY_BRANCH
+                if (picture.a < 0.02)
+                {
+                    for (int k = 0; k < 24; k++)
+                    {
+                        float2 up = float2(input.uv.x, input.uv.y + 0.006 * pow(1.28, k));
+                        if (up.y > 1.0)
+                            break;
+                        float4 above = SAMPLE_TEXTURE2D_LOD(_BackdropTex, sampler_BackdropTex, up, 0);
+                        if (above.a >= 0.98)
+                        {
+                            picture = above;
+                            break;
+                        }
+                    }
+                }
+                float3 hall = picture.rgb;
                 // The brightness scales what the screen shows (the sRGB values the
                 // desk v3 review measured against the painting), not the light; at 1
                 // the picture passes untouched.

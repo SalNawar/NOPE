@@ -21,6 +21,9 @@ public class MissingMaterialTests
     {
         foreach (Renderer r in root.GetComponentsInChildren<Renderer>(true))
         {
+            // A disabled renderer or an inactive object draws nothing (a runtime-made material, as the Helix river's, fills its slot at play).
+            if (!r.enabled || !r.gameObject.activeInHierarchy)
+                continue;
             // A particle or trail renderer with no slot is not drawn; only a slot that exists counts.
             Material[] slots = r.sharedMaterials;
             for (int i = 0; i < slots.Length; i++)

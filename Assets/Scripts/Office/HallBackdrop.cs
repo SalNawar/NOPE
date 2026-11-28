@@ -254,7 +254,7 @@ public sealed class HallBackdrop : MonoBehaviour
         _camera.farClipPlane = source.farClipPlane;
         _camera.orthographic = source.orthographic;
         _camera.orthographicSize = source.orthographicSize;
-        _camera.backgroundColor = source.backgroundColor;
+        _camera.backgroundColor = Color.clear; // alpha 0 marks the unpainted texels the composite fills (TimeDesk/HallBackdrop)
         _camera.depth = source.depth - 2f;
 
         int width = Mathf.Max(16, Mathf.RoundToInt(source.pixelWidth * _scale));

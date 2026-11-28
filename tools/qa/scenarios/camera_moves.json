@@ -82,6 +82,51 @@
     },
     {
       "op": "recStart",
+      "name": "m4_paper_lift",
+      "w": 1920
+    },
+    {
+      "op": "deskViewLift",
+      "name": "cm_lift"
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "m5_desk_to_office",
+      "w": 1920
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "m1b_office_to_desk_again",
+      "w": 1920
+    },
+    {
+      "op": "deskViewClick",
+      "text": "mat",
+      "name": "cm_mat2"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
       "name": "m2_mat_to_rack",
       "w": 1920
     },
@@ -108,34 +153,6 @@
     {
       "op": "stampView",
       "n": 0,
-      "f": 1.5
-    },
-    {
-      "op": "recStop"
-    },
-    {
-      "op": "recStart",
-      "name": "m4_paper_lift",
-      "w": 1920
-    },
-    {
-      "op": "deskViewLift",
-      "name": "cm_lift"
-    },
-    {
-      "op": "recStop"
-    },
-    {
-      "op": "recStart",
-      "name": "m5_desk_to_office",
-      "w": 1920
-    },
-    {
-      "op": "call",
-      "target": "DeskView.Return"
-    },
-    {
-      "op": "wait",
       "f": 1.5
     },
     {
