@@ -1,0 +1,180 @@
+{
+  "name": "night_tour",
+  "steps": [
+    {
+      "op": "note",
+      "text": "The night build's tour for the reviewers (2026-10-28): stills of the title, the office at rest and with a traveller behind the booth bars, the reading view, the city, the PC, day 12 with every machine, the late shift and the night, at 1920x1080 and 1280x1024."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "still",
+      "name": "title"
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "still",
+      "name": "d1_office_rest"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "d1_office_traveller"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Toggle"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "d1_reading"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "d1_city"
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "d1_pc"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "still",
+      "name": "d1_office_traveller"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Toggle"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "d1_reading"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "d1_city"
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "name": "night_tour_d12",
+  "steps": [
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "still",
+      "name": "d12_office_rest"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "d12_office_traveller"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Toggle"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "d12_reading"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "hour",
+      "f": 16
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "still",
+      "name": "d12_office_1600"
+    },
+    {
+      "op": "hour",
+      "f": 21
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "still",
+      "name": "d12_office_night"
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "d12_city_night"
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "still",
+      "name": "d12_office_night"
+    }
+  ]
+}
