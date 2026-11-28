@@ -87,13 +87,22 @@ public sealed class OverlayCallout : MonoBehaviour
         _follow = follow;
         _offset = offset;
         _remaining = seconds;
-        bool popping = !panel.gameObject.activeSelf;
+        bool popping = !panel.gameObject.activeSelf || UiAppear.IsClosing(panel.gameObject); // a box still fading out comes back in
         panel.gameObject.SetActive(true);
         if (popping)
             UiAppear.Of(panel.gameObject, Appear).Open(); // a tooltip pops in with a slight overshoot (the game feel); the speech bubble fades in place
         if (grows)
             UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
         if (!PlacedByOwner && !OverlayProjection.TryPlace(panel, _canvasRect, _camera, follow.position, offset, keepOnScreen, topInset))
+            Hide();
+    }
+
+    /// <summary>Hides the box with the fade style's close motion (a fading speech bubble leaves in place); any other style hides at once.</summary>
+    public void Fade()
+    {
+        if (panel != null && panel.gameObject.activeSelf && Appear == AppearStyle.Fade)
+            UiAppear.Of(panel.gameObject, Appear).Close();
+        else
             Hide();
     }
 
