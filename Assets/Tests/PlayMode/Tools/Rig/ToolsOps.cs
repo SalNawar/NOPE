@@ -440,7 +440,9 @@ public static class ToolsOps
                     continue;
                 }
                 Rect? rect = TextRect(t);
-                bool drawn = t.isActiveAndEnabled && (!(t is TextMeshPro desk) || desk.renderer.isVisible);
+                // a paper's text is baked onto its solid (D82): it is drawn when the paper's face is and no shut cover hides it
+                bool drawn = t.isActiveAndEnabled && (!(t is TextMeshPro desk) || desk.renderer.isVisible
+                                                      || (desk.GetComponentInParent<DeskDocument>() is DeskDocument paper && paper.FaceDrawn && paper.PrintShows(desk)));
                 // At the Object level the whole hovered object turns, far from the pointer too: only drawn is asked there.
                 bool near = TranslationLensPresenter.CurrentReach == LensReach.Object || (rect != null && Grown(rect.Value, 24f).Contains(runner.Input.Position));
                 if (!drawn || rect == null || !near)

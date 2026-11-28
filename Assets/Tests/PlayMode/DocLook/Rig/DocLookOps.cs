@@ -370,7 +370,7 @@ public static class DocLookOps
         float value = float.MaxValue, label = float.MaxValue;
         foreach (TMP_Text text in paper.Sheet.GetComponentsInChildren<TMP_Text>(false))
         {
-            if (string.IsNullOrWhiteSpace(text.text) || !(text.GetComponent<Renderer>() is Renderer r) || !r.enabled || r.forceRenderingOff || text.font == null)
+            if (string.IsNullOrWhiteSpace(text.text) || !(text.GetComponent<Renderer>() is Renderer r) || !r.enabled || !paper.PrintShows(text) || text.font == null)
                 continue;
             float px = CapPixels(text, camera);
             if (px <= 0f)
@@ -503,7 +503,7 @@ public static class DocLookOps
             papers++;
             foreach (TMP_Text text in paper.Sheet.GetComponentsInChildren<TMP_Text>(false))
             {
-                if (string.IsNullOrWhiteSpace(text.text) || !(text.GetComponent<Renderer>() is Renderer r) || !r.enabled || r.forceRenderingOff || text.font == null)
+                if (string.IsNullOrWhiteSpace(text.text) || !(text.GetComponent<Renderer>() is Renderer r) || !r.enabled || !paper.PrintShows(text) || text.font == null)
                     continue;
                 bool data = text.name == nameof(FormTextRole.Value) || text.name == nameof(FormTextRole.Hand);
                 bool label = text.name == nameof(FormTextRole.Label);
