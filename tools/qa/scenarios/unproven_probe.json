@@ -29,11 +29,11 @@
   },
   {
    "op": "jumpday",
-   "n": 3
+   "n": 7
   },
   {
    "op": "waitOffice",
-   "n": 3,
+   "n": 7,
    "f": 240
   },
   {
@@ -44,22 +44,22 @@
    "op": "startShift"
   },
   {
+   "op": "wait",
+   "f": 3
+  },
+  {
    "op": "personWatch"
   },
   {
    "op": "personQueue"
-  },
-  {
-   "op": "wait",
-   "f": 3
   },
   {
    "op": "jumpday",
-   "n": 4
+   "n": 8
   },
   {
    "op": "waitOffice",
-   "n": 4,
+   "n": 8,
    "f": 240
   },
   {
@@ -70,22 +70,22 @@
    "op": "startShift"
   },
   {
+   "op": "wait",
+   "f": 3
+  },
+  {
    "op": "personWatch"
   },
   {
    "op": "personQueue"
-  },
-  {
-   "op": "wait",
-   "f": 3
   },
   {
    "op": "jumpday",
-   "n": 5
+   "n": 9
   },
   {
    "op": "waitOffice",
-   "n": 5,
+   "n": 9,
    "f": 240
   },
   {
@@ -96,22 +96,22 @@
    "op": "startShift"
   },
   {
+   "op": "wait",
+   "f": 3
+  },
+  {
    "op": "personWatch"
   },
   {
    "op": "personQueue"
-  },
-  {
-   "op": "wait",
-   "f": 3
   },
   {
    "op": "jumpday",
-   "n": 6
+   "n": 10
   },
   {
    "op": "waitOffice",
-   "n": 6,
+   "n": 10,
    "f": 240
   },
   {
@@ -122,14 +122,170 @@
    "op": "startShift"
   },
   {
+   "op": "wait",
+   "f": 3
+  },
+  {
    "op": "personWatch"
   },
   {
    "op": "personQueue"
   },
   {
+   "op": "jumpday",
+   "n": 11
+  },
+  {
+   "op": "waitOffice",
+   "n": 11,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
    "op": "wait",
    "f": 3
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
+  },
+  {
+   "op": "jumpday",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
+  },
+  {
+   "op": "jumpday",
+   "n": 13
+  },
+  {
+   "op": "waitOffice",
+   "n": 13,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
+  },
+  {
+   "op": "jumpday",
+   "n": 14
+  },
+  {
+   "op": "waitOffice",
+   "n": 14,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
+  },
+  {
+   "op": "jumpday",
+   "n": 15
+  },
+  {
+   "op": "waitOffice",
+   "n": 15,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
+  },
+  {
+   "op": "jumpday",
+   "n": 16
+  },
+  {
+   "op": "waitOffice",
+   "n": 16,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
   }
  ]
 }
