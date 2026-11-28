@@ -207,7 +207,8 @@ public static partial class OfficeSceneUIBuilder
             text.alignment = TextAlignmentOptions.Center;
             text.margin = Vector4.zero;
             SceneUiKit.SkinText(text, _kit, KitText.PullTabLabel, tabRect.sizeDelta.x, PullTabInk, 0f, tabRect);
-            text.fontSizeMin = Mathf.Min(text.fontSizeMin, PullTabLabelLeast);
+            // OFFICE VIEW breaks onto two lines at the kit's size; one line shrank it to a 6 px cap at 1280x1024 (ui-text-22).
+            text.textWrappingMode = TextWrappingModes.Normal;
         }
         KitKeycap(tab, "Keycap", "keycap_bone", key, new Vector2(centre, 0.3f), PullTabKeycap);
     }
