@@ -366,14 +366,16 @@ public sealed class DeskView : MonoBehaviour
         point = default;
         if (_office == null || deskCamera == null)
             return false;
-        Transform t = deskCamera.transform;
+        // What the view shows at rest is the rack framing (the widest: the old reading view): the counter strip and the desk's rest area follow it (DeskCounter.Edges, DeskController.InViewFrame), whatever framing the camera holds now (D81: the mat framing crops the mat).
+        Vector3 position = _rackPose != null ? _rackPose.Position : deskCamera.transform.position;
+        Quaternion turn = _rackPose != null ? _rackPose.Rotation : deskCamera.transform.rotation;
         float tan = Mathf.Tan(_readingFov * 0.5f * Mathf.Deg2Rad);
         float aspect = Screen.height > 0 ? (float)Screen.width / Screen.height : 16f / 9f;
-        Vector3 ray = t.forward + t.up * ((viewport.y * 2f - 1f) * tan) + t.right * ((viewport.x * 2f - 1f) * tan * aspect);
+        Vector3 ray = turn * Vector3.forward + turn * Vector3.up * ((viewport.y * 2f - 1f) * tan) + turn * Vector3.right * ((viewport.x * 2f - 1f) * tan * aspect);
         if (ray.y > -1e-5f)
             return false;
-        float along = (height - t.position.y) / ray.y;
-        point = t.position + ray * along;
+        float along = (height - position.y) / ray.y;
+        point = position + ray * along;
         return along > 0f;
     }
 
