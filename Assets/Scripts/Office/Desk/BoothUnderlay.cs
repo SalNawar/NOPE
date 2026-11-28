@@ -44,8 +44,8 @@ public sealed class BoothUnderlay : MonoBehaviour
     /// <summary>The desk's front apron (world, m): its plane just behind the desk's front edge face (z about -1.31), its top behind that face, its bottom under the lowest ray of a 5:4 office frame (y 0.49), with room for the gradient to darken inside the frame (a bottom far below it left the visible part one flat tone).</summary>
     public const float ApronZ = -1.27f, ApronTop = 1.02f, ApronBottom = 0.3f, ApronHalfWidth = 3f;
 
-    /// <summary>The hall floor's tone and the counter's shade at its foot (sRGB): the up-facing plate shows about 1.5 times brighter under the hour's light, so the far end lands on the painted floor's (85, 71, 53) just above the counter (the office still, day 1).</summary>
-    private static readonly Color32 FloorFar = new Color32(56, 48, 38, 255), FloorNear = new Color32(45, 37, 29, 255);
+    /// <summary>The hall floor's tone and the counter's shade at its foot (sRGB): a tilting camera sees this plate through the window under the canvas's lower edge, so it continues the painted floor there (the window-band task: the plate renders at about 0.88 of its paint, day 1 at 09:14, so the far end lands on the painted floor's (134, 115, 67) at the canvas's lip; the old (56, 48, 38) showed as a dark band, luma about 35, under the light floor).</summary>
+    private static readonly Color32 FloorFar = new Color32(152, 131, 76, 255), FloorNear = new Color32(129, 111, 65, 255);
 
     /// <summary>The skirt's tones (sRGB) from its foot (v 0) to its lip (v 1): the shade of the floor, then the render of the old apron's rows up through the face's tone at the lip (calibrated on the 5:4 office still: the face renders 88 47 27 at the lip, 72 39 19 at the old seam, 26 14 6 at the frame's foot).</summary>
     private static readonly (float v, Color32 colour)[] SkirtStops =
@@ -76,10 +76,12 @@ public sealed class BoothUnderlay : MonoBehaviour
         Shader shader = Shader.Find(PaintedShader);
         if (shader == null)
             return underlay;
+        float wellEnd = float.MaxValue;
         if (bars != null)
         {
             Bounds b = bars.bounds;
             var foot = new Vector3(0f, b.min.y, b.min.z);
+            wellEnd = DeskPaintedMap.WellFloorEnd(OfficeEye.y, OfficeEye.z, foot.y, foot.z, Margin);
             float slope = (foot.y - OfficeEye.y) / (foot.z - OfficeEye.z);
             float nearY = foot.y - Margin;
             float farY = nearY + slope * (FloorEnd - foot.z);
@@ -103,6 +105,7 @@ public sealed class BoothUnderlay : MonoBehaviour
         for (int i = 0; i < DeskPaintedMap.WellFloor.Length; i++)
         {
             (float x0, float z0, float x1, float z1) = DeskPaintedMap.WellFloor[i];
+            z1 = Mathf.Min(z1, wellEnd); // past it the counter's floor lies lower and the window behind the bars would show this plate
             var plate = new[] { new Vector3(x0, y, z0), new Vector3(x1, y, z0), new Vector3(x0, y, z1), new Vector3(x1, y, z1) };
             Surface(root.transform, i == 0 ? "Desk well floor" : "Desk well floor (left back)", plate, Gradient(WellShadow, WellShadow), shader);
         }

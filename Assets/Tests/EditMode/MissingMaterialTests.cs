@@ -58,4 +58,19 @@ public class MissingMaterialTests
         }
         Assert.IsEmpty(faults, string.Join("\n", faults));
     }
+
+    /// <summary>HallCityExterior finds these shaders by name at run time; a material of the AnimeHall build scene must use each, so the build cannot strip them.</summary>
+    [Test]
+    public void ShadersFoundByNameAtRunTime_AreKeptByTheAnimeHallScene()
+    {
+        try { Application.GetStackTraceLogType(LogType.Log); }
+        catch (System.Security.SecurityException) { Assert.Ignore("Needs the Unity editor (asset dependencies): the offline runner skips it."); }
+        var kept = new HashSet<string>(AssetDatabase.GetDependencies("Assets/Art/Office/AnimeHallLayers/AnimeHall.unity", true));
+        foreach (string name in new[] { "NOPE/Hall Waiting Bay Repair", "NOPE/Hall Deep Layout" })
+        {
+            Shader shader = Shader.Find(name);
+            Assert.IsNotNull(shader, name);
+            Assert.IsTrue(kept.Contains(AssetDatabase.GetAssetPath(shader)), $"{name}: no material of AnimeHall.unity uses it, so the built player strips it");
+        }
+    }
 }

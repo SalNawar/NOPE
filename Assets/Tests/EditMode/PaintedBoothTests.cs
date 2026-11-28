@@ -197,6 +197,27 @@ public class PaintedBoothTests
     }
 
     /// <summary>
+    /// Saleh 2026-10-28: "things have these black visual glitches as the camera move" (the window-band task): past the bars' foot the
+    /// counter's floor sinks under the well floor's height, so the well floor lay above it there and a tilting camera saw it through the
+    /// window behind the bars as a flat dark band (luma 11 to 13; the probe of 2026-11-28 hid each plate in turn). The well floor ends
+    /// where the counter's floor passes under it: the office eye never sees its end and nothing is left open between the two plates.
+    /// The bars' foot is the one measured in that probe (the counter floor's bounds: 16.405 m deep, 4.871 m of drop).
+    /// </summary>
+    [Test]
+    public void TheWellFloor_EndsWhereTheCountersFloorPassesUnderIt()
+    {
+        const float eyeY = 2.16f, eyeZ = -2.62f, footY = 1.2351f, footZ = 0.495f, margin = 0.03f;
+        float end = DeskPaintedMap.WellFloorEnd(eyeY, eyeZ, footY, footZ, margin);
+        float slope = (footY - eyeY) / (footZ - eyeZ);
+        Assert.AreEqual(DeskPaintedMap.WellFloorY, footY - margin + slope * (end - footZ), 1e-4f, "the counter's floor is at the well floor's height there");
+        Assert.That(end, Is.GreaterThan(footZ).And.LessThan(DeskPaintedMap.WellFloor[0].z1), "it ends behind the bars' foot, short of the map's 1.40 m");
+        Assert.That(footY + slope * (end - footZ), Is.GreaterThan(DeskPaintedMap.WellFloorY), "the office eye's sight line over the foot passes above its end");
+        string underlay = Read("Assets/Scripts/Office/Desk/BoothUnderlay.cs");
+        StringAssert.Contains("wellEnd = DeskPaintedMap.WellFloorEnd(OfficeEye.y, OfficeEye.z, foot.y, foot.z, Margin);", underlay, "BoothUnderlay takes the end from the bars it lays the counter's floor from");
+        StringAssert.Contains("z1 = Mathf.Min(z1, wellEnd);", underlay, "and cuts both rectangles there");
+    }
+
+    /// <summary>
     /// Saleh 2026-10-28: "textures are terrible when you go overhead". The reading view sees the counter row's and the machines'
     /// painted faces at a grazing angle; every painted texture takes the hardware's most anisotropic taps (16, not 8), and the
     /// importer's version moves so Unity imports the folder again. The .meta files carry the same level, so a reimport changes nothing.
