@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "unproven_denial (2026-11-28, unproven-denial, round 1): day 19 from a fresh start (the day jump is rig help, as in person_d2); personQueue lists the queue. Case 1 (Laila, honest) is approved with nothing read, which is right. Case 2 (Nazik, a real liar: lie FalseOrigin, a Papers tell, liar True) is DENIED with nothing read and nothing logged, by real stamp and hand-back drags. Asserts: the case is a liar; the verdict is wrong, carries a slip and is flagged an unproven denial with the key citation.unproven; the slip lies on the desk with that reason and a lifted cap height of at least 10 px at 1920x1080; exactly one penalty is counted (the day's first citation is a free warning, so no money is deducted; the second would deduct)."
+   "text": "unproven_denial (2026-11-28, unproven-denial, round 1): day 19 from a fresh start (the day jump is rig help, as in person_d2); personQueue lists the queue. Case 1 (Laila, honest) is decided right by the DecideCorrectly cheat (rig help: the stamp press of day 19 gives Nothing in this rig, an open item). Case 2 (Nazik, a real liar: lie FalseOrigin, a Papers tell, liar True) is DENIED with nothing read and nothing logged, by real stamp and hand-back drags. Asserts: the case is a liar; the verdict is wrong, carries a slip and is flagged an unproven denial with the key citation.unproven; the slip lies on the desk with that reason and a lifted cap height of at least 10 px at 1920x1080; exactly one penalty is counted (the day's first citation is a free warning, so no money is deducted; the second would deduct)."
   },
   {
    "op": "title"
@@ -69,71 +69,19 @@
    "f": 2
   },
   {
-   "op": "counterDrag",
-   "name": "d19c1_passport",
-   "text": "office"
+   "op": "cheat",
+   "name": "DecideCorrectly"
   },
   {
    "op": "wait",
    "f": 2
   },
   {
-   "op": "key",
-   "key": "Space"
-  },
-  {
-   "op": "wait",
-   "f": 1
-  },
-  {
-   "op": "key",
-   "key": "Space"
-  },
-  {
-   "op": "wait",
-   "f": 1
-  },
-  {
-   "op": "personDecide"
-  },
-  {
-   "op": "stampView",
-   "n": 1
-  },
-  {
-   "op": "personSettle"
-  },
-  {
-   "op": "stampAim",
-   "text": "readout",
-   "n": -1,
-   "x": 0.5,
-   "y": 0.73,
-   "name": "d19c1_stamp"
-  },
-  {
-   "op": "wait",
-   "f": 1
-  },
-  {
-   "op": "stampView",
-   "n": 0
-  },
-  {
-   "op": "personSettle"
-  },
-  {
-   "op": "stampHandBack",
-   "n": 0,
-   "name": "d19c1"
-  },
-  {
-   "op": "wait",
-   "f": 1
-  },
-  {
    "op": "personVerdict",
    "name": "d19c1"
+  },
+  {
+   "op": "personWatch"
   },
   {
    "op": "waitTraveller",
