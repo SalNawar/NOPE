@@ -3,30 +3,104 @@
   "owner": "TRAVELLER-SHADOW-PORTAL",
   "seed": 12345,
   "steps": [
-    { "op": "note", "text": "traveller-shadow-portal (close-the-feedback, iteration 10; audit items hall-art-16, city-37, hall-art-10). Day 1, seed 12345, tutorial off, 1920x1080, frames at full width. Case 1 is approved (portal 01), case 2 is denied. Sequences: tv_arrive (the call and the arrival glitch), tv_leave_ok (the hand-back, the walk to the portal, the glitch-out, the next arrival), tv_leave_no (a denied leave). player.log carries the times: Entering HandleDecision t, Traveller left t (the bell can call), Traveller shown t." },
-    { "op": "title" },
-    { "op": "camres", "w": 1920, "h": 1080 },
-    { "op": "newRun", "text": "Biscuit" },
-    { "op": "waitOffice", "n": 1 },
-    { "op": "startShift" },
-    { "op": "cheat", "name": "Tutorial", "n": 0 },
-    { "op": "wait", "f": 1 },
-    { "op": "capw", "n": 1920 },
-    { "op": "recstart", "name": "tv_arrive" },
-    { "op": "sign" },
-    { "op": "waitTraveller", "f": 90 },
-    { "op": "wait", "f": 1.5 },
-    { "op": "recstop" },
-    { "op": "still", "name": "tv_counter" },
-    { "op": "cheat", "name": "DecideCorrectly" },
-    { "op": "recstart", "name": "tv_leave_ok" },
-    { "op": "waitTraveller", "f": 90 },
-    { "op": "wait", "f": 1.5 },
-    { "op": "recstop" },
-    { "op": "cheat", "name": "DecideCorrectly" },
-    { "op": "recstart", "name": "tv_leave_no" },
-    { "op": "waitTraveller", "f": 90 },
-    { "op": "wait", "f": 1.5 },
-    { "op": "recstop" }
+    {
+      "op": "note",
+      "text": "traveller-shadow-portal (close-the-feedback, iteration 10; audit items hall-art-16, city-37, hall-art-10). Day 1, seed 12345, tutorial off, 1920x1080, frames at full width. Case 1 is approved (portal 01), case 2 is denied. Sequences: tv_arrive (the call and the arrival glitch), tv_leave_ok (the hand-back, the walk to the portal, the glitch-out, the next arrival), tv_leave_no (a denied leave). player.log carries the times: Entering HandleDecision t, Traveller left t (the bell can call), Traveller shown t."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "note",
+      "text": "frames at 1920 wide"
+    },
+    {
+      "op": "recstart",
+      "name": "tv_arrive",
+      "w": 1920
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recstop"
+    },
+    {
+      "op": "still",
+      "name": "tv_counter"
+    },
+    {
+      "op": "cheat",
+      "name": "DecideCorrectly"
+    },
+    {
+      "op": "recstart",
+      "name": "tv_leave_ok",
+      "w": 1920
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recstop"
+    },
+    {
+      "op": "cheat",
+      "name": "DecideCorrectly"
+    },
+    {
+      "op": "recstart",
+      "name": "tv_leave_no",
+      "w": 1920
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recstop"
+    }
   ]
 }

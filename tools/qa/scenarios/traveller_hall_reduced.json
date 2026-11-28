@@ -40,12 +40,13 @@
       "f": 1
     },
     {
-      "op": "capw",
-      "n": 1920
+      "op": "note",
+      "text": "frames at 1920 wide"
     },
     {
       "op": "recstart",
-      "name": "tv_arrive"
+      "name": "tv_arrive",
+      "w": 1920
     },
     {
       "op": "sign"
@@ -71,7 +72,8 @@
     },
     {
       "op": "recstart",
-      "name": "tv_leave_ok"
+      "name": "tv_leave_ok",
+      "w": 1920
     },
     {
       "op": "waitTraveller",
@@ -90,7 +92,8 @@
     },
     {
       "op": "recstart",
-      "name": "tv_leave_no"
+      "name": "tv_leave_no",
+      "w": 1920
     },
     {
       "op": "waitTraveller",
