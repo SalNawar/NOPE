@@ -2749,6 +2749,10 @@ MonoBehaviour:
     text: "{0} ERRATO \xB7 la foto sui documenti non \xE8 il viaggiatore alla scrivania"
     gloss: 0
     tier: 0
+  - key: confront.noValueLabel
+    text: "La foto non corrisponde"
+    gloss: 0
+    tier: 0
   - key: deviation.hiddenMismatch.papers
     text: "{0} ERRATO \xB7 documenti: \"{1}\"  /  la macchina legge: \"{2}\""
     gloss: 0

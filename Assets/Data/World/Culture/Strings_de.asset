@@ -2742,6 +2742,10 @@ MonoBehaviour:
     text: "{0} FALSCH \xB7 das Foto in den Papieren ist nicht der Reisende am Schreibtisch"
     gloss: 0
     tier: 0
+  - key: confront.noValueLabel
+    text: "Das Foto stimmt nicht \u00FCberein"
+    gloss: 0
+    tier: 0
   - key: deviation.hiddenMismatch.papers
     text: "{0} FALSCH \xB7 Papiere: \u201E{1}\u201C  /  die Maschine liest: \u201E{2}\u201C"
     gloss: 0
