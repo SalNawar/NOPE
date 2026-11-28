@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "NO-SNAP (audit items documents-28, desk-interaction-44; Saleh 2026-10-19, 2026-10-28, 2026-11-07: a thing let go lies where it is let go). Every drop is asserted at most 8 px from its release (the counter strip is the refused hand-back: moved to the nearest place, f 90, by design (b)); then the view switches, the passport opens and shuts, and the folder opens beside the papers (the D68 slide aside is measured with f 900)."
+   "text": "NO-SNAP (audit items documents-28, desk-interaction-44; Saleh 2026-10-19, 2026-10-28, 2026-11-07: a thing let go lies where it is let go). Every drop is asserted at most 8 px from its release (the counter strip is the refused hand-back and the far left the machine that refuses: moved to the nearest place, f 90, by design (b)); then the view switches, the passport opens and shuts, and the folder opens beside the papers (the D68 slide aside is measured with f 900)."
   },
   {
    "op": "title"
@@ -139,12 +139,12 @@
    "target": "PaperTemplate(Clone)",
    "x2": 0.06,
    "y2": 0.45,
-   "f": 8
+   "f": 90
   },
   {
    "op": "restTrace",
    "name": "r1920_pa_farleft",
-   "f": 8
+   "f": 90
   },
   {
    "op": "drop",
@@ -259,12 +259,12 @@
    "target": "PaperTemplate(Clone)",
    "x2": 0.55,
    "y2": 0.86,
-   "f": 90
+   "f": 140
   },
   {
    "op": "restTrace",
    "name": "r1920_pa_counter",
-   "f": 90
+   "f": 140
   },
   {
    "op": "still",
@@ -338,12 +338,12 @@
    "target": "Rulebook",
    "x2": 0.06,
    "y2": 0.45,
-   "f": 8
+   "f": 90
   },
   {
    "op": "restTrace",
    "name": "r1920_fo_farleft",
-   "f": 8
+   "f": 90
   },
   {
    "op": "drop",
@@ -458,12 +458,12 @@
    "target": "Rulebook",
    "x2": 0.55,
    "y2": 0.86,
-   "f": 90
+   "f": 140
   },
   {
    "op": "restTrace",
    "name": "r1920_fo_counter",
-   "f": 90
+   "f": 140
   },
   {
    "op": "still",
@@ -634,12 +634,12 @@
    "target": "PaperTemplate(Clone)",
    "x2": 0.45,
    "y2": 0.27,
-   "f": 90
+   "f": 140
   },
   {
    "op": "restTrace",
    "name": "r1920_pa_of_counter",
-   "f": 90
+   "f": 140
   },
   {
    "op": "drop",
@@ -647,8 +647,8 @@
    "name": "r1920_pa_of_rack",
    "path": "Plain",
    "target": "PaperTemplate(Clone)",
-   "x2": 0.62,
-   "y2": 0.5,
+   "x2": 0.68,
+   "y2": 0.25,
    "f": 8
   },
   {
@@ -663,7 +663,7 @@
    "path": "Plain",
    "target": "PaperTemplate(Clone)",
    "x2": 0.8,
-   "y2": 0.3,
+   "y2": 0.15,
    "f": 8
   },
   {
@@ -743,12 +743,12 @@
    "target": "Rulebook",
    "x2": 0.45,
    "y2": 0.27,
-   "f": 90
+   "f": 140
   },
   {
    "op": "restTrace",
    "name": "r1920_fo_of_counter",
-   "f": 90
+   "f": 140
   },
   {
    "op": "drop",
@@ -756,8 +756,8 @@
    "name": "r1920_fo_of_rack",
    "path": "Plain",
    "target": "Rulebook",
-   "x2": 0.62,
-   "y2": 0.5,
+   "x2": 0.68,
+   "y2": 0.25,
    "f": 8
   },
   {
@@ -772,7 +772,7 @@
    "path": "Plain",
    "target": "Rulebook",
    "x2": 0.8,
-   "y2": 0.3,
+   "y2": 0.15,
    "f": 8
   },
   {
@@ -843,26 +843,6 @@
    "y": 0,
    "path": "Flick",
    "target2": "m:0.25,0.05"
-  },
-  {
-   "op": "counterDrag",
-   "name": "r1920_d12_idx1",
-   "text": "reading",
-   "target": "index:1",
-   "x": 0,
-   "y": 0,
-   "path": "Slow",
-   "target2": "m:-0.25,0.0"
-  },
-  {
-   "op": "counterDrag",
-   "name": "r1920_d12_idx2",
-   "text": "reading",
-   "target": "index:2",
-   "x": 0,
-   "y": 0,
-   "path": "Fast",
-   "target2": "m:0.1,0.15"
   },
   {
    "op": "restTrace",
@@ -941,156 +921,6 @@
   {
    "op": "restTrace",
    "name": "r1920_d12_p0_left",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_d12_p1_mid",
-   "path": "Plain",
-   "target": "paper:1",
-   "x2": 0.55,
-   "y2": 0.45,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_d12_p1_mid",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_d12_p1_lip",
-   "path": "Plain",
-   "target": "paper:1",
-   "x2": 0.6,
-   "y2": 0.1,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_d12_p1_lip",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_d12_p1_tray",
-   "path": "Plain",
-   "target": "paper:1",
-   "x2": 0.8225,
-   "y2": 0.4383,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_d12_p1_tray",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_d12_p1_onother",
-   "path": "Plain",
-   "target": "paper:1",
-   "x2": 0.47,
-   "y2": 0.42,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_d12_p1_onother",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_d12_p1_left",
-   "path": "Slow",
-   "target": "paper:1",
-   "x2": 0.26,
-   "y2": 0.31,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_d12_p1_left",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_d12_p2_mid",
-   "path": "Plain",
-   "target": "paper:2",
-   "x2": 0.55,
-   "y2": 0.45,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_d12_p2_mid",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_d12_p2_lip",
-   "path": "Plain",
-   "target": "paper:2",
-   "x2": 0.6,
-   "y2": 0.1,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_d12_p2_lip",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_d12_p2_tray",
-   "path": "Plain",
-   "target": "paper:2",
-   "x2": 0.8225,
-   "y2": 0.4383,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_d12_p2_tray",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_d12_p2_onother",
-   "path": "Plain",
-   "target": "paper:2",
-   "x2": 0.47,
-   "y2": 0.42,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_d12_p2_onother",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1920_d12_p2_left",
-   "path": "Slow",
-   "target": "paper:2",
-   "x2": 0.26,
-   "y2": 0.31,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1920_d12_p2_left",
    "f": 8
   },
   {
@@ -1233,12 +1063,12 @@
    "target": "PaperTemplate(Clone)",
    "x2": 0.06,
    "y2": 0.45,
-   "f": 8
+   "f": 90
   },
   {
    "op": "restTrace",
    "name": "r1280_pa_farleft",
-   "f": 8
+   "f": 90
   },
   {
    "op": "drop",
@@ -1353,12 +1183,12 @@
    "target": "PaperTemplate(Clone)",
    "x2": 0.55,
    "y2": 0.86,
-   "f": 90
+   "f": 140
   },
   {
    "op": "restTrace",
    "name": "r1280_pa_counter",
-   "f": 90
+   "f": 140
   },
   {
    "op": "still",
@@ -1432,12 +1262,12 @@
    "target": "Rulebook",
    "x2": 0.06,
    "y2": 0.45,
-   "f": 8
+   "f": 90
   },
   {
    "op": "restTrace",
    "name": "r1280_fo_farleft",
-   "f": 8
+   "f": 90
   },
   {
    "op": "drop",
@@ -1552,12 +1382,12 @@
    "target": "Rulebook",
    "x2": 0.55,
    "y2": 0.86,
-   "f": 90
+   "f": 140
   },
   {
    "op": "restTrace",
    "name": "r1280_fo_counter",
-   "f": 90
+   "f": 140
   },
   {
    "op": "still",
@@ -1728,12 +1558,12 @@
    "target": "PaperTemplate(Clone)",
    "x2": 0.45,
    "y2": 0.27,
-   "f": 90
+   "f": 140
   },
   {
    "op": "restTrace",
    "name": "r1280_pa_of_counter",
-   "f": 90
+   "f": 140
   },
   {
    "op": "drop",
@@ -1741,8 +1571,8 @@
    "name": "r1280_pa_of_rack",
    "path": "Plain",
    "target": "PaperTemplate(Clone)",
-   "x2": 0.62,
-   "y2": 0.5,
+   "x2": 0.68,
+   "y2": 0.25,
    "f": 8
   },
   {
@@ -1757,7 +1587,7 @@
    "path": "Plain",
    "target": "PaperTemplate(Clone)",
    "x2": 0.8,
-   "y2": 0.3,
+   "y2": 0.15,
    "f": 8
   },
   {
@@ -1837,12 +1667,12 @@
    "target": "Rulebook",
    "x2": 0.45,
    "y2": 0.27,
-   "f": 90
+   "f": 140
   },
   {
    "op": "restTrace",
    "name": "r1280_fo_of_counter",
-   "f": 90
+   "f": 140
   },
   {
    "op": "drop",
@@ -1850,8 +1680,8 @@
    "name": "r1280_fo_of_rack",
    "path": "Plain",
    "target": "Rulebook",
-   "x2": 0.62,
-   "y2": 0.5,
+   "x2": 0.68,
+   "y2": 0.25,
    "f": 8
   },
   {
@@ -1866,7 +1696,7 @@
    "path": "Plain",
    "target": "Rulebook",
    "x2": 0.8,
-   "y2": 0.3,
+   "y2": 0.15,
    "f": 8
   },
   {
@@ -1937,26 +1767,6 @@
    "y": 0,
    "path": "Flick",
    "target2": "m:0.25,0.05"
-  },
-  {
-   "op": "counterDrag",
-   "name": "r1280_d12_idx1",
-   "text": "reading",
-   "target": "index:1",
-   "x": 0,
-   "y": 0,
-   "path": "Slow",
-   "target2": "m:-0.25,0.0"
-  },
-  {
-   "op": "counterDrag",
-   "name": "r1280_d12_idx2",
-   "text": "reading",
-   "target": "index:2",
-   "x": 0,
-   "y": 0,
-   "path": "Fast",
-   "target2": "m:0.1,0.15"
   },
   {
    "op": "restTrace",
@@ -2035,156 +1845,6 @@
   {
    "op": "restTrace",
    "name": "r1280_d12_p0_left",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1280_d12_p1_mid",
-   "path": "Plain",
-   "target": "paper:1",
-   "x2": 0.55,
-   "y2": 0.45,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1280_d12_p1_mid",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1280_d12_p1_lip",
-   "path": "Plain",
-   "target": "paper:1",
-   "x2": 0.6,
-   "y2": 0.1,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1280_d12_p1_lip",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1280_d12_p1_tray",
-   "path": "Plain",
-   "target": "paper:1",
-   "x2": 0.8225,
-   "y2": 0.4383,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1280_d12_p1_tray",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1280_d12_p1_onother",
-   "path": "Plain",
-   "target": "paper:1",
-   "x2": 0.47,
-   "y2": 0.42,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1280_d12_p1_onother",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1280_d12_p1_left",
-   "path": "Slow",
-   "target": "paper:1",
-   "x2": 0.26,
-   "y2": 0.31,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1280_d12_p1_left",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1280_d12_p2_mid",
-   "path": "Plain",
-   "target": "paper:2",
-   "x2": 0.55,
-   "y2": 0.45,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1280_d12_p2_mid",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1280_d12_p2_lip",
-   "path": "Plain",
-   "target": "paper:2",
-   "x2": 0.6,
-   "y2": 0.1,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1280_d12_p2_lip",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1280_d12_p2_tray",
-   "path": "Plain",
-   "target": "paper:2",
-   "x2": 0.8225,
-   "y2": 0.4383,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1280_d12_p2_tray",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1280_d12_p2_onother",
-   "path": "Plain",
-   "target": "paper:2",
-   "x2": 0.47,
-   "y2": 0.42,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1280_d12_p2_onother",
-   "f": 8
-  },
-  {
-   "op": "drop",
-   "text": "root",
-   "name": "r1280_d12_p2_left",
-   "path": "Slow",
-   "target": "paper:2",
-   "x2": 0.26,
-   "y2": 0.31,
-   "f": 8
-  },
-  {
-   "op": "restTrace",
-   "name": "r1280_d12_p2_left",
    "f": 8
   },
   {

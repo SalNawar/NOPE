@@ -199,4 +199,15 @@ public class HeldBoundTests
         }
         Assert.AreEqual(0.55f - 0.31f / 2f, held, 0.002f, "it stands against the tray's edge, not across it");
     }
+
+    /// <summary>NO-SNAP: a fast drag's first follow already lies inside a keep-out; the sweep starts where the thing lay, so it still stops at the edge.</summary>
+    [Test]
+    public void AFastDragsFirstFollow_DeepInAKeepOut_IsSweptFromWhereTheThingLay()
+    {
+        var bound = new HeldBound();
+        bound.PickUp();
+        var tray = new List<DeskRect> { new DeskRect(0.7f, 0f, 0.3f, 0.4f) };
+        (float x, float y) move = bound.Step(new DeskRect(0.7f, 0f, 0.31f, 0.28f), 0f, 0f, true, Desk(0f), AreaFor, false, tray, new DeskRect(0.1f, 0f, 0.31f, 0.28f));
+        Assert.AreEqual(0.55f - 0.31f / 2f, 0.7f + move.x, 0.002f);
+    }
 }

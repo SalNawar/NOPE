@@ -72,9 +72,12 @@ public sealed class HeldBound
     /// lies over a machine that takes a drop there (DeskController.DockAt):
     /// the step then gives no move but still keeps the bound's state.
     /// <paramref name="keepOut"/> lists what the footprint may not enter (null
-    /// for none).
+    /// for none). <paramref name="from"/> is where the thing lay before the
+    /// drag's first follow (the keep-outs are swept from there: a fast drag's
+    /// first follow can already lie deep inside one); null: the first follow's
+    /// own place.
     /// </summary>
-    public (float x, float y) Step(DeskRect footprint, float growX, float growY, bool onDesk, DeskRect? lies, Func<DeskRect, bool, DeskRect> area, bool overMachine = false, IReadOnlyList<DeskRect> keepOut = null)
+    public (float x, float y) Step(DeskRect footprint, float growX, float growY, bool onDesk, DeskRect? lies, Func<DeskRect, bool, DeskRect> area, bool overMachine = false, IReadOnlyList<DeskRect> keepOut = null, DeskRect? from = null)
     {
         var settled = new DeskRect(footprint.CentreX + growX, footprint.CentreY + growY, footprint.Width, footprint.Height);
         bool pickUp = !_set, crossed = _set && onDesk != _onDesk;
@@ -107,7 +110,12 @@ public sealed class HeldBound
             y -= settled.CentreY;
         }
         float goX = settled.CentreX + x, goY = settled.CentreY + y;
-        if (!overMachine && _placed)
+        if (!_placed)
+        {
+            _lastX = from.HasValue ? from.Value.CentreX + growX : goX;
+            _lastY = from.HasValue ? from.Value.CentreY + growY : goY;
+        }
+        if (!overMachine)
         {
             (goX, goY) = DropResolver.Slide(_lastX, _lastY, goX, goY, settled.Width, settled.Height, keepOut);
             x = goX - settled.CentreX;
