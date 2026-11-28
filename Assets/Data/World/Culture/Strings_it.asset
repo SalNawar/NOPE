@@ -3272,6 +3272,10 @@ MonoBehaviour:
     text: "Sdraiati sul letto per dormire. Il briefing di domani rifletter\u00E0 le scelte di stanotte."
     gloss: 0
     tier: 0
+  - key: home.sleep.radio
+    text: "Alla radio: \u00ab{0}\u00bb"
+    gloss: 0
+    tier: 0
   - key: adopt.title
     text: Adotta un compagno
     gloss: 0

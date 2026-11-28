@@ -3552,6 +3552,10 @@ MonoBehaviour:
     text: "Lie down on the bed to sleep. Tomorrow's briefing will reflect tonight's choices."
     gloss: 0
     tier: 1
+  - key: home.sleep.radio
+    text: "On the radio: \"{0}\""
+    gloss: 0
+    tier: 0
   - key: adopt.title
     text: Adopt a companion
     gloss: 0
