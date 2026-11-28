@@ -16,6 +16,9 @@ public struct InteractionAction
     /// <summary>Optional: drawn in a square at the button's left, the label starting past it (the traveller wheel's kind icons); null keeps a plain label.</summary>
     public Sprite icon;
 
+    /// <summary>A label too long for one line at its full size wraps at that size onto more lines, its ring pill growing in height only (the tell menu's "{category}: {value}"); false keeps the template's one line that shrinks to fit.</summary>
+    public bool wrap;
+
     /// <summary>Invoked when the player issues the action.</summary>
     public Action execute;
 }
@@ -80,6 +83,9 @@ public sealed class InteractionPanelController : MonoBehaviour
             if (action.icon != null && !round)
                 AddIcon(btn.transform, label, action.icon);
 
+            if (action.wrap && !round)
+                Wrap(btn, label);
+
             Action execute = action.execute;
             btn.onClick.AddListener(() => execute?.Invoke());
         }
@@ -113,6 +119,32 @@ public sealed class InteractionPanelController : MonoBehaviour
             RectTransform lr = label.rectTransform;
             lr.offsetMin = new Vector2(Mathf.Max(lr.offsetMin.x, iconPadding * 2f + iconSize), lr.offsetMin.y);
         }
+    }
+
+    /// <summary>
+    /// Lets a label that does not fit one line at its full size wrap at that
+    /// size, its pill growing in height only (a LayoutElement min height that
+    /// RadialLayoutGroup keeps); a label that fits keeps the template's set-up.
+    /// The ring's item size gives the label's room, so only a ring pill wraps.
+    /// The template is NoWrap with auto-size down to the kit's floor
+    /// (SceneUiKit.SkinText): on its 44 px plate a long value fell to that
+    /// floor and still spilled past both ends.
+    /// </summary>
+    private void Wrap(Button button, TMP_Text label)
+    {
+        if (label == null || !actionsRoot.TryGetComponent(out RadialLayoutGroup ring))
+            return;
+        RectTransform lr = label.rectTransform;
+        float width = ring.ItemSize.x + lr.offsetMax.x - lr.offsetMin.x;
+        if (label.GetPreferredValues(label.text, float.PositiveInfinity, float.PositiveInfinity).x <= width)
+            return;
+        label.fontSize = label.enableAutoSizing ? label.fontSizeMax : label.fontSize;
+        label.enableAutoSizing = false;
+        label.textWrappingMode = TextWrappingModes.Normal;
+        float room = ring.ItemSize.y + lr.offsetMax.y - lr.offsetMin.y;
+        float need = label.GetPreferredValues(label.text, width, float.PositiveInfinity).y;
+        if (need > room)
+            button.gameObject.AddComponent<LayoutElement>().minHeight = ring.ItemSize.y + need - room;
     }
 
     /// <summary>

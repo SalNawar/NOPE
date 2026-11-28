@@ -339,6 +339,7 @@ public sealed class InterviewPresenter
                 label = choice.Label, // the wheel is chrome: the player's language, never a paper's word (BUG-3a, D7)
                 centre = choice.Kind == DialogChoiceKind.Back,
                 icon = _wheel != null ? _wheel.IconFor(choice.Kind) : null,
+                wrap = Confrontations.IsChoiceId(id), // a difference's value can be long: it wraps, never cut
                 execute = () => Choose(id)
             });
         }

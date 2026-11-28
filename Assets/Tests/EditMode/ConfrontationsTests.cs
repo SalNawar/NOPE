@@ -81,6 +81,14 @@ public class ConfrontationsTests
         voice = new Voice(personality, premade, 77)
     };
 
+    [Test]
+    public void IsChoiceId_IsTrueForADifferenceEntryOnly()
+    {
+        Assert.IsTrue(Confrontations.IsChoiceId(Confrontations.ChoiceId(ClueCategory.Destination)), "a difference's entry: its long value wraps on the wheel");
+        Assert.IsFalse(Confrontations.IsChoiceId(InterviewScript.InformNodeId), "the hub's tell entry is not a difference");
+        Assert.IsFalse(Confrontations.IsChoiceId(null));
+    }
+
     // ---- the outcome ----
 
     [Test]
