@@ -209,6 +209,30 @@ public sealed class GuidePrompt : MonoBehaviour
         plate.anchoredPosition = new Vector2(plate.anchoredPosition.x, -at);
     }
 
+    /// <summary>True while the plate hides because a lifted paper leaves it no room (the arrow still shows).</summary>
+    public bool Dodged { get; private set; }
+
+    /// <summary>
+    /// Keeps the plate off the paper lifted to read, which fills <paramref name="paper"/> (screen pixels, y up), when <paramref name="lifted"/>: the plate moves to the
+    /// paper's roomier side and shrinks to fit (ChromeLayout.PlateBesideLifted), or hides when even that leaves no room; else it returns to its quiet place.
+    /// Called by the guide director every frame, before it shows the plate.
+    /// </summary>
+    public void KeepClearOfPaper(bool lifted, Rect paper)
+    {
+        if (plate == null || _canvasRect == null || plate.anchorMin != new Vector2(0f, 1f) || plate.anchorMax != new Vector2(0f, 1f))
+            return; // only the quiet dock (top left) is moved
+        float canvasWidth = _canvasRect.rect.width, k = canvasWidth / Screen.width;
+        (float left, float scale) = lifted ? ChromeLayout.PlateBesideLifted(canvasWidth, paper.xMin * k, paper.xMax * k) : (ChromeLayout.QuietMargin, ChromeLayout.QuietPlateScale);
+        Dodged = scale <= 0f;
+        if (Dodged)
+        {
+            plate.gameObject.SetActive(false);
+            return;
+        }
+        plate.anchoredPosition = new Vector2(left, plate.anchoredPosition.y);
+        plate.localScale = Vector3.one * scale;
+    }
+
     /// <summary>The quiet look's line size range (canvas px).</summary>
     private const float QuietLineLeast = 16f, QuietLineMost = 26f;
 

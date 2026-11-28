@@ -243,7 +243,6 @@ public static class DocLookOps
             (float value, float label) = LeastCaps(paper, camera);
             float bottomPx = ((DeskConfigSO)QaGame.Field(paper, "_config")).readClose.bottomMargin * Screen.height;
             bool fills = top.width >= Screen.width * 0.97f || top.height >= (Screen.height - bottomPx) * 0.97f;
-            bool cropped = top.height > Screen.height - bottomPx + 1f; // the lift crops a tall paper's top (readClose.topCrop)
             float upStep = MostStep(rest, up);
             int frames = up.FindIndex(r => Travel(r, top) <= 0.02f * Mathf.Max(1f, Travel(rest, top))) + 1;
             runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id + "_" + papers.IndexOf(paper) + "_" + QaGame.Field(paper, "_frame"))}_{Screen.width}x{Screen.height}.png"));
@@ -266,12 +265,12 @@ public static class DocLookOps
                 "{0}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px at ({5:0},{6:0})-({7:0},{8:0}), value {9:0.0} px, label {10:0.0} px{11}, lift {12} frames, most step {13:0}% up {14:0}% down, back {15:0.0} px",
                 paper.name, rest.width, rest.height, top.width, top.height, top.xMin, top.yMin, top.xMax, top.yMax, value, label, fills ? " (fills the frame)" : string.Empty,
                 frames, upStep * 100f, downStep * 100f, back));
-            if (value + 1e-3f < valueBar)
+            if (!fills && value + 1e-3f < valueBar) // lift-whole-2: a paper that fills the frame at its whole-paper cap may stay under the bar
                 wrong.Add($"{paper.name} value {value:0.0} px < {valueBar}");
             if (!fills && label + 1e-3f < labelBar)
                 wrong.Add($"{paper.name} label {label:0.0} px < {labelBar}");
-            if (top.xMin < -1f || top.xMax > Screen.width + 1f || (top.yMax > Screen.height + 1f && !cropped))
-                wrong.Add($"{paper.name} leaves the screen");
+            if (top.xMin < 7f || top.xMax > Screen.width - 7f || top.yMax > Screen.height - 7f) // lift-whole-2: whole, with a margin of 8 px
+                wrong.Add($"{paper.name} leaves the screen (8 px margin)");
             if (top.yMin < bottomPx - 1f)
                 wrong.Add($"{paper.name} bottom {top.yMin:0} px under the band {bottomPx:0} px");
             if (most > 1)

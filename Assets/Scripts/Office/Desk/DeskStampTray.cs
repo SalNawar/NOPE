@@ -1220,11 +1220,19 @@ public sealed class DeskStampTray : MonoBehaviour
         return Pick(ray, AimLength, out Vector3 point) != null ? point : (Vector3?)null;
     }
 
+    /// <summary>True while the hint was last laid for a lifted paper (it hides then).</summary>
+    private bool _hintLifted;
+
     /// <summary>Moves the cradles, each dater (the stroke, the bounce, the way back, its answer to the hand, the wheels) and lets a note go once its time is up.</summary>
     private void Update()
     {
         float dt = UiMotion.Delta(Time.unscaledDeltaTime);
         MoveCradles(dt);
+        if (DeskDocument.ReadLifted != _hintLifted)
+        {
+            _hintLifted = DeskDocument.ReadLifted;
+            Show();
+        }
         Vector3? hand = Hand(out Ray pointer);
         foreach (Handle handle in _handles)
             Move(handle, dt, hand, pointer);
@@ -1512,7 +1520,7 @@ public sealed class DeskStampTray : MonoBehaviour
         }
         if (hint == null)
             return;
-        string key = _passport < 0 ? null
+        string key = _passport < 0 || DeskDocument.ReadLifted ? null // a paper lifted to read keeps the hint off its print
             : _noteKey ?? (!_live ? null : _flow.CanHandBack ? "stamp.hint.handBack" : _carried != null ? "stamp.hint.place" : null);
         GameObject plate = hint.transform.parent != null ? hint.transform.parent.gameObject : hint.gameObject;
         if (plate.activeSelf != (key != null))
