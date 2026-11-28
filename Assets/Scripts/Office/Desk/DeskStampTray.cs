@@ -450,6 +450,8 @@ public sealed class DeskStampTray : MonoBehaviour
             return;
         rack.localScale = Vector3.one * config.stampDrawerScale;
         rack.position -= Vector3.up * Underside();
+        _laidAt = rack.position;
+        _laid = true;
         rack.gameObject.SetActive(true);
         LayShadow();
     }
@@ -674,8 +676,7 @@ public sealed class DeskStampTray : MonoBehaviour
             deskView.Return();
         else
         {
-            deskView.ShowRack(); // D81: from the office view it tilts in on the rack; from the mat framing it pans to the rack
-            Sounds.Play(SoundCues.DrawerOpen);
+            deskView.ShowRack(); // D81: from the office view it tilts in on the rack; from the mat framing it pans to the rack (the drawer opens with the view: MoveDrawer)
             Present();
         }
     }
@@ -1492,6 +1493,59 @@ public sealed class DeskStampTray : MonoBehaviour
         handle.Returning = true;
     }
 
+    /// <summary>The drawer's slide: 0 closed (sunk under the desk's top), 1 out.</summary>
+    private Spring _slide = Spring.At(0f);
+
+    /// <summary>Where the rack was laid (its place when out), and whether it was laid.</summary>
+    private Vector3 _laidAt;
+    private bool _laid, _wasOpen, _out, _hidden;
+
+    /// <summary>The rack's renderers (gathered when the drawer opens or closes; the painted look is worn after Lay).</summary>
+    private Renderer[] _rackRenderers = System.Array.Empty<Renderer>();
+
+    /// <summary>
+    /// The stamp drawer (Saleh: "the stamp drawer is always visible??", "a heavy
+    /// brass drawer ... as the drawer opens when you summon the stamps"): it
+    /// rests closed, sunk under the desk's top and unseen, until the desk view
+    /// is on with a case open (<paramref name="open"/>; <paramref name="away"/>:
+    /// a dater is out, so it stays out). It slides up on a heavy spring and one
+    /// drawer_open cue plays as it starts; the daters take input once it is out.
+    /// </summary>
+    private void MoveDrawer(float dt, bool open, bool away)
+    {
+        if (!_laid || config == null)
+            return;
+        bool want = open || away;
+        if (want != _wasOpen)
+        {
+            _wasOpen = want;
+            _rackRenderers = rack.GetComponentsInChildren<Renderer>(true);
+            if (want)
+                Sounds.Play(SoundCues.DrawerOpen);
+        }
+        _slide.Target = want ? 1f : 0f;
+        if (UiMotion.Amount.Still)
+            _slide.Snap(_slide.Target);
+        else
+            _slide.Step(dt, config.stampDrawerSlide);
+        float out01 = Mathf.Clamp01(_slide.Value);
+        rack.position = _laidAt - Vector3.up * (config.stampDrawerSink * (1f - out01));
+        bool hide = !want && out01 < 0.002f;
+        if (hide != _hidden)
+        {
+            _hidden = hide;
+            foreach (Renderer r in _rackRenderers)
+                if (r != null)
+                    r.enabled = !hide;
+        }
+        bool isOut = want && out01 >= 0.97f;
+        if (isOut != _out)
+        {
+            _out = isOut;
+            Show();
+        }
+    }
+
     /// <summary>
     /// The cradles this frame (DrawerSequence on MotionKnobs' cradle tunings;
     /// a snap under Reduced Motion): up while a case is open (the passport
@@ -1501,12 +1555,13 @@ public sealed class DeskStampTray : MonoBehaviour
     /// </summary>
     private void MoveCradles(float dt)
     {
-        bool open = _passport >= 0;
-        if (drawer == null || (_drawer.Closed && !open))
-            return;
         bool away = false;
         foreach (Handle h in _handles)
             away |= h == _carried || h.Stroke != Stroke.None || h.Returning;
+        bool open = _passport >= 0 && (deskView == null || deskView.IsOn);
+        MoveDrawer(dt, open, away);
+        if (drawer == null || (_drawer.Closed && !open))
+            return;
         DrawerEvents events = _drawer.Step(dt, open, UiMotion.Knobs, UiMotion.Amount.Still, away);
         drawer.Pose(_drawer.Raise(DrawerSequence.Denied), _drawer.Raise(DrawerSequence.Approved));
         if (events != DrawerEvents.None)
@@ -1546,7 +1601,7 @@ public sealed class DeskStampTray : MonoBehaviour
     }
 
     /// <summary>True while <paramref name="handle"/> takes input: the daters are live, its cradle is locked upright (the built rack's daters stand all the time) and it is not mid-stroke (a re-grab can never cut a stroke: BUG-40a).</summary>
-    private bool Usable(Handle handle) => _acts && !_deadHold && (drawer == null || _drawer.Locked(handle.Lane)) && handle.Stroke == Stroke.None;
+    private bool Usable(Handle handle) => _acts && !_deadHold && (_out || !_laid) && (drawer == null || _drawer.Locked(handle.Lane)) && handle.Stroke == Stroke.None;
 
     /// <summary>The daters' input (Usable) and the hint: a note while it lasts; else, a dater carried, to let it go on the passport, or (stamped) to hand the papers back on the counter.</summary>
     private void Show()
