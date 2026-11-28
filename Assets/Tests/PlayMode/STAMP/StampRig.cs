@@ -1651,44 +1651,25 @@ public static class StampRig
             yield return FixedStep(Settle(runner.Input.Play(path), 10));
             Report(runner, $"== stampHandBack {step.name}: passport {passport.Index} from {from} to the counter at {path.End}");
         }
-        yield return EndCase(runner, game, inst, string.Equals(step.text, "keepSlip", StringComparison.OrdinalIgnoreCase));
+        yield return EndCase(game, inst);
     }
 
-    /// <summary>Waits until the case has ended after a hand-back, acknowledging a citation slip that holds the day.</summary>
-    private static IEnumerator EndCase(QaRunner runner, GameManager game, CaseInstance inst, bool keepSlip = false)
+    /// <summary>Waits until the case has ended after a hand-back (a wrong call's citation is a slip on the desk: nothing to acknowledge, D15).</summary>
+    private static IEnumerator EndCase(GameManager game, CaseInstance inst)
     {
-        // The case ends: the papers go; a citation slip (a wrong call) shows after it and holds the day until the player acknowledges it.
         float until = Time.realtimeSinceStartup + 25f;
         int quiet = 0;
-        bool keptSlip = false;
         while (Time.realtimeSinceStartup < until)
         {
-            var office = QaGame.Find<OfficeUIController>();
-            var ack = office != null ? QaGame.Field(office, "citationContinueButton") as UnityEngine.UI.Button : null;
-            if (ack != null && ack.isActiveAndEnabled && ack.interactable && QaGame.ScreenPoint(ack.gameObject) is Vector2 at)
-            {
-                // text keepSlip (person_wrong): the slip stays up for the rig to read; the scenario presses its button
-                if (keepSlip)
-                {
-                    keptSlip = true;
-                    break;
-                }
-                // The slip drops in and prints first; the button takes the click once it shows.
-                yield return QaGame.Frames(20);
-                Report(runner, $"   a citation slip: {QaGame.Where(ack.gameObject)} acknowledged");
-                yield return runner.Input.Play(QaPaths.Click(QaGame.ScreenPoint(ack.gameObject) ?? at));
-                yield return QaGame.Frames(10);
-                quiet = 0;
-                continue;
-            }
             bool ended = game == null || game.ActiveCase != inst || !QaGame.TravellerAtDesk();
             if (ended && ++quiet > 60)
                 break;
             yield return null;
         }
-        if (!keptSlip && game != null && game.ActiveCase == inst && QaGame.TravellerAtDesk())
+        if (game != null && game.ActiveCase == inst && QaGame.TravellerAtDesk())
             throw new TimeoutException("stampHandBack: the case did not end.");
     }
+
     // ---------------- stampHandBackAt ----------------
 
     /// <summary>
@@ -1772,7 +1753,7 @@ public static class StampRig
             "the stamped passport held and let go in the counter strip" + (fails.Count > 0 ? "; FAIL: " + string.Join("; ", fails) : string.Empty));
         Report(runner, $"== handbackat.{name}: {(fails.Count == 0 ? "PASS" : "FAIL")} {measured}");
         if (handedBack)
-            yield return EndCase(runner, game, inst);
+            yield return EndCase(game, inst);
     }
 
     // ---------------- stampView, stampStack ----------------

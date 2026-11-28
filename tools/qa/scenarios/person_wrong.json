@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "person_wrong (2026-11-13, person-play-more): day 1, the first traveller (an honest one: the tutorial approves them) is read by real input like person_d1 and then DENIED on purpose (personDecide text wrong). The stamp and the hand-back are real drags. Asserts: the verdict is wrong and carries a slip; the slip shows (the CITED slip of OfficeUIController); its reason line is the mistake of the verdict (MistakeKey) and is on the screen; the least cap height of the slip lines is at least 11 px at 1920x1080 and at 1280x1024; exactly one penalty is counted (citations today 1, slips in the ledger 1, wrong verdicts 1, stability moved once by the verdict delta), also after the slip is acknowledged by a real click on its button; the next traveller then comes. No cheat. The game findings are in person_report.txt."
+      "text": "person_wrong (2026-11-13, person-play-more): day 1, the first traveller (an honest one: the tutorial approves them) is read by real input like person_d1 and then DENIED on purpose (personDecide text wrong). The stamp and the hand-back are real drags. Asserts: the verdict is wrong and carries a slip; the slip shows (the CITED slip of OfficeUIController); its reason line is the mistake of the verdict (MistakeKey) and is on the screen; the least cap height of the slip lines is at least 11 px at 1920x1080 and at 1280x1024; exactly one penalty is counted (citations today 1, slips in the ledger 1, wrong verdicts 1, stability moved once by the verdict delta), with no button: the slip is a desk paper (D15); the next traveller then comes. No cheat. The game findings are in person_report.txt. D15 (citation-slip): the slip is a paper on the desk, moved by a real drag, with no button; the cap height is read in the office view and in the desk view."
     },
     {
       "op": "title"
@@ -176,7 +176,6 @@
     {
       "op": "stampHandBack",
       "n": 0,
-      "text": "keepSlip",
       "name": "w1"
     },
     {
@@ -190,7 +189,34 @@
     },
     {
       "op": "personCitation",
-      "name": "w1_slip_1920"
+      "name": "w1_slip_1920",
+      "text": "finding"
+    },
+    {
+      "op": "personSlipDrag",
+      "name": "w1_slip_drag_1920",
+      "n": 90
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "personCitation",
+      "name": "w1_slip_desk_1920",
+      "text": "desk"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
     },
     {
       "op": "camres",
@@ -214,10 +240,6 @@
     {
       "op": "wait",
       "f": 1.5
-    },
-    {
-      "op": "button",
-      "target": "OfficeUIController.citationContinueButton"
     },
     {
       "op": "wait",

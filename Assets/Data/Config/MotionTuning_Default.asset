@@ -52,7 +52,6 @@ MonoBehaviour:
     appearGrowMax: 24
     slideDistance: 80
     staggerSeconds: 0.035
-    printLinesPerSecond: 10
     appearFeel: 2
     slideFeel: 2
     pillFeel: 2

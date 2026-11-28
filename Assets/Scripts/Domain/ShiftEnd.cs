@@ -16,9 +16,9 @@
 /// </summary>
 public static class ShiftEnd
 {
-    /// <summary>What closing does now: finish the slot when a traveller stands at the desk (<paramref name="travellerAtDesk"/>) or a decided one's verdict is still showing (<paramref name="verdictShowing"/>), else close at once.</summary>
-    public static ClosingAction OnClosing(bool travellerAtDesk, bool verdictShowing) =>
-        ShiftFlow.OnClosing(travellerAtDesk || verdictShowing);
+    /// <summary>What closing does now: finish the slot when a traveller stands at the desk (<paramref name="travellerAtDesk"/>), else close at once.</summary>
+    public static ClosingAction OnClosing(bool travellerAtDesk) =>
+        ShiftFlow.OnClosing(travellerAtDesk);
 
     /// <summary>True when the shift report may show: the last traveller has left (<paramref name="departing"/> false), or the wait reached <paramref name="maxSeconds"/>.</summary>
     public static bool PayoffDone(bool departing, float waitedSeconds, float maxSeconds) =>

@@ -462,13 +462,6 @@ public sealed class GuideDirector : MonoBehaviour
             ShowRim(null);
             return;
         }
-        if (OfficeUIController.CitationShowing)
-        {
-            // The plate waits until the citation slip is acknowledged (it then shows again below).
-            ShowRim(null);
-            prompt.Hide();
-            return;
-        }
         bool pc = view != null && view.Current == OfficeView.MonitorFocus;
         if (pc)
         {

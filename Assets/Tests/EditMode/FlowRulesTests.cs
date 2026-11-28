@@ -196,11 +196,10 @@ public class FlowRulesTests
     // --- ShiftEnd (BUG-28b: never abandon a decided slot; BUG-32a: payoff first; BUG-56a: the ending at the day's end) ---
 
     [Test]
-    public void ShiftEnd_ClosingFinishesTheSlot_WhileATravellerStands_OrADecidedOnesVerdictShows()
+    public void ShiftEnd_ClosingFinishesTheSlot_WhileATravellerStands()
     {
-        Assert.AreEqual(ClosingAction.FinishCurrent, ShiftEnd.OnClosing(travellerAtDesk: true, verdictShowing: false));
-        Assert.AreEqual(ClosingAction.FinishCurrent, ShiftEnd.OnClosing(travellerAtDesk: false, verdictShowing: true), "the citation slip is never covered by the report");
-        Assert.AreEqual(ClosingAction.CloseNow, ShiftEnd.OnClosing(travellerAtDesk: false, verdictShowing: false));
+        Assert.AreEqual(ClosingAction.FinishCurrent, ShiftEnd.OnClosing(travellerAtDesk: true));
+        Assert.AreEqual(ClosingAction.CloseNow, ShiftEnd.OnClosing(travellerAtDesk: false));
     }
 
     [Test]

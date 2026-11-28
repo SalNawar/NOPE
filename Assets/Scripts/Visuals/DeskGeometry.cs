@@ -147,6 +147,9 @@ public sealed class PaperStack
             _order.Add(id);
     }
 
+    /// <summary>Takes a paper out of the stack (a slip that leaves; case papers never leave one by one).</summary>
+    public void Remove(int id) => _order.Remove(id);
+
     /// <summary>Empties the stack.</summary>
     public void Clear() => _order.Clear();
 
