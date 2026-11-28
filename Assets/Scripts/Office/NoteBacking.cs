@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// The backing behind a floating note in the office (the day-1 hints:
-/// "Click the traveller to talk and ask for papers." and the scan note), so
+/// "Press the intercom to talk and ask for papers." and the scan note), so
 /// its text reads over the pale morning crowds and the evening palette
 /// alike: a quad (or the UI kit's sliced card, run 7) just behind the text,
 /// fitted to the text's drawn bounds plus a margin whenever the text changes.

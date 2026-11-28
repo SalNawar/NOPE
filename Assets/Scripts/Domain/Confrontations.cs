@@ -51,7 +51,10 @@ public sealed class ConfrontPrompt
 [Serializable]
 public sealed class ConfrontWording
 {
-    /// <summary>One difference's entry in the ask menu ({category}, {value}: "{category}: {value}?").</summary>
+    /// <summary>The hub's entry that opens the logged differences ("Tell them >": InterviewScript.InformNodeId); shown only while a difference is left to tell.</summary>
+    public string informLabel;
+
+    /// <summary>One difference's entry in the tell menu ({category}, {value}: "{category}: {value}").</summary>
     public string entryLabel;
 
     /// <summary>The desk's questions, by proof, statement kind and optionally category.</summary>
@@ -217,6 +220,8 @@ public static class Confrontations
             problems.Add("interview.confront is missing: the wheel cannot ask about a logged difference.");
             return problems;
         }
+        if (string.IsNullOrWhiteSpace(wording.informLabel))
+            problems.Add("interview.confront.informLabel is blank.");
         if (string.IsNullOrWhiteSpace(wording.entryLabel))
             problems.Add("interview.confront.entryLabel is blank.");
         else

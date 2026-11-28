@@ -789,7 +789,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: steps.hint.wheel
-    text: 'Usa la ruota del viaggiatore: clicca il viaggiatore alla scrivania.'
+    text: "Usa l'interfono: clicca l'interfono sulla scrivania."
     gloss: 0
     tier: 0
   - key: app.link.seal
@@ -2483,7 +2483,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: desk.wheelHint
-    text: Clicca il viaggiatore per parlare e chiedere i documenti.
+    text: "Premi l'interfono per parlare e chiedere i documenti."
     gloss: 0
     tier: 0
   - key: desk.readyCaption
@@ -4193,6 +4193,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: 'l''interfono'
+    english: the intercom
   - native: "Sdraiati"
     english: lie down
   - native: "rifletter\u00E0"

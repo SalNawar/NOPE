@@ -851,7 +851,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: steps.hint.wheel
-    text: 'Use the traveller wheel: click the traveller at the desk.'
+    text: "Use the intercom to talk: click the intercom on the desk."
     gloss: 0
     tier: 1
   - key: steps.progress
@@ -2716,7 +2716,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: desk.wheelHint
-    text: Click the traveller to talk and ask for papers.
+    text: "Press the intercom to talk and ask for papers."
     gloss: 0
     tier: 1
   - key: desk.readyCaption

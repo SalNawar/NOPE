@@ -1,0 +1,393 @@
+{
+ "name": "intercom_inform",
+ "owner": "INTERCOM-INFORM",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "intercom_inform (night 2026-11-13, audit desk-interaction-02, D5: 'when you catch a mistake you should inform the traveller'): the intercom is clicked with the virtual mouse and every ring pill is pressed with it. Day 1 at 1920x1080 and 1280x1024, then day 12 at both. With no difference logged the hub shows no Tell entry; after a difference is logged the hub shows 'Tell them >' (cap height at least 11 px), which opens one option per difference, the newest first and at most three; pressing one makes the desk name the difference and the traveller answer in their voice, with no verdict and no evidence. RIG HELP (said in intercom_report.txt): a difference is logged by raising the workbench's Logged event with a proved deviation, because the honest travellers of day 1 give no real pair that disagrees."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "click",
+   "target": "Intercom"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "informRead",
+   "name": "d1_nopaper",
+   "text": "none"
+  },
+  {
+   "op": "still",
+   "name": "d1_nopaper_ring"
+  },
+  {
+   "op": "call",
+   "target": "TravellerWheel.Close"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "counterDrag",
+   "name": "c1_passport",
+   "text": "office"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "click",
+   "target": "Intercom"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "informRead",
+   "name": "d1_papers",
+   "text": "none"
+  },
+  {
+   "op": "call",
+   "target": "TravellerWheel.Close"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "informLog",
+   "name": "d1_one",
+   "text": "Currency"
+  },
+  {
+   "op": "click",
+   "target": "Intercom"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "informRead",
+   "name": "d1_one",
+   "text": "has"
+  },
+  {
+   "op": "still",
+   "name": "d1_one_ring"
+  },
+  {
+   "op": "informOpen",
+   "name": "d1_one",
+   "text": "Currency"
+  },
+  {
+   "op": "informPick",
+   "name": "d1_one"
+  },
+  {
+   "op": "informBack",
+   "name": "d1_one"
+  },
+  {
+   "op": "informRead",
+   "name": "d1_one_told",
+   "text": "none"
+  },
+  {
+   "op": "call",
+   "target": "TravellerWheel.Close"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "informLog",
+   "name": "d1_four",
+   "text": "Language,Culture,Technology,Seal"
+  },
+  {
+   "op": "click",
+   "target": "Intercom"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "informRead",
+   "name": "d1_four",
+   "text": "has"
+  },
+  {
+   "op": "informOpen",
+   "name": "d1_four",
+   "text": "Seal,Technology,Culture"
+  },
+  {
+   "op": "informBack",
+   "name": "d1_four_end"
+  },
+  {
+   "op": "call",
+   "target": "TravellerWheel.Close"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "camres",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "click",
+   "target": "Intercom"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "informRead",
+   "name": "d1_1280",
+   "text": "has"
+  },
+  {
+   "op": "still",
+   "name": "d1_1280_ring"
+  },
+  {
+   "op": "informOpen",
+   "name": "d1_1280",
+   "text": "Seal,Technology,Culture"
+  },
+  {
+   "op": "informPick",
+   "name": "d1_1280"
+  },
+  {
+   "op": "informBack",
+   "name": "d1_1280_end"
+  },
+  {
+   "op": "call",
+   "target": "TravellerWheel.Close"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 4
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "click",
+   "target": "Intercom"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "informRead",
+   "name": "d12_none",
+   "text": "none"
+  },
+  {
+   "op": "still",
+   "name": "d12_none_ring"
+  },
+  {
+   "op": "call",
+   "target": "TravellerWheel.Close"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "informLog",
+   "name": "d12_two",
+   "text": "Currency,Language"
+  },
+  {
+   "op": "click",
+   "target": "Intercom"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "informRead",
+   "name": "d12_has",
+   "text": "has"
+  },
+  {
+   "op": "still",
+   "name": "d12_has_ring"
+  },
+  {
+   "op": "informOpen",
+   "name": "d12_has",
+   "text": "Language,Currency"
+  },
+  {
+   "op": "informPick",
+   "name": "d12_has"
+  },
+  {
+   "op": "informBack",
+   "name": "d12_has_end"
+  },
+  {
+   "op": "call",
+   "target": "TravellerWheel.Close"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "camres",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "click",
+   "target": "Intercom"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "informRead",
+   "name": "d12_1280",
+   "text": "has"
+  },
+  {
+   "op": "informOpen",
+   "name": "d12_1280",
+   "text": "Currency"
+  },
+  {
+   "op": "informPick",
+   "name": "d12_1280"
+  },
+  {
+   "op": "informBack",
+   "name": "d12_1280_end"
+  },
+  {
+   "op": "call",
+   "target": "TravellerWheel.Close"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "d12_end"
+  }
+ ]
+}

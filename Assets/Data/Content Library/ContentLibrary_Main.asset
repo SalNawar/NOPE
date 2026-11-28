@@ -16501,7 +16501,8 @@ MonoBehaviour:
           id: 
           text: 
     confront:
-      entryLabel: '{category}: {value}?'
+      informLabel: Tell them >
+      entryLabel: '{category}: {value}'
       prompts:
       - proof: 0
         source: 1

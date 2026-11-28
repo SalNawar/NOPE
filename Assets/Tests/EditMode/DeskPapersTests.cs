@@ -604,7 +604,7 @@ public class DeskPapersTests
     // -----------------------------
 
     private const string ScanHint = "Drag a paper onto the scanner to open it on the PC.";
-    private const string WheelHint = "Click the traveller to talk and ask for papers.";
+    private const string WheelHint = "Press the intercom to talk and ask for papers.";
 
     [Test]
     public void TheScanHint_ShowsOnDayOne_WhileAPaperIsOnTheDesk_UntilTheFirstReadOrScan()
