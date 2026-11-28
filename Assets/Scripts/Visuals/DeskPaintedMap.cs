@@ -284,6 +284,17 @@ public static class DeskPaintedMap
     /// </summary>
     public static readonly (float x0, float z0, float x1, float z1)[] WellFloor = { (-2.0f, -0.80f, 2.25f, 1.40f), (-2.55f, -0.35f, -2.0f, 1.40f) };
 
+    /// <summary>
+    /// Where the well floor ends toward the hall (world z, m; BoothUnderlay cuts both rectangles there): where the counter's floor,
+    /// laid <paramref name="margin"/> under the office eye's (<paramref name="eyeY"/>, <paramref name="eyeZ"/>) sight line over the
+    /// bars' foot (<paramref name="footY"/>, <paramref name="footZ"/>), passes under <see cref="WellFloorY"/>. Past it the well floor
+    /// lay above the counter's floor, so a camera above the office eye saw it through the window behind the bars as a flat dark band
+    /// while it tilted (Saleh 2026-10-28: "things have these black visual glitches as the camera move"; the window-band task). The
+    /// paper slot's rays past it meet the counter's floor instead.
+    /// </summary>
+    public static float WellFloorEnd(float eyeY, float eyeZ, float footY, float footZ, float margin)
+        => footZ + (footY - margin - WellFloorY) * (footZ - eyeZ) / (eyeY - footY);
+
     /// <summary>The bake's lamp bezel (one mesh, placed once per lamp of anchors.json).</summary>
     public const string LampBezel = "Desk_LampBezel";
 

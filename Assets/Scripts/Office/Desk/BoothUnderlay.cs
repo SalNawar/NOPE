@@ -76,10 +76,12 @@ public sealed class BoothUnderlay : MonoBehaviour
         Shader shader = Shader.Find(PaintedShader);
         if (shader == null)
             return underlay;
+        float wellEnd = float.MaxValue;
         if (bars != null)
         {
             Bounds b = bars.bounds;
             var foot = new Vector3(0f, b.min.y, b.min.z);
+            wellEnd = DeskPaintedMap.WellFloorEnd(OfficeEye.y, OfficeEye.z, foot.y, foot.z, Margin);
             float slope = (foot.y - OfficeEye.y) / (foot.z - OfficeEye.z);
             float nearY = foot.y - Margin;
             float farY = nearY + slope * (FloorEnd - foot.z);
@@ -103,6 +105,7 @@ public sealed class BoothUnderlay : MonoBehaviour
         for (int i = 0; i < DeskPaintedMap.WellFloor.Length; i++)
         {
             (float x0, float z0, float x1, float z1) = DeskPaintedMap.WellFloor[i];
+            z1 = Mathf.Min(z1, wellEnd); // past it the counter's floor lies lower and the window behind the bars would show this plate
             var plate = new[] { new Vector3(x0, y, z0), new Vector3(x1, y, z0), new Vector3(x0, y, z1), new Vector3(x1, y, z1) };
             Surface(root.transform, i == 0 ? "Desk well floor" : "Desk well floor (left back)", plate, Gradient(WellShadow, WellShadow), shader);
         }
