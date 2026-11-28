@@ -262,9 +262,8 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
         text.alignment = item.Align == FormTextAlign.Right ? TextAlignmentOptions.TopRight
             : item.Align == FormTextAlign.Centre ? TextAlignmentOptions.Top
             : TextAlignmentOptions.TopLeft;
-        Rect r = Local(item.Rect);
-        if (art != null)
-            TmpFormText.OnArt(text, item, style, art, textTemplate);
+        FormItem laid = art != null ? TmpFormText.OnArt(text, item, style, art, textTemplate) : item;
+        Rect r = Local(laid.Rect);
         text.rectTransform.sizeDelta = new Vector2(r.width, r.height);
         TmpFormText.Unbreak(text, r.width);
         text.rectTransform.localPosition = new Vector3(r.center.x, r.center.y, -TextLift);
