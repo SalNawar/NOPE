@@ -109,6 +109,9 @@ public sealed class FolderCover : MonoBehaviour
     /// on the hinge, half under the board, as a brown strip on the spine
     /// (night build stills, 2026-10-28).
     /// </summary>
+    /// <summary>The title words' own fonts as built (KnowSeal).</summary>
+    private TMPro.TMP_FontAsset[] _wordFonts;
+
     private void KnowSeal()
     {
         if (_sealKnown)
@@ -122,6 +125,7 @@ public sealed class FolderCover : MonoBehaviour
         _wordRest = new Vector3[words.Length];
         _wordHalf = new Vector2[words.Length];
         _wordEnglish = new string[words.Length];
+        _wordFonts = new TMPro.TMP_FontAsset[words.Length];
         for (int i = 0; i < words.Length; i++)
         {
             if (words[i] == null)
@@ -131,6 +135,7 @@ public sealed class FolderCover : MonoBehaviour
             _wordRest[i] = word.localPosition;
             _wordHalf[i] = new Vector2(Mathf.Abs(size.x * word.localScale.x), Mathf.Abs(size.y * word.localScale.y)) / 2f;
             _wordEnglish[i] = words[i].text;
+            _wordFonts[i] = words[i].font;
         }
     }
 
@@ -153,7 +158,10 @@ public sealed class FolderCover : MonoBehaviour
         KnowSeal();
         for (int i = 0; i < words.Length; i++)
             if (words[i] != null)
+            {
+                words[i].font = UiText.PaperFace(_wordFonts[i]); // the culture's own font: a kit face's fallback table would draw its letters in LiberationSans
                 words[i].text = UiText.DocumentWord(_wordEnglish[i]); // the title on the board in the reading language, as the cover page's words
+            }
         if (back == null)
             return;
         _block ??= new MaterialPropertyBlock();
