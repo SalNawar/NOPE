@@ -38,6 +38,15 @@ public sealed class CharacterArt : IDisposable
 
         /// <summary>The photo crop's own mipmapped texture (MakePhotoTexture); destroyed with <see cref="Photo"/>.</summary>
         public Texture2D PhotoTexture;
+
+        /// <summary>The photo crop with its sides cut (made on first use, see <see cref="GetPhoto"/>'s cover), drawn from <see cref="CoverTexture"/>.</summary>
+        public Sprite Cover;
+
+        /// <summary>The cover crop's own texture; destroyed with <see cref="Cover"/>.</summary>
+        public Texture2D CoverTexture;
+
+        /// <summary>The cover <see cref="Cover"/> was made for.</summary>
+        public float CoverAmount;
     }
 
     /// <summary>
@@ -136,25 +145,40 @@ public sealed class CharacterArt : IDisposable
     /// have no mipmaps (D11), and the photo is drawn 3.5 to 13 times smaller
     /// than its crop, so a crop of them shimmers when the papers move.
     /// </summary>
-    public Sprite GetPhoto(LookKey key)
+    public Sprite GetPhoto(LookKey key, float cover = 1f)
     {
         Entry e = EntryOf(key);
         if (e == null)
             return null;
-        if (e.Photo == null)
+        if (cover > 1.001f)
         {
-            Rect r = e.Full.rect;
-            (float x, float y, float w, float h) = LookCanvas.PhotoRectFor(key.Layer == LookLayer.Whole);
-            var crop = new Rect(r.x + x * r.width, r.y + y * r.height, w * r.width, h * r.height);
-            e.PhotoTexture = MakePhotoTexture(e.Full.texture, crop, e.Full.name + "_photo");
-            if (e.PhotoTexture != null)
-                e.Photo = Sprite.Create(e.PhotoTexture, new Rect(0, 0, e.PhotoTexture.width, e.PhotoTexture.height),
-                                        new Vector2(0.5f, 0.5f), e.PhotoTexture.height, 0, SpriteMeshType.FullRect);
-            else
-                e.Photo = Sprite.Create(e.Full.texture, crop, new Vector2(0.5f, 0.5f), crop.height, 0, SpriteMeshType.FullRect);
-            e.Photo.name = e.Full.name + "_photo";
+            if (e.Cover == null || !Mathf.Approximately(e.CoverAmount, cover))
+            {
+                DestroyMade(e.Cover);
+                DestroyMade(e.CoverTexture);
+                (e.Cover, e.CoverTexture) = MakePhoto(e, key, cover);
+                e.CoverAmount = cover;
+            }
+            return e.Cover;
         }
+        if (e.Photo == null)
+            (e.Photo, e.PhotoTexture) = MakePhoto(e, key, 1f);
         return e.Photo;
+    }
+
+    /// <summary>The photo crop of <paramref name="e"/>'s sprite, its sides cut to 1 over <paramref name="cover"/> of the crop's width (centred) so a window narrower than 4:5 is filled; the sprite is one unit tall.</summary>
+    private static (Sprite sprite, Texture2D texture) MakePhoto(Entry e, LookKey key, float cover)
+    {
+        Rect r = e.Full.rect;
+        (float x, float y, float w, float h) = LookCanvas.PhotoRectFor(key.Layer == LookLayer.Whole);
+        float kept = w / Mathf.Max(1f, cover);
+        var crop = new Rect(r.x + (x + (w - kept) / 2f) * r.width, r.y + y * r.height, kept * r.width, h * r.height);
+        Texture2D texture = MakePhotoTexture(e.Full.texture, crop, e.Full.name + "_photo");
+        Sprite sprite = texture != null
+            ? Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), texture.height, 0, SpriteMeshType.FullRect)
+            : Sprite.Create(e.Full.texture, crop, new Vector2(0.5f, 0.5f), crop.height, 0, SpriteMeshType.FullRect);
+        sprite.name = e.Full.name + "_photo";
+        return (sprite, texture);
     }
 
     /// <summary>
@@ -288,6 +312,8 @@ public sealed class CharacterArt : IDisposable
     {
         DestroyMade(e.Photo);
         DestroyMade(e.PhotoTexture);
+        DestroyMade(e.Cover);
+        DestroyMade(e.CoverTexture);
         if (e.Full != null)
             Resources.UnloadAsset(e.Full.texture);
     }

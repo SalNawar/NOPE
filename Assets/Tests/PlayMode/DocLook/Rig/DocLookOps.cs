@@ -186,7 +186,7 @@ public static class DocLookOps
     /// seconds (0.5 by default), then jumps into the bottom band and stays as
     /// long. Asserts <c>readLift.&lt;name&gt;</c>: the lifted paper's smallest
     /// value at least 11 px cap height at 1080 lines and over (9 under), its
-    /// smallest label 8 px at 1080 and over (unless the paper fills the
+    /// smallest label 9 px at 1080 and over (unless the paper fills the
     /// frame), no edge off the screen, its bottom above readClose.bottomMargin,
     /// one paper lifted at a time, no frame of the lift or the settle moving
     /// more than 20 % of its travel, and the paper back at rest after the
@@ -199,7 +199,7 @@ public static class DocLookOps
         Camera camera = QaGame.PointerCamera();
         float hold = step.f > 0f ? step.f : 0.5f;
         bool big = Screen.height >= 1080;
-        float valueBar = big ? 11f : 9f, labelBar = big ? 8f : 0f;
+        float valueBar = big ? 11f : 9f, labelBar = big ? 9f : 0f;
         var wrong = new List<string>();
         var detail = new List<string>();
         var papers = new List<DeskDocument>();

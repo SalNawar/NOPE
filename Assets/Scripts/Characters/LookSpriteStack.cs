@@ -18,6 +18,9 @@ public sealed class LookSpriteStack : MonoBehaviour
     /// <summary>True for a passport photo: each layer shows its photo crop (CharacterArt.GetPhoto).</summary>
     [SerializeField] private bool photo;
 
+    /// <summary>On a photo: how much of the crop's width is cut so the window is filled (1: the whole 4:5 crop; CharacterArt.GetPhoto's cover).</summary>
+    private float _cover = 1f;
+
     /// <summary>The look shown, in its neutral frame.</summary>
     private TravellerLook _look;
 
@@ -183,5 +186,16 @@ public sealed class LookSpriteStack : MonoBehaviour
     }
 
     /// <summary>The key's sprite (its own art or its stand-in's; null for none): its photo crop on a photo, else the full canvas.</summary>
-    private Sprite SpriteOf(LookKey key) => photo ? _art.GetPhoto(key) : _art.Get(key);
+    private Sprite SpriteOf(LookKey key) => photo ? _art.GetPhoto(key, _cover) : _art.Get(key);
+
+    /// <summary>A photo takes the cover of its window (CharacterArt.GetPhoto): redrawn at once when it changes and a look is shown.</summary>
+    public void SetCover(float cover)
+    {
+        cover = Mathf.Max(1f, cover);
+        if (Mathf.Approximately(cover, _cover))
+            return;
+        _cover = cover;
+        if (_look != null)
+            Draw();
+    }
 }

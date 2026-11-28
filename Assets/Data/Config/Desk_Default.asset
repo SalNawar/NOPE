@@ -33,7 +33,7 @@ MonoBehaviour:
     form: {width: 148, height: 210}
     realScale: 1.656
     valueCapPx: 11
-    labelCapPx: 8
+    labelCapPx: 9
     seconds: 0.18
     bottomMargin: 0.09
   paperSpawnSlots:

@@ -688,16 +688,27 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
         text.GetComponent<MeshRenderer>().enabled = true;
     }
 
-    /// <summary>The photo frame over the photo's rectangle (its quad is PhotoAspect by 1, so it scales by the height).</summary>
-    private void PlacePhoto(FaceRect rect)
+    /// <summary>The photo frame over the photo's rectangle (its quad is PhotoAspect by 1, so it scales by the height). A <paramref name="cover"/> over 1 (the art's window is narrower than 4:5): the frame is as tall as the window (cover times the box) and the photo is cropped at its sides to fill it, not fitted with the art's window showing above and below.</summary>
+    private void PlacePhoto(FaceRect rect, float cover)
     {
         if (photoSlot == null)
             return;
         Rect r = Local(rect);
+        cover = Mathf.Max(1f, cover);
         photoSlot.transform.localPosition = new Vector3(r.center.x, r.center.y, -PhotoLift);
-        photoSlot.transform.localScale = new Vector3(r.height, r.height, 1f);
+        photoSlot.transform.localScale = new Vector3(r.height, r.height * cover, 1f);
+        if (photo != null)
+        {
+            Transform portrait = photo.transform;
+            _portraitScale ??= portrait.localScale;
+            portrait.localScale = new Vector3(_portraitScale.Value.x * cover, _portraitScale.Value.y, _portraitScale.Value.z);
+            photo.SetCover(cover);
+        }
         _keys.Add(Share(r));
     }
+
+    /// <summary>The photo's local scale as built (the slot is taller by the cover, so PlacePhoto widens the portrait by it to keep the cropped photo's proportions).</summary>
+    private Vector3? _portraitScale;
 
     /// <summary>True when the placed form prints a photo.</summary>
     private bool HasPhotoItem()

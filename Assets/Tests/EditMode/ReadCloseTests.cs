@@ -65,7 +65,7 @@ public class ReadCloseTests
                 Assert.LessOrEqual(heightPx * magnify, (h - bottom) * (1f + table.topCrop) + 1e-2f, $"{name} at {w}x{h}: at most the crop share over the room");
                 bool fills = widthPx * magnify >= w - 1e-2f || heightPx * magnify >= (h - bottom) * (1f + table.topCrop) - 1e-2f;
                 if (w == 1920 && label > 0f)
-                    Assert.IsTrue(label * heightPx * magnify >= table.labelCapPx - 1e-3f || fills, $"{name}: its smallest label reaches 8 px, or the paper fills the frame");
+                    Assert.IsTrue(label * heightPx * magnify >= table.labelCapPx - 1e-3f || fills, $"{name}: its smallest label reaches the label bar (9 px), or the paper fills the frame");
             }
     }
 

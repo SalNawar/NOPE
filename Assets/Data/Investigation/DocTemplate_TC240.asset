@@ -96,14 +96,14 @@ MonoBehaviour:
         fields:
         - field: 0
           value:
-            x0: 0.5825
+            x0: 0.675
             y0: 0.43211
             x1: 0.895
             y1: 0.51611
           label:
             x0: 0.48583
             y0: 0.44493
-            x1: 0.575
+            x1: 0.6725
             y1: 0.48286
           relabel: 0
           labelText: CITIZEN ID
@@ -124,15 +124,15 @@ MonoBehaviour:
           centre: 0
         - field: 2
           value:
-            x0: 0.675
-            y0: 0.61883
-            x1: 0.93
-            y1: 0.70283
+            x0: 0.48583
+            y0: 0.6435
+            x1: 0.75
+            y1: 0.695
           label:
             x0: 0.48583
-            y0: 0.6302
-            x1: 0.6175
-            y1: 0.66885
+            y0: 0.615
+            x1: 0.75
+            y1: 0.641
           relabel: 1
           labelText: 
           centre: 0
