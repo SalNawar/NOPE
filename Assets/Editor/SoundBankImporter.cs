@@ -121,7 +121,7 @@ public static class SoundBankImporter
             bank = ScriptableObject.CreateInstance<SoundBankSO>();
             AssetDatabase.CreateAsset(bank, BankPath);
         }
-        var volumes = (bank.cues ?? new SoundBankSO.Cue[0]).Where(c => c != null && c.id != null).GroupBy(c => c.id).ToDictionary(g => g.Key, g => g.First().volume);
+        var volumes = (bank.cues ?? new SoundBankSO.Cue[0]).Where(c => c != null && c.id != null).GroupBy(c => c.id).ToDictionary(g => g.Key, g => g.First());
         int withClips = 0;
         bank.cues = rows.Select(row =>
         {
@@ -136,7 +136,8 @@ public static class SoundBankImporter
                 priority = row.Priority,
                 clips = clips,
                 placeholder = isPlaceholder.Contains(row.Id),
-                volume = volumes.TryGetValue(row.Id, out float v) ? v : 1f
+                volume = volumes.TryGetValue(row.Id, out SoundBankSO.Cue old) ? old.volume : 1f,
+                minGap = old != null ? old.minGap : 0f
             };
         }).ToArray();
         if (mixer != null)

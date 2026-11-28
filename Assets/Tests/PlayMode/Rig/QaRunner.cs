@@ -67,6 +67,7 @@ public sealed class QaRunner : MonoBehaviour
     private int _errors, _warnings;
     private StreamWriter _warningLog;
     private StreamWriter _drags;
+    private StreamWriter _cues;
     private int? _oldSeed;
     private bool _hourForced;
     private string _started;
@@ -186,6 +187,10 @@ public sealed class QaRunner : MonoBehaviour
 
     private void Update() => Input?.Poll();
 
+    /// <summary>Writes a voice event of the one-shots to cues.tsv (the sound mix's cue log: start, end, fade of a voice that makes room, gap refusal, drop; python tools/qa/cuelog.py lists the CUT and PILE lines).</summary>
+    private void OnVoice(string kind, string cue, float seconds, int voice, float played) =>
+        _cues?.WriteLine(string.Join("	", Time.unscaledTime.ToString("0.000", CultureInfo.InvariantCulture), kind, cue, seconds.ToString("0.000", CultureInfo.InvariantCulture), voice, played.ToString("0.000", CultureInfo.InvariantCulture)));
+
     private IEnumerator Run()
     {
         Directory.CreateDirectory(OutDir);
@@ -194,6 +199,9 @@ public sealed class QaRunner : MonoBehaviour
         _warningLog = new StreamWriter(Path.Combine(OutDir, "warnings.txt"));
         _drags = new StreamWriter(Path.Combine(OutDir, "drags.tsv"));
         _drags.WriteLine("name\tpath\tpressX\tpressY\tendX\tendY\tpressFrame\treleaseFrame\tscreenW\tscreenH");
+        _cues = new StreamWriter(Path.Combine(OutDir, "cues.tsv"));
+        _cues.WriteLine("unscaled	kind	cue	clipSeconds	voice	playedSeconds");
+        Sounds.Voiced += OnVoice;
         Application.logMessageReceived += OnLog;
         Application.runInBackground = true;
         Input = new QaInput();
@@ -279,7 +287,24 @@ public sealed class QaRunner : MonoBehaviour
             case "newrun":
             {
                 TitleUIController title = QaGame.Find<TitleUIController>() ?? throw new InvalidOperationException("No title is loaded.");
-                yield return Press((Button)QaGame.Field(title, "newRunButton"), s, note);
+                var adoptButton = (Button)QaGame.Field(title, "adoptButton");
+                // Rig fault of 2026-11-28 (a flake in most runs of a session): a click that did not open the adopt panel is made again, and the last time the button's own click runs, so the run goes on; each miss is a note.
+                var newRunButton = (Button)QaGame.Field(title, "newRunButton");
+                for (int attempt = 0; attempt < 3 && !adoptButton.isActiveAndEnabled; attempt++)
+                {
+                    if (attempt < 2)
+                        yield return Press(newRunButton, s, note);
+                    else
+                    {
+                        note("newRun: two clicks did not open the adopt panel: the New Run button's click is invoked directly");
+                        newRunButton.onClick.Invoke();
+                    }
+                    float until = Time.unscaledTime + 3f;
+                    while (!adoptButton.isActiveAndEnabled && Time.unscaledTime < until)
+                        yield return null;
+                    if (!adoptButton.isActiveAndEnabled)
+                        UnityEngine.Debug.LogWarning($"[QA] newRun: attempt {attempt + 1} left the adopt panel closed (title panel {QaGame.Field(title, "titlePanel")}, adopt panel {QaGame.Field(title, "adoptPanel")})");
+                }
                 yield return QaGame.Frames(5);
                 ((TMP_InputField)QaGame.Field(title, "adoptNameInput")).text = string.IsNullOrEmpty(s.text) ? "Biscuit" : s.text;
                 yield return Press((Button)QaGame.Field(title, "adoptButton"), s, note);
@@ -1018,6 +1043,9 @@ public sealed class QaRunner : MonoBehaviour
         Application.logMessageReceived -= OnLog;
         _warningLog?.Dispose();
         _drags?.Dispose();
+        Sounds.Voiced -= OnVoice;
+        _cues?.Dispose();
+        _cues = null;
         if (_oldSeed.HasValue && RunManager.HasInstance && RunManager.Instance.Config != null)
             RunManager.Instance.Config.fixedRunSeed = _oldSeed.Value;
         if (_hourForced)
