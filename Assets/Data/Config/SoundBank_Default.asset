@@ -17,6 +17,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 1
+    rank: 1
     clips:
     - {fileID: 8300000, guid: d858f70f9e291e6429afa78089a8d6b7, type: 3}
     placeholder: 0
@@ -25,6 +26,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 1
+    rank: 1
     clips:
     - {fileID: 8300000, guid: c64f40009dab9434c8932f416a27002d, type: 3}
     placeholder: 0
@@ -33,6 +35,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
+    rank: 1
     clips: []
     placeholder: 0
     volume: 1
@@ -40,7 +43,9 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 1
-    clips: []
+    rank: 1
+    clips:
+    - {fileID: 8300000, guid: 66360500dbf44a8393aafca8a897b33d, type: 3}
     placeholder: 0
     volume: 1
   - id: drawer_close
@@ -54,6 +59,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 3
+    rank: 1
     clips:
     - {fileID: 8300000, guid: f19d4e5d811e4ce45a1bf71370fd2f0e, type: 3}
     - {fileID: 8300000, guid: d6bea3616420d4e498fef99cdd8cdcd2, type: 3}
@@ -63,6 +69,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 1
+    rank: 1
     clips:
     - {fileID: 8300000, guid: 365d0b2bac545514b909cff6aa61e1a6, type: 3}
     - {fileID: 8300000, guid: 5d50182d63c5bc64198bdde1aec592ab, type: 3}
@@ -73,6 +80,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 1
+    rank: 1
     clips:
     - {fileID: 8300000, guid: d1277e1de2a44344994215c34373c1ca, type: 3}
     - {fileID: 8300000, guid: d1bf915c40b0b284d82fcbb794b597eb, type: 3}
@@ -83,6 +91,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 1
+    rank: -1
     clips:
     - {fileID: 8300000, guid: 14dc74a18a3d3d1408bc4a54def4ecae, type: 3}
     - {fileID: 8300000, guid: 127e03d749804814fb081492aa82fe01, type: 3}
@@ -94,6 +103,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
+    rank: 1
     clips:
     - {fileID: 8300000, guid: 317e2074ddd8fd141b83c71fc97b8df3, type: 3}
     - {fileID: 8300000, guid: 598b0162d800a2441bee90c72c43b676, type: 3}
@@ -103,6 +113,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
+    rank: 1
     clips:
     - {fileID: 8300000, guid: 7ff16471d61252d4a9b779bd0d99d936, type: 3}
     - {fileID: 8300000, guid: 071fbf0077a19314c9c7222eeb097dbe, type: 3}
@@ -228,6 +239,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
+    rank: -1
     clips:
     - {fileID: 8300000, guid: 36a10adf98a155241ab5f53cbf2bfc60, type: 3}
     - {fileID: 8300000, guid: cca3e7ccb2918bf4391bba783ffabba6, type: 3}
@@ -268,6 +280,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 3
+    rank: -1
     clips:
     - {fileID: 8300000, guid: dad04da91faa2314dad2b3a02bd02dbc, type: 3}
     - {fileID: 8300000, guid: f8454cc5d1a91874a84f7a0478b1e75f, type: 3}
@@ -279,6 +292,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
+    rank: -1
     clips:
     - {fileID: 8300000, guid: 625ada7d39ce89b4db8e5197254129ae, type: 3}
     - {fileID: 8300000, guid: 79148c5e10b02314fbbb3cdf9dd63578, type: 3}
@@ -297,6 +311,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 1
+    rank: 1
     clips:
     - {fileID: 8300000, guid: cef18b9faf1f1fa48a4f930386a96fdc, type: 3}
     placeholder: 0
@@ -395,6 +410,7 @@ MonoBehaviour:
     bus: 0
     loop: 0
     priority: 1
+    rank: -1
     clips:
     - {fileID: 8300000, guid: 5207b99a86b32ac4f8528f13ad57e0f3, type: 3}
     - {fileID: 8300000, guid: 64e6ae23d98dfa8419181db99d77a0cc, type: 3}
@@ -406,6 +422,7 @@ MonoBehaviour:
     bus: 0
     loop: 0
     priority: 1
+    rank: -1
     clips:
     - {fileID: 8300000, guid: 9c3bce4c570bc5c42a2ab604db78085d, type: 3}
     - {fileID: 8300000, guid: 4d30552efcccfcc4b8a2a96c24f5edbd, type: 3}
@@ -464,6 +481,7 @@ MonoBehaviour:
     bus: 0
     loop: 0
     priority: 2
+    rank: -1
     clips: []
     placeholder: 0
     volume: 1
@@ -471,6 +489,7 @@ MonoBehaviour:
     bus: 0
     loop: 0
     priority: 1
+    rank: -1
     clips:
     - {fileID: 8300000, guid: a2ff6f6c8b83017409e0ddfc88f6fe30, type: 3}
     - {fileID: 8300000, guid: bcb053340d24ef3409e2f241e98cf0ee, type: 3}
@@ -480,6 +499,7 @@ MonoBehaviour:
     bus: 0
     loop: 0
     priority: 1
+    rank: -1
     clips:
     - {fileID: 8300000, guid: a19d3decf51627349be42e93f7bdc34e, type: 3}
     - {fileID: 8300000, guid: 90ca37168f1756e4caa8b303963d56be, type: 3}
@@ -489,6 +509,7 @@ MonoBehaviour:
     bus: 0
     loop: 0
     priority: 1
+    rank: -1
     clips:
     - {fileID: 8300000, guid: 4d93b5e219f6a0b478acc05165a8ae22, type: 3}
     - {fileID: 8300000, guid: 52cb1ba0ab52683429c029a30b6ccb63, type: 3}
@@ -596,6 +617,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 1
+    rank: 1
     clips:
     - {fileID: 8300000, guid: 86d15bbb6ddd19e4ead822197f52c410, type: 3}
     placeholder: 0
@@ -850,6 +872,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 3
+    rank: -1
     clips: []
     placeholder: 0
     volume: 1
@@ -858,6 +881,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
+    rank: -1
     clips:
     - {fileID: 8300000, guid: 029e6d6f7bd4f0c48b93c83d667f2806, type: 3}
     placeholder: 0
@@ -866,6 +890,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
+    rank: -1
     clips:
     - {fileID: 8300000, guid: b9a6c238fc78ee744a0402e483ab1a0f, type: 3}
     placeholder: 0
@@ -874,6 +899,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
+    rank: -1
     clips:
     - {fileID: 8300000, guid: 30ee48f1ae3566049a03d9e75446928e, type: 3}
     placeholder: 0
@@ -882,6 +908,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
+    rank: -1
     clips:
     - {fileID: 8300000, guid: 957434f891571bf40a1e86f4bbed646f, type: 3}
     placeholder: 0
@@ -890,6 +917,7 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 2
+    rank: -1
     clips:
     - {fileID: 8300000, guid: aca955ac1ea933c42965bd3e10fe8c75, type: 3}
     placeholder: 0
@@ -898,8 +926,17 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 3
+    rank: -1
     clips:
     - {fileID: 8300000, guid: 5f696ebc8948e4e4abba9cc89ababf8c, type: 3}
+    placeholder: 0
+    volume: 1
+  - id: credits_ding
+    bus: 1
+    loop: 0
+    priority: 1
+    clips:
+    - {fileID: 8300000, guid: 583cdce88dbf43c8af29bd2554c8f904, type: 3}
     placeholder: 0
     volume: 1
   mixer: {fileID: 24100000, guid: 88350525a2851204c89298cb9417e5c4, type: 2}

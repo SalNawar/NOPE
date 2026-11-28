@@ -409,11 +409,6 @@ public static partial class OfficeSceneUIBuilder
         // The readouts (the binder hands them the art's texts or the fallback HUD's).
         Transform readoutsHost = EnsureChild(office, "Readouts");
         OfficeReadouts readouts = GetOrAdd<OfficeReadouts>(readoutsHost.gameObject);
-        AudioSource ding = GetOrAdd<AudioSource>(readoutsHost.gameObject);
-        ding.playOnAwake = false;
-        var soReadouts = new SerializedObject(readouts);
-        SetRef(soReadouts, "creditsDing", ding);
-        soReadouts.ApplyModifiedProperties();
         ShiftClockReadouts clockReadouts = GetOrAdd<ShiftClockReadouts>(readoutsHost.gameObject);
         var soClock = new SerializedObject(clockReadouts);
         SetRef(soClock, "driver", clock);

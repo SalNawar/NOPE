@@ -651,6 +651,7 @@ public sealed class DeskStampTray : MonoBehaviour
         else
         {
             deskView.TiltIn(CameraMoveCause.ViewKey);
+            Sounds.Play(SoundCues.DrawerOpen);
             Present();
         }
     }
@@ -1483,8 +1484,7 @@ public sealed class DeskStampTray : MonoBehaviour
     {
         if (sound == null || clip == null)
             return;
-        sound.pitch = pitch;
-        sound.PlayOneShot(clip);
+        Sounds.PlayClip("stamp_thunk", clip, pitch, sound.volume);
         QaSignals.Sound(clip); // the QA rig's press-to-sound check (GATE-13): this clip is the tray's own, outside the sound bank
     }
 
