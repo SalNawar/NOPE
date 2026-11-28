@@ -209,6 +209,20 @@ public sealed class MotionKnobs
     /// <summary>The Night Slots machine's spin, payout and lever (SlotSpinSchedule, SlotLever, SlotMachineView).</summary>
     public SlotSpinKnobs slots = new SlotSpinKnobs();
 
+    /// <summary>
+    /// The traveller in the hall (TravellerGlitch; TravellerView): the strength of the time glitch
+    /// they form and break up with (0 none at all, 1 as tuned), its seconds, the plain fade's
+    /// seconds under Reduced Motion, how far a slice may slip (share of the figure's width), and
+    /// how many slices the figure is cut into.
+    /// </summary>
+    public float travellerGlitchStrength = 1f, travellerGlitchSeconds = 0.4f, travellerFadeSeconds = 0.3f, travellerGlitchShift = 0.1f, travellerGlitchSlices = 28f;
+
+    /// <summary>An approved traveller's walk to the portal after the hand-back: its seconds, the size they reach there (share of their size) and the share of the figure's height their feet end below the ring's centre.</summary>
+    public float travellerWalkSeconds = 1.2f, travellerWalkShrink = 0.3f, travellerWalkDrop = 0.1f;
+
+    /// <summary>The traveller's contact shadow: how dark it is at its centre (0 to 1), its width in metres and its depth in metres.</summary>
+    public float travellerShadowAlpha = 0.45f, travellerShadowWidth = 0.7f, travellerShadowDepth = 0.28f;
+
     /// <summary>A spring settles (stops and leaves the motion driver) within this of its target and slower than settleSpeed.</summary>
     public float settleValue = 0.0005f, settleSpeed = 0.005f;
 

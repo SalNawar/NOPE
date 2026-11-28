@@ -55,6 +55,23 @@ public sealed class AnimeHallPortalLink : MonoBehaviour
     private int[] _sent = System.Array.Empty<int>();
     private bool _board;
 
+    /// <summary>The hall's link in this office (null without a hall): the traveller walks to a ring through it.</summary>
+    public static AnimeHallPortalLink Live { get; private set; }
+
+    /// <summary>The middle of portal <paramref name="portal"/>'s opening in world space; false when the hall has no such ring placed.</summary>
+    public bool TryCentre(int portal, out Vector3 centre)
+    {
+        HallPortalRing[] rings = _portals != null ? _portals.rings : null;
+        for (int i = 0; rings != null && i < rings.Length && i < _effects.Length; i++)
+            if (rings[i] != null && rings[i].portal == portal && _effects[i] != null)
+            {
+                centre = _effects[i].Centre;
+                return true;
+            }
+        centre = default;
+        return false;
+    }
+
     /// <summary>True while every ring shows its event horizon whatever drives it (the cheat "Hall: portals open"; the QA rig's hallPortalsOpen).</summary>
     public static bool AllOpen { get; set; }
 
@@ -72,6 +89,7 @@ public sealed class AnimeHallPortalLink : MonoBehaviour
     /// </summary>
     public void Configure(AnimeHallPresentation hall, DeskConfigSO config, GameManager game, PortalEffect[] effects, HallLightingRig lights)
     {
+        Live = this;
         _hall = hall;
         _lights = lights;
         _effects = effects ?? new PortalEffect[0];
@@ -93,6 +111,8 @@ public sealed class AnimeHallPortalLink : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (Live == this)
+            Live = null;
         if (_game != null)
             _game.Departed -= HandleDeparted;
     }
