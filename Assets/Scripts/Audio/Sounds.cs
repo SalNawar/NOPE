@@ -21,6 +21,11 @@ public static class Sounds
     /// <summary>Raised for every cue asked for: its id and whether a clip played (the cue probe logs them).</summary>
     public static event Action<string, bool> Fired;
 
+    /// <summary>Raised for every voice event of the one-shots: kind ("start", "end", "gap" a start refused, "drop" no free voice), cue id, the clip's seconds, the voice's number and the seconds played (the cue log of the QA rig).</summary>
+    public static event Action<string, string, float, int, float> Voiced;
+
+    internal static void RaiseVoiced(string kind, string cue, float seconds, int voice, float played) => Voiced?.Invoke(kind, cue, seconds, voice, played);
+
     /// <summary>The bank (RunConfig.soundBank), or null.</summary>
     public static SoundBankSO Bank
     {
@@ -94,19 +99,24 @@ public static class Sounds
 }
 
 /// <summary>
-/// The persistent sound player behind Sounds: a few 2D sources per mixer
-/// group for one-shots (round robin, so a pitch nudge never bends a sound
-/// still playing), one looping source per ambience bed, the beds' fades and
-/// the PA chime's duck. Its own random stream for the pitch nudges (never
-/// UnityEngine.Random, so the gameplay's draws stay as they are).
+/// The persistent sound player behind Sounds: one pool of 2D sources for the
+/// one-shots (each plays on a voice of its own, on the mixer group of its
+/// bus), one looping source per ambience bed, the beds' fades and the PA
+/// chime's duck. A new cue never cuts a sound still playing and a pitch
+/// nudge never bends one; SfxVoices holds the rules (a cue's minimum gap, the
+/// cap of sounding voices: the new cue is dropped when it is reached). Its
+/// own random stream for the pitch nudges (never UnityEngine.Random, so the
+/// gameplay's draws stay as they are).
 /// </summary>
 public sealed class SoundPlayer : MonoBehaviour
 {
-    /// <summary>One-shot sources per group.</summary>
-    private const int Voices = 4;
+    /// <summary>Voices beyond the cap, for the tails of sounds that no longer count.</summary>
+    private const int Spare = 3;
 
-    private readonly AudioSource[][] _voices = new AudioSource[4][];
-    private readonly int[] _nextVoice = new int[4];
+    private AudioSource[] _sources;
+    private SfxVoices _book;
+    private string[] _cue;
+    private float[] _start, _length;
     private readonly Dictionary<string, int> _nextVariant = new Dictionary<string, int>();
     private readonly Dictionary<string, AudioSource> _beds = new Dictionary<string, AudioSource>();
     private readonly Dictionary<string, float> _bedTarget = new Dictionary<string, float>();
@@ -114,23 +124,44 @@ public sealed class SoundPlayer : MonoBehaviour
     private SoundBankSO _bank;
     private float _duck = 1f, _duckUntil;
 
-    /// <summary>Plays <paramref name="cue"/>'s next variant once on its group's next voice.</summary>
+    /// <summary>Plays <paramref name="cue"/>'s next variant once on a voice of its own: not within the cue's minimum gap of its last start, and not with the cap of voices already sounding.</summary>
     public void PlayOnce(SoundBankSO bank, SoundBankSO.Cue cue)
     {
         _bank = bank;
-        int bus = (int)cue.bus;
-        _voices[bus] ??= MakeVoices(bank.Group(cue.bus));
-        AudioSource voice = _voices[bus][_nextVoice[bus]];
-        _nextVoice[bus] = (_nextVoice[bus] + 1) % Voices;
+        if (_sources == null)
+            MakeVoices(bank.voiceCap + Spare);
+        float now = Time.unscaledTime;
         _nextVariant.TryGetValue(cue.id, out int variant);
-        _nextVariant[cue.id] = (variant + 1) % cue.clips.Length;
         AudioClip clip = cue.clips[variant % cue.clips.Length];
         if (clip == null)
             return;
-        voice.pitch = 1f + (float)(_pitch.NextDouble() * 2.0 - 1.0) * bank.pitchJitter;
-        voice.PlayOneShot(clip, cue.volume * (cue.placeholder ? bank.placeholderVolume : 1f));
+        if (!_book.Allow(cue.id, now, cue.minGap > 0f ? cue.minGap : bank.minGap))
+        {
+            Sounds.RaiseVoiced("gap", cue.id, clip.length, -1, 0f);
+            return;
+        }
+        float pitch = 1f + (float)(_pitch.NextDouble() * 2.0 - 1.0) * bank.pitchJitter;
+        int voice = _book.Take(now, bank.voiceCap, clip.length / pitch);
+        if (voice < 0)
+        {
+            Sounds.RaiseVoiced("drop", cue.id, clip.length, -1, 0f);
+            return;
+        }
+        _nextVariant[cue.id] = (variant + 1) % cue.clips.Length;
+        if (_cue[voice] != null)
+            Sounds.RaiseVoiced("end", _cue[voice], _length[voice], voice, now - _start[voice]);
+        AudioSource source = _sources[voice];
+        source.outputAudioMixerGroup = bank.Group(cue.bus);
+        source.clip = clip;
+        source.pitch = pitch;
+        source.volume = cue.volume * (cue.placeholder ? bank.placeholderVolume : 1f);
+        source.Play();
+        _cue[voice] = cue.id;
+        _start[voice] = now;
+        _length[voice] = clip.length / pitch;
+        Sounds.RaiseVoiced("start", cue.id, _length[voice], voice, 0f);
         if (cue.id == SoundCues.PaChime)
-            _duckUntil = Time.unscaledTime + clip.length + bank.duckHold;
+            _duckUntil = now + clip.length + bank.duckHold;
     }
 
     /// <summary>Aims each hall bed at its level in <paramref name="mix"/> (null: silence); a bed with a clip starts looping, unheard, the first time.</summary>
@@ -161,7 +192,10 @@ public sealed class SoundPlayer : MonoBehaviour
     /// <summary>Fades the beds toward their levels, under the PA chime's duck.</summary>
     private void Update()
     {
-        if (_bank == null || _beds.Count == 0)
+        if (_bank == null)
+            return;
+        UpdateVoices();
+        if (_beds.Count == 0)
             return;
         float dt = Time.unscaledDeltaTime;
         float duckTarget = Time.unscaledTime < _duckUntil ? _bank.duckLevel : 1f;
@@ -176,17 +210,34 @@ public sealed class SoundPlayer : MonoBehaviour
         }
     }
 
-    /// <summary>The one-shot voices of a group.</summary>
-    private AudioSource[] MakeVoices(UnityEngine.Audio.AudioMixerGroup group)
+    /// <summary>Logs the end of each one-shot (kind "end", with the seconds it played).</summary>
+    private void UpdateVoices()
     {
-        var voices = new AudioSource[Voices];
-        for (int i = 0; i < Voices; i++)
+        if (_sources == null || AudioListener.pause) // a paused listener (window focus lost) reports every source as not playing
+            return;
+        float now = Time.unscaledTime;
+        for (int i = 0; i < _sources.Length; i++)
         {
-            voices[i] = gameObject.AddComponent<AudioSource>();
-            voices[i].playOnAwake = false;
-            voices[i].spatialBlend = 0f;
-            voices[i].outputAudioMixerGroup = group;
+            if (_cue[i] == null || _sources[i].isPlaying && now - _start[i] <= _length[i] + 0.1f)
+                continue;
+            Sounds.RaiseVoiced("end", _cue[i], _length[i], i, now - _start[i]);
+            _cue[i] = null;
         }
-        return voices;
+    }
+
+    /// <summary>The pool of one-shot voices: <paramref name="n"/> sources (the cap plus the spare ones).</summary>
+    private void MakeVoices(int n)
+    {
+        _sources = new AudioSource[n];
+        _book = new SfxVoices(n);
+        _cue = new string[n];
+        _start = new float[n];
+        _length = new float[n];
+        for (int i = 0; i < n; i++)
+        {
+            _sources[i] = gameObject.AddComponent<AudioSource>();
+            _sources[i].playOnAwake = false;
+            _sources[i].spatialBlend = 0f;
+        }
     }
 }

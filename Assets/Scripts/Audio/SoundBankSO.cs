@@ -39,6 +39,9 @@ public sealed class SoundBankSO : ScriptableObject
 
         /// <summary>Its volume, 0 to 1 (kept across imports).</summary>
         [Range(0f, 1f)] public float volume = 1f;
+
+        /// <summary>The seconds this cue is not played again after a start (0: the bank's minGap; kept across imports); a drag or hover cue gets a longer gap.</summary>
+        [Min(0f)] public float minGap;
     }
 
     /// <summary>The cues, in the list's order (the import rewrites them, keeping each one's volume).</summary>
@@ -55,6 +58,12 @@ public sealed class SoundBankSO : ScriptableObject
 
     /// <summary>How far each play's pitch is nudged either way (0.04: ±4 %), so repeated variants never sound copied.</summary>
     [Range(0f, 0.2f)] public float pitchJitter = 0.04f;
+
+    /// <summary>The seconds a cue is not played again after a start (a cue's own minGap wins), so a fast repeat never piles copies up.</summary>
+    [Min(0f)] public float minGap = 0.08f;
+
+    /// <summary>The most one-shots that sound at once (a clip counts until 90 % of its length); a new cue is dropped while that many sound, never cutting one.</summary>
+    [Range(1, 12)] public int voiceCap = 4;
 
     /// <summary>The hall's ambience under the PA chime (a share of its level), how long it stays down after the chime's clip, and how fast it moves (seconds to get most of the way).</summary>
     [Range(0f, 1f)] public float duckLevel = 0.35f;

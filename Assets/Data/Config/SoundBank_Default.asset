@@ -89,6 +89,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: a55867646574fe845b4f843ff458c832, type: 3}
     placeholder: 0
     volume: 1
+    minGap: 0.3
   - id: passport_open
     bus: 1
     loop: 0
@@ -233,6 +234,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 37ce6536b2350374da68ceb348b1d88d, type: 3}
     placeholder: 0
     volume: 1
+    minGap: 0.15
   - id: inspect_match
     bus: 1
     loop: 0
@@ -272,6 +274,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 171aa65dc882a32459598d04c64d695b, type: 3}
     placeholder: 0
     volume: 1
+    minGap: 0.12
   - id: dater_wheel_click
     bus: 1
     loop: 0
@@ -282,6 +285,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 444096a94369a224db5af4319ee5141f, type: 3}
     placeholder: 0
     volume: 1
+    minGap: 0.07
   - id: dater_reink
     bus: 1
     loop: 0
@@ -397,6 +401,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 7b49e55f8ec47b548aae0a9913235654, type: 3}
     placeholder: 0
     volume: 1
+    minGap: 0.05
   - id: mouse_click
     bus: 0
     loop: 0
@@ -407,6 +412,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 81292a4adbffe55479b900e97789186a, type: 3}
     placeholder: 0
     volume: 1
+    minGap: 0.05
   - id: window_open
     bus: 0
     loop: 0
@@ -847,6 +853,7 @@ MonoBehaviour:
     clips: []
     placeholder: 0
     volume: 1
+    minGap: 0.06
   - id: machine_slide_unlatch
     bus: 1
     loop: 0
