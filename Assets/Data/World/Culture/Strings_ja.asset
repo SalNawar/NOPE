@@ -67,10 +67,6 @@ MonoBehaviour:
     text: "\u6642\u9593\u7DDA\u9038\u8131\u901A\u77E5"
     gloss: 0
     tier: 0
-  - key: citation.acknowledge
-    text: "\u4E86\u89E3"
-    gloss: 0
-    tier: 0
   - key: window.settings
     text: "\u8A2D\u5B9A"
     gloss: 0

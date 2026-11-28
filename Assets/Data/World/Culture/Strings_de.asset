@@ -67,10 +67,6 @@ MonoBehaviour:
     text: MELDUNG EINER ZEITABWEICHUNG
     gloss: 0
     tier: 0
-  - key: citation.acknowledge
-    text: Zur Kenntnis
-    gloss: 0
-    tier: 0
   - key: window.settings
     text: Einstellungen
     gloss: 0

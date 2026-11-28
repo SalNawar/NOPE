@@ -26605,12 +26605,6 @@
         "tier": "Flavour"
       },
       {
-        "key": "citation.acknowledge",
-        "text": "Acknowledge",
-        "gloss": "Below",
-        "tier": "Flavour"
-      },
-      {
         "key": "window.settings",
         "text": "Settings",
         "gloss": "None",
@@ -33141,10 +33135,6 @@
           {
             "key": "citation.title",
             "text": "إشعار انحراف زمني"
-          },
-          {
-            "key": "citation.acknowledge",
-            "text": "تم الاطلاع"
           },
           {
             "key": "window.settings",
@@ -42135,10 +42125,6 @@
             "text": "ΕΙΔΟΠΟΙΗΣΗ ΧΡΟΝΙΚΗΣ ΑΠΟΚΛΙΣΗΣ"
           },
           {
-            "key": "citation.acknowledge",
-            "text": "Ελήφθη"
-          },
-          {
             "key": "window.settings",
             "text": "Ρυθμίσεις"
           },
@@ -50513,10 +50499,6 @@
           {
             "key": "citation.title",
             "text": "AVVISO DI DEVIAZIONE TEMPORALE"
-          },
-          {
-            "key": "citation.acknowledge",
-            "text": "Preso atto"
           },
           {
             "key": "window.settings",
@@ -59001,10 +58983,6 @@
           {
             "key": "citation.title",
             "text": "MELDUNG EINER ZEITABWEICHUNG"
-          },
-          {
-            "key": "citation.acknowledge",
-            "text": "Zur Kenntnis"
           },
           {
             "key": "window.settings",
@@ -67703,10 +67681,6 @@
             "text": "时间线偏差通知"
           },
           {
-            "key": "citation.acknowledge",
-            "text": "知悉"
-          },
-          {
             "key": "window.settings",
             "text": "设置"
           },
@@ -75745,10 +75719,6 @@
           {
             "key": "citation.title",
             "text": "時間線逸脱通知"
-          },
-          {
-            "key": "citation.acknowledge",
-            "text": "了解"
           },
           {
             "key": "window.settings",

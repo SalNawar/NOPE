@@ -349,6 +349,7 @@ public sealed class DeskInspect : MonoBehaviour
             _drawnHold = hold;
             _linkVersion = -1;
             lines.canvasRenderer.SetAlpha(1f);
+            SetEndsAlpha(1f);
             _drawnA = _drawnB = null;
             if (!shown)
                 endA.gameObject.SetActive(false);
@@ -373,6 +374,7 @@ public sealed class DeskInspect : MonoBehaviour
             float fade = UiMotion.Amount.Still ? 0f : (tuning != null ? tuning.transitSeconds : ResultFade.DefaultFade);
             float alpha = ResultFade.Alpha(UiMotion.Now - _linkAt, stay, fade);
             lines.canvasRenderer.SetAlpha(alpha);
+            SetEndsAlpha(alpha);
             if (alpha <= 0f)
                 board.ClearLine(); // the result leaves by itself (the next frame clears the drawn line)
             return;
@@ -386,6 +388,15 @@ public sealed class DeskInspect : MonoBehaviour
         }
         _linkVersion = -1;
         lines.canvasRenderer.SetAlpha(1f);
+        SetEndsAlpha(1f);
+    }
+
+    /// <summary>The ends' own graphics (the edge arrows) take the line's alpha, so they fade with it and do not go at once when the fade ends (small-rests-2 verifier). The boxes are drawn by the line itself.</summary>
+    private void SetEndsAlpha(float alpha)
+    {
+        foreach (RectTransform end in new[] { endA, endB })
+            foreach (CanvasRenderer c in end.GetComponentsInChildren<CanvasRenderer>(true))
+                c.SetAlpha(alpha);
     }
 
     /// <summary>The player moved on (Papers, Please's: the line stays until the next click): a left-press this frame, in inspect mode, with nothing held, that drew no new line (a result logged this frame changes the board's LineVersion) takes the shown result's line away.</summary>

@@ -12,16 +12,17 @@ using UnityEngine.UI;
 /// <summary>
 /// The rig ops of intercom_inform (night 2026-11-13, audit desk-interaction-02, D5: "when you catch a mistake you should
 /// inform the traveller"). The intercom is clicked with the virtual mouse (the scenario's click op on Intercom), each
-/// ring pill is pressed with it, and the ops read what the ring shows. RIG HELP, said in the report: a difference is
-/// logged by <c>informLog</c> raising the workbench's Logged event with a proved deviation, the call the compare's log
-/// makes, because day 1's travellers are honest and no scripted pair of papers disagrees.
+/// ring pill is pressed with it, and the ops read what the ring shows. A difference is logged by two real compare picks
+/// (day 1, case 2 of seed 12345: the face against the photo). RIG HELP, said in the report and used only where no real
+/// pair is known (day 12): <c>informLog</c> raises the workbench's Logged event with a proved deviation, the call the
+/// compare's log makes.
 /// <list type="bullet">
 /// <item><c>informRead</c> (name, text "has" or "none"): the wheel is open; lists the ring's pills with their cap heights in
 /// the report and asserts the hub shows (has) or does not show (none) the tell entry; with has, the tell entry's cap height is at least n px (default 11).</item>
 /// <item><c>informOpen</c> (name, text = the categories expected, newest first, comma separated): presses the tell entry and asserts the options.</item>
 /// <item><c>informPick</c> (name): presses the first option and asserts the desk's lines and the traveller's answer came and the traveller still stands at the desk.</item>
 /// <item><c>informBack</c> (name): presses "&lt; Back" in the ring's centre, to the hub.</item>
-/// <item><c>informLog</c> (name, text = categories, comma separated): logs one difference per category, in order.</item>
+/// <item><c>informLog</c> (name, text = categories, comma separated, each "Category" or "Category=value"): logs one difference per category, in order.</item>
 /// </list>
 /// </summary>
 public static class IntercomInformOps
@@ -190,10 +191,11 @@ public static class IntercomInformOps
         int n = 0;
         foreach (string c in (s.text ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
         {
-            var category = (ClueCategory)Enum.Parse(typeof(ClueCategory), c.Trim());
+            string[] part = c.Split(new[] { '=' }, 2);
+            var category = (ClueCategory)Enum.Parse(typeof(ClueCategory), part[0].Trim());
             var proof = new Discrepancy
             {
-                category = category, documentValue = "Sample" + (++n), expectedValue = "Book" + n, provedBy = DiscrepancyProof.ClaimMismatch,
+                category = category, documentValue = part.Length > 1 ? part[1].Trim() : "Sample" + (n + 1), expectedValue = "Book" + (++n), provedBy = DiscrepancyProof.ClaimMismatch,
                 source = EvidenceKind.DocumentField, statementDocument = paper != null ? paper.Index : 0
             };
             handler(new Finding(FindingKind.Differs, "a" + n, "b" + n, "Paper", proof.documentValue, "Book", proof.expectedValue, UiText.Category(category), proof, category));
