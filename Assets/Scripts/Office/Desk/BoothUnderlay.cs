@@ -47,11 +47,20 @@ public sealed class BoothUnderlay : MonoBehaviour
     /// <summary>The hall floor's tone and the counter's shade at its foot (sRGB): the up-facing plate shows about 1.5 times brighter under the hour's light, so the far end lands on the painted floor's (85, 71, 53) just above the counter (the office still, day 1).</summary>
     private static readonly Color32 FloorFar = new Color32(56, 48, 38, 255), FloorNear = new Color32(45, 37, 29, 255);
 
-    /// <summary>The desk front's painted tone under its lip (sRGB; the 5:4 office still: it lands on the shell's front face above it, 73 40 20 at the seam, so no hard edge shows) and its shade at the floor.</summary>
-    private static readonly Color32 ApronTopColour = new Color32(76, 49, 25, 255), ApronBottomColour = new Color32(20, 12, 6, 255);
+    /// <summary>The skirt's shade at the floor (sRGB).</summary>
+    private static readonly Color32 ApronBottomColour = new Color32(20, 12, 6, 255);
+
+    /// <summary>The skirt's tones (sRGB): its lip colour, and the colour a third of the way down, where the old apron showed its first row (calibrated on the 5:4 office still: the face's lip renders 90 48 27, the old seam 72 39 19).</summary>
+    private static readonly Color32 SkirtTopColour = new Color32(55, 34, 20, 255), SkirtMidColour = new Color32(44, 28, 14, 255);
+
+    /// <summary>Where on the skirt (0 foot, 1 lip) the mid tone lies.</summary>
+    private const float SkirtMid = 0.55f;
 
     /// <summary>The gaps' shadow tone (sRGB): the desk's ink-line brown; the up-facing plate shows about 1.5 times brighter under the hour's light.</summary>
     private static readonly Color32 WellShadow = new Color32(24, 15, 9, 255);
+
+    /// <summary>How far the skirt hangs in front of the desk front face (m): the face's bevel never shows through.</summary>
+    private const float SkirtGap = 0.04f;
 
     private const string PaintedShader = "NOPE/Desk Painted";
 
@@ -83,12 +92,13 @@ public sealed class BoothUnderlay : MonoBehaviour
             };
             Surface(root.transform, "Counter floor", floor, Gradient(FloorNear, FloorFar), shader);
         }
+        float skirtZ = ApronZ - SkirtGap;
         var apron = new[]
         {
-            new Vector3(-ApronHalfWidth, ApronBottom, ApronZ), new Vector3(ApronHalfWidth, ApronBottom, ApronZ),
-            new Vector3(-ApronHalfWidth, ApronTop, ApronZ), new Vector3(ApronHalfWidth, ApronTop, ApronZ),
+            new Vector3(-ApronHalfWidth, ApronBottom, skirtZ), new Vector3(ApronHalfWidth, ApronBottom, skirtZ),
+            new Vector3(-ApronHalfWidth, ApronTop, skirtZ), new Vector3(ApronHalfWidth, ApronTop, skirtZ),
         };
-        Surface(root.transform, "Desk front apron", apron, Gradient(ApronBottomColour, ApronTopColour), shader);
+        Surface(root.transform, "Desk front skirt", apron, SkirtPaint(), shader);
         // The desk's well floor: DeskPaintedMap's numbers (measured on the bake's meshes).
         float y = DeskPaintedMap.WellFloorY;
         for (int i = 0; i < DeskPaintedMap.WellFloor.Length; i++)
@@ -127,6 +137,28 @@ public sealed class BoothUnderlay : MonoBehaviour
         renderer.receiveShadows = false;
         renderer.lightProbeUsage = LightProbeUsage.Off;
         renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+    }
+
+    /// <summary>The skirt's paint (sRGB, v 0 at its foot): the floor's shade up through the face's tone at the lip, with faint horizontal grain so it reads as wood and not as a flat fill.</summary>
+    private static Texture2D SkirtPaint()
+    {
+        const int W = 128, H = 64;
+        var texture = new Texture2D(W, H, TextureFormat.RGBA32, false, false) { name = "BoothUnderlay skirt paint", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+        var pixels = new Color32[W * H];
+        for (int y = 0; y < H; y++)
+        {
+            float v = y / (H - 1f);
+            Color32 shade = v < SkirtMid ? Color32.Lerp(ApronBottomColour, SkirtMidColour, v / SkirtMid) : Color32.Lerp(SkirtMidColour, SkirtTopColour, (v - SkirtMid) / (1f - SkirtMid));
+            for (int x = 0; x < W; x++)
+            {
+                float u = x / (W - 1f);
+                float grain = 1f + 0.07f * (0.5f * Mathf.Sin(v * 90f + 2f * Mathf.Sin(u * 7f)) + 0.5f * Mathf.Sin(v * 37f + u * 3f));
+                pixels[y * W + x] = new Color32((byte)Mathf.Min(255f, shade.r * grain), (byte)Mathf.Min(255f, shade.g * grain), (byte)Mathf.Min(255f, shade.b * grain), 255);
+            }
+        }
+        texture.SetPixels32(pixels);
+        texture.Apply(false, true);
+        return texture;
     }
 
     /// <summary>A 1x32 paint from <paramref name="from"/> (v 0) to <paramref name="to"/> (v 1), sRGB, clamped.</summary>

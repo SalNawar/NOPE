@@ -343,7 +343,7 @@ public sealed class DeskConfigSO : ScriptableObject
     public Vector2 uvNoteAt = new Vector2(-0.30f, -0.72f);
 
     /// <inheritdoc cref="uvNoteAt"/>
-    [Min(0f)] public float uvNoteLift = 0.12f;
+    [Min(0f)] public float uvNoteLift = 0.15f;
 
     [Header("The upgrades' desk objects (the desk machines spec §4)")]
     /// <summary>The upgrades' objects' size against their models' life size (a little smaller than the machines': they share the desk's edges with the art's props).</summary>

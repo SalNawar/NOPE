@@ -215,6 +215,7 @@ public sealed partial class SwitchboardView
             PlateAround(plate, GateBoardLayout.CoverRect);
         else
             Picture("Plate art", _plate, plate, plate != null ? Color.white : new Color(0.16f, 0.1f, 0.07f, 1f), Vector2.zero, new Vector2(_layout.Width, _layout.Height));
+        BuildPads(plate);
         if (Dialer)
             BuildGateLayers(); // the dialer's face, calls, dials, displays and lamps: filled when the day knows today's nations (BuildGate)
         else
@@ -239,6 +240,55 @@ public sealed partial class SwitchboardView
         _grab.gameObject.SetActive(false);
         _boardLayer.gameObject.SetActive(false);
         _lastLeft = new float[_layout.Modules.Count];
+    }
+
+    /// <summary>Plate rows (px) of the wall's top and floor's foot that the 5:4 pads stretch.</summary>
+    private const float PadRows = 20f;
+
+    private readonly Image[] _pads = new Image[2], _padShades = new Image[2];
+    private Sprite _padShade;
+
+    /// <summary>The 5:4 pads (the sweep 2 black bars, 2026-11-28): the plate's top and bottom rows stretched over the bars above and below the plate, shaded to the matte at their far edge, so the wood runs to the screen's edge. Sized per frame in StepTurn.</summary>
+    private void BuildPads(Sprite plate)
+    {
+        if (plate == null)
+            return;
+        Rect tr = plate.textureRect;
+        float rows = PadRows * tr.height / _layout.Height;
+        if (_padShade == null)
+        {
+            var shade = new Texture2D(1, 32, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int i = 0; i < 32; i++)
+                shade.SetPixel(0, i, new Color(1f, 1f, 1f, 0.95f * Mathf.Pow(i / 31f, 0.7f)));
+            shade.Apply(false, true);
+            _padShade = UnityEngine.Sprite.Create(shade, new Rect(0f, 0f, 1f, 32f), new Vector2(0.5f, 0.5f), 100f);
+        }
+        for (int k = 0; k < 2; k++) // 0 above the plate, 1 below
+        {
+            Sprite strip = UnityEngine.Sprite.Create(plate.texture, new Rect(tr.x, k == 0 ? tr.yMax - rows : tr.y, tr.width, rows), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+            _pads[k] = Picture(k == 0 ? "Pad above" : "Pad below", _plate, strip, Color.clear, Vector2.zero, new Vector2(_layout.Width, 0f));
+            _pads[k].rectTransform.SetAsFirstSibling();
+            _padShades[k] = Picture("Shade", _pads[k].transform, _padShade, Color.clear, Vector2.zero, Vector2.zero);
+            Fill(_padShades[k].rectTransform);
+            _padShades[k].rectTransform.localScale = new Vector3(1f, k == 0 ? 1f : -1f, 1f);
+        }
+    }
+
+    /// <summary>Sizes the pads to the bars a taller screen leaves (none at 16:9) and fades them in with the turn.</summary>
+    private void StepPads(Vector2 canvas, float fit, float e)
+    {
+        float bar = Mathf.Max(0f, (canvas.y / fit - _layout.Height) / 2f);
+        for (int k = 0; k < 2; k++)
+        {
+            if (_pads[k] == null)
+                continue;
+            _pads[k].gameObject.SetActive(bar > 0.5f);
+            _pads[k].rectTransform.sizeDelta = new Vector2(_layout.Width, bar);
+            _pads[k].rectTransform.anchoredPosition = new Vector2(0f, (k == 0 ? 1f : -1f) * (_layout.Height + bar) / 2f);
+            float a = e * e * e * e; // hidden while the plate is still small on the wall
+            _pads[k].color = new Color(1f, 1f, 1f, a);
+            _padShades[k].color = new Color(MatteColor.r, MatteColor.g, MatteColor.b, a);
+        }
     }
 
     /// <summary>The dialer's plate: the plate's paint only around <paramref name="cover"/> (four pieces of its sprite), so none of the Classic jacks shows through the dialer's face while the board fades in.</summary>
@@ -492,6 +542,7 @@ public sealed partial class SwitchboardView
         Vector2 scale = Vector2.Lerp(from, new Vector2(fit, fit), e);
         _shake = MotionPreference.Reduced ? 0f : _shake * Mathf.Exp(-dt * 16f);
         Vector2 jitter = _shake > 0.05f ? Random.insideUnitCircle * _shake * fit : Vector2.zero;
+        StepPads(canvas, fit, e);
         _plate.localScale = new Vector3(scale.x, scale.y, 1f);
         _plate.anchoredPosition = Vector2.Lerp(start, Vector2.zero, e) + jitter;
         _boardGroup.alpha = Mathf.Clamp01(_openT / 0.3f);

@@ -18,7 +18,7 @@ public static class HomeProps
     /// <summary>The evening plate's height in px.</summary>
     public const int PlateH = 1440;
 
-    /// <summary>Boxes (x, y, w, h in plate px) no prop may touch: the sleep panel, the bed, the chair, the TV and crate, the HUD bar, the cheats line.</summary>
+    /// <summary>Boxes (x, y, w, h in plate px) no prop may touch: the sleep panel, the bed, the chair, the TV and crate, the HUD bar, the cheats line, the Night Slots Continue button as a 5:4 frame draws it (measured on the 1280x1024 still, 2026-11-28).</summary>
     public static readonly int[][] KeepOut =
     {
         new[] { 740, 440, 1130, 600 },
@@ -27,6 +27,7 @@ public static class HomeProps
         new[] { 700, 750, 350, 480 },
         new[] { 0, 0, 2560, 100 },
         new[] { 0, 1370, 700, 70 },
+        new[] { 1830, 1330, 330, 75 },
     };
 
     /// <summary>The plate part a 5:4 frame still shows (plate px): x from 380 to 2180.</summary>
@@ -48,13 +49,13 @@ public static class HomeProps
         { "house_medicine_cabinet", new[] { 1764, 190, 150, 169 } },
         { "house_clinic", new[] { 1934, 164, 96, 222 } },
         { "house_air_filter", new[] { 2050, 177, 120, 196 } },
-        // The table, left to right.
-        { "house_rations_b", new[] { 810, 1235, 175, 151 } },
-        { "house_veg_box", new[] { 1001, 1270, 193, 112 } },
-        { "house_hen_share", new[] { 1210, 1297, 164, 83 } },
-        { "house_water_purifier", new[] { 1390, 1188, 117, 202 } },
-        { "house_better_bed", new[] { 1523, 1274, 199, 108 } },
-        { "house_strongbox", new[] { 1738, 1253, 199, 131 } },
+        // The table, left to right (moved 110 px left on 2026-11-28 so the strongbox clears the Continue button at 5:4).
+        { "house_rations_b", new[] { 700, 1235, 175, 151 } },
+        { "house_veg_box", new[] { 891, 1270, 193, 112 } },
+        { "house_hen_share", new[] { 1100, 1297, 164, 83 } },
+        { "house_water_purifier", new[] { 1280, 1188, 117, 202 } },
+        { "house_better_bed", new[] { 1413, 1274, 199, 108 } },
+        { "house_strongbox", new[] { 1628, 1253, 199, 131 } },
     };
 
     /// <summary>The ids of every upgrade that has a prop.</summary>
