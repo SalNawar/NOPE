@@ -629,17 +629,17 @@
   {
    "op": "drop",
    "text": "root",
-   "name": "r1920_pa_of_far",
+   "name": "r1920_pa_of_counter",
    "path": "Plain",
    "target": "PaperTemplate(Clone)",
    "x2": 0.45,
    "y2": 0.27,
-   "f": 8
+   "f": 90
   },
   {
    "op": "restTrace",
-   "name": "r1920_pa_of_far",
-   "f": 8
+   "name": "r1920_pa_of_counter",
+   "f": 90
   },
   {
    "op": "drop",
@@ -738,17 +738,17 @@
   {
    "op": "drop",
    "text": "root",
-   "name": "r1920_fo_of_far",
+   "name": "r1920_fo_of_counter",
    "path": "Plain",
    "target": "Rulebook",
    "x2": 0.45,
    "y2": 0.27,
-   "f": 8
+   "f": 90
   },
   {
    "op": "restTrace",
-   "name": "r1920_fo_of_far",
-   "f": 8
+   "name": "r1920_fo_of_counter",
+   "f": 90
   },
   {
    "op": "drop",
@@ -1723,17 +1723,17 @@
   {
    "op": "drop",
    "text": "root",
-   "name": "r1280_pa_of_far",
+   "name": "r1280_pa_of_counter",
    "path": "Plain",
    "target": "PaperTemplate(Clone)",
    "x2": 0.45,
    "y2": 0.27,
-   "f": 8
+   "f": 90
   },
   {
    "op": "restTrace",
-   "name": "r1280_pa_of_far",
-   "f": 8
+   "name": "r1280_pa_of_counter",
+   "f": 90
   },
   {
    "op": "drop",
@@ -1832,17 +1832,17 @@
   {
    "op": "drop",
    "text": "root",
-   "name": "r1280_fo_of_far",
+   "name": "r1280_fo_of_counter",
    "path": "Plain",
    "target": "Rulebook",
    "x2": 0.45,
    "y2": 0.27,
-   "f": 8
+   "f": 90
   },
   {
    "op": "restTrace",
-   "name": "r1280_fo_of_far",
-   "f": 8
+   "name": "r1280_fo_of_counter",
+   "f": 90
   },
   {
    "op": "drop",
