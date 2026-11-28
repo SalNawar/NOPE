@@ -389,7 +389,7 @@ public sealed class CityView : MonoBehaviour
         float tabs = held || DeskDocument.ReadLifted ? 0f : Mathf.Min(atDesk, office); // a paper lifted to read keeps the top tab off its print
         for (int i = 0; i < _controls.Count; i++)
             Write(i, _isChrome[i] ? tabs : atDesk);
-        Apply(_lookGroup, held ? 0f : atDesk);
+        Apply(_lookGroup, held || DeskDocument.ReadLifted ? 0f : atDesk); // the left City tab hides too: it lay over a lifted card
         Apply(_backGroup, held ? 0f : atCity);
     }
 
