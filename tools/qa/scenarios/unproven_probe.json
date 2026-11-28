@@ -1,0 +1,111 @@
+{
+ "name": "unproven_probe",
+ "owner": "PERSON-PLAY",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "probe: which cases of days 3 to 6 are liars (seed 12345); removed after use"
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "jumpday",
+   "n": 3
+  },
+  {
+   "op": "waitOffice",
+   "n": 3,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "jumpday",
+   "n": 4
+  },
+  {
+   "op": "waitOffice",
+   "n": 4,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "jumpday",
+   "n": 5
+  },
+  {
+   "op": "waitOffice",
+   "n": 5,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "jumpday",
+   "n": 6
+  },
+  {
+   "op": "waitOffice",
+   "n": 6,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  }
+ ]
+}
