@@ -215,7 +215,7 @@ public sealed class MotionKnobs
     /// seconds under Reduced Motion, how far a slice may slip (share of the figure's width), and
     /// how many slices the figure is cut into.
     /// </summary>
-    public float travellerGlitchStrength = 1f, travellerGlitchSeconds = 0.4f, travellerFadeSeconds = 0.3f, travellerGlitchShift = 0.1f, travellerGlitchSlices = 28f;
+    public float travellerGlitchStrength = 1f, travellerGlitchSeconds = 0.5f, travellerFadeSeconds = 0.3f, travellerGlitchShift = 0.03f, travellerGlitchSlices = 28f;
 
     /// <summary>An approved traveller's walk to the portal after the hand-back: its seconds, the size they reach there (share of their size) and the share of the figure's height their feet end below the ring's centre.</summary>
     public float travellerWalkSeconds = 1.2f, travellerWalkShrink = 0.3f, travellerWalkDrop = 0.1f;
