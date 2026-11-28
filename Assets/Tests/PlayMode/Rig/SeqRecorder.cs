@@ -53,8 +53,11 @@ public sealed class SeqRecorder : MonoBehaviour
     /// <summary>The rows a timing sequence keeps without allocating (about 4.5 minutes at 60 fps); a longer one grows the buffer.</summary>
     public const int TimingCapacity = 16384;
 
+    /// <summary>The captured frames' width unless a recStart names one (pixels).</summary>
+    public const int DefaultWidth = 960;
+
     /// <summary>The captured frames' width in pixels (the height follows the screen's aspect).</summary>
-    public int CaptureWidth = 960;
+    public int CaptureWidth = DefaultWidth;
 
     /// <summary>True: the next sequence is a fixed-step capture (Time.captureFramerate = 30, PNG frames); false: a timing sequence (real frame times, no capture).</summary>
     public bool FixedStep = true;

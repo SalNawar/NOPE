@@ -397,6 +397,8 @@ public sealed class QaRunner : MonoBehaviour
                 yield return Resolution(s.w, s.h);
                 break;
             case "recstart":
+                // w: the frames' width (the screen's, for frames judged at full size); else the default
+                Recorder.CaptureWidth = s.w > 0 ? s.w : SeqRecorder.DefaultWidth;
                 Recorder.Begin(Path.Combine(OutDir, "seq", Safe(s.name)));
                 break;
             case "recstop":
@@ -404,6 +406,7 @@ public sealed class QaRunner : MonoBehaviour
                 break;
             case "record":
             {
+                Recorder.CaptureWidth = s.w > 0 ? s.w : SeqRecorder.DefaultWidth;
                 Recorder.Begin(Path.Combine(OutDir, "seq", Safe(s.name)));
                 int frames = Mathf.CeilToInt(Mathf.Max(0.1f, s.f) * SeqRecorder.Fps);
                 yield return QaGame.Frames(frames);

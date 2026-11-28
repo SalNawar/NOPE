@@ -3,14 +3,13 @@ using NUnit.Framework;
 /// <summary>
 /// The desk's physics feel (Saleh 2026-10-17: "KEEP IT TOP DOWN BUT GIVE IT
 /// PHYSICS"; 1018a: "all documents are stiff"): PaperPhysics swings a held
-/// body against its travel and bows it along it by its speed, twists its
-/// corners as it swings and ripples it on a fast move. Let go, it stays
+/// body against its travel. A paper never bends (D82). Let go, it stays
 /// exactly where it was let go (DOC-HANDLE, BUG-6 and BUG-11: no slide on, no
 /// spin; the old slide-on test pinned the back-slide bug and is replaced
-/// here), hops and settles its bow through a wobble to flat, as much as it was
-/// moving (a slow drop barely settles). A rigid card never bends (Saleh's D3);
-/// a refusal shakes in place; the swing pivots on the held point; a heavy body
-/// swings less; nothing moves under Reduced Motion.
+/// here) and hops, as much as it was moving (a slow drop barely settles). A
+/// rigid card hops at most cardDropHop (Saleh's D3); a refusal shakes in
+/// place; the swing pivots on the held point; a heavy body swings less;
+/// nothing moves under Reduced Motion.
 /// </summary>
 public class PaperPhysicsTests
 {
@@ -35,7 +34,7 @@ public class PaperPhysicsTests
     private static MotionKnobs Swaying() => new MotionKnobs { paperSwayMax = 12f };
 
     [Test]
-    public void ByDefault_AHeldPaper_NeverYaws_ButStillBows()
+    public void ByDefault_AHeldPaper_NeverYaws()
     {
         // BUG-11a's "Fix must achieve" and FIX_PLAN v1 §3 DOC-HANDLE step 4: no yaw while held (MotionKnobs.paperSwayMax 0).
         Assert.AreEqual(0f, new MotionKnobs().paperSwayMax, "no yaw while held, by default");
@@ -51,7 +50,6 @@ public class PaperPhysicsTests
                 x += vx * Dt;
                 z += vz * Dt;
             }
-            Assert.Greater(body.Bow, 0f, "it still bows along its travel: a paper, not a card");
             for (int i = 0; i < 300; i++)
             {
                 body.Step(Dt, x, z, false, knobs, MotionAmount.Full);
@@ -61,54 +59,14 @@ public class PaperPhysicsTests
     }
 
     [Test]
-    public void AHeldBody_SwingsAgainstItsSidewaysTravel_AndBowsAlongIt()
+    public void AHeldBody_SwingsAgainstItsSidewaysTravel()
     {
         (PaperPhysics right, _, _) = Dragged(0.8f, 0f, knobs: Swaying());
         (PaperPhysics left, _, _) = Dragged(-0.8f, 0f, knobs: Swaying());
         Assert.Less(right.Yaw, 0f, "dragged right, it turns against it (its trailing corners lag)");
         Assert.Greater(left.Yaw, 0f);
-        Assert.Greater(right.Bow, 0f, "its ends droop with its speed");
-        Assert.AreEqual(1f, right.BowDirX, 1e-3f, "along its travel");
-        Assert.LessOrEqual(right.Bow, new MotionKnobs().paperBowMax * 1.6f, "within its most (the spring's overshoot aside)");
-        Assert.AreNotEqual(0f, right.Twist, "its corners twist as it swings");
         (PaperPhysics still, _, _) = Dragged(0f, 0f, knobs: Swaying());
         Assert.AreEqual(0f, still.Yaw, 1e-4f, "held still, no swing");
-        Assert.AreEqual(0f, still.Bow, 1e-5f);
-        Assert.AreEqual(0f, still.Twist, 1e-5f);
-    }
-
-    [Test]
-    public void AFastMove_Flutters_ASlowOneDoesNot()
-    {
-        var knobs = new MotionKnobs();
-        (PaperPhysics slow, _, _) = Dragged(knobs.paperFlutterFrom * 0.5f, 0f);
-        (PaperPhysics fast, _, _) = Dragged(knobs.paperFlutterFrom * 3f, 0f);
-        Assert.AreEqual(0f, slow.Flutter, 1e-5f, "no ripple below its speed");
-        Assert.Greater(fast.Flutter, 0f, "a fast move ripples");
-        Assert.Greater(fast.FlutterPhase, 0f, "and the ripple runs");
-        Assert.AreEqual(0f, PaperPhysics.FlutterHeight(0.2f, 0.5f, 1f, 1f));
-        Assert.AreEqual(0.5f, PaperPhysics.FlutterHeight(2f, 0.5f, 1f, 0.5f), 1e-6f, "at most its most");
-    }
-
-    [Test]
-    public void LetGo_ItsBowSettlesThroughAWobble_ToExactlyFlat()
-    {
-        var knobs = new MotionKnobs();
-        (PaperPhysics body, float x, float z) = Dragged(1.2f, 0.2f);
-        float most = 0f, least = 0f;
-        body.Step(Dt, x, z, false, knobs, MotionAmount.Full);
-        for (int i = 0; i < 600 && body.Moving; i++)
-        {
-            body.Step(Dt, x, z, false, knobs, MotionAmount.Full);
-            most = System.Math.Max(most, body.Bow);
-            least = System.Math.Min(least, body.Bow);
-        }
-        Assert.Less(least, 0f, "its ends curl up as it lands");
-        Assert.Greater(most, 0f, "then droop again: a wobble, not a fade");
-        Assert.IsFalse(body.Moving, "and it comes to rest");
-        Assert.AreEqual(0f, body.Bow, "exactly flat: the text reads as printed");
-        Assert.AreEqual(0f, body.Twist);
-        Assert.AreEqual(0f, body.Flutter);
     }
 
     [Test]
@@ -145,58 +103,29 @@ public class PaperPhysicsTests
         float slow = Hop(0.1f), fast = Hop(knobs.paperSettleSpeed * 2f);
         Assert.AreEqual(knobs.paperDropHop, fast, 1e-6f, "a fast drop hops its full hop");
         Assert.Less(slow, fast * 0.2f, "a slow drop barely hops (the settle is scaled by speed, BUG-11)");
-
-        float Curl(float speed)
-        {
-            (PaperPhysics b, float x, float z) = Dragged(speed, 0f);
-            float least = 0f;
-            for (int i = 0; i < 600 && (i == 0 || b.Moving); i++)
-            {
-                b.Step(Dt, x, z, false, knobs, MotionAmount.Full);
-                least = System.Math.Min(least, b.Bow);
-            }
-            return -least;
-        }
-        Assert.Less(Curl(0.1f), Curl(knobs.paperSettleSpeed * 2f), "a slow drop's ends curl up less than a fast one's");
     }
 
     [Test]
-    public void ARigidCard_NeverBends_AndHopsAtMostItsCardHop()
+    public void ARigidCard_HopsAtMostItsCardHop()
     {
         var knobs = new MotionKnobs();
-        (PaperPhysics card, float x, float z) = Dragged(knobs.paperFlutterFrom * 4f, 0.3f, rigid: true);
-        Assert.AreEqual(0f, card.Bow, "no bow while held (Saleh's D3: ID cards stay rigid)");
-        Assert.AreEqual(0f, card.Twist);
-        Assert.AreEqual(0f, card.Flutter);
+        (PaperPhysics card, float x, float z) = Dragged(2f, 0.3f, rigid: true);
         float hop = card.Step(Dt, x, z, false, knobs, MotionAmount.Full);
         Assert.LessOrEqual(hop, knobs.cardDropHop + 1e-7f, "a short card hop");
-        for (int i = 0; i < 300; i++)
-        {
-            card.Step(Dt, x, z, false, knobs, MotionAmount.Full);
-            Assert.AreEqual(0f, card.Bow, "no landing curl either");
-        }
-        Assert.AreEqual(0f, knobs.cardFlex, "the cards' flex knob is 0 too");
         var landed = new PaperPhysics { Rigid = true };
         Assert.LessOrEqual(landed.Land(1f, knobs), knobs.cardDropHop + 1e-7f);
-        Assert.AreEqual(0f, landed.Bow);
     }
 
     [Test]
-    public void ALanding_CurlsAndHops_LikeAFullDrop()
+    public void ALanding_Hops_LikeAFullDrop()
     {
         var knobs = new MotionKnobs();
         var body = new PaperPhysics();
         body.Step(Dt, 0f, 0f, false, knobs, MotionAmount.Full);
         Assert.AreEqual(knobs.paperDropHop, body.Land(1f, knobs), 1e-6f);
         Assert.AreEqual(0f, body.Land(0f, knobs), "no landing, no hop");
-        float least = 0f;
-        for (int i = 0; i < 600 && (i == 0 || body.Moving); i++)
-        {
-            body.Step(Dt, 0f, 0f, false, knobs, MotionAmount.Full);
-            least = System.Math.Min(least, body.Bow);
-        }
-        Assert.Less(least, 0f, "the hand-over's slap: its ends curl up as it lands");
-        Assert.IsFalse(body.Moving);
+        body.Step(Dt, 0f, 0f, false, knobs, MotionAmount.Full);
+        Assert.IsFalse(body.Moving, "a landing moves nothing but the hop the caller kicks");
     }
 
     [Test]
@@ -248,12 +177,11 @@ public class PaperPhysicsTests
     }
 
     [Test]
-    public void AHeavierBody_SwingsAndBendsLess()
+    public void AHeavierBody_SwingsLess()
     {
         (PaperPhysics paper, _, _) = Dragged(0.6f, 0f, knobs: Swaying());
         (PaperPhysics folder, _, _) = Dragged(0.6f, 0f, 2.5f, knobs: Swaying());
         Assert.Less(System.Math.Abs(folder.Yaw), System.Math.Abs(paper.Yaw));
-        Assert.Less(folder.Bow, paper.Bow);
     }
 
     [Test]
@@ -262,9 +190,6 @@ public class PaperPhysicsTests
         var reduced = new MotionAmount(1f, true);
         (PaperPhysics body, float x, float z) = Dragged(1f, 0.5f, 1f, reduced);
         Assert.AreEqual(0f, body.Yaw);
-        Assert.AreEqual(0f, body.Bow);
-        Assert.AreEqual(0f, body.Twist);
-        Assert.AreEqual(0f, body.Flutter);
         float hop = body.Step(Dt, x, z, false, new MotionKnobs(), reduced);
         Assert.AreEqual(0f, hop);
         body.Shake(0.004f, 0.2f, 3);
@@ -273,15 +198,4 @@ public class PaperPhysicsTests
         Assert.IsFalse(body.Moving);
     }
 
-    [Test]
-    public void HeldSag_IsTheKnobWhenHeld_NoneAtRest_AndEasesBetween()
-    {
-        // D63: a held document bends under the hand and lies flat at rest
-        Assert.AreEqual(0f, PaperPhysics.HeldSag(0f, 0.005f), 1e-7f);
-        Assert.AreEqual(0.005f, PaperPhysics.HeldSag(1f, 0.005f), 1e-7f);
-        Assert.AreEqual(0.0025f, PaperPhysics.HeldSag(0.5f, 0.005f), 1e-7f);
-        Assert.Less(PaperPhysics.HeldSag(0.25f, 0.005f), 0.0025f * 0.5f + 1e-7f, "it eases in (a smoothstep), never snaps");
-        Assert.AreEqual(0.005f, PaperPhysics.HeldSag(3f, 0.005f), 1e-7f, "a share past 1 holds at the knob");
-        Assert.AreEqual(0f, PaperPhysics.HeldSag(1f, -0.002f), 1e-7f, "a negative knob never curls it up");
-    }
 }

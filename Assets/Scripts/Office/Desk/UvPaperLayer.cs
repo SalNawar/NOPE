@@ -31,6 +31,9 @@ public sealed class UvPaperLayer : MonoBehaviour
     }
 
     private readonly List<Mark> _marks = new List<Mark>();
+
+    /// <summary>True while the torch was lit on the last Track.</summary>
+    private bool _wasOn;
     private DeskDocument _paper;
     private DeskHardware _hardware;
 
@@ -106,6 +109,10 @@ public sealed class UvPaperLayer : MonoBehaviour
             return 0;
         Transform sheet = _paper.Sheet;
         float scale = sheet.lossyScale.x;
+        // the torch's cone moves over the print baked on the paper (D82): bake it again while the torch is lit, and once as it goes out
+        if (on || _wasOn)
+            _paper.RepaintFace();
+        _wasOn = on;
         foreach (Mark m in _marks)
         {
             Vector3 c = sheet.TransformPoint(m.Local.center);
@@ -134,6 +141,7 @@ public sealed class UvPaperLayer : MonoBehaviour
             m.Pop = UiMotion.Amount.Still ? 0f : Mathf.Max(0f, m.Pop - Time.unscaledDeltaTime * 3f);
             float s = 1f + 0.6f * m.Pop;
             m.Tick.transform.localScale = new Vector3(TickSide(m) * s, TickSide(m) * s, 1f);
+            _paper.RepaintFace();
         }
     }
 

@@ -10,33 +10,24 @@ using UnityEngine.EventSystems;
 /// its bend, the printed text, art, patches, seals and photo frame. The
 /// paper's zone, scale, dock and drag stay in DeskDocument.cs.
 /// Carved out of DeskDocument.cs by P0-A (pure move). Owner: DOC-LOOK.
-/// DOC-LOOK (1019a): print and face are one surface (BUG-12a: the fills'
-/// and lines' meshes bend vertex by vertex with the face, each other part
-/// rides the bent face lifted by how far the curl rises past its plane,
-/// PaperBend.Bulge, and every part clears the sheet model's lifted corner,
-/// PaperDepth.ReliefOver); a stamp renews the parts' rest poses (BUG-12b); no
-/// word breaks across lines and an Arabic text is laid line by line
-/// (TmpFormText.Unbreak, BUG-9, 37c); a card never bends (D3); a hovered
-/// paper lifts instead of taking an outline (D15, IHoverLift); a passport
-/// arrives shut and opens, on the press frame of a click on its cover too
-/// (D3, PaperCover; GAME_FEEL_BIBLE A1). The fills' and lines' quads are cut
-/// into cells no wider than PaperBend.PrintCellShare of the page, so their
-/// straight chords never sink under the bent face (BUG-12a).
+/// The printed parts are laid on the sheet where they print, and baked onto
+/// the paper's solid each frame (DeskDocument.Face, D82): print and face are
+/// one surface. No word breaks across lines and an Arabic text is laid line
+/// by line (TmpFormText.Unbreak, BUG-9, 37c); every paper is rigid (D82); a
+/// hovered paper lifts instead of taking an outline (D15, IHoverLift); a
+/// passport arrives shut and opens, on the press frame of a click on its
+/// cover too (D3, PaperCover; GAME_FEEL_BIBLE A1).
 /// </summary>
 public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
 {
     /// <summary>The passport's cover (shown on a booklet only; PaperCover: it arrives shut and opens on the desk).</summary>
     [SerializeField] private PaperCover cover;
 
-    /// <summary>The paper's face art (ShowPaperArt's; the passport's cover shows its visa page from it as it swings).</summary>
+    /// <summary>The paper's face art (ShowPaperArt's: baked under its print, DeskDocument.Face).</summary>
     private Texture2D _faceArt;
 
     /// <summary>The paper's outline in the quad's unit space (BuildDepth's: its contact shadow; a shut booklet's shadow lies under its data page alone).</summary>
     private List<(float x, float y)> _depthOutline = new List<(float x, float y)>();
-
-    /// <summary>The fills' and the lines' meshes as printed, and their vertices at rest (the corner's relief in) and bent now (reused: a bend allocates nothing).</summary>
-    private Mesh _fillsMesh, _linesMesh;
-    private Vector3[] _fillsRest, _linesRest, _fillsBent, _linesBent;
 
     /// <inheritdoc />
     public void HoverLift(float share)
@@ -56,6 +47,7 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
     {
         if (slot < 0 || slot >= _slots.Count || _slots[slot].Highlight == null)
             return;
+        RepaintFace();
 
         SlotView view = _slots[slot];
         Color colour = view.Picked ? view.PickColour
@@ -79,6 +71,7 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
             photo.Show(look, art);
             photo.SetTint(tint);
         }
+        RepaintFace();
     }
 
     /// <summary>The verdict's ink as the papers leave unstamped (redesign phase 27; the cheat menu's decision): <paramref name="impression"/> (a dater's print, DeskStampTray.Impression) at the next place of the form's stamp area.</summary>
@@ -102,12 +95,6 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
     {
         if (inkMark == null || _form == null || impression == null)
             return new FaceRect(0f, 0f, 0f, 0f);
-        // BUG-12b: every part back at its rest before the mark moves, and the rest poses taken again on the next bend, so a
-        // stamp made while the paper still settles from its drop stays where the die pressed it (the first mark's old
-        // rest pose, the page's centre, used to win). ShowBend flattens the model in its shader as well, so a physics bend
-        // that comes back exactly flat on the next frame finds face and print already flat together.
-        ShowBend(PaperBend.Flat);
-        RestorePrints();
         _impressions.Add(impression);
         float aspect = impression.height > 0 ? (float)impression.width / impression.height : 1f;
         FaceRect place = formPoint.HasValue ? StampSpots.AtPoint(_form, formPoint.Value.x / _scale, formPoint.Value.y / _scale, aspect) : StampSpots.Next(_form, _stamps, aspect);
@@ -116,7 +103,7 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
         Renderer mark = _stamps == 1 ? inkMark : Instantiate(inkMark, inkMark.transform.parent);
         mark.name = $"Stamp_{_stamps}";
         Rect r = Local(place);
-        mark.transform.localPosition = new Vector3(r.center.x, r.center.y, -InkLift - Relief(r.center, r.size / 2f));
+        mark.transform.localPosition = new Vector3(r.center.x, r.center.y, -InkLift);
         mark.transform.localRotation = Quaternion.Euler(0f, 0f, tilt);
         mark.transform.localScale = new Vector3(r.width, r.height, 1f);
         _block ??= new MaterialPropertyBlock();
@@ -125,6 +112,7 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
         _block.SetColor(BaseColorId, Color.white);
         mark.SetPropertyBlock(_block);
         mark.gameObject.SetActive(true);
+        RepaintFace();
         return new FaceRect(place.XMin * _scale, place.YMin * _scale, place.XMax * _scale, place.YMax * _scale);
     }
 
@@ -161,300 +149,37 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
 
     /// <summary>
     /// The paper's outline (the travel documents spec, TD1): a card's corners
-    /// rounded by <paramref name="corner"/> (metres) in a mesh of its own (a fan
-    /// round the centre, PaperSilhouette), every other paper the quad's own
-    /// unit square. The mesh is in the quad's unit space (the quad is scaled
-    /// to the paper's size), so its corners are round once scaled.
+    /// rounded by <paramref name="corner"/> (metres), every other paper the
+    /// quad's own unit square, in the quad's unit space (the quad is scaled
+    /// to the paper's size): its solid is built round it (WearSolid) and its
+    /// contact shadow lies under it.
     /// </summary>
-    /// <returns>The outline in the quad's unit space (the edge follows it).</returns>
     private List<(float x, float y)> ShapePaper(float corner)
     {
-        List<(float x, float y)> square = PaperEdge.Rectangle(1f, 1f);
-        if (paperQuad == null || !paperQuad.TryGetComponent(out MeshFilter filter))
-            return square;
-        if (_quadMesh == null)
-            _quadMesh = filter.sharedMesh;
         if (corner <= 0f || Size.x <= 0f || Size.y <= 0f)
-        {
-            filter.sharedMesh = _quadMesh;
-            return square;
-        }
-        List<(float x, float y)> outline = PaperSilhouette.Outline(Size.x, Size.y, corner);
-        var vertices = new List<Vector3> { Vector3.zero };
-        var uvs = new List<Vector2> { new Vector2(0.5f, 0.5f) };
-        foreach ((float x, float y) in outline)
-        {
-            vertices.Add(new Vector3(x / Size.x, y / Size.y, 0f));
-            uvs.Add(new Vector2(x / Size.x + 0.5f, y / Size.y + 0.5f));
-        }
-        // The fan faces the way the quad's own triangles do (its winding and its normal), so the camera sees its front.
-        Vector3[] quad = _quadMesh.vertices;
-        int[] tris = _quadMesh.triangles;
-        bool counterClockwise = tris.Length < 3 || Vector3.Cross(quad[tris[1]] - quad[tris[0]], quad[tris[2]] - quad[tris[0]]).z > 0f;
-        Vector3 normal = _quadMesh.normals.Length > 0 ? _quadMesh.normals[0] : Vector3.back;
-        var triangles = new List<int>();
-        for (int i = 1; i <= outline.Count; i++)
-            triangles.AddRange(counterClockwise ? new[] { 0, i, i % outline.Count + 1 } : new[] { 0, i % outline.Count + 1, i });
-        if (_shapedMesh == null)
-            _shapedMesh = new Mesh { name = "PaperShape" };
-        _shapedMesh.Clear();
-        _shapedMesh.SetVertices(vertices);
-        _shapedMesh.SetUVs(0, uvs);
-        _shapedMesh.SetNormals(vertices.ConvertAll(_ => normal));
-        _shapedMesh.SetTriangles(triangles, 0);
-        _shapedMesh.RecalculateBounds();
-        filter.sharedMesh = _shapedMesh;
-        return outline.ConvertAll(p => (p.x / Size.x, p.y / Size.y));
+            return PaperEdge.Rectangle(1f, 1f);
+        return PaperSilhouette.Outline(Size.x, Size.y, corner).ConvertAll(p => (p.x / Size.x, p.y / Size.y));
     }
 
     /// <summary>
-    /// The paper as a modelled object (DeskPaperDepth; Saleh 2026-10-17: "use
-    /// canva and blender to make actual 3d documents"): it wears its
-    /// <paramref name="kind"/>'s model (a sheet with a gentle curl and a lifted
-    /// corner, an open passport booklet, a thick card), its face art mapped
-    /// where the flat quad showed it, and its contact shadow lies under its
-    /// <paramref name="outline"/> (the quad's unit space).
+    /// The paper as a solid object (D82; DeskPaperDepth): it wears its
+    /// <paramref name="kind"/>'s solid round <paramref name="outline"/> (the
+    /// quad's unit space), its edges <paramref name="edge"/> (WearSolid), and
+    /// its contact shadow lies under it.
     /// </summary>
-    private void BuildDepth(List<(float x, float y)> outline, PaperKind kind)
+    private void BuildDepth(List<(float x, float y)> outline, PaperKind kind, Color edge)
     {
         _kind = kind;
         _depthOutline = outline ?? new List<(float x, float y)>();
-        RestFlatPrints(kind);
         if (depth != null && _config != null)
         {
-            depth.Wear(kind);
+            WearSolid(kind, _depthOutline, edge);
             depth.Build(_depthOutline, Thickness, Size, _config);
         }
         ShowCover(kind);
     }
 
-    /// <summary>How far into its held sag the paper is (0 lying, 1 held; Feel eases it at DeskConfigSO.heldSagSeconds).</summary>
-    private float _sagShare;
-
-    /// <summary>The bend the physics gives the paper now: its bow along its travel (the trailing end lagging, MotionKnobs.paperBowLag), its corners' twist and its ripple, by its kind's flex (none on a card: PaperBend.FlexOf, D3), plus its sag under the hand (a card, a ticket, a form; not the passport, whose pages bend with the physics alone: PaperPhysics.HeldSag, D63; along its long side while it does not move).</summary>
-    private PaperBend BendNow(MotionKnobs knobs)
-    {
-        float flex = PaperBend.FlexOf(_kind, knobs.sheetFlex, knobs.bookletFlex);
-        float sag = _config != null && _kind != PaperKind.Booklet ? PaperPhysics.HeldSag(_sagShare, _config.heldSag) : 0f;
-        bool moving = flex > 0f && (_physics.Bow != 0f || _physics.Twist != 0f || _physics.Flutter != 0f);
-        if (!moving)
-            return sag <= 0f ? PaperBend.Flat : Size.x >= Size.y ? new PaperBend(1f, 0f, sag, 0f, 0f, 0f, 0f, 0f) : new PaperBend(0f, 1f, sag, 0f, 0f, 0f, 0f, 0f);
-        // the physics' frame is the paper's on the desk (x right, z away); the face's y runs up the page, away from the chair
-        return new PaperBend(_physics.BowDirX, _physics.BowDirZ, _physics.Bow * flex + sag, knobs.paperBowLag, _physics.Twist * flex, _physics.Flutter * flex, _physics.FlutterPhase, knobs.paperFlutterWaves);
-    }
-
-    /// <summary>
-    /// Bends the paper (Saleh's 1018a playtest: "all documents are stiff"):
-    /// its model takes the bend in its shader (DeskPaperDepth.SetBend); the
-    /// fills' and lines' meshes take it vertex by vertex (BendPrintMeshes:
-    /// print and face are one surface, BUG-12a); each other printed part (a
-    /// text, the photo, the seal, a stamp, a highlight) moves to the bent face
-    /// under its centre, turned to its slope, a hair above it and lifted by
-    /// as much as the curl rises past its flat piece (PaperBend.Bulge: no
-    /// line ever vanishes under the landing curl); flat again, every part goes
-    /// back exactly where it was printed. True when the bend changed.
-    /// </summary>
-    private bool ShowBend(PaperBend bend)
-    {
-        if (bend.Equals(_bend))
-            return false;
-        _bend = bend;
-        if (depth != null)
-            depth.SetBend(bend, Size);
-        if (sheet == null)
-            return true;
-        if (bend.IsFlat)
-        {
-            RestorePrints();
-            return true;
-        }
-        if (_printRest.Count == 0 || _printRest.Count != PrintPartCount())
-        {
-            RestorePrints();
-            for (int i = 0; i < sheet.childCount; i++)
-            {
-                Transform part = sheet.GetChild(i);
-                if (IsPrintPart(part))
-                    _printRest.Add((part, part.localPosition, part.localRotation, new Vector2(part.localPosition.x, part.localPosition.y)));
-            }
-        }
-        float w = Mathf.Max(Size.x, 1e-4f), h = Mathf.Max(Size.y, 1e-4f);
-        foreach ((Transform part, Vector3 position, Quaternion rotation, Vector2 centre) in _printRest)
-        {
-            if (part == null)
-                continue;
-            float x = centre.x * 2f / w, y = centre.y * 2f / h;
-            float drop = bend.Depth(x, y, w, h);
-            (float dx, float dy) = bend.Slope(x, y, w, h);
-            Vector2 half = HalfSize(part);
-            float bulge = bend.Bulge(x, y, half.x, half.y, w, h);
-            // the sheet's +z runs away from the viewer: a face sloping deeper to its right turns about its up
-            part.localPosition = position + new Vector3(0f, 0f, drop - BentPrintLift - bulge);
-            part.localRotation = Quaternion.Euler(Mathf.Atan(dy) * Mathf.Rad2Deg, -Mathf.Atan(dx) * Mathf.Rad2Deg, 0f) * rotation;
-        }
-        BendPrintMeshes(bend);
-        return true;
-    }
-
-    /// <summary>Every printed part back where it was printed (the paper lies flat), the fills and lines flat again.</summary>
-    private void RestorePrints()
-    {
-        foreach ((Transform part, Vector3 position, Quaternion rotation, Vector2 _) in _printRest)
-            if (part != null)
-            {
-                part.localPosition = position;
-                part.localRotation = rotation;
-            }
-        _printRest.Clear();
-        BendPrintMeshes(PaperBend.Flat);
-    }
-
-    /// <summary>True for a part of the sheet that rides the bend as one piece: anything but the face itself, the fills' and the lines' meshes (they bend vertex by vertex) and the passport's cover (it hinges on its own).</summary>
-    private bool IsPrintPart(Transform part) =>
-        part != null && (paperQuad == null || part != paperQuad.transform) && (fills == null || part != fills.transform)
-        && (lines == null || part != lines.transform) && (cover == null || part != cover.transform);
-
-    /// <summary>How many of the sheet's children ride the bend as one piece (IsPrintPart). ShowBend counts them every frame a bend changes (a drag, its settle), so it walks the children by index: a Transform's enumerator is a class, allocated per loop.</summary>
-    private int PrintPartCount()
-    {
-        int count = 0;
-        for (int i = 0; i < sheet.childCount; i++)
-            if (IsPrintPart(sheet.GetChild(i)))
-                count++;
-        return count;
-    }
-
-    /// <summary>A part's half size on the sheet (metres): a text's box, else its quad's scale.</summary>
-    private static Vector2 HalfSize(Transform part)
-    {
-        Vector3 scale = part.localScale;
-        if (part is RectTransform rect)
-            return new Vector2(rect.sizeDelta.x * scale.x, rect.sizeDelta.y * scale.y) / 2f;
-        return new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)) / 2f;
-    }
-
-    /// <summary>How far the sheet model's face stands over its plane under a part centred at <paramref name="centre"/> (sheet metres) of <paramref name="half"/> size: the lifted corner and the edge curl (PaperDepth.ReliefOver); 0 on any other kind.</summary>
-    private float Relief(Vector2 centre, Vector2 half)
-    {
-        if (_kind != PaperKind.Sheet || Size.x <= 0f || Size.y <= 0f)
-            return 0f;
-        return PaperDepth.ReliefOver(centre.x / Size.x + 0.5f, centre.y / Size.y + 0.5f, half.x / Size.x, half.y / Size.y);
-    }
-
-    /// <summary>
-    /// The printed parts at rest clear of the sheet model's relief (BUG-12a:
-    /// its lifted corner stood over the print in about 13% of the corner):
-    /// each part lifts by the most the face stands under it, the fills' and
-    /// lines' vertices each by the face under them. Runs once the paper is
-    /// printed (its kind known). The fills' and lines' rest vertices are kept
-    /// for the bend.
-    /// </summary>
-    private void RestFlatPrints(PaperKind kind)
-    {
-        RestorePrints();
-        _bend = PaperBend.Flat;
-        if (sheet != null && kind == PaperKind.Sheet)
-            foreach (Transform part in sheet)
-                if (IsPrintPart(part))
-                {
-                    Vector3 p = part.localPosition;
-                    part.localPosition = new Vector3(p.x, p.y, p.z - Relief(new Vector2(p.x, p.y), HalfSize(part)));
-                }
-        _fillsMesh = RestMesh(fills, ref _fillsRest, ref _fillsBent);
-        _linesMesh = RestMesh(lines, ref _linesRest, ref _linesBent);
-    }
-
-    /// <summary>A print mesh's rest vertices (its quads cut into cells, Subdivide; each vertex lifted by the relief under it), written back to it; null without one.</summary>
-    private Mesh RestMesh(MeshFilter filter, ref Vector3[] rest, ref Vector3[] bent)
-    {
-        Mesh mesh = filter != null ? filter.sharedMesh : null;
-        if (mesh == null)
-            return null;
-        Subdivide(mesh);
-        rest = mesh.vertices;
-        for (int i = 0; i < rest.Length; i++)
-            rest[i].z -= Relief(new Vector2(rest[i].x, rest[i].y), Vector2.zero);
-        bent = new Vector3[rest.Length];
-        mesh.vertices = rest;
-        mesh.RecalculateBounds();
-        return mesh;
-    }
-
-    /// <summary>
-    /// Cuts each of a print mesh's quads (MeshBuilder.Rect's: four corners,
-    /// two triangles) into a grid of cells no wider and no taller than
-    /// PaperBend.PrintCellShare of the page (BUG-12a: a quad bent at its four
-    /// corners only lay on the straight chord between them, up to the bow's
-    /// whole depth behind the drooping face, and its rules and boxes vanished
-    /// mid-span). A mesh of any other shape is left as it is.
-    /// </summary>
-    private void Subdivide(Mesh mesh)
-    {
-        Vector3[] corners = mesh.vertices;
-        Color[] colours = mesh.colors;
-        int[] triangles = mesh.triangles;
-        int quads = corners.Length / 4;
-        if (quads == 0 || corners.Length % 4 != 0 || triangles.Length != quads * 6 || colours.Length != corners.Length)
-            return;
-        var vertices = new List<Vector3>(corners.Length);
-        var tints = new List<Color>(corners.Length);
-        var tris = new List<int>(triangles.Length);
-        for (int q = 0; q < quads; q++)
-        {
-            // MeshBuilder.Rect's order: (xMin, yMin), (xMin, yMax), (xMax, yMax), (xMax, yMin)
-            Vector3 low = corners[q * 4], high = corners[q * 4 + 2];
-            int nx = PaperBend.PrintCells(Mathf.Abs(high.x - low.x), Size.x), ny = PaperBend.PrintCells(Mathf.Abs(high.y - low.y), Size.y);
-            int first = vertices.Count;
-            for (int j = 0; j <= ny; j++)
-                for (int i = 0; i <= nx; i++)
-                {
-                    vertices.Add(new Vector3(Mathf.Lerp(low.x, high.x, (float)i / nx), Mathf.Lerp(low.y, high.y, (float)j / ny), low.z));
-                    tints.Add(colours[q * 4]);
-                }
-            for (int j = 0; j < ny; j++)
-                for (int i = 0; i < nx; i++)
-                {
-                    int a = first + j * (nx + 1) + i, b = a + nx + 1;
-                    // the same winding as MeshBuilder.Rect: (xMin, yMin), (xMin, yMax), (xMax, yMax) then (xMin, yMin), (xMax, yMax), (xMax, yMin)
-                    tris.AddRange(new[] { a, b, b + 1, a, b + 1, a + 1 });
-                }
-        }
-        if (vertices.Count == corners.Length)
-            return;
-        mesh.Clear();
-        mesh.indexFormat = vertices.Count > 65000 ? UnityEngine.Rendering.IndexFormat.UInt32 : UnityEngine.Rendering.IndexFormat.UInt16;
-        mesh.SetVertices(vertices);
-        mesh.SetColors(tints);
-        mesh.SetTriangles(tris, 0);
-        mesh.RecalculateBounds();
-    }
-
-    /// <summary>The fills' and lines' meshes on the bent face (flat: their rest), vertex by vertex, a hair above it.</summary>
-    private void BendPrintMeshes(PaperBend bend)
-    {
-        BendMesh(fills, _fillsMesh, _fillsRest, _fillsBent, bend);
-        BendMesh(lines, _linesMesh, _linesRest, _linesBent, bend);
-    }
-
-    private void BendMesh(MeshFilter filter, Mesh mesh, Vector3[] rest, Vector3[] bent, PaperBend bend)
-    {
-        if (filter == null || mesh == null || filter.sharedMesh != mesh || rest == null || bent == null || bent.Length != rest.Length)
-            return;
-        if (bend.IsFlat)
-        {
-            mesh.vertices = rest;
-            return;
-        }
-        float w = Mathf.Max(Size.x, 1e-4f), h = Mathf.Max(Size.y, 1e-4f);
-        for (int i = 0; i < rest.Length; i++)
-        {
-            Vector3 v = rest[i];
-            bent[i] = new Vector3(v.x, v.y, v.z + bend.Depth(Mathf.Clamp(v.x * 2f / w, -1f, 1f), Mathf.Clamp(v.y * 2f / h, -1f, 1f), w, h) - BentPrintLift);
-        }
-        mesh.vertices = bent;
-    }
-
-    /// <summary>The passport's cover on a booklet (shut: it arrives closed, PaperCover opens it on the desk), none on any other paper.</summary>
+    /// <summary>The passport's cover on a booklet (shut: it arrives closed, PaperCover opens it on the desk): its front half's solid on the hinge; none on any other paper.</summary>
     private void ShowCover(PaperKind kind)
     {
         if (cover == null)
@@ -464,50 +189,33 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
             cover.Hide();
             return;
         }
-        float spine = 0f;
-        string colour = null;
         string emblem = null;
         string title = null;
         foreach (FormItem item in _form.Items)
         {
-            if (item.Kind == FormItemKind.Spine)
-                spine = Local(item.Rect).center.y;
-            else if (item.Kind == FormItemKind.Cover && !string.IsNullOrEmpty(item.Text))
-                colour = item.Text;
-            else if (item.Kind == FormItemKind.Watermark && !Seals.TryParse(item.Text, out _))
+            if (item.Kind == FormItemKind.Watermark && !Seals.TryParse(item.Text, out _))
                 emblem = item.Text;
             else if (item.Kind == FormItemKind.Text && item.Role == FormTextRole.Title && title == null)
                 title = item.Text;
         }
-        Color ink = EmblemArt.Ink(colour, new Color(0.14f, 0.19f, 0.37f, 1f));
-        cover.Arrive(this, drag, spine, Size, ink, string.IsNullOrEmpty(emblem) ? null : EmblemArt.Texture(emblem), _faceArt, textTemplate, title, Thickness);
+        cover.Arrive(this, drag, SpineY(), Size, CoverInk(), string.IsNullOrEmpty(emblem) ? null : EmblemArt.Texture(emblem), BookletParts().front, textTemplate, title, Thickness);
     }
 
     /// <summary>
     /// A booklet shut (<paramref name="shut"/>: its cover over the data page,
-    /// PaperCover) or open: shut, its visa page above <paramref name="spine"/>
-    /// (sheet metres) is cut from its model (DeskPaperDepth.ClipAbove), its
-    /// prints there and its fills and lines hidden, its contact shadow lies
-    /// under the data page alone, and the visa page takes no pointer: the
-    /// sheet's box (the click's, the hover's and the drag's) covers the data
-    /// page alone (ShutBox) and every printed part's box over the spine is off
-    /// (DOC-LOOK review, S3: the hidden half used to take hovers, clicks,
-    /// presses and drags over the bare counter); open, all of it shows and
-    /// takes the pointer again. Each print and box is judged where it lies,
-    /// so a layer's marks (UvPaperLayer, MicroPaperLayer) on the data page stay.
-    /// <paramref name="closed"/> (the cover lies fully shut, no swing): the
-    /// whole model is cut, as the cover's shut booklet (PaperCover's block:
-    /// its spine and page edges, D63) stands in for it.
+    /// PaperCover) or open: shut, its contact shadow lies under the data page
+    /// alone and the visa page takes no pointer: the sheet's box (the
+    /// click's, the hover's and the drag's) covers the data page alone
+    /// (ShutBox) and every printed part's box over the
+    /// <paramref name="spine"/> (sheet metres) is off (DOC-LOOK review, S3);
+    /// open, all of it takes the pointer again. What shows needs nothing
+    /// here: the front half's solid lies over the data page (D82).
     /// </summary>
-    public void ShowShut(bool shut, float spine, bool closed)
+    public void ShowShut(bool shut, float spine)
     {
         float h = Mathf.Max(Size.y, 1e-4f);
-        if (depth != null)
-        {
-            depth.ClipAbove(closed ? -10f : shut ? spine / h : 10f);
-            if (_config != null)
-                depth.Build(shut ? PaperEdge.Rectangle(1f, spine / h + 0.5f).ConvertAll(p => (p.x, p.y + (spine / h - 0.5f) / 2f)) : _depthOutline, Thickness, Size, _config);
-        }
+        if (depth != null && _config != null)
+            depth.Build(shut ? PaperEdge.Rectangle(1f, spine / h + 0.5f).ConvertAll(p => (p.x, p.y + (spine / h - 0.5f) / 2f)) : _depthOutline, Thickness, Size, _config);
         if (sheet == null)
             return;
         if (sheet.TryGetComponent(out BoxCollider box))
@@ -518,11 +226,8 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
         }
         foreach (Transform part in sheet)
         {
-            bool printMesh = (fills != null && part == fills.transform) || (lines != null && part == lines.transform);
-            if (!printMesh && !IsPrintPart(part))
+            if ((paperQuad != null && part == paperQuad.transform) || (cover != null && part == cover.transform))
                 continue;
-            foreach (Renderer r in part.GetComponentsInChildren<Renderer>(true))
-                r.forceRenderingOff = shut && (printMesh || OverSpine(r.transform, spine));
             foreach (Collider c in part.GetComponentsInChildren<Collider>(true))
                 ShutOut(c, shut && OverSpine(c.transform, spine));
         }
@@ -582,21 +287,9 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
     {
         _block ??= new MaterialPropertyBlock();
         Texture2D face = paperQuad != null ? SlotArt.Texture(ArtSlots.PaperFaces(formNumber, issuer, clean)) : null;
-        _faceArt = face;
-        if (face != null)
-        {
-            paperQuad.GetPropertyBlock(_block);
-            _block.SetTexture(BaseMapId, face);
-            _block.SetColor(BaseColorId, Color.white);
-            paperQuad.SetPropertyBlock(_block);
-        }
-        else if (paperQuad != null && tint != null)
-        {
-            paperQuad.GetPropertyBlock(_block);
-            _block.SetTexture(BaseMapId, Texture2D.whiteTexture);
-            _block.SetColor(BaseColorId, tint.Value);
-            paperQuad.SetPropertyBlock(_block);
-        }
+        // the face art is baked under the print (DeskDocument.Face): a face, else the look's tint on a plain sheet
+        _faceArt = face != null ? face : tint != null ? Texture2D.whiteTexture : null;
+        _faceTint = face == null && tint != null ? tint.Value : Color.white;
 
         Texture2D frame = photoFrame != null ? SlotArt.Texture(new[] { onArt ? ArtSlots.PhotoHolo : ArtSlots.PhotoFrame }) : null;
         if (frame != null)

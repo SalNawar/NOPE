@@ -216,8 +216,9 @@ public static class PersonPlayOps
         Vector2 from = new Vector2(face.Value.xMax + gap, face.Value.center.y);
         if (cam != null)
         {
-            Vector3 a = cam.WorldToScreenPoint(p.PaperFace.transform.TransformPoint(new Vector3(-0.5f, 0f, 0f)));
-            Vector3 b = cam.WorldToScreenPoint(p.PaperFace.transform.TransformPoint(new Vector3(0.5f, 0f, 0f)));
+            // D82: the face is a solid (a shut passport's cover is its front half, not a unit quad): its edge from the paper
+            Vector3 a = cam.WorldToScreenPoint(p.FaceEdge(false));
+            Vector3 b = cam.WorldToScreenPoint(p.FaceEdge(true));
             Vector3 edge = b.x >= a.x ? b : a;
             from = new Vector2(edge.x + gap, edge.y);
         }

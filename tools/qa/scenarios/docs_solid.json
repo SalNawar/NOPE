@@ -1,0 +1,458 @@
+{
+  "name": "docs_solid",
+  "owner": "DOC-LOOK",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "documents-solid (D82, Saleh 2026-11-28: 'still you have these thin documents that clip through itself ... my dude just make real 3d objects'). Day 18 with every item (seed 12345: a passport with a chip, a work permit, a ticket and a chip card), 1920x1080, the office view then the reading view. Frame sequences at the screen's full width (recStart w 1920) of: the passport opening as it leaves the counter, a sheet dragged fast and flicked, a card dropped on another paper, a paper dropped on the folder, a paper lifted to read, the passport on the chip reader, the passport shutting as it comes back to the counter. Stills at each rest and an office still at an angle for the edge thickness. The frames are judged by eye at full size: a part of a document through another part of the same document, a z-fight, a gap between face and body, or a paper-thin look."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 18
+    },
+    {
+      "op": "waitOffice",
+      "n": 18
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "o_counter"
+    },
+    {
+      "op": "recStart",
+      "name": "o_passport_open",
+      "w": 1920
+    },
+    {
+      "op": "drag",
+      "name": "o_passport_to_mat",
+      "path": "Plain",
+      "target": "chip:passport",
+      "x2": 0.5,
+      "y2": 0.25
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "o_passport_open"
+    },
+    {
+      "op": "recStart",
+      "name": "o_sheet_fast_flick",
+      "w": 1920
+    },
+    {
+      "op": "drag",
+      "name": "o_sheet_to_mat",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "x2": 0.35,
+      "y2": 0.3
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "drag",
+      "name": "o_sheet_fast",
+      "path": "Fast",
+      "target": "chip:nochip",
+      "x2": 0.62,
+      "y2": 0.22
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "drag",
+      "name": "o_sheet_flick",
+      "path": "Flick",
+      "target": "chip:nochip",
+      "x2": 0.4,
+      "y2": 0.2
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "o_sheet_rest"
+    },
+    {
+      "op": "recStart",
+      "name": "o_card_on_paper",
+      "w": 1920
+    },
+    {
+      "op": "drag",
+      "name": "o_card_on_passport",
+      "path": "Plain",
+      "target": "chip:card",
+      "target2": "chip:passport"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "o_stack"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "r_rest"
+    },
+    {
+      "op": "recStart",
+      "name": "r_sheet_fast_flick",
+      "w": 1920
+    },
+    {
+      "op": "drag",
+      "name": "r_sheet_fast",
+      "path": "Fast",
+      "target": "chip:nochip",
+      "x2": 0.65,
+      "y2": 0.3
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "drag",
+      "name": "r_sheet_flick",
+      "path": "Flick",
+      "target": "chip:nochip",
+      "x2": 0.4,
+      "y2": 0.35
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "r_sheet_rest"
+    },
+    {
+      "op": "recStart",
+      "name": "r_drop_on_paper",
+      "w": 1920
+    },
+    {
+      "op": "drag",
+      "name": "r_sheet_on_passport",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "chip:passport"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "r_stack"
+    },
+    {
+      "op": "call",
+      "target": "DeskRulebook.TakeOut"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStart",
+      "name": "r_drop_on_folder",
+      "w": 1920
+    },
+    {
+      "op": "drag",
+      "name": "r_card_on_folder",
+      "path": "Plain",
+      "target": "chip:card",
+      "target2": "Rulebook"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "r_on_folder"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "readLift",
+      "name": "solid"
+    },
+    {
+      "op": "still",
+      "name": "r_lifted"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "recStart",
+      "name": "r_chip_reader",
+      "w": 1920
+    },
+    {
+      "op": "drag",
+      "name": "r_passport_to_reader",
+      "path": "Plain",
+      "target": "chip:passport",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "r_on_reader"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "o_angle"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "recStart",
+      "name": "r_passport_shut",
+      "w": 1920
+    },
+    {
+      "op": "drag",
+      "name": "r_passport_to_counter",
+      "path": "Plain",
+      "target": "chip:passport",
+      "x2": 0.5,
+      "y2": 0.93
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "r_passport_shut"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "o_passport_shut"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "o_angle_1280"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "r_rest_1280"
+    },
+    {
+      "op": "recStart",
+      "name": "r54_sheet_fast_flick",
+      "w": 1280
+    },
+    {
+      "op": "drag",
+      "name": "r54_sheet_fast",
+      "target": "chip:nochip",
+      "path": "Fast",
+      "x2": 0.6,
+      "y2": 0.35
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "drag",
+      "name": "r54_card_on_sheet",
+      "target": "chip:card",
+      "path": "Flick",
+      "target2": "chip:nochip"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "r54_rest"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "recStart",
+      "name": "o54_sheet_fast",
+      "w": 1280
+    },
+    {
+      "op": "drag",
+      "name": "o54_sheet_fast",
+      "target": "chip:nochip",
+      "path": "Fast",
+      "x2": 0.45,
+      "y2": 0.2
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "o54_rest"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    }
+  ]
+}

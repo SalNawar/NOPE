@@ -500,14 +500,6 @@ public class DocLookTests
     // ---------------- PaperBend (D3, BUG-12a) ----------------
 
     [Test]
-    public void FlexOf_ACardNeverBends_WhateverTheKnobs()
-    {
-        Assert.AreEqual(0f, PaperBend.FlexOf(PaperKind.Card, 1f, 1f));
-        Assert.AreEqual(0.55f, PaperBend.FlexOf(PaperKind.Booklet, 1f, 0.55f), Eps);
-        Assert.AreEqual(1f, PaperBend.FlexOf(PaperKind.Sheet, 1f, 0.55f), Eps);
-    }
-
-    [Test]
     public void Bulge_NoneFlat_AndAPartOverACurlRisesClearOfIt()
     {
         Assert.AreEqual(0f, PaperBend.Flat.Bulge(0f, 0f, 0.05f, 0.01f, 0.2f, 0.3f));
@@ -526,79 +518,7 @@ public class DocLookTests
         }
     }
 
-    [Test]
-    public void PrintCells_CutsAQuadIntoCellsNoWiderThanTheShare()
-    {
-        Assert.AreEqual(24, PaperBend.PrintCells(0.2f, 0.2f), "a full-width rule");
-        Assert.AreEqual(1, PaperBend.PrintCells(0.0004f, 0.26f), "a rule's thickness stays one cell");
-        Assert.AreEqual(1, PaperBend.PrintCells(0f, 0.26f));
-        Assert.AreEqual(12, PaperBend.PrintCells(0.1f, 0.2f));
-    }
-
-    [Test]
-    public void PrintCells_TheBentChordNeverSinksUnderTheFace_AtTheKnobsGreatestBend()
-    {
-        // MotionKnobs' most: paperBowMax 14 mm, the trailing end drooping up to twice (lag 0.5, and 1 to be safe),
-        // paperTwistMax 6 mm, paperFlutterMax 5 mm in paperFlutterWaves 1.5; a sheet, a wide ticket and a card's size
-        const float printLift = 0.0003f; // DeskDocument.BentPrintLift: how far the bent print rides over the face
-        var knobs = new MotionKnobs();
-        foreach ((float w, float h) in new[] { (0.17f, 0.26f), (0.26f, 0.17f), (0.12f, 0.08f) })
-        {
-            int nx = PaperBend.PrintCells(w, w), ny = PaperBend.PrintCells(h, h);
-            float most = 0f;
-            for (int angle = 0; angle < 360; angle += 45)
-                foreach (float lag in new[] { knobs.paperBowLag, 1f })
-                    foreach (float twist in new[] { knobs.paperTwistMax, -knobs.paperTwistMax })
-                        for (int phase = 0; phase < 4; phase++)
-                        {
-                            float a = angle * (float)Math.PI / 180f;
-                            var bend = new PaperBend((float)Math.Cos(a), (float)Math.Sin(a), knobs.paperBowMax, lag, twist, knobs.paperFlutterMax, phase * (float)Math.PI / 2f, knobs.paperFlutterWaves);
-                            most = Math.Max(most, ChordGap(bend, nx, ny, w, h));
-                        }
-            Assert.LessOrEqual(most, printLift, $"a {w} by {h} m page: the chord sinks {most * 1000f:0.000} mm under the face");
-        }
-    }
-
-    /// <summary>The most a mesh of <paramref name="nx"/> by <paramref name="ny"/> cells (each two triangles, as DeskDocument cuts them), bent at its vertices, lies behind the bent face (metres).</summary>
-    private static float ChordGap(PaperBend bend, int nx, int ny, float w, float h)
-    {
-        float most = 0f;
-        for (int i = 0; i < nx; i++)
-            for (int j = 0; j < ny; j++)
-            {
-                float x0 = -1f + 2f * i / nx, x1 = -1f + 2f * (i + 1) / nx, y0 = -1f + 2f * j / ny, y1 = -1f + 2f * (j + 1) / ny;
-                var cells = new[]
-                {
-                    new[] { (x0, y0), (x0, y1), (x1, y1) },
-                    new[] { (x0, y0), (x1, y1), (x1, y0) }
-                };
-                foreach ((float x, float y)[] tri in cells)
-                {
-                    float d0 = bend.Depth(tri[0].x, tri[0].y, w, h), d1 = bend.Depth(tri[1].x, tri[1].y, w, h), d2 = bend.Depth(tri[2].x, tri[2].y, w, h);
-                    for (int u = 0; u <= 4; u++)
-                        for (int v = 0; u + v <= 4; v++)
-                        {
-                            float a = u / 4f, b = v / 4f, c = 1f - a - b;
-                            float px = a * tri[0].x + b * tri[1].x + c * tri[2].x, py = a * tri[0].y + b * tri[1].y + c * tri[2].y;
-                            most = Math.Max(most, a * d0 + b * d1 + c * d2 - bend.Depth(px, py, w, h));
-                        }
-                }
-            }
-        return most;
-    }
-
     // ---------------- PaperDepth (BUG-12a, 40c) ----------------
-
-    [Test]
-    public void SheetRelief_TheLiftedCornerAndTheEdgeCurl_AsTheModelBuildsThem()
-    {
-        Assert.AreEqual(PaperDepth.CornerLift + PaperDepth.EdgeCurl, PaperDepth.SheetRelief(1f, 0f), 1e-6f, "the bottom right corner, at the right edge");
-        Assert.AreEqual(0f, PaperDepth.SheetRelief(0.5f, 0.5f), 1e-7f, "flat in the middle");
-        Assert.AreEqual(0f, PaperDepth.SheetRelief(0.5f, 1f), 1e-7f);
-        float point = PaperDepth.SheetRelief(0.9f, 0.1f);
-        Assert.GreaterOrEqual(PaperDepth.ReliefOver(0.85f, 0.15f, 0.05f, 0.05f), point - 1e-7f, "a part's lift covers every point under it");
-        Assert.AreEqual(0f, PaperDepth.ReliefOver(0.3f, 0.7f, 0.05f, 0.05f), 1e-7f);
-    }
 
     [Test]
     public void RankStrength_DarkerUpTheStack_Capped()

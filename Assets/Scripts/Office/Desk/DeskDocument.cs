@@ -250,9 +250,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>The paper's metres per unit of its placed form: the form is laid out with its print unit 1 (as FormLayout.Check checks it: TextMeshPro measures a world-space text in metres taller than its glyphs once its size falls to a few millimetres, so a small paper laid out in metres would run past its page) and drawn this much smaller.</summary>
     private float _scale = 1f;
 
-    /// <summary>The paper quad's own mesh (a unit quad), and the rounded one built for a card (destroyed with the paper).</summary>
-    private Mesh _quadMesh, _shapedMesh;
-
     /// <summary>The watermark's material: the seal's, drawn after the fills (made for this paper alone).</summary>
     private Material _ownMarkMaterial;
 
@@ -443,8 +440,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         foreach (MeshFilter filter in new[] { fills, lines })
             if (filter != null && filter.sharedMesh != null)
                 Destroy(filter.sharedMesh);
-        if (_shapedMesh != null)
-            Destroy(_shapedMesh);
+        ReleaseFace();
         if (_ownMarkMaterial != null)
             Destroy(_ownMarkMaterial);
         foreach (Texture2D impression in _impressions)
@@ -469,6 +465,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _readNow = 0f;
         _pointerOn = false;
         _frame = FormFrame.Plain;
+        RepaintFace();
         if (config != null)
             Size = config.paperSize;
         if (config == null || doc == null || form == null || style == null || textTemplate == null)
@@ -489,7 +486,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         List<(float x, float y)> outline = ShapePaper(art != null ? art.corner * Size.x : PaperSilhouette.Corner(look.frame, _form.Width, _form.PageHeight, _form.Unit) * _scale);
         Color cover = EmblemArt.Ink(form.Data.Cover, new Color(palette.Accent.R, palette.Accent.G, palette.Accent.B, 1f));
         PaperKind kind = PaperEdge.KindOf(look.frame);
-        Thickness = kind == PaperKind.Booklet ? config.bookletThickness : kind == PaperKind.Card ? config.cardThickness : config.paperThickness;
+        // a passport's two halves are each half its shut depth (D82): the open one lies its half deep on the desk
+        Thickness = kind == PaperKind.Booklet ? config.bookletThickness / 2f : kind == PaperKind.Card ? config.cardThickness : config.paperThickness;
         _physics.Rigid = kind == PaperKind.Card;
         Texture2D blank = art != null ? SlotArt.Texture(new[] { ArtSlots.PaperBlank(form.Data.FormNumber) }) : null;
 
@@ -527,7 +525,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
             (q.Layer == FormPaintLayer.Fill ? fillMesh : lineMesh).Rect(Local(q.Rect), new Color(q.Colour.R, q.Colour.G, q.Colour.B, q.Colour.A));
         fillMesh.Apply(fills, FillLift);
         lineMesh.Apply(lines, LineLift);
-        BuildDepth(outline, kind);
+        BuildDepth(outline, kind, string.IsNullOrEmpty(look.paper) ? new Color(0.95f, 0.93f, 0.87f, 1f) : new Color(palette.Paper.R, palette.Paper.G, palette.Paper.B, 1f));
         Jitter(Seed(index, form.Data.FormNumber));
 
         foreach (FormSlot s in _form.Slots)
@@ -587,6 +585,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         }
         if (photo != null && _config != null)
             photo.SetTint(reading ? _config.readingTint : _config.travellerTint);
+        RepaintFace();
     }
 
     /// <summary>Inspect mode on or off (DeskController): every box tints as comparable and the box under the pointer stronger; off, no box tints but the picks and the marks.</summary>
@@ -765,20 +764,11 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _feelDirty = true;
     }
 
-    /// <summary>The paper's physics feel (Saleh 2026-10-17: "KEEP IT TOP DOWN BUT GIVE IT PHYSICS"; 1018a: "all documents are stiff"): its swing and bend while held, its settle and hop when let go, its refusal's shake.</summary>
+    /// <summary>The paper's physics feel (Saleh 2026-10-17: "KEEP IT TOP DOWN BUT GIVE IT PHYSICS"; 1018a: "all documents are stiff"): its swing while held, its hop when let go, its refusal's shake.</summary>
     private readonly PaperPhysics _physics = new PaperPhysics();
 
-    /// <summary>The paper's kind (its model: a sheet, a booklet, a card): how much it bends (MotionKnobs.sheetFlex, bookletFlex, cardFlex; a card is rigid).</summary>
+    /// <summary>The paper's kind (its solid: a sheet, a booklet, a card; every one rigid, D82).</summary>
     private PaperKind _kind;
-
-    /// <summary>The bend drawn now (PaperBend: flat at rest).</summary>
-    private PaperBend _bend = PaperBend.Flat;
-
-    /// <summary>The printed parts' rest poses on the sheet (each part, its place, its turn and its centre on the face, metres) while the paper bends; empty while it lies flat.</summary>
-    private readonly List<(Transform part, Vector3 position, Quaternion rotation, Vector2 centre)> _printRest = new List<(Transform, Vector3, Quaternion, Vector2)>();
-
-    /// <summary>How far the printed parts stand off the bent face while it bends (metres toward the viewer): a part's flat piece over a curve stays above it.</summary>
-    private const float BentPrintLift = 0.0003f;
 
     /// <summary>The paper's own number for its look (its index and its form's number: the same paper lies the same way every time).</summary>
     private static int Seed(int index, string formNumber)
@@ -886,9 +876,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         }
         if (hop > 0f)
             _lift.Kick(knobs.Get(knobs.paperFeel).KickFor(hop));
-        float sagSeconds = _config != null ? _config.heldSagSeconds : 0f;
-        _sagShare = amount.Still || sagSeconds <= 0f ? (dragged ? 1f : 0f) : Mathf.MoveTowards(_sagShare, dragged ? 1f : 0f, dt / sagSeconds);
-        bool bent = ShowBend(BendNow(knobs));
         if (dragged && dt > 0f && !amount.Still)
         {
             Vector3 travel = transform.InverseTransformDirection(position - _lastPosition) / dt;
@@ -908,11 +895,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         }
         bool resting = _lift.AtRest && _tiltX.AtRest && _tiltZ.AtRest && !_physics.Moving && !_lowering && _readNow <= 0f; // lifted: drawn every frame, the view may move
         if (resting && !dragged && !_feelDirty && _shownRatio == 1f)
-        {
-            if (bent)
-                ShowFeel(); // flat again: down onto its place
             return;
-        }
         SpringTuning tuning = knobs.Get(knobs.paperFeel);
         _lift.Step(dt, tuning, knobs.settleValue * 0.01f, knobs.settleSpeed * 0.01f); // metres
         _tiltX.Step(dt, tuning, knobs.settleValue * 10f, knobs.settleSpeed * 10f); // degrees
@@ -942,12 +925,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         float lift = _settling ? Mathf.Max(_lift.Value, _lift.Target) : _lift.Value;
         float half = _sizeNow / 2f;
         lift += PaperLayers.TiltDrop(Size.x * half, Size.y * half, _tiltX.Value, _tiltZ.Value);
-        // a bend's drooping ends never pass through what lies under the paper (a held one has its drag's lift of room; one just
-        // let go, as much as its lift still stands over its place, so the release's frame does not lift a drooping paper at once:
-        // FOLD-01 round 2, F2)
         bool held = drag != null && drag.IsDragging;
-        float room = held ? (_config != null ? _config.dragLift : 0f) : Mathf.Max(0f, _lift.Value - LiftPlace);
-        lift += Mathf.Max(0f, _bend.Lowest(Size.x, Size.y) - room);
         (float ox, float oz) = PaperPhysics.PivotOffset(_pivot.x, _pivot.y, _physics.Yaw);
         Vector3 local = new Vector3(ox + _physics.ShakeX, lift, oz);
         _sheetRest ??= sheet.localRotation;

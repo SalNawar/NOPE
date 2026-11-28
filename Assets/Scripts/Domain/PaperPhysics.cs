@@ -8,39 +8,33 @@ using System;
 /// way there). Held and dragged, it is alive: it swings, turning against its
 /// sideways travel with an overshoot (its corners lag; the desk pivots the
 /// swing on the held point, so the point under the cursor never moves:
-/// <see cref="PivotOffset"/>), it bows along its travel by its speed, the
-/// trailing end drooping most, behind the hand on a loose spring, its corners
-/// twist as it swings, and a fast move sets a ripple running back along it
-/// (the flutter). Let go, it stays exactly where it was released (DOC-HANDLE,
-/// BUG-6, BUG-11: no slide on, no spin, no squash; Papers, Please's honesty):
-/// its swing springs back on the held point, it hops a little and its bow
-/// settles through a soft wobble (MotionKnobs.paperWobble: its ends curl up
-/// as it lands, then droop, then lie flat), all scaled by how fast it was let
-/// go (<see cref="SettleShare"/>: a slow drop barely settles, a fast one
-/// settles visibly but briefly). A <see cref="Rigid"/> body (an ID card,
-/// Saleh's D3: "documents other than solid id cards should feel a bit like
-/// paper") never bows, twists or ripples and hops at most
+/// <see cref="PivotOffset"/>). A paper is a rigid solid (D82): it never bows,
+/// twists or ripples. Let go, it stays exactly where it was released
+/// (DOC-HANDLE, BUG-6, BUG-11: no slide on, no spin, no squash; Papers,
+/// Please's honesty): its swing springs back on the held point and it hops a
+/// little, as much as it was let go fast (<see cref="SettleShare"/>: a slow
+/// drop barely settles, a fast one settles visibly but briefly). A
+/// <see cref="Rigid"/> body (an ID card, Saleh's D3) hops at most
 /// MotionKnobs.cardDropHop. A heavier body (the rulebook folder:
-/// <see cref="Weight"/>) swings and bends less. A refusal shakes it in place
+/// <see cref="Weight"/>) swings less. A refusal shakes it in place
 /// (<see cref="Shake"/>: side to side, a few cycles, never flying back). Every
 /// value is in the body's own frame on the desk: x right, z away (metres),
 /// the turn about the desk's up (degrees). Stepped by Spring (frame-rate
 /// independent); still under Reduced Motion (Share 0: everything rests at
-/// once). What the paper's look makes of the bow, the twist and the ripple is
-/// PaperBend's.
+/// once).
 /// </summary>
 public sealed class PaperPhysics
 {
-    /// <summary>How heavy the body is (1 a paper): its swing and bend divide by it.</summary>
+    /// <summary>How heavy the body is (1 a paper): its swing and hop divide by it.</summary>
     public float Weight { get; }
 
-    /// <summary>True for a rigid body (an ID card): no bow, twist or ripple, a hop of at most MotionKnobs.cardDropHop.</summary>
+    /// <summary>True for a rigid body (an ID card): a hop of at most MotionKnobs.cardDropHop.</summary>
     public bool Rigid { get; set; }
 
-    private Spring _yaw, _bow, _twist, _flutter;
+    private Spring _yaw;
     private float _velX, _velZ;
     private float _lastX, _lastZ;
-    private bool _placed, _wasHeld, _settling;
+    private bool _placed, _wasHeld;
     private float _releaseX, _releaseZ;
     private float _shakeAmplitude, _shakeSeconds, _shakeElapsed;
     private int _shakeCycles;
@@ -54,24 +48,6 @@ public sealed class PaperPhysics
     /// <summary>Its swing about the desk's up while held (degrees), back to 0 at rest.</summary>
     public float Yaw => _yaw.Value;
 
-    /// <summary>Its bow along its travel (metres at its ends: positive, they droop away from the viewer; negative, they curl up as it lands), and the way it travels (a unit vector in its frame) it bows along.</summary>
-    public float Bow => _bow.Value;
-
-    /// <inheritdoc cref="Bow"/>
-    public float BowDirX { get; private set; } = 1f;
-
-    /// <inheritdoc cref="Bow"/>
-    public float BowDirZ { get; private set; }
-
-    /// <summary>Its corners' twist (metres at the corners) as it swings.</summary>
-    public float Twist => _twist.Value;
-
-    /// <summary>The ripple's height at its trailing edge (metres) and its phase (radians, growing as it runs).</summary>
-    public float Flutter => _flutter.Value;
-
-    /// <inheritdoc cref="Flutter"/>
-    public float FlutterPhase { get; private set; }
-
     /// <summary>Its travel's speed now (metres per second, smoothed), in its frame.</summary>
     public float SpeedX => _velX;
 
@@ -82,7 +58,7 @@ public sealed class PaperPhysics
     public float ReleaseSpeed { get; private set; }
 
     /// <summary>True while any of its motion still runs.</summary>
-    public bool Moving => _shakeSeconds > 0f || !(_yaw.AtRest && _bow.AtRest && _twist.AtRest && _flutter.AtRest);
+    public bool Moving => _shakeSeconds > 0f || !_yaw.AtRest;
 
     /// <summary>
     /// One frame of <paramref name="dt"/> seconds: the body's place now
@@ -116,7 +92,7 @@ public sealed class PaperPhysics
 
         if (_wasHeld && !held)
         {
-            // let go: it stays where it was let go; it hops and its ends curl up as it lands, as much as it was moving
+            // let go: it stays where it was let go; it hops, as much as it was moving
             ReleaseSpeed = (float)Math.Sqrt(_releaseX * _releaseX + _releaseZ * _releaseZ);
             hop = Land(share * SettleShare(ReleaseSpeed, knobs.paperSettleSpeed), knobs);
         }
@@ -125,61 +101,23 @@ public sealed class PaperPhysics
         {
             _releaseX = _velX;
             _releaseZ = _velZ;
-            _settling = false;
         }
 
-        float speed = (float)Math.Sqrt(_velX * _velX + _velZ * _velZ);
-        bool bends = !Rigid && share > 0f;
-        if (held && share > 0f)
-        {
-            _yaw.Target = Sway(_velX, _velZ, knobs.paperSwayPerSpeed * share / Weight, knobs.paperSwayMax * share);
-            _bow.Target = bends ? Math.Min(speed * knobs.paperBowPerSpeed * share, knobs.paperBowMax * share) / Weight : 0f;
-            _flutter.Target = bends ? FlutterHeight(speed, knobs.paperFlutterFrom, knobs.paperFlutterPerSpeed * share, knobs.paperFlutterMax * share) / Weight : 0f;
-            if (speed > 1e-3f)
-            {
-                BowDirX = _velX / speed;
-                BowDirZ = _velZ / speed;
-            }
-        }
-        else
-            _yaw.Target = _bow.Target = _flutter.Target = 0f;
-        // the corners flap as it swings: the twist follows the swing's speed (degrees per second), against it
-        _twist.Target = bends ? Clamp(-_yaw.Velocity * knobs.paperTwistPerSwing * share / Weight, knobs.paperTwistMax * share) : 0f;
+        _yaw.Target = held && share > 0f ? Sway(_velX, _velZ, knobs.paperSwayPerSpeed * share / Weight, knobs.paperSwayMax * share) : 0f;
 
         StepShake(dt, share);
         if (share <= 0f)
         {
             _yaw.Snap(0f);
-            _bow.Snap(0f);
-            _twist.Snap(0f);
-            _flutter.Snap(0f);
-            FlutterPhase = 0f;
-            _settling = false;
             return 0f;
         }
-        if (Rigid)
-        {
-            _bow.Snap(0f);
-            _twist.Snap(0f);
-            _flutter.Snap(0f);
-        }
         _yaw.Step(dt, knobs.paperSwing, knobs.settleValue * 10f, knobs.settleSpeed * 10f);
-        _bow.Step(dt, _settling ? knobs.paperWobble : knobs.paperBend, 2e-5f, 2e-4f);
-        _twist.Step(dt, knobs.paperBend, 2e-5f, 2e-4f);
-        _flutter.Step(dt, knobs.paperBend, 2e-5f, 2e-4f);
-        if (_flutter.AtRest && _flutter.Value == 0f)
-            FlutterPhase = 0f;
-        else
-            FlutterPhase = (FlutterPhase + 2f * (float)Math.PI * knobs.paperFlutterHz * dt) % (float)(2.0 * Math.PI * 64.0);
-        if (_bow.AtRest)
-            _settling = false;
         return hop;
     }
 
     /// <summary>
     /// It lands (a drop let go, or a hand-over's slap at the counter) with
-    /// <paramref name="settle"/> of a full landing (0 to 1; SettleShare): its
-    /// ends curl up and settle through the wobble (not a rigid card) and it
+    /// <paramref name="settle"/> of a full landing (0 to 1; SettleShare): it
     /// hops; returns how high (metres: the caller kicks its lift spring by it;
     /// a card at most MotionKnobs.cardDropHop). Nothing for 0.
     /// </summary>
@@ -189,11 +127,7 @@ public sealed class PaperPhysics
             return 0f;
         settle = Math.Min(settle, 1f);
         float hop = knobs.paperDropHop * settle / (float)Math.Sqrt(Weight);
-        if (Rigid)
-            return Math.Min(hop, knobs.cardDropHop);
-        _bow.Kick(-knobs.paperLandKick * settle / Weight);
-        _settling = true;
-        return hop;
+        return Rigid ? Math.Min(hop, knobs.cardDropHop) : hop;
     }
 
     /// <summary>
@@ -265,21 +199,6 @@ public sealed class PaperPhysics
 
     /// <summary>A held body's swing against its travel (degrees about the desk's up): turned against its sideways travel and with its forward travel the other way (its corners lag), <paramref name="perSpeed"/> degrees per metre per second, at most <paramref name="most"/>.</summary>
     public static float Sway(float vx, float vz, float perSpeed, float most) => Clamp(-(vx - vz * 0.5f) * perSpeed, most);
-
-    /// <summary>The ripple's height on a move of <paramref name="speed"/> metres per second: none below <paramref name="from"/>, then <paramref name="perSpeed"/> metres per metre per second above it, at most <paramref name="most"/>.</summary>
-    public static float FlutterHeight(float speed, float from, float perSpeed, float most) => speed <= from ? 0f : Math.Min((speed - from) * perSpeed, most);
-
-    /// <summary>
-    /// The sag of a held document under the hand (Saleh's D63: "they are
-    /// stiff"): its ends droop <paramref name="sag"/> metres (PaperBend's bow)
-    /// at a full hold, eased in over <paramref name="holdShare"/> (0 lying, 1
-    /// held; a smoothstep, so it never snaps); none at rest, a card too.
-    /// </summary>
-    public static float HeldSag(float holdShare, float sag)
-    {
-        float s = holdShare <= 0f ? 0f : holdShare >= 1f ? 1f : holdShare;
-        return sag <= 0f ? 0f : sag * s * s * (3f - 2f * s);
-    }
 
     private static float Clamp(float v, float most) => v > most ? most : v < -most ? -most : v;
 }
