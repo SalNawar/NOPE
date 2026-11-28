@@ -298,7 +298,10 @@ public static class CounterDragOps
             // The spot under the pointer (the release's ray on the sheet as it lies) and the point the paper was pressed at, as it lies:
             // on the screen the release was seen on (the camera of the last held frame), and through the camera of now (a drop on the
             // desk tilts the reading view in, D1, which shows the desk larger).
-            Vector3 spot = releaseRay.Value.GetPoint(at), pressedNow = paper.Sheet.TransformPoint(sheetLocal);
+            Vector3 pressedNow = paper.Sheet.TransformPoint(sheetLocal);
+            // The spot is taken at the height the pressed point rests at: a paper that settles higher or lower than the plane through its root
+            // (a curled near end) shifts a point on the screen by parallax only, and the measure is the paper's slide, not its height (small-rests-2).
+            Vector3 spot = new Plane(surface.transform.up, pressedNow).Raycast(releaseRay.Value, out float atPressed) ? releaseRay.Value.GetPoint(atPressed) : releaseRay.Value.GetPoint(at);
             restPx = QaCameraMoves.To1080((ScreenOf(releaseView, spot) - ScreenOf(releaseView, pressedNow)).magnitude, Screen.height);
             Vector3 a = now.WorldToScreenPoint(spot), b = now.WorldToScreenPoint(pressedNow);
             if (a.z > 0f && b.z > 0f)

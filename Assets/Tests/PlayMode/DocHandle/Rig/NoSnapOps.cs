@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -27,6 +28,32 @@ public static class NoSnapOps
     {
         QaRunner.RegisterOp("lieMark", MarkOp);
         QaRunner.RegisterOp("lieCheck", CheckOp);
+        QaRunner.RegisterOp("resultShown", ResultShownOp);
+    }
+
+    /// <summary>
+    /// <c>resultShown</c> (text = "shown" or "gone", name; small-rests-2, audit desk-interaction-34): asserts <c>result.&lt;name&gt;</c>:
+    /// the office compare strip (the bar and its line's alpha) and the desk's result line are all shown, or all gone (the strip hidden or
+    /// transparent, the board's line cleared). The strip and the line leave 1.5 s after the
+    /// result shows (MotionTuningSO.resultHoldSeconds).
+    /// </summary>
+    private static IEnumerator ResultShownOp(QaRunner runner, QaStep step)
+    {
+        yield return QaGame.Frames(2);
+        CompareController compare = QaGame.Find<CompareController>();
+        DeskInspect inspect = QaGame.Find<DeskInspect>();
+        MatchBoard board = inspect != null ? QaGame.Field(inspect, "board") as MatchBoard : null;
+        GameObject bar = compare != null ? QaGame.Field(compare, "officeBar") as GameObject : null;
+        TMP_Text text = compare != null ? QaGame.Field(compare, "officeText") as TMP_Text : null;
+        CanvasGroup group = bar != null ? bar.GetComponent<CanvasGroup>() : null;
+        float stripAlpha = bar != null && bar.activeInHierarchy && text != null && text.text.Length > 0 ? (group != null ? group.alpha : 1f) : 0f;
+        bool line = board != null && board.Line.a != null;
+        int logged = board != null ? board.Log.Count : 0;
+        bool wantShown = !string.Equals(step.text, "gone", StringComparison.OrdinalIgnoreCase);
+        bool ok = wantShown ? stripAlpha > 0.99f && line : stripAlpha <= 0f && !line;
+        runner.Assert("result." + QaRunner.Safe(step.name ?? step.text), "SMALL-RESTS", ok,
+            $"{(wantShown ? "expected shown" : "expected gone")}: strip alpha {stripAlpha:0.00} ('{(text != null ? text.text : string.Empty)}'), desk line {(line ? "drawn" : "cleared")}, findings logged {logged}",
+            "the strip and the desk line leave by themselves 1.5 s after the result; a finding stays in the log (the count is reported)");
     }
 
     private static string Key(QaStep step) => QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "thing" : step.name);
