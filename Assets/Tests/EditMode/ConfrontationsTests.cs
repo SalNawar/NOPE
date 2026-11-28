@@ -104,6 +104,7 @@ public class ConfrontationsTests
                 Assert.AreEqual(expected, Confrontations.ValueReads(d), category + " " + value);
                 Assert.AreEqual(expected ? "WORD: " + value + "?" : plain, q.Label, category + " " + value);
                 Assert.IsFalse(q.Label.Contains("/") || q.Label.Contains(category + ":"), "no key path or code id in " + q.Label);
+                Assert.IsFalse(q.Lines.Any(l => l.Text.Contains("/") || l.Text.Contains(category + ":")), "the desk and the traveller say no raw key either: " + string.Join(" / ", q.Lines.Select(l => l.Text)));
             }
         }
         Assert.AreEqual("WORD", Confrontations.EntryLabel(ConfrontFixture.Wording(), new Discrepancy { category = ClueCategory.Photo, documentValue = "M/SKIN4" }, Confrontations.Fills(new Discrepancy(), "WORD", null, null, null), null),

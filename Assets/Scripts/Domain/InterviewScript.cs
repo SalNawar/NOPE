@@ -395,6 +395,8 @@ public static class InterviewScript
 
         Dictionary<string, string> fills = Confrontations.Fills(difference, categoryWord, c != null ? c.claimPlace : null,
                                                                 DocumentName(c, difference.statementDocument), DocumentName(c, difference.otherDocument));
+        if (!Confrontations.ValueReads(difference))
+            fills[Interview.ValueToken] = Confrontations.EntryLabel(wording, difference, fills, plainLabel); // the desk and the traveller never say a raw key either
         var choice = new DialogChoice
         {
             Id = Confrontations.ChoiceId(difference.category),
