@@ -127,7 +127,7 @@ public static class SoundCues
     public const string SlotLever = "slot_lever", SlotSpin = "slot_spin", SlotStop = "slot_stop", SlotWin = "slot_win", SlotLose = "slot_lose", Coins = "coins";
 
     /// <summary>The shift.</summary>
-    public const string LastHourAlarm = "last_hour_alarm", ShiftEndBell = "shift_end_bell", PaChime = "pa_chime", BoardFlip = "board_flip", DayStart = "day_start";
+    public const string LastHourAlarm = "last_hour_alarm", ShiftEndBell = "shift_end_bell", PaChime = "pa_chime", BoardFlip = "board_flip", DayStart = "day_start", CreditsDing = "credits_ding";
 
     /// <summary>The river and the penalties.</summary>
     public const string CitationHit = "citation_hit", HelixPulse = "helix_pulse", HelixBreach = "helix_breach", FamousPass = "famous_pass";

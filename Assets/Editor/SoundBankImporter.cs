@@ -137,7 +137,8 @@ public static class SoundBankImporter
                 clips = clips,
                 placeholder = isPlaceholder.Contains(row.Id),
                 volume = volumes.TryGetValue(row.Id, out SoundBankSO.Cue old) ? old.volume : 1f,
-                minGap = old != null ? old.minGap : 0f
+                minGap = old != null ? old.minGap : 0f,
+                rank = old != null ? old.rank : 0
             };
         }).ToArray();
         if (mixer != null)

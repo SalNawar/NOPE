@@ -182,7 +182,7 @@ public sealed class SeqRecorder : MonoBehaviour
     /// <summary>A cue the sound bank was asked for (Sounds.Fired): a "cue" row named by its id, and "(no bank clip)" when the bank had none to play (the caller's own placeholder, if any, plays then).</summary>
     private void OnCue(string id, bool clip) => Mark(QaSignals.Cue, clip ? id : id + " (no bank clip)");
 
-    /// <summary>A voice event of the one-shots (Sounds.Voiced): a "voice" row "kind|cue|clip seconds|voice|seconds played" (the cue log: seqtools cues lists the CUT and PILE lines from it).</summary>
+    /// <summary>A voice event of the one-shots (Sounds.Voiced): a "voice" row "kind|cue|clip seconds|voice|seconds played" (the cue log: tools/qa/cuelog.py lists the CUT and PILE lines of cues.tsv).</summary>
     private void OnVoice(string kind, string cue, float seconds, int voice, float played) =>
         Mark("voice", $"{kind}|{cue}|{seconds.ToString("0.000", CultureInfo.InvariantCulture)}|{voice}|{played.ToString("0.000", CultureInfo.InvariantCulture)}");
 

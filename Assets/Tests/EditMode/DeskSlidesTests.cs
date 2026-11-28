@@ -324,6 +324,19 @@ public class DeskSlidesTests
     }
 
     [Test]
+    public void AMachinesMoveHasOneSound_TheShushOrTheHandOff_NotTheUnlatchKnockAndClackOfAMovingMachine()
+    {
+        DeskSlides slides = DeskSlides.Approved();
+        foreach (SlideCueKind kind in new[] { SlideCueKind.Slide, SlideCueKind.Back, SlideCueKind.HandOff })
+            Assert.IsTrue(slides.Sounds(kind, false) && slides.Sounds(kind, true), kind + " always sounds");
+        Assert.IsFalse(slides.Sounds(SlideCueKind.Unlatch, false) || slides.Sounds(SlideCueKind.Unlatch, true), "the unlatch tick never sounds: it came 16 ms before the shush");
+        foreach (SlideCueKind kind in new[] { SlideCueKind.Peak, SlideCueKind.Seat })
+            Assert.IsFalse(slides.Sounds(kind, false), kind + " of a moving machine is silent");
+        foreach (SlideCueKind kind in new[] { SlideCueKind.Peak, SlideCueKind.Seat })
+            Assert.IsTrue(slides.Sounds(kind, true), kind + " is the only sound of a move with Reduced Motion (it has no shush)");
+    }
+
+    [Test]
     public void EveryCue_SoundsForEverySlider_ItsStandInABankClipOrAPlaceholder_UntilTheSoundListDeliversIt()
     {
         // The review: the bank has no machine_slide_unlatch, machine_slide_stop or machine_seat, and drawer_close is no bank cue, so the

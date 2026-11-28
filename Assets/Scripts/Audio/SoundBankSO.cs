@@ -42,6 +42,9 @@ public sealed class SoundBankSO : ScriptableObject
 
         /// <summary>The seconds this cue is not played again after a start (0: the bank's minGap; kept across imports); a drag or hover cue gets a longer gap.</summary>
         [Min(0f)] public float minGap;
+
+        /// <summary>Its rank when the cap of voices is full (kept across imports): 1 the player's own hand (a paper, the passport, a stamp, call next, the PA chime), never dropped; 0 normal; -1 detail (a machine's slide, a click), which the others may fade once it is past 60 % of its clip.</summary>
+        [Range(-1, 1)] public int rank;
     }
 
     /// <summary>The cues, in the list's order (the import rewrites them, keeping each one's volume).</summary>
@@ -62,8 +65,8 @@ public sealed class SoundBankSO : ScriptableObject
     /// <summary>The seconds a cue is not played again after a start (a cue's own minGap wins), so a fast repeat never piles copies up.</summary>
     [Min(0f)] public float minGap = 0.08f;
 
-    /// <summary>The most one-shots that sound at once (a clip counts until 90 % of its length); a new cue is dropped while that many sound, never cutting one.</summary>
-    [Range(1, 12)] public int voiceCap = 4;
+    /// <summary>The most one-shots that sound at once (a clip counts until 90 % of its length); a new cue that is not the player's own hand is dropped while that many sound, unless it may fade a quieter voice (Cue.rank).</summary>
+    [Range(1, 12)] public int voiceCap = 8;
 
     /// <summary>The hall's ambience under the PA chime (a share of its level), how long it stays down after the chime's clip, and how fast it moves (seconds to get most of the way).</summary>
     [Range(0f, 1f)] public float duckLevel = 0.35f;

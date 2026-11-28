@@ -21,10 +21,6 @@ public sealed class OfficeReadouts : MonoBehaviour
     /// <summary>The smallest size the calendar's date shrinks to, as a share of the text's authored size.</summary>
     [SerializeField, Range(0.1f, 1f)] private float dateMinScale = 0.25f;
 
-    [Header("Credits")]
-    /// <summary>Plays a "ding" when credits increase (clip is a placeholder to assign).</summary>
-    [SerializeField] private AudioSource creditsDing;
-
     private TMP_Text _dayText;
     private TMP_Text _creditsText;
 
@@ -94,12 +90,8 @@ public sealed class OfficeReadouts : MonoBehaviour
             _shownMoney = world.money;
         }
 
-        if (_hasLast && world.money > _lastMoney &&
-            creditsDing != null && creditsDing.clip != null)
-        {
-            creditsDing.PlayOneShot(creditsDing.clip); // Play() would restart the ding and cut its tail
-            QaSignals.Sound(creditsDing.clip); // the QA rig's press-to-sound check (GATE-13): the ding is outside the sound bank
-        }
+        if (_hasLast && world.money > _lastMoney)
+            Sounds.Play(SoundCues.CreditsDing);
 
         _lastMoney = world.money;
         _hasLast = true;

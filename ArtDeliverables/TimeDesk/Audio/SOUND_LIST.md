@@ -173,5 +173,6 @@ Drop each file into `ArtDeliverables/TimeDesk/Audio/` under the exact name in th
 | 110 | `machine_slide_back` | the base slides home (also the hand-off loser's) | 0.45 s | the shush reversed | ×1 | P2 |
 | 111 | `machine_seat` | the base seats in its well | 0.12 s | a short wooden clack | ×1 | P2 |
 | 112 | `switch_buzz` | the switchboard's soft buzz | 0.2 s | a soft electric buzz | ×1 | P3 |
+| 113 | `credits_ding` | the credits readout counts up (a paid case): the till bell | 0.4 s | a small bright bell, dry, one strike | ×1 | P1 |
 
-**Total:** 112 entries; about 205 files counting the variants. **P1 alone:** 48 entries.
+**Total:** 113 entries; about 205 files counting the variants. **P1 alone:** 49 entries.

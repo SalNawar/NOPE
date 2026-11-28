@@ -187,9 +187,9 @@ public sealed class QaRunner : MonoBehaviour
 
     private void Update() => Input?.Poll();
 
-    /// <summary>Writes a voice event of the one-shots to cues.tsv (the sound mix's cue log: start, end, fade of a voice that makes room, gap refusal, drop; python tools/qa/cuelog.py lists the CUT and PILE lines).</summary>
+    /// <summary>Writes a voice event of the one-shots to cues.tsv (the sound mix's cue log, in real seconds: start, end, fade of a quieter voice that makes room, gap refusal, drop; python tools/qa/cuelog.py lists the CUT and PILE lines).</summary>
     private void OnVoice(string kind, string cue, float seconds, int voice, float played) =>
-        _cues?.WriteLine(string.Join("	", Time.unscaledTime.ToString("0.000", CultureInfo.InvariantCulture), kind, cue, seconds.ToString("0.000", CultureInfo.InvariantCulture), voice, played.ToString("0.000", CultureInfo.InvariantCulture)));
+        _cues?.WriteLine(string.Join("	", Time.realtimeSinceStartup.ToString("0.0000", CultureInfo.InvariantCulture), kind, cue, seconds.ToString("0.0000", CultureInfo.InvariantCulture), voice, played.ToString("0.0000", CultureInfo.InvariantCulture)));
 
     private IEnumerator Run()
     {
@@ -200,7 +200,7 @@ public sealed class QaRunner : MonoBehaviour
         _drags = new StreamWriter(Path.Combine(OutDir, "drags.tsv"));
         _drags.WriteLine("name\tpath\tpressX\tpressY\tendX\tendY\tpressFrame\treleaseFrame\tscreenW\tscreenH");
         _cues = new StreamWriter(Path.Combine(OutDir, "cues.tsv"));
-        _cues.WriteLine("unscaled	kind	cue	clipSeconds	voice	playedSeconds");
+        _cues.WriteLine("seconds	kind	cue	clipSeconds	voice	playedSeconds");
         Sounds.Voiced += OnVoice;
         Application.logMessageReceived += OnLog;
         Application.runInBackground = true;
