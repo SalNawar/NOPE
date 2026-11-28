@@ -207,7 +207,7 @@ public sealed class LiePlan
 /// enabled for this traveller today); then the planner: for a place lie
 /// (<see cref="Plan"/>: a false origin among today's other places, or
 /// smuggling from the present in <see cref="SmuggledCategories"/>) the home,
-/// one pick per tell (a category/channel option), then the birth year when
+/// one pick per tell (a category/channel option), the paper or dress partner of an all-spoken plan, then the birth year when
 /// BirthDate is a tell on either channel; for a record lie RecordLies.Plan
 /// (the variant, then each forged value).
 /// </summary>
@@ -278,7 +278,12 @@ public static class Lies
     /// open option, and max(1, min(<paramref name="tellCount"/>, the distinct
     /// categories among the home's options)) tells are picked one uniform
     /// draw each over the options still open; a pick closes the other option
-    /// of its category, so a category leaks on one channel only. A liar for
+    /// of its category, so a category leaks on one channel only. An answer only
+    /// hints (Saleh, 2026-09-26): when the papers or the dress are open channels
+    /// a home with no paper or dress option is no candidate, and a liar whose
+    /// tells are all spoken gets one more draw, a paper or dress partner (so a
+    /// liar can always be proved; the plan may then hold one tell more than
+    /// <paramref name="tellCount"/>). A liar for
     /// whom no place qualifies is NoPossibleLie. A null <paramref name="rng"/>
     /// is Honest with no draw; a null list counts as empty.
     /// <paramref name="filter"/> (traveller types L1, L6) keeps only those
@@ -303,6 +308,7 @@ public static class Lies
         List<ClueCategory> printed = papersOpen ? Keep(PrintedCategories(papers), filter) : new List<ClueCategory>();
         List<ClueCategory> asked = answersOpen ? Keep(Distinct(answerTellCategories), filter) : new List<ClueCategory>();
 
+        bool provable = papersOpen || dressOpen;
         var candidates = new List<int>();
         var optionsByCandidate = new List<List<TellOption>>();
 
@@ -325,7 +331,8 @@ public static class Lies
                     Forgery.IsProvableTell(Looks.EvidenceCategory, claimNationId, claimEraId, coverBirthDate, place, facts, bookCategories))
                     options.Add(new TellOption(Looks.EvidenceCategory, TellChannel.Appearance));
 
-                if (options.Count > 0)
+                // An answer only hints (Saleh, 2026-09-26): with a paper or dress channel open, a home that could leak only on answers cannot be proved, so it is no candidate.
+                if (options.Count > 0 && (!provable || options.Exists(o => o.Channel != TellChannel.Answer)))
                 {
                     candidates.Add(i);
                     optionsByCandidate.Add(options);
@@ -343,6 +350,7 @@ public static class Lies
 
         int categories = CategoryCount(pool);
         int count = tellCount < 1 ? 1 : tellCount > categories ? categories : tellCount;
+        var all = new List<TellOption>(pool);
         var tells = new List<ClueCategory>(count);
         var channelOf = new Dictionary<ClueCategory, TellChannel>();
         for (int k = 0; k < count; k++)
@@ -351,6 +359,16 @@ public static class Lies
             tells.Add(option.Category);
             channelOf[option.Category] = option.Channel;
             pool.RemoveAll(o => o.Category == option.Category);
+        }
+
+        // A spoken tell alone proves nothing (answers only hint): it gets one provable partner, a paper or dress tell (one extra draw; a partner of the same category moves that tell to its paper).
+        if (provable && !tells.Exists(c => channelOf[c] != TellChannel.Answer))
+        {
+            List<TellOption> partners = all.FindAll(o => o.Channel != TellChannel.Answer);
+            TellOption partner = partners[rng.Range(0, partners.Count)];
+            if (!tells.Contains(partner.Category))
+                tells.Add(partner.Category);
+            channelOf[partner.Category] = partner.Channel;
         }
 
         var values = new Dictionary<ClueCategory, string>();
