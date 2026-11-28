@@ -1132,10 +1132,10 @@ public sealed class HomeUIController : MonoBehaviour
     private const float RowFontSize = 22f;
     private const float SegmentWidth = 124f;
     private const float SegmentHeight = 40f;
-    private const float SegmentFontSize = 19f;
+    private const float SegmentFontSize = 24f;
     private const float RowButtonWidth = 210f;
     private const float RowButtonHeight = 42f;
-    private const float RowButtonFontSize = 19f;
+    private const float RowButtonFontSize = 24f;
     private static readonly Color RowDetailInk = new Color(0.42f, 0.36f, 0.33f, 1f);
     private static readonly Color RowButtonFill = new Color(0.95f, 0.95f, 0.95f, 1f);
 
@@ -1154,7 +1154,7 @@ public sealed class HomeUIController : MonoBehaviour
     private const float HouseBadgeSize = 32f;
     private const float HouseBadgeRoom = 14f;
     private const float HouseNameFontSize = 22f;
-    private const float HouseStateFontSize = 20f;
+    private const float HouseStateFontSize = 24f;
     private const float HouseMinFontSize = 20f;
     private const float HouseRowGap = 28f;
     private const float HouseSlotGap = 16f;

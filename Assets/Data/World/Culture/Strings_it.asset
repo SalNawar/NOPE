@@ -1805,7 +1805,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.debtReliefDepartures
-    text: 'Partenze Sgravio del debito: {0}   ({1:N0} {2} di debito messi al lavoro)'
+    text: "Partenze Sgravio del debito: {0}\n({1:N0} {2} di debito messi al lavoro)"
     gloss: 0
     tier: 0
   - key: results.timeline

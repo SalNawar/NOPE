@@ -211807,7 +211807,7 @@ MonoBehaviour:
   labelKey: city.back
   baseStyle: 16
   textKind: 2
-  shrinkToFit: 1
+  shrinkToFit: 0
   face: {fileID: 11400000, guid: fb77052ab1c961049b15210f1a79eb9c, type: 2}
 --- !u!114 &1569397195
 MonoBehaviour:
@@ -211856,12 +211856,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16
+  m_fontSize: 28
   m_fontSizeBase: 28
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 16
-  m_fontSizeMax: 16
+  m_fontSizeMax: 28
   m_fontStyle: 16
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
