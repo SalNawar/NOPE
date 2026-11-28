@@ -345,6 +345,8 @@ public sealed class DeskView : MonoBehaviour
     {
         if (IsOn)
         {
+            if (!_rackFrame)
+                QaSignals.TagCamera(CameraMoveCause.ViewKey, DeskViewPose.Seconds(config.deskView, UiMotion.Amount.Still)); // the pan is a view key's move for the QA camera logger
             _rackFrame = true;
             return;
         }
