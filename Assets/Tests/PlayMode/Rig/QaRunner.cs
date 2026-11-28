@@ -90,7 +90,7 @@ public sealed class QaRunner : MonoBehaviour
     {
         "title", "newrun", "waitoffice", "startshift", "sign", "waittraveller", "hour", "weather", "jumpday", "cheat", "call", "button", "click",
         "drag", "key", "move", "wait", "waitscene", "res", "recstart", "recstop", "record", "still", "track", "probe", "ledgerrecord", "ledgercompare", "gc", "selftest",
-        "cameracheck", "mark", "note", "quit", "waitactive", "realtime", "drop",
+        "cameracheck", "mark", "note", "quit", "waitactive", "realtime", "drop", "capw",
     };
 
     private static readonly Dictionary<string, Func<QaRunner, QaStep, IEnumerator>> TrackOps = new Dictionary<string, Func<QaRunner, QaStep, IEnumerator>>();
