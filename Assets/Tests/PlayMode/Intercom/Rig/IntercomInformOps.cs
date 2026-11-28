@@ -1,0 +1,206 @@
+#if UNITY_EDITOR || TIMEDESK_QA
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// The rig ops of intercom_inform (night 2026-11-13, audit desk-interaction-02, D5: "when you catch a mistake you should
+/// inform the traveller"). The intercom is clicked with the virtual mouse (the scenario's click op on Intercom), each
+/// ring pill is pressed with it, and the ops read what the ring shows. RIG HELP, said in the report: a difference is
+/// logged by <c>informLog</c> raising the workbench's Logged event with a proved deviation, the call the compare's log
+/// makes, because day 1's travellers are honest and no scripted pair of papers disagrees.
+/// <list type="bullet">
+/// <item><c>informRead</c> (name, text "has" or "none"): the wheel is open; lists the ring's pills with their cap heights in
+/// the report and asserts the hub shows (has) or does not show (none) the tell entry; with has, every pill's cap height is at least n px (default 11).</item>
+/// <item><c>informOpen</c> (name, text = the categories expected, newest first, comma separated): presses the tell entry and asserts the options.</item>
+/// <item><c>informPick</c> (name): presses the first option and asserts the desk's lines and the traveller's answer came and the traveller still stands at the desk.</item>
+/// <item><c>informBack</c> (name): presses "&lt; Back" in the ring's centre, to the hub.</item>
+/// <item><c>informLog</c> (name, text = categories, comma separated): logs one difference per category, in order.</item>
+/// </list>
+/// </summary>
+public static class IntercomInformOps
+{
+    private const string Owner = "INTERCOM-INFORM";
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+#if UNITY_EDITOR
+    [UnityEditor.InitializeOnLoadMethod]
+#endif
+    private static void Register()
+    {
+        QaRunner.RegisterOp("informRead", Read);
+        QaRunner.RegisterOp("informOpen", Open);
+        QaRunner.RegisterOp("informPick", Pick);
+        QaRunner.RegisterOp("informLog", Log);
+        QaRunner.RegisterOp("informBack", Back);
+    }
+
+    private static string Name(QaStep s) => QaRunner.Safe(string.IsNullOrEmpty(s.name) ? "step" : s.name);
+
+    private static void Rep(QaRunner r, string line) => File.AppendAllText(Path.Combine(r.OutDir, "intercom_report.txt"), line + "\n");
+
+    private static IEnumerator Secs(float seconds)
+    {
+        for (float end = Time.unscaledTime + seconds; Time.unscaledTime < end;)
+            yield return null;
+    }
+
+    /// <summary>The ring's pills that take a click, in ring order, with their label and cap height in screen px.</summary>
+    private static List<(Button button, string label, float cap)> Pills(TravellerWheel wheel)
+    {
+        var pills = new List<(Button, string, float)>();
+        if (wheel == null || !(QaGame.Field(wheel, "layout") is Component layout))
+            return pills;
+        foreach (Transform child in layout.transform)
+            if (child.gameObject.activeInHierarchy && child.TryGetComponent(out Button b) && b.interactable)
+            {
+                TMP_Text text = b.GetComponentInChildren<TMP_Text>(true);
+                pills.Add((b, text != null ? text.text : string.Empty, text != null ? CapPixels(text) : 0f));
+            }
+        return pills;
+    }
+
+    /// <summary>The cap height of <paramref name="text"/> on the screen, in px (its font's cap line at its size, through the canvas).</summary>
+    private static float CapPixels(TMP_Text text)
+    {
+        UnityEngine.TextCore.FaceInfo face = text.font.faceInfo;
+        Canvas canvas = text.canvas;
+        if (face.pointSize <= 0f || canvas == null)
+            return 0f;
+        Camera cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        float capLocal = face.capLine / face.pointSize * text.fontSize;
+        Transform t = text.transform;
+        Vector2 a = RectTransformUtility.WorldToScreenPoint(cam, t.position);
+        Vector2 b = RectTransformUtility.WorldToScreenPoint(cam, t.TransformPoint(new Vector3(0f, capLocal, 0f)));
+        return Vector2.Distance(a, b);
+    }
+
+    private static int Said(TravellerWheel wheel) => QaGame.Field(wheel, "_said") is System.Collections.ICollection c ? c.Count : 0;
+
+    private static IEnumerator Read(QaRunner r, QaStep s)
+    {
+        string name = Name(s);
+        TravellerWheel wheel = QaGame.Find<TravellerWheel>();
+        yield return Secs(0.8f); // the pills fly out
+        List<(Button button, string label, float cap)> pills = Pills(wheel);
+        string tell = TellLabel();
+        bool open = wheel != null && wheel.IsOpen;
+        bool has = pills.Any(p => p.label == tell);
+        bool wantHas = string.Equals(s.text, "has", StringComparison.OrdinalIgnoreCase);
+        float floor = s.n > 0 ? s.n : 11f;
+        float least = pills.Count > 0 ? pills.Min(p => p.cap) : 0f;
+        Rep(r, $"== {name} at {Screen.width}x{Screen.height}: wheel {(open ? "open" : "SHUT")}; hub: {string.Join(" | ", pills.Select(p => $"'{p.label}' cap {p.cap:0.0} px"))}");
+        r.Assert($"inform.{name}.open", Owner, open, open ? "the wheel is open" : "the intercom's click opened no wheel", "the scenario's click on Intercom came first");
+        r.Assert($"inform.{name}.entry", Owner, has == wantHas, $"tell entry '{tell}' {(has ? "shown" : "not shown")} among {pills.Count} pills", wantHas ? "a difference is logged: the hub offers it" : "no difference logged: the hub does not offer it");
+        if (wantHas)
+            r.Assert($"inform.{name}.cap", Owner, least >= floor, $"least cap height {least:0.0} px (floor {floor:0})", $"at {Screen.width}x{Screen.height}");
+    }
+
+    private static string TellLabel()
+    {
+        ContentLibrarySO lib = RunManager.HasInstance ? RunManager.Instance.Library : null;
+        return lib != null && lib.Interview != null && lib.Interview.confront != null ? lib.Interview.confront.informLabel : "Tell them >";
+    }
+
+    private static IEnumerator Open(QaRunner r, QaStep s)
+    {
+        string name = Name(s);
+        TravellerWheel wheel = QaGame.Find<TravellerWheel>();
+        string tell = TellLabel();
+        (Button button, string label, float cap) entry = Pills(wheel).FirstOrDefault(p => p.label == tell);
+        if (entry.button == null || !(QaGame.ScreenPoint(entry.button.gameObject) is Vector2 at))
+        {
+            r.Assert($"inform.{name}.pressed", Owner, false, "no tell entry on the ring to press", string.Empty);
+            yield break;
+        }
+        yield return r.Input.Play(QaPaths.Click(at));
+        yield return Secs(0.9f);
+        List<(Button button, string label, float cap)> options = Pills(wheel);
+        string[] want = (s.text ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(c => UiText.Category((ClueCategory)Enum.Parse(typeof(ClueCategory), c.Trim()))).ToArray();
+        bool order = options.Count == want.Length;
+        for (int i = 0; order && i < want.Length; i++)
+            order = options[i].label.StartsWith(want[i] + ":", StringComparison.Ordinal);
+        float least = options.Count > 0 ? options.Min(p => p.cap) : 0f;
+        Rep(r, $"== {name} at {Screen.width}x{Screen.height}: after the tell entry: {string.Join(" | ", options.Select(p => $"'{p.label}' cap {p.cap:0.0} px"))}; wanted, newest first: {string.Join(", ", want)}");
+        r.Assert($"inform.{name}.options", Owner, order, $"{options.Count} options: {string.Join(" | ", options.Select(p => p.label))}", $"wanted {want.Length} (at most 3), newest first: {string.Join(", ", want)}");
+        r.Assert($"inform.{name}.cap", Owner, options.Count > 0 && least >= 11f, $"least cap height {least:0.0} px (floor 11)", $"at {Screen.width}x{Screen.height}");
+        r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"{name}_{Screen.width}x{Screen.height}.png"));
+        yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
+    }
+
+    private static IEnumerator Pick(QaRunner r, QaStep s)
+    {
+        string name = Name(s);
+        TravellerWheel wheel = QaGame.Find<TravellerWheel>();
+        List<(Button button, string label, float cap)> options = Pills(wheel);
+        if (options.Count == 0 || !(QaGame.ScreenPoint(options[0].button.gameObject) is Vector2 at))
+        {
+            r.Assert($"inform.{name}.pressed", Owner, false, "no option on the ring to press", string.Empty);
+            yield break;
+        }
+        int before = Said(wheel);
+        string label = options[0].label;
+        yield return r.Input.Play(QaPaths.Click(at));
+        yield return Secs(2.5f); // the desk's lines and the traveller's answer reach the bubble
+        var said = QaGame.Field(wheel, "_said") as List<DialogLine>;
+        List<DialogLine> added = said != null ? said.Skip(before).ToList() : new List<DialogLine>();
+        DialogLine answer = added.LastOrDefault(l => l.Speaker == DialogSpeaker.Traveller);
+        bool desk = added.Any(l => l.Speaker == DialogSpeaker.Desk);
+        bool still = QaGame.TravellerAtDesk();
+        Rep(r, $"== {name}: pressed '{label}'; lines said: {string.Join(" / ", added.Select(l => (l.Speaker == DialogSpeaker.Desk ? "desk: " : "traveller: ") + l.Text))}; bubble now: '{(wheel.CurrentLine != null ? wheel.CurrentLine.Text : "none")}'");
+        r.Assert($"inform.{name}.desk", Owner, desk, $"{added.Count} lines said, the desk's among them: {desk}", "the desk names the difference");
+        r.Assert($"inform.{name}.answer", Owner, answer != null && !string.IsNullOrWhiteSpace(answer.Text) && !answer.Text.Contains("{"), answer != null ? $"the traveller answers: '{answer.Text}'" : "no traveller answer", "the traveller answers in their voice, the answer a hint and never evidence");
+        r.Assert($"inform.{name}.noVerdict", Owner, still && answer != null && !answer.IsAnswer, $"traveller at the desk {still}; the answer is {(answer != null && answer.IsAnswer ? "evidence" : "no evidence")}", "telling decides nothing and proves nothing");
+        r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"{name}_{Screen.width}x{Screen.height}.png"));
+        yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
+    }
+
+    private static IEnumerator Back(QaRunner r, QaStep s)
+    {
+        TravellerWheel wheel = QaGame.Find<TravellerWheel>();
+        Button back = QaGame.Field(wheel, "centreSlot") is RectTransform slot ? slot.GetComponentsInChildren<Button>(false).FirstOrDefault() : null;
+        if (back == null || !(QaGame.ScreenPoint(back.gameObject) is Vector2 at))
+        {
+            r.Assert($"inform.{Name(s)}.back", Owner, false, "no Back button in the ring's centre", string.Empty);
+            yield break;
+        }
+        yield return r.Input.Play(QaPaths.Click(at));
+        yield return Secs(0.9f);
+        r.Assert($"inform.{Name(s)}.back", Owner, true, "Back pressed", string.Empty);
+    }
+
+    private static IEnumerator Log(QaRunner r, QaStep s)
+    {
+        string name = Name(s);
+        MatchBoard board = QaGame.Find<MatchBoard>();
+        DeskDocument paper = UnityEngine.Object.FindObjectsByType<DeskDocument>().Where(p => p.isActiveAndEnabled).OrderBy(p => p.Index).FirstOrDefault();
+        FieldInfo logged = typeof(MatchBoard).GetField("Logged", BindingFlags.NonPublic | BindingFlags.Instance);
+        var handler = board != null && logged != null ? logged.GetValue(board) as Action<Finding> : null;
+        if (handler == null)
+        {
+            r.Assert($"inform.{name}.logged", Owner, false, board == null ? "no MatchBoard" : "nobody listens to Logged", "the interview presenter listens through InvestigationUIController");
+            yield break;
+        }
+        int n = 0;
+        foreach (string c in (s.text ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            var category = (ClueCategory)Enum.Parse(typeof(ClueCategory), c.Trim());
+            var proof = new Discrepancy
+            {
+                category = category, documentValue = "Sample" + (++n), expectedValue = "Book" + n, provedBy = DiscrepancyProof.ClaimMismatch,
+                source = EvidenceKind.DocumentField, statementDocument = paper != null ? paper.Index : 0
+            };
+            handler(new Finding(FindingKind.Differs, "a" + n, "b" + n, "Paper", proof.documentValue, "Book", proof.expectedValue, UiText.Category(category), proof, category));
+            yield return QaGame.Frames(3);
+        }
+        Rep(r, $"== {name}: RIG HELP, logged {n} difference(s) ({s.text}) by raising the workbench's Logged event");
+        r.Assert($"inform.{name}.logged", Owner, n > 0, $"{n} difference(s) logged", "RIG HELP: raised the board's Logged event with a proved deviation");
+    }
+}
+#endif
