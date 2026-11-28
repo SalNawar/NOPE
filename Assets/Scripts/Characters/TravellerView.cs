@@ -303,11 +303,12 @@ public sealed class TravellerView : MonoBehaviour
         float lead = _ring.HasValue && !UiMotion.Amount.Still && UiMotion.Knobs.travellerWalkSeconds > 0f && CanGlitch(out float glitch)
             ? Mathf.Min(seconds, UiMotion.Knobs.travellerWalkSeconds + glitch)
             : 0f;
+        float end = Time.time + seconds; // one end time: two waits in a row can add a frame
         yield return new WaitForSeconds(seconds - lead);
         if (lead > 0f)
         {
             Depart();
-            yield return new WaitForSeconds(lead);
+            while (Time.time < end) yield return null;
         }
         _leaving = null;
         EndLinger();
