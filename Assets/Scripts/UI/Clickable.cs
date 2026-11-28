@@ -36,10 +36,17 @@ public sealed class Clickable : MonoBehaviour, IPointerClickHandler
     /// <summary>Sets what the hover outline draws (the office binder: an art prop's renderers).</summary>
     public void SetOutline(Renderer[] renderers) => outline = renderers ?? System.Array.Empty<Renderer>();
 
+    /// <summary>Raised instead of <see cref="onClick"/> on a click while not interactable (a desk machine in the office view: DeskTools takes the player to the desk view); null for every other box.</summary>
+    public System.Action DeadClick { get; set; }
+
     /// <summary>Handles a pointer click from the EventSystem: a left-click only, never the end of a drag.</summary>
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (interactable && eventData.button == PointerEventData.InputButton.Left && !eventData.dragging)
+        if (eventData.button != PointerEventData.InputButton.Left || eventData.dragging)
+            return;
+        if (interactable)
             onClick.Invoke();
+        else
+            DeadClick?.Invoke();
     }
 }

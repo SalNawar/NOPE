@@ -36,6 +36,18 @@ public static class DeskTools
     /// <summary>The tools' click boxes (Register): their Clickables follow the switch.</summary>
     private static readonly List<Clickable> Clicks = new List<Clickable>();
 
+    /// <summary>Takes the player to the desk view's rack framing, where every machine is on the screen (BoothCoordinator sets it: DeskView.ShowRack; it answers only while the view may tilt).</summary>
+    public static Action Enter { get; set; }
+
+    /// <summary>A press on a machine that does not act (the office view): the same ask as a click on the mat, the desk view (Saleh 2026-10-28; D81). Nothing while the machines act.</summary>
+    public static void Press()
+    {
+        if (!Live)
+            Enter?.Invoke();
+    }
+
+    private static readonly Action PressDead = Press;
+
     /// <summary>True while the tools respond.</summary>
     public static bool Live { get; private set; } = true;
 
@@ -47,6 +59,7 @@ public static class DeskTools
     private static void ResetState()
     {
         Live = true;
+        Enter = null;
         Clicks.Clear();
         Changed = null;
     }
@@ -74,6 +87,7 @@ public static class DeskTools
             return;
         Clicks.Add(click);
         click.Interactable = Live;
+        click.DeadClick = PressDead;
     }
 
     /// <summary>Every Clickable under <paramref name="tool"/> follows the switch (Register).</summary>

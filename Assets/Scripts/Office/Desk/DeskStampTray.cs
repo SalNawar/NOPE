@@ -269,6 +269,9 @@ public sealed class DeskStampTray : MonoBehaviour
     private int _passport = -1;
     private bool _live;
 
+    /// <summary>True while the daters act: live and in the desk view (DeskViewRules.DatersAct).</summary>
+    private bool _acts;
+
     /// <summary>The pointer's ray the carried dater last aimed along (its die hangs straight above where it met the papers), and whether there is one.</summary>
     private Ray _aimRay;
     private bool _aimed;
@@ -368,6 +371,9 @@ public sealed class DeskStampTray : MonoBehaviour
         handle.Reink = button != null ? button.GetComponent<Clickable>() : null;
         if (handle.Reink != null)
             handle.Reink.onClick.AddListener(() => Reink(handle));
+        click.DeadClick = PressDead;
+        if (handle.Reink != null)
+            handle.Reink.DeadClick = PressDead;
         handle.Drag = click.GetComponent<DeskDraggable>();
         if (handle.Drag != null)
         {
@@ -668,6 +674,13 @@ public sealed class DeskStampTray : MonoBehaviour
                 handle.Lift.Kick(knobs.Get(MotionFeel.Balanced).KickFor(amount.Share));
     }
 
+    /// <summary>A click on a dater that does not act (the office view): the same ask as a click on the mat, here the rack framing where the daters stand whole (DeskTools.Press; nothing while no paper is on the desk).</summary>
+    private void PressDead()
+    {
+        if (_live && deskView != null)
+            deskView.ShowRack();
+    }
+
     /// <summary>Drops a carried dater back into the rack without a press (a right-click or Esc mid-drag: ControlRules.BackOut's CancelDrag); false when none is carried.</summary>
     public bool CancelCarry()
     {
@@ -677,12 +690,13 @@ public sealed class DeskStampTray : MonoBehaviour
         return true;
     }
 
-    /// <summary>Lets the daters take input (<paramref name="live"/>: BoothRules.StampsLive; false drops a carried dater back) and shows the grey tab (<paramref name="shown"/>: BoothRules.PropsLive; in the office view only).</summary>
-    public void SetLive(bool live, bool shown)
+    /// <summary>Lets the daters take input (<paramref name="live"/>: BoothRules.StampsLive; false drops a carried dater back; <paramref name="toolsLive"/>: BoothRules.ToolsLive, the daters act in the desk view only and a press on one in the office view takes the rack framing) and shows the grey tab (<paramref name="shown"/>: BoothRules.PropsLive; in the office view only).</summary>
+    public void SetLive(bool live, bool shown, bool toolsLive = true)
     {
         _live = live;
+        _acts = DeskViewRules.DatersAct(live, toolsLive);
         _tabShown = shown;
-        if (!live)
+        if (!_acts)
             CancelCarry();
         ShowTab();
         Show();
@@ -1503,7 +1517,7 @@ public sealed class DeskStampTray : MonoBehaviour
     }
 
     /// <summary>True while <paramref name="handle"/> takes input: the daters are live, its cradle is locked upright (the built rack's daters stand all the time) and it is not mid-stroke (a re-grab can never cut a stroke: BUG-40a).</summary>
-    private bool Usable(Handle handle) => _live && (drawer == null || _drawer.Locked(handle.Lane)) && handle.Stroke == Stroke.None;
+    private bool Usable(Handle handle) => _acts && (drawer == null || _drawer.Locked(handle.Lane)) && handle.Stroke == Stroke.None;
 
     /// <summary>The daters' input (Usable) and the hint: a note while it lasts; else, a dater carried, to let it go on the passport, or (stamped) to hand the papers back on the counter.</summary>
     private void Show()

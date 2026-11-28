@@ -148,8 +148,13 @@ public sealed class UvTorch : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     /// <summary>Pressed: it lifts out by its grip under the pointer and switches on, lighting the spot ahead; it becomes the desk's hold. In the office view it does not respond (DeskTools; Saleh's playtest of 2026-10-28, point 11: the tools are used over the desk, in the reading view).</summary>
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (eventData.button != PointerEventData.InputButton.Left || torch == null || !DeskTools.Live)
+        if (eventData.button != PointerEventData.InputButton.Left || torch == null)
             return;
+        if (!DeskTools.Live)
+        {
+            DeskTools.Press(); // the office view: it does not act, the press takes the player to the desk view
+            return;
+        }
         Rest();
         _camera = eventData.pressEventCamera != null ? eventData.pressEventCamera : eventData.enterEventCamera;
         _pointerGrip = Project(eventData.position, out Vector3 grip) ? grip : new Vector3(transform.position.x, DeskY + HoldHeight, transform.position.z);
