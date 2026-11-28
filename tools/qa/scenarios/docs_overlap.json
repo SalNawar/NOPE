@@ -357,7 +357,7 @@
   },
   {
    "op": "waitOffice",
-   "n": 18
+   "n": 12
   },
   {
    "op": "jumpDay",
@@ -411,7 +411,7 @@
   },
   {
    "op": "waitOffice",
-   "n": 18
+   "n": 15
   },
   {
    "op": "jumpDay",
