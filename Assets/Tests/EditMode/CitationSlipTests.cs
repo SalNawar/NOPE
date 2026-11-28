@@ -27,6 +27,7 @@ public sealed class CitationSlipTests
         Assert.Less(rule.R - rule.G, 0.1f, "never the red banner");
         Assert.Greater(paper.R + paper.G + paper.B, 2.5f, "off-white paper");
         Assert.IsEmpty(look.Problems(0.765f));
+        Assert.Greater(look.aspect, 1f, "wide and short: lifted to read it fits the screen");
     }
 
     [Test]

@@ -723,14 +723,14 @@ public static class PersonPlayOps
         float least = ReadSlip(r, slip, cam, expected, ref reason, "at rest");
         if (string.Equals(s.text, "desk", StringComparison.OrdinalIgnoreCase))
         {
-            // the lift to read (D65): the pointer rests on the slip in the desk view until its lift clock is full, then the print is measured again
-            yield return r.Input.MoveTo(cam.WorldToScreenPoint(slip.transform.position), 8);
+            // the lift to read (D82: in the desk view a click lifts the paper and the next click puts it back): click the slip until its lift clock is full, then measure again
+            yield return r.Input.Play(QaPaths.Click(cam.WorldToScreenPoint(slip.transform.position)));
             for (float end = Time.unscaledTime + 3f; Time.unscaledTime < end && (float)QaGame.Field(slip, "_readNow") < 1f;)
                 yield return null;
             yield return Secs(0.4f);
             float lifted = ReadSlip(r, slip, cam, expected, ref reason, "lifted");
             yield return Still(r, name + "_lifted");
-            yield return r.Input.MoveTo(new Vector2(Screen.width * 0.5f, Screen.height * 0.1f), 8);
+            yield return r.Input.Play(QaPaths.Click(new Vector2(Screen.width * 0.5f, Screen.height * 0.5f))); // the lifted slip is centred: a click puts it back
             r.Assert(id + ".lift", Owner, lifted >= floor, $"least cap height lifted {lifted:0.0} px (floor {floor:0})", $"at {Screen.width}x{Screen.height}");
         }
         bool noHold = !PauseState.Shared.Holds(PauseState.Citation);

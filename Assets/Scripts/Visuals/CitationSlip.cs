@@ -12,13 +12,16 @@ public static class CitationSlip
     public const string Number = "TV-1";
 
     /// <summary>The header rule's colour (dark: never the red banner of the old panel).</summary>
-    public const string Rule = "#26282E";
+    public const string Rule = "#101114";
 
     /// <summary>The slip's paper tint (off-white).</summary>
     public const string Paper = "#F4F1E8";
 
-    /// <summary>The slip's height on the desk next to a sheet: the largest a look allows, so its small print reads best at rest.</summary>
-    public const float Scale = FormLook.MaxScale;
+    /// <summary>The slip's width over its height: a wide, short slip (a traffic ticket), so lifted to read it fits the screen (a tall one at 1.3 times a sheet lifted to 1934 px at 1920x1080).</summary>
+    public const float Aspect = 1.28f;
+
+    /// <summary>The slip's height on the desk next to a sheet (the same as a sheet's).</summary>
+    public const float Scale = 1f;
 
     /// <summary>The slip's page: <paramref name="title"/> (the notice's name) in the header, then the mistake, the rule broken with its values, and the warning or penalty, one paragraph each, top to bottom.</summary>
     public static FormSpec SpecOf(string title, string reason, string detail, string consequence) => new FormSpec
@@ -32,6 +35,6 @@ public static class CitationSlip
             new FormBlock { kind = FormBlockKind.Paragraph, text = detail ?? string.Empty },
             new FormBlock { kind = FormBlockKind.Paragraph, text = consequence ?? string.Empty },
         },
-        look = new FormLook { frame = FormFrame.TopBand, accent = Rule, paper = Paper, aspect = 0.72f, scale = Scale },
+        look = new FormLook { frame = FormFrame.TopBand, accent = Rule, paper = Paper, aspect = Aspect, scale = Scale },
     };
 }
