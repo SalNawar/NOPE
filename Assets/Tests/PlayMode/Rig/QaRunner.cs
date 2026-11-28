@@ -447,6 +447,10 @@ public sealed class QaRunner : MonoBehaviour
                 // n = 1: the next sequences are timing ones (real frame times, no capture, nothing allocated per frame), for the hitch and frame-time measurements.
                 Recorder.FixedStep = s.n == 0;
                 break;
+            case "capw":
+                // n = the capture width of the next sequences (px; 960 by default, 1920 for full-size frames).
+                Recorder.CaptureWidth = Mathf.Max(16, s.n);
+                break;
             case "mark":
                 QaSignals.Event("qa", s.name);
                 yield return null;
