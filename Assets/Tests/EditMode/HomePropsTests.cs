@@ -35,6 +35,16 @@ public class HomePropsTests
     }
 
     [Test]
+    public void TheBedClickBoxIsOnTheBedClearOfThePanelAndInAFiveByFourFrame()
+    {
+        int[] bed = HomeProps.Bed;
+        Assert.IsFalse(HomeProps.Overlap(bed, HomeProps.KeepOut[0]), "the sleep panel covers the bed click box");
+        Assert.IsTrue(HomeProps.Overlap(bed, HomeProps.KeepOut[1]), "the click box is not on the bed");
+        Assert.GreaterOrEqual(bed[0], HomeProps.SafeX[0]);
+        Assert.LessOrEqual(bed[0] + bed[2], HomeProps.SafeX[1]);
+    }
+
+    [Test]
     public void EveryPropShowsInAFiveByFourFrame()
     {
         foreach (string id in HouseUpgrades)

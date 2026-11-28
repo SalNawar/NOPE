@@ -1,0 +1,252 @@
+{
+  "name": "bed_sleep",
+  "owner": "bed-ends-night",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "BED-ENDS-NIGHT (2026-11-28, audit home-night-08): the night ends by a click on the bed in the Home room. Day 1 at 1920x1080, day 2 at 1280x1024: the sleep prompt, the bed under the pointer (hover), the click, the next morning. The click op presses the bed with the virtual mouse and counts a press the panel covers as blocked."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1,
+      "f": 240
+    },
+    {
+      "op": "cheat",
+      "name": "AddMoney",
+      "n": 1000
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "wait",
+      "f": 20
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.expensesContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.petContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.shopContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.slotContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "bed_prompt_1920"
+    },
+    {
+      "op": "move",
+      "x": 0.82,
+      "y": 0.39,
+      "n": 12
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "bed_hover_1920"
+    },
+    {
+      "op": "click",
+      "target": "SleepBed"
+    },
+    {
+      "op": "waitOffice",
+      "n": 2,
+      "f": 240
+    },
+    {
+      "op": "still",
+      "name": "bed_next_day_1920"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "waitOffice",
+      "n": 2,
+      "f": 240
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "AutoDecide",
+      "n": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "wait",
+      "f": 20
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "waitActive",
+      "target": "DayFlowUIController.resultsPanel",
+      "f": 120
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "waitScene",
+      "name": "HomeScene",
+      "f": 120
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.expensesContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.petContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.shopContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController.slotContinueButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "bed_prompt_1280"
+    },
+    {
+      "op": "move",
+      "x": 0.95,
+      "y": 0.39,
+      "n": 12
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "bed_hover_1280"
+    },
+    {
+      "op": "click",
+      "target": "SleepBed"
+    },
+    {
+      "op": "waitOffice",
+      "n": 3,
+      "f": 240
+    },
+    {
+      "op": "still",
+      "name": "bed_next_day_1280"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    }
+  ]
+}

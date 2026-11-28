@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -127,8 +128,11 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>Sleep summary text.</summary>
     [SerializeField] private TMP_Text sleepBodyText;
 
-    /// <summary>Ends the day and advances to tomorrow.</summary>
-    [SerializeField] private Button sleepButton;
+    /// <summary>The bed on the room plate (<see cref="HomeProps.Bed"/>): a click on it ends the night. Built at runtime, a child of the backdrop.</summary>
+    private Button _bed;
+
+    /// <summary>The bed's hover glow (a sibling of <see cref="_bed"/>; off when the pointer leaves or the night ends).</summary>
+    private GameObject _bedGlow;
 
     /// <summary>Spawned bill rows (cleared/rebuilt on refresh).</summary>
     private readonly List<GameObject> _billRows = new();
@@ -188,7 +192,7 @@ public sealed class HomeUIController : MonoBehaviour
     public bool HasSlotPanel => slotPanel != null && slotContinueButton != null && slotMachine != null;
 
     /// <summary>True if the sleep panel is wired and can be shown.</summary>
-    public bool HasSleepPanel => sleepPanel != null && sleepButton != null;
+    public bool HasSleepPanel => sleepPanel != null && backdrop != null;
 
     /// <summary>Hides all panels on scene start and wires static buttons.</summary>
     private void Awake()
@@ -220,8 +224,7 @@ public sealed class HomeUIController : MonoBehaviour
         if (slotContinueButton != null)
             slotContinueButton.onClick.AddListener(HandleSlotContinueClicked);
 
-        if (sleepButton != null)
-            sleepButton.onClick.AddListener(HandleSleepClicked);
+        BuildBed();
     }
 
     /// <summary>
@@ -954,7 +957,7 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>
     /// Shows the sleep prompt, with <paramref name="radioLine"/> ("On the
     /// radio: ...") when the house owns the radio. Invokes onSleep when the
-    /// player clicks Sleep (or immediately if unwired): HomeManager then
+    /// player clicks the bed (or immediately if unwired): HomeManager then
     /// advances to the next day.
     /// </summary>
     public void ShowSleep(WorldState world, string radioLine, Action onSleep)
@@ -971,15 +974,77 @@ public sealed class HomeUIController : MonoBehaviour
             sleepTitleText.text = $"Day {world.day}: Turn In";
 
         if (sleepBodyText != null)
-            sleepBodyText.text = "Get some rest. Tomorrow's briefing will reflect tonight's choices."
+            sleepBodyText.text = "Lie down on the bed to sleep. Tomorrow's briefing will reflect tonight's choices."
                                  + (string.IsNullOrEmpty(radioLine) ? string.Empty : $"\n\nOn the radio: \"{radioLine}\"");
 
         sleepPanel.SetActive(true);
+        _bed.gameObject.SetActive(true);
     }
 
-    /// <summary>Sleep clicked: close and advance to the next day.</summary>
-    private void HandleSleepClicked()
+    /// <summary>
+    /// Makes the bed's click target (D62: the plate shows the bed): an
+    /// invisible image over <see cref="HomeProps.Bed"/>; under the pointer a
+    /// soft pale glow lies over the whole bed (the part the prompt covers
+    /// too). It stays off until the sleep prompt shows.
+    /// </summary>
+    private void BuildBed()
     {
+        if (backdrop == null)
+            return;
+        var go = new GameObject("SleepBed", typeof(RectTransform), typeof(Image), typeof(Button), typeof(EventTrigger));
+        Place((RectTransform)go.transform, HomeProps.Bed);
+        go.GetComponent<Image>().color = Color.clear;
+        _bed = go.GetComponent<Button>();
+        _bed.transition = Selectable.Transition.None;
+        _bed.onClick.AddListener(HandleBedClicked);
+
+        var glowGo = new GameObject("SleepBedGlow", typeof(RectTransform), typeof(Image));
+        Place((RectTransform)glowGo.transform, HomeProps.KeepOut[1]);
+        Image glow = glowGo.GetComponent<Image>();
+        glow.raycastTarget = false;
+        glow.color = new Color(1f, 0.9f, 0.7f, 0.15f);
+        glow.sprite = SoftOval();
+        _bedGlow = glowGo;
+        glowGo.SetActive(false);
+        var trigger = go.GetComponent<EventTrigger>();
+        foreach (var (kind, on) in new[] { (EventTriggerType.PointerEnter, true), (EventTriggerType.PointerExit, false) })
+        {
+            var entry = new EventTrigger.Entry { eventID = kind };
+            entry.callback.AddListener(_ => glowGo.SetActive(on));
+            trigger.triggers.Add(entry);
+        }
+        go.SetActive(false);
+    }
+
+    /// <summary>Puts <paramref name="rect"/> on a box of the evening plate (x, y, w, h in plate px) as a child of the backdrop.</summary>
+    private void Place(RectTransform rect, int[] box)
+    {
+        rect.SetParent(backdrop.rectTransform, false);
+        rect.anchorMin = new Vector2((float)box[0] / HomeProps.PlateW, 1f - (float)(box[1] + box[3]) / HomeProps.PlateH);
+        rect.anchorMax = new Vector2((float)(box[0] + box[2]) / HomeProps.PlateW, 1f - (float)box[1] / HomeProps.PlateH);
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+    }
+
+    /// <summary>A white oval that fades to clear at its edge (the bed's hover glow).</summary>
+    private static Sprite SoftOval()
+    {
+        const int w = 64, h = 32;
+        var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                float dx = (x + 0.5f) / w * 2f - 1f, dy = (y + 0.5f) / h * 2f - 1f;
+                tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(1f - (dx * dx + dy * dy))));
+            }
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f));
+    }
+
+    /// <summary>The bed clicked: close the prompt and advance to the next day.</summary>
+    private void HandleBedClicked()
+    {
+        _bed.gameObject.SetActive(false);
+        _bedGlow.SetActive(false);
         if (sleepPanel != null)
             sleepPanel.SetActive(false);
 

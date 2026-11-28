@@ -73,8 +73,8 @@ public static class FlowQaOps
     /// <summary>The parts qaSnap compares when the step names none (the world in memory is compared only when named).</summary>
     private static readonly string[] DefaultParts = { "scene", "day", "phase", "money", "stability", "ending", "hour", "save", "board", "desk", "papers", "pet", "home" };
 
-    /// <summary>Home's continue buttons in the evening's order, Sleep last (HomeUIController's fields).</summary>
-    private static readonly string[] HomeButtons = { "expensesContinueButton", "petContinueButton", "shopContinueButton", "slotContinueButton", "sleepButton" };
+    /// <summary>Home's continue buttons in the evening's order, the bed last (HomeUIController's fields: a click on the bed is Sleep).</summary>
+    private static readonly string[] HomeButtons = { "expensesContinueButton", "petContinueButton", "shopContinueButton", "slotContinueButton", "_bed" };
 
     /// <summary>This play session's snapshots, by name.</summary>
     private static readonly Dictionary<string, Dictionary<string, string>> Snaps = new Dictionary<string, Dictionary<string, string>>();
@@ -747,14 +747,14 @@ public static class FlowQaOps
                 next.onClick.Invoke();
             }
             pressed.Add(which);
-            slept = which == "sleepButton";
+            slept = which == "_bed";
             yield return QaGame.Frames(5);
             if (which == "expensesContinueButton")
                 runner.LedgerCompare(name); // Home has charged the night: the ledger's bills must be what it charged
         }
         runner.Assert($"home.{name}", Owner, slept && blocked.Count == 0,
             $"pressed {string.Join(" > ", pressed)}; slept {slept}; {blocked.Count} blocked",
-            "Home's evening played by the virtual mouse, each panel's button where it shows, through Sleep" + (blocked.Count > 0 ? ". Blocked: " + string.Join(" | ", blocked) : string.Empty));
+            "Home's evening played by the virtual mouse, each panel's button where it shows, then the bed, through Sleep" + (blocked.Count > 0 ? ". Blocked: " + string.Join(" | ", blocked) : string.Empty));
     }
 }
 #endif
