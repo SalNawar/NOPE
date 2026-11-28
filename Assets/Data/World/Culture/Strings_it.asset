@@ -4193,6 +4193,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: 'l''interfono'
+    english: the intercom
   - native: "Sdraiati"
     english: lie down
   - native: "rifletter\u00E0"

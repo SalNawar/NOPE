@@ -4156,6 +4156,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: "\u30a4\u30f3\u30bf\u30fc\u30db\u30f3"
+    english: intercom
   - native: "\u30D9\u30C3\u30C9"
     english: bed
   - native: "\u6A2A\u306B\u306A\u3063\u3066"

@@ -4185,6 +4185,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: 'Sprechanlage'
+    english: intercom
   - native: "dich"
     english: yourself
   - native: "aufs"

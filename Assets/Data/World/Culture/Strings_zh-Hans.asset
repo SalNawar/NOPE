@@ -4136,6 +4136,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: "\u5bf9\u8bb2\u673a"
+    english: intercom
   - native: "\u8EBA\u5230\u5E8A\u4E0A"
     english: lie on the bed
   - native: "\u7761\u89C9"
