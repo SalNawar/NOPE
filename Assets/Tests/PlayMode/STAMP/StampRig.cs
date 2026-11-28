@@ -973,6 +973,8 @@ public static class StampRig
         var seen = new StringBuilder();
         foreach (RaycastHit h in Physics.RaycastAll(look, 10f, ((LayerMask)QaGame.Field(tray, "paperLayers")).value, QueryTriggerInteraction.Collide).OrderBy(h => h.distance))
             seen.Append($"{h.collider.name}@{h.distance:0.0000}{(h.collider.GetComponentInParent<DeskDocument>() is DeskDocument dd ? $"(paper {dd.Index})" : h.collider.GetComponentInParent<DeskRulebook>() != null ? "(rulebook)" : string.Empty)} ");
+        int paperMask = ((LayerMask)QaGame.Field(tray, "paperLayers")).value;
+        seen.Append("| the aimed paper's colliders: " + string.Join(" ", aimed.GetComponentsInChildren<Collider>(true).Select(c => $"{c.name}(on {c.gameObject.activeInHierarchy}/{c.enabled}, layer {c.gameObject.layer}{(((paperMask >> c.gameObject.layer) & 1) == 1 ? " in mask" : " NOT in mask")}, top {c.bounds.max.y:0.0000})")));
         if (folderEdge && !(aimedThere && folderDistance < aimedDistance))
             setup.Add("the rulebook does not lie over the passport at the aim point");
         if (stack && (under.Count < 3 || under[0].paper != aimed))
