@@ -211,6 +211,10 @@ public static partial class OfficeSceneUIBuilder
             text.textWrappingMode = TextWrappingModes.Normal;
             // SkinText fitted the word on one line (16 units on the wide city tab): the scale's size is the ceiling, the wrap sets the lines.
             text.fontSizeMax = text.fontSize = _kit.TextSize(KitText.PullTabLabel, tabRect.sizeDelta.x);
+            // A keyed label shrinks to one line at run time (ThemeTag.ShrinkToFit, NoWrap): the pull tab keeps its wrap.
+            ThemeTag tag = text.GetComponent<ThemeTag>();
+            if (tag != null)
+                tag.Configure(tag.Role, tag.Part, tag.LabelKey, tag.BaseStyle, tag.TextKind, false);
         }
         KitKeycap(tab, "Keycap", "keycap_bone", key, new Vector2(centre, 0.3f), PullTabKeycap);
     }

@@ -211807,7 +211807,7 @@ MonoBehaviour:
   labelKey: city.back
   baseStyle: 16
   textKind: 2
-  shrinkToFit: 1
+  shrinkToFit: 0
   face: {fileID: 11400000, guid: fb77052ab1c961049b15210f1a79eb9c, type: 2}
 --- !u!114 &1569397195
 MonoBehaviour:
