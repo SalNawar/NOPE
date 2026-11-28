@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "unproven_denial (2026-11-28, unproven-denial, round 1): day 19 from a fresh start (the day jump is rig help, as in person_d2); personQueue lists the queue. Case 1 (Laila, honest) is decided right by the DecideCorrectly cheat (rig help: the stamp press of day 19 gives Nothing in this rig, an open item). Case 2 (Nazik, a real liar: lie FalseOrigin, a Papers tell, liar True) is DENIED with nothing read and nothing logged, by real stamp and hand-back drags. Asserts: the case is a liar; the verdict is wrong, carries a slip and is flagged an unproven denial with the key citation.unproven; the slip lies on the desk with that reason and a lifted cap height of at least 10 px at 1920x1080; exactly one penalty is counted (the day's first citation is a free warning, so no money is deducted; the second would deduct)."
+   "text": "unproven_denial (2026-11-28, unproven-denial; the unproven denial of a directive fault; the liar run is unproven_liar): day 2 from a fresh start (the day jump is rig help, as in person_d2). Case 1 is read and approved as in person_d2. Case 2 (Maryam, NOT a liar: lie none, a closed destination, a directive fault; her destination breaks the rule, person_d2 denies her on the destination MISMATCH) is DENIED with nothing read and nothing logged, by real stamp and hand-back drags. Asserts: the verdict is wrong, carries a slip and is flagged an unproven denial with the key citation.unproven; the slip lies on the desk with that reason and a lifted cap height of at least 10 px at 1920x1080; exactly one penalty is counted (the day's first citation is a free warning, so no money is deducted; the second would deduct)."
   },
   {
    "op": "title"
@@ -29,11 +29,11 @@
   },
   {
    "op": "jumpday",
-   "n": 19
+   "n": 2
   },
   {
    "op": "waitOffice",
-   "n": 19,
+   "n": 2,
    "f": 240
   },
   {
@@ -42,7 +42,7 @@
   },
   {
    "op": "still",
-   "name": "d19_briefing"
+   "name": "d2_briefing"
   },
   {
    "op": "startShift"
@@ -55,7 +55,17 @@
    "op": "personWatch"
   },
   {
-   "op": "personQueue"
+   "op": "personStep",
+   "name": "d2_start",
+   "n": 0
+  },
+  {
+   "op": "button",
+   "target": "GuidePrompt.okButton"
+  },
+  {
+   "op": "wait",
+   "f": 1
   },
   {
    "op": "sign"
@@ -69,19 +79,145 @@
    "f": 2
   },
   {
-   "op": "cheat",
-   "name": "DecideCorrectly"
+   "op": "counterDrag",
+   "name": "d2c1_passport",
+   "text": "office"
   },
   {
    "op": "wait",
    "f": 2
   },
   {
-   "op": "personVerdict",
-   "name": "d19c1"
+   "op": "key",
+   "key": "Space"
   },
   {
-   "op": "personWatch"
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personPick",
+   "text": "Destination",
+   "name": "d2c1_dest"
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "personRulebook",
+   "name": "d2c1_rule"
+  },
+  {
+   "op": "personReadout",
+   "text": "destination vs rule",
+   "name": "d2c1_readout_destination"
+  },
+  {
+   "op": "personPick",
+   "text": "Valid Until",
+   "name": "d2c1_exp"
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "personCalendar",
+   "name": "d2c1_cal"
+  },
+  {
+   "op": "personReadout",
+   "text": "valid until vs calendar",
+   "name": "d2c1_readout_expiry"
+  },
+  {
+   "op": "personFace",
+   "name": "d2c1_face"
+  },
+  {
+   "op": "personPick",
+   "text": "Photo",
+   "name": "d2c1_photo"
+  },
+  {
+   "op": "personReadout",
+   "text": "face vs photo",
+   "name": "d2c1_readout_photo"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personDecide"
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "personSettle"
+  },
+  {
+   "op": "stampAim",
+   "text": "readout",
+   "n": -1,
+   "x": 0.5,
+   "y": 0.73,
+   "name": "d2c1_stamp"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "d2c1_stamped"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personLook",
+   "name": "d2c1_stamp_lifted"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "stampView",
+   "n": 0
+  },
+  {
+   "op": "personSettle"
+  },
+  {
+   "op": "stampHandBack",
+   "n": 0,
+   "name": "d2c1"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personVerdict",
+   "name": "d2c1"
   },
   {
    "op": "waitTraveller",

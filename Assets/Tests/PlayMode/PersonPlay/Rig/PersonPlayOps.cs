@@ -40,7 +40,7 @@ using Object = UnityEngine.Object;
 /// else approve); <c>stampAim</c> with the text "readout" stamps it.</item>
 /// <item><c>personVerdict</c> (name): asserts the case was scored correct and no citation slip came (text wrong: scored wrong, with a slip).</item>
 /// <item><c>personDecide</c> with the text wrong: the opposite of the readouts, on purpose (person_wrong).</item>
-/// <item><c>personDecide</c> with the text unproven: a denial with nothing read and nothing logged; <c>personVerdict</c> with the text unproven asserts it was scored an unproven denial with the slip's key citation.unproven (unproven_denial).</item>
+/// <item><c>personDecide</c> with the text unproven: a denial with nothing read and nothing logged; <c>personVerdict</c> with the text unproven asserts it was scored an unproven denial with the slip's key citation.unproven (unproven_denial; n = 1 also asserts the case is a liar: unproven_liar).</item>
 /// <item><c>personCitation</c> (name, n = the cap floor in px, default 11): reads the slip kept up by <c>stampHandBack</c> with the text keepSlip: shown, names the mistake, cap height, one penalty.</item>
 /// <item><c>personPenalties</c> (n = the count): the day's citation count, the ledger's slips and its wrong verdicts all equal n.</item>
 /// </list>
@@ -701,7 +701,7 @@ public static class PersonPlayOps
         bool wrong = string.Equals(s.text, "wrong", StringComparison.OrdinalIgnoreCase);
         // text unproven (unproven_denial): a liar denied with no logged evidence is wrong, carries a slip, and names the evidence rule
         bool unproven = string.Equals(s.text, "unproven", StringComparison.OrdinalIgnoreCase);
-        bool ok = _verdict != null && (unproven ? !_verdict.correct && _verdict.citationIssued && _liar && _verdict.unprovenDenial && _verdict.MistakeKey == "citation.unproven"
+        bool ok = _verdict != null && (unproven ? !_verdict.correct && _verdict.citationIssued && (_liar || s.n != 1) && _verdict.unprovenDenial && _verdict.MistakeKey == "citation.unproven"
             : wrong ? !_verdict.correct && _verdict.citationIssued : _verdict.correct && !_verdict.citationIssued);
         string measured = _verdict == null ? "no verdict" : $"case {_verdict.caseIndex1Based} {_verdict.visitorName}: {(_accepted ? "Approved" : "Denied")}, liar {_liar}, correct {_verdict.correct}, citation {_verdict.citationIssued}, pay {_verdict.payAwarded}, penalty {_verdict.moneyPenalty}, decision from the readouts {Decision}";
         Rep(r, $"== verdict {name}: {measured}");
