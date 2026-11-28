@@ -16,8 +16,7 @@ MonoBehaviour:
   visitorsCount: 16
   shiftStartMinute: 780
   shiftEndMinute: 1260
-  bulletin: 'NOTICE: no new rule today. Desk 4 is closed for the Drive and its queue
-    joins yours. Expect washed papers: the UV torch shows what was written before.'
+  bulletin: 'NOTICE: Desk 4 is closed for the Drive and its queue joins yours. Expect washed papers: the UV torch shows what was written before.'
   papers:
   - TC-101
   - TC-230

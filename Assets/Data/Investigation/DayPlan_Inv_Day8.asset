@@ -16,8 +16,7 @@ MonoBehaviour:
   visitorsCount: 14
   shiftStartMinute: 780
   shiftEndMinute: 1260
-  bulletin: 'NOTICE: no new rule today. The Bureau extends the hours: from today
-    the desk opens at 13:00 and closes at 21:00. The Drive cannot wait for morning.'
+  bulletin: 'NOTICE: the Bureau extends the hours. From today the desk opens at 13:00 and closes at 21:00. The Drive cannot wait for morning.'
   papers:
   - TC-101
   - TC-230

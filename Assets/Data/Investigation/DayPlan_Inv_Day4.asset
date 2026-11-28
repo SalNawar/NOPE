@@ -16,8 +16,7 @@ MonoBehaviour:
   visitorsCount: 12
   shiftStartMinute: -1
   shiftEndMinute: -1
-  bulletin: 'NOTICE: no new rule today. The Industrial age joins the board. A traveller
-    you denied may come back with better papers: check them again from the top.'
+  bulletin: 'NOTICE: the Industrial age joins the board. A traveller you denied may come back with better papers: check them again from the top.'
   papers:
   - TC-101
   - TC-230

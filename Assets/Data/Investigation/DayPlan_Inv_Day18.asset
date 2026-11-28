@@ -16,8 +16,7 @@ MonoBehaviour:
   visitorsCount: 18
   shiftStartMinute: 960
   shiftEndMinute: 1440
-  bulletin: 'NOTICE: no new rule today. Cloned passport chips are in circulation:
-    read every chip on the reader and hold its Citizen ID to the print.'
+  bulletin: 'NOTICE: cloned passport chips are in circulation. Read every chip on the reader and hold its Citizen ID to the print.'
   papers:
   - TC-101
   - TC-230

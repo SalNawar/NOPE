@@ -16,8 +16,7 @@ MonoBehaviour:
   visitorsCount: 17
   shiftStartMinute: 960
   shiftEndMinute: 1440
-  bulletin: 'NOTICE: no new rule today. Debt Relief labourers now fill most of the
-    queue: hold every Work Permit to the record.'
+  bulletin: 'NOTICE: Debt Relief labourers fill most of the queue. Hold every Work Permit to the record.'
   papers:
   - TC-101
   - TC-230

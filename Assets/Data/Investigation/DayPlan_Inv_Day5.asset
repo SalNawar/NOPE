@@ -16,8 +16,7 @@ MonoBehaviour:
   visitorsCount: 13
   shiftStartMinute: -1
   shiftEndMinute: -1
-  bulletin: 'NEW: the scanner and the records. Scan a paper to read it in the Investigation
-    app, now on your PC: it must match the traveller''s record in the Citizen Account.'
+  bulletin: 'ORDER: the scanner and the records. Scan a paper to read it in the Investigation app on your PC: it must match the traveller''s record in the Citizen Account.'
   papers:
   - TC-101
   - TC-230

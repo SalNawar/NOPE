@@ -16,10 +16,7 @@ MonoBehaviour:
   visitorsCount: 14
   shiftStartMinute: -1
   shiftEndMinute: -1
-  bulletin: 'NEW: the Transponder Card and travel class. A Premium passport travels
-    on a Premium transponder, a Standard passport on an Economy one: hold the Passport''s
-    class against the card''s. And issuing seals: every paper''s seal must match
-    its office''s in the Seal Register, now in your rulebook (the SEALS tab).'
+  bulletin: 'ORDER: the Transponder Card and travel class. A Premium passport travels on a Premium transponder, a Standard passport on an Economy one: hold the Passport''s class against the card''s. And issuing seals: every paper''s seal must match its office''s in the Seal Register of your rulebook (the SEALS tab).'
   papers:
   - TC-101
   - TC-230
