@@ -1560,8 +1560,8 @@ public sealed class DeskStampTray : MonoBehaviour
         bool away = false;
         foreach (Handle h in _handles)
             away |= h == _carried || h.Stroke != Stroke.None || h.Returning;
-        bool open = _passport >= 0 && (deskView == null || deskView.IsOn);
-        MoveDrawer(dt, open, away);
+        bool open = _passport >= 0; // the cradles stand on the case's first frame (R6, BUG-73b), the drawer out or not
+        MoveDrawer(dt, open && (deskView == null || deskView.IsOn), away);
         if (drawer == null || (_drawer.Closed && !open))
             return;
         DrawerEvents events = _drawer.Step(dt, open, UiMotion.Knobs, UiMotion.Amount.Still, away);
