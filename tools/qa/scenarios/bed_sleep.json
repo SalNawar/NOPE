@@ -92,6 +92,14 @@
     },
     {
       "op": "button",
+      "target": "HomeUIController._slotsButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "button",
       "target": "HomeUIController.slotContinueButton"
     },
     {
@@ -199,10 +207,6 @@
     {
       "op": "wait",
       "f": 1.5
-    },
-    {
-      "op": "button",
-      "target": "HomeUIController.slotContinueButton"
     },
     {
       "op": "wait",
