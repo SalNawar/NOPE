@@ -47,7 +47,7 @@ public sealed class PaperRealSizes
     public float realScale = 1.656f;
 
     /// <summary>The lift's bars (cap height in screen pixels): every value at least valueCapPx, every label at least labelCapPx, while the paper still fits the frame.</summary>
-    public float valueCapPx = 11f, labelCapPx = 8f;
+    public float valueCapPx = 11f, labelCapPx = 9f;
 
     /// <summary>How long the lift and the settle take (seconds; instant under Reduced Motion).</summary>
     public float seconds = 0.18f;

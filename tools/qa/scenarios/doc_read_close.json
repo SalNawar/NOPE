@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "doc-read-close (D65, Saleh 2026-11-11: 'A: lift to read'). Day 12 (its papers lie on the desk), at 1920x1080 and 1280x1024, the office view and the reading view. readRest: each desk paper's world width over the passport's is the table's within 10 %, the folder is the largest. readLift: in inspect mode (SPACE) the pointer jumps onto each paper; the lifted paper's smallest value is 11 px cap height or more at 1080 lines (9 px under), its smallest label 8 px at 1080 (unless it fills the frame), no edge leaves the screen, its bottom stays above the compare band, one paper is lifted at a time, no frame moves more than 20 % of the travel, the paper settles back. Text 'key': inspect mode ends with the paper lifted. A still of each lifted paper."
+      "text": "doc-read-close (D65, Saleh 2026-11-11: 'A: lift to read'). Day 12 (its papers lie on the desk), at 1920x1080 and 1280x1024, the office view and the reading view. readRest: each desk paper's world width over the passport's is the table's within 10 %, the folder is the largest. readLift: in inspect mode (SPACE) the pointer jumps onto each paper; the lifted paper's smallest value is 11 px cap height or more at 1080 lines (9 px under), its smallest label 9 px at 1080 (unless it fills the frame), no edge leaves the screen, its bottom stays above the compare band, one paper is lifted at a time, no frame moves more than 20 % of the travel, the paper settles back. Text 'key': inspect mode ends with the paper lifted. A still of each lifted paper."
     },
     { "op": "title" },
     { "op": "camres", "w": 1920, "h": 1080 },
