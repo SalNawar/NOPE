@@ -527,7 +527,8 @@ public sealed class DeskController : MonoBehaviour
     {
         if (_restArea == null)
             _restArea = RestArea;
-        (float x, float y) = _held.Step(footprint, Vector3.Dot(grow, RestRight), Vector3.Dot(grow, RestForward), onDesk, lies, _restArea, overMachine);
+        FillKeepOuts(onDesk, false, lies != null);
+        (float x, float y) = _held.Step(footprint, Vector3.Dot(grow, RestRight), Vector3.Dot(grow, RestForward), onDesk, lies, _restArea, overMachine, _keepOut);
         if (Mathf.Approximately(x, 0f) && Mathf.Approximately(y, 0f))
             return at;
         return at + RestRight * x + RestForward * y;
@@ -1532,6 +1533,54 @@ public sealed class DeskController : MonoBehaviour
     }
 
     /// <summary>
+    /// Fills _keepOut with what a thing on the desk may not lie over (RestOf's
+    /// list; _sources names each while the QA rig traces). <paramref name="dockable"/>
+    /// (a held paper): in the reading view the scanner and the chip reader, which
+    /// take a paper dropped on them in the reading view (DockAt), and the
+    /// scanner's clearance are left out, so a held paper can reach them.
+    /// </summary>
+    private void FillKeepOuts(bool onDesk, bool offCounter, bool dockable)
+    {
+        MeasureMachines();
+        bool trace = DropTrace.On;
+        bool docks = dockable && DeskTools.Live;
+        _sources.Clear();
+        _keepOut.Clear();
+        DeskObstacles.Desk.Footprints(_footprints, _ids, _heights);
+        for (int i = 0; i < _footprints.Count; i++)
+        {
+            if (docks && (_ids[i] == ScannerObstacle || _ids[i] == ReaderObstacle))
+                continue;
+            _keepOut.Add(InViewFrame(WorldCorners(_footprints[i], surface.transform.position.y)));
+            if (trace)
+                _sources.Add($"desk:{_ids[i]} h{_heights[i]:0.000}");
+        }
+        if (onDesk && DeskLayout.Bound)
+        {
+            // DESK-PLAN's objects in the desk's frame (x right, y away from the chair), each at its own footprint.
+            DeskLayout.Standing(_footprints, _ids, _heights);
+            for (int i = 0; i < _footprints.Count; i++)
+            {
+                _keepOut.Add(InViewFrame(FrameCorners(_footprints[i])));
+                if (trace)
+                    _sources.Add($"prop:{_ids[i]} h{_heights[i]:0.000}");
+            }
+        }
+        if (!docks && scanner != null && !_scanners.Hidden && scanner.OnDesk)
+        {
+            _keepOut.Add(ScannerClearance.Blocked(InViewFrame(scanner.Corners()), _scannerShadow));
+            if (trace)
+                _sources.Add("scannerClearance");
+        }
+        if (offCounter && counter != null && counter.TryNearEdge(out float near))
+        {
+            _keepOut.Add(new DeskRect(0f, near + CounterKeepOut / 2f, CounterKeepOut, CounterKeepOut));
+            if (trace)
+                _sources.Add("counter");
+        }
+    }
+
+    /// <summary>
     /// Where a thing whose footprint is <paramref name="footprint"/> (the
     /// rest's frame) with its root at <paramref name="at"/> rests
     /// (DropResolver.Rest; a paper and the rulebook folder alike; FOLD-01,
@@ -1558,40 +1607,8 @@ public sealed class DeskController : MonoBehaviour
     /// </summary>
     private Vector3 RestOf(DeskRect footprint, Vector3 at, bool offCounter, bool onDesk, string what)
     {
-        MeasureMachines();
+        FillKeepOuts(onDesk, offCounter, false);
         bool trace = DropTrace.On;
-        _sources.Clear();
-        _keepOut.Clear();
-        DeskObstacles.Desk.Footprints(_footprints, _ids, _heights);
-        for (int i = 0; i < _footprints.Count; i++)
-        {
-            _keepOut.Add(InViewFrame(WorldCorners(_footprints[i], surface.transform.position.y)));
-            if (trace)
-                _sources.Add($"desk:{_ids[i]} h{_heights[i]:0.000}");
-        }
-        if (onDesk && DeskLayout.Bound)
-        {
-            // DESK-PLAN's objects in the desk's frame (x right, y away from the chair), each at its own footprint.
-            DeskLayout.Standing(_footprints, _ids, _heights);
-            for (int i = 0; i < _footprints.Count; i++)
-            {
-                _keepOut.Add(InViewFrame(FrameCorners(_footprints[i])));
-                if (trace)
-                    _sources.Add($"prop:{_ids[i]} h{_heights[i]:0.000}");
-            }
-        }
-        if (scanner != null && !_scanners.Hidden && scanner.OnDesk)
-        {
-            _keepOut.Add(ScannerClearance.Blocked(InViewFrame(scanner.Corners()), _scannerShadow));
-            if (trace)
-                _sources.Add("scannerClearance");
-        }
-        if (offCounter && counter != null && counter.TryNearEdge(out float near))
-        {
-            _keepOut.Add(new DeskRect(0f, near + CounterKeepOut / 2f, CounterKeepOut, CounterKeepOut));
-            if (trace)
-                _sources.Add("counter");
-        }
         DeskRect area = RestArea(footprint, onDesk);
         (float x, float y) = DropResolver.Rest(footprint, area, _keepOut);
         if (trace)

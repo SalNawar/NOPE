@@ -97,6 +97,58 @@ public static class DropResolver
         return clear ? nearestClear : better ? nearestBetter : inside;
     }
 
+    /// <summary>The clearance a held thing keeps from a keep-out it slides along (metres: above float noise, so the rest finds no overlap).</summary>
+    private const float HoldGap = 0.001f;
+
+    /// <summary>
+    /// Where a held thing's centre goes this follow (NO-SNAP: a thing let go
+    /// lies where it is let go, so what it may not lie over must stop it while
+    /// it is held, not move it after the release). It moves from
+    /// (<paramref name="fromX"/>, <paramref name="fromY"/>) toward
+    /// (<paramref name="toX"/>, <paramref name="toY"/>), x first and then y,
+    /// and stops short of each keep-out it would enter, on the side it came
+    /// from (so it slides along the keep-out's edge and never jumps across
+    /// it). A keep-out the thing already overlaps at the start is ignored (a
+    /// thing the rest left half over one is not held fast by it). Nothing
+    /// moves when <paramref name="keepOut"/> is null or empty.
+    /// </summary>
+    public static (float x, float y) Slide(float fromX, float fromY, float toX, float toY, float width, float height, IReadOnlyList<DeskRect> keepOut)
+    {
+        if (keepOut == null || keepOut.Count == 0)
+            return (toX, toY);
+        float hw = width / 2f, hh = height / 2f;
+        float x = toX;
+        foreach (DeskRect r in keepOut)
+        {
+            float left = r.CentreX - r.Width / 2f, right = r.CentreX + r.Width / 2f, near = r.CentreY - r.Height / 2f, far = r.CentreY + r.Height / 2f;
+            if (Inside(fromX, hw, left, right) && Inside(fromY, hh, near, far))
+                continue;
+            if (!Inside(fromY, hh, near, far))
+                continue;
+            if (fromX <= r.CentreX)
+                x = Math.Min(x, left - hw - HoldGap);
+            else
+                x = Math.Max(x, right + hw + HoldGap);
+        }
+        float y = toY;
+        foreach (DeskRect r in keepOut)
+        {
+            float left = r.CentreX - r.Width / 2f, right = r.CentreX + r.Width / 2f, near = r.CentreY - r.Height / 2f, far = r.CentreY + r.Height / 2f;
+            if (Inside(fromX, hw, left, right) && Inside(fromY, hh, near, far))
+                continue;
+            if (!Inside(x, hw, left, right))
+                continue;
+            if (fromY <= r.CentreY)
+                y = Math.Min(y, near - hh - HoldGap);
+            else
+                y = Math.Max(y, far + hh + HoldGap);
+        }
+        return (x, y);
+    }
+
+    /// <summary>True when the span centred on <paramref name="centre"/> with half length <paramref name="half"/> overlaps (lo, hi).</summary>
+    private static bool Inside(float centre, float half, float lo, float hi) => centre + half > lo && centre - half < hi;
+
     /// <summary>
     /// The area a thing on the desk rests wholly inside (FOLD-01), in the
     /// frame the reading view is posed on: <paramref name="desk"/> (its centre
