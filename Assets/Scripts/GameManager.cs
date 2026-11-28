@@ -615,9 +615,8 @@ public sealed partial class GameManager : MonoBehaviour
     /// <summary>
     /// Closing time (once a day: closing time, End Shift, CloseNow): the desk
     /// closes (the AVAILABLE sign goes off and inert, and a traveller still
-    /// waiting in the queue is never called); a traveller at the desk, or a
-    /// decided one whose verdict still shows (a citation slip), is finished
-    /// first (ShiftEnd.OnClosing: the report never covers the slip; BUG-28b),
+    /// waiting in the queue is never called); a traveller at the desk is finished
+    /// first (ShiftEnd.OnClosing; BUG-28b),
     /// otherwise the booth closes at once. Nothing when the shift is no longer
     /// this office's to close (ShiftLeftBehind): the clock's Closed raised by a
     /// cheat's close (CloseShiftForCheat finishes the clock after clearing
@@ -633,7 +632,7 @@ public sealed partial class GameManager : MonoBehaviour
             return;
         }
         _closingHandled = true;
-        ClosingAction action = ShiftEnd.OnClosing(_travellerAtDesk, false); // a verdict holds nothing now: its slip is a desk paper
+        ClosingAction action = ShiftEnd.OnClosing(_travellerAtDesk);
         Debug.Log($"[GameManager] Closing time (travellerAtDesk={_travellerAtDesk}, waiting={_desk.IsWaiting}) -> {action}.");
         CloseDesk();
 

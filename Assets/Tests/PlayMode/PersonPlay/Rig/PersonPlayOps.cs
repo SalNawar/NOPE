@@ -721,6 +721,7 @@ public static class PersonPlayOps
         string expected = _lastVerdict != null ? UiText.Format(_lastVerdict.MistakeKey, _lastVerdict.destinationLabel) : string.Empty;
         Rep(r, $"== citation {name} at {Screen.width}x{Screen.height}: slip {(shown ? "on the desk" : "NOT on the desk")}, zone {(shown ? slip.Zone.ToString() : "none")}, centre {(shown ? cam.WorldToScreenPoint(slip.transform.position).ToString("0") : "none")}");
         float least = ReadSlip(r, slip, cam, expected, ref reason, "at rest");
+        float judged = least; // the cap height the floor judges: at rest, or (text desk) lifted, the way the player reads it
         if (string.Equals(s.text, "desk", StringComparison.OrdinalIgnoreCase))
         {
             // the lift to read (D82: in the desk view a click lifts the paper and the next click puts it back): click the slip until its lift clock is full, then measure again
@@ -731,18 +732,19 @@ public static class PersonPlayOps
             float lifted = ReadSlip(r, slip, cam, expected, ref reason, "lifted");
             yield return Still(r, name + "_lifted");
             yield return r.Input.Play(QaPaths.Click(new Vector2(Screen.width * 0.5f, Screen.height * 0.5f))); // the lifted slip is centred: a click puts it back
+            judged = lifted;
             r.Assert(id + ".lift", Owner, lifted >= floor, $"least cap height lifted {lifted:0.0} px (floor {floor:0})", $"at {Screen.width}x{Screen.height}");
         }
-        bool noHold = !PauseState.Shared.Holds(PauseState.Citation);
+        bool noHold = !PauseState.Shared.ClockHeld;
         Rep(r, $"   mistake key {(_lastVerdict != null ? _lastVerdict.MistakeKey : "none")}: expected '{expected}'; holds the day: {!noHold}");
         yield return Still(r, name);
         r.Assert(id + ".shown", Owner, shown, shown ? "the slip lies on the desk" : "no slip", string.Empty);
         r.Assert(id + ".names", Owner, reason.Length > 0, $"reason '{reason}'", $"key {(_lastVerdict != null ? _lastVerdict.MistakeKey : "none")}");
         r.Assert(id + ".noInput", Owner, noHold, "no pause source holds the day: 0 required inputs", string.Empty);
         if (!string.Equals(s.text, "finding", StringComparison.OrdinalIgnoreCase))
-            r.Assert(id + ".cap", Owner, least >= floor && least < float.MaxValue, $"least cap height {least:0.0} px (floor {floor:0})", $"at {Screen.width}x{Screen.height}");
-        if (least < floor)
-            Find(r, "S2", $"the citation slip's smallest line has a cap height of {least:0.0} px", $"floor {floor:0} px at {Screen.width}x{Screen.height}; still {name}");
+            r.Assert(id + ".cap", Owner, judged >= floor && judged < float.MaxValue, $"least cap height {judged:0.0} px (floor {floor:0})", $"at {Screen.width}x{Screen.height}");
+        if (judged < floor)
+            Find(r, "S2", $"the citation slip's smallest line has a cap height of {judged:0.0} px", $"floor {floor:0} px at {Screen.width}x{Screen.height}; still {name}");
         yield return PenaltiesOp(r, new QaStep { n = 1, name = name });
     }
 

@@ -1079,14 +1079,14 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         return true;
     }
 
-    /// <summary>The cap height of the smallest value (a Value or a Hand text) and of the smallest label printed on the sheet, each as a share of the sheet's world height <paramref name="worldH"/> (0: none): the fonts' cap lines at the texts' sizes, as the reader sees them.</summary>
+    /// <summary>The cap height of the smallest value (a Value or a Hand text) and of the smallest label printed on the sheet (a sheet with neither: its smallest printed line is the value), each as a share of the sheet's world height <paramref name="worldH"/> (0: none): the fonts' cap lines at the texts' sizes, as the reader sees them.</summary>
     private (float value, float label) LeastCapShares(float worldH)
     {
-        float value = float.MaxValue, label = float.MaxValue;
+        float value = float.MaxValue, label = float.MaxValue, other = float.MaxValue;
         foreach (TMP_Text text in sheet.GetComponentsInChildren<TMP_Text>(false))
         {
             bool data = text.name == nameof(FormTextRole.Value) || text.name == nameof(FormTextRole.Hand);
-            if ((!data && text.name != nameof(FormTextRole.Label)) || string.IsNullOrWhiteSpace(text.text) || text.font == null || text.font.faceInfo.pointSize <= 0f)
+            if (string.IsNullOrWhiteSpace(text.text) || text.font == null || text.font.faceInfo.pointSize <= 0f)
                 continue;
             float capLocal = text.font.faceInfo.capLine / text.font.faceInfo.pointSize * text.fontSize * TmpFormText.WorldEmPerFontSize;
             float share = text.transform.TransformVector(0f, capLocal, 0f).magnitude / worldH;
@@ -1094,9 +1094,14 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
                 continue;
             if (data)
                 value = Mathf.Min(value, share);
-            else
+            else if (text.name == nameof(FormTextRole.Label))
                 label = Mathf.Min(label, share);
+            else
+                other = Mathf.Min(other, share);
         }
+        // a paper of printed lines only (the citation slip: no value, no label) is read at its smallest line, as a value is
+        if (value == float.MaxValue && label == float.MaxValue)
+            value = other;
         return (value == float.MaxValue ? 0f : value, label == float.MaxValue ? 0f : label);
     }
 

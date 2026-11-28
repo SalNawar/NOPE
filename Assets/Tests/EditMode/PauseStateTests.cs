@@ -34,9 +34,9 @@ public class PauseStateTests
     }
 
     [Test]
-    public void PauseState_BoothSettingsFocusAndASlip_InEveryOrder_LeaveNoHold()
+    public void PauseState_BoothSettingsFocusAndAnExtraSource_InEveryOrder_LeaveNoHold()
     {
-        var sources = new[] { ("booth", PauseScope.Clock), (PauseState.Settings, PauseScope.Full), (PauseState.Focus, PauseScope.Full), (PauseState.Citation, PauseScope.Clock) };
+        var sources = new[] { ("booth", PauseScope.Clock), (PauseState.Settings, PauseScope.Full), (PauseState.Focus, PauseScope.Full), ("extra", PauseScope.Clock) };
         int orders = 0;
         foreach (int[] requests in Permutations(4))
             foreach (int[] releases in Permutations(4))
@@ -65,14 +65,14 @@ public class PauseStateTests
     public void PauseState_ARepeatedRequestIsOneHold_AndAnUnknownReleaseIsIgnored()
     {
         var pause = new PauseState();
-        pause.Request(PauseState.Citation, PauseScope.Clock);
-        pause.Request(PauseState.Citation, PauseScope.Clock);
+        pause.Request("extra", PauseScope.Clock);
+        pause.Request("extra", PauseScope.Clock);
         Assert.AreEqual(1, pause.Count);
         pause.Release("nobody");
         Assert.IsTrue(pause.ClockHeld);
-        pause.Release(PauseState.Citation);
+        pause.Release("extra");
         Assert.IsFalse(pause.ClockHeld);
-        Assert.IsFalse(pause.Holds(PauseState.Citation));
+        Assert.IsFalse(pause.Holds("extra"));
     }
 
     [Test]

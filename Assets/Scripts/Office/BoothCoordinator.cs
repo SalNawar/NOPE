@@ -239,7 +239,6 @@ public sealed class BoothCoordinator : MonoBehaviour
         screenOn: screen == null || screen.IsOn,
         phase: _phase,
         wheelOpen: wheel != null && wheel.IsOpen,
-        citationPending: false, // no slip holds the office now (D15); the rule stays pure and tested
         deskView: deskView != null && deskView.IsOn);
 
     /// <summary>Applies the rules. The wheel, the stamp bar, inspect mode and the reading view first: closing, stowing, leaving or returning changes the context the rest reads (their events re-apply too, harmlessly).</summary>

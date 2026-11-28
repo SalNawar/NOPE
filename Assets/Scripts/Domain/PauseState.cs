@@ -27,7 +27,7 @@ public enum PauseScope
 /// One source's release never restarts a clock another source holds, in any
 /// order. Pure; the game uses <see cref="Shared"/> (ShiftClockDriver reads
 /// the clock; PauseMenu holds Settings and the focus and pauses the audio;
-/// GameManager holds a citation slip; BELL-SIGN's closed booth is a Clock
+/// BELL-SIGN's closed booth is a Clock
 /// source of its own).
 /// </summary>
 public sealed class PauseState
@@ -37,9 +37,6 @@ public sealed class PauseState
 
     /// <summary>The game's window lost the focus (only when the game does not run in the background): Full.</summary>
     public const string Focus = "focus";
-
-    /// <summary>A citation slip holds the day until it is acknowledged: Clock.</summary>
-    public const string Citation = "citation";
 
     /// <summary>The game's one pause (cleared when play starts).</summary>
     public static PauseState Shared { get; } = new PauseState();
