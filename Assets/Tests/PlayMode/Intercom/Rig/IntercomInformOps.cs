@@ -43,6 +43,7 @@ public static class IntercomInformOps
         QaRunner.RegisterOp("informPick", Pick);
         QaRunner.RegisterOp("informLog", Log);
         QaRunner.RegisterOp("informBack", Back);
+        QaRunner.RegisterOp("informScan", ScanOp);
         QaRunner.RegisterOp("informPair", PairOp);
         QaRunner.RegisterOp("informPickPair", PickPairOp);
     }
@@ -206,6 +207,32 @@ public static class IntercomInformOps
 
     private static List<DeskDocument> Papers() =>
         UnityEngine.Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude).Where(p => p.isActiveAndEnabled && p.Sheet != null).OrderBy(p => p.Index).ToList();
+
+    /// <summary>informScan (probe): one report line per case of today's queue that holds a contradicting pair of papers (the cross proof), with each paper's hand-over.</summary>
+    private static IEnumerator ScanOp(QaRunner r, QaStep s)
+    {
+        yield return null;
+        var orchestrator = QaGame.Find<DayOrchestrator>();
+        if (!(QaGame.Field(orchestrator, "_cases") is IReadOnlyList<CaseInstance> cases))
+        {
+            Rep(r, "== scan: no DayOrchestrator cases");
+            yield break;
+        }
+        int n = 0;
+        foreach (CaseInstance c in cases)
+        {
+            var docs = c.documents.Select(d => (IReadOnlyList<DocumentField>)d.fields).ToList();
+            foreach (PaperContradiction p in PaperChecks.Contradictions(docs))
+            {
+                DocumentField fa = docs[p.DocumentA][p.FieldA], fb = docs[p.DocumentB][p.FieldB];
+                if (!(fa.isAnachronism || fb.isAnachronism))
+                    continue;
+                n++;
+                Rep(r, $"== scan {Name(s)} case {c.caseIndex} {c.visitorDisplayName} ({c.kind}): liar {c.IsLiar}, lie {c.lie}: paper {p.DocumentA} ({c.documents[p.DocumentA].DisplayName}, {c.documents[p.DocumentA].handOver}) {p.Category}='{fa.value}' tell {fa.isAnachronism} vs paper {p.DocumentB} ({c.documents[p.DocumentB].DisplayName}, {c.documents[p.DocumentB].handOver}) '{fb.value}' tell {fb.isAnachronism}");
+            }
+        }
+        Rep(r, $"== scan {Name(s)}: {cases.Count} cases, {n} with a cross pair");
+    }
 
     private static IEnumerator PairOp(QaRunner r, QaStep s)
     {
