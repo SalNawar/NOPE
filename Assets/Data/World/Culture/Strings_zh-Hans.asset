@@ -3238,6 +3238,10 @@ MonoBehaviour:
     text: "\u8EBA\u5230\u5E8A\u4E0A\u7761\u89C9\u3002\u660E\u5929\u7684\u7B80\u62A5\u4F1A\u53CD\u6620\u4ECA\u665A\u7684\u9009\u62E9\u3002"
     gloss: 0
     tier: 0
+  - key: home.sleep.radio
+    text: "\u6536\u97f3\u673a\u91cc: \u201c{0}\u201d"
+    gloss: 0
+    tier: 0
   - key: adopt.title
     text: "\u9886\u517B\u4F19\u4F34"
     gloss: 0

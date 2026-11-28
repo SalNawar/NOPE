@@ -3270,6 +3270,10 @@ MonoBehaviour:
     text: "Leg dich aufs Bett, um zu schlafen. Das Briefing von morgen spiegelt die Entscheidungen von heute Nacht wider."
     gloss: 0
     tier: 0
+  - key: home.sleep.radio
+    text: "Im Radio: \u201e{0}\u201c"
+    gloss: 0
+    tier: 0
   - key: adopt.title
     text: "Einen Gef\xE4hrten aufnehmen"
     gloss: 0
