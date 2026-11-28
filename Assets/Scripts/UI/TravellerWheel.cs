@@ -401,11 +401,11 @@ public sealed class TravellerWheel : MonoBehaviour, IPointerClickHandler
         if (!_reacting)
             return;
         _reacting = false;
-        Silence();
+        Silence(true);
     }
 
     /// <summary>Silences the traveller: the bubble hides, the lines not yet said are dropped (the PC transcript keeps them), a premade shows at once the last expression among them; the lines said this case and a bubble pick are forgotten.</summary>
-    private void Silence()
+    private void Silence(bool fade = false)
     {
         if (_speech != null)
         {
@@ -416,7 +416,12 @@ public sealed class TravellerWheel : MonoBehaviour, IPointerClickHandler
         }
 
         if (bubble != null)
-            bubble.Hide();
+        {
+            if (fade)
+                bubble.Fade(); // the reaction's bubble leaves with the traveller: no pop
+            else
+                bubble.Hide();
+        }
         _flip.Release();
         _bubbleUp = false;
         _said.Clear();

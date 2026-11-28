@@ -93,6 +93,7 @@ public sealed class TravellerView : MonoBehaviour
 
     /// <summary>The place an approved traveller walks to (Leave), or null.</summary>
     private Vector3? _ring;
+    private System.Action _departing;
 
     private static SpriteRenderer MakeShadow(Transform parent)
     {
@@ -104,7 +105,7 @@ public sealed class TravellerView : MonoBehaviour
                 for (int x = 0; x < n; x++)
                 {
                     float r = Mathf.Sqrt(Mathf.Pow((x + 0.5f) / n * 2f - 1f, 2) + Mathf.Pow((y + 0.5f) / n * 2f - 1f, 2));
-                    float a = Mathf.Clamp01(1f - r);
+                    float a = Mathf.Clamp01((1f - r) / 0.5f); // dark across the middle, soft over the outer half: the sides beside the legs read as a shadow, not a mist
                     tex.SetPixel(x, y, new Color(1f, 1f, 1f, a * a * (3f - 2f * a)));
                 }
             tex.Apply();
@@ -283,10 +284,11 @@ public sealed class TravellerView : MonoBehaviour
     /// <paramref name="left"/> runs; at once for 0 or less (or while this view
     /// is inactive). Showing the next traveller ends the linger at once.
     /// </summary>
-    public void Leave(float seconds, System.Action left, Vector3? ring = null)
+    public void Leave(float seconds, System.Action left, Vector3? ring = null, System.Action departing = null)
     {
         EndLinger();
         _ring = ring;
+        _departing = departing;
         if (seconds <= 0f || !isActiveAndEnabled)
         {
             Depart();
@@ -366,6 +368,9 @@ public sealed class TravellerView : MonoBehaviour
     {
         Vector3? ring = _ring;
         _ring = null;
+        System.Action departing = _departing;
+        _departing = null;
+        departing?.Invoke(); // the speech bubble hides as the figure steps away, not after the walk over an empty counter
         if (figure != null && Shadow != null && Shadow.enabled && isActiveAndEnabled && CanGlitch(out float seconds) && figure.GetComponentInChildren<SpriteRenderer>(false) != null)
         {
             if (_ghost != null)

@@ -207,6 +207,24 @@ def flicker(lumas, states=None, static_mask=None, th=24.0, back=8.0, within=3, w
             'toggles': int(heat.sum())}
 
 
+# KNOWN RED classes of the flicker check, each a box of a 1920x1080 frame (scaled to the frame) inside one scenario's sequences.
+# tv_*: the traveller figure box, where the time glitch toggles pixels by design (TravellerGlitch.shader). A toggle outside
+# the box stays red.
+KNOWN_FLICKER_BOXES = {'tv_': [(780, 240, 1140, 780)]}
+
+
+def known_flicker_mask(seq_name, shape):
+    """HxW bool mask (True = known red, ignored) for a sequence named like a known class, or None."""
+    for prefix, boxes in KNOWN_FLICKER_BOXES.items():
+        if seq_name.startswith(prefix):
+            h, w = shape
+            mask = np.zeros(shape, dtype=bool)
+            for x0, y0, x1, y1 in boxes:
+                mask[int(y0 * h / 1080):int(y1 * h / 1080), int(x0 * w / 1920):int(x1 * w / 1920)] = True
+            return mask
+    return None
+
+
 def _moved(states, i, within):
     lo, hi = max(0, i - 1), min(len(states) - 1, i + within)
     window = states[lo:hi + 1]

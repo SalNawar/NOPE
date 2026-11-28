@@ -129,6 +129,9 @@ def cmd_flicker(args, seq=None):
     mask = None
     if getattr(args, 'mask', None):
         mask = np.asarray(Image.open(args.mask).convert('L')) > 127
+    known = seqlib.known_flicker_mask(os.path.basename(os.path.abspath(seq)), lumas[0].shape)
+    if known is not None:
+        mask = known if mask is None else mask | known
     r = seqlib.flicker(lumas, states, mask, args.th, args.back, args.within, max_toggles=args.max_toggles, static_only=args.static)
     analysis = 'static_flicker' if args.static else 'flicker'
     lines = [f'frames {r["n"]}; toggles {r["toggles"]}; pixels over {args.max_toggles} toggles in 10 s: {r["bad_px"]}; worst pixel {r["worst"]}']
