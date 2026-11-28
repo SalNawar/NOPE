@@ -27,9 +27,6 @@ public static class ArtLayout
     /// <summary>The least share of the art's own size a value or a label shrinks to so that it fits its place (the renderers' fit; the check measures the longest value at it): TextFit.Least. A grown text may shrink to the same absolute size (FitFloorOf); below TextFit.Floor it counts as shrunk (the cap-height gate).</summary>
     public const float FitFloor = TextFit.Least;
 
-    /// <summary>The most a label or a value on the PC's copy of a paper grows past the art's own size, as far as it still fits its place (audit ui-text-20: the data text on the Lens screen reads 5 to 12 px high at 1280x1024); the desk paper keeps the art's size.</summary>
-    public const float PcGrowth = 1.6f;
-
     /// <summary>The least share of its size an item of <paramref name="role"/> on <paramref name="art"/> shrinks to: FitFloor of the art's own size, so less of a grown size (labelGrowth for a label, valueGrowth for the rest).</summary>
     public static float FitFloorOf(FormArt art, FormTextRole role) =>
         TextFit.LeastOf(FitFloor, art == null ? 1f : role == FormTextRole.Label ? art.labelGrowth : art.valueGrowth);
