@@ -1,0 +1,296 @@
+{
+  "name": "window_band_probe",
+  "owner": "WINDOW-BAND",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "window_band_probe (task window-band, diagnostic only; removed before landing): the hall window's flat dark band while the camera tilts. Records the office to desk tilt and back with one suspect hidden at a time, and picks the renderers under a band pixel mid-tilt."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "capw",
+      "n": 1920
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "cm_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStart",
+      "name": "a_in",
+      "w": 1920
+    },
+    {
+      "op": "deskViewClick",
+      "text": "mat",
+      "name": "a_mat"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "a_out",
+      "w": 1920
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "n": 3
+    },
+    {
+      "op": "pick",
+      "x": 960,
+      "y": 80,
+      "name": "a_out_0_80"
+    },
+    {
+      "op": "pick",
+      "x": 960,
+      "y": 80,
+      "name": "a_out_1_80"
+    },
+    {
+      "op": "pick",
+      "x": 960,
+      "y": 80,
+      "name": "a_out_2_80"
+    },
+    {
+      "op": "pick",
+      "x": 960,
+      "y": 80,
+      "name": "a_out_3_80"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "hide",
+      "target": "Counter floor",
+      "n": 1
+    },
+    {
+      "op": "recStart",
+      "name": "b_in",
+      "w": 1920
+    },
+    {
+      "op": "deskViewClick",
+      "text": "mat",
+      "name": "b_mat"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "b_out",
+      "w": 1920
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "hide",
+      "target": "Counter floor",
+      "n": 0
+    },
+    {
+      "op": "hide",
+      "target": "Hall backdrop (the lit hall, made at runtime)",
+      "n": 1
+    },
+    {
+      "op": "recStart",
+      "name": "c_in",
+      "w": 1920
+    },
+    {
+      "op": "deskViewClick",
+      "text": "mat",
+      "name": "c_mat"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "c_out",
+      "w": 1920
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "hide",
+      "target": "Hall backdrop (the lit hall, made at runtime)",
+      "n": 0
+    },
+    {
+      "op": "hide",
+      "target": "Hall Foreground Floor",
+      "n": 1
+    },
+    {
+      "op": "recStart",
+      "name": "d_in",
+      "w": 1920
+    },
+    {
+      "op": "deskViewClick",
+      "text": "mat",
+      "name": "d_mat"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "d_out",
+      "w": 1920
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "hide",
+      "target": "Hall Foreground Floor",
+      "n": 0
+    },
+    {
+      "op": "hide",
+      "target": "Desk well floor",
+      "n": 1
+    },
+    {
+      "op": "recStart",
+      "name": "e_in",
+      "w": 1920
+    },
+    {
+      "op": "deskViewClick",
+      "text": "mat",
+      "name": "e_mat"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "e_out",
+      "w": 1920
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "hide",
+      "target": "Desk well floor",
+      "n": 0
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
