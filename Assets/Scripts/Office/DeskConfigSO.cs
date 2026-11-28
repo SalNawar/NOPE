@@ -339,11 +339,11 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>The desk notes by each machine on its first day: UI string keys (world_source.json ui.strings).</summary>
     public string uvHintKey = "desk.uvHint", chipHintKey = "desk.chipHint";
 
-    /// <summary>Where the UV torch's first-day note floats: its place in the desk frame (metres right of the mat's centre, metres away from the chair) and its height over the desk. Clear of the keyboard, the PC's base and the open rulebook folder's rest (on the mat's near edge, below the folder).</summary>
-    public Vector2 uvNoteAt = new Vector2(-0.30f, -0.72f);
+    /// <summary>Where the UV torch's first-day note floats: its place in the desk frame (metres right of the mat's centre, metres away from the chair) and its height over the desk. Clear of the keyboard, the PC's base and the open rulebook folder's rest (on the mat's near edge, below the folder). Nearer the camera's line (x -0.14) so the card faces it with little slant: at x -0.30 its left foot ran off the 1920x1080 frame (sweep 2 rest uv-note-screen-edge).</summary>
+    public Vector2 uvNoteAt = new Vector2(-0.14f, -0.72f);
 
     /// <inheritdoc cref="uvNoteAt"/>
-    [Min(0f)] public float uvNoteLift = 0.12f;
+    [Min(0f)] public float uvNoteLift = 0.145f;
 
     [Header("The upgrades' desk objects (the desk machines spec §4)")]
     /// <summary>The upgrades' objects' size against their models' life size (a little smaller than the machines': they share the desk's edges with the art's props).</summary>

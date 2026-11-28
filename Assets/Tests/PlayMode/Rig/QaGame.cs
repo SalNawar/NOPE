@@ -114,6 +114,25 @@ public static class QaGame
     /// <summary>The drag targets "chip:passport" and "chip:card": the traveller's booklet or card that carries a chip (what the reader takes on its pad or in its slot), whatever traveller the seed and the content give.</summary>
     public const string ChipPassport = "chip:passport", ChipCard = "chip:card";
 
+    /// <summary>The drag target "chip:nochip": a paper on the desk that carries no chip (the reader refuses it: it shakes), for the refusal's frame sequence.</summary>
+    public const string NoChip = "chip:nochip";
+
+    /// <summary>Hides every machine's slide shadow (a call target of the refuse wedge's A/B: is the wedge the shadow lying over the paper?).</summary>
+    public static void HideSlideShadows()
+    {
+        foreach (SlideShadow shadow in Object.FindObjectsByType<SlideShadow>(FindObjectsInactive.Include))
+            shadow.gameObject.SetActive(false);
+    }
+
+    private static GameObject NoChipPaper()
+    {
+        DeskHardware hardware = Find<DeskHardware>();
+        foreach (DeskDocument paper in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+            if (hardware != null && !hardware.CarriesChip(paper.Index))
+                return paper.gameObject;
+        throw new InvalidOperationException("This traveller has no paper without a chip on the desk.");
+    }
+
     private static GameObject ChipPaper(bool card)
     {
         DeskHardware hardware = Find<DeskHardware>();
@@ -126,6 +145,8 @@ public static class QaGame
     /// <summary>A loaded GameObject by its hierarchy path ("Office/Desk"; at each step the first active child of that name, else the first: several papers share "PaperTemplate(Clone)") or, failing that, its name (active ones first, then the shallowest: a host over a part of its model named the same).</summary>
     public static GameObject GameObjectAt(string pathOrName)
     {
+        if (pathOrName == NoChip)
+            return NoChipPaper();
         if (pathOrName == ChipPassport || pathOrName == ChipCard)
             return ChipPaper(pathOrName == ChipCard);
         for (int i = 0; i < SceneManager.sceneCount; i++)

@@ -47,11 +47,18 @@ public sealed class BoothUnderlay : MonoBehaviour
     /// <summary>The hall floor's tone and the counter's shade at its foot (sRGB): the up-facing plate shows about 1.5 times brighter under the hour's light, so the far end lands on the painted floor's (85, 71, 53) just above the counter (the office still, day 1).</summary>
     private static readonly Color32 FloorFar = new Color32(56, 48, 38, 255), FloorNear = new Color32(45, 37, 29, 255);
 
-    /// <summary>The desk front's painted tone under its lip (sRGB; the 5:4 office still: it lands on the shell's front face above it, 73 40 20 at the seam, so no hard edge shows) and its shade at the floor.</summary>
-    private static readonly Color32 ApronTopColour = new Color32(76, 49, 25, 255), ApronBottomColour = new Color32(20, 12, 6, 255);
+    /// <summary>The skirt's tones (sRGB) from its foot (v 0) to its lip (v 1): the shade of the floor, then the render of the old apron's rows up through the face's tone at the lip (calibrated on the 5:4 office still: the face renders 88 47 27 at the lip, 72 39 19 at the old seam, 26 14 6 at the frame's foot).</summary>
+    private static readonly (float v, Color32 colour)[] SkirtStops =
+    {
+        (0f, new Color32(20, 12, 6, 255)), (0.3f, new Color32(27, 15, 7, 255)), (0.486f, new Color32(38, 23, 11, 255)),
+        (0.655f, new Color32(50, 31, 14, 255)), (0.857f, new Color32(74, 43, 21, 255)), (1f, new Color32(90, 52, 30, 255)),
+    };
 
     /// <summary>The gaps' shadow tone (sRGB): the desk's ink-line brown; the up-facing plate shows about 1.5 times brighter under the hour's light.</summary>
     private static readonly Color32 WellShadow = new Color32(24, 15, 9, 255);
+
+    /// <summary>How far the skirt hangs in front of the desk front face (m; a larger gap drew the shader's edge line along its top) where its top lies (world y, m: just under the desk's lip at about 1.145, so the lip's ink line stays above it) and how far its foot leans toward the eye per metre of drop (tan 25 degrees, measured: the face leans about 0.42; a lifted paper lies parallel to the image plane, 8 cm nearer, so it stays in front of the skirt). The lean does not remove the band of the face's four lighter patches at rows 836 to 852 of the 1280x1024 office view (mean abs diff 0.54 between 0.29 and 0.46); that band is still open.</summary>
+    private const float SkirtGap = 0.01f, SkirtTop = 1.14f, SkirtLean = 0.46f;
 
     private const string PaintedShader = "NOPE/Desk Painted";
 
@@ -83,12 +90,14 @@ public sealed class BoothUnderlay : MonoBehaviour
             };
             Surface(root.transform, "Counter floor", floor, Gradient(FloorNear, FloorFar), shader);
         }
+        // The face leans (its foot nearer the eye, as the booth's front does: parallel to the sight's image plane), so the skirt leans with it: a vertical one crossed the face a quarter of the way down (measured on the 5:4 still).
+        float topZ = ApronZ - SkirtGap, footZ = topZ - (SkirtTop - ApronBottom) * SkirtLean;
         var apron = new[]
         {
-            new Vector3(-ApronHalfWidth, ApronBottom, ApronZ), new Vector3(ApronHalfWidth, ApronBottom, ApronZ),
-            new Vector3(-ApronHalfWidth, ApronTop, ApronZ), new Vector3(ApronHalfWidth, ApronTop, ApronZ),
+            new Vector3(-ApronHalfWidth, ApronBottom, footZ), new Vector3(ApronHalfWidth, ApronBottom, footZ),
+            new Vector3(-ApronHalfWidth, SkirtTop, topZ), new Vector3(ApronHalfWidth, SkirtTop, topZ),
         };
-        Surface(root.transform, "Desk front apron", apron, Gradient(ApronBottomColour, ApronTopColour), shader);
+        Surface(root.transform, "Desk front skirt", apron, SkirtPaint(), shader);
         // The desk's well floor: DeskPaintedMap's numbers (measured on the bake's meshes).
         float y = DeskPaintedMap.WellFloorY;
         for (int i = 0; i < DeskPaintedMap.WellFloor.Length; i++)
@@ -127,6 +136,31 @@ public sealed class BoothUnderlay : MonoBehaviour
         renderer.receiveShadows = false;
         renderer.lightProbeUsage = LightProbeUsage.Off;
         renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+    }
+
+    /// <summary>The skirt's paint (sRGB, v 0 at its foot): the floor's shade up through the face's tone at the lip, with faint horizontal grain so it reads as wood and not as a flat fill.</summary>
+    private static Texture2D SkirtPaint()
+    {
+        const int W = 128, H = 64;
+        var texture = new Texture2D(W, H, TextureFormat.RGBA32, false, false) { name = "BoothUnderlay skirt paint", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+        var pixels = new Color32[W * H];
+        for (int y = 0; y < H; y++)
+        {
+            float v = y / (H - 1f);
+            int k = 1;
+            while (k < SkirtStops.Length - 1 && v > SkirtStops[k].v)
+                k++;
+            Color32 shade = Color32.Lerp(SkirtStops[k - 1].colour, SkirtStops[k].colour, Mathf.InverseLerp(SkirtStops[k - 1].v, SkirtStops[k].v, v));
+            for (int x = 0; x < W; x++)
+            {
+                float u = x / (W - 1f);
+                float grain = 1f + 0.07f * (0.5f * Mathf.Sin(v * 90f + 2f * Mathf.Sin(u * 7f)) + 0.5f * Mathf.Sin(v * 37f + u * 3f));
+                pixels[y * W + x] = new Color32((byte)Mathf.Min(255f, shade.r * grain), (byte)Mathf.Min(255f, shade.g * grain), (byte)Mathf.Min(255f, shade.b * grain), 255);
+            }
+        }
+        texture.SetPixels32(pixels);
+        texture.Apply(false, true);
+        return texture;
     }
 
     /// <summary>A 1x32 paint from <paramref name="from"/> (v 0) to <paramref name="to"/> (v 1), sRGB, clamped.</summary>

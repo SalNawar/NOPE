@@ -1,0 +1,181 @@
+{
+  "name": "chip_reader_refuse_noslide",
+  "owner": "VIEW-5X4",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "A/B of chip_reader_refuse: the slide shadows of the machines are hidden before the three refusals at 5:4 (is the wedge the slide shadow lying over the paper?)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 18
+    },
+    {
+      "op": "waitOffice",
+      "n": 18
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "before_refuse"
+    },
+    {
+      "op": "recStart",
+      "name": "refuse_shake"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "still",
+      "name": "refuse_a"
+    },
+    {
+      "op": "wait",
+      "f": 0.1
+    },
+    {
+      "op": "still",
+      "name": "refuse_b"
+    },
+    {
+      "op": "wait",
+      "f": 0.15
+    },
+    {
+      "op": "still",
+      "name": "refuse_c"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "refuse_rest"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "call",
+      "target": "QaGame.HideSlideShadows"
+    },
+    {
+      "op": "recStart",
+      "name": "b54_1"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_b54_1",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "recStart",
+      "name": "b54_2"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_b54_2",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "recStart",
+      "name": "b54_3"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_b54_3",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    }
+  ]
+}
