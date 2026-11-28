@@ -108,42 +108,70 @@
       "f": 1.0
     },
     {
-      "op": "still",
-      "name": "try2_before"
-    },
-    {
       "op": "recStart",
-      "name": "refuse_shake_54"
+      "name": "a54_1"
     },
     {
       "op": "drag",
-      "name": "permit_to_reader_2",
+      "name": "permit_to_reader_a54_1",
       "path": "Plain",
       "target": "chip:nochip",
       "target2": "Office/DeskHardware/ChipReader"
     },
     {
-      "op": "still",
-      "name": "try2_a"
-    },
-    {
       "op": "wait",
-      "f": 0.1
-    },
-    {
-      "op": "still",
-      "name": "try2_b"
-    },
-    {
-      "op": "wait",
-      "f": 1.2
+      "f": 1.0
     },
     {
       "op": "recStop"
     },
     {
-      "op": "still",
-      "name": "try2_rest"
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "recStart",
+      "name": "a54_2"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_a54_2",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "recStart",
+      "name": "a54_3"
+    },
+    {
+      "op": "drag",
+      "name": "permit_to_reader_a54_3",
+      "path": "Plain",
+      "target": "chip:nochip",
+      "target2": "Office/DeskHardware/ChipReader"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
     }
   ]
 }

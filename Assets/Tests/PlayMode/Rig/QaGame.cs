@@ -117,6 +117,13 @@ public static class QaGame
     /// <summary>The drag target "chip:nochip": a paper on the desk that carries no chip (the reader refuses it: it shakes), for the refusal's frame sequence.</summary>
     public const string NoChip = "chip:nochip";
 
+    /// <summary>Hides every machine's slide shadow (a call target of the refuse wedge's A/B: is the wedge the shadow lying over the paper?).</summary>
+    public static void HideSlideShadows()
+    {
+        foreach (SlideShadow shadow in Object.FindObjectsByType<SlideShadow>(FindObjectsInactive.Include))
+            shadow.gameObject.SetActive(false);
+    }
+
     private static GameObject NoChipPaper()
     {
         DeskHardware hardware = Find<DeskHardware>();
