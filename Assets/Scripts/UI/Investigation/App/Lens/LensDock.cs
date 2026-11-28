@@ -108,7 +108,7 @@ public sealed class LensDock : MonoBehaviour
     }
 
     /// <summary>A disabled item: its fade (the ink stays 3 to 1 on the plate) and its width (desktop units).</summary>
-    private const float DisabledAlpha = 0.75f, DisabledWidth = 140f;
+    private const float DisabledAlpha = 0.8f, DisabledWidth = 170f;
 
     private void Make(int index, ShelfItem item)
     {

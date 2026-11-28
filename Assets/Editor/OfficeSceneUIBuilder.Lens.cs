@@ -40,7 +40,7 @@ public static partial class OfficeSceneUIBuilder
     private const float LensPlateBottom = LensDockBottom + LensDockHeight + LensPlateGap;
 
     /// <summary>The answer plate's headline column: its width (the line gets the rest of the row).</summary>
-    private const float LensHeadlineWidth = 190f;
+    private const float LensHeadlineWidth = 280f;
 
     /// <summary>The findings list under the chip: its size.</summary>
     private static readonly Vector2 LensFindingsSize = new Vector2(420f, 480f);
