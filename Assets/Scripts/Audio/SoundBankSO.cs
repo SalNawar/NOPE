@@ -62,11 +62,8 @@ public sealed class SoundBankSO : ScriptableObject
     /// <summary>The seconds a cue is not played again after a start (a cue's own minGap wins), so a fast repeat never piles copies up.</summary>
     [Min(0f)] public float minGap = 0.08f;
 
-    /// <summary>The most one-shots that sound at once on a bus; the oldest fades out over fadeSeconds when a new one would be the next.</summary>
-    [Range(1, 12)] public int voiceCap = 6;
-
-    /// <summary>The fade of a voice that makes room (seconds), so it never cuts hard.</summary>
-    [Min(0.005f)] public float fadeSeconds = 0.03f;
+    /// <summary>The most one-shots that sound at once (a clip counts until 90 % of its length); a new cue is dropped while that many sound, never cutting one.</summary>
+    [Range(1, 12)] public int voiceCap = 4;
 
     /// <summary>The hall's ambience under the PA chime (a share of its level), how long it stays down after the chime's clip, and how fast it moves (seconds to get most of the way).</summary>
     [Range(0f, 1f)] public float duckLevel = 0.35f;

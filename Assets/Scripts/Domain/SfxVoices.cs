@@ -2,26 +2,29 @@ using System.Collections.Generic;
 
 /// <summary>
 /// The play rules of the one-shot sounds, with no engine in them (SoundPlayer
-/// applies them): a cue is not played again within its minimum gap; a new cue
-/// takes a free voice and never a voice that still sounds; when the cap of
-/// sounding voices is reached the oldest one fades out (never a hard cut) and
-/// its voice is free again when the fade ends.
+/// applies them): a cue is not played again within its minimum gap; a new
+/// cue takes a free voice and never a voice that still sounds; with the cap
+/// of sounding voices reached, the new cue is dropped, so no sound is ever
+/// cut and no more than the cap sound at once. A clip counts as sounding
+/// until <see cref="SoundingShare"/> of its length: the rest is its fade
+/// tail, which a new cue may overlap (it plays on a voice of its own).
 /// </summary>
 public sealed class SfxVoices
 {
-    private readonly float[] _start;
+    /// <summary>The share of a clip that counts as sounding (the same 90 % that the cue log calls cut).</summary>
+    public const float SoundingShare = 0.9f;
+
     private readonly float[] _end;
-    private readonly bool[] _fading;
+    private readonly float[] _soundingEnd;
     private readonly Dictionary<string, float> _last = new Dictionary<string, float>();
 
-    /// <summary>A book of <paramref name="voices"/> voices (the cap plus room for the voices that are fading).</summary>
+    /// <summary>A book of <paramref name="voices"/> voices (the cap plus room for the tails).</summary>
     public SfxVoices(int voices)
     {
-        _start = new float[voices];
         _end = new float[voices];
-        _fading = new bool[voices];
+        _soundingEnd = new float[voices];
         for (int i = 0; i < voices; i++)
-            _end[i] = float.NegativeInfinity;
+            _end[i] = _soundingEnd[i] = float.NegativeInfinity;
     }
 
     /// <summary>True when <paramref name="cue"/> may start at <paramref name="now"/>: it did not start within <paramref name="gap"/> seconds. A true answer records the start.</summary>
@@ -34,34 +37,23 @@ public sealed class SfxVoices
     }
 
     /// <summary>
-    /// Gives a voice to a sound of <paramref name="seconds"/> starting at <paramref name="now"/> (-1: all voices are busy, the sound is dropped). With <paramref name="cap"/> voices already sounding,
-    /// the oldest one starts to fade (<paramref name="stolen"/> is its index, else -1) and ends <paramref name="fadeSeconds"/> later.
+    /// Gives a voice to a sound of <paramref name="seconds"/> starting at <paramref name="now"/>: a voice that is not playing; -1 when
+    /// <paramref name="cap"/> voices already sound or every voice plays (the sound is dropped, nothing is cut).
     /// </summary>
-    public int Take(float now, int cap, float seconds, float fadeSeconds, out int stolen)
+    public int Take(float now, int cap, float seconds)
     {
-        stolen = -1;
-        int sounding = 0, oldest = -1;
-        for (int i = 0; i < _start.Length; i++)
-        {
-            if (_end[i] <= now || _fading[i])
-                continue;
-            sounding++;
-            if (oldest < 0 || _start[i] < _start[oldest])
-                oldest = i;
-        }
-        if (sounding >= cap && oldest >= 0)
-        {
-            stolen = oldest;
-            _fading[oldest] = true;
-            _end[oldest] = now + fadeSeconds;
-        }
-        for (int i = 0; i < _start.Length; i++)
+        int sounding = 0;
+        for (int i = 0; i < _end.Length; i++)
+            if (_soundingEnd[i] > now)
+                sounding++;
+        if (sounding >= cap)
+            return -1;
+        for (int i = 0; i < _end.Length; i++)
         {
             if (_end[i] > now)
                 continue;
-            _start[i] = now;
             _end[i] = now + seconds;
-            _fading[i] = false;
+            _soundingEnd[i] = now + seconds * SoundingShare;
             return i;
         }
         return -1;

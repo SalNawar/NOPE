@@ -288,13 +288,22 @@ public sealed class QaRunner : MonoBehaviour
             {
                 TitleUIController title = QaGame.Find<TitleUIController>() ?? throw new InvalidOperationException("No title is loaded.");
                 var adoptButton = (Button)QaGame.Field(title, "adoptButton");
-                // Rig fault of 2026-11-28 (a flake in about half the runs): a press that lands before the title wired New Run does nothing and the adopt panel never opens; press again.
+                // Rig fault of 2026-11-28 (a flake in most runs of a session): a click that did not open the adopt panel is made again, and the last time the button's own click runs, so the run goes on; each miss is a note.
+                var newRunButton = (Button)QaGame.Field(title, "newRunButton");
                 for (int attempt = 0; attempt < 3 && !adoptButton.isActiveAndEnabled; attempt++)
                 {
-                    yield return Press((Button)QaGame.Field(title, "newRunButton"), s, note);
+                    if (attempt < 2)
+                        yield return Press(newRunButton, s, note);
+                    else
+                    {
+                        note("newRun: two clicks did not open the adopt panel: the New Run button's click is invoked directly");
+                        newRunButton.onClick.Invoke();
+                    }
                     float until = Time.unscaledTime + 3f;
                     while (!adoptButton.isActiveAndEnabled && Time.unscaledTime < until)
                         yield return null;
+                    if (!adoptButton.isActiveAndEnabled)
+                        UnityEngine.Debug.LogWarning($"[QA] newRun: attempt {attempt + 1} left the adopt panel closed (title panel {QaGame.Field(title, "titlePanel")}, adopt panel {QaGame.Field(title, "adoptPanel")})");
                 }
                 yield return QaGame.Frames(5);
                 ((TMP_InputField)QaGame.Field(title, "adoptNameInput")).text = string.IsNullOrEmpty(s.text) ? "Biscuit" : s.text;
