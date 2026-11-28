@@ -16,7 +16,7 @@ using UnityEngine.EventSystems;
 /// its prop's click box plays no click). Designers wire the response in the
 /// inspector.
 /// </summary>
-public sealed class Clickable : MonoBehaviour, IPointerClickHandler
+public sealed class Clickable : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
 {
     /// <summary>Raised on a click while interactable.</summary>
     public UnityEvent onClick = new UnityEvent();
@@ -36,17 +36,20 @@ public sealed class Clickable : MonoBehaviour, IPointerClickHandler
     /// <summary>Sets what the hover outline draws (the office binder: an art prop's renderers).</summary>
     public void SetOutline(Renderer[] renderers) => outline = renderers ?? System.Array.Empty<Renderer>();
 
-    /// <summary>Raised instead of <see cref="onClick"/> on a click while not interactable (a desk machine in the office view: DeskTools takes the player to the desk view); null for every other box.</summary>
+    /// <summary>Raised on a left press while not interactable, before any drag (a desk machine in the office view: DeskTools takes the player to the desk view); null for every other box.</summary>
     public System.Action DeadClick { get; set; }
 
     /// <summary>Handles a pointer click from the EventSystem: a left-click only, never the end of a drag.</summary>
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button != PointerEventData.InputButton.Left || eventData.dragging)
-            return;
-        if (interactable)
+        if (interactable && eventData.button == PointerEventData.InputButton.Left && !eventData.dragging)
             onClick.Invoke();
-        else
+    }
+
+    /// <summary>A left press on a box that is not interactable raises <see cref="DeadClick"/> at once (a press that turns into a drag asks too).</summary>
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (!interactable && eventData.button == PointerEventData.InputButton.Left)
             DeadClick?.Invoke();
     }
 }

@@ -60,6 +60,7 @@ public static partial class DocLookOps
         detail.Add($"{go.name} centre ({at.x:0},{at.y:0}), the press hits {(hit != null ? QaGame.Where(hit) : "nothing")}");
         if (!onMachine)
             wrong.Add("the press does not land on the machine");
+        bool live = go.GetComponentsInChildren<Clickable>(false).Any(c => c.enabled && c.Interactable); // before the press: the view change turns the boxes live
         UvTorch torch = go.GetComponent<UvTorch>();
         int acted = 0;
         void Watch()
@@ -71,7 +72,7 @@ public static partial class DocLookOps
             else if (go.GetComponent<DeskScanner>() != null && (bool)QaGame.Field(go.GetComponent<DeskScanner>(), "_scanning"))
                 acted++;
         }
-        if (desk && (torch != null || go.GetComponent<DeskDraggable>() != null))
+        if (torch != null || go.GetComponent<DeskDraggable>() != null) // a player drags these; the press must act, or ask for the desk view, before the drag
         {
             QaPath path = QaPaths.Drag(QaPathKind.Plain, at, at + new Vector2(0f, -140f), new Vector2(Screen.width, Screen.height));
             yield return runner.Input.Play(path, _ => Watch());
@@ -85,7 +86,6 @@ public static partial class DocLookOps
                 Watch();
             }
         }
-        bool live = go.GetComponentsInChildren<Clickable>(false).Any(c => c.enabled && c.Interactable);
         if (!desk)
         {
             yield return QaGame.Until(() => view.IsOn, 2f, "the press takes the view down");
