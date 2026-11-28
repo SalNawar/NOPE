@@ -677,9 +677,15 @@ public sealed class DeskStampTray : MonoBehaviour
     /// <summary>A click on a dater that does not act (the office view): the same ask as a click on the mat, here the rack framing where the daters stand whole (DeskTools.Press; nothing while no paper is on the desk).</summary>
     private void PressDead()
     {
-        if (_live && deskView != null)
-            deskView.ShowRack();
+        if (!_live || deskView == null)
+            return;
+        _deadHold = true; // the press that asked for the view carries no dater until it is let go
+        deskView.ShowRack();
+        Show();
     }
+
+    /// <summary>True from a press on a dater that did not act until the button is let go (PressDead): the daters take no drag meanwhile.</summary>
+    private bool _deadHold;
 
     /// <summary>Drops a carried dater back into the rack without a press (a right-click or Esc mid-drag: ControlRules.BackOut's CancelDrag); false when none is carried.</summary>
     public bool CancelCarry()
@@ -1242,6 +1248,11 @@ public sealed class DeskStampTray : MonoBehaviour
     private void Update()
     {
         float dt = UiMotion.Delta(Time.unscaledDeltaTime);
+        if (_deadHold && !(Mouse.current != null && Mouse.current.leftButton.isPressed))
+        {
+            _deadHold = false;
+            Show();
+        }
         MoveCradles(dt);
         if (DeskDocument.ReadLifted != _hintLifted)
         {
@@ -1517,7 +1528,7 @@ public sealed class DeskStampTray : MonoBehaviour
     }
 
     /// <summary>True while <paramref name="handle"/> takes input: the daters are live, its cradle is locked upright (the built rack's daters stand all the time) and it is not mid-stroke (a re-grab can never cut a stroke: BUG-40a).</summary>
-    private bool Usable(Handle handle) => _acts && (drawer == null || _drawer.Locked(handle.Lane)) && handle.Stroke == Stroke.None;
+    private bool Usable(Handle handle) => _acts && !_deadHold && (drawer == null || _drawer.Locked(handle.Lane)) && handle.Stroke == Stroke.None;
 
     /// <summary>The daters' input (Usable) and the hint: a note while it lasts; else, a dater carried, to let it go on the passport, or (stamped) to hand the papers back on the counter.</summary>
     private void Show()
