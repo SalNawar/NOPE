@@ -86,6 +86,14 @@
    "f": 1
   },
   {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
    "op": "personDecide"
   },
   {
