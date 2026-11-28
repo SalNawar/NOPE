@@ -57,8 +57,8 @@ public sealed class BoothUnderlay : MonoBehaviour
     /// <summary>The gaps' shadow tone (sRGB): the desk's ink-line brown; the up-facing plate shows about 1.5 times brighter under the hour's light.</summary>
     private static readonly Color32 WellShadow = new Color32(24, 15, 9, 255);
 
-    /// <summary>How far the skirt hangs in front of the desk front face (m; a larger gap drew the shader's edge line along its top) where its top lies (world y, m: just under the desk's lip at about 1.145, so the lip's ink line stays above it) and how far its foot leans toward the eye per metre of drop (tan 16 degrees: a lifted paper lies parallel to it, 8 cm nearer, so it is never behind the skirt).</summary>
-    private const float SkirtGap = 0.01f, SkirtTop = 1.14f, SkirtLean = 0.29f;
+    /// <summary>How far the skirt hangs in front of the desk front face (m; a larger gap drew the shader's edge line along its top) where its top lies (world y, m: just under the desk's lip at about 1.145, so the lip's ink line stays above it) and how far its foot leans toward the eye per metre of drop (tan 25 degrees, measured: the face leans about 0.42 and a band of its patches showed at 0.29; a lifted paper lies parallel to the image plane, 8 cm nearer, so it stays in front of the skirt).</summary>
+    private const float SkirtGap = 0.01f, SkirtTop = 1.14f, SkirtLean = 0.46f;
 
     private const string PaintedShader = "NOPE/Desk Painted";
 
