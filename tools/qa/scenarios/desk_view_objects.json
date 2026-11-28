@@ -81,7 +81,8 @@
   },
   {
    "op": "deskViewObjects",
-   "name": "1920_rack"
+   "name": "1920_rack",
+   "text": "rack"
   },
   {
    "op": "call",
@@ -125,7 +126,8 @@
   },
   {
    "op": "deskViewObjects",
-   "name": "1280_rack"
+   "name": "1280_rack",
+   "text": "rack"
   },
   {
    "op": "call",
