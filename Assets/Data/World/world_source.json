@@ -31716,6 +31716,18 @@
         "tier": "Flavour"
       },
       {
+        "key": "home.sleep.title",
+        "text": "Day {0}: {1}",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "home.sleep.body",
+        "text": "Lie down on the bed to sleep. Tomorrow's briefing will reflect tonight's choices.",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
         "key": "adopt.title",
         "text": "Adopt a companion",
         "gloss": "None",
@@ -36272,6 +36284,14 @@
             "text": "إلى النوم"
           },
           {
+            "key": "home.sleep.title",
+            "text": "اليوم {0}: {1}"
+          },
+          {
+            "key": "home.sleep.body",
+            "text": "استلق على السرير لتنام. ستعكس إحاطة الغد خيارات الليلة."
+          },
+          {
             "key": "adopt.title",
             "text": "تبن رفيقا"
           },
@@ -37169,6 +37189,30 @@
           }
         ],
         "words": [
+          {
+            "native": "استلق",
+            "english": "lie down"
+          },
+          {
+            "native": "السرير",
+            "english": "the bed"
+          },
+          {
+            "native": "لتنام",
+            "english": "to sleep"
+          },
+          {
+            "native": "ستعكس",
+            "english": "will reflect"
+          },
+          {
+            "native": "إحاطة",
+            "english": "briefing"
+          },
+          {
+            "native": "خيارات",
+            "english": "choices"
+          },
           {
             "native": "الشيئان",
             "english": "things"
@@ -45220,6 +45264,14 @@
             "text": "Ώρα για ύπνο"
           },
           {
+            "key": "home.sleep.title",
+            "text": "Ημέρα {0}: {1}"
+          },
+          {
+            "key": "home.sleep.body",
+            "text": "Ξάπλωσε στο κρεβάτι για να κοιμηθείς. Η ενημέρωση του αύριο θα αντικατοπτρίζει τις επιλογές της απόψε."
+          },
+          {
             "key": "adopt.title",
             "text": "Υιοθέτησε έναν σύντροφο"
           },
@@ -46117,6 +46169,26 @@
           }
         ],
         "words": [
+          {
+            "native": "Ξάπλωσε",
+            "english": "lie down"
+          },
+          {
+            "native": "κρεβάτι",
+            "english": "bed"
+          },
+          {
+            "native": "κοιμηθείς",
+            "english": "sleep"
+          },
+          {
+            "native": "αντικατοπτρίζει",
+            "english": "will reflect"
+          },
+          {
+            "native": "επιλογές",
+            "english": "choices"
+          },
           {
             "native": "σχετίζονται",
             "english": "are related"
@@ -53564,6 +53636,14 @@
             "text": "Vai a dormire"
           },
           {
+            "key": "home.sleep.title",
+            "text": "Giorno {0}: {1}"
+          },
+          {
+            "key": "home.sleep.body",
+            "text": "Sdraiati sul letto per dormire. Il briefing di domani rifletterà le scelte di stanotte."
+          },
+          {
             "key": "adopt.title",
             "text": "Adotta un compagno"
           },
@@ -54461,6 +54541,22 @@
           }
         ],
         "words": [
+          {
+            "native": "Sdraiati",
+            "english": "lie down"
+          },
+          {
+            "native": "rifletterà",
+            "english": "will reflect"
+          },
+          {
+            "native": "scelte",
+            "english": "choices"
+          },
+          {
+            "native": "stanotte",
+            "english": "tonight"
+          },
           {
             "native": "Queste",
             "english": "these"
@@ -62024,6 +62120,14 @@
             "text": "Schlafen gehen"
           },
           {
+            "key": "home.sleep.title",
+            "text": "Tag {0}: {1}"
+          },
+          {
+            "key": "home.sleep.body",
+            "text": "Leg dich aufs Bett, um zu schlafen. Das Briefing von morgen spiegelt die Entscheidungen von heute Nacht wider."
+          },
+          {
             "key": "adopt.title",
             "text": "Einen Gefährten aufnehmen"
           },
@@ -62921,6 +63025,34 @@
           }
         ],
         "words": [
+          {
+            "native": "dich",
+            "english": "yourself"
+          },
+          {
+            "native": "aufs",
+            "english": "onto the"
+          },
+          {
+            "native": "Bett",
+            "english": "bed"
+          },
+          {
+            "native": "Briefing",
+            "english": "briefing"
+          },
+          {
+            "native": "spiegelt",
+            "english": "reflects"
+          },
+          {
+            "native": "Nacht",
+            "english": "night"
+          },
+          {
+            "native": "wider",
+            "english": "back"
+          },
           {
             "native": "miteinander",
             "english": "with each other"
@@ -70684,6 +70816,14 @@
             "text": "去睡觉"
           },
           {
+            "key": "home.sleep.title",
+            "text": "第{0}天: {1}"
+          },
+          {
+            "key": "home.sleep.body",
+            "text": "躺到床上睡觉。明天的简报会反映今晚的选择。"
+          },
+          {
             "key": "adopt.title",
             "text": "领养伙伴"
           },
@@ -71581,6 +71721,22 @@
           }
         ],
         "words": [
+          {
+            "native": "躺到床上",
+            "english": "lie on the bed"
+          },
+          {
+            "native": "睡觉",
+            "english": "sleep"
+          },
+          {
+            "native": "明天",
+            "english": "tomorrow"
+          },
+          {
+            "native": "反映",
+            "english": "reflect"
+          },
           {
             "native": "这两样东西",
             "english": "these two things"
@@ -78700,6 +78856,14 @@
             "text": "就寝する"
           },
           {
+            "key": "home.sleep.title",
+            "text": "{0}日目: {1}"
+          },
+          {
+            "key": "home.sleep.body",
+            "text": "ベッドに横になって眠ろう。明日のブリーフィングは今夜の選択を反映する。"
+          },
+          {
             "key": "adopt.title",
             "text": "相棒を迎える"
           },
@@ -79597,6 +79761,18 @@
           }
         ],
         "words": [
+          {
+            "native": "ベッド",
+            "english": "bed"
+          },
+          {
+            "native": "横になって",
+            "english": "lie down"
+          },
+          {
+            "native": "眠ろう",
+            "english": "sleep"
+          },
           {
             "native": "この二つ",
             "english": "these two"

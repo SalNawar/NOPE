@@ -3268,6 +3268,14 @@ MonoBehaviour:
     text: Vai a dormire
     gloss: 0
     tier: 0
+  - key: home.sleep.title
+    text: "Giorno {0}: {1}"
+    gloss: 0
+    tier: 0
+  - key: home.sleep.body
+    text: "Sdraiati sul letto per dormire. Il briefing di domani rifletter\u00E0 le scelte di stanotte."
+    gloss: 0
+    tier: 0
   - key: adopt.title
     text: Adotta un compagno
     gloss: 0
@@ -4185,6 +4193,14 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: "Sdraiati"
+    english: lie down
+  - native: "rifletter\u00E0"
+    english: will reflect
+  - native: "scelte"
+    english: choices
+  - native: "stanotte"
+    english: tonight
   - native: Queste
     english: these
   - native: collegate

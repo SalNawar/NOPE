@@ -3548,6 +3548,14 @@ MonoBehaviour:
     text: Turn In
     gloss: 0
     tier: 1
+  - key: home.sleep.title
+    text: "Day {0}: {1}"
+    gloss: 0
+    tier: 1
+  - key: home.sleep.body
+    text: "Lie down on the bed to sleep. Tomorrow's briefing will reflect tonight's choices."
+    gloss: 0
+    tier: 1
   - key: adopt.title
     text: Adopt a companion
     gloss: 0

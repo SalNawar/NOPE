@@ -1025,10 +1025,10 @@ public sealed class HomeUIController : MonoBehaviour
             _slotsButton.gameObject.SetActive(HasSlotPanel && onSlots != null);
 
         if (sleepTitleText != null)
-            sleepTitleText.text = $"Day {world.day}: {UiText.Get("home.turnin")}";
+            sleepTitleText.text = UiText.Format("home.sleep.title", world.day, UiText.Get("home.turnin"));
 
         if (sleepBodyText != null)
-            sleepBodyText.text = "Lie down on the bed to sleep. Tomorrow's briefing will reflect tonight's choices."
+            sleepBodyText.text = UiText.Get("home.sleep.body")
                                  + (string.IsNullOrEmpty(radioLine) ? string.Empty : $"\n\nOn the radio: \"{radioLine}\"");
 
         sleepPanel.SetActive(true);

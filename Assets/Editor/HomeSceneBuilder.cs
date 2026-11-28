@@ -104,7 +104,7 @@ public static class HomeSceneBuilder
         Image detailIcon = FindOrCreateImage(detailCard, "DetailIcon", Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
         TMP_Text houseDetail = ReparentedText(shop, detailCard, "DetailText");
         Button houseBuy = ReparentedButton(shop, detailCard, "BuyButton", "Buy");
-        Button shopContinue = ReparentedButton(shop, detailCard, "ContinueButton", "Continue to Slots");
+        Button shopContinue = ReparentedButton(shop, detailCard, "ContinueButton", "Continue");
         LayOutHouse(shop, kit, shopTitle, shopBody, houseTree, detailCard, detailIcon, houseDetail, houseBuy, shopContinue);
 
         // --- The Night Slots machine (SlotMachineView) ---
