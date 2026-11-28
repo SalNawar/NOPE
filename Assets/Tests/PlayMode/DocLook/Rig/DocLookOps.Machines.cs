@@ -60,7 +60,9 @@ public static partial class DocLookOps
         detail.Add($"{go.name} centre ({at.x:0},{at.y:0}), the press hits {(hit != null ? QaGame.Where(hit) : "nothing")}");
         if (!onMachine)
             wrong.Add("the press does not land on the machine");
-        bool live = go.GetComponentsInChildren<Clickable>(false).Any(c => c.enabled && c.Interactable); // before the press: the view change turns the boxes live
+        // before the press: the view change turns the boxes live. The machines' own boxes (DeskTools) and the daters' (DeskStampTray._acts) are the ones the rule governs.
+        List<string> liveBoxes = go.GetComponentsInChildren<Clickable>(false).Where(c => c.enabled && c.Interactable).Select(c => c.name).ToList();
+        bool live = go.GetComponent<DeskDraggable>() != null ? tray != null && (bool)QaGame.Field(tray, "_acts") : DeskTools.Live;
         UvTorch torch = go.GetComponent<UvTorch>();
         int acted = 0;
         void Watch()
@@ -91,11 +93,11 @@ public static partial class DocLookOps
             yield return QaGame.Until(() => view.IsOn, 2f, "the press takes the view down");
             yield return QaGame.UntilCameraStill(10f);
         }
-        detail.Add($"acted {acted} frames; a live click box {live}; the view {(view.IsOn ? "is" : "is not")} the desk view, rack framing {view.RackFraming}");
+        detail.Add($"acted {acted} frames; machines live before the press {live} (interactable boxes then: {string.Join(",", liveBoxes)}); the view {(view.IsOn ? "is" : "is not")} the desk view, rack framing {view.RackFraming}");
         if (!desk)
         {
             if (acted > 0 || live)
-                wrong.Add($"the machine acted in the office view ({acted} frames, live click box {live})");
+                wrong.Add($"the machine acted in the office view ({acted} frames, live before the press {live})");
             if (!view.IsOn || !view.RackFraming)
                 wrong.Add("the press did not take the view to the desk view's rack framing");
             runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
@@ -107,7 +109,7 @@ public static partial class DocLookOps
             if (!view.IsOn)
                 wrong.Add("the press left the desk view");
             if (needsAct ? acted == 0 : !live)
-                wrong.Add(needsAct ? "the machine did not act in the desk view" : "the machine has no live click box in the desk view");
+                wrong.Add(needsAct ? "the machine did not act in the desk view" : "the machines were not live in the desk view");
         }
         yield return Pause(0.5f);
         runner.Assert(id, "MACHINES-DESK-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
