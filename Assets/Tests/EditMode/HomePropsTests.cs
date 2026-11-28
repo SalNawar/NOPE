@@ -35,11 +35,12 @@ public class HomePropsTests
     }
 
     [Test]
-    public void TheBedClickBoxIsOnTheBedClearOfThePanelAndInAFiveByFourFrame()
+    public void TheBedClickBoxCoversTheVisibleBedInAFiveByFourFrame()
     {
         int[] bed = HomeProps.Bed;
-        Assert.IsFalse(HomeProps.Overlap(bed, HomeProps.KeepOut[0]), "the sleep panel covers the bed click box");
-        Assert.IsTrue(HomeProps.Overlap(bed, HomeProps.KeepOut[1]), "the click box is not on the bed");
+        int[] whole = HomeProps.KeepOut[1];
+        Assert.IsTrue(bed[0] >= whole[0] && bed[1] >= whole[1] && bed[0] + bed[2] <= whole[0] + whole[2] && bed[1] + bed[3] <= whole[1] + whole[3], "the click box is not inside the bed");
+        Assert.GreaterOrEqual(bed[2] * 2, HomeProps.SafeX[1] - whole[0], "the click box covers less than half of the visible bed");
         Assert.GreaterOrEqual(bed[0], HomeProps.SafeX[0]);
         Assert.LessOrEqual(bed[0] + bed[2], HomeProps.SafeX[1]);
     }

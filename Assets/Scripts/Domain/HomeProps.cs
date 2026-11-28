@@ -30,8 +30,8 @@ public static class HomeProps
         new[] { 1830, 1330, 330, 75 },
     };
 
-    /// <summary>The bed's click box (x, y, w, h in plate px): the part of the bed on the evening plate that the sleep panel does not cover at 16:9 and a 5:4 frame still shows. A click here ends the night.</summary>
-    public static readonly int[] Bed = { 1880, 740, 300, 270 };
+    /// <summary>The bed's click box (x, y, w, h in plate px): the whole bed on the evening plate that a 5:4 frame still shows (the sleep prompt lies left of it since 2026-11-28). A click here ends the night.</summary>
+    public static readonly int[] Bed = { 1340, 740, 840, 270 };
 
     /// <summary>The plate part a 5:4 frame still shows (plate px): x from 380 to 2180.</summary>
     public static readonly int[] SafeX = { 380, 2180 };
