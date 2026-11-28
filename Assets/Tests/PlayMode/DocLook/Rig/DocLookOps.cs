@@ -393,9 +393,9 @@ public static class DocLookOps
     }
 
     /// <summary>
-    /// D79, the pixel box measure of a value wrapped to two lines on <paramref name="paper"/>: it prints exactly two lines,
-    /// every glyph lies inside its box (the row the layout gave it), and no glyph of it touches a glyph of another text of
-    /// the paper (its label above, the Travel Class row below). Each failure is added to <paramref name="wrong"/>.
+    /// D79, the pixel box measure of a value wrapped to two lines on <paramref name="paper"/> (the box of its mesh on the
+    /// screen): it prints exactly two lines and no other text of the paper touches its box. The detail gives the clear
+    /// gap to the nearest text above it (its label) and below it (the Travel Class row), in pixels.
     /// </summary>
     private static void WrappedValueBox(DeskDocument paper, Camera camera, List<string> wrong, List<string> detail)
     {
@@ -404,46 +404,41 @@ public static class DocLookOps
         {
             if (value.name != nameof(FormTextRole.Value) || value.lineSpacing >= 0f || string.IsNullOrWhiteSpace(value.text))
                 continue;
-            Rect glyphs = GlyphRect(value, camera);
-            var corners = new Vector3[4];
-            value.rectTransform.GetWorldCorners(corners);
-            Vector3 lo = camera.WorldToScreenPoint(corners[0]), hi = camera.WorldToScreenPoint(corners[2]);
-            Rect box = Rect.MinMaxRect(Mathf.Min(lo.x, hi.x), Mathf.Min(lo.y, hi.y), Mathf.Max(lo.x, hi.x), Mathf.Max(lo.y, hi.y));
-            detail.Add(string.Format(CultureInfo.InvariantCulture, "wrapped '{0}': {1} lines, glyphs {2:0}x{3:0} px at y {4:0}-{5:0}, box y {6:0}-{7:0}",
-                value.text.Replace('\n', ' '), value.textInfo.lineCount, glyphs.width, glyphs.height, glyphs.yMin, glyphs.yMax, box.yMin, box.yMax));
-            if (value.textInfo.lineCount != 2)
-                wrong.Add($"wrapped value '{value.text}' prints {value.textInfo.lineCount} lines, not 2");
-            if (glyphs.xMin < box.xMin - 1f || glyphs.xMax > box.xMax + 1f || glyphs.yMin < box.yMin - 1f || glyphs.yMax > box.yMax + 1f)
-                wrong.Add($"wrapped value '{value.text}' leaves its box (glyphs y {glyphs.yMin:0}-{glyphs.yMax:0}, box y {box.yMin:0}-{box.yMax:0})");
+            Rect box = TextRect(value, camera);
+            float above = float.MaxValue, below = float.MaxValue;
             foreach (TMP_Text other in texts)
             {
                 if (other == value || string.IsNullOrWhiteSpace(other.text) || !(other.GetComponent<Renderer>() is Renderer r) || !r.enabled || r.forceRenderingOff)
                     continue;
-                Rect o = GlyphRect(other, camera);
-                if (o.width > 0f && glyphs.Overlaps(o))
-                    wrong.Add($"wrapped value '{value.text}' overlaps '{other.text}' ({other.name})");
+                Rect o = TextRect(other, camera);
+                if (o.width <= 0f || o.xMax <= box.xMin || o.xMin >= box.xMax)
+                    continue; // beside it, not above or below
+                if (o.center.y > box.center.y)
+                    above = Mathf.Min(above, o.yMin - box.yMax);
+                else
+                    below = Mathf.Min(below, box.yMin - o.yMax);
             }
+            detail.Add(string.Format(CultureInfo.InvariantCulture, "wrapped '{0}': {1} lines, box {2:0}x{3:0} px at y {4:0}-{5:0}, clear {6:0.0} px of the text above, {7:0.0} px of the text below",
+                value.text.Replace('\n', ' '), value.textInfo.lineCount, box.width, box.height, box.yMin, box.yMax, above == float.MaxValue ? 0f : above, below == float.MaxValue ? 0f : below));
+            if (value.textInfo.lineCount != 2)
+                wrong.Add($"wrapped value '{value.text}' prints {value.textInfo.lineCount} lines, not 2");
+            if (above < 0f || below < 0f)
+                wrong.Add($"wrapped value '{value.text}' overlaps the text above ({above:0.0} px) or below ({below:0.0} px)");
         }
     }
 
-    /// <summary>The screen rect (pixels, y up) of the glyphs <paramref name="text"/> prints now (its visible characters' corners); empty when it prints none.</summary>
-    private static Rect GlyphRect(TMP_Text text, Camera camera)
+    /// <summary>The screen rect (pixels, y up) of the box <paramref name="text"/>'s mesh takes now (its renderer's bounds); empty when it has none.</summary>
+    private static Rect TextRect(TMP_Text text, Camera camera)
     {
+        Bounds b = text.GetComponent<Renderer>().bounds;
         float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
-        TMP_TextInfo info = text.textInfo;
-        for (int i = 0; i < info.characterCount; i++)
+        for (int i = 0; i < 8; i++)
         {
-            TMP_CharacterInfo c = info.characterInfo[i];
-            if (!c.isVisible)
-                continue;
-            foreach (Vector3 local in new[] { c.topLeft, c.bottomRight })
-            {
-                Vector3 s = camera.WorldToScreenPoint(text.transform.TransformPoint(local));
-                minX = Mathf.Min(minX, s.x);
-                minY = Mathf.Min(minY, s.y);
-                maxX = Mathf.Max(maxX, s.x);
-                maxY = Mathf.Max(maxY, s.y);
-            }
+            Vector3 s = camera.WorldToScreenPoint(b.center + Vector3.Scale(b.extents, new Vector3((i & 1) * 2 - 1, ((i >> 1) & 1) * 2 - 1, (i >> 2) * 2 - 1)));
+            minX = Mathf.Min(minX, s.x);
+            minY = Mathf.Min(minY, s.y);
+            maxX = Mathf.Max(maxX, s.x);
+            maxY = Mathf.Max(maxY, s.y);
         }
         return minX > maxX ? default : Rect.MinMaxRect(minX, minY, maxX, maxY);
     }

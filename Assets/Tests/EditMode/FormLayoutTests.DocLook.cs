@@ -230,12 +230,12 @@ public partial class FormLayoutTests
     }
 
     [Test]
-    public void Wraps_AValueThatFitsOneLineAtTheFloorStaysOneLine_ATooLongOneWrapsToTwo()
+    public void Wrapped_AValueThatFitsOneLineStaysOneLine_ATooLongOneWrapsToTwoLargerLines()
     {
-        Assert.IsFalse(TextFit.Wraps(100f, 100f), "fits at full size");
-        Assert.IsFalse(TextFit.Wraps(115f, 100f), "fits at 0.85 of its size: shrunk a little, still one line");
-        Assert.IsTrue(TextFit.Wraps(116f, 100f), "would shrink under the floor on one line: two lines instead");
-        Assert.IsFalse(TextFit.Wraps(500f, 0f), "no box, no rule");
+        Assert.IsFalse(TextFit.Wrapped(1f, 0.7f), "fits one line at full size: unchanged");
+        Assert.IsFalse(TextFit.Wrapped(0.75f, 0.7f), "one line at 0.75 is larger than two lines at 0.7: unchanged");
+        Assert.IsFalse(TextFit.Wrapped(0.7f, 0.7f), "no gain, no move");
+        Assert.IsTrue(TextFit.Wrapped(0.45f, 0.7f), "too long for one line: two lines at 0.7 are larger");
     }
 
     [Test]

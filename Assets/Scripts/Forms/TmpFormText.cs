@@ -160,7 +160,7 @@ public sealed class TmpFormText : ITextMeasure
     /// <summary>The steps ArtFit tries between the floor and the full size.</summary>
     private const int FitSteps = 8;
 
-    /// <summary>The largest share of <paramref name="item"/>'s size, from 1 down to <paramref name="least"/> (ArtLayout.FitFloorOf; the least when none fits), at which its words in <paramref name="font"/> (null: the measure's own), wrapped at its place's width, are no taller than its place and none of them is wider than it (a word TextMeshPro would break mid-word fits nothing: Unbreak would cut it; ArtLayout.CutWords keeps the content's words clear of that at the least size), measured on <paramref name="measure"/> in the item's units (a font put back after; its style is the last tried). An item with a Wrap box (D79) that does not fit one line (TextFit.Wraps) is fitted in that box at WrapLineSpacing, and <paramref name="laid"/> is that item; else <paramref name="laid"/> is <paramref name="item"/>.</summary>
+    /// <summary>The largest share of <paramref name="item"/>'s size, from 1 down to <paramref name="least"/> (ArtLayout.FitFloorOf; the least when none fits), at which its words in <paramref name="font"/> (null: the measure's own), wrapped at its place's width, are no taller than its place and none of them is wider than it (a word TextMeshPro would break mid-word fits nothing: Unbreak would cut it; ArtLayout.CutWords keeps the content's words clear of that at the least size), measured on <paramref name="measure"/> in the item's units (a font put back after; its style is the last tried). An item with a Wrap box (D79) is also fitted in that box at WrapLineSpacing, and when that gives a larger share than its own place (TextFit.Wrapped: the value needs two lines) <paramref name="laid"/> is the item in that box; else <paramref name="laid"/> is <paramref name="item"/>.</summary>
     public static float ArtFit(TMP_Text measure, FormItem item, TMP_FontAsset font, float least, out FormItem laid)
     {
         laid = item;
@@ -178,21 +178,28 @@ public sealed class TmpFormText : ITextMeasure
         foreach (string word in TextFit.Words(item.Text))
             widest = Mathf.Max(widest, Width(measure, word));
         float spacing = measure.lineSpacing;
-        if (item.Wrap.Width > 0f && TextFit.Wraps(Width(measure, item.Text), item.Rect.Width))
+        float FitIn(FaceRect place)
         {
-            laid = item.Wrapped();
-            measure.lineSpacing = WrapLineSpacing;
-        }
-        float fit = least;
-        for (int i = 0; i <= FitSteps; i++)
-        {
-            float share = 1f - (1f - least) * i / FitSteps;
-            Style(measure, item.Role, item.Size * share);
-            Vector2 need = measure.GetPreferredValues(item.Text, laid.Rect.Width, float.PositiveInfinity);
-            if (need.y <= laid.Rect.Height * 1.02f && need.x <= laid.Rect.Width * 1.02f && widest * share <= laid.Rect.Width * TextFit.WidthSlack)
+            for (int i = 0; i <= FitSteps; i++)
             {
-                fit = share;
-                break;
+                float share = 1f - (1f - least) * i / FitSteps;
+                Style(measure, item.Role, item.Size * share);
+                Vector2 need = measure.GetPreferredValues(item.Text, place.Width, float.PositiveInfinity);
+                if (need.y <= place.Height * 1.02f && need.x <= place.Width * 1.02f && widest * share <= place.Width * TextFit.WidthSlack)
+                    return share;
+            }
+            return least;
+        }
+
+        float fit = FitIn(item.Rect);
+        if (item.Wrap.Width > 0f)
+        {
+            measure.lineSpacing = WrapLineSpacing;
+            float tall = FitIn(item.Wrap);
+            if (TextFit.Wrapped(fit, tall))
+            {
+                laid = item.Wrapped();
+                fit = tall;
             }
         }
         measure.lineSpacing = spacing;
