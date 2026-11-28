@@ -1,4 +1,6 @@
 using NUnit.Framework;
+using System.IO;
+using System.Text.RegularExpressions;
 
 /// <summary>The one-shot play rules (SfxVoices): the per-cue gap, a free voice for every new cue, and the cap that drops a new cue instead of cutting a playing one.</summary>
 public class SfxVoicesTests
@@ -98,6 +100,22 @@ public class SfxVoicesTests
         int voice = book.Take(0.2f, 4, 0.3f, SfxVoices.NeverDrop, out int fade);
         Assert.GreaterOrEqual(voice, 0, "never dropped");
         Assert.AreEqual(-1, fade, "no voice of a lower rank to fade");
+    }
+
+    [Test]
+    public void TheStampTraysClipsHaveABankRowOfRankOneAndPlayAboveAFullCap()
+    {
+        // the bank lives in Assembly-CSharp, which this assembly cannot see: read the row from the asset text
+        string yaml = File.ReadAllText("Assets/Data/Config/SoundBank_Default.asset");
+        Match row = Regex.Match(yaml, @"- id: stamp_thunk\s+bus: \d+\s+loop: \d+\s+priority: \d+\s+rank: (-?\d+)"); // DeskStampTray plays its press and release clips under this id (Sounds.PlayClip)
+        Assert.IsTrue(row.Success, "the tray's id has a bank row");
+        int rank = int.Parse(row.Groups[1].Value);
+        Assert.AreEqual(SfxVoices.NeverDrop, rank);
+        var book = new SfxVoices(7);
+        for (int i = 0; i < 4; i++)
+            Take(book, 0f, 4, 1f);
+        Assert.AreEqual(-1, Take(book, 0.2f, 4, 0.3f), "a normal cue is dropped at a full cap");
+        Assert.GreaterOrEqual(Take(book, 0.2f, 4, 0.3f, rank), 0, "the tray's cue still plays");
     }
 
     [Test]

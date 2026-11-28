@@ -9,6 +9,7 @@ usage:
   python seqtools.py latency <seq> [--roi x0,y0,x1,y1] [--track name] [--need-cue] [--max-frames 1]
   python seqtools.py sound <seq> [--need-cue] [--max-frames 1] [--cue-window 6]
   python seqtools.py frozen <seq> [--max-seconds 0.25]
+  python seqtools.py blackrun <seq> [--max-black 0.35]
   python seqtools.py cuts <seq> [--cut-th 15]
   python seqtools.py colour <seq> [--max-diff 3] [--colour-roi x0,y0,x1,y1]   (each frame taken with a still against it)
   python seqtools.py hitches <seq> [--budget-ms 33.4]   (a timing sequence: recorded after the op realtime n=1)
@@ -196,6 +197,16 @@ def cmd_frozen(args, seq=None):
     return ok
 
 
+def cmd_blackrun(args, seq=None):
+    seq = seq or args.seq
+    files, _, _ = load(seq)
+    r = seqlib.black_run([seqlib.load_luma(f) for f in files])
+    limit = getattr(args, 'max_black', 0.35)
+    ok = r['seconds'] <= limit
+    emit(args, seq, 'blackrun', ok, f'longest full-black run {r["seconds"]:.2f} s ({r["frames"]} frames from f{r["start"]}); max {limit} s', '')
+    return ok
+
+
 def cmd_cuts(args, seq=None):
     seq = seq or args.seq
     files, _, _ = load(seq)
@@ -283,6 +294,8 @@ def cmd_all(args):
     rain = os.path.basename(os.path.abspath(args.seq)).startswith('rain_')
     ok = rain or cmd_flicker(args)
     ok = cmd_flash(args) and ok
+    if not seqlib.is_timing(args.seq):
+        ok = cmd_blackrun(args) and ok
     if seqlib.motion_still(args.seq):
         print(f'SKIP cuts {args.seq}: recorded with motion off (Reduced Motion or intensity 0: the views cut by design)')
     else:
@@ -454,6 +467,7 @@ def parser():
     p = sub.add_parser('sound'); p.add_argument('seq'); p.add_argument('--need-cue', action='store_true')
     p.add_argument('--max-frames', type=int, default=1); sound_opts(p); result_opts(p); p.set_defaults(fn=cmd_sound)
     p = sub.add_parser('frozen'); p.add_argument('seq'); p.add_argument('--max-seconds', type=float, default=0.25); result_opts(p); p.set_defaults(fn=cmd_frozen)
+    p = sub.add_parser('blackrun'); p.add_argument('seq'); p.add_argument('--max-black', type=float, default=0.35); result_opts(p); p.set_defaults(fn=cmd_blackrun)
     p = sub.add_parser('cuts'); p.add_argument('seq'); cuts_opts(p); result_opts(p); p.set_defaults(fn=cmd_cuts)
     p = sub.add_parser('colour'); p.add_argument('seq'); colour_opts(p); result_opts(p); p.set_defaults(fn=cmd_colour)
     p = sub.add_parser('hitches'); p.add_argument('seq'); p.add_argument('--budget-ms', type=float, default=1000.0 / 30 + 0.1); result_opts(p); p.set_defaults(fn=cmd_hitches)

@@ -117,7 +117,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
             _physics.Shake(_config.refuseShakeDistance, _config.refuseShakeSeconds, _config.refuseShakeCycles);
     }
 
-    /// <summary>The paper lands where it was carried (a hand-over's slap at the counter, BUG-49b): its ends curl up and settle and it hops, as a full-speed drop does (PaperPhysics.Land); the slap's sound is FEEDBACK's (DeskEvents.DocumentLanded).</summary>
+    /// <summary>The paper lands where it was carried (a hand-over's slap at the counter, BUG-49b): it stays rigid (no curl) and hops a little, as a full-speed drop does (PaperPhysics.Land); the slap's sound is FEEDBACK's (DeskEvents.DocumentLanded).</summary>
     public void Land()
     {
         MotionKnobs knobs = UiMotion.Knobs;

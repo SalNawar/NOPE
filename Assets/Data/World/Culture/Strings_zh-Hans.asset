@@ -3230,6 +3230,14 @@ MonoBehaviour:
     text: "\u53BB\u7761\u89C9"
     gloss: 0
     tier: 0
+  - key: home.sleep.title
+    text: "\u7B2C{0}\u5929: {1}"
+    gloss: 0
+    tier: 0
+  - key: home.sleep.body
+    text: "\u8EBA\u5230\u5E8A\u4E0A\u7761\u89C9\u3002\u660E\u5929\u7684\u7B80\u62A5\u4F1A\u53CD\u6620\u4ECA\u665A\u7684\u9009\u62E9\u3002"
+    gloss: 0
+    tier: 0
   - key: adopt.title
     text: "\u9886\u517B\u4F19\u4F34"
     gloss: 0
@@ -4128,6 +4136,14 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: "\u8EBA\u5230\u5E8A\u4E0A"
+    english: lie on the bed
+  - native: "\u7761\u89C9"
+    english: sleep
+  - native: "\u660E\u5929"
+    english: tomorrow
+  - native: "\u53CD\u6620"
+    english: reflect
   - native: "\u8FD9\u4E24\u6837\u4E1C\u897F"
     english: these two things
   - native: "\u5173\u8054"

@@ -237,6 +237,14 @@ class FrozenCutsBlockTests(unittest.TestCase):
         still = flat(10, 3) + [np.full((H, W), 60.0, dtype=np.float32)] * 12 + flat(100, 3)
         self.assertEqual(12, seqlib.frozen(still)['frames'])
 
+    def test_black_run_measures_the_longest_full_black_run(self):
+        z = np.zeros((H, W), dtype=np.float32)
+        r = seqlib.black_run(flat(10, 3) + [z] * 9 + flat(100, 2) + [z] * 4)
+        self.assertEqual((9, 3), (r['frames'], r['start']))
+        self.assertAlmostEqual(0.3, r['seconds'], places=3)
+        self.assertGreater(seqlib.black_run([z] * 11)['seconds'], 0.35)
+        self.assertEqual(0, seqlib.black_run(flat(10, 4))['frames'])
+
     def test_cuts_finds_a_full_screen_jump(self):
         frames = flat(10, 5) + flat(200, 5)
         self.assertEqual([5], [i for i, _ in seqlib.cuts(frames)])

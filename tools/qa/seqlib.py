@@ -458,6 +458,20 @@ def frozen(lumas, still=0.5, fps=FPS, black=2.0):
     return {'frames': best + 1 if best else 0, 'seconds': (best + 1) / fps if best else 0.0, 'start': best_start}
 
 
+def black_run(lumas, black=2.0, fps=FPS):
+    """The longest run of fully black frames (mean luma under `black`), in frames and seconds, and where: the held black of a
+    scene load. A load that stays black longer than the kit allows (0.35 s) reads as a hang, not a fade."""
+    best, run, best_start = 0, 0, 0
+    for i, lum in enumerate(lumas):
+        if float(np.asarray(lum).mean()) < black:
+            run += 1
+            if run > best:
+                best, best_start = run, i - run + 1
+        else:
+            run = 0
+    return {'frames': best, 'seconds': best / fps, 'start': best_start}
+
+
 def cuts(lumas, th=15.0):
     """Single-frame jumps (BUG-32: nothing pops): the frames whose mean luma changes by more than th (0..255; the knob,
     seqtools --cut-th) from the frame before, in one frame, against steady neighbours. Frame i is a cut when

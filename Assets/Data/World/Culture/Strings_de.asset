@@ -3262,6 +3262,14 @@ MonoBehaviour:
     text: Schlafen gehen
     gloss: 0
     tier: 0
+  - key: home.sleep.title
+    text: "Tag {0}: {1}"
+    gloss: 0
+    tier: 0
+  - key: home.sleep.body
+    text: "Leg dich aufs Bett, um zu schlafen. Das Briefing von morgen spiegelt die Entscheidungen von heute Nacht wider."
+    gloss: 0
+    tier: 0
   - key: adopt.title
     text: "Einen Gef\xE4hrten aufnehmen"
     gloss: 0
@@ -4177,6 +4185,20 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: "dich"
+    english: yourself
+  - native: "aufs"
+    english: onto the
+  - native: "Bett"
+    english: bed
+  - native: "Briefing"
+    english: briefing
+  - native: "spiegelt"
+    english: reflects
+  - native: "Nacht"
+    english: night
+  - native: "wider"
+    english: back
   - native: miteinander
     english: with each other
   - native: tun
