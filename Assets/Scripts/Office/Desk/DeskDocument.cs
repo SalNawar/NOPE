@@ -464,6 +464,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _readNow = 0f;
         _pointerOn = false;
         _frame = FormFrame.Plain;
+        RepaintFace();
         if (config != null)
             Size = config.paperSize;
         if (config == null || doc == null || form == null || style == null || textTemplate == null)
@@ -583,6 +584,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         }
         if (photo != null && _config != null)
             photo.SetTint(reading ? _config.readingTint : _config.travellerTint);
+        RepaintFace();
     }
 
     /// <summary>Inspect mode on or off (DeskController): every box tints as comparable and the box under the pointer stronger; off, no box tints but the picks and the marks.</summary>

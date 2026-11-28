@@ -67,6 +67,13 @@ public sealed class PaperCover : MonoBehaviour
     private CommandBuffer _bake;
     private readonly List<Renderer> _coverParts = new List<Renderer>();
 
+    /// <summary>True when the cover's print changed since its bake (an Arrive), and how many frames ago it was baked (a refresh every 30: a new title's language).</summary>
+    private bool _dirty;
+    private int _age;
+
+    /// <summary>The paper's face texture the front half's inside shows (a new one, made as the paper binds, is taken at once).</summary>
+    private RenderTexture _faceShown;
+
     /// <summary>The cover's colour and its height (metres: the visa page's), from the last Arrive.</summary>
     private Color _colour;
     private Vector2 _coverSize;
@@ -172,6 +179,7 @@ public sealed class PaperCover : MonoBehaviour
         _flip.Shut();
         _shut = false;
         _out = false;
+        _dirty = true;
         Show(true);
     }
 
@@ -314,10 +322,16 @@ public sealed class PaperCover : MonoBehaviour
     {
         if (!_shown || _paper == null || hinge == null || front == null || emblem == null)
             return;
+        FaceBake.Parts(hinge, _coverParts, front.transform, null);
+        RenderTexture was = _coverTexture;
         _coverTexture = FaceBake.Texture(_coverTexture, _coverSize, 512, "PassportCover");
+        if (!_dirty && _coverTexture == was && _paper.FaceTexture == _faceShown && ++_age < 30)
+            return;
+        _faceShown = _paper.FaceTexture;
+        _dirty = false;
+        _age = 0;
         _bake ??= new CommandBuffer { name = "PassportCover" };
         _block ??= new MaterialPropertyBlock();
-        FaceBake.Parts(hinge, _coverParts, front.transform, null);
         Vector4 light = FaceBake.DeskLightNow;
         FaceBake.Record(_bake, _coverTexture, hinge, new Rect(-_coverSize.x / 2f, -_coverSize.y, _coverSize.x, _coverSize.y),
                         Texture2D.whiteTexture, _colour, FaceBake.Flat(emblem.sharedMaterial), _coverParts, _block);

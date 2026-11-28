@@ -47,6 +47,7 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
     {
         if (slot < 0 || slot >= _slots.Count || _slots[slot].Highlight == null)
             return;
+        RepaintFace();
 
         SlotView view = _slots[slot];
         Color colour = view.Picked ? view.PickColour
@@ -70,6 +71,7 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
             photo.Show(look, art);
             photo.SetTint(tint);
         }
+        RepaintFace();
     }
 
     /// <summary>The verdict's ink as the papers leave unstamped (redesign phase 27; the cheat menu's decision): <paramref name="impression"/> (a dater's print, DeskStampTray.Impression) at the next place of the form's stamp area.</summary>
@@ -110,6 +112,7 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
         _block.SetColor(BaseColorId, Color.white);
         mark.SetPropertyBlock(_block);
         mark.gameObject.SetActive(true);
+        RepaintFace();
         return new FaceRect(place.XMin * _scale, place.YMin * _scale, place.XMax * _scale, place.YMax * _scale);
     }
 

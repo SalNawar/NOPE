@@ -126,6 +126,8 @@ public sealed class MicroPaperLayer : MonoBehaviour
 
     private void Shown(bool read)
     {
+        if (_paper != null)
+            _paper.RepaintFace();
         if (_tick != null)
             _tick.SetActive(read);
         if (_box != null)
@@ -148,5 +150,6 @@ public sealed class MicroPaperLayer : MonoBehaviour
         _pop = UiMotion.Amount.Still ? 0f : Mathf.Max(0f, _pop - Time.unscaledDeltaTime * 3f);
         float side = Mathf.Max(0.004f, _paper.Size.y * 0.035f) * (1f + 0.6f * _pop);
         _tick.transform.localScale = new Vector3(side, side, 1f);
+        _paper.RepaintFace();
     }
 }

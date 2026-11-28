@@ -263,20 +263,12 @@
       "f": 0.5
     },
     {
-      "op": "recStart",
-      "name": "r_lift",
-      "w": 1920
-    },
-    {
       "op": "readLift",
       "name": "solid"
     },
     {
       "op": "still",
       "name": "r_lifted"
-    },
-    {
-      "op": "recStop"
     },
     {
       "op": "key",

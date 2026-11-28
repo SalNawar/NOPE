@@ -13,6 +13,14 @@ public sealed partial class DeskDocument
     /// <summary>The paper's face mesh as drawn (the guide's rim is drawn round it): a shut booklet's cover (one page high), else the face (D66: the rim of the open booklet framed empty mat over the shut passport).</summary>
     public Renderer PaperFace => cover != null && cover.ShutFace != null ? cover.ShutFace : paperQuad;
 
+    /// <summary>The world point on the left or the <paramref name="right"/> edge of what shows of the paper, at its middle row and on its top: a shut passport's cover over its data page, else the whole face.</summary>
+    public Vector3 FaceEdge(bool right)
+    {
+        bool shut = cover != null && cover.IsShut;
+        float y = shut ? (SpineY() - Size.y / 2f) / 2f : 0f;
+        return sheet.TransformPoint(new Vector3((right ? 0.5f : -0.5f) * Size.x, y, -Rise));
+    }
+
     /// <summary>The extra box (made on first use) on the sheet.</summary>
     private BoxCollider _pad;
 

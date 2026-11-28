@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -10,7 +11,11 @@ using UnityEngine.Rendering;
 /// baked each frame onto the solid's top face (FaceBake): the face art, the
 /// texts, the fills and lines, the seal and marks, the photo, the stamps, the
 /// box tints and the UV and microprint marks all land in the face texture and
-/// move with the solid as one. No printed part is drawn to the screen.
+/// move with the solid as one. No printed part is drawn to the screen. The
+/// bake runs when the print changes (RepaintFace: a print, a stamp, a tint,
+/// the photo, a text's new mesh, a UV or microprint mark) and every
+/// FaceRefreshFrames frames besides; moving the paper needs none (the print
+/// is baked in the sheet's own space).
 /// </summary>
 public sealed partial class DeskDocument
 {
@@ -19,6 +24,30 @@ public sealed partial class DeskDocument
     private CommandBuffer _bake;
     private readonly List<Renderer> _printParts = new List<Renderer>();
     private MaterialPropertyBlock _bakeBlock;
+
+    /// <summary>True when the print changed since its last bake, and how many frames ago it was baked.</summary>
+    private bool _faceDirty = true;
+    private int _faceAge;
+
+    /// <summary>The most frames between two bakes of an unchanged print (a change missed by RepaintFace shows within half a second).</summary>
+    private const int FaceRefreshFrames = 30;
+
+    /// <summary>The paper's print changed (a mark, a tint, a text): it is baked again at the end of this frame.</summary>
+    public void RepaintFace() => _faceDirty = true;
+
+    /// <summary>Every text that makes a new mesh (TextMeshPro's event) repaints the paper it prints on.</summary>
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void HearTexts()
+    {
+        TMPro_EventManager.TEXT_CHANGED_EVENT.Remove(TextChanged);
+        TMPro_EventManager.TEXT_CHANGED_EVENT.Add(TextChanged);
+    }
+
+    private static void TextChanged(Object text)
+    {
+        if (text is Component part && part != null && part.GetComponentInParent<DeskDocument>(true) is DeskDocument paper)
+            paper.RepaintFace();
+    }
 
     /// <summary>The face art's tint (the look's paper colour; white over art).</summary>
     private Color _faceTint = Color.white;
@@ -92,15 +121,20 @@ public sealed partial class DeskDocument
         return EmblemArt.Ink(colour, new Color(0.14f, 0.19f, 0.37f, 1f));
     }
 
-    /// <summary>Each frame, after every part has moved: the paper's print baked onto its solid's top face.</summary>
+    /// <summary>Each frame, after every part has moved: a new printed part kept off the screen, and the paper's print baked onto its solid's top face when it changed.</summary>
     private void LateUpdate()
     {
         if (_form == null || sheet == null || paperQuad == null || _config == null || seal == null)
             return;
+        FaceBake.Parts(sheet, _printParts, paperQuad.transform, cover != null ? cover.transform : null);
+        RenderTexture was = _faceTexture;
         _faceTexture = FaceBake.Texture(_faceTexture, Size, _config.faceTexels, "PaperFace");
+        if (!_faceDirty && _faceTexture == was && ++_faceAge < FaceRefreshFrames)
+            return;
+        _faceDirty = false;
+        _faceAge = 0;
         _bake ??= new CommandBuffer { name = "PaperFace" };
         _bakeBlock ??= new MaterialPropertyBlock();
-        FaceBake.Parts(sheet, _printParts, paperQuad.transform, cover != null ? cover.transform : null);
         Texture art = _faceArt != null ? _faceArt : paperQuad.sharedMaterial != null ? paperQuad.sharedMaterial.GetTexture(BaseMapId) : null;
         Vector4 light = FaceBake.DeskLightNow;
         FaceBake.Record(_bake, _faceTexture, sheet, new Rect(-Size.x / 2f, -Size.y / 2f, Size.x, Size.y),
