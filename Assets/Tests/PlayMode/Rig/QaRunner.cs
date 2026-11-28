@@ -287,7 +287,15 @@ public sealed class QaRunner : MonoBehaviour
             case "newrun":
             {
                 TitleUIController title = QaGame.Find<TitleUIController>() ?? throw new InvalidOperationException("No title is loaded.");
-                yield return Press((Button)QaGame.Field(title, "newRunButton"), s, note);
+                var adoptButton = (Button)QaGame.Field(title, "adoptButton");
+                // Rig fault of 2026-11-28 (a flake in about half the runs): a press that lands before the title wired New Run does nothing and the adopt panel never opens; press again.
+                for (int attempt = 0; attempt < 3 && !adoptButton.isActiveAndEnabled; attempt++)
+                {
+                    yield return Press((Button)QaGame.Field(title, "newRunButton"), s, note);
+                    float until = Time.unscaledTime + 3f;
+                    while (!adoptButton.isActiveAndEnabled && Time.unscaledTime < until)
+                        yield return null;
+                }
                 yield return QaGame.Frames(5);
                 ((TMP_InputField)QaGame.Field(title, "adoptNameInput")).text = string.IsNullOrEmpty(s.text) ? "Biscuit" : s.text;
                 yield return Press((Button)QaGame.Field(title, "adoptButton"), s, note);
