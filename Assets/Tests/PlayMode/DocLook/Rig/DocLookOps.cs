@@ -274,7 +274,7 @@ public static class DocLookOps
                 detail.Add(string.Format(CultureInfo.InvariantCulture, "{0} wrapped value {1:0.0} px", paper.name, wrapped));
                 if (!fills && wrapped + 1e-3f < wrapBar)
                     wrong.Add($"{paper.name} wrapped value {wrapped:0.0} px < {wrapBar}");
-                WrappedValueBox(paper, camera, wrong, detail);
+                WrappedValueLines(paper, wrong, detail);
             }
             if (top.xMin < 7f || top.xMax > Screen.width - 7f || top.yMax > Screen.height - 7f) // lift-whole-2: whole, with a margin of 8 px
                 wrong.Add($"{paper.name} leaves the screen (8 px margin)");
@@ -393,54 +393,20 @@ public static class DocLookOps
     }
 
     /// <summary>
-    /// D79, the pixel box measure of a value wrapped to two lines on <paramref name="paper"/> (the box of its mesh on the
-    /// screen): it prints exactly two lines and no other text of the paper touches its box. The detail gives the clear
-    /// gap to the nearest text above it (its label) and below it (the Travel Class row), in pixels.
+    /// D79 for a value wrapped to two lines on <paramref name="paper"/>: it prints exactly two lines (the textInfo's count).
+    /// The pixel box (clear of the label above and the row below) is measured on the readLift still, not here: the mesh
+    /// bounds of a text read mid-lift gave the paper's rest size, four times too small.
     /// </summary>
-    private static void WrappedValueBox(DeskDocument paper, Camera camera, List<string> wrong, List<string> detail)
+    private static void WrappedValueLines(DeskDocument paper, List<string> wrong, List<string> detail)
     {
-        TMP_Text[] texts = paper.Sheet.GetComponentsInChildren<TMP_Text>(false);
-        foreach (TMP_Text value in texts)
+        foreach (TMP_Text value in paper.Sheet.GetComponentsInChildren<TMP_Text>(false))
         {
             if (value.name != nameof(FormTextRole.Value) || value.lineSpacing >= 0f || string.IsNullOrWhiteSpace(value.text))
                 continue;
-            Rect box = TextRect(value, camera);
-            float above = float.MaxValue, below = float.MaxValue;
-            foreach (TMP_Text other in texts)
-            {
-                if (other == value || string.IsNullOrWhiteSpace(other.text) || !(other.GetComponent<Renderer>() is Renderer r) || !r.enabled || r.forceRenderingOff)
-                    continue;
-                Rect o = TextRect(other, camera);
-                if (o.width <= 0f || o.xMax <= box.xMin || o.xMin >= box.xMax)
-                    continue; // beside it, not above or below
-                if (o.center.y > box.center.y)
-                    above = Mathf.Min(above, o.yMin - box.yMax);
-                else
-                    below = Mathf.Min(below, box.yMin - o.yMax);
-            }
-            detail.Add(string.Format(CultureInfo.InvariantCulture, "wrapped '{0}': {1} lines, box {2:0}x{3:0} px at y {4:0}-{5:0}, clear {6:0.0} px of the text above, {7:0.0} px of the text below",
-                value.text.Replace('\n', ' '), value.textInfo.lineCount, box.width, box.height, box.yMin, box.yMax, above == float.MaxValue ? 0f : above, below == float.MaxValue ? 0f : below));
+            detail.Add($"wrapped '{value.text.Replace('\n', ' ')}': {value.textInfo.lineCount} lines");
             if (value.textInfo.lineCount != 2)
                 wrong.Add($"wrapped value '{value.text}' prints {value.textInfo.lineCount} lines, not 2");
-            if (above < 0f || below < 0f)
-                wrong.Add($"wrapped value '{value.text}' overlaps the text above ({above:0.0} px) or below ({below:0.0} px)");
         }
-    }
-
-    /// <summary>The screen rect (pixels, y up) of the box <paramref name="text"/>'s mesh takes now (its renderer's bounds); empty when it has none.</summary>
-    private static Rect TextRect(TMP_Text text, Camera camera)
-    {
-        Bounds b = text.GetComponent<Renderer>().bounds;
-        float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
-        for (int i = 0; i < 8; i++)
-        {
-            Vector3 s = camera.WorldToScreenPoint(b.center + Vector3.Scale(b.extents, new Vector3((i & 1) * 2 - 1, ((i >> 1) & 1) * 2 - 1, (i >> 2) * 2 - 1)));
-            minX = Mathf.Min(minX, s.x);
-            minY = Mathf.Min(minY, s.y);
-            maxX = Mathf.Max(maxX, s.x);
-            maxY = Mathf.Max(maxY, s.y);
-        }
-        return minX > maxX ? default : Rect.MinMaxRect(minX, minY, maxX, maxY);
     }
 
     private static IEnumerator CoverHitsOp(QaRunner runner, QaStep step)
