@@ -472,7 +472,7 @@ public sealed class QaRunner : MonoBehaviour
 
     /// <summary>
     /// Waits until the scene change's shutter takes no click (FLOW's
-    /// TransitShutter rolls up over a loaded scene for Transit.Seconds after
+    /// TransitFade rolls up over a loaded scene for Transit.Seconds after
     /// the scene is up: QaGame.ShutterBlocks): every op that waits for a
     /// scene (title, waitoffice, waitscene, waitactive) ends with this, so
     /// the first press on the new scene never lands on the veil's
@@ -481,7 +481,7 @@ public sealed class QaRunner : MonoBehaviour
     /// after 20 s stops the run with that message.
     /// </summary>
     private static IEnumerator ClicksFree() =>
-        QaGame.Until(() => !QaGame.ShutterBlocks(), 20f, "the scene change's shutter to be up and off (TransitShutter.BlocksClicks: its ClickBlocker still takes the pointer)");
+        QaGame.Until(() => !QaGame.ShutterBlocks(), 20f, "the scene change's shutter to be up and off (TransitFade.BlocksClicks: its ClickBlocker still takes the pointer)");
 
     /// <summary>Clicks <paramref name="go"/> with the virtual mouse at its screen point; when it is off screen or covered, sends the click event and counts the press as blocked as <see cref="Press"/> does.</summary>
     private IEnumerator ClickObject(GameObject go, QaStep step, Action<string> note)

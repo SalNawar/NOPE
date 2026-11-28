@@ -386,15 +386,15 @@ public static class QaGame
     }
 
     /// <summary>
-    /// True while a scene change's veil (TransitShutter, FLOW) still takes
+    /// True while a scene change's veil (TransitFade, FLOW) still takes
     /// the pointer: from its first frame down until it has rolled all the way
-    /// up over the new scene (TransitShutter.BlocksClicks). A press sent
+    /// up over the new scene (TransitFade.BlocksClicks). A press sent
     /// meanwhile lands on its ClickBlocker, so every op that waits for a
     /// scene also waits for this to clear (QaRunner.ClicksFree).
     /// </summary>
     public static bool ShutterBlocks()
     {
-        TransitShutter veil = Find<TransitShutter>();
+        TransitFade veil = Find<TransitFade>();
         return veil != null && veil.BlocksClicks;
     }
 

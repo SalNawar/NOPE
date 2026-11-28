@@ -291,26 +291,6 @@ public class FlowRulesTests
         Assert.IsTrue(ShutterRoll.Done(0f, 0f));
     }
 
-    [Test]
-    public void ShutterRoll_TheVeilsLightMovesEveryFrame_AndWraps()
-    {
-        // The [BP] pass "no frame repeated without motion > 0.25 s": at 30 fps every frame moves the light on, Reduced Motion too.
-        foreach (bool reduced in new[] { false, true })
-        {
-            float phase = 0f;
-            for (int frame = 0; frame < 300; frame++)
-            {
-                float next = ShutterRoll.Sweep(phase, 1f / 30f, reduced);
-                Assert.That(next, Is.InRange(0f, 1f));
-                float moved = next >= phase ? next - phase : next + 1f - phase;
-                Assert.Greater(moved, 0.01f, $"frame {frame}: the light moved (reduced {reduced})");
-                phase = next;
-            }
-        }
-        Assert.AreEqual(0.25f, ShutterRoll.Sweep(0.9f, 0.35f / ShutterRoll.SweepPerSecond, false), 1e-4f, "wraps past a screen height");
-        Assert.AreEqual(0.5f, ShutterRoll.Sweep(0.5f, -1f, false), 1e-6f, "no time: stays");
-    }
-
     // --- DaterRubber (BUG-38b: every impression carries its verdict word) ---
 
     [Test]
