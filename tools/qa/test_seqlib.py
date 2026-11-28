@@ -544,6 +544,15 @@ class RainMotionTests(unittest.TestCase):
         self.assertLess(r['dy'], 0)
         self.assertGreater(r['angle'], 90)
 
+    def test_layers_at_two_speeds_pass_and_a_still_streak_or_a_car_does_not_hide_them(self):
+        near, far = self.frames(9, -2), self.frames(3, -1)
+        still = np.zeros((128, 128), dtype=np.uint8)
+        still[40:60, 70] = 255     # a streak-shaped leftover that never moves
+        frames = [np.clip(a.astype(np.int32) + b.astype(np.int32) - 60 + still[..., None], 0, 255).astype(np.uint8) for a, b in zip(near, far)]
+        r = seqlib.rain_motion(frames, fps=30)
+        self.assertIn(round(r['dy'] / 30), (3, 9))
+        self.assertLess(r['angle'], 20)
+
     def test_across_the_slant_fails(self):
         self.assertGreater(seqlib.rain_motion(self.frames(0, 5), fps=30)['angle'], 20)
 

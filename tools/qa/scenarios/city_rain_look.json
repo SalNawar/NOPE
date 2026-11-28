@@ -1,0 +1,260 @@
+{
+  "name": "city_rain_look",
+  "owner": "CITY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "CITY-RAIN-LOOK: the city view and the hall windows in rain, day (12:00) and night (22:00), at 1920x1080. Dry stills for the tint shift, frame sequences for the streak speeds, a timing sequence for the frame time."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "capw",
+      "n": 1920
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "cityview_dry_day"
+    },
+    {
+      "op": "weather",
+      "f": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "rain_cityview_day"
+    },
+    {
+      "op": "record",
+      "name": "rain_cityview_day",
+      "f": 1.0
+    },
+    {
+      "op": "realtime",
+      "n": 1
+    },
+    {
+      "op": "record",
+      "name": "time_rain_day",
+      "f": 5
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "record",
+      "name": "time_dry_day",
+      "f": 5
+    },
+    {
+      "op": "realtime",
+      "n": 0
+    },
+    {
+      "op": "weather",
+      "f": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "rain_hall_day"
+    },
+    {
+      "op": "record",
+      "name": "rain_hall_day",
+      "f": 0.7
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "hall_dry_day"
+    },
+    {
+      "op": "hour",
+      "f": 22
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "cityview_dry_night"
+    },
+    {
+      "op": "weather",
+      "f": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "rain_cityview_night"
+    },
+    {
+      "op": "record",
+      "name": "rain_cityview_night",
+      "f": 1.0
+    },
+    {
+      "op": "realtime",
+      "n": 1
+    },
+    {
+      "op": "record",
+      "name": "time_rain_night",
+      "f": 5
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "record",
+      "name": "time_dry_night",
+      "f": 5
+    },
+    {
+      "op": "realtime",
+      "n": 0
+    },
+    {
+      "op": "weather",
+      "f": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "rain_hall_night"
+    },
+    {
+      "op": "record",
+      "name": "rain_hall_night",
+      "f": 0.7
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "hall_dry_night"
+    },
+    {
+      "op": "weather",
+      "f": -1
+    },
+    {
+      "op": "hour",
+      "f": -1
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}

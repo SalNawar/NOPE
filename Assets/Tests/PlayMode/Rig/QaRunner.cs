@@ -90,7 +90,7 @@ public sealed class QaRunner : MonoBehaviour
     {
         "title", "newrun", "waitoffice", "startshift", "sign", "waittraveller", "hour", "weather", "jumpday", "cheat", "call", "button", "click",
         "drag", "key", "move", "wait", "waitscene", "res", "recstart", "recstop", "record", "still", "track", "probe", "ledgerrecord", "ledgercompare", "gc", "selftest",
-        "cameracheck", "mark", "note", "quit", "waitactive", "realtime", "drop",
+        "cameracheck", "mark", "note", "quit", "waitactive", "realtime", "drop", "capw",
     };
 
     private static readonly Dictionary<string, Func<QaRunner, QaStep, IEnumerator>> TrackOps = new Dictionary<string, Func<QaRunner, QaStep, IEnumerator>>();
@@ -449,6 +449,10 @@ public sealed class QaRunner : MonoBehaviour
             case "realtime":
                 // n = 1: the next sequences are timing ones (real frame times, no capture, nothing allocated per frame), for the hitch and frame-time measurements.
                 Recorder.FixedStep = s.n == 0;
+                break;
+            case "capw":
+                // n = the capture width of the next sequences (px; 960 by default, 1920 for full-size frames).
+                Recorder.CaptureWidth = Mathf.Max(16, s.n);
                 break;
             case "mark":
                 QaSignals.Event("qa", s.name);

@@ -103,11 +103,51 @@ public sealed class CityR17ConfigSO : ScriptableObject
     public Vector4 frontWindowsPlate = new Vector4(1280f, 60f, 1000f, 480f);
 
     [Header("Rain")]
-    [Tooltip("A rainy day's cooler tint over the whole city (rgb the colour, alpha how much it covers; the view and the hall windows both show it). Alpha 0: no tint.")]
-    public Color rainTint = new Color(0.12f, 0.18f, 0.28f, 0.6f);
+    [Tooltip("A rainy day's light cooler tint over the whole city (rgb the colour, alpha how much it covers; the view and the hall windows both show it). Alpha 0: no tint.")]
+    public Color rainTint = new Color(0.40f, 0.50f, 0.64f, 0.05f);
 
-    [Tooltip("A rainy day's streaks: how fast they fall (plate px a second).")]
-    public float rainSpeed = 600f;
+    /// <summary>One depth layer of the rain (CITY-RAIN-LOOK): a streak tile drawn after a plane, so nearer planes hide it.</summary>
+    [System.Serializable]
+    public struct RainLayer
+    {
+        [Tooltip("The layer draws right after this plane (0 sky ... 10 deck): the planes after it stand in front of the rain.")]
+        public int afterPlane;
+
+        [Tooltip("How fast the streaks fall (plate px a second, at the tile's own scale 1).")]
+        public float speed;
+
+        [Tooltip("Size of the tile on screen: 2 gives streaks half as long and thin (far), 0.5 twice as long and thick (near).")]
+        public float scale;
+
+        [Tooltip("The streaks' colour.")]
+        public Color color;
+
+        [Tooltip("Opacity of the brightest streak (0 to 1).")]
+        public float alpha;
+
+        [Tooltip("Mist before this layer: the layer's colour over everything behind it, so far planes grow paler (0 to 1).")]
+        public float veil;
+
+        [Tooltip("Parallax: how far the layer shifts with the look, like a plane's parallax value.")]
+        public float parallax;
+
+        [Tooltip("Streaks in the 1024 px tile (the density).")]
+        public int streaks;
+
+        [Tooltip("Shortest and longest streak in tile px.")]
+        public Vector2 length;
+
+        [Tooltip("Streak width in tile px (1 or 2).")]
+        public int width;
+    }
+
+    [Tooltip("The rain's depth layers, far to near: fine slow streaks behind the far planes, longer faster ones in front, a sparse near one over all. All share one slant.")]
+    public RainLayer[] rainLayers =
+    {
+        new RainLayer { afterPlane = 3, speed = 380f, scale = 1.5f, color = new Color(0.70f, 0.78f, 0.88f), alpha = 0.55f, veil = 0.07f, parallax = 0.18f, streaks = 2600, length = new Vector2(14f, 28f), width = 1 },
+        new RainLayer { afterPlane = 7, speed = 700f, scale = 1f, color = new Color(0.80f, 0.87f, 0.95f), alpha = 0.65f, veil = 0.02f, parallax = 0.42f, streaks = 700, length = new Vector2(20f, 40f), width = 1 },
+        new RainLayer { afterPlane = 10, speed = 1150f, scale = 0.5f, color = new Color(0.90f, 0.95f, 1f), alpha = 0.8f, veil = 0f, parallax = 1f, streaks = 100, length = new Vector2(36f, 70f), width = 1 },
+    };
 
     [Header("Budget")]
     [Tooltip("The city's CPU budget a frame (ms): over it, the hall windows' redraw rate halves until it fits.")]

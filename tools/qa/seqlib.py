@@ -524,24 +524,45 @@ def hitches(frames_rows, budget_ms=1000.0 / 30 + 0.1):
 
 def rain_motion(rgb_frames, fps=FPS):
     """The rain's motion and slant from consecutive frames (CITY-WEATHER direction): the median of the frames is the static
-    city, so each frame less the median holds the streaks alone. The shift of the streaks between frames i and i+1 is the
-    peak of their circular cross-correlation (the tile wraps). Returns dx, dy in px per second (screen, top-left origin,
+    city, so each frame less the median holds the streaks alone. A streak is a connected run of pixels brighter than the
+    city (taller than wide); every streak of a frame pairs with every streak of the next that lies on its own axis (within 3 px) and
+    3 to 120 px up or down (a nearer pair is the static city's leftovers, a car moves across), and the shift of the streaks
+    is the peak of the histogram of the pairs' dy (wrong pairs spread flat; the layers of a deep rain fall at different speeds,
+    the strongest one wins) with the mean dx of the pairs at it. Returns dx, dy in px per second (screen, top-left origin,
     dy > 0 is down), the streak axis pointing down the screen, and the angle in degrees between the motion and that axis
     (0: the streaks move along their slant with the lower end leading; 90 and over: across it or the wrong way)."""
+    from scipy import ndimage
     gray = [np.asarray(f, dtype=np.float32)[..., :3].mean(axis=2) for f in rgb_frames]
     bg = np.median(np.stack(gray), axis=0)
     hp = [g - bg for g in gray]
-    shifts = []
-    for a, b in zip(hp, hp[1:]):
-        corr = np.fft.ifft2(np.conj(np.fft.fft2(a)) * np.fft.fft2(b)).real
-        dy, dx = np.unravel_index(np.argmax(corr), corr.shape)
-        shifts.append((dx - corr.shape[1] if dx > corr.shape[1] // 2 else dx, dy - corr.shape[0] if dy > corr.shape[0] // 2 else dy))
-    mdx, mdy = float(np.median([s[0] for s in shifts])) * fps, float(np.median([s[1] for s in shifts])) * fps
-    gy, gx = np.gradient(hp[len(hp) // 2])
-    g = 0.5 * np.arctan2(2 * float((gx * gy).sum()), float((gx * gx).sum() - (gy * gy).sum()))   # the dominant gradient's angle
-    ax, ay = -np.sin(g), np.cos(g)                                                                 # the streak axis, perpendicular to it
-    if ay < 0:
-        ax, ay = -ax, -ay                                                                          # pointing down the screen
+    comps, slopes = [], []
+    for a in hp:
+        lab, _ = ndimage.label(a > 10.0)
+        cs = []
+        for k, sl in enumerate(ndimage.find_objects(lab)):
+            h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            if h >= 4 and w <= h:
+                ys, xs = np.nonzero(lab[sl] == k + 1)
+                cs.append((sl[0].start + ys.mean(), sl[1].start + xs.mean()))
+                if h >= 10 and ys.var() > 0:
+                    slopes.append(float(((xs - xs.mean()) * (ys - ys.mean())).mean() / ys.var()))   # the streak's sideways run per px down
+        comps.append(np.array(cs).reshape(-1, 2))
+    slope = float(np.median(slopes)) if slopes else 0.0   # the streaks' common lean: sideways px per px down
+    dys, dxs = [], []
+    for a, b in zip(comps, comps[1:]):
+        for y, x in a:
+            dy, dx = b[:, 0] - y, b[:, 1] - x
+            ok = (np.abs(dy) <= 120) & (np.abs(dy) >= 3) & (np.abs(dx - slope * dy) <= 3)   # along the streak's own axis, either way
+            dys.extend(dy[ok])
+            dxs.extend(dx[ok])
+    if len(dys) < 20:
+        return {'dx': 0.0, 'dy': 0.0, 'axis_dx': 0.0, 'axis_dy': 1.0, 'angle': 90.0}
+    hist, _ = np.histogram(dys, bins=np.arange(-120.5, 121.5, 1.0))
+    peak = int(np.argmax(hist)) - 120
+    near = [i for i, d in enumerate(dys) if abs(d - peak) <= 1.5]
+    mdy = float(np.mean([dys[i] for i in near])) * fps
+    mdx = float(np.mean([dxs[i] for i in near])) * fps
+    ax, ay = slope / np.hypot(slope, 1.0), 1.0 / np.hypot(slope, 1.0)                                # the streak axis, pointing down the screen
     norm = float(np.hypot(mdx, mdy)) or 1.0
     angle = float(np.degrees(np.arccos(np.clip((mdx * ax + mdy * ay) / norm, -1.0, 1.0))))
     return {'dx': mdx, 'dy': mdy, 'axis_dx': float(ax), 'axis_dy': float(ay), 'angle': angle}

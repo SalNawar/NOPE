@@ -256,9 +256,14 @@ public sealed class CityR17Stage : IDisposable
                 case StepKind.SmokeMouth: DrawSmoke(cmd, true); break;
                 case StepKind.Laundry: DrawLaundry(cmd); break;
             }
+            // a rain layer stands in front of the planes up to its own and behind the later ones (drawn after the plane's last step)
+            if (state.Rain && (i + 1 == _steps.Count || _stepKinds[i + 1] == StepKind.Plane))
+                for (int l = 0; l < _config.rainLayers.Length; l++)
+                    if (_config.rainLayers[l].afterPlane == plane)
+                        DrawRainLayer(cmd, fr, l);
         }
         if (state.Rain)
-            DrawRain(cmd, fr);
+            DrawRainTint(cmd, fr);
         cmd.Blit(_target, _output);
         cmd.GenerateMips(_output);
         long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -393,41 +398,59 @@ public sealed class CityR17Stage : IDisposable
 
     private static readonly Vector4 White = new Vector4(1, 1, 1, 1), NoHaze = Vector4.zero;
 
-    /// <summary>
-    /// A rainy day's weather over the whole view (CITY-WEATHER), last in the frame so the city view and the hall windows
-    /// both show it: the config's cooler tint, then the 256 px streak tile falling at rainSpeed (held under Reduced Motion).
-    /// </summary>
-    private void DrawRain(CommandBuffer cmd, CityR17Framing fr)
+    /// <summary>The light cooler tint over the whole city, last in the frame so the view and the hall windows both show it.</summary>
+    private void DrawRainTint(CommandBuffer cmd, CityR17Framing fr)
     {
-        Matrix4x4 view = RectMatrix(_x0, _y0, fr.W, fr.H);
         Color tint = _config.rainTint;
-        Sprite(cmd, PassAlpha, Texture2D.whiteTexture, 4, 4, new CityR17Rect(1, 1, 2, 2), view, new Vector4(tint.r, tint.g, tint.b, tint.a), NoHaze);
-        if (_rain == null)
-            _rain = RainTile();
-        (float rx, float ry) = CityWeather.RainSource(_f.Seconds, _config.rainSpeed, RainTileSize, _f.Reduced);
-        Sprite(cmd, PassAlpha, _rain, RainTileSize, RainTileSize, new CityR17Rect(rx, ry, fr.W, fr.H), view, White, NoHaze);
+        Sprite(cmd, PassAlpha, Texture2D.whiteTexture, 4, 4, new CityR17Rect(1, 1, 2, 2), RectMatrix(_x0, _y0, fr.W, fr.H), new Vector4(tint.r, tint.g, tint.b, tint.a), NoHaze);
     }
 
-    private const int RainTileSize = 256;
-    private Texture2D _rain;
+    /// <summary>
+    /// One depth layer of the rain (CITY-RAIN-LOOK): its mist over what is behind it, then its streak tile falling at the layer's
+    /// speed (held under Reduced Motion). All layers use the one slant of <see cref="CityWeather.RainSlantRun"/>.
+    /// </summary>
+    private void DrawRainLayer(CommandBuffer cmd, CityR17Framing fr, int l)
+    {
+        CityR17ConfigSO.RainLayer layer = _config.rainLayers[l];
+        Matrix4x4 view = RectMatrix(_x0, _y0, fr.W, fr.H);
+        if (layer.veil > 0f)
+            Sprite(cmd, PassAlpha, Texture2D.whiteTexture, 4, 4, new CityR17Rect(1, 1, 2, 2), view, new Vector4(layer.color.r, layer.color.g, layer.color.b, layer.veil), NoHaze);
+        _rain ??= new Texture2D[_config.rainLayers.Length];
+        if (_rain[l] == null)
+            _rain[l] = RainTile(layer, 2353 + 97 * l);
+        (float rx, float ry) = CityWeather.RainSource(_f.Seconds, layer.speed * layer.scale, RainTileSize, _f.Reduced);
+        rx -= (float)(_f.ShiftX * layer.parallax * layer.scale);
+        Sprite(cmd, PassAlpha, _rain[l], RainTileSize, RainTileSize, new CityR17Rect(rx, ry, fr.W * layer.scale, fr.H * layer.scale), view,
+            new Vector4(layer.color.r, layer.color.g, layer.color.b, layer.alpha), NoHaze);
+    }
 
-    /// <summary>The streak tile: 36 slanted streaks, 2 px wide and 18 to 40 px long, wrapping on both edges (drawn once, from a fixed seed).</summary>
-    private static Texture2D RainTile()
+    private const int RainTileSize = 1024;
+    private Texture2D[] _rain;
+
+    /// <summary>
+    /// A layer's streak tile (white, its alpha the streak; wrapping on both edges, drawn once from a seed): slanted streaks of random length,
+    /// width-wide, each brightest at its middle and fading at both ends, each with its own brightness, so no two look alike.
+    /// </summary>
+    private static Texture2D RainTile(CityR17ConfigSO.RainLayer layer, int seed)
     {
         var px = new Color32[RainTileSize * RainTileSize];
         for (int i = 0; i < px.Length; i++)
-            px[i] = new Color32(200, 220, 255, 0);   // the colour under the clear pixels, so the filter never darkens a streak's edge
-        var rng = new System.Random(2353);
-        for (int i = 0; i < 36; i++)
+            px[i] = new Color32(255, 255, 255, 0);   // white under the clear pixels, so the filter never darkens a streak's edge
+        var rng = new System.Random(seed);
+        int lo = Mathf.Max(2, (int)layer.length.x), hi = Mathf.Max(lo, (int)layer.length.y);
+        for (int i = 0; i < layer.streaks; i++)
         {
-            int x = rng.Next(RainTileSize), y = rng.Next(RainTileSize), len = 18 + rng.Next(23);
-            byte a = (byte)(110 + rng.Next(70));
+            int x = rng.Next(RainTileSize), y = rng.Next(RainTileSize), len = lo + rng.Next(hi - lo + 1);
+            float bright = 0.35f + 0.65f * (float)rng.NextDouble();
             for (int k = 0; k < len; k++)
-                for (int w = 0; w < 2; w++)
+            {
+                byte v = (byte)(255f * bright * Mathf.Sin(Mathf.PI * (k + 0.5f) / len));
+                for (int w = 0; w < Mathf.Max(1, layer.width); w++)
                 {
                     int cx = (x + w + k / CityWeather.RainSlantRun) % RainTileSize, py = (y + k) % RainTileSize;
-                    px[py * RainTileSize + cx] = new Color32(200, 220, 255, a);
+                    px[py * RainTileSize + cx].a = (byte)Mathf.Max(px[py * RainTileSize + cx].a, v);
                 }
+            }
         }
         var tex = new Texture2D(RainTileSize, RainTileSize, TextureFormat.RGBA32, false, true)
         {
@@ -851,7 +874,9 @@ public sealed class CityR17Stage : IDisposable
             }
         _target = _output = null;
         if (_rain != null)
-            CityR17.Release(_rain);
+            foreach (Texture2D t in _rain)
+                if (t != null)
+                    CityR17.Release(t);
         CityR17.Release(_sprite);
         CityR17.Release(_lamp);
         CityR17.Release(_quad);
