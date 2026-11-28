@@ -252,6 +252,9 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
     /// <summary>The cover's words in English as built (ShowCover prints them in the reading language).</summary>
     private string[] _coverEnglish = Array.Empty<string>();
 
+    /// <summary>The cover words' own fonts (Awake), put back when the papers read English.</summary>
+    private TMP_FontAsset[] _coverFonts = Array.Empty<TMP_FontAsset>();
+
     /// <summary>The folder's own words in the reading language: its cover, the RULES and PAPERS pages' heads and empty lines (again whenever the labels' language changes).</summary>
     private void PrintLabels()
     {
@@ -298,6 +301,8 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
                 continue;
             if (worded && i < _coverEnglish.Length)
                 coverWords[i].text = UiText.DocumentWord(_coverEnglish[i]);
+            if (i < _coverFonts.Length && _coverFonts[i] != null)
+                coverWords[i].font = worded ? UiText.PaperFace(_coverFonts[i]) : _coverFonts[i];
             coverWords[i].gameObject.SetActive(worded && !Shut); // on the cover page: gone with it while shut
         }
     }
@@ -313,6 +318,7 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             _cardSize = _cardBox.size;
         }
         _coverEnglish = Array.ConvertAll(coverWords, w => w != null ? w.text : string.Empty);
+        _coverFonts = Array.ConvertAll(coverWords, w => w != null ? w.font : null);
         _pages = rulesPage != null ? rulesPage.transform.parent : null;
         if (_pages != null)
             _pagesRest = _pages.localPosition;

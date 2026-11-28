@@ -105,6 +105,14 @@ public static class UiText
         return words == null || string.IsNullOrEmpty(english) ? english : words(english);
     }
 
+    /// <summary>The face a paper's printed word takes: the culture's own font while the papers read its language (a kit face's fallback table would draw those letters in LiberationSans), else <paramref name="own"/>.</summary>
+    public static TMPro.TMP_FontAsset PaperFace(TMPro.TMP_FontAsset own)
+    {
+        CultureThemeService service = CultureThemeService.Instance;
+        TMPro.TMP_FontAsset culture = service != null && FormWords() != null ? service.CultureFont : null;
+        return culture != null ? culture : own;
+    }
+
     /// <summary><paramref name="data"/> to print on a paper: a copy with <see cref="FormWords"/> when the papers read a culture's language, else itself.</summary>
     public static FormData InReadingLanguage(FormData data)
     {
