@@ -85,6 +85,9 @@ public sealed class TravellerView : MonoBehaviour
             _forming = StartCoroutine(Form(_formSeconds));
     }
 
+    /// <summary>How many sorting steps under the live figure the leaving copy is drawn (its shadow lies one step lower).</summary>
+    private const int GhostBelow = 2;
+
     /// <summary>The copy of the figure that is leaving (Depart), or null.</summary>
     private GameObject _ghost;
 
@@ -123,8 +126,8 @@ public sealed class TravellerView : MonoBehaviour
         shadow.enabled = whole > 0.001f;
     }
 
-    /// <summary>Stands the shadow at <paramref name="feet"/> (at the sill line when the desk hides the feet: a flat ellipse there would be hidden too, so it stands facing the viewer behind the figure and shows beside the legs), <paramref name="scale"/> times its size, turned with <paramref name="turn"/>.</summary>
-    private void PlaceShadow(SpriteRenderer shadow, Vector3 feet, Quaternion turn, float scale)
+    /// <summary>Stands the shadow at <paramref name="feet"/> (at the sill line when the desk hides the feet: a flat ellipse there would be hidden too, so it stands facing the viewer behind the figure and shows beside the legs), <paramref name="scale"/> times its size, turned with <paramref name="turn"/>, drawn <paramref name="below"/> steps under the figure's group (the leaving copy's shadow lies under the copy, which lies under the live figure).</summary>
+    private void PlaceShadow(SpriteRenderer shadow, Vector3 feet, Quaternion turn, float scale, int below = 1)
     {
         MotionKnobs k = UiMotion.Knobs;
         shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + k.travellerShadowHeight * scale * 0.25f, feet.z), turn);
@@ -134,7 +137,7 @@ public sealed class TravellerView : MonoBehaviour
             return;
         SortingGroup group = figure.GetComponent<SortingGroup>();
         shadow.sortingLayerID = group != null ? group.sortingLayerID : layer.sortingLayerID;
-        shadow.sortingOrder = (group != null ? group.sortingOrder : layer.sortingOrder) - 1;
+        shadow.sortingOrder = (group != null ? group.sortingOrder : layer.sortingOrder) - below;
         shadow.gameObject.layer = layer.gameObject.layer;
         if (_plain == null)
             _plain = layer.sharedMaterial;
@@ -197,7 +200,7 @@ public sealed class TravellerView : MonoBehaviour
     {
         bool still = UiMotion.Amount.Still;
         float seed = Random.value * 10f;
-        for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
+        for (float t = 0f; t < seconds; t += UiMotion.Delta(Time.unscaledDeltaTime))
         {
             float amount = TravellerGlitch.Amount(t, seconds, true);
             Glitch(figure.gameObject, amount, still, seed);
@@ -294,9 +297,18 @@ public sealed class TravellerView : MonoBehaviour
         _leaving = StartCoroutine(LeaveAfter(seconds));
     }
 
+    /// <summary>The linger runs out after <paramref name="seconds"/>. An approved traveller's walk and glitch-out fill its last seconds (the figure steps away from the counter then), so the bell is free at the same time as before and no copy walks over the next traveller.</summary>
     private System.Collections.IEnumerator LeaveAfter(float seconds)
     {
-        yield return new WaitForSeconds(seconds);
+        float lead = _ring.HasValue && !UiMotion.Amount.Still && UiMotion.Knobs.travellerWalkSeconds > 0f && CanGlitch(out float glitch)
+            ? Mathf.Min(seconds, UiMotion.Knobs.travellerWalkSeconds + glitch)
+            : 0f;
+        yield return new WaitForSeconds(seconds - lead);
+        if (lead > 0f)
+        {
+            Depart();
+            yield return new WaitForSeconds(lead);
+        }
         _leaving = null;
         EndLinger();
     }
@@ -375,7 +387,7 @@ public sealed class TravellerView : MonoBehaviour
         {
             SortingGroup copy = root.AddComponent<SortingGroup>();
             copy.sortingLayerID = group.sortingLayerID;
-            copy.sortingOrder = group.sortingOrder;
+            copy.sortingOrder = group.sortingOrder - GhostBelow; // behind a next traveller who forms while this one walks away
         }
         foreach (SpriteRenderer r in figure.GetComponentsInChildren<SpriteRenderer>(false))
         {
@@ -410,23 +422,23 @@ public sealed class TravellerView : MonoBehaviour
         Vector3 size = t.localScale;
         Quaternion turn = transform.rotation;
         SpriteRenderer shadow = MakeShadow(null);
-        PlaceShadow(shadow, from, turn, 1f);
+        PlaceShadow(shadow, from, turn, 1f, GhostBelow + 1);
         Glitch(ghost, 0f, still, seed);
         ShadeShadow(shadow, 1f);
 
         Vector3? to = still || k.travellerWalkSeconds <= 0f ? null : WalkEnd(ring, from);
         if (to.HasValue)
-            for (float w = 0f; w < k.travellerWalkSeconds; w += Time.unscaledDeltaTime)
+            for (float w = 0f; w < k.travellerWalkSeconds; w += UiMotion.Delta(Time.unscaledDeltaTime))
             {
                 float e = TravellerGlitch.Ease(w, k.travellerWalkSeconds);
                 float scale = TravellerGlitch.Scale(e, k.travellerWalkShrink);
                 t.position = Vector3.Lerp(from, to.Value, e);
                 t.localScale = size * scale;
-                PlaceShadow(shadow, t.position, turn, scale);
+                PlaceShadow(shadow, t.position, turn, scale, GhostBelow + 1);
                 yield return null;
             }
 
-        for (float g = 0f; g < seconds; g += Time.unscaledDeltaTime)
+        for (float g = 0f; g < seconds; g += UiMotion.Delta(Time.unscaledDeltaTime))
         {
             float amount = TravellerGlitch.Amount(g, seconds, false);
             Glitch(ghost, amount, still, seed);
