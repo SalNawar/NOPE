@@ -1,0 +1,258 @@
+{
+ "name": "no_snap_1280_kinds",
+ "owner": "NO-SNAP",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "no_snap_1280_kinds (small-rests-2, audit no-snap-kinds): the no_snap day 1 set-up at 1280x1024, then the card and the open passport dropped at four places each and the stamp summon, each within 8 px. Its own file so a missing paper cannot stop the no_snap rows."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "note",
+   "text": "no_snap at 1280x1024"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "Tutorial",
+   "n": 0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "n": 45
+  },
+  {
+   "op": "counterDrag",
+   "name": "setup1280",
+   "text": "office",
+   "x": 0,
+   "y": 0,
+   "path": "Flick",
+   "target2": "m:0,-0.05"
+  },
+  {
+   "op": "restTrace",
+   "text": "on"
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "n": 20
+  },
+  {
+   "op": "still",
+   "name": "r1280_start"
+  },
+  {
+   "op": "note",
+   "text": "NO-SNAP kinds (small-rests-2, no-snap-kinds): on day 1 (seed 12345) the chip card (paper 2) and the ticket (paper 1, a forgettable paper) lie on the counter; each is brought onto the mat by a counter drag, then the card and the open passport (found by their frame, frame:Card and frame:Booklet) are dropped at four places each and must lie within 8 px. The ticket's counter drag is a probe: it asserts only where the traveller handed the ticket over. The summon row notes the card, presses TAB (the stamps come out over the papers) and asserts it stayed within 8 px. The folded travel permit is paper 0 of day 12 below."
+  },
+  {
+   "op": "counterDrag",
+   "name": "r1280_ca_in",
+   "text": "reading",
+   "x": 0,
+   "y": 0,
+   "path": "Plain",
+   "target2": "m:0.25,0.1",
+   "target": "index:2"
+  },
+  {
+   "op": "counterDrag",
+   "name": "r1280_ti_in",
+   "text": "reading",
+   "x": 0,
+   "y": 0,
+   "path": "Plain",
+   "target2": "m:-0.25,0.1",
+   "target": "index:1"
+  },
+  {
+   "op": "wait",
+   "n": 30
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1280_ca_mid",
+   "path": "Plain",
+   "target": "frame:Card",
+   "x2": 0.55,
+   "y2": 0.45,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1280_ca_mid",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1280_ca_lip",
+   "path": "Plain",
+   "target": "frame:Card",
+   "x2": 0.6,
+   "y2": 0.1,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1280_ca_lip",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1280_ca_left",
+   "path": "Slow",
+   "target": "frame:Card",
+   "x2": 0.2,
+   "y2": 0.5,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1280_ca_left",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1280_ca_onother",
+   "path": "Plain",
+   "target": "frame:Card",
+   "x2": 0.47,
+   "y2": 0.42,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1280_ca_onother",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1280_op_mid",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "x2": 0.55,
+   "y2": 0.45,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1280_op_mid",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1280_op_lip",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "x2": 0.6,
+   "y2": 0.1,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1280_op_lip",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1280_op_left",
+   "path": "Slow",
+   "target": "frame:Booklet",
+   "x2": 0.2,
+   "y2": 0.5,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1280_op_left",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "r1280_op_onother",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "x2": 0.47,
+   "y2": 0.42,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "r1280_op_onother",
+   "f": 8
+  },
+  {
+   "op": "lieMark",
+   "name": "r1280_ca_summon",
+   "target": "frame:Card"
+  },
+  {
+   "op": "stampTab",
+   "name": "r1280_summon"
+  },
+  {
+   "op": "lieCheck",
+   "name": "r1280_ca_summon",
+   "target": "frame:Card",
+   "n": 30
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "n": 20
+  },
+  {
+   "op": "restTrace",
+   "text": "off"
+  },
+  {
+   "op": "still",
+   "name": "r1280_kinds_end"
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}
