@@ -3,7 +3,7 @@
 usage: python tools/qa/cuelog.py <run folder> [--replay-old]
 
 CUT  = a clip stopped before 90 percent of its length (an "end" row that played less), or faded before 60 percent (the fade of a quieter voice that makes room is allowed past 60 percent).
-PILE = the same cue started again within 80 ms, or more than 4 one-shot voices sounding at once (a clip sounds until 90 percent of its length, less the shared 1 ms margin of SfxVoices.Margin).
+PILE = the same cue started again within 80 ms, or more than the bank's voiceCap one-shot voices sounding at once (a clip sounds until 90 percent of its length, less the shared 1 ms margin of SfxVoices.Margin).
 DROPPED NEVER-DROP = a "drop" row of a cue whose rank is 1 in the sound bank (the player's own hand): there must be none.
 --replay-old reads every ask (start and gap rows) as if the old rules played it (no gap, no cap, one voice each),
 which is the sound player of before the fix: it lists the piles that player made on the same asks.
@@ -13,16 +13,26 @@ import os
 import re
 import sys
 
-GAP, MAXV, MARGIN, FADE_AFTER = 0.08, 4, 0.001, 0.6
+GAP, MARGIN, FADE_AFTER = 0.08, 0.001, 0.6
 BANK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Assets', 'Data', 'Config', 'SoundBank_Default.asset')
+
+
+def bank_text():
+    try:
+        return open(BANK, encoding='utf-8').read()
+    except OSError:
+        return ''
+
+
+def voice_cap():
+    """The cap of one-shots at once: voiceCap of the sound bank (6 when it is not written there)."""
+    m = re.search(r'^  voiceCap: (\d+)$', bank_text(), re.M)
+    return int(m.group(1)) if m else 6
 
 
 def never_drop():
     """The ids of the cues with rank 1 in the sound bank (empty when the bank is not found)."""
-    try:
-        text = open(BANK, encoding='utf-8').read()
-    except OSError:
-        return set()
+    text = bank_text()
     return {m.group(1) for m in re.finditer(r'- id: (\w+)\n(?:    .*\n)*?    rank: 1\n', text)}
 
 
@@ -35,6 +45,7 @@ def load(folder):
 
 
 def lists(rows, replay_old):
+    maxv = voice_cap()
     cuts, piles, sounding, last = [], [], [], {}
     for t, kind, cue, length, voice, played in rows:
         if not replay_old and ((kind == 'end' and played < 0.9 * length - 0.1) or (kind == 'fade' and played < FADE_AFTER * length - 0.01)):
@@ -44,7 +55,7 @@ def lists(rows, replay_old):
                 piles.append(f'{t:.3f} PILE {cue} again after {1000 * (t - last[cue]):.0f} ms')
             last[cue] = t
             sounding = [e for e in sounding if e - t > MARGIN] + [t + 0.9 * length]
-            if len(sounding) > MAXV:
+            if len(sounding) > maxv:
                 piles.append(f'{t:.3f} PILE {len(sounding)} one-shot voices at once (new: {cue})')
     return cuts, piles
 

@@ -66,7 +66,7 @@ public sealed class SoundBankSO : ScriptableObject
     [Min(0f)] public float minGap = 0.08f;
 
     /// <summary>The most one-shots that sound at once (a clip counts until 90 % of its length); a new cue that is not the player's own hand is dropped while that many sound, unless it may fade a quieter voice (Cue.rank).</summary>
-    [Range(1, 12)] public int voiceCap = 4;
+    [Range(1, 12)] public int voiceCap = 6;
 
     /// <summary>The hall's ambience under the PA chime (a share of its level), how long it stays down after the chime's clip, and how fast it moves (seconds to get most of the way).</summary>
     [Range(0f, 1f)] public float duckLevel = 0.35f;
