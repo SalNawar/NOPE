@@ -81,12 +81,11 @@ public static class DocsOverlapOps
         var solid = new List<Vector3>();
         foreach (MeshFilter mf in target.Sheet.GetComponentsInChildren<MeshFilter>(false))
         {
-            Renderer r = mf.GetComponent<Renderer>();
-            bool skip = mf.sharedMesh == null || r == null || !r.enabled || mf.GetComponent<TMPro.TMP_Text>() != null || mf.name.Contains("hadow");
-            File.AppendAllText(Path.Combine(runner.OutDir, "docsrim_parts.tsv"), string.Join("	", name, Screen.width + "x" + Screen.height, mf.name, skip ? "skip" : "solid", skip ? "-" : Enclose(Verts(mf.transform, r), eye).ToString()) + "
-");
+            Renderer rd = mf.GetComponent<Renderer>();
+            bool skip = mf.sharedMesh == null || rd == null || !rd.enabled || mf.GetComponent<TMPro.TMP_Text>() != null || mf.name.Contains("hadow");
+            File.AppendAllText(Path.Combine(runner.OutDir, "docsrim_parts.tsv"), string.Join(Tab, name, Screen.width + "x" + Screen.height, mf.name, skip ? "skip" : "solid", skip ? "-" : Enclose(Verts(mf.transform, rd), eye).ToString()) + System.Environment.NewLine);
             if (!skip)
-                solid.AddRange(Verts(mf.transform, r));
+                solid.AddRange(Verts(mf.transform, rd));
         }
         Rect whole = Enclose(solid, eye);
         // per side: how far the whole solid reaches past the rim's mesh (px)
@@ -135,6 +134,8 @@ public static class DocsOverlapOps
         }
         return world.Count == 0 ? default : Rect.MinMaxRect(x0, y0, x1, y1);
     }
+
+    private static readonly string Tab = ((char)9).ToString();
 
     private static string F(float v) => v.ToString("0.0", CultureInfo.InvariantCulture);
 }
