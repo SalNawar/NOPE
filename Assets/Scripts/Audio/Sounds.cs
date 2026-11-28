@@ -213,7 +213,7 @@ public sealed class SoundPlayer : MonoBehaviour
     /// <summary>Logs the end of each one-shot (kind "end", with the seconds it played).</summary>
     private void UpdateVoices()
     {
-        if (_sources == null)
+        if (_sources == null || AudioListener.pause) // a paused listener (window focus lost) reports every source as not playing
             return;
         float now = Time.unscaledTime;
         for (int i = 0; i < _sources.Length; i++)
