@@ -36,6 +36,7 @@ public static class DocsOverlapOps
     /// <c>paperClip</c> (documents-33): per paper lying on the desk (not held, sliding or docked) the lowest solid vertex against the desk plane
     /// (DeskSurface), and per pair the span the two solids share seen from above AND in height (a clip through each other; a paper resting on another
     /// shares no height). Writes docsclip.tsv, asserts <c>docsClip.&lt;name&gt;</c>: no vertex more than 0.5 mm under the desk, no pair through each other by more than 0.5 mm.
+    /// With text "seed" the rig first sinks the first paper <c>f</c> mm (default 2) under the desk plane for the one measurement, then puts it back; the assertion then passes only when the clip is seen (the check must be able to go red).
     /// </summary>
     private static IEnumerator ClipOp(QaRunner runner, QaStep step)
     {
@@ -45,10 +46,18 @@ public static class DocsOverlapOps
         var papers = new List<(DeskDocument paper, float lo, float hi)>();
         float under = 0f, through = 0f;
         var tsv = new StringBuilder();
+        bool seed = step.text == "seed";
+        float sink = (step.f > 0f ? step.f : 2f) / 1000f;
+        Transform seeded = null;
         foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
         {
             if (p.Sheet == null || p.Zone != DeskZone.Desk || (p.Drag != null && p.Drag.IsDragging) || p.IsSliding || p.IsDocked)
                 continue;
+            if (seed && seeded == null)
+            {
+                seeded = p.transform;
+                seeded.position += Vector3.down * sink;
+            }
             float lo = float.MaxValue, hi = float.MinValue;
             foreach (Vector3 v in Verts(p.Sheet, null)) { lo = Mathf.Min(lo, v.y); hi = Mathf.Max(hi, v.y); }
             papers.Add((p, lo, hi));
@@ -65,7 +74,15 @@ public static class DocsOverlapOps
                 through = Mathf.Max(through, both);
                 tsv.AppendLine(string.Join("	", name, "pair", papers[i].paper.name + "#" + papers[i].paper.Index, papers[j].paper.name + "#" + papers[j].paper.Index, F(flat), F(high)));
             }
+        if (seeded != null)
+            seeded.position += Vector3.up * sink;
         File.AppendAllText(Path.Combine(runner.OutDir, "docsclip.tsv"), tsv.ToString());
+        if (seed)
+        {
+            runner.Assert("docsClip." + name, "documents-33", seeded != null && under > 0.5f,
+                $"seeded: one paper sunk {sink * 1000f:0.0} mm; lowest vertex {under:0.00} mm under the desk plane", "the check goes red on a paper under the desk (passes only when it sees the seed)");
+            yield break;
+        }
         runner.Assert("docsClip." + name, "documents-33", desk != null && papers.Count > 0 && under <= 0.5f && through <= 0.5f,
             $"{papers.Count} papers on the desk; lowest vertex {under:0.00} mm under the desk plane; worst shared height of two papers over each other {through:0.00} mm", "no paper under the desk, no two papers through each other (0.5 mm)");
     }

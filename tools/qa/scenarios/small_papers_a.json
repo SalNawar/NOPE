@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "small_papers_a (documents-33, -27, -17): day 18, every item. Each document type is dragged to the desk (readSpread), dropped on another (a card on the passport: two stacked papers with photos), and inspected (SPACE, pointer on a paper); paperClip fails on a vertex under the desk or two papers through each other in height; liftedClutter fails when the skip button, the compare strip or the stamp plate words show over a lifted paper. At 1920x1080 then 1280x1024."
+      "text": "small_papers_a (documents-33, -27, -17): day 18, every item. Each document type is dragged to the desk (readSpread), dropped on another (a card on the passport: two stacked papers with photos), and inspected (SPACE, pointer on a paper); paperClip fails on a vertex under the desk or two papers through each other in height; liftedClutter fails when the skip button, the compare strip or the stamp plate words show over a lifted paper. At 1920x1080 then 1280x1024. Round 2: the paperPairs steps and the second readSpread are gone (the scenario stacks the papers itself, and the first spread already moved them); paperClip a1080_seeded sinks one paper 2 mm under the desk plane and must see it (green only when red is seen), a1080_unseeded runs without the seed."
     },
     {
       "op": "title"
@@ -81,8 +81,14 @@
       "name": "a1080_spread"
     },
     {
-      "op": "paperPairs",
-      "name": "a1080_spread"
+      "op": "paperClip",
+      "name": "a1080_seeded",
+      "text": "seed",
+      "f": 2
+    },
+    {
+      "op": "paperClip",
+      "name": "a1080_unseeded"
     },
     {
       "op": "drag",
@@ -160,10 +166,6 @@
       "f": 1.5
     },
     {
-      "op": "readSpread",
-      "name": "a1024"
-    },
-    {
       "op": "wait",
       "f": 1
     },
@@ -173,10 +175,6 @@
     },
     {
       "op": "paperClip",
-      "name": "a1024_spread"
-    },
-    {
-      "op": "paperPairs",
       "name": "a1024_spread"
     },
     {
