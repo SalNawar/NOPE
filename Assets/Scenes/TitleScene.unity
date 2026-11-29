@@ -1963,7 +1963,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.761, g: 0.227, b: 0.18, a: 1}
+  m_fontColor: {r: 0.715, g: 0.213, b: 0.169, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
