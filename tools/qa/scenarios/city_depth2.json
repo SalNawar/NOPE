@@ -1,0 +1,266 @@
+{
+  "name": "city_depth2",
+  "owner": "CITY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "city-02 rests: for each of two resolutions, the pointer at the left and right edge (the parallax ratio of a near strip against a far strip) and the Justice Hall beams on and off by day (hour 12) and at night (hour 22), so the beam's luma is the difference of an on still and an off still."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "move",
+      "x": 0.02,
+      "y": 0.5,
+      "n": 10
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "p_left_1920x1080"
+    },
+    {
+      "op": "move",
+      "x": 0.98,
+      "y": 0.5,
+      "n": 10
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "p_right_1920x1080"
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5,
+      "n": 10
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "beam_day_on_1920x1080"
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Off"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "beam_day_off_1920x1080"
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.On"
+    },
+    {
+      "op": "hour",
+      "f": 22
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "beam_night_on_1920x1080"
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Off"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "beam_night_off_1920x1080"
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.On"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "move",
+      "x": 0.02,
+      "y": 0.5,
+      "n": 10
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "p_left_1280x1024"
+    },
+    {
+      "op": "move",
+      "x": 0.98,
+      "y": 0.5,
+      "n": 10
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "p_right_1280x1024"
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5,
+      "n": 10
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "beam_day_on_1280x1024"
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Off"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "beam_day_off_1280x1024"
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.On"
+    },
+    {
+      "op": "hour",
+      "f": 22
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "beam_night_on_1280x1024"
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Off"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "beam_night_off_1280x1024"
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.On"
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "hour",
+      "f": -1
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
