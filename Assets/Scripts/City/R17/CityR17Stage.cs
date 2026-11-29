@@ -24,6 +24,7 @@ public sealed class CityR17Stage : IDisposable
     private static readonly int HazeId = Shader.PropertyToID("_Haze");
     private static readonly int ClipXId = Shader.PropertyToID("_ClipX");
     private static readonly int MorphId = Shader.PropertyToID("_Morph");
+    private static readonly int BlurId = Shader.PropertyToID("_Blur");
 
     /// <summary>The sprite shader's passes.</summary>
     public const int PassAlpha = 0, PassAdd = 1, PassDepthMask = 2, PassMorph = 3;
@@ -35,6 +36,7 @@ public sealed class CityR17Stage : IDisposable
     private readonly StepKind[] _stepKinds;
     private readonly Material _sprite, _lamp;
     private readonly Mesh _quad;
+    private readonly Texture2D _soft;
     private readonly Mesh[] _lampMeshes;
     private readonly Color32[][] _lampColors;
     private readonly List<CityR17Lamp>[] _lampsByPlane;
@@ -71,6 +73,7 @@ public sealed class CityR17Stage : IDisposable
         _sprite = NewMaterial(config.spriteShader, "City R17 sprites");
         _lamp = NewMaterial(config.lampShader, "City R17 lamps");
         _quad = UnitQuad();
+        _soft = SoftTile();
 
         _planeTex = new Texture2D[scene.Planes.Length];
         _planeRect = new CityR17Rect[scene.Planes.Length];
@@ -247,8 +250,14 @@ public sealed class CityR17Stage : IDisposable
             {
                 case StepKind.Plane: DrawPlane(cmd, plane); break;
                 case StepKind.Clouds: DrawClouds(cmd); break;
-                case StepKind.Traffic: Traffic?.Draw(cmd, plane); break;
-                case StepKind.Lights: DrawLamps(cmd, plane); break;
+                case StepKind.Traffic:
+                    Traffic?.Draw(cmd, plane);
+                    DrawTrails(cmd, plane);
+                    break;
+                case StepKind.Lights:
+                    DrawLamps(cmd, plane);
+                    DrawSpots(cmd, plane);
+                    break;
                 case StepKind.Ads: DrawAds(cmd); break;
                 case StepKind.Train: DrawTrain(cmd); break;
                 case StepKind.Smoke: DrawSmoke(cmd, false); break;
@@ -376,7 +385,7 @@ public sealed class CityR17Stage : IDisposable
     /// tint (rgb multiply, a opacity), an optional haze tint (rgb, amount) and a world-x window.
     /// </summary>
     private void Sprite(CommandBuffer cmd, int pass, Texture tex, double sizeW, double sizeH, CityR17Rect src, Matrix4x4 m, Vector4 tint,
-        Vector4 haze, bool mirror = false, float clipMin = -1e9f, float clipMax = 1e9f)
+        Vector4 haze, bool mirror = false, float clipMin = -1e9f, float clipMax = 1e9f, float blurPx = 0f)
     {
         if (tex == null)
             return;
@@ -386,6 +395,8 @@ public sealed class CityR17Stage : IDisposable
         b.SetVector(TintId, tint);
         b.SetVector(HazeId, haze);
         b.SetVector(ClipXId, new Vector4(clipMin, clipMax, 0, 0));
+        if (blurPx > 0f)
+            b.SetVector(BlurId, new Vector4((float)(blurPx / sizeW), (float)(blurPx / sizeH), 0, 0));
         cmd.DrawMesh(_quad, m, _sprite, 0, pass, b);
     }
 
@@ -474,7 +485,8 @@ public sealed class CityR17Stage : IDisposable
         double[] hz = _scene.HazeColor;
         var haze = new Vector4((float)hz[0], (float)hz[1], (float)hz[2], (float)Math.Min(0.85, plane.Haze));
         CityR17Art.Entry e = Entry("Planes/" + plane.File);
-        Sprite(cmd, PassAlpha, tex, e.SizeW, e.SizeH, new CityR17Rect(0, 0, e.SizeW, e.SizeH), Placed(r.X, r.Y, r.W, r.H, plane.Parallax), White, haze);
+        Sprite(cmd, PassAlpha, tex, e.SizeW, e.SizeH, new CityR17Rect(0, 0, e.SizeW, e.SizeH), Placed(r.X, r.Y, r.W, r.H, plane.Parallax), White, haze,
+            blurPx: p < _config.planeBlur.Length ? _config.planeBlur[p] : 0f);
     }
 
     /// <summary>The far planes P01 (and P02 from slot 2) written into depth as the nearest thing, so the far traffic never draws on a megatower face (the page cuts slots 1-4 with the towers' own alpha).</summary>
@@ -535,6 +547,80 @@ public sealed class CityR17Stage : IDisposable
         }
         mesh.colors32 = cols;
         cmd.DrawMesh(mesh, Glue(_scene.ParallaxOf(p)), _lamp, 0, 0);
+    }
+
+    /// <summary>
+    /// The light trails (city-02): behind each moving vehicle of a slot, an additive streak that fades along its length, drawn after the
+    /// slot's vehicles on the slot's own parallax. The slots under <see cref="CityR17ConfigSO.trailFromSlot"/> are left out (the
+    /// megatowers cut their traffic by depth, which a flat quad would draw over).
+    /// </summary>
+    private void DrawTrails(CommandBuffer cmd, int slot)
+    {
+        if (Traffic == null || _config.trailAlpha <= 0f || slot < _config.trailFromSlot)
+            return;
+        Color c = _config.trailColor;
+        IReadOnlyList<CityR17Traffic.Vehicle> all = Traffic.Frame;
+        for (int i = 0; i < all.Count; i++)
+        {
+            CityR17Traffic.Vehicle q = all[i];
+            if (!q.Vis || q.Slot != slot || q.V < 2 || q.LenPx * _sc < 4)
+                continue;
+            if (!CityR17Fx.ScreenDir(q.X, q.Y, q.Z, q.F0, q.F1, q.F2, out double dx, out double dy))
+                continue;
+            double len = q.LenPx * _config.trailSize.x, wid = Math.Max(1.5 / _sc, q.LenPx * _config.trailSize.y);
+            // the rear of the vehicle on the plate (world y is up), the streak running back from it
+            double ox = WorldX(q.Px, q.F) - dx * q.LenPx * 0.4, oy = -PlacedY(q.Py, q.F) + dy * q.LenPx * 0.4;
+            Matrix4x4 m = Matrix4x4.TRS(new Vector3((float)ox, (float)oy, 0), Quaternion.Euler(0, 0, (float)(Math.Atan2(dy, -dx) * 180 / Math.PI)), new Vector3((float)len, (float)wid, 1))
+                          * Matrix4x4.Translate(new Vector3(0, -0.5f, 0));
+            Sprite(cmd, PassAdd, _soft, 1, 1, new CityR17Rect(0, 0, 1, 1), m, new Vector4(c.r, c.g, c.b, _config.trailAlpha * (1f - (float)q.Haze)), NoHaze);
+        }
+    }
+
+    /// <summary>
+    /// The Justice Hall's two spotlights (city-02): slow additive beams that sweep over the sky from the Hall's feet, on the Hall's plane
+    /// (held at their rest angle under Reduced Motion).
+    /// </summary>
+    private void DrawSpots(CommandBuffer cmd, int p)
+    {
+        if (p != _config.spotPlane || _config.spotAlpha <= 0f)
+            return;
+        double f = _scene.ParallaxOf(p);
+        Color c = _config.spotColor;
+        var tint = new Vector4(c.r, c.g, c.b, _config.spotAlpha);
+        foreach (CityR17ConfigSO.Spot s in _config.spots)
+        {
+            // degrees from straight up, + to the right: a beam pointing up is 90 degrees in the world
+            double deg = 90 - CityR17Fx.SpotAngle(_f.Seconds, s.rest, s.sweep, s.period, s.phase, _f.Reduced);
+            Matrix4x4 m = Matrix4x4.TRS(new Vector3((float)WorldX(s.at.x, f), (float)-PlacedY(s.at.y, f), 0), Quaternion.Euler(0, 0, (float)deg), new Vector3(s.size.x, s.size.y, 1))
+                          * Matrix4x4.Translate(new Vector3(0, -0.5f, 0));
+            Sprite(cmd, PassAdd, _soft, 1, 1, new CityR17Rect(0, 0, 1, 1), m, tint, NoHaze);
+        }
+    }
+
+    /// <summary>The streak and beam texture: white, its alpha strongest at the start (u = 0) and fading to nothing along its length, soft across it.</summary>
+    private static Texture2D SoftTile()
+    {
+        const int W = 64, H = 32;
+        var px = new Color32[W * H];
+        for (int y = 0; y < H; y++)
+        {
+            double across = Math.Sin(Math.PI * (y + 0.5) / H);
+            for (int x = 0; x < W; x++)
+            {
+                double along = Math.Pow(1 - (x + 0.5) / W, 1.6);
+                px[y * W + x] = new Color32(255, 255, 255, (byte)Math.Round(255 * along * across * across));
+            }
+        }
+        var tex = new Texture2D(W, H, TextureFormat.RGBA32, false, true)
+        {
+            name = "City R17 soft streak",
+            wrapMode = TextureWrapMode.Clamp,
+            filterMode = FilterMode.Bilinear,
+            hideFlags = HideFlags.DontSave,
+        };
+        tex.SetPixels32(px);
+        tex.Apply(false, true);
+        return tex;
     }
 
     private void DrawAds(CommandBuffer cmd)
@@ -880,6 +966,7 @@ public sealed class CityR17Stage : IDisposable
         CityR17.Release(_sprite);
         CityR17.Release(_lamp);
         CityR17.Release(_quad);
+        CityR17.Release(_soft);
         foreach (Mesh m in _lampMeshes)
             if (m != null)
                 CityR17.Release(m);

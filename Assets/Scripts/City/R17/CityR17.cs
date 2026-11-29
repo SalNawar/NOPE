@@ -126,6 +126,7 @@ public sealed class CityR17 : MonoBehaviour
             if (config.sceneJson == null || config.trafficJson == null || config.vehiclesJson == null || config.artJson == null)
                 throw new InvalidOperationException("the config lacks a data file");
             _scene = CityR17Scene.Parse(config.sceneJson.text);
+            _scene.ParallaxPx *= config.parallaxGain;   // before the look and the framing read it: the overscan then covers the larger shift
             CityR17TrafficData traffic = CityR17TrafficData.Parse(config.trafficJson.text);
             CityR17Models models = CityR17Models.Parse(config.vehiclesJson.text);
             CityR17Art art = CityR17Art.Parse(config.artJson.text);

@@ -374,7 +374,7 @@ public sealed class CityR17Traffic
         {
             Type = _typeIndex[type], Model = ti.ModelIndex, Heavy = ti.Heavy, Len = ti.Len, Sx = ti.Sx, Sy = ti.Sy, Sz = ti.Sz,
             Ar = pick[0][0], Ag = pick[0][1], Ab = pick[0][2], Br = pick[1][0], Bg = pick[1][1], Bb = pick[1][2],
-            Lane = DressingLane,
+            Lane = DressingLane, V = 8,   // V: only the light trails read it (the dressing cars always move)
         };
     }
 

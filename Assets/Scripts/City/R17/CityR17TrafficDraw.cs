@@ -49,6 +49,9 @@ public sealed class CityR17TrafficDraw : IDisposable
     /// <summary>Extra vehicles drawn with the sim's (the dressing layer: <see cref="CityR17Dressing"/>), or null.</summary>
     public IReadOnlyList<CityR17Traffic.Vehicle> Extra;
 
+    /// <summary>The vehicles of the last <see cref="Begin"/> (the sim's and the dressing's, visible or not), for the light trails.</summary>
+    public IReadOnlyList<CityR17Traffic.Vehicle> Frame => _frame;
+
     /// <summary>Instances drawn last frame.</summary>
     public int Drawn { get; private set; }
 
