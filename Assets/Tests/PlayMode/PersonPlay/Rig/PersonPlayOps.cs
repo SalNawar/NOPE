@@ -142,7 +142,8 @@ public static class PersonPlayOps
         while (_watchOn)
         {
             ResultNow(out float strip, out bool line, out string state);
-            bool any = strip > 0f || line;
+            bool holding = QaGame.Find<CompareController>() is CompareController c && c.Holding; // a value held and waiting is not a result
+            bool any = (strip > 0f && !holding) || line;
             if (any && _watchShown < 0f)
                 _watchShown = Time.unscaledTime;
             else if (any && _watchGone >= 0f)
