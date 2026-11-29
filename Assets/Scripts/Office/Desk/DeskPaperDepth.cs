@@ -132,29 +132,27 @@ public sealed class DeskPaperDepth : MonoBehaviour
             return 0f;
         if (_worn.Count == 0 && _solid == null)
         {
-            // the folder's model (its loose sheets take the flick), for the rig's measure: its corners when readable,
-            // else (an imported model is not) a grid over its face, every point as a loose sheet's
+            // the folder's model (its loose sheets take the flick): its corners by their vertex alpha, for the rig's measure;
+            // an unreadable model is unmeasured (0), never a guess that counts its boards
             Mesh model = face != null ? face.sharedMesh : null;
             if (model != null && model.isReadable)
             {
                 Vector3[] corners = model.vertices;
                 Color[] colours = model.colors;
                 for (int i = 0; i < corners.Length; i++)
-                    _worn.Add(new Vector3(corners[i].x, corners[i].y, colours.Length == corners.Length ? colours[i].a : 1f));
+                    _worn.Add(new Vector3(corners[i].x, corners[i].y, colours.Length == corners.Length ? colours[i].a : 0f));
             }
-            else
-                for (int i = 0; i <= 8; i++)
-                    for (int j = 0; j <= 8; j++)
-                        _worn.Add(new Vector3(i / 8f - 0.5f, j / 8f - 0.5f, 1f));
         }
         float least = float.MaxValue, most = float.MinValue;
         foreach (Vector3 p in _worn)
         {
+            if (p.z <= 0f)
+                continue; // a board or a rigid corner takes no bend: not in the measure
             float d = _bendShown.Depth(p.x * 2f, p.y * 2f, _bendSize.x, _bendSize.y) * p.z;
             least = Mathf.Min(least, d);
             most = Mathf.Max(most, d);
         }
-        return _worn.Count > 0 ? most - least : 0f;
+        return most >= least ? most - least : 0f;
     }
 
     /// <summary>

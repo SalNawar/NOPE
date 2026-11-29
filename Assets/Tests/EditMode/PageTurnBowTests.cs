@@ -4,12 +4,12 @@ using NUnit.Framework;
 /// <summary>
 /// paper-flex-2 (documents-20): the passport's front half bends behind its swing by DeskConfigSO.pageTurnBow times
 /// BookletFlip.Flex (PaperCover.ShowBend). At the game's 60 frames a second a full open bends it 5 mm or more at the
-/// default knob (10 mm), and it lies flat again once open.
+/// default knob (12 mm), and it lies flat again once open.
 /// </summary>
 public class PageTurnBowTests
 {
     /// <summary>DeskConfigSO.pageTurnBow's default (metres).</summary>
-    private const float PageTurnBow = 0.01f;
+    private const float PageTurnBow = 0.012f;
 
     [Test]
     public void AnOpeningPassport_AtSixtyFrames_BendsFiveMillimetresOrMore_ThenLiesFlat()
