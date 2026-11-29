@@ -36,7 +36,7 @@ public static class DocsOverlapOps
     /// <c>paperClip</c> (documents-33): per paper lying on the desk (not held, sliding or docked) the lowest solid vertex against the desk plane
     /// (DeskSurface), and per pair the span the two solids share seen from above AND in height (a clip through each other; a paper resting on another
     /// shares no height). Writes docsclip.tsv, asserts <c>docsClip.&lt;name&gt;</c>: no vertex more than 0.5 mm under the desk, no pair through each other by more than 0.5 mm.
-    /// With text "seed" the rig first sinks the first paper <c>f</c> mm (default 2) under the desk plane for the one measurement, then puts it back; the assertion then passes only when the clip is seen (the check must be able to go red).
+    /// With text "seed" the rig first sinks the first paper until its lowest vertex lies <c>f</c> mm (default 2) under the desk plane for the one measurement, then puts it back; the assertion then passes only when the clip is seen (the check must be able to go red).
     /// </summary>
     private static IEnumerator ClipOp(QaRunner runner, QaStep step)
     {
@@ -49,14 +49,18 @@ public static class DocsOverlapOps
         bool seed = step.text == "seed";
         float sink = (step.f > 0f ? step.f : 2f) / 1000f;
         Transform seeded = null;
+        float seedShift = 0f;
         foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
         {
             if (p.Sheet == null || p.Zone != DeskZone.Desk || (p.Drag != null && p.Drag.IsDragging) || p.IsSliding || p.IsDocked)
                 continue;
-            if (seed && seeded == null)
+            if (seed && seeded == null && desk != null)
             {
+                float low = float.MaxValue;
+                foreach (Vector3 v in Verts(p.Sheet, null)) low = Mathf.Min(low, v.y);
                 seeded = p.transform;
-                seeded.position += Vector3.down * sink;
+                seedShift = low - desk.transform.position.y + sink; // the paper's lowest vertex ends `sink` under the plane
+                seeded.position += Vector3.down * seedShift;
             }
             float lo = float.MaxValue, hi = float.MinValue;
             foreach (Vector3 v in Verts(p.Sheet, null)) { lo = Mathf.Min(lo, v.y); hi = Mathf.Max(hi, v.y); }
@@ -75,7 +79,7 @@ public static class DocsOverlapOps
                 tsv.AppendLine(string.Join("	", name, "pair", papers[i].paper.name + "#" + papers[i].paper.Index, papers[j].paper.name + "#" + papers[j].paper.Index, F(flat), F(high)));
             }
         if (seeded != null)
-            seeded.position += Vector3.up * sink;
+            seeded.position += Vector3.up * seedShift;
         File.AppendAllText(Path.Combine(runner.OutDir, "docsclip.tsv"), tsv.ToString());
         if (seed)
         {
