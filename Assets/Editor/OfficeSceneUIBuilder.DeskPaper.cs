@@ -562,9 +562,10 @@ public static partial class OfficeSceneUIBuilder
         TextMeshPro guideNumber = FlatText(guidePage, "Number", new Vector3(0f, 0.0006f, footer), new Vector2(0.07f, 0.02f), 0.09f, ink, FontStyles.Normal);
         guidePage.gameObject.SetActive(false);
         // The GUIDE tab's NEW badge is a sticker on the tab itself, over its right end (BUG-10c: it floated over the desk above the tab's edge).
+        // Its width is a quarter of the tab so the centred GUIDE label stays clear (the 0.35 share clipped the last letter).
         Transform guideTab = tabs[DeskRulebook.GuidePageIndex].transform;
         Vector2 guideTabSize = FolderSize(RulebookTabPlaces[DeskRulebook.GuidePageIndex]);
-        var badgeSize = new Vector2(Mathf.Min(0.05f, guideTabSize.x * 0.35f), Mathf.Min(0.018f, guideTabSize.y * 0.7f));
+        var badgeSize = new Vector2(Mathf.Min(0.05f, guideTabSize.x * 0.25f), Mathf.Min(0.018f, guideTabSize.y * 0.7f));
         TextMeshPro guideBadge = FlatText(booklet, "GuideBadge", new Vector3(guideTab.localPosition.x + guideTabSize.x / 2f - badgeSize.x / 2f - 0.002f, RulebookTabPlateLift + 2f * RulebookTabInk, guideTab.localPosition.z),
                                           badgeSize, 0.09f, RulebookNewInk, FontStyles.Bold);
         guideBadge.text = UiText.Get("desk.guide.new");
