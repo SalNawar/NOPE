@@ -100,7 +100,7 @@ public sealed partial class DeskDocument
         Color board = CoverInk();
         return PaperSolid.Booklet(Size.x, Size.y, SpineY(), Thickness, _config != null ? _config.bookletCorner : 0.003f,
                                   new Rgba(board.r, board.g, board.b, 0f), new Rgba(0.97f, 0.95f, 0.88f, 0f),
-                                  new Rgba(0.8f, 0.76f, 0.68f, 0f), new Rgba(0.84f, 0.82f, 0.8f, 0f));
+                                  new Rgba(0.8f, 0.76f, 0.68f, 0f), new Rgba(0.84f, 0.82f, 0.8f, 0f), 8, 0.015f); // its front half bends as it turns (paper-flex-2): rings as a sheet's
     }
 
     /// <summary>The booklet's spine on the sheet (metres up the page from its centre; the form's Spine item, 0 without one).</summary>
@@ -145,14 +145,15 @@ public sealed partial class DeskDocument
         FaceBake.Restore(_bake, light);
         Graphics.ExecuteCommandBuffer(_bake);
         // the solid's top face shows the print; its walls and bottom their own colours
+        // each submesh's own block read first: it keeps the bend DeskPaperDepth.SetBend put in it (a per-material block hides the renderer's; paper-flex-2)
         _block ??= new MaterialPropertyBlock();
-        _block.Clear();
-        _block.SetTexture(BaseMapId, _faceTexture);
-        _block.SetColor(BaseColorId, Color.white);
-        paperQuad.SetPropertyBlock(_block, 0);
-        _block.SetTexture(BaseMapId, Texture2D.whiteTexture);
-        paperQuad.SetPropertyBlock(_block, 1);
-        paperQuad.SetPropertyBlock(_block, 2);
+        for (int i = 0; i < 3; i++)
+        {
+            paperQuad.GetPropertyBlock(_block, i);
+            _block.SetTexture(BaseMapId, i == 0 ? (Texture)_faceTexture : Texture2D.whiteTexture);
+            _block.SetColor(BaseColorId, Color.white);
+            paperQuad.SetPropertyBlock(_block, i);
+        }
     }
 
     /// <summary>The face texture and its command buffer go with the paper.</summary>
