@@ -89,6 +89,28 @@ public class ConfrontationsTests
         Assert.IsFalse(Confrontations.IsChoiceId(null));
     }
 
+    [Test]
+    public void EntryLabel_NoCategoryEverShowsARawKey_AValueThatIsNoTextGivesThePlainLabel()
+    {
+        const string plain = "The photo does not match";
+        foreach (ClueCategory category in System.Enum.GetValues(typeof(ClueCategory)))
+        {
+            // The value as the paper prints it: a photo prints a look key (only a photo does), a missing value its placeholder, anything else a word.
+            foreach ((string value, bool reads) in new[] { ("Premium", true), (category == ClueCategory.Photo ? "M/SKIN4/FACE-C/GREY" : "Premium 2", category != ClueCategory.Photo), (category + ":none", false), ("", false) })
+            {
+                var d = new Discrepancy { category = category, documentValue = value, expectedValue = "x", provedBy = DiscrepancyProof.ClaimMismatch, source = EvidenceKind.DocumentField, statementDocument = 0 };
+                bool expected = reads && category != ClueCategory.Photo;
+                DialogChoice q = InterviewScript.Confront(Lines(), Case(), d, "WORD", ConfrontOutcome.Crack, Faults.Forged, null, plain);
+                Assert.AreEqual(expected, Confrontations.ValueReads(d), category + " " + value);
+                Assert.AreEqual(expected ? "WORD: " + value + "?" : plain, q.Label, category + " " + value);
+                Assert.IsFalse(q.Label.Contains("/") || q.Label.Contains(category + ":"), "no key path or code id in " + q.Label);
+                Assert.IsFalse(q.Lines.Any(l => l.Text.Contains("/") || l.Text.Contains(category + ":")), "the desk and the traveller say no raw key either: " + string.Join(" / ", q.Lines.Select(l => l.Text)));
+            }
+        }
+        Assert.AreEqual("WORD", Confrontations.EntryLabel(ConfrontFixture.Wording(), new Discrepancy { category = ClueCategory.Photo, documentValue = "M/SKIN4" }, Confrontations.Fills(new Discrepancy(), "WORD", null, null, null), null),
+                        "no plain label given: the category word, never the key");
+    }
+
     // ---- the outcome ----
 
     [Test]

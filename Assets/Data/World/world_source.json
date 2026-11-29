@@ -30907,6 +30907,12 @@
         "tier": "Flavour"
       },
       {
+        "key": "confront.noValueLabel",
+        "text": "The photo does not match",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
         "key": "deviation.hiddenMismatch.papers",
         "text": "{0} INCORRECT · papers: \"{1}\"  /  the machine reads: \"{2}\"",
         "gloss": "None",
@@ -35767,6 +35773,10 @@
           {
             "key": "deviation.personMismatch.papers",
             "text": "{0} غير صحيح · الصورة في الأوراق ليست للمسافر عند المكتب"
+          },
+          {
+            "key": "confront.noValueLabel",
+            "text": "الصورة لا تطابق"
           },
           {
             "key": "deviation.hiddenMismatch.papers",
@@ -44757,6 +44767,10 @@
             "text": "{0} ΛΑΘΟΣ · η φωτογραφία στα έγγραφα δεν είναι ο ταξιδιώτης στο γραφείο"
           },
           {
+            "key": "confront.noValueLabel",
+            "text": "Η φωτογραφία δεν ταιριάζει"
+          },
+          {
             "key": "deviation.hiddenMismatch.papers",
             "text": "{0} ΛΑΘΟΣ · έγγραφα: «{1}»  /  το μηχάνημα διαβάζει: «{2}»"
           },
@@ -53131,6 +53145,10 @@
           {
             "key": "deviation.personMismatch.papers",
             "text": "{0} ERRATO · la foto sui documenti non è il viaggiatore alla scrivania"
+          },
+          {
+            "key": "confront.noValueLabel",
+            "text": "La foto non corrisponde"
           },
           {
             "key": "deviation.hiddenMismatch.papers",
@@ -61615,6 +61633,10 @@
           {
             "key": "deviation.personMismatch.papers",
             "text": "{0} FALSCH · das Foto in den Papieren ist nicht der Reisende am Schreibtisch"
+          },
+          {
+            "key": "confront.noValueLabel",
+            "text": "Das Foto stimmt nicht überein"
           },
           {
             "key": "deviation.hiddenMismatch.papers",
@@ -70313,6 +70335,10 @@
             "text": "{0}有误 · 证件上的照片不是桌前的旅客"
           },
           {
+            "key": "confront.noValueLabel",
+            "text": "照片不匹配"
+          },
+          {
             "key": "deviation.hiddenMismatch.papers",
             "text": "{0}有误 · 证件：“{1}”  /  机器读出：“{2}”"
           },
@@ -78351,6 +78377,10 @@
           {
             "key": "deviation.personMismatch.papers",
             "text": "{0} 不正 · 書類の写真はデスクの渡航者ではない"
+          },
+          {
+            "key": "confront.noValueLabel",
+            "text": "写真 不一致"
           },
           {
             "key": "deviation.hiddenMismatch.papers",

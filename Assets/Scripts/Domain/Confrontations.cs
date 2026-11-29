@@ -177,6 +177,30 @@ public static class Confrontations
     public static bool Askable(Discrepancy difference) =>
         difference != null && Array.IndexOf(Kinds, (difference.provedBy, Statement(difference))) >= 0;
 
+    /// <summary>
+    /// True when the stated value of <paramref name="difference"/> is text the
+    /// player reads on the paper: not blank, not a photo's look key
+    /// (Looks.IdentityKey, "M/SKIN4/FACE-C/GREY") and not the placeholder a
+    /// missing value prints ("Currency:none"). Such a value never goes into a
+    /// label (<see cref="EntryLabel"/>).
+    /// </summary>
+    public static bool ValueReads(Discrepancy difference) =>
+        difference != null && difference.category != ClueCategory.Photo && !string.IsNullOrWhiteSpace(difference.documentValue) &&
+        !difference.documentValue.StartsWith(difference.category + ":", StringComparison.Ordinal);
+
+    /// <summary>
+    /// The tell menu's entry for <paramref name="difference"/>: the wording's
+    /// entry label when its value reads (<see cref="ValueReads"/>), else
+    /// <paramref name="plainLabel"/> (a UI string, "The photo does not match"),
+    /// else the category word: never a raw key.
+    /// </summary>
+    public static string EntryLabel(ConfrontWording wording, Discrepancy difference, IReadOnlyDictionary<string, string> fills, string plainLabel)
+    {
+        if (ValueReads(difference))
+            return Fill(wording.entryLabel, fills);
+        return string.IsNullOrWhiteSpace(plainLabel) ? fills[CategoryToken] : plainLabel;
+    }
+
     /// <summary>The statement kind a difference's question is about: its source, papers for a cross proof (always two papers).</summary>
     private static EvidenceKind Statement(Discrepancy difference) =>
         difference.provedBy == DiscrepancyProof.CrossMismatch ? EvidenceKind.DocumentField : difference.source;

@@ -144,7 +144,7 @@ public static class IntercomInformOps
         string[] want = (s.text ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(c => UiText.Category((ClueCategory)Enum.Parse(typeof(ClueCategory), c.Trim()))).ToArray();
         bool order = options.Count == want.Length;
         for (int i = 0; order && i < want.Length; i++)
-            order = options[i].label.StartsWith(want[i] + ":", StringComparison.Ordinal);
+            order = options[i].label.StartsWith(want[i] + ":", StringComparison.Ordinal) || (want[i] == UiText.Category(ClueCategory.Photo) && options[i].label == UiText.Get("confront.noValueLabel")); // a photo's look key is no text: its entry reads the plain label
         float least = options.Count > 0 ? options.Min(p => p.cap) : 0f;
         Rep(r, $"== {name} at {Screen.width}x{Screen.height}: after the tell entry: {string.Join(" | ", options.Select(p => $"'{p.label}' cap {p.cap:0.0} px ({State(p.button)})"))}; wanted, newest first: {string.Join(", ", want)}");
         bool whole = options.All(p => Whole(p.button.GetComponentInChildren<TMP_Text>(true)));
