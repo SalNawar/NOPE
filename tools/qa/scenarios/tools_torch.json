@@ -173,9 +173,8 @@
       "op": "toolsTorch",
       "name": "reading_a1",
       "path": "P-DIAG",
-      "x2": 0.5,
-      "y2": 0.55,
-      "text": "lit"
+      "text": "lit",
+      "target2": "Office/Desk/Papers/PaperTemplate(Clone)"
     },
     {
       "op": "still",
