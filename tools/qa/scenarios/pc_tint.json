@@ -65,6 +65,14 @@
    "name": "tint_greece"
   },
   {
+   "op": "wait",
+   "f": 3.0
+  },
+  {
+   "op": "still",
+   "name": "tint_greece_late"
+  },
+  {
    "op": "cheat",
    "name": "ForceLeader",
    "text": "egypt"
@@ -76,6 +84,40 @@
   {
    "op": "still",
    "name": "tint_egypt"
+  },
+  {
+   "op": "wait",
+   "f": 3.0
+  },
+  {
+   "op": "still",
+   "name": "tint_egypt_late"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "china"
+  },
+  {
+   "op": "wait",
+   "f": 3.0
+  },
+  {
+   "op": "still",
+   "name": "tint_china"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "greece"
+  },
+  {
+   "op": "wait",
+   "f": 3.0
+  },
+  {
+   "op": "still",
+   "name": "tint_greece_again"
   }
  ]
 }
