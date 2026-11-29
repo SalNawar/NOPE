@@ -3408,8 +3408,8 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: switchboard.hint.dial
-    text: 'A lamp blinks: turn the ring to its emblem, then its era. Seat cells to
-      the mark. Pull MASTER'
+    text: 'A lamp blinks: turn the ring to its emblem, then to the era on the ticket.
+      Seat cells to the mark. Pull MASTER'
     gloss: 0
     tier: 1
   - key: switchboard.legend.origin

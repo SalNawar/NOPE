@@ -750,7 +750,7 @@ public sealed partial class SwitchboardView
             DrawCell(c, dt);
     }
 
-    /// <summary>The call row: an emblem bright while its nation calls; each era pip amber while a traveller waits on that route.</summary>
+    /// <summary>The call row: an emblem bright while its nation calls; the era pips stay dark (gameplay-progression-29: the player reads the era on the ticket, the board does not give it away).</summary>
     private void DrawCalls()
     {
         for (int d = 0; d < _callSlots.Length; d++)
@@ -760,7 +760,7 @@ public sealed partial class SwitchboardView
             if (slot.Emblem.sprite != null)
                 slot.Emblem.color = new Color(EmblemCream.r, EmblemCream.g, EmblemCream.b, calling || _board.WaitingAt(d) > 0 ? 1f : 0.55f);
             for (int e = 0; e < slot.Pips.Length; e++)
-                slot.Pips[e].color = _board.Waiting(new SwitchRoute(d, e)) > 0 ? LampAmber : PipDark;
+                slot.Pips[e].color = PipDark;
         }
     }
 

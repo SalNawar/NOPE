@@ -353,6 +353,7 @@ public sealed class DeskStampTray : MonoBehaviour
                 continue;
             text.font = UiText.PaperFace(daterFont);
             text.text = Word(approved);
+            text.color = Ink(approved);
         }
     }
 
@@ -657,7 +658,7 @@ public sealed class DeskStampTray : MonoBehaviour
 
     /// <summary>A fresh print of the APPROVED (<paramref name="approved"/>) or the DENIED dater at the pad's full density: the verdict's ink on papers leaving unstamped (DeskDocument.ShowVerdict; the paper owns it).</summary>
     public Texture2D Impression(bool approved) =>
-        DaterImpressionArt.Paint(Word(approved), Ink(approved), _dateText, _byLine, daterFont, 1f, _day * 977 + _presses++);
+        DaterImpressionArt.Paint(Word(approved), approved, Ink(approved), _dateText, _byLine, daterFont, 1f, _day * 977 + _presses++);
 
     /// <summary>
     /// The grey tab, TAB (Papers, Please's TAB; the rack is fixed, Saleh's
@@ -940,7 +941,7 @@ public sealed class DeskStampTray : MonoBehaviour
         float density = config != null ? DaterInk.Print(handle.Prints, _day * 31 + (int)handle.Kind, config.daterInkFade, config.daterInkFloor, config.daterInkSpread) : 1f;
         int seed = _day * 977 + _presses * 13 + (int)handle.Kind;
         float twist = (DaterInk.Hash01(seed, 5, 5) * 2f - 1f) * PrintTwist;
-        paper.Stamp(DaterImpressionArt.Paint(Word(approved), Ink(approved), _dateText, _byLine, daterFont, density, seed), handle.PrintAt, twist);
+        paper.Stamp(DaterImpressionArt.Paint(Word(approved), approved, Ink(approved), _dateText, _byLine, daterFont, density, seed), handle.PrintAt, twist);
         handle.Prints++;
     }
 
@@ -1069,7 +1070,7 @@ public sealed class DeskStampTray : MonoBehaviour
             return;
         if (handle.WindowPrint != null)
             Destroy(handle.WindowPrint);
-        handle.WindowPrint = DaterImpressionArt.Paint(Word(handle.Kind == DeskStamp.Approved), Ink(handle.Kind == DeskStamp.Approved), _dateText, _byLine, daterFont, 1f, 0, false);
+        handle.WindowPrint = DaterImpressionArt.Paint(Word(handle.Kind == DeskStamp.Approved), handle.Kind == DeskStamp.Approved, Ink(handle.Kind == DeskStamp.Approved), _dateText, _byLine, daterFont, 1f, 0, false);
         var block = new MaterialPropertyBlock();
         handle.Window.GetPropertyBlock(block);
         block.SetTexture("_BaseMap", handle.WindowPrint);
@@ -1080,7 +1081,17 @@ public sealed class DeskStampTray : MonoBehaviour
     private string Word(bool approved) => UiText.DocumentWord(style == null ? (approved ? "APPROVED" : "DENIED") : approved ? style.approvedStamp : style.deniedStamp);
 
     /// <summary>The verdict word's ink: APPROVED green, DENIED red (Saleh 2026-10-07: easy to tell apart).</summary>
-    private static Color32 Ink(bool approved) => approved ? DaterImpressionArt.ApprovedInk : DaterImpressionArt.DeniedInk;
+    /// <summary>The verdict's ink, tinted by the leading culture's accent (StampInkTint; the plain ink with no leader).</summary>
+    private static Color32 Ink(bool approved)
+    {
+        Color32 ink = approved ? DaterImpressionArt.ApprovedInk : DaterImpressionArt.DeniedInk;
+        CultureThemeService culture = CultureThemeService.Instance;
+        PaletteEntry lead = culture != null && culture.ActiveCultureId != null && culture.ActiveTheme != null ? culture.ActiveTheme.Get(ThemeRoleId.PrimaryAction) : null;
+        if (lead == null || !lead.hasFill)
+            return ink;
+        (float r, float g, float b) t = StampInkTint.Apply(ink.r, ink.g, ink.b, lead.fill.r, lead.fill.g, lead.fill.b);
+        return new Color32((byte)Mathf.RoundToInt(t.r), (byte)Mathf.RoundToInt(t.g), (byte)Mathf.RoundToInt(t.b), ink.a);
+    }
 
     /// <summary>This press's pitch: 1 ± PitchSpread, a value of the press's number (no draw).</summary>
     private float Pitch() => 1f + (DaterInk.Hash01(_day, _presses, 9) * 2f - 1f) * PitchSpread;
