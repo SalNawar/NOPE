@@ -291,6 +291,52 @@ public sealed class HomeUIController : MonoBehaviour
         _propTint = backdrop.color;
         foreach (Image part in _propParts)
             part.color = _propTint;
+        SetLamplight(lateness);
+    }
+
+    /// <summary>The warm lamp colour (not neon; home-night-07) and its alpha at full lateness.</summary>
+    private static readonly Color LamplightColour = new Color(1f, 0.74f, 0.42f, 1f);
+    private const float LamplightMaxAlpha = 0.32f;
+
+    /// <summary>The warm glow over the backdrop, under the props (created on first use).</summary>
+    private Image _lamplight;
+
+    /// <summary>
+    /// Lights the flat when it is late (home-night-07, "turn on more lights as
+    /// the day gets darker"): one warm radial glow over the backdrop whose alpha
+    /// rises with <paramref name="lateness"/>, so a dark room has a lit corner
+    /// of it. The sprite is drawn here (a soft disc), no art file.
+    /// </summary>
+    private void SetLamplight(float lateness)
+    {
+        if (_lamplight == null)
+        {
+            var go = new GameObject("Lamplight", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(backdrop.rectTransform, false);
+            go.transform.SetAsFirstSibling();
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = new Vector2(0.15f, 0.1f);
+            rect.anchorMax = new Vector2(0.85f, 0.95f);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            _lamplight = go.GetComponent<Image>();
+            _lamplight.raycastTarget = false;
+            const int size = 64;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { name = "Lamplight", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var pixels = new Color32[size * size];
+            for (int py = 0; py < size; py++)
+                for (int px = 0; px < size; px++)
+                {
+                    float x = (px + 0.5f) / size * 2f - 1f, y = (py + 0.5f) / size * 2f - 1f;
+                    float a = Mathf.Clamp01(1f - Mathf.Sqrt(x * x + y * y));
+                    pixels[py * size + px] = new Color32(255, 255, 255, (byte)(a * a * 255f));
+                }
+            tex.SetPixels32(pixels);
+            tex.Apply();
+            _lamplight.sprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
+        }
+        Color c = LamplightColour;
+        c.a = LamplightMaxAlpha * Mathf.Clamp01(lateness);
+        _lamplight.color = c;
     }
 
     /// <summary>The backdrop's tint after a late shift, which the props share.</summary>
