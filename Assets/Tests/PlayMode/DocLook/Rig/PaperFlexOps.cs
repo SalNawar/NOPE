@@ -58,9 +58,6 @@ public static class PaperFlexOps
             yield break;
         }
         Vector2 press = box.Value.center;
-        // the swing lasts 0.2 s and its bow follows it frame by frame (BookletFlip.Flex): the editor's uneven frames read it short, so the swing plays at a fixed 60 a second
-        int rate = Time.captureFramerate;
-        Time.captureFramerate = 60;
         runner.Input.Set(press, false);
         yield return QaGame.Frames(2);
         runner.Input.Set(press, true);
@@ -80,7 +77,6 @@ public static class PaperFlexOps
             }
         }
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
-        Time.captureFramerate = rate;
         runner.Input.Set(press, false);
         yield return QaGame.Frames(30);
         float rest = Mathf.Abs(cover.PageBend);
