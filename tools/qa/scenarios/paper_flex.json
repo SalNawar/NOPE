@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "paper-flex (audit documents-20, Saleh: 'make documents behave like paper, not like cardboard'). paperFlex holds a sheet (not a card, not the passport), writes its bend in mm (paperflex.tsv) and the seconds to lie flat after the release; office view and desk view at 1920x1080, office view at 1280x1024."
+   "text": "paper-flex (audit documents-20, Saleh: 'make documents behave like paper, not like cardboard'). paperFlex holds a sheet (not a card, not the passport), writes its bend in mm (paperflex.tsv) and the seconds to lie flat after the release; office view and desk view at 1920x1080, office view at 1280x1024. paper-flex-2: folderFlex turns the open rulebook folder's page in the desk view and passportFlex presses the shut passport in the office view (its pages bend 5 mm or more while they turn), both at 1920x1080."
   },
   {
    "op": "title"
@@ -123,6 +123,59 @@
   {
    "op": "still",
    "name": "pf_office_after"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "call",
+   "target": "DeskRulebook.TakeOut"
+  },
+  {
+   "op": "wait",
+   "f": 40
+  },
+  {
+   "op": "call",
+   "target": "DeskRulebook.Open"
+  },
+  {
+   "op": "wait",
+   "f": 40
+  },
+  {
+   "op": "folderFlex",
+   "name": "desk_1080"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "passportFlex",
+   "name": "office_1080"
+  },
+  {
+   "op": "still",
+   "name": "pf_passport_after"
   }
  ]
 }
