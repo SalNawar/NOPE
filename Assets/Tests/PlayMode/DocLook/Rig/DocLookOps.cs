@@ -93,6 +93,18 @@ public static partial class DocLookOps
             yield break;
         }
         var notes = new List<string>();
+        CompareController compare = Object.FindAnyObjectByType<CompareController>(FindObjectsInactive.Exclude);
+        bool paired = false, aPicked = false; // the pair is released a frame after the pick (its picks with it), so both are read at PairCompared
+        float aNow = 1f;
+        System.Action<CompareEvidence, CompareEvidence> onPair = (x, y) =>
+        {
+            paired = true;
+            aNow = (float)QaGame.Field(papers[0].paper, "_readNow");
+            foreach (object view in (IList)QaGame.Field(papers[0].paper, "_slots"))
+                aPicked |= (bool)QaGame.Field(view, "Picked");
+        };
+        if (compare != null)
+            compare.PairCompared += onPair;
         for (int k = 0; k < 2; k++)
         {
             DeskDocument paper = papers[k].paper;
@@ -113,12 +125,8 @@ public static partial class DocLookOps
             yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
         }
         DeskDocument a = papers[0].paper;
-        float aNow = (float)QaGame.Field(a, "_readNow");
-        bool aPicked = false;
-        foreach (object view in (IList)QaGame.Field(a, "_slots"))
-            aPicked |= (bool)QaGame.Field(view, "Picked");
-        CompareController compare = Object.FindAnyObjectByType<CompareController>(FindObjectsInactive.Exclude);
-        bool paired = compare != null && compare.Paired;
+        if (compare != null)
+            compare.PairCompared -= onPair;
         runner.Assert(id, "DOC-LOOK", aPicked && aNow <= 0f && paired,
                       $"A ({a.name}) lift {aNow:0.00}, picked {aPicked}; pair {paired}", string.Join("; ", notes));
     }

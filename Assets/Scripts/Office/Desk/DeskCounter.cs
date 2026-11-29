@@ -72,7 +72,7 @@ public sealed class DeskCounter : MonoBehaviour
     private const float FadeSeconds = 0.18f;
 
     /// <summary>The mark's size as a share of the strip's depth (the label's box); it lies against the strip's near edge, where the painted counter bar over the strip's far part does not cover it.</summary>
-    private const float MarkShare = 0.65f;
+    private const float MarkShare = 0.8f;
 
     /// <summary>How far each of the mark's two prints lies from the strip's middle (metres): a held paper covers one at most, so the other still names the strip.</summary>
     private const float MarkOffset = 0.33f;

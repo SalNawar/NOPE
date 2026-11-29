@@ -19,13 +19,13 @@ public class DeskZonesTests
     }
 
     [Test]
-    public void TheCounter_AtNineCentimetres_TakesAPaperLetGoSevenCentimetresIn_NotTenCentimetresIn()
+    public void TheCounter_AtSixCentimetres_TakesAPaperLetGoFourCentimetresIn_NotSevenCentimetresIn()
     {
-        const float far = 0.4f, depth = 0.09f; // DeskConfigSO.counterDepth since counter-strip-9cm
-        Assert.IsTrue(DeskZones.OnCounter(far - 0.07f, far, depth), "7 cm in, where the papers came from: handed back");
-        Assert.IsFalse(DeskZones.OnCounter(far - 0.10f, far, depth), "10 cm in: not handed back");
+        const float far = 0.4f, depth = 0.06f; // DeskConfigSO.counterDepth since inspect-controls-rests
+        Assert.IsTrue(DeskZones.OnCounter(far - 0.04f, far, depth), "4 cm in: handed back");
+        Assert.IsFalse(DeskZones.OnCounter(far - 0.07f, far, depth), "7 cm in: not handed back");
         string config = File.ReadAllText(Path.Combine(Path.GetDirectoryName(Here()), "..", "..", "Scripts", "Office", "DeskConfigSO.cs"));
-        StringAssert.Contains("public float counterDepth = 0.09f;", config, "the knob's default (a ScriptableObject field)");
+        StringAssert.Contains("public float counterDepth = 0.06f;", config, "the knob's default (a ScriptableObject field)");
     }
 
     [Test]

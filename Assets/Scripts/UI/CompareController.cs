@@ -61,6 +61,9 @@ public sealed class CompareController : MonoBehaviour
     private float _keptAt;
     private int _keptFrame;
 
+    /// <summary>The frame the second side was picked in: a pair still standing a frame later is released here (Update), for a board that does not release it (it is inactive while the PC is shut).</summary>
+    private int _pairedFrame;
+
     /// <summary>The strip's opacity group (made when the first line fades).</summary>
     private CanvasGroup _stripGroup;
 
@@ -142,7 +145,10 @@ public sealed class CompareController : MonoBehaviour
         PicksChanged?.Invoke();
 
         if (step == CompareStep.Paired)
+        {
+            _pairedFrame = Time.frameCount;
             PairCompared?.Invoke(_pair.A.Evidence, _pair.B.Evidence);
+        }
     }
 
     /// <summary>The present culture's compare colours (CultureThemeService at scene load; piece 6).</summary>
@@ -189,12 +195,15 @@ public sealed class CompareController : MonoBehaviour
     }
 
     /// <summary>
-    /// Fades a kept line out 1.5 s after it showed (MotionTuningSO.resultHoldSeconds; Saleh 2026-10-06,
+    /// Fades a kept line out 1 s after it showed (MotionTuningSO.resultHoldSeconds; Saleh 2026-10-06,
     /// "remove the inspect mode dash line after the result shows"), and takes it away at once when the
     /// player presses anywhere in a later frame (any other action). The logged difference stays in the Deviation Report.
     /// </summary>
     private void Update()
     {
+        // Every listener has read a pair by the next frame: let it go, so its line is a kept result that fades (audit desk-interaction-34: a face against the photo stood through the stamp step).
+        if (_pair.IsPaired && Time.frameCount > _pairedFrame)
+            Release();
         if (!_stripKept || _pair.HasA)
             return;
         MotionTuningSO tuning = UiMotion.Tuning;
