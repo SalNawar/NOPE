@@ -130,14 +130,22 @@ public sealed class DeskPaperDepth : MonoBehaviour
     {
         if (_bendShown.IsFlat)
             return 0f;
-        if (_worn.Count == 0 && _solid == null && face != null && face.sharedMesh != null && face.sharedMesh.isReadable)
+        if (_worn.Count == 0 && _solid == null)
         {
-            // the folder's model (its loose sheets take the flick): read once, for the rig's measure
-            Mesh model = face.sharedMesh;
-            Vector3[] corners = model.vertices;
-            Color[] colours = model.colors;
-            for (int i = 0; i < corners.Length; i++)
-                _worn.Add(new Vector3(corners[i].x, corners[i].y, colours.Length == corners.Length ? colours[i].a : 1f));
+            // the folder's model (its loose sheets take the flick), for the rig's measure: its corners when readable,
+            // else (an imported model is not) a grid over its face, every point as a loose sheet's
+            Mesh model = face != null ? face.sharedMesh : null;
+            if (model != null && model.isReadable)
+            {
+                Vector3[] corners = model.vertices;
+                Color[] colours = model.colors;
+                for (int i = 0; i < corners.Length; i++)
+                    _worn.Add(new Vector3(corners[i].x, corners[i].y, colours.Length == corners.Length ? colours[i].a : 1f));
+            }
+            else
+                for (int i = 0; i <= 8; i++)
+                    for (int j = 0; j <= 8; j++)
+                        _worn.Add(new Vector3(i / 8f - 0.5f, j / 8f - 0.5f, 1f));
         }
         float least = float.MaxValue, most = float.MinValue;
         foreach (Vector3 p in _worn)
