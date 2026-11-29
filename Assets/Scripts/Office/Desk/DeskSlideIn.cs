@@ -236,6 +236,7 @@ public sealed class DeskSlideIn : MonoBehaviour
     /// desk lies in its home's footprint and its px to its silhouette at the
     /// reference height (DeskSlides.ToReference).
     /// </summary>
+    private string _tempLast;
     private void Gather()
     {
         _candidates.Clear();
@@ -265,6 +266,11 @@ public sealed class DeskSlideIn : MonoBehaviour
             bool present = slider.Present, busy = present && slider.Busy, taken = present && slider.Taken;
             bool rides = _shiftOver && busy && slider.Rides();
             bool looks = near && present && !taken && DeskTools.Responds(slider.Id); // a tool slides toward the cursor in the reading view only (Saleh's playtest of 2026-10-28, point 11)
+            if (near && slider.Id == DeskHomeMap.Glasses)
+            {
+                string t = $"[slidecue-temp] glasses looks {looks} present {present} busy {busy} dist {_slides.ToReference(slider.ScreenDistance(_camera, at), _camera.pixelHeight):0}";
+                if (t != _tempLast) { _tempLast = t; UnityEngine.Debug.LogWarning(t + $" at {at}"); }
+            }
             _candidates.Add(SlideCandidate.Found(slider.Id, present, busy, taken, rides, near,
                                                  looks ? ProximityAssist.Rank(_owners, hits, slider.Id) : -1,
                                                  looks && onDesk && slider.RestsOn(deskPoint),
