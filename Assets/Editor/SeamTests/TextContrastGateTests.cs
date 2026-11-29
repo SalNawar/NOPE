@@ -100,6 +100,7 @@ public class TextContrastGateTests
                                                                  "While you were at the desk, an inspector let himself in.", null, null, null, 3);
                 Sprite sprite = picture ? Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 4f, 4f), Vector2.one * 0.5f) : null;
                 typeof(EveningEditionView).GetMethod("Build", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(view, new object[] { page, sprite, false });
+                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)host.transform.Find("Page")); // the check reads where each text sits
                 rows.AddRange(CheckCanvas(host.GetComponent<Canvas>(), picture ? "edition with picture" : "edition"));
             }
             finally
