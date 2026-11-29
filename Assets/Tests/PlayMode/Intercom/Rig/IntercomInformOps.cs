@@ -22,6 +22,7 @@ using UnityEngine.UI;
 /// <item><c>informOpen</c> (name, text = the categories expected, newest first, comma separated): presses the tell entry and asserts the options, their cap heights (still {name}_options) and that every option's text lies inside its plate.</item>
 /// <item><c>informPick</c> (name): presses the first option and asserts the desk's lines and the traveller's answer came and the traveller still stands at the desk.</item>
 /// <item><c>informBack</c> (name): presses "&lt; Back" in the ring's centre, to the hub.</item>
+/// <item><c>informPress</c> (name, text = the pill's label, exact): presses that pill of the ring with the virtual mouse and reports the pills and the bubble after it: a talk entry (Small talk) makes the traveller speak, a menu entry (Look &gt;) lists its sub-menu pills.</item>
 /// <item><c>informLog</c> (name, text = categories, comma separated, each "Category" or "Category=value"): logs one difference per category, in order.</item>
 /// </list>
 /// </summary>
@@ -40,6 +41,7 @@ public static class IntercomInformOps
         QaRunner.RegisterOp("informPick", Pick);
         QaRunner.RegisterOp("informLog", Log);
         QaRunner.RegisterOp("informBack", Back);
+        QaRunner.RegisterOp("informPress", Press);
     }
 
     private static string Name(QaStep s) => QaRunner.Safe(string.IsNullOrEmpty(s.name) ? "step" : s.name);
@@ -178,6 +180,30 @@ public static class IntercomInformOps
         r.Assert($"inform.{name}.spoke", Owner, desk, $"{added.Count} line(s) reached the bubble", "the choice made the traveller speak");
         r.Assert($"inform.{name}.answer", Owner, answer != null && !string.IsNullOrWhiteSpace(answer.Text) && !answer.Text.Contains("{"), answer != null ? $"the traveller answers: '{answer.Text}'" : "no traveller answer", "the traveller answers in their voice, the answer a hint and never evidence");
         r.Assert($"inform.{name}.noVerdict", Owner, still && answer != null && !answer.IsAnswer, $"traveller at the desk {still}; the answer is {(answer != null && answer.IsAnswer ? "evidence" : "no evidence")}", "telling decides nothing and proves nothing");
+        r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"{name}_{Screen.width}x{Screen.height}.png"));
+        yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
+    }
+
+    private static IEnumerator Press(QaRunner r, QaStep s)
+    {
+        string name = Name(s);
+        TravellerWheel wheel = QaGame.Find<TravellerWheel>();
+        List<(Button button, string label, float cap)> before = Pills(wheel);
+        (Button button, string label, float cap) entry = before.FirstOrDefault(p => p.label == s.text);
+        if (entry.button == null || !(QaGame.ScreenPoint(entry.button.gameObject) is Vector2 at))
+        {
+            r.Assert($"inform.{name}.pressed", Owner, false, $"no '{s.text}' pill on the ring to press (ring: {string.Join(" | ", before.Select(p => p.label))})", string.Empty);
+            yield break;
+        }
+        int said = Said(wheel);
+        yield return r.Input.Play(QaPaths.Click(at));
+        yield return Secs(2.5f); // the desk's lines and the traveller's answer reach the bubble, or the sub-menu pills fly out
+        var all = QaGame.Field(wheel, "_said") as List<DialogLine>;
+        List<DialogLine> added = all != null ? all.Skip(said).ToList() : new List<DialogLine>();
+        List<(Button button, string label, float cap)> after = Pills(wheel);
+        bool menu = after.Count > 0 && !after.Select(p => p.label).SequenceEqual(before.Select(p => p.label)) && added.Count == 0;
+        Rep(r, $"== {name}: pressed '{s.text}' at {Screen.width}x{Screen.height} by the virtual mouse; lines said: {string.Join(" / ", added.Select(l => (l.Speaker == DialogSpeaker.Desk ? "desk: " : "traveller: ") + l.Text))}; bubble now: '{(wheel.CurrentLine != null ? wheel.CurrentLine.Text : "none")}'; ring now: {string.Join(" | ", after.Select(p => $"'{p.label}' cap {p.cap:0.0} px"))}");
+        r.Assert($"inform.{name}.worked", Owner, added.Count > 0 || menu, added.Count > 0 ? $"{added.Count} line(s) reached the bubble" : menu ? $"the ring shows its sub-menu: {string.Join(" | ", after.Select(p => p.label))}" : "the press changed nothing", "a talk pill makes the traveller speak, a menu pill opens its pills");
         r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"{name}_{Screen.width}x{Screen.height}.png"));
         yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
     }

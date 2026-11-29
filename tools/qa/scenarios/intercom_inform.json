@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "intercom_inform (night 2026-11-13, audit desk-interaction-02, D5: 'when you catch a mistake you should inform the traveller', wave-c-rests). Day 1 at 1920x1080 and 1280x1024, then day 12 at both. The intercom is clicked with the virtual mouse and every ring pill is pressed with it. Real compare picks: case 2 of seed 12345 has a photo that is not the traveller (the traveller's face, then the passport's Photo box, as person_d1 does); the compare logs DEVIATION LOGGED, and the hub shows NO Tell entry, because a photo held against the face is not askable (Confrontations.Askable, by design). RIG HELP (said in intercom_report.txt): no real pair of seed 12345 on day 1 or day 12 gives an askable difference (the honest travellers of day 1 give none; a photo is not askable; day 12 has no known pair), so informLog raises the workbench's Logged event with a proved deviation that carries a real long value of the case (the passport's destination, a photo key). With no difference logged the hub shows no Tell entry; after one the hub shows 'Tell them >' (cap height at least 11 px), which opens one option per difference, the newest first and at most three (the order of several differences is pinned by ConfrontationsTests); pressing one makes the traveller answer in their voice, with no verdict and no evidence. A long option label wraps at its full size onto more lines and its pill grows in height only; the text lies inside the plate (whole) and its cap height is at least 11 px at 1280x1024."
+   "text": "intercom_inform (night 2026-11-13, audit desk-interaction-02, D5: 'when you catch a mistake you should inform the traveller', wave-c-rests). Day 1 at 1920x1080 and 1280x1024, then day 12 at both. The intercom is clicked with the virtual mouse and the pills are pressed with it: Small talk, Look > and Back at 1920x1080 and 1280x1024 (Small talk once per traveller, it is spent after), and the Tell entry and its options. Real compare picks: case 2 of seed 12345 has a photo that is not the traveller (the traveller's face, then the passport's Photo box, as person_d1 does); the compare logs DEVIATION LOGGED, and the hub shows NO Tell entry, because a photo held against the face is not askable (Confrontations.Askable, by design). RIG HELP (said in intercom_report.txt): no real pair of seed 12345 on day 1 or day 12 gives an askable difference (the honest travellers of day 1 give none; a photo is not askable; day 12 has no known pair), so informLog raises the workbench's Logged event with a proved deviation that carries a real long value of the case (the passport's destination, a photo key). With no difference logged the hub shows no Tell entry; after one the hub shows 'Tell them >' (cap height at least 11 px), which opens one option per difference, the newest first and at most three (the order of several differences is pinned by ConfrontationsTests); pressing one makes the traveller answer in their voice, with no verdict and no evidence. A long option label wraps at its full size onto more lines and its pill grows in height only; the text lies inside the plate (whole) and its cap height is at least 11 px at 1280x1024."
   },
   {
    "op": "title"
@@ -61,6 +61,20 @@
   {
    "op": "still",
    "name": "d1_nopaper_ring"
+  },
+  {
+   "op": "informPress",
+   "name": "d1_talk_1920",
+   "text": "Small talk"
+  },
+  {
+   "op": "informPress",
+   "name": "d1_look_1920",
+   "text": "Look >"
+  },
+  {
+   "op": "informBack",
+   "name": "d1_look_1920"
   },
   {
    "op": "call",
@@ -257,6 +271,20 @@
    "name": "d1_1280_ring"
   },
   {
+   "op": "informPress",
+   "name": "d1_talk_1280",
+   "text": "Small talk"
+  },
+  {
+   "op": "informPress",
+   "name": "d1_look_1280",
+   "text": "Look >"
+  },
+  {
+   "op": "informBack",
+   "name": "d1_look_1280"
+  },
+  {
    "op": "informOpen",
    "name": "d1_1280",
    "text": "Destination"
@@ -344,6 +372,20 @@
    "name": "d12_none_ring"
   },
   {
+   "op": "informPress",
+   "name": "d12_talk_1920",
+   "text": "Small talk"
+  },
+  {
+   "op": "informPress",
+   "name": "d12_look_1920",
+   "text": "Look >"
+  },
+  {
+   "op": "informBack",
+   "name": "d12_look_1920"
+  },
+  {
    "op": "call",
    "target": "TravellerWheel.Close"
   },
@@ -415,6 +457,15 @@
    "op": "informRead",
    "name": "d12_1280",
    "text": "has"
+  },
+  {
+   "op": "informPress",
+   "name": "d12_look_1280",
+   "text": "Look >"
+  },
+  {
+   "op": "informBack",
+   "name": "d12_look_1280"
   },
   {
    "op": "informOpen",
