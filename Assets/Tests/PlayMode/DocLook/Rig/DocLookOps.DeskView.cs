@@ -504,7 +504,9 @@ public static partial class DocLookOps
             lid.localRotation = shut;
             yield return null;
         }
+        table.Add(string.Format(CultureInfo.InvariantCulture, "at rest cam {0}, lid {1}, scanner {2}", cam.transform.position.ToString("F3"), lid.position.ToString("F3"), scanner.transform.position.ToString("F3")));
         float worstOut = 0f, bestAngle = 0f;
+        string peak = string.Empty;
         Rect widestRect = default;
         bool stillTaken = false;
         float end = Time.unscaledTime + Mathf.Max(0.5f, step.f);
@@ -517,8 +519,9 @@ public static partial class DocLookOps
             {
                 bestAngle = angle;
                 widestRect = rect;
+                peak = string.Format(CultureInfo.InvariantCulture, "peak cam {0}, lid {1}, scanner {2}", cam.transform.position.ToString("F3"), lid.position.ToString("F3"), scanner.transform.position.ToString("F3"));
             }
-            if (!stillTaken && angle > 30f && !runner.Recorder.StillPending && Mathf.Abs(angle - 90f) < 8f)
+            if (!stillTaken && angle > 30f && !runner.Recorder.StillPending && angle > 70f)
             {
                 runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
                 stillTaken = true;
@@ -526,7 +529,7 @@ public static partial class DocLookOps
             yield return null;
         }
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
-        runner.Assert(id, "SCANNER-LID-FRAME", bestAngle > 20f && worstOut <= 0.5f, $"{Screen.width}x{Screen.height}, lid opened {bestAngle:0.0} deg, {worstOut:0.0} px outside the frame", string.Format(CultureInfo.InvariantCulture, "widest lid rect x {0:0}..{1:0}, y {2:0}..{3:0} of {4}x{5}; px outside by opening: {6}", widestRect.xMin, widestRect.xMax, widestRect.yMin, widestRect.yMax, Screen.width, Screen.height, string.Join(", ", table)));
+        runner.Assert(id, "SCANNER-LID-FRAME", bestAngle > 20f && worstOut <= 0.5f, $"{Screen.width}x{Screen.height}, lid opened {bestAngle:0.0} deg, {worstOut:0.0} px outside the frame", string.Format(CultureInfo.InvariantCulture, "widest lid rect x {0:0}..{1:0}, y {2:0}..{3:0} of {4}x{5}; px outside by opening: {6}", widestRect.xMin, widestRect.xMax, widestRect.yMin, widestRect.yMax, Screen.width, Screen.height, string.Join(", ", table) + "; " + peak));
     }
 
     /// <summary>How many pixels of <paramref name="lid"/>'s mesh boxes lie outside the screen (0: whole), and their screen rect.</summary>
