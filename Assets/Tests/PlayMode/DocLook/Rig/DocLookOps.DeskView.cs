@@ -414,11 +414,8 @@ public static partial class DocLookOps
             foreach (Transform t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude))
                 if (t.name == n && (n != "Board" || (t.parent != null && t.parent.name.StartsWith("Switchboard on the wall"))))
                     go = t.gameObject;
-            // The painted scanner's lid stands open as painted (DeskPaintedMap.PaintedLid, not hinged): the body is asserted, the lid with it is in the detail.
-            Rect? r = go != null ? RenderedRect(go, n == "Desk_Scanner" ? DeskPaintedMap.PaintedLid : null) : null;
-            Rect? withLid = go != null && n == "Desk_Scanner" ? RenderedRect(go) : null;
-            if (withLid != null)
-                detail.Add(string.Format(CultureInfo.InvariantCulture, "{0} with its lid x {1:0}..{2:0}", n, withLid.Value.xMin, withLid.Value.xMax));
+            // The painted scanner's lid rests shut (DeskScanner.BindPaintedLid), so the scanner is asserted whole with its lid.
+            Rect? r = go != null ? RenderedRect(go) : null;
             if (r == null)
             {
                 detail.Add($"{n}: not on the screen or not found");
@@ -430,6 +427,27 @@ public static partial class DocLookOps
             detail.Add(string.Format(CultureInfo.InvariantCulture, "{0} x {1:0}..{2:0}, y {3:0}..{4:0} ({5:0} wide) of {6}x{7}", n, b.xMin, b.xMax, b.yMin, b.yMax, b.width, Screen.width, Screen.height));
             if (step.text == "rack" && n != "Board" && n != "DeskMat" && (b.xMin < 0f || b.yMin < 0f || b.xMax > Screen.width || b.yMax > Screen.height))
                 wrong.Add($"{n} is cut by the screen edge");
+        }
+        // The glasses lie inside their tray (wave-f-rests, desk-interaction-55): every vertex of the glasses within the glasses home's width, whatever the view.
+        DeskHome tray = DeskLayout.HomeOf(DeskHomeMap.Glasses);
+        Transform glasses = null;
+        foreach (Transform t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude))
+            if (t.name == "Desk_Glasses")
+                glasses = t;
+        if (tray != null && glasses != null && DeskLayout.Bound)
+        {
+            float gx0 = float.MaxValue, gx1 = float.MinValue, gy0 = float.MaxValue, gy1 = float.MinValue;
+            foreach (MeshFilter mf in glasses.GetComponentsInChildren<MeshFilter>(false))
+                if (mf.sharedMesh != null && mf.GetComponent<Renderer>() is Renderer gr && gr.enabled)
+                    foreach (Vector3 v in mf.sharedMesh.vertices)
+                    {
+                        Vector2 c = DeskLayout.Frame.Local(mf.transform.TransformPoint(v));
+                        gx0 = Mathf.Min(gx0, c.x); gx1 = Mathf.Max(gx1, c.x); gy0 = Mathf.Min(gy0, c.y); gy1 = Mathf.Max(gy1, c.y);
+                    }
+            float tx0 = tray.x - tray.width / 2f, tx1 = tray.x + tray.width / 2f;
+            detail.Add(string.Format(CultureInfo.InvariantCulture, "glasses frame x {0:0.000}..{1:0.000} y {2:0.000}..{3:0.000} in the home x {4:0.000}..{5:0.000} y {6:0.000}..{7:0.000}", gx0, gx1, gy0, gy1, tx0, tx1, tray.y - tray.depth / 2f, tray.y + tray.depth / 2f));
+            if (gx0 < tx0 - 0.001f || gx1 > tx1 + 0.001f)
+                wrong.Add("the glasses cross a wall of their tray");
         }
         runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");

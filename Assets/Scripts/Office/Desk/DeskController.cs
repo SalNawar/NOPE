@@ -698,7 +698,7 @@ public sealed partial class DeskController : MonoBehaviour
         // one dropped on the busy scanner waited on the desk: it comes back to where it was last picked up (its PickUpPosition), in the zone it lay in there (DeskPapers.Tick and Lift); docked meanwhile, its size changes only once it is clear
         if (paper.Zone != _state.ZoneOf(done))
             paper.SetZone(_state.ZoneOf(done), false);
-        CarryOut(paper, Rest(paper, paper.Drag.PickUpPosition, false));
+        CarryOut(paper, EjectRest(paper, paper.Drag.PickUpPosition));
         scanner.Pulse();
         _scansToday++;
         RefreshHint();
@@ -963,18 +963,47 @@ public sealed partial class DeskController : MonoBehaviour
     /// </summary>
     private int FirstClearSpot(DeskDocument paper)
     {
-        Vector3 origin = surface.transform.position, right = RestRight, forward = RestForward;
-        (float x, float y) Local(Vector3 world) => (Vector3.Dot(world - origin, right), Vector3.Dot(world - origin, forward));
+        (float x, float y) Local(Vector3 world) => DeskLocal(world);
+        return DeskZones.FirstClear(k => Local(counter.Spot(k)), _handedOver, 2 * config.counterSpots, TakenRects(paper, true), paper.ZoneSize.x, paper.ZoneSize.y, CounterGap);
+    }
+
+    /// <summary>A world point in the desk's rest frame (right, forward) from the surface's origin.</summary>
+    private (float x, float y) DeskLocal(Vector3 world)
+    {
+        Vector3 d = world - surface.transform.position;
+        return (Vector3.Dot(d, RestRight), Vector3.Dot(d, RestForward));
+    }
+
+    /// <summary>The rectangles of the papers lying on the desk (centre x, centre y, width, height in the desk's rest frame), <paramref name="paper"/> and docked papers left out; a paper still sliding counts where it lands. <paramref name="counterOnly"/>: only those on the counter.</summary>
+    private List<(float x, float y, float w, float h)> TakenRects(DeskDocument paper, bool counterOnly)
+    {
         var taken = new List<(float x, float y, float w, float h)>();
         for (int j = 0; j < _papers.Count; j++)
         {
             DeskDocument other = _papers[j];
-            if (other == null || other == paper || other.Zone != DeskZone.Counter || other.IsDocked)
+            if (other == null || other == paper || other.IsDocked || (counterOnly && other.Zone != DeskZone.Counter))
                 continue;
-            (float x, float y) = Local(other.IsSliding && _handTarget.TryGetValue(j, out Vector3 landing) ? landing : other.transform.position);
+            (float x, float y) = DeskLocal(other.IsSliding && _handTarget.TryGetValue(j, out Vector3 landing) ? landing : other.transform.position);
             taken.Add((x, y, other.ZoneSize.x, other.ZoneSize.y));
         }
-        return DeskZones.FirstClear(k => Local(counter.Spot(k)), _handedOver, 2 * config.counterSpots, taken, paper.ZoneSize.x, paper.ZoneSize.y, CounterGap);
+        return taken;
+    }
+
+    /// <summary>How many places beside its pick-up place a machine tries for an ejected paper.</summary>
+    private const int EjectTries = 8;
+
+    /// <summary>
+    /// Where a paper a machine ejects rests: its pick-up place <paramref name="pickUp"/> (Rest) when no other paper lies there,
+    /// else the first place beside it, right then left, that lies clear the same way the counter's spots do (DeskZones.FirstClear;
+    /// documents-15: a paper the player put there during the scan is never moved, D67); with no clear place, the pick-up place.
+    /// </summary>
+    private Vector3 EjectRest(DeskDocument paper, Vector3 pickUp)
+    {
+        if (surface == null)
+            return Rest(paper, pickUp, false);
+        float step = paper.ZoneSize.x + CounterGap;
+        Vector3 At(int k) => Rest(paper, pickUp + RestRight * (((k + 1) / 2) * (k % 2 == 1 ? 1 : -1) * step), false);
+        return At(DeskZones.FirstClear(k => DeskLocal(At(k)), 0, EjectTries, TakenRects(paper, false), paper.ZoneSize.x, paper.ZoneSize.y, CounterGap));
     }
 
     /// <summary>The room kept between two papers handed over on the counter (metres).</summary>
@@ -1281,7 +1310,7 @@ public sealed partial class DeskController : MonoBehaviour
             {
                 if (!_papers.Contains(paper))
                     return;
-                Vector3 home = Rest(paper, back, false);
+                Vector3 home = EjectRest(paper, back);
                 Vector3 at = paper.CarriedFrom;
                 List<Vector3> outWay = where == MachineDock.Slot
                     ? Points(DockPath.OutOf(Tuple(mouth), slot.way.x, slot.way.z, half, inside, dock.Casing, Tuple(home), Casings(), Grow(paper), config.dockClearance))

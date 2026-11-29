@@ -1181,6 +1181,8 @@ public sealed class OfficeSceneBinder : MonoBehaviour
                 FitSweep(s, sweep, b);
             }
             PaintAddOns(s, b);
+            if (body.Find(DeskPaintedMap.PaintedLid) is Transform paintedLid)
+                scanner.BindPaintedLid(paintedLid);
         }
         return look;
     }

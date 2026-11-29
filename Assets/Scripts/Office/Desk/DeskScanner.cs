@@ -75,6 +75,8 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
 
     private Spring _lid;
     private Quaternion _lidRest = Quaternion.identity;
+    private Transform _paintedLid;
+    private Quaternion _paintedOpen = Quaternion.identity;
     private bool _lidOpen, _near, _scanning, _rested;
     private float _sinceScan = float.PositiveInfinity, _refused;
     private int _count = -1;
@@ -133,6 +135,18 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
         sweepBar.localPosition = new Vector3(p.x, p.y, Mathf.Lerp(sweepZ.x, sweepZ.y, Mathf.Clamp01(progress)));
     }
 
+    /// <summary>
+    /// Binds the painted desk's lid (<paramref name="lid"/>, baked standing open about its hinge) to the lid's spring: it rests shut (its
+    /// parent's own turn, the identity) and opens to its baked pose as the lid opens, so no open lid is cut at the screen's edge in the
+    /// desk view (wave-f-rests, desk-interaction-10).
+    /// </summary>
+    public void BindPaintedLid(Transform lid)
+    {
+        _paintedLid = lid;
+        _paintedOpen = lid.localRotation;
+        lid.localRotation = Quaternion.SlerpUnclamped(Quaternion.identity, _paintedOpen, _lid.Value);
+    }
+
     /// <summary>A dragged paper's pointer is near the scanner (<paramref name="near"/>: DeskController while a paper is dragged; false when it is let go): the lid opens for it.</summary>
     public void SetNear(bool near) => _near = near;
 
@@ -158,13 +172,16 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
             if (lid != null)
                 PlayCue(open ? SoundCues.ScannerLidOpen : SoundCues.ScannerLidClose, open ? lidOpenSound : lidCloseSound);
         }
-        if (lid != null && !_lid.AtRest)
+        if ((lid != null || _paintedLid != null) && !_lid.AtRest)
         {
             if (UiMotion.Amount.Still)
                 _lid.Snap(_lid.Target);
             else
                 _lid.Step(dt, knobs.Get(knobs.scannerLidFeel), 1e-3f, 0.02f);
-            lid.localRotation = Quaternion.AngleAxis(knobs.scannerLidAngle * _lid.Value, Vector3.right) * _lidRest;
+            if (lid != null)
+                lid.localRotation = Quaternion.AngleAxis(knobs.scannerLidAngle * _lid.Value, Vector3.right) * _lidRest;
+            if (_paintedLid != null)
+                _paintedLid.localRotation = Quaternion.SlerpUnclamped(Quaternion.identity, _paintedOpen, _lid.Value);
         }
         if (_refused > 0f)
         {

@@ -25,6 +25,53 @@ public static class DocsOverlapOps
     {
         QaRunner.RegisterOp("paperPairs", PairsOp);
         QaRunner.RegisterOp("paperRim", RimOp);
+        QaRunner.RegisterOp("dropOnPickUp", DropOnPickUpOp);
+        QaRunner.RegisterOp("paperStayed", StayedOp);
+    }
+
+    private static DeskDocument _placed;
+    private static Vector3 _placedAt;
+
+    /// <summary>
+    /// <c>dropOnPickUp</c> (wave-f-rests, documents-15 rest): while a scan runs, drags another counter paper onto the pick-up place the scanned paper
+    /// will come back to; asserts it lies there (<c>ejectRest.dropped</c>). <c>paperStayed</c> then asserts the player's paper did not move (D67).
+    /// </summary>
+    private static IEnumerator DropOnPickUpOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        Camera eye = QaGame.PointerCamera();
+        DeskDocument scanned = null, other = null;
+        foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+            if (p.IsDocked && p.Drag != null)
+                scanned = p;
+        foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+            if (p != scanned && p.Sheet != null && p.Zone == DeskZone.Counter && !p.IsSliding && !p.IsDocked)
+            {
+                other = p;
+                break;
+            }
+        Vector2? from = other != null ? QaGame.ScreenPoint(other.gameObject) : null;
+        if (scanned == null || other == null || eye == null || from == null)
+        {
+            runner.Assert("ejectRest.dropped", "docs-overlap", false, "no scanned paper or no second counter paper", "a paper is on the scanner and another on the counter");
+            yield break;
+        }
+        Vector3 spot = scanned.Drag.PickUpPosition;
+        Vector3 to = eye.WorldToScreenPoint(spot);
+        yield return runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, from.Value, new Vector2(to.x, to.y), new Vector2(Screen.width, Screen.height)));
+        yield return QaGame.Frames(45);
+        _placed = other;
+        _placedAt = other.transform.position;
+        Vector3 d = other.transform.position - spot;
+        d.y = 0f;
+        runner.Assert("ejectRest.dropped", "docs-overlap", d.magnitude < 0.06f, $"the player's paper #{other.Index} lies {d.magnitude * 100f:0.0} cm from the pick-up place", "within 6 cm of the pick-up place");
+    }
+
+    private static IEnumerator StayedOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        float moved = _placed != null ? Vector3.Distance(_placed.transform.position, _placedAt) : float.NaN;
+        runner.Assert("ejectRest.playerPaperStayed", "docs-overlap", moved < 0.001f, $"the player's paper moved {moved * 1000f:0.0} mm since it was dropped", "D67: the desk never moves a paper after the release");
     }
 
     private static IEnumerator PairsOp(QaRunner runner, QaStep step)

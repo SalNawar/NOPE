@@ -466,6 +466,9 @@
    "name": "d20_scan_in"
   },
   {
+   "op": "dropOnPickUp"
+  },
+  {
    "op": "wait",
    "f": 12
   },
@@ -476,6 +479,9 @@
   {
    "op": "paperPairs",
    "name": "d20_scan_out"
+  },
+  {
+   "op": "paperStayed"
   },
   {
    "op": "res",
