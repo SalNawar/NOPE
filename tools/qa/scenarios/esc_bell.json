@@ -160,7 +160,8 @@
   },
   {
    "op": "escBellState",
-   "name": "q_leaves_pc"
+   "name": "q_leaves_pc",
+   "text": "settings=0 pc=0 desk=0"
   },
   {
    "op": "deskViewClick",
@@ -181,7 +182,8 @@
   },
   {
    "op": "escBellState",
-   "name": "esc_desk_view_first"
+   "name": "esc_desk_view_first",
+   "text": "desk=0 settings=0 pc=0"
   },
   {
    "op": "still",
@@ -197,7 +199,8 @@
   },
   {
    "op": "escBellState",
-   "name": "esc_desk_view_second"
+   "name": "esc_desk_view_second",
+   "text": "settings=1 pc=1"
   },
   {
    "op": "still",
@@ -213,7 +216,8 @@
   },
   {
    "op": "escBellState",
-   "name": "q_leaves_pc_again"
+   "name": "q_leaves_pc_again",
+   "text": "pc=0 settings=0"
   },
   {
    "op": "key",
@@ -225,7 +229,8 @@
   },
   {
    "op": "escBellState",
-   "name": "q_opens_pc"
+   "name": "q_opens_pc",
+   "text": "pc=1"
   },
   {
    "op": "key",
@@ -237,7 +242,8 @@
   },
   {
    "op": "escBellState",
-   "name": "esc_on_pc"
+   "name": "esc_on_pc",
+   "text": "settings=1 pc=1"
   },
   {
    "op": "still",
