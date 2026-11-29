@@ -451,7 +451,7 @@ public sealed class DeskStampTray : MonoBehaviour
         rack.localScale = Vector3.one * config.stampDrawerScale;
         rack.position -= Vector3.up * Underside();
         _laidAt = rack.position;
-        _laidNear = -rack.forward; // the rack's +z points away from the chair (LayShadow)
+        _laidNear = -frame.Forward; // the desk's way toward the chair (the rack itself is turned by its bay's yaw)
         _laid = true;
         rack.gameObject.SetActive(true);
         LayShadow();
