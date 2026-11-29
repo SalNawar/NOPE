@@ -481,7 +481,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         FormLook look = form.Spec.look ?? new FormLook();
         FormArt art = ArtLayout.IsArt(form.Spec) ? look.art : null;
         _frame = look.frame;
-        Debug.LogWarning($"[docnation] {form.Data.FormNumber} cover={form.Data.Cover} emblem={form.Data.Emblem} fixed={form.Spec.fixedPage} art={art != null}");
         FormPalette palette = look.Palette(style.Palette());
         float height = config.paperSize.y * look.Scale;
         Resize(new Vector2(height * look.AspectOr(style.metrics.aspect), height));
