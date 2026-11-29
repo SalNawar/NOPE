@@ -51,8 +51,11 @@ public sealed class ShiftLedger
     /// <summary>The stability the shift's strandings moved at its end (a tremor's loss; signed).</summary>
     public float strandingStabilityDelta;
 
-    /// <summary>Every fine of the shift: the wrong-decision penalties and the stranding fines (the statement's FINES cell).</summary>
-    public int TotalFines => TotalPenalties + strandingFines;
+    /// <summary>The wait fee the shift's waiting calls cost (the switchboard's WaitFeePerSecond; charged as it grew). Its own line on the report, not a wrong-decision penalty.</summary>
+    public int waitFees;
+
+    /// <summary>Every fine of the shift: the wrong-decision penalties, the stranding fines and the wait fee (the statement's FINES cell).</summary>
+    public int TotalFines => TotalPenalties + strandingFines + waitFees;
 
     /// <summary>Other money the shift moved at its end, signed: what its completed dialogs' effects added to the wallet (a bribe taken; DayCycle.CloseShift). The shift report shows it (lesson 5: no number hidden).</summary>
     public int otherMoney;
