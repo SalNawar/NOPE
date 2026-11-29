@@ -6,7 +6,7 @@
 public static class ResultFade
 {
     /// <summary>The seconds a result stays before it fades (MotionTuningSO.resultHoldSeconds tunes it).</summary>
-    public const float DefaultHold = 1.5f;
+    public const float DefaultHold = 0.25f;
 
     /// <summary>The fade's length when no tuning asset is bound (the screen transitions' length).</summary>
     public const float DefaultFade = 0.25f;
