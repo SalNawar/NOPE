@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "desk-interaction-61 (Saleh 2026-10-19: translation glasses on the desk; the player clicks to put them on, then hover translates). Real input at 1920x1080. A click on the glasses puts them on (the pair leaves the stand, the lens reads), a click on their stand takes them off (the lens reads nothing). Day 11 is the lens's day. The hover reaches the newspaper and a desk paper with the glasses on and neither with them off. The world's language is forced to Greek (cheat ForceLeader) so the newspaper and the papers carry foreign words: the October scenario tools_lens met none at this seed (0 candidate texts at the base too). The newspaper sweep runs along the masthead (a big label; the small price and edition labels met a hover with no word translated at the first try)."
+   "text": "desk-interaction-61 (Saleh 2026-10-19: translation glasses on the desk; the player clicks to put them on, then hover translates). Real input at 1920x1080. A click on the glasses puts them on (the pair leaves the stand, the lens reads), a click on their stand takes them off (the lens reads nothing). Day 11 is the lens's day. The hover reaches the newspaper and a desk paper with the glasses on and neither with them off. The world's language is forced to Greek (cheat ForceLeader) so the newspaper and the papers carry foreign words: the October scenario tools_lens met none at this seed (0 candidate texts at the base too). The newspaper sweep runs along the masthead (a big label; the small price and edition labels met a hover with no word translated at the first try). The rig's y is from the bottom: the masthead lies at 0.795."
   },
   {
    "op": "title"
@@ -67,9 +67,9 @@
    "op": "toolsLens",
    "name": "newspaper_on",
    "x": 0.42,
-   "y": 0.205,
+   "y": 0.795,
    "x2": 0.6,
-   "y2": 0.205,
+   "y2": 0.795,
    "f": 3,
    "text": "reach"
   },
@@ -210,9 +210,9 @@
    "op": "toolsLens",
    "name": "newspaper_off",
    "x": 0.42,
-   "y": 0.205,
+   "y": 0.795,
    "x2": 0.6,
-   "y2": 0.205,
+   "y2": 0.795,
    "f": 3,
    "text": "none"
   },
