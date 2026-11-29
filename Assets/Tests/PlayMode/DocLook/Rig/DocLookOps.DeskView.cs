@@ -439,8 +439,10 @@ public static partial class DocLookOps
             float gx0 = float.MaxValue, gx1 = float.MinValue, gy0 = float.MaxValue, gy1 = float.MinValue;
             foreach (MeshFilter mf in glasses.GetComponentsInChildren<MeshFilter>(false))
                 if (mf.sharedMesh != null && mf.GetComponent<Renderer>() is Renderer gr && gr.enabled)
-                    foreach (Vector3 v in mf.sharedMesh.vertices)
+                    for (int i = 0; i < 8; i++) // the mesh bounds' corners: the vertices are not readable at runtime (isReadable is false)
                     {
+                        Bounds mb = mf.sharedMesh.bounds;
+                        Vector3 v = new Vector3((i & 1) == 0 ? mb.min.x : mb.max.x, (i & 2) == 0 ? mb.min.y : mb.max.y, (i & 4) == 0 ? mb.min.z : mb.max.z);
                         Vector2 c = DeskLayout.Frame.Local(mf.transform.TransformPoint(v));
                         gx0 = Mathf.Min(gx0, c.x); gx1 = Mathf.Max(gx1, c.x); gy0 = Mathf.Min(gy0, c.y); gy1 = Mathf.Max(gy1, c.y);
                     }
