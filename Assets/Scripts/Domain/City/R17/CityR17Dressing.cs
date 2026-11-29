@@ -10,8 +10,8 @@ using System.Collections.Generic;
 /// </summary>
 public sealed class CityR17Dressing
 {
-    // shortcut: the two rows sit inside the hall's front windows (plate y 60 to 540); move them if that rect moves.
-    private static readonly double[] RowsY = { 300, 430 };
+    // shortcut: the two rows sit inside the hall's front windows (plate y 60 to 540, the left windows y 0 to 319); move them if that rect moves.
+    private static readonly double[] RowsY = { 230, 400 };
     private static readonly string[] Fleet = { "taxi", "compact", "coupe" };
     private const int Liveries = 10;
 
