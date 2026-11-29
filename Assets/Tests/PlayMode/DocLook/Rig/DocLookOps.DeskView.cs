@@ -32,6 +32,7 @@ public static partial class DocLookOps
         QaRunner.RegisterOp("deskViewLift", DeskViewLiftOp);
         QaRunner.RegisterOp("deskViewRack", DeskViewRackOp);
         QaRunner.RegisterOp("deskViewObjects", DeskViewObjectsOp);
+        QaRunner.RegisterOp("scannerLidFrame", ScannerLidFrameOp);
     }
 
     /// <summary>
@@ -465,6 +466,63 @@ public static partial class DocLookOps
             }
         }
         return span;
+    }
+
+    /// <summary>
+    /// <c>scannerLidFrame</c> (scanner-lid-in-frame, Saleh 2026-11-07 "Scanner is fading on top view from the right side"): for <c>f</c> seconds
+    /// (a scan's run and the lid's open time after it) every frame measures the painted lid's mesh boxes on the screen; takes a still at the
+    /// widest opening and asserts <c>scannerLidFrame.&lt;name&gt;</c>: 0 px of the lid outside the screen at every frame, and the lid did open.
+    /// </summary>
+    private static IEnumerator ScannerLidFrameOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string id = "scannerLidFrame." + (string.IsNullOrEmpty(step.name) ? "lid" : step.name);
+        Camera cam = QaGame.PointerCamera();
+        DeskScanner scanner = QaGame.Find<DeskScanner>();
+        Transform lid = null;
+        foreach (Transform t in scanner != null ? scanner.GetComponentsInChildren<Transform>(false) : new Transform[0])
+            if (t.name == DeskPaintedMap.PaintedLid)
+                lid = t;
+        if (cam == null || lid == null)
+        {
+            runner.Assert(id, "SCANNER-LID-FRAME", false, "no camera or no painted lid", string.Empty);
+            yield break;
+        }
+        float worstOut = 0f, widest = -1f, bestAngle = 0f;
+        Rect widestRect = default;
+        bool stillTaken = false;
+        float end = Time.unscaledTime + Mathf.Max(0.5f, step.f);
+        while (Time.unscaledTime < end)
+        {
+            float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+            foreach (MeshFilter mf in lid.GetComponentsInChildren<MeshFilter>(false))
+            {
+                if (mf.sharedMesh == null || !(mf.GetComponent<Renderer>() is Renderer r) || !r.enabled)
+                    continue;
+                Bounds b = mf.sharedMesh.bounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 s = cam.WorldToScreenPoint(mf.transform.TransformPoint(new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z)));
+                    x0 = Mathf.Min(x0, s.x); y0 = Mathf.Min(y0, s.y); x1 = Mathf.Max(x1, s.x); y1 = Mathf.Max(y1, s.y);
+                }
+            }
+            float angle = Quaternion.Angle(Quaternion.identity, lid.localRotation);
+            float outside = Mathf.Max(0f, -x0, x1 - Screen.width, -y0, y1 - Screen.height);
+            worstOut = Mathf.Max(worstOut, outside);
+            if (angle > bestAngle)
+            {
+                bestAngle = angle;
+                widestRect = Rect.MinMaxRect(x0, y0, x1, y1);
+            }
+            if (!stillTaken && angle > 0.98f * Mathf.Max(bestAngle, 1f) && angle > 30f && !runner.Recorder.StillPending && outside >= worstOut)
+            {
+                runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
+                stillTaken = true;
+            }
+            yield return null;
+        }
+        yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+        runner.Assert(id, "SCANNER-LID-FRAME", bestAngle > 20f && worstOut <= 0.5f, $"{Screen.width}x{Screen.height}, lid opened {bestAngle:0.0} deg, {worstOut:0.0} px outside the frame", string.Format(CultureInfo.InvariantCulture, "widest lid rect x {0:0}..{1:0}, y {2:0}..{3:0} of {4}x{5}", widestRect.xMin, widestRect.xMax, widestRect.yMin, widestRect.yMax, Screen.width, Screen.height));
     }
 
     /// <summary>The screen rect of what <paramref name="go"/> draws (its enabled renderers' bounds, no click boxes, text excluded), or null.</summary>

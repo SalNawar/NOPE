@@ -1,0 +1,104 @@
+{
+ "name": "scanner_lid_in_frame_1280",
+ "owner": "SCANNER-LID-IN-FRAME",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "scanner-lid-in-frame (Saleh 2026-11-07: the scanner must not fade on the right). Day 12 with every item. The passport goes onto the scanner in the desk view; scannerLidFrame samples the painted lid's screen box every frame for the scan and the open time after it: 0 px outside the frame, a still at the widest opening. Run at 1920x1080 and 1280x1024."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "track",
+   "name": "passport",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "track",
+   "name": "scanner",
+   "target": "Scanner"
+  },
+  {
+   "op": "drag",
+   "name": "counter_to_desk",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "target2": "Scanner"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "top_rest"
+  },
+  {
+   "op": "drag",
+   "name": "top_to_scanner",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.89,
+   "y2": 0.43
+  },
+  {
+   "op": "scannerLidFrame",
+   "name": "scan",
+   "f": 5.0
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  }
+ ]
+}
