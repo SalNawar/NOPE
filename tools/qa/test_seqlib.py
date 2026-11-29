@@ -98,6 +98,31 @@ class FlickerTests(unittest.TestCase):
         self.assertTrue(seqlib.flicker(frames, moving, static_only=True)['pass'])
 
 
+class WindowTests(unittest.TestCase):
+    def test_steady_lit_squares_give_no_toggles(self):
+        frames = flat(30, 20)
+        for f in frames:
+            f[10:14, 10:14] = 200
+        self.assertEqual(0, max(seqlib.window_toggles(frames)))
+
+    def test_a_square_turning_off_for_one_frame_is_counted(self):
+        frames = flat(30, 20)
+        for f in frames:
+            f[10:14, 10:14] = 200
+        frames[7][10:14, 10:14] = 30
+        self.assertGreaterEqual(max(seqlib.window_toggles(frames)), 12)
+
+    def test_a_dark_flicker_is_not_a_window(self):
+        frames = flat(30, 20)
+        frames[7][10:14, 10:14] = 90
+        self.assertEqual(0, max(seqlib.window_toggles(frames)))
+
+    def test_a_wide_edge_is_not_a_square(self):
+        frames = flat(30, 20)
+        frames[7][:, 40:] = 200
+        self.assertEqual(0, max(seqlib.window_toggles(frames)))
+
+
 class FlashTests(unittest.TestCase):
     @staticmethod
     def strobe(period_frames, n=60, colour=(255, 255, 255), dark=(0, 0, 0)):

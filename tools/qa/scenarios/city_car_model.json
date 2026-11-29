@@ -1,0 +1,74 @@
+{
+  "name": "city_car_model",
+  "owner": "CITY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "city-26: the city view at noon at 1920x1080 as one still and a 1 s burst of full-size frames, so one low poly car model can be judged close up (crop the nearest car from a frame)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "city_car"
+    },
+    {
+      "op": "record",
+      "name": "citycar_burst",
+      "f": 1,
+      "w": 1920
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "hour",
+      "f": -1
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
