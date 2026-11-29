@@ -437,7 +437,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   hallNightTint: {r: 0.45, g: 0.5, b: 0.65, a: 1}
-  hallPoolStrength: 0.35
+  hallPoolStrength: 0.8
   hallEmissionGain: 2.5
   finishProfile: {fileID: 11400000, guid: c45f30e5373be0448bdf5f98f7ab85f9, type: 2}
   dustMaxParticles: 40

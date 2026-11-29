@@ -182,7 +182,7 @@ public sealed class HallLightingSO : ScriptableObject
     public Color hallNightTint = new Color(0.45f, 0.5f, 0.65f);
 
     /// <summary>How strongly a lit fixture's pool lights the floor and the wall around it (the fixture's colour times its lit share).</summary>
-    [Range(0f, 2f)] public float hallPoolStrength = 0.35f;
+    [Range(0f, 2f)] public float hallPoolStrength = 0.8f;
 
     /// <summary>The lit ceiling diffusers' glow (1: as painted; above 1 they glow past white, which the finish's bloom picks up).</summary>
     [Range(0f, 4f)] public float hallEmissionGain = 2.5f;
