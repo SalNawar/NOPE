@@ -1652,6 +1652,13 @@ public static class StampRig
             // The counter's strip where it shows (the reading view's COUNTER band), else the strip's centre.
             // Not Spot(0): the spots lie counterSpotInset past the strip's depth, so a drop there is off the counter zone.
             Vector2 to = QaGame.ScreenPoint(counter.Strip.gameObject) ?? Screen2(counter.Strip.position, cam);
+            if ((to - from).sqrMagnitude < 30f * 30f)
+            {
+                // A paper that rests on the strip's edge (let go there and refused) is a few px from the target, under a drag's threshold: carry it to the mat first, then hand it back.
+                Vector2 mat = to + (new Vector2(Screen.width * 0.5f, Screen.height * 0.5f) - to).normalized * 150f;
+                yield return FixedStep(Settle(runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, from, mat, new Vector2(Screen.width, Screen.height))), 10));
+                from = GrabPoint(tray, passport, cam);
+            }
             QaPath path = QaPaths.Drag(QaRunner.ParseKind(step.path), from, to, new Vector2(Screen.width, Screen.height));
             yield return FixedStep(Settle(runner.Input.Play(path), 10));
             Report(runner, $"== stampHandBack {step.name}: passport {passport.Index} from {from} to the counter at {path.End}");

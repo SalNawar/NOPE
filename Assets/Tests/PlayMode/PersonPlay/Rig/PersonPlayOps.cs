@@ -606,8 +606,7 @@ public static class PersonPlayOps
         yield return ClickOn(r, row.gameObject, "the rule row", v => reached = v);
         yield return QaGame.Frames(3);
         Peek(); // the result's strip leaves 1.25 s after it shows (ResultFade): read it first
-        yield return Secs(0.5f);
-        yield return Still(r, name + "_row");
+        yield return Still(r, name + "_row"); // taken in the hold: the strip and the line read
         r.Assert(id, Owner, reached, reached ? "the rule row pressed" : "the rule row was covered", $"row {Array.IndexOf(rows, row)}");
     }
 
