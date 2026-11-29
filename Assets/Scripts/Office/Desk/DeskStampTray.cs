@@ -658,7 +658,7 @@ public sealed class DeskStampTray : MonoBehaviour
 
     /// <summary>A fresh print of the APPROVED (<paramref name="approved"/>) or the DENIED dater at the pad's full density: the verdict's ink on papers leaving unstamped (DeskDocument.ShowVerdict; the paper owns it).</summary>
     public Texture2D Impression(bool approved) =>
-        DaterImpressionArt.Paint(Word(approved), Ink(approved), _dateText, _byLine, daterFont, 1f, _day * 977 + _presses++);
+        DaterImpressionArt.Paint(Word(approved), approved, Ink(approved), _dateText, _byLine, daterFont, 1f, _day * 977 + _presses++);
 
     /// <summary>
     /// The grey tab, TAB (Papers, Please's TAB; the rack is fixed, Saleh's
@@ -941,7 +941,7 @@ public sealed class DeskStampTray : MonoBehaviour
         float density = config != null ? DaterInk.Print(handle.Prints, _day * 31 + (int)handle.Kind, config.daterInkFade, config.daterInkFloor, config.daterInkSpread) : 1f;
         int seed = _day * 977 + _presses * 13 + (int)handle.Kind;
         float twist = (DaterInk.Hash01(seed, 5, 5) * 2f - 1f) * PrintTwist;
-        paper.Stamp(DaterImpressionArt.Paint(Word(approved), Ink(approved), _dateText, _byLine, daterFont, density, seed), handle.PrintAt, twist);
+        paper.Stamp(DaterImpressionArt.Paint(Word(approved), approved, Ink(approved), _dateText, _byLine, daterFont, density, seed), handle.PrintAt, twist);
         handle.Prints++;
     }
 
@@ -1070,7 +1070,7 @@ public sealed class DeskStampTray : MonoBehaviour
             return;
         if (handle.WindowPrint != null)
             Destroy(handle.WindowPrint);
-        handle.WindowPrint = DaterImpressionArt.Paint(Word(handle.Kind == DeskStamp.Approved), Ink(handle.Kind == DeskStamp.Approved), _dateText, _byLine, daterFont, 1f, 0, false);
+        handle.WindowPrint = DaterImpressionArt.Paint(Word(handle.Kind == DeskStamp.Approved), handle.Kind == DeskStamp.Approved, Ink(handle.Kind == DeskStamp.Approved), _dateText, _byLine, daterFont, 1f, 0, false);
         var block = new MaterialPropertyBlock();
         handle.Window.GetPropertyBlock(block);
         block.SetTexture("_BaseMap", handle.WindowPrint);
