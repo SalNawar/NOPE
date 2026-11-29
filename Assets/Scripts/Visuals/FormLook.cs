@@ -123,14 +123,19 @@ public sealed class FormLook
     }
 
     /// <summary>A nation's share of the paper's stock: small enough that FormContrast's pairs hold on every nation's cover (a test checks them all).</summary>
-    public const float NationStockShare = 0.10f;
+    public const float NationStockShare = 0.22f;
 
     /// <summary>A nation's share of a section band over the stock.</summary>
     public const float NationBandShare = 0.25f;
 
-    /// <summary><paramref name="paper"/> leaned toward <paramref name="nationCover"/> by NationStockShare (<paramref name="paper"/> itself for a blank or unreadable cover).</summary>
-    public static Rgba Stock(string nationCover, Rgba paper) =>
-        Rgba.TryParseHex(nationCover, out Rgba nation) ? Contrast.Over(nation.WithAlpha(NationStockShare), paper).WithAlpha(1f) : paper;
+    /// <summary><paramref name="paper"/> leaned by NationStockShare toward <paramref name="nationCover"/>'s hue at full brightness (a dark cover alone would only darken the stock; <paramref name="paper"/> itself for a blank or unreadable cover).</summary>
+    public static Rgba Stock(string nationCover, Rgba paper)
+    {
+        if (!Rgba.TryParseHex(nationCover, out Rgba nation))
+            return paper;
+        float top = System.Math.Max(System.Math.Max(nation.R, nation.G), System.Math.Max(nation.B, 1e-3f));
+        return Contrast.Over(new Rgba(nation.R / top, nation.G / top, nation.B / top, NationStockShare), paper).WithAlpha(1f);
+    }
 
     /// <summary>What Build Office UI and the validator refuse in a look: a colour that is not "#RRGGBB", a frame with bands but no accent, an aspect outside MinAspect to MaxAspect, a scale outside MinScale to MaxScale. Empty when sound. (<paramref name="styleAspect"/> is kept for the callers' messages: a look may be narrower or wider than the style's page.)</summary>
     public List<string> Problems(float styleAspect)
