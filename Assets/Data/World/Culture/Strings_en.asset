@@ -1972,6 +1972,10 @@ MonoBehaviour:
     text: 'Citations today: {0}'
     gloss: 0
     tier: 1
+  - key: results.portalFaults
+    text: 'Portal faults today: {0}'
+    gloss: 0
+    tier: 1
   - key: results.unproven
     text: 'Undocumented denials: {0} (log a deviation before denying)'
     gloss: 0

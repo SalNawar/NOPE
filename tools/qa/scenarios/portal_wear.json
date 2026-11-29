@@ -3,7 +3,7 @@
   "owner": "PORTAL-WEAR",
   "seed": 12345,
   "steps": [
-    { "op": "note", "text": "portal-wear (gameplay-progression-23): day 1 (long before day 4's schedule is built), the repair of portal 02 is owned and its wear is over the limit. The Portals app prints the wear line; in Orders the wheel and a click choose the repair card and a click on the Service button order the paid service once; the next day portal 02 is under maintenance in the Portals app." },
+    { "op": "note", "text": "portal-wear (gameplay-progression-23): day 1 (long before day 4's schedule is built), the repair of portal 02 is owned and its wear is over the limit. The Portals app prints the wear line; in Orders the wheel and a click choose the repair card and a click on the Service button order the paid service once; the next day portal 02 is under maintenance in the Portals app. Day 6: one use of portal 02 at wear 50 (wear +1; a forced mistake lowers the stability and the results panel prints the portal fault line)." },
     { "op": "title" },
     { "op": "res", "w": 1920, "h": 1080 },
     { "op": "newRun", "text": "Biscuit" },
@@ -38,6 +38,15 @@
     { "op": "click", "target": "App_portals" },
     { "op": "wait", "f": 1.5 },
     { "op": "portalWearDay" },
-    { "op": "still", "name": "d5_portals_maintenance" }
+    { "op": "still", "name": "d5_portals_maintenance" },
+    { "op": "jumpDay", "n": 6 },
+    { "op": "waitOffice", "n": 6 },
+    { "op": "startShift" },
+    { "op": "wait", "f": 1.0 },
+    { "op": "portalWearUse" },
+    { "op": "cheat", "name": "EndShift" },
+    { "op": "waitActive", "target": "DayFlowUIController.resultsPanel", "f": 120 },
+    { "op": "wait", "f": 0.5 },
+    { "op": "still", "name": "d6_results_portal_fault" }
   ]
 }

@@ -49,6 +49,8 @@ public sealed partial class GameManager
         {
             float before = _worldState.timelineStability;
             _worldState.timelineStability = StabilityRules.Apply(before, -_gameConfig.portalMistakePoints, _gameConfig.stabilityChangeRate);
+            if (_ledger != null)
+                _ledger.portalFaults++;
             Debug.Log($"[GameManager] Portal {PortalText.Number(portal)} failed a use at wear {wear}: stability {before:0.00}->{_worldState.timelineStability:0.00}.");
         }
         _worldState.AddCounter(key, 1);

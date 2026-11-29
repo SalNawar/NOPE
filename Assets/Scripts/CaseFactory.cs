@@ -1966,17 +1966,18 @@ public sealed class CaseFactory
         if (cases == null)
             return registry;
 
-        bool seeded = false;
+        // never a forger (audit pc-09 rest): a liar keeps the record proof, an honest traveller gets no citable difference
+        CaseInstance missing = !FamilyRecords.IsMissingDay(today) ? null
+            : cases.FirstOrDefault(c => c != null && !string.IsNullOrWhiteSpace(c.visitorGivenName) && !c.isLegendary && c.recordTells.Count == 0);
         foreach (CaseInstance inst in cases)
         {
             if (inst == null || string.IsNullOrWhiteSpace(inst.visitorGivenName))
                 continue;
 
             string origin = !string.IsNullOrEmpty(inst.originLabel) ? inst.originLabel : FallbackOriginLabel(inst.claimedNation, inst.claimedEra);
-            // the missing-record day (audit pc-09): the first ordinary traveller has no record, their father's or sister's is on file
-            if (!seeded && FamilyRecords.IsMissingDay(today) && !inst.isLegendary)
+            // the missing-record day (audit pc-09): the first ordinary traveller without record tells has no record, their father's or sister's is on file
+            if (inst == missing)
             {
-                seeded = true;
                 registry.Add(FamilyRecords.Relative(inst.visitorGivenName, (inst.caseIndex & 1) == 0 ? Kin.Father : Kin.Sister, origin, UiText.Pc.Get));
                 continue;
             }

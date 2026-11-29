@@ -1802,6 +1802,10 @@ MonoBehaviour:
     text: "\u672C\u65E5\u306E\u9055\u53CD\u901A\u77E5: {0}"
     gloss: 0
     tier: 0
+  - key: results.portalFaults
+    text: "\u672C\u65E5\u306E\u30DD\u30FC\u30BF\u30EB\u4E0D\u5177\u5408: {0}"
+    gloss: 0
+    tier: 0
   - key: results.unproven
     text: "\u8A3C\u62E0\u306A\u3057\u306E\u5374\u4E0B: {0} (\u5374\u4E0B\u306E\u524D\u306B\u9038\u8131\u3092\u8A18\u9332)"
     gloss: 0
@@ -4454,6 +4458,8 @@ MonoBehaviour:
     english: this morning
   - native: "\u672C\u65E5"
     english: today
+  - native: "\u4E0D\u5177\u5408"
+    english: faults
   - native: "\u6709\u52B9"
     english: valid
   - native: "\u65E5\u4ED8"

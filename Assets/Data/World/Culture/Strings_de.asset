@@ -1819,6 +1819,10 @@ MonoBehaviour:
     text: 'Verwarnungen heute: {0}'
     gloss: 0
     tier: 0
+  - key: results.portalFaults
+    text: "Portalst\u00F6rungen heute: {0}"
+    gloss: 0
+    tier: 0
   - key: results.unproven
     text: 'Unbelegte Ablehnungen: {0} (vor dem Ablehnen eine Abweichung erfassen)'
     gloss: 0
@@ -5075,6 +5079,8 @@ MonoBehaviour:
     english: ruler
   - native: heute
     english: today
+  - native: "Portalst\u00F6rungen"
+    english: portal faults
   - native: Heutige
     english: today's
   - native: heutigen

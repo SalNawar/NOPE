@@ -29468,6 +29468,12 @@
         "tier": "Flavour"
       },
       {
+        "key": "results.portalFaults",
+        "text": "Portal faults today: {0}",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
         "key": "results.unproven",
         "text": "Undocumented denials: {0} (log a deviation before denying)",
         "gloss": "None",
@@ -35032,6 +35038,10 @@
             "text": "مخالفات اليوم: {0}"
           },
           {
+            "key": "results.portalFaults",
+            "text": "أعطال البوابات اليوم: {0}"
+          },
+          {
             "key": "results.unproven",
             "text": "رفض بلا توثيق: {0} (سجل انحرافا قبل الرفض)"
           },
@@ -37652,6 +37662,10 @@
           {
             "native": "المواطن",
             "english": "citizen"
+          },
+          {
+            "native": "أعطال",
+            "english": "faults"
           },
           {
             "native": "اليوم",
@@ -44164,6 +44178,10 @@
             "text": "Παραβάσεις σήμερα: {0}"
           },
           {
+            "key": "results.portalFaults",
+            "text": "Βλάβες πυλών σήμερα: {0}"
+          },
+          {
             "key": "results.unproven",
             "text": "Αστήρικτες απορρίψεις: {0} (κατάγραψε μια απόκλιση πριν απορρίψεις)"
           },
@@ -47804,6 +47822,10 @@
           {
             "native": "σημείωση",
             "english": "note"
+          },
+          {
+            "native": "Βλάβες",
+            "english": "faults"
           },
           {
             "native": "σήμερα",
@@ -52664,6 +52686,10 @@
             "text": "Richiami oggi: {0}"
           },
           {
+            "key": "results.portalFaults",
+            "text": "Guasti dei portali oggi: {0}"
+          },
+          {
             "key": "results.unproven",
             "text": "Rifiuti non documentati: {0} (registra una deviazione prima di rifiutare)"
           },
@@ -57042,6 +57068,10 @@
             "english": "item"
           },
           {
+            "native": "Guasti",
+            "english": "faults"
+          },
+          {
             "native": "oggi",
             "english": "today"
           },
@@ -61272,6 +61302,10 @@
             "text": "Verwarnungen heute: {0}"
           },
           {
+            "key": "results.portalFaults",
+            "text": "Portalstörungen heute: {0}"
+          },
+          {
             "key": "results.unproven",
             "text": "Unbelegte Ablehnungen: {0} (vor dem Ablehnen eine Abweichung erfassen)"
           },
@@ -65308,6 +65342,10 @@
           {
             "native": "HERRSCHER",
             "english": "ruler"
+          },
+          {
+            "native": "Portalstörungen",
+            "english": "portal faults"
           },
           {
             "native": "heute",
@@ -70094,6 +70132,10 @@
           {
             "key": "results.citations",
             "text": "今日违规：{0}"
+          },
+          {
+            "key": "results.portalFaults",
+            "text": "今日传送门故障：{0}"
           },
           {
             "key": "results.unproven",
@@ -78236,6 +78278,10 @@
             "text": "本日の違反通知: {0}"
           },
           {
+            "key": "results.portalFaults",
+            "text": "本日のポータル不具合: {0}"
+          },
+          {
             "key": "results.unproven",
             "text": "証拠なしの却下: {0} (却下の前に逸脱を記録)"
           },
@@ -81088,6 +81134,10 @@
           {
             "native": "今朝",
             "english": "this morning"
+          },
+          {
+            "native": "不具合",
+            "english": "faults"
           },
           {
             "native": "本日",

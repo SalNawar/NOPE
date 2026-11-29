@@ -34,7 +34,7 @@ using UnityEngine.UI;
 /// <item><c>uipcEnter</c>: Enter on the chosen card acts once per press, and two quick presses act once (BUG-58a, CODE-117).</item>
 /// <item><c>uipcZoom</c>: Ctrl+= twice zooms the Orders tree to 150 %.</item>
 /// <item><c>uipcRestore</c>: Orders scrolled by the wheel, minimised by its title bar's button and restored by its taskbar button keeps its scroll, its chosen card and its zoom (BUG-58a, CODE-114).</item>
-/// <item><c>portalWearArrange</c>, <c>portalWearSelect</c>, <c>portalWearService</c>, <c>portalWearDay</c>: portal wear (gameplay-progression-23): the repair of portal 02 owned with wear over the limit and money to spend (arranged before the shift); the mouse wheel and a click choose its Orders card and a click on the action button orders the paid service once (charged once, wear cleared, booked); the next day the Portals schedule has portal 02 under maintenance.</item>
+/// <item><c>portalWearArrange</c>, <c>portalWearSelect</c>, <c>portalWearService</c>, <c>portalWearUse</c>, <c>portalWearDay</c>: portal wear (gameplay-progression-23): the repair of portal 02 owned with wear over the limit and money to spend (arranged before the shift); the mouse wheel and a click choose its Orders card and a click on the action button orders the paid service once (charged once, wear cleared, booked); the next day the Portals schedule has portal 02 under maintenance.</item>
 /// <item><c>uipcBalance</c>: with the Citizen Account open and scrolled, money arriving redraws it in place, and the Account, Orders and the office's credits readout show the same balance (BUG-58a, CODE-121).</item>
 /// </list>
 /// Compiled only in the editor and QA player builds.
@@ -75,6 +75,7 @@ public static class UiPcRigOps
         QaRunner.RegisterOp("portalWearArrange", PortalWearArrange);
         QaRunner.RegisterOp("portalWearSelect", PortalWearSelect);
         QaRunner.RegisterOp("portalWearService", PortalWearService);
+        QaRunner.RegisterOp("portalWearUse", PortalWearUse);
         QaRunner.RegisterOp("portalWearDay", PortalWearDay);
     }
 
@@ -1051,6 +1052,38 @@ public static class UiPcRigOps
         bool ok = shown && money - world.money == cost && world.GetCounter(PortalWear.Key(2)) == 0 && OrderBook.ServiceBooked(world, 2) && wear > 0;
         runner.Assert("portalWear.service", "PORTAL-WEAR", ok, $"button '{text}', charged {money - world.money} (cost {cost}), wear {wear}->{world.GetCounter(PortalWear.Key(2))}, booked {OrderBook.ServiceBooked(world, 2)}",
             "one click on the action button orders the service once");
+    }
+
+    /// <summary>
+    /// One use of portal 02 at wear 50 (GameManager.WearPortal, the call AnnounceDeparture makes for an accepted traveller): the wear rises by exactly 1,
+    /// and with the mistake chance forced to 100 % the stability falls by StabilityRules.Apply of the config's points, one portal fault on the ledger.
+    /// </summary>
+    private static IEnumerator PortalWearUse(QaRunner runner, QaStep step)
+    {
+        WorldState world = RunManager.HasInstance ? RunManager.Instance.World : null;
+        GameConfigSO config = RunManager.HasInstance && RunManager.Instance.Config != null ? RunManager.Instance.Config.gameConfig : null;
+        GameManager game = QaGame.Find<GameManager>();
+        System.Reflection.MethodInfo use = game != null ? typeof(GameManager).GetMethod("WearPortal", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic) : null;
+        if (world == null || config == null || use == null || game.Ledger == null)
+        {
+            runner.Assert("portalWear.use", "PORTAL-WEAR", false, "no run, game config, game manager, ledger or WearPortal", "start a shift first");
+            yield break;
+        }
+        string key = PortalWear.Key(2);
+        world.AddCounter(key, 50 - world.GetCounter(key));
+        int percent = config.portalMistakePercentPerUse, cap = config.portalMistakeCap;
+        config.portalMistakePercentPerUse = 100;
+        config.portalMistakeCap = 100;
+        float before = world.timelineStability;
+        int faults = game.Ledger.portalFaults;
+        use.Invoke(game, new object[] { 2 });
+        config.portalMistakePercentPerUse = percent;
+        config.portalMistakeCap = cap;
+        float expected = StabilityRules.Apply(before, -config.portalMistakePoints, config.stabilityChangeRate);
+        yield return QaGame.Frames(2);
+        runner.Assert("portalWear.use", "PORTAL-WEAR", world.GetCounter(key) == 51 && Mathf.Approximately(world.timelineStability, expected) && expected < before && game.Ledger.portalFaults == faults + 1,
+            $"wear 50->{world.GetCounter(key)}, stability {before:0.00}->{world.timelineStability:0.00} (expected {expected:0.00}), faults {faults}->{game.Ledger.portalFaults}",
+            "a use at wear 50 adds exactly 1 wear; a forced mistake lowers the stability by StabilityRules.Apply of the config's points and counts one portal fault");
     }
 
     /// <summary>The day after the service: the schedule has portal 02 under maintenance, serviced, and nobody leaves through it.</summary>

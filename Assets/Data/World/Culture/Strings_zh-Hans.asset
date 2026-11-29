@@ -1794,6 +1794,10 @@ MonoBehaviour:
     text: "\u4ECA\u65E5\u8FDD\u89C4\uFF1A{0}"
     gloss: 0
     tier: 0
+  - key: results.portalFaults
+    text: "\u4ECA\u65E5\u4F20\u9001\u95E8\u6545\u969C\uFF1A{0}"
+    gloss: 0
+    tier: 0
   - key: results.unproven
     text: "\u65E0\u8BC1\u636E\u62D2\u7EDD\uFF1A{0}\uFF08\u62D2\u7EDD\u524D\u5148\u8BB0\u5F55\u504F\u5DEE\uFF09"
     gloss: 0
