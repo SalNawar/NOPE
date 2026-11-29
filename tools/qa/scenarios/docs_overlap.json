@@ -414,6 +414,14 @@
    "n": 15
   },
   {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "waitOffice",
+   "n": 15
+  },
+  {
    "op": "jumpDay",
    "n": 20
   },
@@ -466,6 +474,17 @@
    "name": "d20_scan_in"
   },
   {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "dropOnPickUp"
+  },
+  {
    "op": "wait",
    "f": 12
   },
@@ -476,6 +495,9 @@
   {
    "op": "paperPairs",
    "name": "d20_scan_out"
+  },
+  {
+   "op": "paperStayed"
   },
   {
    "op": "res",

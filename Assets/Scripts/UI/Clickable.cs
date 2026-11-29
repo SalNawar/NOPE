@@ -46,10 +46,17 @@ public sealed class Clickable : MonoBehaviour, IPointerClickHandler, IPointerDow
             onClick.Invoke();
     }
 
-    /// <summary>A left press on a box that is not interactable raises <see cref="DeadClick"/> at once (a press that turns into a drag asks too).</summary>
+    /// <summary>Raised on a left press while interactable, before the click (which comes on the release): the press cue of an in-world control (the AVAILABLE sign); null for every other box.</summary>
+    public System.Action Pressed { get; set; }
+
+    /// <summary>A left press on a box that is not interactable raises <see cref="DeadClick"/> at once (a press that turns into a drag asks too); on one that is, <see cref="Pressed"/>.</summary>
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (!interactable && eventData.button == PointerEventData.InputButton.Left)
+        if (eventData.button != PointerEventData.InputButton.Left)
+            return;
+        if (interactable)
+            Pressed?.Invoke();
+        else
             DeadClick?.Invoke();
     }
 }

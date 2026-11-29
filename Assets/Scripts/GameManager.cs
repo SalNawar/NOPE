@@ -289,6 +289,7 @@ public sealed partial class GameManager : MonoBehaviour
         {
             readySign.Interactable = false;
             readySign.onClick.AddListener(ToggleAvailable);
+            readySign.Pressed = () => Sounds.Play(SoundCues.UiPress); // the sign answers on the press frame, as every control does (the click, and the traveller's call, come on the release)
         }
 
         // The booth's day (its day-1 notes; the scanner upgrades fixed at day start, like the translation, and the scanner itself

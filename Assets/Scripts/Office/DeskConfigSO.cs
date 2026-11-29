@@ -314,8 +314,11 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>The least distance the stamp drawer rests toward the chair from its place while it is closed (metres; the tray goes further when the camera would still see it there, so it is never seen to appear or vanish); it slides in from there when the desk view is on and back when it ends (sound-02, desk-interaction-23).</summary>
     [Range(0.05f, 3f)] public float stampDrawerReach = 2f;
 
-    /// <summary>The stamp drawer's slide (a heavy drawer: it does not overshoot; about half a second to come out).</summary>
-    public SpringTuning stampDrawerSlide = SpringTuning.WithRatio(120f, 1.05f, 2f);
+    /// <summary>How wide the painted glasses lie across their stand, as a share of the stand's width (0.85 = a little narrower than the stand, so the temples seen in perspective stay inside the tray walls, and still a little wider than the pair the bake painted on the stand, which the meshes cover; the bake laid them 0.24 m wide over a 0.2 m stand span: desk-interaction-55, "Put the glasses in the right place").</summary>
+    [Range(0.3f, 1.2f)] public float glassesFit = 0.85f;
+
+    /// <summary>The stamp drawer's slide (a heavy drawer: it does not overshoot; stiff enough that it has stopped creeping 0.6 s after the camera stops, wave-f-rests: 120 left a 537 px frame diff there, 200 did not close it).</summary>
+    public SpringTuning stampDrawerSlide = SpringTuning.WithRatio(500f, 1.05f, 2f);
 
     /// <summary>The daters' ink (the desk machine spec §1; DaterInk): how much lighter each print since inking is.</summary>
     [Range(0f, 0.2f)] public float daterInkFade = 0.035f;
