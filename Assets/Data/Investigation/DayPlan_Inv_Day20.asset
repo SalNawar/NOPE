@@ -25,10 +25,10 @@ MonoBehaviour:
   papers:
   - TC-101
   - TC-230
+  - TC-520
   - TC-610
   - TC-240
   - TC-310
-  - TC-520
   - TC-620
   introduces: []
   kinds:
@@ -114,6 +114,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: db40447233f2b1740a0c087a9c825eec, type: 2}
   - {fileID: 11400000, guid: 5bb4a0a94cee20740a3b154dcbe5f43d, type: 2}
   - {fileID: 11400000, guid: b602c20a1789b29499c9167a6fe79b80, type: 2}
+  - {fileID: 11400000, guid: 36d1729a417c5814a919ed120e2e43fb, type: 2}
   - {fileID: 11400000, guid: b271c2d47a8059545988115228811f21, type: 2}
   - {fileID: 11400000, guid: e09af0da9ce92184a87ab3dc9bca91b3, type: 2}
   - {fileID: 11400000, guid: 24ebbb63f9ddc6e43841a09977251d12, type: 2}

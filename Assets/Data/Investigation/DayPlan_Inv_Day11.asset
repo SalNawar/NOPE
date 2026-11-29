@@ -16,18 +16,19 @@ MonoBehaviour:
   visitorsCount: 16
   shiftStartMinute: 780
   shiftEndMinute: 1260
-  bulletin: 'ORDER: Debt Relief labourers. They carry a registered Work Permit, an Economy transponder and a signed Stranding Waiver. From today the papers on your desk carry the world''s language: the Bureau issues you a Translation Lens. Hold it over a word to read it. Your PC stays in English: scan a paper to read its copy cleanly.'
+  bulletin: 'ORDER: the labour paper set. A Debt Relief labourer must now also carry
+    an Economy transponder and a signed Stranding Waiver. From today the papers on
+    your desk carry the world''s language: the Bureau issues you a Translation Lens.
+    Hold it over a word to read it. Your PC stays in English: scan a paper to read
+    its copy cleanly.'
   papers:
   - TC-101
   - TC-230
+  - TC-520
   - TC-610
   - TC-240
   - TC-310
-  - TC-520
   introduces:
-  - field:Employer
-  - field:Term
-  - field:Wage
   - tool:lens
   kinds:
   - blueprint: {fileID: 11400000, guid: 8916fc6ed0ad4bcbad607de19e7e5f55, type: 2}
@@ -111,6 +112,7 @@ MonoBehaviour:
   activeTravelRules:
   - {fileID: 11400000, guid: f0aa0a6c420abad4096715c64fd46f53, type: 2}
   - {fileID: 11400000, guid: b602c20a1789b29499c9167a6fe79b80, type: 2}
+  - {fileID: 11400000, guid: 36d1729a417c5814a919ed120e2e43fb, type: 2}
   - {fileID: 11400000, guid: b271c2d47a8059545988115228811f21, type: 2}
   - {fileID: 11400000, guid: e09af0da9ce92184a87ab3dc9bca91b3, type: 2}
   - {fileID: 11400000, guid: 24ebbb63f9ddc6e43841a09977251d12, type: 2}
