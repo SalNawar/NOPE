@@ -8,11 +8,12 @@ using NUnit.Framework;
 public class CityR17DressingTests
 {
     // The config's defaults (CityR17ConfigSO): count, plate px a car is long, metres a second.
-    private const int Count = 28;
-    private const double LenPx = 70, Speed = 8, PxPerPlate = 0.7294766865079365;
-    // The slot: the plate rect the left window shows in the office view (x 1712 to 1800 of leftWindowsPlate, the lower
-    // 60 %), about 1.02 screen px per plate px at 1080p.
-    private const double SlotX0 = 1712, SlotX1 = 1800, SlotY0 = 163, SlotY1 = 319, ScreenPxPerPlate = 1.02, MinPx = 20;
+    private const int Count = 40;
+    private const double LenPx = 55, Speed = 8, PxPerPlate = 0.7294766865079365;
+    // The slot: the part of the left window's plate rect (1360, 0, 440 x 319) the office view shows, 85 x 156 px at 1080p.
+    // The hall canvas maps 440 plate px to 0.3131 of its width and 319 to 0.6809 of its height, so a plate px is about
+    // 1.49 screen px (a K lane taxi of about 25 plate px is 37 px in the hall still of 2026-11-29).
+    private const double SlotX0 = 1743, SlotX1 = 1800, SlotY0 = 172, SlotY1 = 277, ScreenPxPerPlate = 1.49, MinPx = 20;
 
     /// <summary>True when a vehicle of MinPx or more screen px stands at least MinPx px inside the slot.</summary>
     private static bool Present(CityR17Traffic sim, CityR17Dressing dress)
@@ -60,7 +61,7 @@ public class CityR17DressingTests
     public void TheDressing_RaisesTheShareOfFramesWithAVehicleInTheSlot()
     {
         double alone = PresentShare(0), dressed = PresentShare(Count);
-        Assert.Less(alone, dressed - 0.1, $"the r17 lanes alone {alone:0.000}, with the dressing {dressed:0.000}");
+        Assert.Less(alone, dressed - 0.3, $"the r17 lanes alone {alone:0.000}, with the dressing {dressed:0.000}");
     }
 
     [Test]

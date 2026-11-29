@@ -151,10 +151,10 @@ public sealed class CityR17ConfigSO : ScriptableObject
 
     [Header("Dressing traffic")]
     [Tooltip("Extra cars on two near lanes, outside the r17 sim's golden count (city-22, city-38). 0: none. Read when the city is built.")]
-    public int dressingCount = 28;
+    public int dressingCount = 40;
 
-    [Tooltip("How long a dressing car is on the plate (plate px; one plate px is about 1 screen px in the hall's left window slot).")]
-    public float dressingLenPx = 70f;
+    [Tooltip("How long a dressing car is on the plate (plate px; one plate px is about 1.5 screen px in the hall's left window slot).")]
+    public float dressingLenPx = 55f;
 
     [Tooltip("How fast the dressing cars move (metres a second).")]
     public float dressingSpeed = 8f;

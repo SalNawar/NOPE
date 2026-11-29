@@ -10,7 +10,7 @@ using System.Collections.Generic;
 /// </summary>
 public sealed class CityR17Dressing
 {
-    // shortcut: the two rows sit inside the hall's left window slot (plate x 1712 to 1800, y 163 to 319); move them if that slot moves.
+    // shortcut: the two rows sit inside the hall's left window slot (plate x 1743 to 1800, y 172 to 277); move them if that slot moves.
     private static readonly double[] RowsY = { 190, 270 };
     private static readonly string[] Fleet = { "taxi", "compact", "coupe" };
     private const int Liveries = 10;
