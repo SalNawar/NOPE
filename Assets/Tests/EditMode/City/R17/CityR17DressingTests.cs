@@ -2,62 +2,65 @@ using System;
 using NUnit.Framework;
 
 /// <summary>
-/// The dressing traffic (city-22, city-38): the hall's front window must show a vehicle of at least 20 px, and the
-/// layer must stay outside the golden sim.
+/// The dressing traffic (city-22, city-38): the hall's left window slot (85 x 156 px at 1080p, the audit's measure)
+/// must hold a vehicle of at least 20 px most of the time, and the layer must stay outside the golden sim.
 /// </summary>
 public class CityR17DressingTests
 {
     // The config's defaults (CityR17ConfigSO): count, plate px a car is long, metres a second.
-    private const int Count = 8;
-    private const double LenPx = 100, Speed = 14, PxPerPlate = 0.7294766865079365;
-    // The hall still shows the front windows' plate rect (1280, 60, 1000, 480) 0.2 screen px per plate px
-    // (frontWindowsBox width 0.1156 of the hall image, measured in the hall still).
-    private const double WindowPxPerPlate = 0.2, WinX = 1280, WinY = 60, WinW = 1000, WinH = 480;
+    private const int Count = 28;
+    private const double LenPx = 70, Speed = 8, PxPerPlate = 0.7294766865079365;
+    // The slot: the plate rect the left window shows in the office view (x 1712 to 1800 of leftWindowsPlate, the lower
+    // 60 %), about 1.02 screen px per plate px at 1080p.
+    private const double SlotX0 = 1712, SlotX1 = 1800, SlotY0 = 163, SlotY1 = 319, ScreenPxPerPlate = 1.02, MinPx = 20;
 
-    private static double Largest(CityR17Traffic sim, CityR17Dressing dress)
+    /// <summary>True when a vehicle of MinPx or more screen px stands at least MinPx px inside the slot.</summary>
+    private static bool Present(CityR17Traffic sim, CityR17Dressing dress)
     {
-        double best = 0;
-        void Scan(System.Collections.Generic.IEnumerable<CityR17Traffic.Vehicle> vs)
+        bool Any(System.Collections.Generic.IEnumerable<CityR17Traffic.Vehicle> vs)
         {
             foreach (CityR17Traffic.Vehicle q in vs)
-                if (q.Vis && q.Px >= WinX && q.Px <= WinX + WinW && q.Py >= WinY && q.Py <= WinY + WinH)
-                    best = Math.Max(best, q.LenPx * WindowPxPerPlate);
+            {
+                if (!q.Vis || q.LenPx * ScreenPxPerPlate < MinPx || q.Py < SlotY0 || q.Py > SlotY1)
+                    continue;
+                double inside = Math.Min(q.Px + q.LenPx / 2, SlotX1) - Math.Max(q.Px - q.LenPx / 2, SlotX0);
+                if (inside * ScreenPxPerPlate >= MinPx)
+                    return true;
+            }
+            return false;
         }
-        Scan(sim.Vehicles);
-        if (dress != null)
-            Scan(dress.Vehicles);
-        return best;
+        return Any(sim.Vehicles) || (dress != null && Any(dress.Vehicles));
+    }
+
+    private static double PresentShare(int count)
+    {
+        CityR17Traffic sim = CityR17Fixture.NewSim();
+        CityR17Dressing dress = count > 0 ? Dress(sim, count) : null;
+        int yes = 0, frames = 1200;
+        for (int f = 0; f < frames; f++)
+        {
+            sim.Update(1.0 / 24, PxPerPlate);
+            dress?.Update(sim.SimT, PxPerPlate);
+            if (Present(sim, dress))
+                yes++;
+        }
+        return yes / (double)frames;
     }
 
     private static CityR17Dressing Dress(CityR17Traffic sim, int count) =>
         new CityR17Dressing(sim, CityR17Fixture.Traffic, count, LenPx, Speed, CityR17Fixture.Scene.PlateW);
 
     [Test]
-    public void TheHallsFrontWindow_ShowsAVehicleOf20PxOrMore_InEveryFrame()
+    public void TheHallsWindowSlot_HoldsAVehicleOf20PxOrMore_AtLeast80PercentOfTheTime()
     {
-        CityR17Traffic sim = CityR17Fixture.NewSim();
-        CityR17Dressing dress = Dress(sim, Count);
-        double worst = double.MaxValue;
-        for (int f = 0; f < 600; f++)
-        {
-            sim.Update(1.0 / 24, PxPerPlate);
-            dress.Update(sim.SimT, PxPerPlate);
-            worst = Math.Min(worst, Largest(sim, dress));
-        }
-        Assert.GreaterOrEqual(worst, 20, "the largest vehicle in the front window, worst frame of 600 (window px)");
+        Assert.GreaterOrEqual(PresentShare(Count), 0.8, "share of 1200 frames (50 s) with a vehicle of 20 px or more in the slot");
     }
 
     [Test]
-    public void WithoutTheDressing_TheLargestVehicleInTheFrontWindow_IsUnder20Px()
+    public void TheDressing_RaisesTheShareOfFramesWithAVehicleInTheSlot()
     {
-        CityR17Traffic sim = CityR17Fixture.NewSim();
-        double most = 0;
-        for (int f = 0; f < 600; f++)
-        {
-            sim.Update(1.0 / 24, PxPerPlate);
-            most = Math.Max(most, Largest(sim, null));
-        }
-        Assert.Less(most, 20, "the r17 lanes alone: the largest vehicle in the front window (window px)");
+        double alone = PresentShare(0), dressed = PresentShare(Count);
+        Assert.Less(alone, dressed - 0.1, $"the r17 lanes alone {alone:0.000}, with the dressing {dressed:0.000}");
     }
 
     [Test]

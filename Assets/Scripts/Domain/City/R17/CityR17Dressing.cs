@@ -4,14 +4,14 @@ using System.Collections.Generic;
 /// <summary>
 /// The city's dressing traffic (city-22, city-38): a few extra cars on two near lanes, outside the r17 sim and its
 /// golden record. Each car crosses the whole plate at a fixed depth on a fixed plate row (the lanes run east on the
-/// upper row and west on the lower), so its length on the plate is the same everywhere and it never pops (it wraps
+/// upper row and west, faster, on the lower), so its length on the plate is the same everywhere and it never pops (it wraps
 /// off the plate). Type and livery come from a seeded stream of its own. The cars are <see cref="CityR17Traffic.Vehicle"/>s
 /// the traffic draw takes as extras.
 /// </summary>
 public sealed class CityR17Dressing
 {
-    // shortcut: the two rows sit inside the hall's front windows (plate y 60 to 540, the left windows y 0 to 319); move them if that rect moves.
-    private static readonly double[] RowsY = { 230, 400 };
+    // shortcut: the two rows sit inside the hall's left window slot (plate x 1712 to 1800, y 163 to 319); move them if that slot moves.
+    private static readonly double[] RowsY = { 190, 270 };
     private static readonly string[] Fleet = { "taxi", "compact", "coupe" };
     private const int Liveries = 10;
 
@@ -25,7 +25,7 @@ public sealed class CityR17Dressing
     public readonly List<CityR17Traffic.Vehicle> Vehicles = new List<CityR17Traffic.Vehicle>();
 
     /// <summary>
-    /// Count cars (half on each lane, evenly spaced), each lenPx plate px long, moving speed metres a second. Count 0: none.
+    /// Count cars (half on each lane, evenly spaced), each lenPx plate px long, moving speed metres a second (the west lane 1.5 times that, so the lanes never stay in step). Count 0: none.
     /// </summary>
     public CityR17Dressing(CityR17Traffic sim, CityR17TrafficData data, int count, double lenPx, double speed, double plateW)
     {
@@ -56,7 +56,7 @@ public sealed class CityR17Dressing
             CityR17Traffic.Vehicle q = Vehicles[i];
             int lane = i % 2, dir = lane == 0 ? 1 : -1;
             double z = _z[i];
-            double xp = (_x0[i] + dir * _speed * f / z * simT) % _span;
+            double xp = (_x0[i] + dir * _speed * (1 + 0.5 * lane) * f / z * simT) % _span;
             if (xp < 0)
                 xp += _span;
             xp -= _pad;
