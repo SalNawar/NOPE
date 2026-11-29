@@ -1501,6 +1501,9 @@ public sealed class DeskStampTray : MonoBehaviour
     private Vector3 _laidAt, _laidNear;
     private bool _laid, _wasOpen, _out, _hidden;
 
+    /// <summary>How far toward the chair the closed drawer rests (metres): DeskConfigSO.stampDrawerReach at least, more where a view sees further (OutOfFrameReach).</summary>
+    private float _reach;
+
     /// <summary>The rack's renderers (gathered when the drawer opens or closes; the painted look is worn after Lay).</summary>
     private Renderer[] _rackRenderers = System.Array.Empty<Renderer>();
 
@@ -1523,7 +1526,10 @@ public sealed class DeskStampTray : MonoBehaviour
             _wasOpen = want;
             _rackRenderers = rack.GetComponentsInChildren<Renderer>(true);
             if (opening)
+            {
+                _reach = Mathf.Max(_reach, OutOfFrameReach());
                 Sounds.Play(SoundCues.DrawerOpen);
+            }
         }
         _slide.Target = want ? 1f : 0f;
         if (UiMotion.Amount.Still)
@@ -1531,7 +1537,7 @@ public sealed class DeskStampTray : MonoBehaviour
         else
             _slide.Step(dt, config.stampDrawerSlide);
         float out01 = Mathf.Clamp01(_slide.Value);
-        rack.position = _laidAt + _laidNear * (config.stampDrawerReach * (1f - out01));
+        rack.position = _laidAt + _laidNear * (Mathf.Max(_reach, config.stampDrawerReach) * (1f - out01));
         bool hide = !want && out01 < 0.002f;
         if (hide != _hidden)
         {
@@ -1546,6 +1552,30 @@ public sealed class DeskStampTray : MonoBehaviour
             _out = isOut;
             Show();
         }
+    }
+
+    /// <summary>
+    /// The least rest distance toward the chair (from DeskConfigSO.stampDrawerReach up, in 0.1 m steps)
+    /// at which the whole rack is outside the main camera's frame, measured as the drawer starts to
+    /// open (the camera is still in the view it closes back to). Run 5 measured it: 1.6 m hides it at
+    /// 16:9 but the 5:4 office view sees the rack there.
+    /// </summary>
+    private float OutOfFrameReach()
+    {
+        Camera cam = Camera.main;
+        if (cam == null || !BoxBounds(out Bounds box))
+            return config.stampDrawerReach;
+        Plane[] planes = GeometryUtility.CalculateFrustumPlanes(cam);
+        for (float d = config.stampDrawerReach; d < 8f; d += 0.1f)
+        {
+            Vector3 shift = _laidAt + _laidNear * d - rack.position;
+            var seen = new Bounds(rack.TransformPoint(box.center) + shift, Vector3.zero);
+            for (int i = 0; i < 8; i++)
+                seen.Encapsulate(rack.TransformPoint(new Vector3((i & 1) == 0 ? box.min.x : box.max.x, (i & 2) == 0 ? box.min.y : box.max.y, (i & 4) == 0 ? box.min.z : box.max.z)) + shift);
+            if (!GeometryUtility.TestPlanesAABB(planes, seen))
+                return d;
+        }
+        return 8f;
     }
 
     /// <summary>
