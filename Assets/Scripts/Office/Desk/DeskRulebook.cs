@@ -741,6 +741,27 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
         return true;
     }
 
+    /// <summary>Puts papers row <paramref name="r"/> on the art's ruled line the RULES page's row r sits on, its text on that line (its own pitch ran 0.036 m against the lines' 0.055 m, so the text ran through them; sw-papers-row).</summary>
+    private void SitOnRuledLine(int r)
+    {
+        EnsureRowHomes();
+        if (r >= _rowHomes.Length || rows[r] == null)
+            return;
+        RowHome home = _rowHomes[r];
+        paperRows[r].transform.localPosition = home.Row;
+        if (paperRows[r].GetComponent<BoxCollider>() is BoxCollider box)
+        {
+            box.center = home.BoxCentre;
+            box.size = home.BoxSize;
+        }
+        if (paperRows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text text)
+        {
+            text.transform.localPosition = home.TextPosition;
+            text.rectTransform.sizeDelta = home.TextSize;
+            text.alignment = TextAlignmentOptions.BottomLeft;
+        }
+    }
+
     /// <summary>Lists the traveller's papers not handed over (<paramref name="missing"/>'s open requests over <paramref name="papers"/>), one per row, each with where it stands: to flag, flagged (ask for it on the wheel) or not carried; nothing between travellers.</summary>
     public void ShowMissing(MissingPapers missing, CasePapers papers)
     {
@@ -754,6 +775,7 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             paperRows[r].gameObject.SetActive(on);
             if (!on)
                 continue;
+            SitOnRuledLine(r);
             _paperIds.Add(open[r].Id);
             string key = missing.State(open[r].Id) switch
             {
@@ -884,6 +906,30 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
         ShowPage(page);
     }
 
+    /// <summary>Takes the rule rows' places as built, once (the papers rows sit on the same ruled lines).</summary>
+    private void EnsureRowHomes()
+    {
+        if (_rowHomes.Length != rows.Length)
+        {
+            _rowHomes = new RowHome[rows.Length];
+            for (int r = 0; r < rows.Length; r++)
+            {
+                if (rows[r] == null)
+                    continue;
+                TMP_Text t = rows[r].GetComponentInChildren<TMP_Text>(true);
+                BoxCollider b = rows[r].GetComponent<BoxCollider>();
+                _rowHomes[r] = new RowHome
+                {
+                    Row = rows[r].transform.localPosition,
+                    TextPosition = t != null ? t.transform.localPosition : Vector3.zero,
+                    TextSize = t != null ? t.rectTransform.sizeDelta : Vector2.zero,
+                    BoxCentre = b != null ? b.center : Vector3.zero,
+                    BoxSize = b != null ? b.size : Vector3.zero,
+                };
+            }
+        }
+    }
+
     /// <summary>A rule row as built: its place, its text's place and size, its click box's centre and size (taken on the first LayRows).</summary>
     private struct RowHome
     {
@@ -925,25 +971,7 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
     /// </summary>
     private bool LayRows(int count, bool final)
     {
-        if (_rowHomes.Length != rows.Length)
-        {
-            _rowHomes = new RowHome[rows.Length];
-            for (int r = 0; r < rows.Length; r++)
-            {
-                if (rows[r] == null)
-                    continue;
-                TMP_Text t = rows[r].GetComponentInChildren<TMP_Text>(true);
-                BoxCollider b = rows[r].GetComponent<BoxCollider>();
-                _rowHomes[r] = new RowHome
-                {
-                    Row = rows[r].transform.localPosition,
-                    TextPosition = t != null ? t.transform.localPosition : Vector3.zero,
-                    TextSize = t != null ? t.rectTransform.sizeDelta : Vector2.zero,
-                    BoxCentre = b != null ? b.center : Vector3.zero,
-                    BoxSize = b != null ? b.size : Vector3.zero,
-                };
-            }
-        }
+        EnsureRowHomes();
         count = Mathf.Min(count, rows.Length);
         if (count == 0 || rows[rows.Length - 1] == null)
             return true;
