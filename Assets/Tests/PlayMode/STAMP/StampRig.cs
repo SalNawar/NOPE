@@ -1655,7 +1655,7 @@ public static class StampRig
             if ((to - from).sqrMagnitude < 30f * 30f)
             {
                 // A paper that rests on the strip's edge (let go there and refused) is a few px from the target, under a drag's threshold: carry it to the mat first, then hand it back.
-                Vector2 mat = to + (new Vector2(Screen.width * 0.5f, Screen.height * 0.5f) - to).normalized * 150f;
+                Vector2 mat = Screen2(counter.Strip.position - counter.Strip.forward * 0.4f, cam); // 40 cm toward the desk (the strip's forward points to its far edge)
                 yield return FixedStep(Settle(runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, from, mat, new Vector2(Screen.width, Screen.height))), 10));
                 from = GrabPoint(tray, passport, cam);
             }
