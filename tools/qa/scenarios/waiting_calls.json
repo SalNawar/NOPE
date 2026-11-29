@@ -1,0 +1,287 @@
+{
+ "name": "waiting_calls",
+ "owner": "waiting-calls",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "gameplay-progression-22: the Portals app lists the waiting calls per route with the calibration countdown, and a wait fee is its own row on the shift report. Steps to a call and a committed dial follow switchboard_pause. Day 5 (the PC has its apps), 1920x1080 then 1280x1024."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 5
+  },
+  {
+   "op": "waitOffice",
+   "n": 5
+  },
+  {
+   "op": "cheat",
+   "name": "AddMoney",
+   "n": 200
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "boardOpen"
+  },
+  {
+   "op": "wait",
+   "n": 10
+  },
+  {
+   "op": "boardCall",
+   "text": "ifNone",
+   "name": "p1"
+  },
+  {
+   "op": "wait",
+   "n": 10
+  },
+  {
+   "op": "key",
+   "key": "Escape"
+  },
+  {
+   "op": "wait",
+   "f": 12
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "click",
+   "target": "StartButton"
+  },
+  {
+   "op": "wait",
+   "f": 0.3
+  },
+  {
+   "op": "click",
+   "target": "App_portals"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "still",
+   "name": "wc_waiting_1920"
+  },
+  {
+   "op": "qaTexts",
+   "name": "wc_waiting_1920",
+   "n": 0
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "wc_waiting_1280"
+  },
+  {
+   "op": "qaTexts",
+   "name": "wc_waiting_1280",
+   "n": 0
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 0.4
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "boardOpen"
+  },
+  {
+   "op": "wait",
+   "n": 10
+  },
+  {
+   "op": "boardDial",
+   "n": 0,
+   "text": "call",
+   "f": 0.9,
+   "name": "place"
+  },
+  {
+   "op": "boardDial",
+   "n": 0,
+   "text": "callEra",
+   "f": 0.9,
+   "name": "era"
+  },
+  {
+   "op": "boardCells",
+   "n": 0,
+   "name": "p1"
+  },
+  {
+   "op": "boardAssert",
+   "name": "p1_ready",
+   "text": "powered:0"
+  },
+  {
+   "op": "wait",
+   "f": 0.6
+  },
+  {
+   "op": "boardMaster",
+   "f": 1
+  },
+  {
+   "op": "boardAssert",
+   "name": "p1_committed",
+   "text": "committed:0"
+  },
+  {
+   "op": "key",
+   "key": "Escape"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "wait",
+   "f": 0.3
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "still",
+   "name": "wc_calibrating_1920"
+  },
+  {
+   "op": "qaTexts",
+   "name": "wc_calibrating_1920",
+   "n": 0
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "wc_calibrating_1280"
+  },
+  {
+   "op": "qaTexts",
+   "name": "wc_calibrating_1280",
+   "n": 0
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 0.4
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "boardWait",
+   "text": "sent>=1",
+   "f": 40
+  },
+  {
+   "op": "cheat",
+   "name": "EndShift"
+  },
+  {
+   "op": "waitActive",
+   "target": "DayFlowUIController.resultsPanel",
+   "f": 120
+  },
+  {
+   "op": "still",
+   "name": "wc_report_1920"
+  },
+  {
+   "op": "qaTexts",
+   "name": "wc_report_1920",
+   "n": 0
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "wc_report_1280"
+  }
+ ]
+}

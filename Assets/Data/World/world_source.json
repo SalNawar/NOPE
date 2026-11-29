@@ -29576,6 +29576,12 @@
         "tier": "Flavour"
       },
       {
+        "key": "results.row.waitFee",
+        "text": "Wait fee",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
         "key": "results.row.net",
         "text": "Shift net",
         "gloss": "None",
@@ -31636,6 +31642,30 @@
       {
         "key": "portals.footer",
         "text": "Routes are set by the Directorate. Until the Return Gate is repaired, the displaced leave through Portal {0}.",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "portals.waiting.title",
+        "text": "Waiting calls",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "portals.waiting.none",
+        "text": "No calls waiting.",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "portals.waiting.row",
+        "text": "{0}: {1} waiting, {2} s",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "portals.waiting.calibrating",
+        "text": "calibrating, {0} s left",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -35062,6 +35092,10 @@
             "text": "أموال أخرى"
           },
           {
+            "key": "results.row.waitFee",
+            "text": "رسوم الانتظار"
+          },
+          {
             "key": "results.row.net",
             "text": "صافي المناوبة"
           },
@@ -36332,6 +36366,22 @@
           {
             "key": "portals.footer",
             "text": "المديرية تحدد المسارات. حتى إصلاح بوابة العودة, يغادر النازحون عبر البوابة {0}."
+          },
+          {
+            "key": "portals.waiting.title",
+            "text": "المكالمات المنتظرة"
+          },
+          {
+            "key": "portals.waiting.none",
+            "text": "لا توجد مكالمات منتظرة."
+          },
+          {
+            "key": "portals.waiting.row",
+            "text": "{0}: {1} في الانتظار, {2} ث"
+          },
+          {
+            "key": "portals.waiting.calibrating",
+            "text": "جار المعايرة, باقي {0} ث"
           },
           {
             "key": "switchboard.hint",
@@ -42294,6 +42344,46 @@
           {
             "native": "النوم",
             "english": "sleep"
+          },
+          {
+            "native": "المكالمات",
+            "english": "the calls"
+          },
+          {
+            "native": "المنتظرة",
+            "english": "the waiting"
+          },
+          {
+            "native": "توجد",
+            "english": "there are"
+          },
+          {
+            "native": "مكالمات",
+            "english": "calls"
+          },
+          {
+            "native": "منتظرة",
+            "english": "waiting"
+          },
+          {
+            "native": "الانتظار",
+            "english": "the waiting"
+          },
+          {
+            "native": "ث",
+            "english": "s"
+          },
+          {
+            "native": "المعايرة",
+            "english": "calibration"
+          },
+          {
+            "native": "باقي",
+            "english": "remaining"
+          },
+          {
+            "native": "رسوم",
+            "english": "fees"
           }
         ]
       },
@@ -44134,6 +44224,10 @@
             "text": "Άλλα χρήματα"
           },
           {
+            "key": "results.row.waitFee",
+            "text": "Τέλος αναμονής"
+          },
+          {
             "key": "results.row.net",
             "text": "Καθαρό βάρδιας"
           },
@@ -45404,6 +45498,22 @@
           {
             "key": "portals.footer",
             "text": "Τα δρομολόγια ορίζει η Διεύθυνση. Μέχρι να επισκευαστεί η Πύλη Επιστροφής, οι εκτοπισμένοι φεύγουν από την Πύλη {0}."
+          },
+          {
+            "key": "portals.waiting.title",
+            "text": "Κλήσεις σε αναμονή"
+          },
+          {
+            "key": "portals.waiting.none",
+            "text": "Καμία κλήση σε αναμονή."
+          },
+          {
+            "key": "portals.waiting.row",
+            "text": "{0}: {1} σε αναμονή, {2} δ"
+          },
+          {
+            "key": "portals.waiting.calibrating",
+            "text": "βαθμονόμηση, απομένουν {0} δ"
           },
           {
             "key": "switchboard.hint",
@@ -50750,6 +50860,30 @@
           {
             "native": "ύπνο",
             "english": "sleep"
+          },
+          {
+            "native": "αναμονής",
+            "english": "of waiting"
+          },
+          {
+            "native": "Κλήσεις",
+            "english": "calls"
+          },
+          {
+            "native": "κλήση",
+            "english": "call"
+          },
+          {
+            "native": "δ",
+            "english": "s"
+          },
+          {
+            "native": "βαθμονόμηση",
+            "english": "calibration"
+          },
+          {
+            "native": "απομένουν",
+            "english": "remain"
           }
         ]
       },
@@ -52590,6 +52724,10 @@
             "text": "Altro denaro"
           },
           {
+            "key": "results.row.waitFee",
+            "text": "Tassa di attesa"
+          },
+          {
             "key": "results.row.net",
             "text": "Netto del turno"
           },
@@ -53860,6 +53998,22 @@
           {
             "key": "portals.footer",
             "text": "Le rotte sono stabilite dalla Direzione. Finché il Varco di ritorno non è riparato, gli sfollati partono dal Portale {0}."
+          },
+          {
+            "key": "portals.waiting.title",
+            "text": "Chiamate in attesa"
+          },
+          {
+            "key": "portals.waiting.none",
+            "text": "Nessuna chiamata in attesa."
+          },
+          {
+            "key": "portals.waiting.row",
+            "text": "{0}: {1} in attesa, {2} s"
+          },
+          {
+            "key": "portals.waiting.calibrating",
+            "text": "calibrazione, mancano {0} s"
           },
           {
             "key": "switchboard.hint",
@@ -59318,6 +59472,26 @@
           {
             "native": "dormire",
             "english": "sleep"
+          },
+          {
+            "native": "Tassa",
+            "english": "fee"
+          },
+          {
+            "native": "Chiamate",
+            "english": "calls"
+          },
+          {
+            "native": "chiamata",
+            "english": "call"
+          },
+          {
+            "native": "calibrazione",
+            "english": "calibration"
+          },
+          {
+            "native": "mancano",
+            "english": "remain"
           }
         ]
       },
@@ -61158,6 +61332,10 @@
             "text": "Sonstiges Geld"
           },
           {
+            "key": "results.row.waitFee",
+            "text": "Wartegebühr"
+          },
+          {
             "key": "results.row.net",
             "text": "Schicht netto"
           },
@@ -62428,6 +62606,22 @@
           {
             "key": "portals.footer",
             "text": "Die Routen legt die Direktion fest. Bis das Rückkehrtor repariert ist, reisen Vertriebene durch Portal {0} ab."
+          },
+          {
+            "key": "portals.waiting.title",
+            "text": "Wartende Anrufe"
+          },
+          {
+            "key": "portals.waiting.none",
+            "text": "Keine Anrufe in der Warteschleife."
+          },
+          {
+            "key": "portals.waiting.row",
+            "text": "{0}: {1} wartend, {2} s"
+          },
+          {
+            "key": "portals.waiting.calibrating",
+            "text": "Kalibrierung, noch {0} s"
           },
           {
             "key": "switchboard.hint",
@@ -68098,6 +68292,30 @@
           {
             "native": "schlafen",
             "english": "sleep"
+          },
+          {
+            "native": "Wartende",
+            "english": "waiting"
+          },
+          {
+            "native": "Anrufe",
+            "english": "calls"
+          },
+          {
+            "native": "Warteschleife",
+            "english": "waiting line"
+          },
+          {
+            "native": "wartend",
+            "english": "waiting"
+          },
+          {
+            "native": "s",
+            "english": "s"
+          },
+          {
+            "native": "Kalibrierung",
+            "english": "calibration"
           }
         ]
       },
@@ -69938,6 +70156,10 @@
             "text": "其他收支"
           },
           {
+            "key": "results.row.waitFee",
+            "text": "等待费"
+          },
+          {
             "key": "results.row.net",
             "text": "值班净收入"
           },
@@ -71208,6 +71430,22 @@
           {
             "key": "portals.footer",
             "text": "路线由总署设定。返程门修复前，流离者经由 {0} 号传送门离开。"
+          },
+          {
+            "key": "portals.waiting.title",
+            "text": "等待中的呼叫"
+          },
+          {
+            "key": "portals.waiting.none",
+            "text": "没有等待中的呼叫。"
+          },
+          {
+            "key": "portals.waiting.row",
+            "text": "{0}：等待 {1} 人，{2} 秒"
+          },
+          {
+            "key": "portals.waiting.calibrating",
+            "text": "校准中，剩余 {0} 秒"
           },
           {
             "key": "switchboard.hint",
@@ -76198,6 +76436,26 @@
           {
             "native": "去睡觉",
             "english": "turn in"
+          },
+          {
+            "native": "呼叫",
+            "english": "call"
+          },
+          {
+            "native": "费",
+            "english": "fee"
+          },
+          {
+            "native": "秒",
+            "english": "s"
+          },
+          {
+            "native": "校准",
+            "english": "calibration"
+          },
+          {
+            "native": "剩余",
+            "english": "remaining"
           }
         ]
       },
@@ -78038,6 +78296,10 @@
             "text": "その他の収支"
           },
           {
+            "key": "results.row.waitFee",
+            "text": "待機料"
+          },
+          {
             "key": "results.row.net",
             "text": "勤務の純益"
           },
@@ -79308,6 +79570,22 @@
           {
             "key": "portals.footer",
             "text": "路線は総局が決めます。帰還ゲートが修理されるまで、漂流者はポータル{0}から出発します。"
+          },
+          {
+            "key": "portals.waiting.title",
+            "text": "待機中の呼び出し"
+          },
+          {
+            "key": "portals.waiting.none",
+            "text": "待機中の呼び出しはありません。"
+          },
+          {
+            "key": "portals.waiting.row",
+            "text": "{0}：{1}人待機中，{2}秒"
+          },
+          {
+            "key": "portals.waiting.calibrating",
+            "text": "調整中，残り{0}秒"
           },
           {
             "key": "switchboard.hint",
@@ -84354,6 +84632,22 @@
           {
             "native": "就寝する",
             "english": "turn in"
+          },
+          {
+            "native": "料",
+            "english": "fee"
+          },
+          {
+            "native": "呼び出し",
+            "english": "call"
+          },
+          {
+            "native": "秒",
+            "english": "s"
+          },
+          {
+            "native": "調整",
+            "english": "calibration"
           }
         ]
       }

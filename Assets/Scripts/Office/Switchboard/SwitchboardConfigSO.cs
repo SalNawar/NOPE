@@ -39,6 +39,9 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     /// <summary>Credits per extra traveller in one group sent (small).</summary>
     public int bonusPerExtraTraveller = 5;
 
+    /// <summary>Credits a waiting call costs per second it waits (the wait fee; mild, Saleh tunes it; 0 = off). 0.05 = 3 credits for a minute.</summary>
+    public float waitFeePerSecond = 0.05f;
+
     /// <summary>How many power cords the Classic board has (Saleh: power is the cable you keep moving).</summary>
     public int powerCords = 2;
 
@@ -158,6 +161,7 @@ public sealed class SwitchboardConfigSO : ScriptableObject
         CalibrationSeconds = calibrationSeconds,
         FuseSeconds = fuseSeconds,
         BonusPerExtraTraveller = bonusPerExtraTraveller,
+        WaitFeePerSecond = waitFeePerSecond,
         PowerCords = Dialer ? powerCells : powerCords,
         BlinkHz = blinkHz,
         BlinkHzMax = blinkHzMax,

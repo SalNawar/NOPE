@@ -54,6 +54,9 @@ public sealed class ShiftReport
     /// <summary>The stranding fines (no valid signed waiver on file).</summary>
     public int StrandingFines;
 
+    /// <summary>The wait fee of the shift's waiting calls (its own line: not a wrong-decision penalty).</summary>
+    public int WaitFees;
+
     /// <summary>The Debt Relief instalment taken from the pay.</summary>
     public int Instalment;
 
@@ -69,8 +72,8 @@ public sealed class ShiftReport
     /// <summary>The wallet as the report shows it (after the shift, before the bills).</summary>
     public int WalletNow;
 
-    /// <summary>The shift's net: the pay less the penalties, the stranding fines and the instalment, plus the other money.</summary>
-    public int Net => Pay - Penalties - StrandingFines - Instalment + Other;
+    /// <summary>The shift's net: the pay less the penalties, the stranding fines, the wait fee and the instalment, plus the other money.</summary>
+    public int Net => Pay - Penalties - StrandingFines - WaitFees - Instalment + Other;
 
     /// <summary>The wallet when the shift began (now less the net).</summary>
     public int WalletBefore => WalletNow - Net;
@@ -105,6 +108,7 @@ public sealed class ShiftReport
             PenaltyRate = Common(fined.Select(v => v.moneyPenalty)),
             Stranded = ledger != null ? ledger.strandedCount : 0,
             StrandingFines = ledger != null ? ledger.strandingFines : 0,
+            WaitFees = ledger != null ? ledger.waitFees : 0,
             Instalment = ledger != null ? ledger.debtInstalment : 0,
             DebtOwed = ledger != null ? ledger.debtOwed : Account.Unknown,
             Other = ledger != null ? ledger.otherMoney : 0,

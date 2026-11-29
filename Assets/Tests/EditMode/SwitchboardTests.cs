@@ -550,4 +550,66 @@ public class SwitchboardTests
         Assert.AreEqual(-1, board.PowerCordModule(1));
         Assert.AreEqual(0, board.Modules[0].Cells);
     }
+
+    [Test]
+    public void WaitFee_GrowsPerSecondPerWaitingTraveller_AndStopsWhenTheyLeave()
+    {
+        Switchboard board = Board(new SwitchboardRules { WaitFeePerSecond = 0.5f });
+        Assert.AreEqual(0, board.TakeWaitFee(), "nobody waits: no fee");
+        board.AddCall(GreeceAncient);
+        board.AddCall(GreeceAncient);
+        board.Tick(10f);
+        Assert.AreEqual(10, board.TakeWaitFee(), "2 travellers x 10 s x 0.5");
+        Assert.AreEqual(0, board.TakeWaitFee(), "a fee is taken once");
+        board.Tick(1f);
+        Assert.AreEqual(1, board.TakeWaitFee(), "2 x 1 s x 0.5");
+        Patch(board, 0, GreeceAncient);
+        board.PlugPower(0, 0);
+        board.PullMaster();
+        board.Tick(20f);
+        Assert.AreEqual(0, board.WaitingTotal, "the group left");
+        board.TakeWaitFee();
+        board.Tick(30f);
+        Assert.AreEqual(0, board.TakeWaitFee(), "nobody waits: the fee stops");
+    }
+
+    [Test]
+    public void WaitFee_CarriesTheFraction_AndIsOffAtZero()
+    {
+        Switchboard board = Board(new SwitchboardRules { WaitFeePerSecond = 0.4f });
+        board.AddCall(GreeceAncient);
+        board.Tick(1f);
+        Assert.AreEqual(0, board.TakeWaitFee(), "0.4 is not a whole credit yet");
+        board.Tick(2f);
+        Assert.AreEqual(1, board.TakeWaitFee(), "1.2 in all: 1 credit, 0.2 carried");
+        Switchboard off = Board(new SwitchboardRules { WaitFeePerSecond = 0f });
+        off.AddCall(GreeceAncient);
+        off.Tick(100f);
+        Assert.AreEqual(0, off.TakeWaitFee());
+    }
+
+    [Test]
+    public void WaitingCalls_ListsEachRouteWithItsCountItsWaitAndItsCalibration()
+    {
+        Switchboard board = Board();
+        Assert.AreEqual(0, board.WaitingCalls().Count);
+        board.AddCall(GreeceAncient);
+        board.AddCall(ItalyAncient);
+        board.AddCall(ItalyAncient);
+        board.Tick(5f);
+        IReadOnlyList<WaitingCall> calls = board.WaitingCalls();
+        Assert.AreEqual(2, calls.Count);
+        Assert.AreEqual(GreeceAncient, calls[0].Route, "ordered by destination, then period");
+        Assert.AreEqual(1, calls[0].Travellers);
+        Assert.AreEqual(5f, calls[0].Waited, 1e-4f);
+        Assert.AreEqual(2, calls[1].Travellers);
+        Assert.IsFalse(calls[0].Calibrating);
+        Patch(board, 0, GreeceAncient);
+        board.PlugPower(0, 0);
+        board.PullMaster();
+        board.Tick(8f);
+        WaitingCall greece = board.WaitingCalls()[0];
+        Assert.IsTrue(greece.Calibrating, "a module locked the route in");
+        Assert.AreEqual(12f, greece.CalibrationLeft, 1e-4f, "20 s less the 8 s");
+    }
 }

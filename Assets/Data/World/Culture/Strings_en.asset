@@ -2044,6 +2044,10 @@ MonoBehaviour:
     text: Other money
     gloss: 0
     tier: 1
+  - key: results.row.waitFee
+    text: "Wait fee"
+    gloss: 0
+    tier: 1
   - key: results.row.net
     text: Shift net
     gloss: 0
@@ -3445,6 +3449,22 @@ MonoBehaviour:
   - key: portals.footer
     text: Routes are set by the Directorate. Until the Return Gate is repaired, the
       displaced leave through Portal {0}.
+    gloss: 0
+    tier: 1
+  - key: portals.waiting.title
+    text: "Waiting calls"
+    gloss: 0
+    tier: 1
+  - key: portals.waiting.none
+    text: "No calls waiting."
+    gloss: 0
+    tier: 1
+  - key: portals.waiting.row
+    text: "{0}: {1} waiting, {2} s"
+    gloss: 0
+    tier: 1
+  - key: portals.waiting.calibrating
+    text: "calibrating, {0} s left"
     gloss: 0
     tier: 1
   - key: switchboard.hint

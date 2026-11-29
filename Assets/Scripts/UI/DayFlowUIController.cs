@@ -353,6 +353,8 @@ public sealed class DayFlowUIController : MonoBehaviour
                 Row(report.PenaltyRate > 0 ? UiText.Format("results.row.fined", report.Fined, report.PenaltyRate) : UiText.Format("results.row.finedTotal", report.Fined), -report.Penalties);
             if (report.Stranded > 0)
                 Row(UiText.Format(report.StrandingFines > 0 ? "results.row.strandedFined" : "results.row.stranded", report.Stranded), -report.StrandingFines);
+            if (report.WaitFees > 0)
+                Row(UiText.Get("results.row.waitFee"), -report.WaitFees);
             if (report.DebtOwed != Account.Unknown)
                 Row(UiText.Format("results.row.instalment", report.DebtOwed), -report.Instalment);
             if (report.Other != 0)

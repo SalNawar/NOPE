@@ -134,6 +134,27 @@ public static class PortalText
     }
 
     /// <summary>
+    /// The Portals app's waiting calls: the title, then one line per route
+    /// (its name, how many wait, whole seconds waited, and "calibrating, N s
+    /// left" when a module locked it in), or "no calls waiting".
+    /// </summary>
+    public static string WaitingLines(IReadOnlyList<WaitingCall> calls, Func<SwitchRoute, string> routeName, Func<string, string> text)
+    {
+        var lines = new List<string> { text("portals.waiting.title") };
+        if (calls == null || calls.Count == 0)
+            lines.Add(text("portals.waiting.none"));
+        else
+            foreach (WaitingCall c in calls)
+            {
+                string line = Format(text("portals.waiting.row"), routeName(c.Route), c.Travellers, (int)c.Waited);
+                if (c.Calibrating)
+                    line += " \u00B7 " + Format(text("portals.waiting.calibrating"), (int)Math.Ceiling(c.CalibrationLeft));
+                lines.Add(line);
+            }
+        return string.Join("\n", lines);
+    }
+
+    /// <summary>
     /// A repair's words in the app (PA2) from its Orders node's state: in
     /// transit (or delivered today by other means) "repair in transit, in
     /// service tomorrow"; locked "locked: repair <paramref name="needs"/>

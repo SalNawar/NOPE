@@ -1879,6 +1879,10 @@ MonoBehaviour:
     text: Sonstiges Geld
     gloss: 0
     tier: 0
+  - key: results.row.waitFee
+    text: "Wartegeb\u00FChr"
+    gloss: 0
+    tier: 0
   - key: results.row.net
     text: Schicht netto
     gloss: 0
@@ -3163,6 +3167,22 @@ MonoBehaviour:
   - key: portals.footer
     text: "Die Routen legt die Direktion fest. Bis das R\xFCckkehrtor repariert ist,
       reisen Vertriebene durch Portal {0} ab."
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.title
+    text: "Wartende Anrufe"
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.none
+    text: "Keine Anrufe in der Warteschleife."
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.row
+    text: "{0}: {1} wartend, {2} s"
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.calibrating
+    text: "Kalibrierung, noch {0} s"
     gloss: 0
     tier: 0
   - key: switchboard.hint
@@ -6545,3 +6565,15 @@ MonoBehaviour:
     english: night machine
   - native: "\u0073\u0063\u0068\u006C\u0061\u0066\u0065\u006E"
     english: sleep
+  - native: "Wartende"
+    english: waiting
+  - native: "Anrufe"
+    english: calls
+  - native: "Warteschleife"
+    english: waiting line
+  - native: "wartend"
+    english: waiting
+  - native: "s"
+    english: s
+  - native: "Kalibrierung"
+    english: calibration

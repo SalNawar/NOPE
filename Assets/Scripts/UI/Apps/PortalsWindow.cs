@@ -11,7 +11,7 @@ using UnityEngine.UI;
 /// repair 02 first"; PortalText.AppRows and RepairLine), and the footer (the
 /// Directorate sets the routes; until the Return Gate is repaired the
 /// displaced leave through the default portal). Its rows are not search
-/// entries and not pickable. Redrawn each time the window shows; setting a
+/// entries and not pickable. Redrawn each time the window shows, and as the waiting calls change (gameplay-progression-22: one line per route with the calibration countdown); setting a
 /// route waits for Saleh's next portals pass (SM1).
 /// </summary>
 public sealed class PortalsWindow : MonoBehaviour
@@ -28,10 +28,28 @@ public sealed class PortalsWindow : MonoBehaviour
     /// <summary>The shift, whose day-start PortalDay the page prints.</summary>
     [SerializeField] private GameManager game;
 
-    private void OnEnable() => Draw();
+    /// <summary>The waiting list as last printed (the page redraws when it changes: a countdown tick).</summary>
+    private string _waitingShown;
 
-    /// <summary>Prints today's schedule on the page and fits the scroll to it.</summary>
-    private void Draw()
+    private void OnEnable() => Draw(true);
+
+    /// <summary>Keeps the waiting calls live while the window shows: their seconds and the calibration countdown.</summary>
+    private void Update()
+    {
+        if (WaitingText() != _waitingShown)
+            Draw(false);
+    }
+
+    /// <summary>The switchboard's waiting calls, one line per route with its calibration countdown (PortalText.WaitingLines).</summary>
+    private static string WaitingText()
+    {
+        SwitchboardView view = SwitchboardView.Current;
+        Switchboard board = view != null ? view.Board : null;
+        return PortalText.WaitingLines(board != null ? board.WaitingCalls() : null, view != null ? (System.Func<SwitchRoute, string>)view.RouteLabel : r => r.ToString(), UiText.Pc.Get);
+    }
+
+    /// <summary>Prints today's schedule and the waiting calls on the page and fits the scroll to it (back to the top only when the window opens).</summary>
+    private void Draw(bool toTop)
     {
         if (page == null || form == null)
             return;
@@ -43,8 +61,10 @@ public sealed class PortalsWindow : MonoBehaviour
         string date = library != null ? AgencyCalendar.Today(library.Agency.firstDate, today) : null;
 
         FormData data = form.Page(library != null ? library.Agency : null);
+        _waitingShown = WaitingText();
         data.Text = new Dictionary<string, string>
         {
+            { "waiting", _waitingShown },
             { "date", UiText.Pc.Format("portals.date", UiText.Pc.Format("desk.calendar", date ?? string.Empty, today)) },
             { "footer", UiText.Pc.Format("portals.footer", PortalText.Number(day.Default)) }
         };
@@ -58,7 +78,8 @@ public sealed class PortalsWindow : MonoBehaviour
         if (scroll != null && scroll.content != null)
         {
             scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, ((RectTransform)page.transform).rect.height);
-            scroll.verticalNormalizedPosition = 1f;
+            if (toTop)
+                scroll.verticalNormalizedPosition = 1f;
         }
     }
 

@@ -106,7 +106,7 @@ Other owners' files touched (small, for the PORTALS lease chain to confirm): `Do
 
 1. The ramp's days (decision 20) and whether day 1-2 should show only one module.
 2. Should the board show which period a call wants (decision 19)?
-3. Waiting costs, the waiting room and the human-rights fine (the portals spec's P1 rest): not in this demo.
+3. Waiting costs, the waiting room and the human-rights fine (the portals spec's P1 rest): the wait fee and the waiting-calls list are built (2026-11-29, gameplay-progression-22, `waitFeePerSecond` 0.05); the waiting room and the fine are not.
 4. The hall's ring pulse at approval vs at the board's send (decision 16).
 5. 04 and 05: painted placards for now (decision 3).
 

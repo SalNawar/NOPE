@@ -82,4 +82,19 @@ public class ShiftReportTests
         Assert.AreEqual(Account.Unknown, r.DebtOwed);
         Assert.AreEqual(50, r.WalletAfterBills);
     }
+
+    [Test]
+    public void From_TheWaitFeeIsItsOwnLine_NotAPenalty()
+    {
+        var ledger = new ShiftLedger();
+        ledger.verdicts.Add(Right(10));
+        ledger.verdicts.Add(Wrong(25, false));
+        ledger.waitFees = 7;
+        ShiftReport r = ShiftReport.From(ledger, 2, 100, 0);
+        Assert.AreEqual(7, r.WaitFees);
+        Assert.AreEqual(25, r.Penalties, "the fee is not a wrong-decision penalty");
+        Assert.AreEqual(10 - 25 - 7, r.Net);
+        Assert.AreEqual(25 + 7, ledger.TotalFines, "the statement's FINES cell counts it");
+        Assert.AreEqual(10 - 25 - 7, ledger.NetMoney);
+    }
 }

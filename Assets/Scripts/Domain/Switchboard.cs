@@ -165,6 +165,35 @@ public readonly struct MasterPull
     public bool Idle => Committed == 0 && Fused == 0;
 }
 
+/// <summary>One route's waiting calls as the Portals app lists them.</summary>
+public readonly struct WaitingCall
+{
+    /// <summary>The route the travellers wait on.</summary>
+    public readonly SwitchRoute Route;
+
+    /// <summary>How many travellers wait there.</summary>
+    public readonly int Travellers;
+
+    /// <summary>Seconds the oldest call on the route has waited.</summary>
+    public readonly float Waited;
+
+    /// <summary>True when a module has locked the route in and it calibrates (or waits for power).</summary>
+    public readonly bool Calibrating;
+
+    /// <summary>Calibration seconds left (meaningful while <see cref="Calibrating"/>).</summary>
+    public readonly float CalibrationLeft;
+
+    /// <summary>A route's waiting calls.</summary>
+    public WaitingCall(SwitchRoute route, int travellers, float waited, bool calibrating, float calibrationLeft)
+    {
+        Route = route;
+        Travellers = travellers;
+        Waited = waited;
+        Calibrating = calibrating;
+        CalibrationLeft = calibrationLeft;
+    }
+}
+
 /// <summary>The switchboard's knobs (SwitchboardConfigSO fills them; the defaults are LOOP_v5's and Saleh's numbers). Not serialized.</summary>
 public sealed class SwitchboardRules
 {
@@ -176,6 +205,9 @@ public sealed class SwitchboardRules
 
     /// <summary>Credits per extra traveller in one group sent (the portals spec: a send of k pays 5(k-1); "batch bonus small").</summary>
     public int BonusPerExtraTraveller = 5;
+
+    /// <summary>Credits a waiting call costs per second it waits (the wait fee; one traveller on one route). Mild by default: Saleh tunes it. 0 turns the fee off.</summary>
+    public float WaitFeePerSecond = 0.05f;
 
     /// <summary>The power cords the board has (Saleh: power is the cable you keep moving; 2 for 5 modules).</summary>
     public int PowerCords = 2;
@@ -295,6 +327,7 @@ public sealed class Switchboard
     private readonly Dictionary<SwitchRoute, float> _waited = new Dictionary<SwitchRoute, float>();
     private readonly List<SwitchEvent> _events = new List<SwitchEvent>();
     private readonly List<SwitchRoute> _scratch = new List<SwitchRoute>();
+    private float _feeOwed;
 
     /// <summary>A board of <paramref name="modules"/> closed modules, <paramref name="destinations"/> destination slots of <paramref name="periods"/> period jacks each, and the rules' power cords, all parked.</summary>
     public Switchboard(SwitchboardRules rules, int modules, int destinations, int periods)
@@ -402,6 +435,35 @@ public sealed class Switchboard
                 total += n;
             return total;
         }
+    }
+
+    /// <summary>Every route with travellers waiting, by destination then period, each with its wait and its module's calibration (the Portals app's list).</summary>
+    public IReadOnlyList<WaitingCall> WaitingCalls()
+    {
+        var calls = new List<WaitingCall>();
+        foreach (KeyValuePair<SwitchRoute, int> w in _waiting)
+        {
+            bool calibrating = false;
+            float left = 0f;
+            foreach (SwitchModule m in _modules)
+                if (m.State == SwitchModuleState.Committed && m.Route == w.Key)
+                {
+                    calibrating = true;
+                    left = m.CalibrationLeft;
+                }
+            _waited.TryGetValue(w.Key, out float waited);
+            calls.Add(new WaitingCall(w.Key, w.Value, waited, calibrating, left));
+        }
+        calls.Sort((a, b) => a.Route.Destination != b.Route.Destination ? a.Route.Destination.CompareTo(b.Route.Destination) : a.Route.Period.CompareTo(b.Route.Period));
+        return calls;
+    }
+
+    /// <summary>The whole credits of wait fee owed since the last call (the rest carries): each waiting traveller costs <see cref="SwitchboardRules.WaitFeePerSecond"/> a second.</summary>
+    public int TakeWaitFee()
+    {
+        int whole = (int)_feeOwed;
+        _feeOwed -= whole;
+        return whole;
     }
 
     /// <summary>The longest any call at <paramref name="destination"/> has waited (seconds; 0 with none).</summary>
@@ -672,6 +734,7 @@ public sealed class Switchboard
     {
         if (seconds < 0f)
             seconds = 0f;
+        _feeOwed += seconds * Math.Max(0f, _rules.WaitFeePerSecond) * WaitingTotal;
         _scratch.Clear();
         _scratch.AddRange(_waited.Keys);
         foreach (SwitchRoute r in _scratch)

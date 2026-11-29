@@ -133,4 +133,26 @@ public class PortalTextTests
         const string source = "Assets/Data/World/world_source.json";
         return System.IO.File.Exists(source) ? source : System.IO.Path.Combine(System.IO.Path.GetDirectoryName(here), "..", "..", "Data", "World", "world_source.json");
     }
+
+    [Test]
+    public void WaitingLines_TitleThenOneLinePerRoute_WithTheCalibrationCountdown()
+    {
+        var strings = new Dictionary<string, string>
+        {
+            { "portals.waiting.title", "Waiting calls" }, { "portals.waiting.none", "No calls waiting." },
+            { "portals.waiting.row", "{0}: {1} waiting, {2} s" }, { "portals.waiting.calibrating", "calibrating, {0} s left" },
+        };
+        string Say(string key) => strings[key];
+        string Name(SwitchRoute r) => r.Destination == 0 ? "GREECE, ANCIENT" : "ITALY, ANCIENT";
+
+        Assert.AreEqual("Waiting calls\nNo calls waiting.", PortalText.WaitingLines(new WaitingCall[0], Name, Say));
+
+        var calls = new[]
+        {
+            new WaitingCall(new SwitchRoute(0, 0), 2, 14.6f, true, 11.2f),
+            new WaitingCall(new SwitchRoute(1, 0), 1, 3f, false, 0f),
+        };
+        Assert.AreEqual("Waiting calls\nGREECE, ANCIENT: 2 waiting, 14 s \u00B7 calibrating, 12 s left\nITALY, ANCIENT: 1 waiting, 3 s", PortalText.WaitingLines(calls, Name, Say),
+            "the wait counts whole seconds down; the calibration rounds up (it ends at 0)");
+    }
 }
