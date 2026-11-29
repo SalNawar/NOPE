@@ -81,6 +81,7 @@ public static class StampRig
         QaRunner.RegisterOp("stampView", View);
         QaRunner.RegisterOp("stampStack", Stack);
         QaRunner.RegisterOp("stampHold", Hold);
+        QaRunner.RegisterOp("stampInkCulture", InkCulture);
     }
 
     // ---------------- The game's parts ----------------
@@ -581,6 +582,36 @@ public static class StampRig
         }
         detail = sb.Length > 0 ? sb.ToString() : "none";
         return area;
+    }
+
+    /// <summary>
+    /// <c>stampInkCulture</c> (gameplay-progression-07): makes culture number <c>n</c> (of the themes that have a primary fill) the leading culture
+    /// by the cue the timeline sends, then reads the two inks the daters print. Asserts <c>inkCulture.&lt;name&gt;</c> that APPROVED and DENIED
+    /// stay at least 60 apart (RGB distance, 0 to 441) and that the leader's tint moved at least one of them off the plain ink; logs both.
+    /// </summary>
+    private static IEnumerator InkCulture(QaRunner runner, QaStep step)
+    {
+        string name = QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "ink" : step.name);
+        CultureThemeService svc = CultureThemeService.Instance;
+        List<ThemeSO> themes = svc != null && svc.Library != null
+            ? svc.Library.Themes.Where(t => t != null && !string.IsNullOrWhiteSpace(t.cultureId) && t.Get(ThemeRoleId.PrimaryAction) is PaletteEntry e && e.hasFill).ToList()
+            : new List<ThemeSO>();
+        if (step.n < 0 || step.n >= themes.Count)
+        {
+            runner.Assert($"inkCulture.{name}", Owner, false, $"{themes.Count} themes with a primary fill; n {step.n}", "the culture number exists");
+            yield break;
+        }
+        string id = themes[step.n].cultureId;
+        typeof(CultureThemeService).GetMethod("OnCuesChanged", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+            .Invoke(svc, new object[] { new List<string> { CultureCue.Format(id) } });
+        yield return QaGame.Frames(2);
+        var ink = typeof(DeskStampTray).GetMethod("Ink", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        Color32 a = (Color32)ink.Invoke(null, new object[] { true }), d = (Color32)ink.Invoke(null, new object[] { false });
+        float apart = Mathf.Sqrt((a.r - d.r) * (a.r - d.r) + (a.g - d.g) * (a.g - d.g) + (a.b - d.b) * (a.b - d.b));
+        bool tinted = !a.Equals(DaterImpressionArt.ApprovedInk) || !d.Equals(DaterImpressionArt.DeniedInk);
+        runner.Assert($"inkCulture.{name}", Owner, svc.ActiveCultureId == id && tinted && apart >= 60f,
+            $"culture {id} leads (active {svc.ActiveCultureId}); APPROVED {a.r},{a.g},{a.b}; DENIED {d.r},{d.g},{d.b}; apart {apart:0}; plain APPROVED {DaterImpressionArt.ApprovedInk.r},{DaterImpressionArt.ApprovedInk.g},{DaterImpressionArt.ApprovedInk.b}",
+            "the leading culture tints the inks and APPROVED and DENIED stay clearly different");
     }
 
     // ---------------- set-ups: stampPaper, stampFolderOver ----------------

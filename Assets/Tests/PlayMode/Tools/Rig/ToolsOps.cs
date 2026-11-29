@@ -94,6 +94,8 @@ public static class ToolsOps
         {
             yield return runner.Input.Play(path, i =>
             {
+                if (s.text == "lit" && i == path.ReleaseIndex - 1)
+                    runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"torch_{QaRunner.Safe(name)}_lit_{Screen.width}x{Screen.height}.png")); // desk-interaction-13: the lit torch on its last held frame
                 if (!torch.Held)
                     return;
                 held++;
