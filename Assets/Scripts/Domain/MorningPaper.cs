@@ -31,8 +31,8 @@ public sealed class MorningPaper
 
     private readonly List<string> _story = new List<string>();
 
-    /// <summary>The page for a day's tomorrow package lines (null lists count as empty), with <paramref name="quietDayStory"/> (empty or null: none) leading on a day with no news and no notes, and <paramref name="quietSmallStory"/> (null: none) the small story when the page has a headline and no other line.</summary>
-    public static MorningPaper Compose(IReadOnlyList<string> briefingLines, IReadOnlyList<string> newsLines, IReadOnlyList<string> deskLines, string quietDayStory, IReadOnlyList<string> quietSmallStory = null)
+    /// <summary>The page for a day's tomorrow package lines (null lists count as empty), with <paramref name="quietDayStory"/> (empty or null: none) leading on a day with no news and no notes, and <paramref name="quietSmallStory"/> (null: none) the small story when the page has a headline and no other line, and <paramref name="quietDeck"/> (null: none) the deck when the page has a headline and no deck (documents-08: no empty band under the headline).</summary>
+    public static MorningPaper Compose(IReadOnlyList<string> briefingLines, IReadOnlyList<string> newsLines, IReadOnlyList<string> deskLines, string quietDayStory, IReadOnlyList<string> quietSmallStory = null, string quietDeck = null)
     {
         var page = new MorningPaper();
         var notes = Clean(briefingLines);
@@ -53,6 +53,9 @@ public sealed class MorningPaper
         }
         else if (!string.IsNullOrWhiteSpace(quietDayStory))
             page.Headline = AsHeadline(quietDayStory.Trim());
+
+        if (page.Headline.Length > 0 && page.Deck.Length == 0 && !string.IsNullOrWhiteSpace(quietDeck))
+            page.Deck = quietDeck.Trim();
 
         page._story.AddRange(news);
         page._story.AddRange(desk);
