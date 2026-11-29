@@ -66,8 +66,8 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             depth.HoverLift(share);
     }
 
-    /// <summary>A page turn's flick of the folder's loose sheets (D3 retires "the folder never bends"; GAME_FEEL_BIBLE A3: a bow of at most 3 mm on the flip, curling from the corner, settling like a heavy paper): its bow and twist (metres) and how long it settles (seconds).</summary>
-    private const float FlipBow = 0.003f, FlipTwist = 0.0015f, FlipSeconds = 0.35f;
+    /// <summary>A page turn's flick of the folder's loose sheets (D3 retires "the folder never bends"; GAME_FEEL_BIBLE A3: a bow of 4.5 mm on the flip (3 mm until paper-flex-2: the loose sheets then read 5 mm or more), curling from the corner, settling like a heavy paper): its bow and twist (metres) and how long it settles (seconds).</summary>
+    private const float FlipBow = 0.0045f, FlipTwist = 0.0015f, FlipSeconds = 0.35f;
 
     /// <summary>How far a printed part riding the flick stands over the bent face, besides its own lift (metres; a paper's bent print's, DeskDocument).</summary>
     private const float RideLift = 0.0003f;
