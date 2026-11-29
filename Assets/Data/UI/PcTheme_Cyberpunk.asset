@@ -25,7 +25,7 @@ MonoBehaviour:
   inkMuted: {r: 0.25, g: 0.35, b: 0.37, a: 1}
   inkDeep: {r: 0, g: 0.18, b: 0.19, a: 1}
   edge: {r: 0.4, g: 0.24, b: 0.12, a: 1}
-  cultureAccent: 0.3
+  cultureAccent: 0.6
   cornerRadius: 10
   edgeWidth: 2
   haloWidth: 18
@@ -42,7 +42,7 @@ MonoBehaviour:
   bloomStrength: 0.05
   vignetteStrength: 0.12
   wallpaper: {fileID: 21300000, guid: 2ac73d775a814cff80890d0236c18714, type: 3}
-  wallpaperTint: 0.3
+  wallpaperTint: 0.5
   powerGlyph: {fileID: 21300000, guid: ec36623699ad4e87be5dc82c035c9086, type: 3}
   glyphs:
   - name: glyph_back
