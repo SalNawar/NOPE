@@ -259,7 +259,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         {
             if (!bar.name.StartsWith("Side", StringComparison.Ordinal) || !int.TryParse(bar.name.Substring(bar.name.IndexOf('_') + 1), out int line))
                 continue;
-            float y = sideFoot + (1f - (float)line / SideLines) * (sideTop - sideFoot);
+            float y = sideTop - line * Mathf.Min((sideTop - sideFoot) / SideLines, SideSpacing * page.height);
             var r = (RectTransform)bar;
             r.anchorMin = new Vector2(r.anchorMin.x, (y - page.yMin) / page.height);
             r.anchorMax = new Vector2(r.anchorMax.x, r.anchorMin.y);
@@ -273,6 +273,9 @@ public sealed class DayFlowUIController : MonoBehaviour
     /// <summary>The small story text's top (share of the paper's height; the scene builds it at 0.64, 0.02 under the heading's band).</summary>
     private const float StoryTop = 0.665f;
     private const int SideLines = 9;
+
+    /// <summary>The widest space between two dummy lines (share of the paper's height; the scene's own is 0.023).</summary>
+    private const float SideSpacing = 0.034f;
 
     /// <summary>
     /// Prints two short articles in the lower main column, in place of its grey
@@ -345,6 +348,7 @@ public sealed class DayFlowUIController : MonoBehaviour
             _deckBase = Mathf.Max(briefingDeckText.fontSizeMax, briefingDeckText.fontSize);
             _artBase = Mathf.Max(briefingStoryText.fontSizeMax, StoryTypeFloor);
         }
+        briefingHeadlineText.lineSpacing = HeadlineLeading;
         Rect page = paper.rect;
         bool deck = !string.IsNullOrWhiteSpace(briefingDeckText.text);
         float room = (MainTop - MainFoot) * page.height;
@@ -418,6 +422,9 @@ public sealed class DayFlowUIController : MonoBehaviour
 
     /// <summary>The share of a headline's type size that lies under its capitals (the space of the descenders); the deck rises into it.</summary>
     private const float HeadlineSlack = 0.2f;
+
+    /// <summary>The headline's line spacing (TMP percent; negative is tighter): large capitals set close, as a front page does.</summary>
+    private const float HeadlineLeading = -20f;
 
     /// <summary>The scene's lead dummy type has 9 lines; it shows when at least this share of the paper's height is left for it.</summary>
     private const int LeadLines = 9;
