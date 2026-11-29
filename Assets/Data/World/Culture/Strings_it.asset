@@ -3114,6 +3114,26 @@ MonoBehaviour:
     text: "In manutenzione \xB7 riparalo in Ordini ({0})"
     gloss: 0
     tier: 0
+  - key: portals.wear
+    text: " \xB7 usura {0}/{1}"
+    gloss: 0
+    tier: 0
+  - key: portals.state.service
+    text: "In manutenzione \xB7 di nuovo in servizio domani"
+    gloss: 0
+    tier: 0
+  - key: app.orders.service
+    text: "Manutenzione {0}"
+    gloss: 0
+    tier: 0
+  - key: app.orders.serviceBooked
+    text: "Revisionato, domani in manutenzione"
+    gloss: 0
+    tier: 0
+  - key: app.orders.wear
+    text: "Usura {0}"
+    gloss: 0
+    tier: 0
   - key: portals.state.locked
     text: "In manutenzione \xB7 bloccato: prima ripara {0}"
     gloss: 0
@@ -4197,6 +4217,10 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: "usura"
+    english: wear
+  - native: "Revisionato"
+    english: serviced
   - native: 'l''interfono'
     english: the intercom
   - native: "Sdraiati"

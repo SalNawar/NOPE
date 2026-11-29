@@ -93,17 +93,23 @@ public static class PortalText
     /// shows its route ("In service", or "CLOSED today: " and the closure's
     /// line; "In service · no route today" without one); the Return Gate its
     /// name for a place; a portal under maintenance no era or place and
-    /// <paramref name="repairLine"/>'s words for its repair.
+    /// <paramref name="repairLine"/>'s words for its repair (a portal in its
+    /// paid maintenance says it is back in service tomorrow). A portal that wears
+    /// adds its wear to the state ("In service · wear 12/40") when
+    /// <paramref name="wear"/> gives it (PortalWear; the live count, by number)
+    /// against <paramref name="wearLimit"/>.
     /// </summary>
     public static List<string[]> AppRows(PortalDay day, Func<PlaceRef, string> eraName, Func<PlaceRef, string> placeName, Func<string, string> text,
-                                         Func<PortalRoute, string> repairLine)
+                                         Func<PortalRoute, string> repairLine, Func<int, int> wear = null, int wearLimit = 0)
     {
         var rows = new List<string[]>();
         string none = text("portals.none");
         foreach (PortalRoute p in Routes(day))
         {
             string state;
-            if (p.State == PortalState.UnderMaintenance)
+            if (p.Serviced)
+                state = text("portals.state.service");
+            else if (p.State == PortalState.UnderMaintenance)
                 state = repairLine != null ? repairLine(p) : string.Empty;
             else if (p.Role == PortalRole.Departures && !p.Place.HasValue)
                 state = text("portals.state.noRoute");
@@ -111,6 +117,8 @@ public static class PortalText
                 state = Format(text("portals.state.closed"), p.Closure);
             else
                 state = text("portals.state.inService");
+            if (wear != null && p.Wears && p.State == PortalState.InService)
+                state += Format(text("portals.wear"), wear(p.Number), wearLimit);
 
             bool route = p.Role == PortalRole.Departures && p.State == PortalState.InService && p.Place.HasValue;
             rows.Add(new[]

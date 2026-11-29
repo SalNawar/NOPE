@@ -3441,6 +3441,26 @@ MonoBehaviour:
       \u0641\u064A \u0627\u0644\u0637\u0644\u0628\u0627\u062A ({0})"
     gloss: 0
     tier: 0
+  - key: portals.wear
+    text: " \xB7 \u0627\u0644\u0628\u0644\u0649 {0}/{1}"
+    gloss: 0
+    tier: 0
+  - key: portals.state.service
+    text: "\u062A\u062D\u062A \u0627\u0644\u0635\u064A\u0627\u0646\u0629 \xB7 \u064A\u0639\u0648\u062F \u0644\u0644\u062E\u062F\u0645\u0629 \u063A\u062F\u0627"
+    gloss: 0
+    tier: 0
+  - key: app.orders.service
+    text: "\u0635\u064A\u0627\u0646\u0629 {0}"
+    gloss: 0
+    tier: 0
+  - key: app.orders.serviceBooked
+    text: "\u062A\u0645 \xB7 \u063A\u062F\u0627 \u062A\u062D\u062A \u0627\u0644\u0635\u064A\u0627\u0646\u0629"
+    gloss: 0
+    tier: 0
+  - key: app.orders.wear
+    text: "\u0627\u0644\u0628\u0644\u0649 {0}"
+    gloss: 0
+    tier: 0
   - key: portals.state.locked
     text: "\u062A\u062D\u062A \u0627\u0644\u0635\u064A\u0627\u0646\u0629 \xB7 \u0645\u0642\u0641\u0644\u0629:
       \u0623\u0635\u0644\u062D {0} \u0623\u0648\u0644\u0627"
@@ -5186,6 +5206,12 @@ MonoBehaviour:
     english: photo
   - native: "\u0627\u0644\u0635\u064A\u0627\u0646\u0629"
     english: maintenance
+  - native: "\u0627\u0644\u0628\u0644\u0649"
+    english: wear
+  - native: "\u064A\u0639\u0648\u062F"
+    english: returns
+  - native: "\u0644\u0644\u062E\u062F\u0645\u0629"
+    english: to service
   - native: "\u0627\u0644\u0637\u0627\u0628\u0648\u0631"
     english: queue
   - native: "\u0627\u0644\u0637\u0627\u0648\u0644\u0629"

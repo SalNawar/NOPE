@@ -24,6 +24,33 @@ public sealed partial class GameManager
             return;
         _departurePortal = portal;
         Debug.Log($"[GameManager] Case {_activeCaseIndex1Based} leaves through portal {PortalText.Number(portal)}.");
+        WearPortal(portal);
         Departed?.Invoke(portal);
+    }
+
+    /// <summary>
+    /// A use wears the portal (gameplay-progression-23): above the config's limit the use may fail,
+    /// a stability loss at the config's rate; the draw is seeded by the run, the day, the case and the
+    /// portal, so a reload repeats it. The Front portal (no repair) never wears, nor one whose repair is not owned.
+    /// </summary>
+    private void WearPortal(int portal)
+    {
+        PortalRoute route = default;
+        foreach (PortalRoute p in _today.Portals.Portals)
+            if (p.Number == portal)
+                route = p;
+        if (!route.Wears || _gameConfig == null)
+            return;
+
+        string key = PortalWear.Key(portal);
+        int wear = _worldState.GetCounter(key);
+        var rng = new SeededRandom(Seeds.Mix(Seeds.ForCase(Seeds.Day(_worldState.runSeed, _worldState.day), _activeCaseIndex1Based), portal));
+        if (PortalWear.Mistake(wear, _gameConfig.portalWearLimit, _gameConfig.portalMistakePercentPerUse, _gameConfig.portalMistakeCap, rng))
+        {
+            float before = _worldState.timelineStability;
+            _worldState.timelineStability = StabilityRules.Apply(before, -_gameConfig.portalMistakePoints, _gameConfig.stabilityChangeRate);
+            Debug.Log($"[GameManager] Portal {PortalText.Number(portal)} failed a use at wear {wear}: stability {before:0.00}->{_worldState.timelineStability:0.00}.");
+        }
+        _worldState.AddCounter(key, 1);
     }
 }

@@ -3108,6 +3108,26 @@ MonoBehaviour:
     text: "In Wartung \xB7 in Bestellungen reparieren ({0})"
     gloss: 0
     tier: 0
+  - key: portals.wear
+    text: " \xB7 Verschlei\xDF {0}/{1}"
+    gloss: 0
+    tier: 0
+  - key: portals.state.service
+    text: "In Wartung \xB7 morgen wieder in Betrieb"
+    gloss: 0
+    tier: 0
+  - key: app.orders.service
+    text: "Warten {0}"
+    gloss: 0
+    tier: 0
+  - key: app.orders.serviceBooked
+    text: "Gewartet, morgen in Wartung"
+    gloss: 0
+    tier: 0
+  - key: app.orders.wear
+    text: "Verschlei\xDF {0}"
+    gloss: 0
+    tier: 0
   - key: portals.state.locked
     text: "In Wartung \xB7 gesperrt: zuerst {0} reparieren"
     gloss: 0
@@ -4189,6 +4209,12 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: "Verschlei\xDF"
+    english: wear
+  - native: "wieder"
+    english: again
+  - native: "Gewartet"
+    english: serviced
   - native: 'Sprechanlage'
     english: intercom
   - native: "dich"

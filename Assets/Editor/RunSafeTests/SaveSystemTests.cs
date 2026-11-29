@@ -55,6 +55,20 @@ public class SaveSystemTests
     }
 
     [Test, Category("NeedsEditor")]
+    public void PortalWear_SurvivesASaveAndALoad_AnOldSaveReadsZero()
+    {
+        WorldState world = World(4, 100);
+        Assert.AreEqual(0, world.GetCounter(PortalWear.Key(2)), "no counter: wear 0");
+        world.AddCounter(PortalWear.Key(2), 7);
+        world.AddCounter(PortalWear.ServiceKey(5), 5);
+        Assert.IsTrue(SaveSystem.Save(world));
+        WorldState loaded = SaveSystem.Load();
+        Assert.AreEqual(7, loaded.GetCounter(PortalWear.Key(2)));
+        Assert.AreEqual(5, loaded.GetCounter(PortalWear.ServiceKey(5)));
+        Assert.AreEqual(0, loaded.GetCounter(PortalWear.Key(4)), "a portal never used (a save from before the wear) loads with wear 0");
+    }
+
+    [Test, Category("NeedsEditor")]
     public void AnUnreadableSave_IsSetAside_KeptAndReported_NeverDeleted()
     {
         File.WriteAllText(SaveSystem.SavePath, "{ this is not a save");

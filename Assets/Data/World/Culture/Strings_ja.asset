@@ -3095,6 +3095,26 @@ MonoBehaviour:
     text: "\u6574\u5099\u4E2D \xB7 \u6CE8\u6587\u3067\u4FEE\u7406 ({0})"
     gloss: 0
     tier: 0
+  - key: portals.wear
+    text: " \xB7 \u6469\u8017 {0}/{1}"
+    gloss: 0
+    tier: 0
+  - key: portals.state.service
+    text: "\u30E1\u30F3\u30C6\u30CA\u30F3\u30B9\u4E2D \xB7 \u660E\u65E5\u5FA9\u5E30"
+    gloss: 0
+    tier: 0
+  - key: app.orders.service
+    text: "\u6574\u5099 {0}"
+    gloss: 0
+    tier: 0
+  - key: app.orders.serviceBooked
+    text: "\u6574\u5099\u6E08\u307F\u3001\u660E\u65E5\u30E1\u30F3\u30C6\u30CA\u30F3\u30B9"
+    gloss: 0
+    tier: 0
+  - key: app.orders.wear
+    text: "\u6469\u8017 {0}"
+    gloss: 0
+    tier: 0
   - key: portals.state.locked
     text: "\u6574\u5099\u4E2D \xB7 \u30ED\u30C3\u30AF: \u5148\u306B{0}\u3092\u4FEE\u7406"
     gloss: 0
@@ -4160,6 +4180,14 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: "\u6469\u8017"
+    english: wear
+  - native: "\u30E1\u30F3\u30C6\u30CA\u30F3\u30B9"
+    english: maintenance
+  - native: "\u6574\u5099"
+    english: service
+  - native: "\u5FA9\u5E30"
+    english: return
   - native: "\u30a4\u30f3\u30bf\u30fc\u30db\u30f3"
     english: intercom
   - native: "\u30D9\u30C3\u30C9"

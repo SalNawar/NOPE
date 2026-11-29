@@ -39,6 +39,9 @@ public static class OrderLines
                 OrderEntry delivery = Orders.Delivery(world.orders, upgrade.id);
                 string owned = delivery != null ? UiText.Pc.Format("app.orders.delivered", delivery.deliveredDay) : UiText.Pc.Get("app.orders.owned");
                 string install = Install(OrderBook.InstallStateOf(world, lib, upgrade));
+                string service = full ? Service(world, lib, upgrade) : null;
+                if (service != null)
+                    owned += " · " + service;
                 return install == null ? owned : full ? owned + " · " + install : install;
             case OrderState.Orderable when Closed(world, lib):
                 return UiText.Pc.Get("app.orders.closed");
@@ -58,6 +61,17 @@ public static class OrderLines
 
     /// <summary>An amount in the wallet's currency ("200 cr").</summary>
     public static string Money(int amount) => UiText.Pc.Format("app.orders.price", amount, UiText.Pc.Currency(UiText.WalletForm.Short));
+
+    /// <summary>A portal repair's note on its detail card: its paid service booked ("Serviced, out tomorrow"), else its wear; null for any other node.</summary>
+    private static string Service(WorldState world, ContentLibrarySO lib, UpgradeSO upgrade)
+    {
+        PortalSpec portal = OrderBook.PortalOf(lib, upgrade);
+        if (portal == null)
+            return null;
+        if (OrderBook.ServiceBooked(world, portal.number))
+            return UiText.Pc.Get("app.orders.serviceBooked");
+        return UiText.Pc.Format("app.orders.wear", world.GetCounter(PortalWear.Key(portal.number)));
+    }
 
     /// <summary>An owned scanner's place: Installed, In storage, Installs tomorrow, Swapped out tomorrow; null without a slot.</summary>
     private static string Install(InstallState state) =>

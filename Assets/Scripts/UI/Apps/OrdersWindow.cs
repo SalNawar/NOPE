@@ -255,6 +255,9 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
             case NodeAction.Cancel:
                 OrderBook.Cancel(world, upgrade);
                 break;
+            case NodeAction.Service:
+                OrderBook.ServicePortal(world, lib, upgrade);
+                break;
             case NodeAction.Install:
             case NodeAction.Keep:
                 OrderBook.Install(world, lib, upgrade);
@@ -300,7 +303,7 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
     }
 
     /// <summary>What a node's button does in its state.</summary>
-    private enum NodeAction { None, Order, Cancel, Install, CancelInstall, Keep }
+    private enum NodeAction { None, Order, Cancel, Install, CancelInstall, Keep, Service }
 
     /// <summary>The node's action and whether it can run now (an Order the wallet cannot cover, a locked node, or any order on a day orders are closed, shows disabled).</summary>
     private static NodeAction ActionOf(WorldState world, ContentLibrarySO lib, UpgradeSO upgrade, out bool enabled)
@@ -319,6 +322,11 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
                 enabled = Orders.CanCancel(world.orders, upgrade.id, world.day);
                 return NodeAction.Cancel;
             default:
+                if (OrderBook.ServiceOffer(world, lib, upgrade, out bool canService))
+                {
+                    enabled = canService;
+                    return NodeAction.Service;
+                }
                 switch (OrderBook.InstallStateOf(world, lib, upgrade))
                 {
                     case InstallState.Stored: return NodeAction.Install;
@@ -333,7 +341,7 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
     private static string ActionPlate(NodeAction action) =>
         action switch
         {
-            NodeAction.Order => "miniplate_ox",
+            NodeAction.Order or NodeAction.Service => "miniplate_ox",
             NodeAction.Install => "miniplate_slate",
             NodeAction.Keep => "plate_green",
             _ => "miniplate_bone"
@@ -345,6 +353,7 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
         {
             NodeAction.Order => "app.orders.order",
             NodeAction.Cancel => "app.orders.cancel",
+            NodeAction.Service => "app.orders.service",
             NodeAction.Install => "app.orders.install",
             NodeAction.CancelInstall => "app.orders.cancelInstall",
             NodeAction.Keep => "app.orders.keep",
@@ -546,7 +555,7 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
             actionButton.gameObject.SetActive(action != NodeAction.None && _pick.Shown == _pick.Target);
             actionButton.interactable = enabled;
             if (_actionLabel != null && action != NodeAction.None)
-                _actionLabel.text = UiText.Pc.Get(ActionKey(action));
+                _actionLabel.text = action == NodeAction.Service ? UiText.Pc.Format(ActionKey(action), OrderLines.Money(OrderBook.ServiceCost)) : UiText.Pc.Get(ActionKey(action));
             if (kit != null && action != NodeAction.None && actionButton.targetGraphic is Image face)
             {
                 string plate = ActionPlate(action);
@@ -612,6 +621,8 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
         foreach (OrderEntry e in world.orders)
             h = h * 31 + (e != null ? e.deliveredDay : 0);
         h = h * 31 + world.unlockedUpgradeIds.Count;
+        foreach (CounterEntry c in world.counters)
+            h = h * 31 + (c != null ? c.value : 0); // a portal's wear and its booked service
         foreach (InstallEntry e in world.installs)
             h = h * 31 + (e != null ? (e.installed ?? string.Empty).GetHashCode() * 7 + (e.next ?? string.Empty).GetHashCode() : 0);
         return h;
