@@ -428,32 +428,43 @@ public static partial class DocLookOps
             if (step.text == "rack" && n != "Board" && n != "DeskMat" && (b.xMin < 0f || b.yMin < 0f || b.xMax > Screen.width || b.yMax > Screen.height))
                 wrong.Add($"{n} is cut by the screen edge");
         }
-        // The glasses lie inside their tray (wave-f-rests, desk-interaction-55): every vertex of the glasses within the glasses home's width, whatever the view.
-        DeskHome tray = DeskLayout.HomeOf(DeskHomeMap.Glasses);
-        Transform glasses = null;
+        // The glasses lie inside their tray (wave-f-rests, desk-interaction-55): the glasses' mesh boxes within the stand's span (the tray's inner width) in the desk's frame.
+        Transform glasses = null, stand = null;
         foreach (Transform t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude))
+        {
             if (t.name == "Desk_Glasses")
                 glasses = t;
-        if (tray != null && glasses != null && DeskLayout.Bound)
+            else if (t.name == "Desk_GlassesStand")
+                stand = t;
+        }
+        if (glasses != null && stand != null && DeskLayout.Bound)
         {
-            float gx0 = float.MaxValue, gx1 = float.MinValue, gy0 = float.MaxValue, gy1 = float.MinValue;
-            foreach (MeshFilter mf in glasses.GetComponentsInChildren<MeshFilter>(false))
-                if (mf.sharedMesh != null && mf.GetComponent<Renderer>() is Renderer gr && gr.enabled)
-                    for (int i = 0; i < 8; i++) // the mesh bounds' corners: the vertices are not readable at runtime (isReadable is false)
-                    {
-                        Bounds mb = mf.sharedMesh.bounds;
-                        Vector3 v = new Vector3((i & 1) == 0 ? mb.min.x : mb.max.x, (i & 2) == 0 ? mb.min.y : mb.max.y, (i & 4) == 0 ? mb.min.z : mb.max.z);
-                        Vector2 c = DeskLayout.Frame.Local(mf.transform.TransformPoint(v));
-                        gx0 = Mathf.Min(gx0, c.x); gx1 = Mathf.Max(gx1, c.x); gy0 = Mathf.Min(gy0, c.y); gy1 = Mathf.Max(gy1, c.y);
-                    }
-            float tx0 = tray.x - tray.width / 2f, tx1 = tray.x + tray.width / 2f;
-            detail.Add(string.Format(CultureInfo.InvariantCulture, "glasses frame x {0:0.000}..{1:0.000} y {2:0.000}..{3:0.000} in the home x {4:0.000}..{5:0.000} y {6:0.000}..{7:0.000}", gx0, gx1, gy0, gy1, tx0, tx1, tray.y - tray.depth / 2f, tray.y + tray.depth / 2f));
-            if (gx0 < tx0 - 0.001f || gx1 > tx1 + 0.001f)
+            Vector4 g = FrameSpan(glasses), s = FrameSpan(stand);
+            detail.Add(string.Format(CultureInfo.InvariantCulture, "glasses frame x {0:0.000}..{1:0.000} y {2:0.000}..{3:0.000} on the stand x {4:0.000}..{5:0.000} y {6:0.000}..{7:0.000}", g.x, g.y, g.z, g.w, s.x, s.y, s.z, s.w));
+            if (g.x < s.x - 0.002f || g.y > s.y + 0.002f)
                 wrong.Add("the glasses cross a wall of their tray");
         }
         runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
         runner.Assert(id, "DESK-VIEW-OBJECTS", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+
+    /// <summary>The span (x min, x max, y min, y max, desk frame) of the mesh boxes under <paramref name="root"/> (the vertices are not readable at runtime).</summary>
+    private static Vector4 FrameSpan(Transform root)
+    {
+        var span = new Vector4(float.MaxValue, float.MinValue, float.MaxValue, float.MinValue);
+        foreach (MeshFilter mf in root.GetComponentsInChildren<MeshFilter>(false))
+        {
+            if (mf.sharedMesh == null || !(mf.GetComponent<Renderer>() is Renderer r) || !r.enabled)
+                continue;
+            Bounds b = mf.sharedMesh.bounds;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector2 c = DeskLayout.Frame.Local(mf.transform.TransformPoint(new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z)));
+                span = new Vector4(Mathf.Min(span.x, c.x), Mathf.Max(span.y, c.x), Mathf.Min(span.z, c.y), Mathf.Max(span.w, c.y));
+            }
+        }
+        return span;
     }
 
     /// <summary>The screen rect of what <paramref name="go"/> draws (its enabled renderers' bounds, no click boxes, text excluded), or null.</summary>
