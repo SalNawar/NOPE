@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "gameplay-progression-22: the Portals app lists the waiting calls per route with the calibration countdown, and a wait fee is its own row on the shift report. Steps to a call and a committed dial follow switchboard_pause. Day 1, 1920x1080 then 1280x1024."
+   "text": "gameplay-progression-22: the Portals app lists the waiting calls per route with the calibration countdown, and a wait fee is its own row on the shift report. Steps to a call and a committed dial follow switchboard_pause. Day 5 (the PC has its apps), 1920x1080 then 1280x1024."
   },
   {
    "op": "title"
@@ -24,32 +24,20 @@
    "n": 1
   },
   {
+   "op": "jumpDay",
+   "n": 5
+  },
+  {
+   "op": "waitOffice",
+   "n": 5
+  },
+  {
    "op": "cheat",
    "name": "AddMoney",
    "n": 200
   },
   {
    "op": "startShift"
-  },
-  {
-   "op": "cheat",
-   "name": "Tutorial",
-   "n": 0
-  },
-  {
-   "op": "sign"
-  },
-  {
-   "op": "waitTraveller",
-   "f": 90
-  },
-  {
-   "op": "wait",
-   "n": 45
-  },
-  {
-   "op": "cheat",
-   "name": "DecideCorrectly"
   },
   {
    "op": "wait",
@@ -208,16 +196,8 @@
    "f": 1.0
   },
   {
-   "op": "click",
-   "target": "StartButton"
-  },
-  {
    "op": "wait",
    "f": 0.3
-  },
-  {
-   "op": "click",
-   "target": "App_portals"
   },
   {
    "op": "wait",
