@@ -1,0 +1,247 @@
+{
+ "name": "proof_stills_1280",
+ "owner": "PROOF",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "proof-stills (audit items desk-interaction-56, -15, -11): one run on day 12 with every item. Part 1 the office view at rest (the scanner glow idle). Part 2 the passport to the scanner in the desk view and the scan recorded as scan_top. Part 3 the torch lifted and held over the passport (torch_held frames). Part 4 the folder dropped shut and open as near to DETAIN as the game allows, with stills. Measure with PIL against the glass rect; open every still at full size."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "track",
+   "name": "passport",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "track",
+   "name": "scanner",
+   "target": "Scanner"
+  },
+  {
+   "op": "still",
+   "name": "office_rest"
+  },
+  {
+   "op": "drag",
+   "name": "counter_to_desk",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "target2": "Scanner"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "desk_rest"
+  },
+  {
+   "op": "recStart",
+   "name": "scan_top"
+  },
+  {
+   "op": "drag",
+   "name": "top_to_scanner",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "target2": "Scanner"
+  },
+  {
+   "op": "wait",
+   "f": 4.5
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "desk_scanned"
+  },
+  {
+   "op": "recStart",
+   "name": "torch_held"
+  },
+  {
+   "op": "toolsTorch",
+   "name": "proof",
+   "path": "Plain",
+   "target2": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "torch_after"
+  },
+  {
+   "op": "restTrace",
+   "text": "on"
+  },
+  {
+   "op": "track",
+   "name": "folder",
+   "target": "Rulebook"
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "f_shut_detain",
+   "path": "Plain",
+   "target": "Rulebook",
+   "x2": 0.29,
+   "y2": 0.725,
+   "f": 8
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "restTrace",
+   "name": "f_shut_detain",
+   "f": 8
+  },
+  {
+   "op": "still",
+   "name": "f_shut_detain"
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "f_shut_on_detain",
+   "path": "Plain",
+   "target": "Rulebook",
+   "x2": 0.29,
+   "y2": 0.86,
+   "f": 80
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "restTrace",
+   "name": "f_shut_on_detain",
+   "f": 80
+  },
+  {
+   "op": "still",
+   "name": "f_shut_on_detain"
+  },
+  {
+   "op": "click",
+   "target": "Office/Rulebook/Booklet/CardClick"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "f_open_after_click"
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "f_open_detain",
+   "path": "Plain",
+   "target": "Rulebook",
+   "x2": 0.29,
+   "y2": 0.725,
+   "f": 80
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "restTrace",
+   "name": "f_open_detain",
+   "f": 80
+  },
+  {
+   "op": "still",
+   "name": "f_open_detain"
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "f_open_on_detain",
+   "path": "Plain",
+   "target": "Rulebook",
+   "x2": 0.29,
+   "y2": 0.86,
+   "f": 80
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "restTrace",
+   "name": "f_open_on_detain",
+   "f": 80
+  },
+  {
+   "op": "still",
+   "name": "f_open_on_detain"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  }
+ ]
+}
