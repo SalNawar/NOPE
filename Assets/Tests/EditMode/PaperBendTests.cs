@@ -101,4 +101,29 @@ public class PaperBendTests
         Assert.AreEqual(sag, PaperBend.Sag(0.9f, 0f, H, W, sag).Depth(-1f, 0f, H, W), 1e-6f);
         Assert.IsTrue(PaperBend.Sag(0f, 0f, W, H, 0f).IsFlat);
     }
+
+    [Test]
+    public void AHeldSheet_CurlsAcrossAtTheGrip_SoItsSideEdgesArchMoreThanTheSag()
+    {
+        const float sag = 0.02f, curl = 0.015f;
+        // a wide sheet held at its middle (paper-flex-3): its near and far edges rise the curl at the grip, its ends still droop the sag
+        PaperBend held = PaperBend.Sag(0f, -0.4f, H, W, sag, curl);
+        Assert.AreEqual(-curl, held.Depth(0f, -1f, H, W), 1e-6f, "the near edge rises at the grip");
+        Assert.AreEqual(-curl, held.Depth(0f, 1f, H, W), 1e-6f, "the far edge rises at the grip");
+        Assert.AreEqual(sag, held.Depth(-1f, -1f, H, W), 1e-6f, "the corners droop the sag, no more");
+        Assert.AreEqual(sag, held.Lowest(W, H), 1e-6f, "the curl never goes under the sheet");
+        Assert.AreEqual(0f, held.Depth(0f, 0f, H, W), 1e-6f, "the grip stays put");
+        // held at an end, no pinch: no curl
+        Assert.AreEqual(0f, PaperBend.Sag(1f, 0f, H, W, sag, curl).Curl, 1e-6f);
+        Assert.IsTrue(PaperBend.Sag(0f, 0f, H, W, 0f, curl).IsFlat, "no sag, no curl");
+        // the slopes stay the depth's slopes with a curl
+        var bend = new PaperBend(0.6f, 0.8f, 0.018f, 0.4f, 0.006f, 0f, 0f, 0f, curl);
+        const float e = 1e-3f;
+        foreach ((float x, float y) in new[] { (0.3f, -0.4f), (-0.8f, 0.6f), (0.1f, 0.9f) })
+        {
+            (float dx, float dy) = bend.Slope(x, y, W, H);
+            Assert.AreEqual((bend.Depth(x + e, y, W, H) - bend.Depth(x - e, y, W, H)) / (2f * e) * 2f / W, dx, 2e-3f, $"across at {x},{y}");
+            Assert.AreEqual((bend.Depth(x, y + e, W, H) - bend.Depth(x, y - e, W, H)) / (2f * e) * 2f / H, dy, 2e-3f, $"up at {x},{y}");
+        }
+    }
 }

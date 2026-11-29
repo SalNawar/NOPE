@@ -252,7 +252,7 @@ public sealed class DeskPaperDepth : MonoBehaviour
             r.GetPropertyBlock(_flexBlock, index);
         _flexBlock.SetVector(FlexId, new Vector4(bend.DirX, bend.DirY, bend.Bow, bend.Lag));
         _flexBlock.SetVector(Flex2Id, new Vector4(bend.Twist, bend.Flutter, bend.Phase, bend.Waves));
-        _flexBlock.SetVector(FlexSizeId, new Vector4(size.x, size.y, ShadowReach, 0f));
+        _flexBlock.SetVector(FlexSizeId, new Vector4(size.x, size.y, ShadowReach, bend.Curl));
         if (index < 0)
             r.SetPropertyBlock(_flexBlock);
         else

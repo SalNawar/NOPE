@@ -930,7 +930,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         float eased = _sag * _sag * (3f - 2f * _sag);
         // the held point (root-local metres, kept after the drop) on the face, -1 to 1: the face's y runs up the page, away from the chair
         float w = Mathf.Max(Size.x * _sizeNow, 1e-6f), h = Mathf.Max(Size.y * _sizeNow, 1e-6f);
-        _sagBend = PaperBend.Sag(_pivot.x * 2f / w, _pivot.y * 2f / h, Size.x, Size.y, _config.heldSag * eased * amount.Share);
+        _sagBend = PaperBend.Sag(_pivot.x * 2f / w, _pivot.y * 2f / h, Size.x, Size.y, _config.heldSag * eased * amount.Share,
+                                  _config.heldCurl * eased * amount.Share);
         depth.SetBend(_sagBend, Size);
         if (_sag > 0f || !_sagBend.IsFlat)
             _feelDirty = true;
