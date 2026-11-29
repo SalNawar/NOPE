@@ -134,7 +134,11 @@ public sealed class DayFlowUIController : MonoBehaviour
         // (the desk's own stories, days 7-15, Q9, among them); the clerk's bulletin goes on the memo.
         ContentLibrarySO library = RunManager.HasInstance ? RunManager.Instance.Library : null;
         string quiet = library != null ? DebtNews.Line(library.News.debt, world.runSeed, world.day) : null;
-        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet);
+        // The next lines of the debt pool after the quiet headline: the small story of a quiet day (ui-text-14) and the lower main column's two articles (documents-08).
+        string[] debt = new string[4];
+        for (int k = 0; k < debt.Length && library != null; k++)
+            debt[k] = DebtNews.Line(library.News.debt, world.runSeed, world.day + 1 + k);
+        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet, new[] { debt[2], debt[3] });
         if (briefingDateText != null)
         {
             string today = library != null ? AgencyCalendar.Today(library.Agency.firstDate, world.day) : null;
@@ -159,6 +163,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         FitPaperToScreen();
         briefingPanel.SetActive(true);
         FitStory(page.StoryLines);
+        FillLead(new[] { debt[0], debt[1] });
         ClearMemo();
         UiAppear.Of(briefingPanel, AppearStyle.Drop).Open(); // the morning paper drops in and settles like paper (the game feel)
         Sounds.Play(SoundCues.DayStart);
@@ -248,6 +253,45 @@ public sealed class DayFlowUIController : MonoBehaviour
         foreach (Transform bar in paper)
             if (bar.name.StartsWith("Side", StringComparison.Ordinal))
                 bar.gameObject.SetActive(lines.Count == 0 || paper.InverseTransformPoint(bar.position).y < bottom - StoryMemoGap);
+    }
+
+    /// <summary>
+    /// Prints two short articles in the lower main column, in place of its grey
+    /// dummy type (documents-08): each a copy of the story's text in one half
+    /// of the column's box (0.03 to 0.64 of the paper's width, 0.13 to 0.31 of
+    /// its height), so the column is full and the memo (right of 0.64) never
+    /// covers it. Lines that are null or blank leave the dummy type as it is.
+    /// </summary>
+    private void FillLead(IReadOnlyList<string> articles)
+    {
+        if (briefingStoryText == null)
+            return;
+        var paper = (RectTransform)briefingStoryText.transform.parent;
+        bool any = false;
+        for (int i = 0; i < 2; i++)
+        {
+            string line = i < articles.Count ? articles[i] : null;
+            Transform at = paper.Find("LeadArticle" + i);
+            if (at == null && !string.IsNullOrWhiteSpace(line))
+            {
+                at = Instantiate(briefingStoryText, paper).transform;
+                at.name = "LeadArticle" + i;
+                var r = (RectTransform)at;
+                float x0 = 0.03f + i * 0.31f;
+                r.anchorMin = new Vector2(x0, 0.13f);
+                r.anchorMax = new Vector2(x0 + 0.28f, 0.31f);
+                r.offsetMin = r.offsetMax = Vector2.zero;
+            }
+            if (at == null)
+                continue;
+            var text = at.GetComponent<TMP_Text>();
+            text.text = UiText.Format("list.bullet", line ?? string.Empty);
+            at.gameObject.SetActive(!string.IsNullOrWhiteSpace(line));
+            any |= !string.IsNullOrWhiteSpace(line);
+        }
+        foreach (Transform bar in paper)
+            if (bar.name.StartsWith("Lead", StringComparison.Ordinal) && !bar.name.StartsWith("LeadArticle", StringComparison.Ordinal))
+                bar.gameObject.SetActive(!any);
     }
 
     /// <summary>The story column's foot as a fraction of the paper's height (the column rule's foot).</summary>
