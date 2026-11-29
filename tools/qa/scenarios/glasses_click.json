@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "desk-interaction-61 (Saleh 2026-10-19: translation glasses on the desk; the player clicks to put them on, then hover translates). Real input at 1920x1080. A click on the glasses puts them on (the pair leaves the stand, the lens reads), a click on their stand takes them off (the lens reads nothing). Day 11 is the lens's day. The hover reaches the newspaper and a desk paper with the glasses on and neither with them off. The world's language is forced to Greek (cheat ForceLeader) so the newspaper and the papers carry foreign words: the October scenario tools_lens met none at this seed (0 candidate texts at the base too). The newspaper sweep runs along the masthead (a big label; the small price and edition labels met a hover with no word translated at the first try). The rig's y is from the bottom: the masthead lies at 0.795."
+   "text": "desk-interaction-61 (Saleh 2026-10-19: translation glasses on the desk; the player clicks to put them on, then hover translates). Real input at 1920x1080. A click on the glasses puts them on (the pair leaves the stand, the lens reads), a click on their stand takes them off (the lens reads nothing). Day 11 is the lens's day. The hover reaches the newspaper and a desk paper with the glasses on and neither with them off. The world's language is forced to Greek (cheat ForceLeader) so the newspaper and the papers carry foreign words: the October scenario tools_lens met none at this seed (0 candidate texts at the base too). The newspaper sweep runs along the masthead (a big label; the small price and edition labels met a hover with no word translated at the first try). The rig's y is from the bottom: the masthead lies at 0.795. glasses-paper: a word held under a still pointer settles in English within 0.6 s and comes back native when the pointer leaves (toolsHold), on the ticket's title (day 11) and on one word of the open passport (day 18, the glasses put on again); the still paper_on is taken 0.6 s after the sweep."
   },
   {
    "op": "title"
@@ -136,11 +136,21 @@
   },
   {
    "op": "wait",
-   "f": 1.6
+   "f": 0.6
   },
   {
    "op": "still",
    "name": "paper_on"
+  },
+  {
+   "op": "toolsHold",
+   "name": "paper_hold",
+   "target": "Office/Desk/Papers/PaperTemplate(Clone)/Sheet/Title",
+   "x": 0.3,
+   "y": 0.72,
+   "x2": 0.7,
+   "y2": 0.72,
+   "f": 3
   },
   {
    "op": "call",
@@ -219,6 +229,69 @@
   {
    "op": "still",
    "name": "newspaper_off"
+  },
+  {
+   "op": "jumpDay",
+   "n": 18
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "greece"
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "click",
+   "target": "Desk_Glasses"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "n": 45
+  },
+  {
+   "op": "counterDrag",
+   "name": "passport_in",
+   "text": "reading",
+   "x": 0,
+   "y": 0,
+   "path": "Plain",
+   "target2": "m:-0.1,0.1",
+   "target": "frame:Booklet"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "toolsHold",
+   "name": "passport_hold",
+   "target": "frame:Booklet",
+   "x": 0.1,
+   "y": 0.1,
+   "x2": 0.9,
+   "y2": 0.9,
+   "f": 4
   }
  ]
 }

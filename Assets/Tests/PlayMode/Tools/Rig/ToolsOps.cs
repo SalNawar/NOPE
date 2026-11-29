@@ -36,6 +36,11 @@ using UnityEngine.Rendering;
 /// <item><c>toolsRevert</c>: hovers the target's centre (or (x, y)) until a
 /// word there is translated, moves the pointer to (x2, y2) in one frame and
 /// times the flip back (≤ TranslationLens.RevertSeconds).</item>
+/// <item><c>toolsHold</c>: a desk word under a still pointer (glasses-paper):
+/// sweeps (x, y) → (x2, y2) over the target (a text: only it; a paper: any of
+/// its texts) and stops on the first word the lens turns; the word must stop
+/// changing within HoldSettleSeconds, turned and not native, and come back to
+/// its native text when the pointer leaves (stills name_on and name_off).</item>
 /// <item><c>toolsMicro</c>: the scan view's microprint text: the game's
 /// measure (MicroprintView.CapPx ≥ ScanMicroprint.MinCapPx) and, independent
 /// of it, the line's ink in a screenshot, ≥ the same cap and across the
@@ -61,6 +66,7 @@ public static class ToolsOps
         QaRunner.RegisterOp("toolsLens", Lens);
         QaRunner.RegisterOp("toolsRevert", Revert);
         QaRunner.RegisterOp("toolsMicro", Micro);
+        QaRunner.RegisterOp("toolsHold", Hold);
     }
 
     private static string F(float v) => v.ToString("0.###", CultureInfo.InvariantCulture);
@@ -475,6 +481,90 @@ public static class ToolsOps
         if (s.text == "reach")
             runner.Assert($"tools.lens.{name}.reach", Owner, translated > 0, $"{translated} translated text-frames, {log.Count} candidate texts; {swept}",
                 "D7 surfaces (the newspaper, the documents): the hover reaches their world-language words (a UI text needs a raycast-target graphic in its panel)");
+    }
+
+    /// <summary>The longest a held word may keep changing after the lens turns it (the brief of glasses-paper: the English word fully drawn within 0.6 s).</summary>
+    private const float HoldSettleSeconds = 0.6f;
+
+    /// <summary>Where the pointer waits off every paper (screen fractions): the mat's left edge in the desk view.</summary>
+    private static readonly Vector2 HoldAway = new Vector2(0.03f, 0.5f);
+
+    /// <summary>toolsHold (see the class note): the hovered word settles in English under a still pointer and comes back native when it leaves.</summary>
+    private static IEnumerator Hold(QaRunner runner, QaStep s)
+    {
+        TranslationLensPresenter lens = TranslationLensPresenter.Instance;
+        if (lens == null)
+            throw new InvalidOperationException("No Translation Lens presenter.");
+        string name = Name(s, "hold");
+        GameObject target = QaGame.GameObjectAt(s.target);
+        TMP_Text only = target.GetComponent<TMP_Text>();
+        Rect over = (only != null ? TextRect(only) : QaGame.ScreenRect(target)) ?? throw new InvalidOperationException($"{s.target} is not on the screen.");
+        Vector2 screen = new Vector2(Screen.width, Screen.height);
+        var shown = new List<TMP_Text>();
+
+        // off the paper until nothing is turned: the texts' native forms
+        runner.Input.Set(Vector2.Scale(HoldAway, screen), false);
+        float until = Time.unscaledTime + 2f;
+        do
+        {
+            yield return null;
+            lens.Translated(shown, true);
+        }
+        while (shown.Count > 0 && Time.unscaledTime < until);
+        var native = new Dictionary<TMP_Text, string>();
+        foreach (TMP_Text t in (only != null ? only.transform : target.transform).GetComponentsInChildren<TMP_Text>(false))
+            native[t] = t.text;
+
+        // the sweep stops on the first word the lens turns
+        (Vector2 a, Vector2 b) = SweepEnds(over, s.x, s.y, s.x2, s.y2, screen);
+        float seconds = s.f > 0f ? s.f : 3f, begin = Time.unscaledTime;
+        TMP_Text held = null;
+        while (held == null && Time.unscaledTime - begin < seconds)
+        {
+            runner.Input.Set(Vector2.Lerp(a, b, (Time.unscaledTime - begin) / seconds), false);
+            yield return null;
+            lens.Translated(shown);
+            held = shown.FirstOrDefault(native.ContainsKey);
+        }
+        if (held == null)
+        {
+            runner.Assert($"tools.lens.{name}.hold", Owner, false, $"nothing of {s.target} turned along {F(a.x)},{F(a.y)} to {F(b.x)},{F(b.y)} px", "a foreign word under the sweep");
+            yield break;
+        }
+
+        // held still: the word stops changing, turned towards English
+        var trace = new System.Text.StringBuilder();
+        float turned = Time.unscaledTime, changed = turned;
+        string last = held.text;
+        while (Time.unscaledTime - turned < 1.2f)
+        {
+            yield return null;
+            if (held.text != last)
+            {
+                last = held.text;
+                changed = Time.unscaledTime;
+            }
+            trace.Append(F(Time.unscaledTime - turned)).Append(' ').Append(last.Replace('\n', '|')).AppendLine();
+        }
+        lens.Translated(shown);
+        float settle = changed - turned;
+        string where = QaGame.Where(held.gameObject);
+        File.WriteAllText(Path.Combine(runner.OutDir, $"lens_hold_{QaRunner.Safe(name)}.txt"), $"# tools.lens.{name}: {where} under a still pointer at {F(runner.Input.Position.x)},{F(runner.Input.Position.y)} px; seconds after the turn, text\n" + trace);
+        runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(name)}_on_{Screen.width}x{Screen.height}.png"));
+        runner.Assert($"tools.lens.{name}.hold", Owner, settle <= HoldSettleSeconds && shown.Contains(held) && last != native[held],
+            $"{where}: settled {F(settle)} s after the turn, turned {shown.Contains(held)}, shows [{last.Replace('\n', '|')}] for [{native[held].Replace('\n', '|')}]",
+            $"glasses-paper: a held word is fully drawn in English within {F(HoldSettleSeconds)} s");
+
+        // the pointer leaves: the native word comes back
+        runner.Input.Set(Vector2.Scale(HoldAway, screen), false);
+        float left = Time.unscaledTime;
+        do
+            yield return null;
+        while (held.text != native[held] && Time.unscaledTime - left < 2f);
+        float back = Time.unscaledTime - left;
+        runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(name)}_off_{Screen.width}x{Screen.height}.png"));
+        runner.Assert($"tools.lens.{name}.leave", Owner, held.text == native[held] && back <= TranslationLens.RevertSeconds + 1f / SeqRecorder.Fps,
+            $"{where}: native again in {F(back)} s, shows [{held.text.Replace('\n', '|')}]", $"BUG-52: back ≤{F(TranslationLens.RevertSeconds)} s after the pointer leaves");
     }
 
     private static Rect Grown(Rect r, float by) => Rect.MinMaxRect(r.xMin - by, r.yMin - by, r.xMax + by, r.yMax + by);
