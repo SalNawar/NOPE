@@ -1,0 +1,520 @@
+{
+ "name": "docs_overlap",
+ "owner": "docs-overlap-highlight",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "docs-overlap-highlight (audit documents-15 and documents-24): papers placed by the game (the hand-over spots, a scanner eject, the folder's make-room) and the guide's rim on the passport shut and open, in the office view and the desk view, at 1920x1080 and 1280x1024. paperPairs writes the px overlap of each pair (docsoverlap.tsv), paperRim the px the solid reaches past the rim's mesh per side (docsrim.tsv)."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 18
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "still",
+   "name": "a1_deal"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a1_deal"
+  },
+  {
+   "op": "paperRim",
+   "name": "a1_shut_office"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a1_rim_shut_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperPairs",
+   "name": "a1_deal_deskview"
+  },
+  {
+   "op": "paperRim",
+   "name": "a1_shut_deskview"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a1_rim_shut_deskview"
+  },
+  {
+   "op": "drag",
+   "name": "a1_passport_open",
+   "path": "Plain",
+   "target": "chip:passport",
+   "x2": 0.5,
+   "y2": 0.25
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperRim",
+   "name": "a1_open_deskview"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a1_rim_open_deskview"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a1_passport_on_mat"
+  },
+  {
+   "op": "call",
+   "target": "DeskRulebook.TakeOut"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperPairs",
+   "name": "a1_folder_out"
+  },
+  {
+   "op": "call",
+   "target": "DeskRulebook.Open"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "a1_folder_open"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a1_folder_open"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "cheat",
+   "name": "RestartShift"
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "still",
+   "name": "a4_deal"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a4_deal"
+  },
+  {
+   "op": "paperRim",
+   "name": "a4_shut_office"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a4_rim_shut_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperPairs",
+   "name": "a4_deal_deskview"
+  },
+  {
+   "op": "paperRim",
+   "name": "a4_shut_deskview"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a4_rim_shut_deskview"
+  },
+  {
+   "op": "drag",
+   "name": "a4_passport_open",
+   "path": "Plain",
+   "target": "chip:passport",
+   "x2": 0.5,
+   "y2": 0.25
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperRim",
+   "name": "a4_open_deskview"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a4_rim_open_deskview"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a4_passport_on_mat"
+  },
+  {
+   "op": "call",
+   "target": "DeskRulebook.TakeOut"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperPairs",
+   "name": "a4_folder_out"
+  },
+  {
+   "op": "call",
+   "target": "DeskRulebook.Open"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "a4_folder_open"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a4_folder_open"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "cheat",
+   "name": "RestartShift"
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "cheat",
+   "name": "ForceAppearance",
+   "text": "premade:ines"
+  },
+  {
+   "op": "flowSettled"
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 6
+  },
+  {
+   "op": "still",
+   "name": "d12_deal"
+  },
+  {
+   "op": "paperPairs",
+   "name": "d12_deal"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "cheat",
+   "name": "RestartShift"
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "jumpDay",
+   "n": 15
+  },
+  {
+   "op": "waitOffice",
+   "n": 15
+  },
+  {
+   "op": "flowSettled"
+  },
+  {
+   "op": "waitOffice",
+   "n": 15
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 6
+  },
+  {
+   "op": "still",
+   "name": "d15_deal"
+  },
+  {
+   "op": "paperPairs",
+   "name": "d15_deal"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "cheat",
+   "name": "RestartShift"
+  },
+  {
+   "op": "waitOffice",
+   "n": 15
+  },
+  {
+   "op": "jumpDay",
+   "n": 20
+  },
+  {
+   "op": "waitOffice",
+   "n": 20
+  },
+  {
+   "op": "flowSettled"
+  },
+  {
+   "op": "waitOffice",
+   "n": 20
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 6
+  },
+  {
+   "op": "still",
+   "name": "d20_deal"
+  },
+  {
+   "op": "paperPairs",
+   "name": "d20_deal"
+  },
+  {
+   "op": "drag",
+   "name": "d20_counter_to_scanner",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "target2": "Scanner"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "paperPairs",
+   "name": "d20_scan_in"
+  },
+  {
+   "op": "wait",
+   "f": 12
+  },
+  {
+   "op": "still",
+   "name": "d20_scan_done"
+  },
+  {
+   "op": "paperPairs",
+   "name": "d20_scan_out"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "cheat",
+   "name": "RestartShift"
+  },
+  {
+   "op": "waitOffice",
+   "n": 20
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 6
+  },
+  {
+   "op": "paperPairs",
+   "name": "d20_deal_1280"
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}

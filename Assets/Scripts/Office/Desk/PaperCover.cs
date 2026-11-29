@@ -275,6 +275,9 @@ public sealed class PaperCover : MonoBehaviour
     /// <summary>The front half while the booklet shows shut or swings (what is drawn over its data page), else null (open, or no booklet).</summary>
     public Renderer ShutFace => _shown && _flip.State != CoverState.Open ? front : null;
 
+    /// <summary>The front half while the booklet lies open (its inside page, laid out above the data page), else null: the guide's rim goes round it too (documents-24).</summary>
+    public Renderer OpenFace => _shown && _flip.State == CoverState.Open ? front : null;
+
     /// <summary>True while the booklet shows shut or swings (its front half stands over its face).</summary>
     public bool IsShut => _shown && _flip.State != CoverState.Open;
 

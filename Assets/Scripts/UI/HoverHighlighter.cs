@@ -152,13 +152,14 @@ public sealed class HoverHighlighter : MonoBehaviour
         ApplyCursor(_hovered != null);
     }
 
-    /// <summary>Puts the guide's rim on <paramref name="target"/> (its mesh) as seen through <paramref name="camera"/>, or takes it off (null).</summary>
-    public void SetGuided(Renderer target, Camera camera)
+    /// <summary>Puts the guide's rim on <paramref name="target"/> (its mesh) and <paramref name="also"/> (an open booklet's second half: one rim round both) as seen through <paramref name="camera"/>, or takes it off (null).</summary>
+    public void SetGuided(Renderer target, Camera camera, Renderer also = null)
     {
         _guided.Clear();
         _guidedCamera = camera;
-        if (target != null && target.TryGetComponent(out MeshFilter filter) && filter.sharedMesh != null)
-            _guided.Add((filter.sharedMesh, target));
+        foreach (Renderer r in new[] { target, also })
+            if (r != null && r.TryGetComponent(out MeshFilter filter) && filter.sharedMesh != null)
+                _guided.Add((filter.sharedMesh, r));
     }
 
     private void OnDisable()
