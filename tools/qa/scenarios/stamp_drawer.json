@@ -116,6 +116,10 @@
       "name": "drawer_closed_1280"
     },
     {
+      "op": "recStart",
+      "name": "drawer_open_1280"
+    },
+    {
       "op": "stampView",
       "n": 1
     },
@@ -124,12 +128,31 @@
       "f": 1.5
     },
     {
+      "op": "recStop"
+    },
+    {
       "op": "deskViewRack",
       "name": "drawer_open_1280"
     },
     {
       "op": "still",
       "name": "drawer_open_1280"
+    },
+    {
+      "op": "recStart",
+      "name": "drawer_close_1280"
+    },
+    {
+      "op": "stampView",
+      "n": 0,
+      "f": 1.5
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
     },
     {
       "op": "camres",
