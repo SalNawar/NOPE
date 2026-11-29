@@ -605,11 +605,11 @@ public sealed class CityR17Stage : IDisposable
         var px = new Color32[W * H];
         for (int y = 0; y < H; y++)
         {
-            double across = Math.Sin(Math.PI * (y + 0.5) / H);
+            double across = Math.Pow(Math.Sin(Math.PI * (y + 0.5) / H), 1.5);
             for (int x = 0; x < W; x++)
             {
-                double along = Math.Pow(1 - (x + 0.5) / W, 1.6);
-                px[y * W + x] = new Color32(255, 255, 255, (byte)Math.Round(255 * along * across * across));
+                double along = Math.Pow(1 - (x + 0.5) / W, 1.2);
+                px[y * W + x] = new Color32(255, 255, 255, (byte)Math.Round(255 * along * across));
             }
         }
         var tex = new Texture2D(W, H, TextureFormat.RGBA32, false, true)

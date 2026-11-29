@@ -170,10 +170,10 @@ public sealed class CityR17ConfigSO : ScriptableObject
     [Range(1, 11)] public int blurPlanes = 6;
 
     [Tooltip("Light trails behind the moving vehicles: the opacity of the brightest part (0 off).")]
-    [Range(0f, 1f)] public float trailAlpha = 0.55f;
+    [Range(0f, 1f)] public float trailAlpha = 0.5f;
 
     [Tooltip("A trail's length and its thickness, in vehicle lengths.")]
-    public Vector2 trailSize = new Vector2(2.2f, 0.28f);
+    public Vector2 trailSize = new Vector2(2.2f, 0.22f);
 
     [Tooltip("The trail's colour (a warm lamp tone, not a neon).")]
     public Color trailColor = new Color(1f, 0.6f, 0.35f);
@@ -182,7 +182,7 @@ public sealed class CityR17ConfigSO : ScriptableObject
     public int trailFromSlot = 5;
 
     [Tooltip("The Justice Hall's two spotlights: the opacity of the brightest part (0 off) and the plane they stand on (the Hall's, P07).")]
-    [Range(0f, 1f)] public float spotAlpha = 0.45f;
+    [Range(0f, 1f)] public float spotAlpha = 0.6f;
     public int spotPlane = 7;
 
     [Tooltip("The spotlights' colour (a pale lamp white).")]
@@ -199,7 +199,7 @@ public sealed class CityR17ConfigSO : ScriptableObject
     public float spotPeriod = 16f;
 
     [Tooltip("A spotlight's length and width (plate px).")]
-    public Vector2 spotSize = new Vector2(760f, 150f);
+    public Vector2 spotSize = new Vector2(950f, 280f);
 
     [Header("Budget")]
     [Tooltip("The city's CPU budget a frame (ms): over it, the hall windows' redraw rate halves until it fits.")]
