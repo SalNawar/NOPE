@@ -353,6 +353,7 @@ public sealed class DeskStampTray : MonoBehaviour
                 continue;
             text.font = UiText.PaperFace(daterFont);
             text.text = Word(approved);
+            text.color = Ink(approved);
         }
     }
 
@@ -1080,7 +1081,17 @@ public sealed class DeskStampTray : MonoBehaviour
     private string Word(bool approved) => UiText.DocumentWord(style == null ? (approved ? "APPROVED" : "DENIED") : approved ? style.approvedStamp : style.deniedStamp);
 
     /// <summary>The verdict word's ink: APPROVED green, DENIED red (Saleh 2026-10-07: easy to tell apart).</summary>
-    private static Color32 Ink(bool approved) => approved ? DaterImpressionArt.ApprovedInk : DaterImpressionArt.DeniedInk;
+    /// <summary>The verdict's ink, tinted by the leading culture's accent (StampInkTint; the plain ink with no leader).</summary>
+    private static Color32 Ink(bool approved)
+    {
+        Color32 ink = approved ? DaterImpressionArt.ApprovedInk : DaterImpressionArt.DeniedInk;
+        CultureThemeService culture = CultureThemeService.Instance;
+        PaletteEntry lead = culture != null && culture.ActiveCultureId != null && culture.ActiveTheme != null ? culture.ActiveTheme.Get(ThemeRoleId.PrimaryAction) : null;
+        if (lead == null || !lead.hasFill)
+            return ink;
+        (float r, float g, float b) t = StampInkTint.Apply(ink.r, ink.g, ink.b, lead.fill.r, lead.fill.g, lead.fill.b);
+        return new Color32((byte)Mathf.RoundToInt(t.r), (byte)Mathf.RoundToInt(t.g), (byte)Mathf.RoundToInt(t.b), ink.a);
+    }
 
     /// <summary>This press's pitch: 1 ± PitchSpread, a value of the press's number (no draw).</summary>
     private float Pitch() => 1f + (DaterInk.Hash01(_day, _presses, 9) * 2f - 1f) * PitchSpread;
