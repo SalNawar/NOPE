@@ -279,17 +279,18 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
     /// nation, <paramref name="issuer"/>, first), else the agency's plain face, on
     /// the paper quad (on the counter or the desk: the block outlives the
     /// reading material's swap); without a face, the look's paper <paramref name="tint"/> (the
-    /// document design spec, D1) on a plain sheet; the photo frame's art over
+    /// document design spec, D1, already leaned to the nation) on a plain sheet,
+    /// else white leaned to the issuing nation (<paramref name="nationStock"/>); the photo frame's art over
     /// the photo; the agency seal's on the seal. A missing file keeps the
     /// placeholder paper, the grey frame and the code-drawn ring.
     /// </summary>
-    private void ShowPaperArt(string formNumber, string issuer, Color? tint, bool onArt, bool clean)
+    private void ShowPaperArt(string formNumber, string issuer, Color? tint, Color nationStock, bool onArt, bool clean)
     {
         _block ??= new MaterialPropertyBlock();
         Texture2D face = paperQuad != null ? SlotArt.Texture(ArtSlots.PaperFaces(formNumber, issuer, clean)) : null;
         // the face art is baked under the print (DeskDocument.Face): a face, else the look's tint on a plain sheet
         _faceArt = face != null ? face : tint != null ? Texture2D.whiteTexture : null;
-        _faceTint = face == null && tint != null ? tint.Value : Color.white;
+        _faceTint = face == null && tint != null ? tint.Value : nationStock;
 
         Texture2D frame = photoFrame != null ? SlotArt.Texture(new[] { onArt ? ArtSlots.PhotoHolo : ArtSlots.PhotoFrame }) : null;
         if (frame != null)

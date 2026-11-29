@@ -77,4 +77,7 @@ public static class EmblemArt
 
     /// <summary>A watermark's ink: its mark's colour at this alpha over the page.</summary>
     public const float WatermarkAlpha = 0.09f;
+
+    /// <summary>A nation's emblem watermark on the desk paper: stronger than a seal's, so the nation shows at the reading size.</summary>
+    public const float EmblemAlpha = 0.2f;
 }

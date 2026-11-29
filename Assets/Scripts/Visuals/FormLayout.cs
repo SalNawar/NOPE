@@ -544,10 +544,33 @@ public static class FormLayout
     public static PlacedForm Layout(FormSpec spec, FormData data, float width, FormMetrics m, ITextMeasure measure, float rowLinkRoom = 0f)
     {
         if (ArtLayout.IsArt(spec))
-            return Hide(ArtLayout.Place(spec, data, width, m), data);
+            return NationMark(Hide(ArtLayout.Place(spec, data, width, m), data), spec, data);
         if (data != null && data.Translated)
             (spec, data) = Translate(spec, data);
-        return Hide(new Placer(spec, data, width, m, measure, null, rowLinkRoom).Run(), data);
+        return NationMark(Hide(new Placer(spec, data, width, m, measure, null, rowLinkRoom).Run(), data), spec, data);
+    }
+
+    /// <summary>A nation's mark as a share of the page's width (the smaller of its width and its height).</summary>
+    private const float NationMarkShare = 0.5f;
+
+    /// <summary>
+    /// <paramref name="form"/> with the issuing nation's emblem
+    /// (FormData.Emblem) as a watermark centred on a fixed page, under every
+    /// item, so every paper shows its nation (audit item documents-16); the form
+    /// itself when it has no emblem, already prints it (a passport's header,
+    /// a watermark block, an art's stamp) or flows.
+    /// </summary>
+    private static PlacedForm NationMark(PlacedForm form, FormSpec spec, FormData data)
+    {
+        if (form == null || data == null || string.IsNullOrEmpty(data.Emblem) || spec == null || !spec.fixedPage)
+            return form;
+        if (form.Items.Any(i => (i.Kind == FormItemKind.Emblem || i.Kind == FormItemKind.Watermark) && i.Text == data.Emblem))
+            return form;
+        float side = NationMarkShare * Math.Min(form.Width, form.PageHeight);
+        var rect = FaceRect.FromTop((form.Width - side) / 2f, (form.PageHeight - side) / 2f, side, side);
+        var items = new List<FormItem> { new FormItem(FormItemKind.Watermark, FormTextRole.Paragraph, rect, -1, data.Emblem, 0f, FormTextAlign.Left) };
+        items.AddRange(form.Items);
+        return new PlacedForm(form.Width, form.Height, form.PageHeight, items, form.Slots, form.PageTops, form.Unit);
     }
 
     /// <summary>

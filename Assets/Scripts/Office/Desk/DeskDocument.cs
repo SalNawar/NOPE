@@ -481,11 +481,12 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         FormLook look = form.Spec.look ?? new FormLook();
         FormArt art = ArtLayout.IsArt(form.Spec) ? look.art : null;
         _frame = look.frame;
-        FormPalette palette = look.Palette(style.Palette());
+        FormPalette palette = look.Palette(style.Palette(), form.Data.Cover);
         float height = config.paperSize.y * look.Scale;
         Resize(new Vector2(height * look.AspectOr(style.metrics.aspect), height));
         FormData shown = UiText.InReadingLanguage(form.Data);
-        ShowPaperArt(form.Data.FormNumber, form.Data.Issuer, string.IsNullOrEmpty(look.paper) ? (Color?)null : new Color(palette.Paper.R, palette.Paper.G, palette.Paper.B, 1f), art != null, art != null && art.Worded(shown));
+        Rgba stock = FormLook.Stock(form.Data.Cover, new Rgba(1f, 1f, 1f, 1f));
+        ShowPaperArt(form.Data.FormNumber, form.Data.Issuer, string.IsNullOrEmpty(look.paper) ? (Color?)null : new Color(palette.Paper.R, palette.Paper.G, palette.Paper.B, 1f), new Color(stock.R, stock.G, stock.B, 1f), art != null, art != null && art.Worded(shown));
 
         _stamps = 0;
         _scale = FormLayout.PrintUnit(form.Spec, Size.x, style.metrics);
@@ -520,7 +521,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
                 case FormItemKind.Watermark:
                     bool isSeal = Seals.TryParse(item.Text, out Seal mark);
                     Color ink = isSeal ? SealArt.Ink(mark.Ink) : cover;
-                    ink.a = EmblemArt.WatermarkAlpha;
+                    ink.a = isSeal ? EmblemArt.WatermarkAlpha : EmblemArt.EmblemAlpha;
                     Renderer watermark = PlaceMark("Watermark", item.Rect, isSeal ? SealArt.Texture(mark.Shape) : EmblemArt.Texture(item.Text), ink, FillLift);
                     OverTheFills(watermark);
                     break;
