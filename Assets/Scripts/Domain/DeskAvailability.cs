@@ -59,6 +59,20 @@ public sealed class DeskAvailability
         TryCall();
     }
 
+    /// <summary>
+    /// The desk bell's press (Saleh 2026-10-19: "a desk bell summons the next traveller and works only while the sign is on"): true when it rings,
+    /// that is while the sign is on and the shift is not closed; the waiting traveller is then called at once when the desk is free (the sign's own
+    /// call already does that, so the bell only hurries a traveller that waited). False, nothing happens, with the sign off or the shift closed.
+    /// </summary>
+    public bool Ring()
+    {
+        if (!IsAvailable || IsClosed)
+            return false;
+
+        TryCall();
+        return true;
+    }
+
     /// <summary>A traveller's slot started: they wait for the desk (called at once when it is available and free); nothing once closed.</summary>
     public void Arm()
     {
