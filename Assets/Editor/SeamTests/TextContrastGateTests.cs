@@ -26,11 +26,9 @@ public class TextContrastGateTests
     /// <summary>The scenes whose canvases are checked (the office has its own builder check).</summary>
     private static readonly string[] Scenes = { "Assets/Scenes/TitleScene.unity", "Assets/Scenes/HomeScene.unity" };
 
-    /// <summary>A painted word's box on a sign plate: texture, plate, left, top, width, height (texture pixels, y from the top).</summary>
+    /// <summary>A painted word's box on a sign plate (the reading set, which the sign's material always draws: _Reading 1; the office paint is v3's pinned bytes and is not drawn): texture, plate, left, top, width, height (texture pixels, y from the top).</summary>
     private static readonly (string File, string Plate, int X, int Y, int W, int H)[] SignWords =
     {
-        ("Desk_AvailableSign_Paint.png", "front", 53, 140, 401, 77),
-        ("Desk_AvailableSign_Paint.png", "bottom", 565, 871, 401, 77),
         ("Desk_AvailableSign_Read.png", "front", 60, 84, 405, 112),
         ("Desk_AvailableSign_Read.png", "middle", 64, 376, 412, 118),
         ("Desk_AvailableSign_Read.png", "bottom", 573, 840, 402, 83),
@@ -121,7 +119,7 @@ public class TextContrastGateTests
                 found.Add($"{label}: {message}");
         }
         Application.logMessageReceived += Handler;
-        LogAssert.ignoreFailingMessages = true;
+        IgnoreFailingLogs(true);
         try
         {
             float scale = canvas.GetComponent<CanvasScaler>() is CanvasScaler s && s.referenceResolution.y > 0f ? 1080f / s.referenceResolution.y : 1f;
@@ -129,10 +127,22 @@ public class TextContrastGateTests
         }
         finally
         {
-            LogAssert.ignoreFailingMessages = false;
+            IgnoreFailingLogs(false);
             Application.logMessageReceived -= Handler;
         }
         return found;
+    }
+
+    /// <summary>A test run must not fail on the errors UiContrastCheck logs (the gate reads them); a job run has no log scope and needs none.</summary>
+    private static void IgnoreFailingLogs(bool on)
+    {
+        try
+        {
+            LogAssert.ignoreFailingMessages = on;
+        }
+        catch (InvalidOperationException)
+        {
+        }
     }
 
     private static void SignPairs(List<string> rows)
