@@ -485,7 +485,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         float height = config.paperSize.y * look.Scale;
         Resize(new Vector2(height * look.AspectOr(style.metrics.aspect), height));
         FormData shown = UiText.InReadingLanguage(form.Data);
-        ShowPaperArt(form.Data.FormNumber, form.Data.Issuer, string.IsNullOrEmpty(look.paper) ? (Color?)null : new Color(palette.Paper.R, palette.Paper.G, palette.Paper.B, 1f), art != null, art != null && art.Worded(shown));
+        Rgba stock = FormLook.Stock(form.Data.Cover, new Rgba(1f, 1f, 1f, 1f));
+        ShowPaperArt(form.Data.FormNumber, form.Data.Issuer, string.IsNullOrEmpty(look.paper) ? (Color?)null : new Color(palette.Paper.R, palette.Paper.G, palette.Paper.B, 1f), new Color(stock.R, stock.G, stock.B, 1f), art != null, art != null && art.Worded(shown));
 
         _stamps = 0;
         _scale = FormLayout.PrintUnit(form.Spec, Size.x, style.metrics);

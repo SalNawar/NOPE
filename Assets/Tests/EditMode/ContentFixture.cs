@@ -40,6 +40,10 @@ public static class ContentFixture
             note = Text(n, "note")
         }).ToList();
 
+    /// <summary>Each country's id and passport cover colour (countries[].passport.cover), in order.</summary>
+    public static List<(string id, string cover)> PassportCovers() =>
+        Root().Get("countries").Items.Select(n => (Text(n, "id"), Text(n.Get("passport"), "cover"))).ToList();
+
     /// <summary>The premades' ids (premades[].id), in order.</summary>
     public static List<string> PremadeIds() => Root().Get("premades").Items.Select(n => Text(n, "id")).ToList();
 
