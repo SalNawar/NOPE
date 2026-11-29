@@ -77,4 +77,24 @@ public class PaperSolidTests
         Assert.Greater(shut[1], flat[1], "the shut half raises what lies on it");
         Assert.AreEqual(flat[0], shut[0], 1e-7f, "the passport itself lies where it did");
     }
+
+    [Test]
+    public void ABendingSheet_RingedAndResampled_IsStillOneClosedSolid_WithCornersInsideItsFaces()
+    {
+        List<(float x, float y)> outline = PaperSolid.Outline(-0.13f, -0.19f, 0.13f, 0.19f, 0.002f, 0.002f);
+        SolidMesh sheet = PaperSolid.Slab(outline, 0.0012f, (x, y) => (x, y), (x, y) => White, (x, y) => (x, y), White, null, (x, y, z) => White, 8, 0.015f);
+        Assert.IsTrue(PaperSolid.IsClosed(sheet), "the ringed sheet is one closed solid");
+        int inside = 0;
+        foreach ((float x, float y, float z) p in sheet.Vertices)
+            if (System.Math.Abs(p.x) < 0.06f && System.Math.Abs(p.y) > 0.08f && System.Math.Abs(p.y) < 0.15f)
+                inside++;
+        Assert.Greater(inside, 8, "the faces have corners between the middle and the ends, so a bow curves");
+        foreach (List<(float x, float y)> edge in new[] { PaperSolid.Resample(outline, 0.015f) })
+            for (int i = 0; i < edge.Count; i++)
+            {
+                (float ax, float ay) = edge[i];
+                (float bx, float by) = edge[(i + 1) % edge.Count];
+                Assert.LessOrEqual(System.Math.Sqrt((bx - ax) * (bx - ax) + (by - ay) * (by - ay)), 0.015f + 1e-6f, "no outline edge is longer than the step");
+            }
+    }
 }

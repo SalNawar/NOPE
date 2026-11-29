@@ -63,6 +63,28 @@ public readonly struct PaperBend : IEquatable<PaperBend>
     /// <summary>No bend: the paper lies flat.</summary>
     public static PaperBend Flat => new PaperBend(1f, 0f, 0f, 0f, 0f, 0f, 0f, 0f);
 
+    /// <summary>
+    /// A held sheet's sag (documents-20, Saleh: "make documents behave like
+    /// paper, not like cardboard"): along its long side, held at
+    /// <paramref name="gripX"/>, <paramref name="gripY"/> (-1 to 1 across the
+    /// face), its far end droops <paramref name="sag"/> metres; held at its
+    /// middle both ends droop alike, held near one end the other end droops
+    /// and the held end stays nearly flat (the lag grows with the grip's
+    /// distance from the middle). Flat for no sag.
+    /// </summary>
+    public static PaperBend Sag(float gripX, float gripY, float width, float height, float sag)
+    {
+        if (!(sag > 0f))
+            return Flat;
+        bool wide = width >= height;
+        float g = wide ? gripX : gripY;
+        g = g < -1f ? -1f : g > 1f ? 1f : g;
+        float lag = Math.Abs(g);
+        // the travel points at the grip: its trailing end (s -1) is the far end, which droops Bow (1 + Lag)
+        float sign = g < 0f ? -1f : 1f;
+        return new PaperBend(wide ? sign : 0f, wide ? 0f : sign, sag / (1f + lag), lag, 0f, 0f, 0f, 0f);
+    }
+
     /// <summary>True when nothing bends (the printed parts lie where they were printed).</summary>
     public bool IsFlat => Bow == 0f && Twist == 0f && Flutter == 0f;
 

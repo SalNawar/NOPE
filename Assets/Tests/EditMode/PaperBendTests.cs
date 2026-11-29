@@ -83,4 +83,22 @@ public class PaperBendTests
                 Assert.GreaterOrEqual(lowest + 1e-6f, bend.Depth(x, y, W, H));
         Assert.AreEqual(0f, new PaperBend(1f, 0f, -0.02f, 0f, 0f, 0f, 0f, 0f).Lowest(W, H), "curled up, nothing goes under");
     }
+
+    [Test]
+    public void AHeldSheet_DroopsItsFarEndBySag_TheGripNearlyFlat()
+    {
+        const float sag = 0.014f;
+        // held near the bottom of a tall sheet: the top end droops the sag
+        PaperBend nearEnd = PaperBend.Sag(0f, -0.8f, W, H, sag);
+        Assert.AreEqual(sag, nearEnd.Depth(0f, 1f, W, H), 1e-6f, "the far end droops the sag");
+        Assert.Less(nearEnd.Depth(0f, -0.8f, W, H), sag * 0.2f, "the held point stays nearly flat");
+        Assert.AreEqual(sag, nearEnd.Lowest(W, H), 1e-6f, "the far end is its lowest point");
+        // held at the middle: both ends droop alike
+        PaperBend middle = PaperBend.Sag(0f, 0f, W, H, sag);
+        Assert.AreEqual(middle.Depth(0f, 1f, W, H), middle.Depth(0f, -1f, W, H), 1e-6f);
+        Assert.AreEqual(sag, middle.Depth(0f, 1f, W, H), 1e-6f);
+        // a wide sheet sags along its width; no sag is flat
+        Assert.AreEqual(sag, PaperBend.Sag(0.9f, 0f, H, W, sag).Depth(-1f, 0f, H, W), 1e-6f);
+        Assert.IsTrue(PaperBend.Sag(0f, 0f, W, H, 0f).IsFlat);
+    }
 }
