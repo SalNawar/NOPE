@@ -117,19 +117,50 @@ public sealed class DeskPaperDepth : MonoBehaviour
     /// <summary>The paper's solid as worn (its face's mesh; destroyed with it).</summary>
     private Mesh _solid;
 
+    /// <summary>True when the worn solid takes the bend (Wear), and its corners in the face's unit space.</summary>
+    private bool _flexible;
+    private readonly List<Vector2> _worn = new List<Vector2>();
+
+    /// <summary>
+    /// How far the worn solid's corners lie from flat now, from the nearest
+    /// to the farthest (metres, in the paper's own frame): the bend shown,
+    /// as DocumentCel draws it on the mesh; 0 for a rigid solid.
+    /// </summary>
+    public float Deflection()
+    {
+        if (!_flexible || _bendShown.IsFlat)
+            return 0f;
+        float least = float.MaxValue, most = float.MinValue;
+        foreach (Vector2 p in _worn)
+        {
+            float d = _bendShown.Depth(p.x * 2f, p.y * 2f, _bendSize.x, _bendSize.y);
+            least = Mathf.Min(least, d);
+            most = Mathf.Max(most, d);
+        }
+        return _worn.Count > 0 ? most - least : 0f;
+    }
+
     /// <summary>
     /// A paper wears <paramref name="solid"/> (PaperSolid, metres) as its
     /// face's mesh, in the face's unit space (the face is scaled to
     /// <paramref name="size"/>), its three groups as three submeshes in the
     /// face's one cel material (the print, the walls, the bottom); no
-    /// separate body.
+    /// separate body. A <paramref name="flexible"/> solid (a sheet, not a
+    /// card or the passport: documents-20) takes the bend in DocumentCel,
+    /// every corner of it alike, so its print, walls and bottom bend as one
+    /// and it keeps its thickness.
     /// </summary>
-    public void Wear(SolidMesh solid, Vector2 size)
+    public void Wear(SolidMesh solid, Vector2 size, bool flexible = false)
     {
         if (face == null || solid == null)
             return;
         _solid ??= new Mesh { name = "PaperSolid" };
-        Fill(_solid, solid, size);
+        Fill(_solid, solid, size, flexible ? 1f : 0f);
+        _flexible = flexible;
+        _worn.Clear();
+        float px = Mathf.Max(size.x, 1e-6f), py = Mathf.Max(size.y, 1e-6f);
+        foreach ((float x, float y, float z) v in solid.Vertices)
+            _worn.Add(new Vector2(v.x / px, v.y / py));
         face.sharedMesh = _solid;
         if (body != null)
             body.sharedMesh = null;
@@ -141,10 +172,11 @@ public sealed class DeskPaperDepth : MonoBehaviour
     /// Puts <paramref name="solid"/> (metres) into <paramref name="mesh"/>,
     /// each corner divided by <paramref name="per"/> (the unit space of a face
     /// scaled to it; (1, 1): metres), its walls' normals kept true once
-    /// scaled, every corner rigid (vertex alpha 0: DocumentCel never bends
-    /// it), its Top, Sides and Under groups as submeshes 0, 1 and 2.
+    /// scaled, every corner bent by <paramref name="flex"/> of the bend
+    /// (vertex alpha: 0 rigid, DocumentCel never bends it; 1 a sheet), its
+    /// Top, Sides and Under groups as submeshes 0, 1 and 2.
     /// </summary>
-    public static void Fill(Mesh mesh, SolidMesh solid, Vector2 per)
+    public static void Fill(Mesh mesh, SolidMesh solid, Vector2 per, float flex = 0f)
     {
         float px = Mathf.Max(per.x, 1e-6f), py = Mathf.Max(per.y, 1e-6f);
         var vertices = new List<Vector3>(solid.Vertices.Count);
@@ -158,7 +190,7 @@ public sealed class DeskPaperDepth : MonoBehaviour
             normals.Add(new Vector3(n.x * px, n.y * py, n.z).normalized);
             uvs.Add(new Vector2(solid.Uvs[i].u, solid.Uvs[i].v));
             Rgba c = solid.Colours[i];
-            colours.Add(new Color(c.R, c.G, c.B, 0f));
+            colours.Add(new Color(c.R, c.G, c.B, flex));
         }
         mesh.Clear();
         mesh.SetVertices(vertices);

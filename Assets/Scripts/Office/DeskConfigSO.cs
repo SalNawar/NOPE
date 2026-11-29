@@ -185,6 +185,9 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>How thick each thing lying on the desk is (metres; Saleh's 1007d playtest: "too flat when you see them from the side"; D82, 2026-11-28: "my dude just make real 3d objects"): a sheet of paper (a ticket, a permit, a form: 2 mm), a plastic card (3 mm), the shut passport (12 mm: each of its two halves, a board and its pages, is half of it); D82's floors are 1.2, 2 and 7 mm, and the office view shows about 0.9 px per mm at the mat at 1920x1080, so an edge of these reads 2 to 5 px, the rulebook's folder (its boards and loose sheets), each one solid (PaperSolid). The stack makes room for it (PaperLayers.Lifts) and the contact shadow lies at its foot.</summary>
     [Min(0.0001f)] public float paperThickness = 0.002f, cardThickness = 0.003f, bookletThickness = 0.012f, folderThickness = 0.0055f;
 
+    /// <summary>A held sheet's sag (documents-20, Saleh: "make documents behave like paper, not like cardboard"; D63: "a bend under the hand"): its far end droops this far from the grip at a full hold (metres; a card and the passport stay stiff), easing in over heldSagSeconds once picked up and flat again over sagSettleSeconds once let go (under the brief's 0.4 s).</summary>
+    [Min(0f)] public float heldSag = 0.016f, heldSagSeconds = 0.15f, sagSettleSeconds = 0.25f;
+
     /// <summary>The passport's outer corners' radius (metres; its pages' corners at the gutter stay square).</summary>
     [Min(0f)] public float bookletCorner = 0.003f;
 
