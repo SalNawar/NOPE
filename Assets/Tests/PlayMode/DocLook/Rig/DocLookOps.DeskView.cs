@@ -519,7 +519,15 @@ public static partial class DocLookOps
             {
                 bestAngle = angle;
                 widestRect = rect;
-                peak = string.Format(CultureInfo.InvariantCulture, "peak cam {0}, lid {1}, scanner {2}", cam.transform.position.ToString("F3"), lid.position.ToString("F3"), scanner.transform.position.ToString("F3"));
+                var parts = new List<string>();
+                foreach (MeshFilter mf in lid.GetComponentsInChildren<MeshFilter>(false))
+                    if (mf.sharedMesh != null)
+                    {
+                        Bounds mb = mf.sharedMesh.bounds;
+                        Vector3 sc = cam.WorldToScreenPoint(mf.transform.TransformPoint(mb.center));
+                        parts.Add($"{mf.name} enabled {mf.GetComponent<Renderer>()?.enabled} centre x {sc.x:0} size {mb.size.ToString("F3")} scale {mf.transform.lossyScale.ToString("F2")}");
+                    }
+                peak = string.Join(" | ", parts) + string.Format(CultureInfo.InvariantCulture, " peak cam {0}, lid {1}, scanner {2}", cam.transform.position.ToString("F3"), lid.position.ToString("F3"), scanner.transform.position.ToString("F3"));
             }
             if (!stillTaken && angle > 30f && !runner.Recorder.StillPending && angle > 70f)
             {
