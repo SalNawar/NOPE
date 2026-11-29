@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 /// <summary>
 /// A traveller's pose (Saleh 2026-10-07): an instant swap of still frames on
@@ -184,8 +185,11 @@ public static class LookArtSets
     /// <summary>The 1980s anime (ChatGPT) set: its sub-folder.</summary>
     public const string Retro = "80s";
 
-    /// <summary>The nations with a complete 80s wardrobe, the stand-in nations of the others (the nearest first). A test checks it against the folder.</summary>
-    public static readonly IReadOnlyList<string> GptNations = new[] { "egypt" };
+    /// <summary>The nations whose own 80s wardrobe is complete: a garment of theirs is drawn from their own files (a test checks the list against the folder and counts the stand-ins).</summary>
+    public static readonly IReadOnlyList<string> GptNations = new[] { "egypt", "britain", "china", "germany", "greece", "iraq", "italy", "japan" };
+
+    /// <summary>The nation whose drawings stand in for a garment its own nation has none of (after the same nation's nearest era).</summary>
+    public const string StandInNation = "egypt";
 
     /// <summary>The set to draw <paramref name="look"/> from: Retro for any look with parts, Classic for none.</summary>
     public static string For(TravellerLook look) => look == null || look.Parts.Count == 0 ? Classic : Retro;
@@ -196,8 +200,11 @@ public static class LookArtSets
     /// <summary>
     /// The 80s drawing for the key <paramref name="keyName"/> (a pose frame too), or null when there is none.
     /// <paramref name="has"/> says whether a file name exists in the 80s folder. A garment ("{layer}_{g}_{nation}_{era}...")
-    /// without its own drawing takes the same layer and sex in the GptNations, in the era or its stand-in
-    /// (EraChain), with its colour and variant, then without. A pose frame is its neutral drawing's frame.
+    /// without its own drawing takes, first, the same layer, sex, colour and variant of its own nation in the nearest
+    /// era (OwnEras: any era for an outfit or hair, only the same family for a hat, accessory or facial hair), then the
+    /// StandInNation's in the era or its stand-in (EraChain), each with its colour and variant, then without. A nation
+    /// of GptNations never borrows a hat, accessory or facial hair from the StandInNation: it goes undrawn. A hairback
+    /// follows its hair's drawing. A pose frame is its neutral drawing's frame.
     /// </summary>
     public static string RetroName(string keyName, Func<string, bool> has)
     {
@@ -218,18 +225,61 @@ public static class LookArtSets
             return null;
 
         string rest = t.Length > 4 ? "_" + string.Join("_", t, 4, t.Length - 4) : string.Empty;
-        foreach (string nation in GptNations)
+        if (t[0] == "hairback")
+        {
+            string hair = RetroName($"hair_{t[1]}_{t[2]}_{t[3]}{rest}", has);
+            string back = hair == null ? null : "hairback" + hair.Substring("hair".Length);
+            return back != null && has(back) ? back : null;
+        }
+
+        bool optional = Array.IndexOf(OptionalLayerTokens, t[0]) >= 0;
+        foreach (string era in OwnEras(t[3], !optional))
+            if (Garment(t[0], t[1], t[2], era, rest, has) is string own)
+                return own;
+        if (t[2] != StandInNation && !(optional && GptNations.Contains(t[2])))
             foreach (string era in EraChain(t[3]))
-                foreach (string tail in rest.Length > 0 ? new[] { rest, string.Empty } : new[] { string.Empty })
-                {
-                    string name = $"{t[0]}_{t[1]}_{nation}_{era}{tail}";
-                    if (has(name))
-                        return name;
-                }
+                if (Garment(t[0], t[1], StandInNation, era, rest, has) is string stand)
+                    return stand;
         return null;
     }
 
+    /// <summary>The 80s garment "{layer}_{g}_{nation}_{era}{rest}" (rest: colour and variant), else without its rest; null when neither exists.</summary>
+    private static string Garment(string layer, string g, string nation, string era, string rest, Func<string, bool> has)
+    {
+        foreach (string tail in rest.Length > 0 ? new[] { rest, string.Empty } : new[] { string.Empty })
+        {
+            string name = $"{layer}_{g}_{nation}_{era}{tail}";
+            if (has(name))
+                return name;
+        }
+        return null;
+    }
+
+    /// <summary>The eras from the oldest to the newest; a number marks a second or third place of the same era.</summary>
+    private static readonly string[] EraOrder =
+    {
+        "ancient", "ancient2", "ancient3", "medieval", "medieval2", "earlymodern", "earlymodern2",
+        "industrial", "industrial2", "industrial3", "modern", "future",
+    };
+
+    /// <summary>An era, then its nearest ones (by place in EraOrder, the older first on a tie); with <paramref name="anyFamily"/> false only the eras of its own family ("industrial2": "industrial", "industrial3").</summary>
+    private static IEnumerable<string> OwnEras(string era, bool anyFamily)
+    {
+        yield return era;
+        int at = Array.IndexOf(EraOrder, era);
+        if (at < 0)
+            yield break;
+        string plain = era.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+        for (int d = 1; d < EraOrder.Length; d++)
+            foreach (int i in new[] { at - d, at + d })
+                if (i >= 0 && i < EraOrder.Length && (anyFamily || EraOrder[i].StartsWith(plain, StringComparison.Ordinal)))
+                    yield return EraOrder[i];
+    }
+
     private static readonly string[] GarmentLayerTokens = { "outfit", "hair", "hairback", "headwear", "accessory", "facialhair" };
+
+    /// <summary>The layers a figure is whole without.</summary>
+    private static readonly string[] OptionalLayerTokens = { "headwear", "accessory", "facialhair" };
 
     /// <summary>An era and its stand-ins, the nearest first: itself, without its number ("medieval2" to "medieval"), then the present era for a "future" place.</summary>
     private static IEnumerable<string> EraChain(string era)
