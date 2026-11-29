@@ -135,7 +135,9 @@
    "text": "reach"
   },
   {
-   "op": "wait",
+   "op": "toolsTrace",
+   "name": "paper_on",
+   "target": "Office/Desk/Papers/PaperTemplate(Clone)/Sheet/Title",
    "f": 1.6
   },
   {
