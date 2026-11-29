@@ -83,6 +83,14 @@ public static class DocsOverlapOps
         Vector3 to = eye.WorldToScreenPoint(spot);
         yield return runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, from.Value, new Vector2(to.x, to.y), new Vector2(Screen.width, Screen.height)));
         _placed = other;
+        // The released paper settles first (the slow clock stretches it): its rest is the place to hold it to.
+        Vector3 last = other.transform.position;
+        for (int still = 0, n = 0; still < 5 && n < 240; n++)
+        {
+            yield return null;
+            still = (other.transform.position - last).sqrMagnitude < 1e-10f ? still + 1 : 0;
+            last = other.transform.position;
+        }
         _placedAt = other.transform.position;
         Vector3 placed = other.transform.position - spot;
         placed.y = 0f;
