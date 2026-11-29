@@ -59,7 +59,9 @@
   },
   {
    "op": "paperFlex",
-   "name": "office_1080"
+   "name": "office_1080",
+   "x2": 0.5,
+   "y2": 0.22
   },
   {
    "op": "wait",
@@ -79,7 +81,9 @@
   },
   {
    "op": "paperFlex",
-   "name": "desk_1080"
+   "name": "desk_1080",
+   "x2": 0.5,
+   "y2": 0.5
   },
   {
    "op": "wait",
@@ -108,7 +112,9 @@
   },
   {
    "op": "paperFlex",
-   "name": "office_1280"
+   "name": "office_1280",
+   "x2": 0.5,
+   "y2": 0.22
   },
   {
    "op": "wait",
