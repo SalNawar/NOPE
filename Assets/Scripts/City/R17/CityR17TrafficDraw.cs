@@ -42,8 +42,12 @@ public sealed class CityR17TrafficDraw : IDisposable
     private readonly int[] _start = new int[Groups * Models + 1], _count = new int[Groups * Models], _inked = new int[Groups * Models];
     private readonly int[] _fillInk = new int[Groups * Models], _fillFree = new int[Groups * Models];
     private CityR17Traffic.Vehicle[] _order = new CityR17Traffic.Vehicle[2048];
+    private readonly List<CityR17Traffic.Vehicle> _frame = new List<CityR17Traffic.Vehicle>(1024);
     private CityR17Stage _stage;
     private float _hullPush, _glint;
+
+    /// <summary>Extra vehicles drawn with the sim's (the dressing layer: <see cref="CityR17Dressing"/>), or null.</summary>
+    public IReadOnlyList<CityR17Traffic.Vehicle> Extra;
 
     /// <summary>Instances drawn last frame.</summary>
     public int Drawn { get; private set; }
@@ -120,7 +124,11 @@ public sealed class CityR17TrafficDraw : IDisposable
 
         Array.Clear(_count, 0, _count.Length);
         Array.Clear(_inked, 0, _inked.Length);
-        IReadOnlyList<CityR17Traffic.Vehicle> all = _sim.Vehicles;
+        _frame.Clear();
+        _frame.AddRange(_sim.Vehicles);
+        if (Extra != null)
+            _frame.AddRange(Extra);
+        List<CityR17Traffic.Vehicle> all = _frame;
         int vis = 0;
         for (int i = 0; i < all.Count; i++)
         {

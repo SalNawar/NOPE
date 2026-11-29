@@ -1,0 +1,134 @@
+{
+  "name": "city_dressing",
+  "owner": "CITY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "city-22 and city-38 (dressing traffic): full-size office stills at 12:00 (the hall's windows), at 1920x1080 and 1280x1024, and the city view. Before and after stills come from this scenario at the base and at the head."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "dress_hall_0"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "still",
+      "name": "dress_hall_1"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "still",
+      "name": "dress_hall_2"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "still",
+      "name": "dress_hall_3"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "dress_hall_1280"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "dress_city_0"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "dress_city_1"
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "hour",
+      "f": -1
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
