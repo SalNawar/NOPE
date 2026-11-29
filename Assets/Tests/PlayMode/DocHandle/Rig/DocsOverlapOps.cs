@@ -107,12 +107,13 @@ public static class DocsOverlapOps
         Rect ra = Enclose(Verts(scanned.Sheet, null), eye), rb = Enclose(Verts(other.Sheet, null), eye);
         float w = Mathf.Min(ra.xMax, rb.xMax) - Mathf.Max(ra.xMin, rb.xMin), h = Mathf.Min(ra.yMax, rb.yMax) - Mathf.Max(ra.yMin, rb.yMin);
         float overlap = w > 0f && h > 0f ? Mathf.Min(w, h) : 0f;
+        float shared = Shared(scanned.Sheet, other.Sheet) * 1000f;
         Vector3 away = scanned.transform.position - spot;
         away.y = 0f;
         runner.Assert("ejectRest.dropped", "docs-overlap", placed.magnitude < 0.10f,
             $"FeedStack took {fed}; paper #{scanned.Index} docked after {waited} frames; the player's paper #{other.Index} lies {placed.magnitude * 100f:0.0} cm from the pick-up place", "the paper lies within 10 cm of the pick-up place (it overlaps the place: a paper is 20 cm or more across)");
-        runner.Assert("ejectRest.ejectClear", "docs-overlap", back && overlap <= 0.5f,
-            $"the scan ran {scanFrames} frames; the ejected paper #{scanned.Index} lies {away.magnitude * 100f:0.0} cm from the pick-up place and overlaps the player's paper {overlap:0.0} px", "the ejected paper does not lie over the player's paper (documents-15)");
+        runner.Assert("ejectRest.ejectClear", "docs-overlap", back && shared <= 1f,
+            $"the scan ran {scanFrames} frames; the ejected paper #{scanned.Index} lies {away.magnitude * 100f:0.0} cm from the pick-up place and lies {shared:0.0} mm over the player's paper on the desk (screen rectangles: {overlap:0.0} px; ejected {scanned.Zone} {scanned.ZoneSize.x * 100f:0.0} cm wide, the player's {other.Zone} {other.ZoneSize.x * 100f:0.0} cm wide, {placed.x * 100f:0.0} and {placed.z * 100f:0.0} cm from the place)", "the ejected paper does not lie over the player's paper (documents-15)");
     }
 
     private static IEnumerator StayedOp(QaRunner runner, QaStep step)
@@ -128,6 +129,7 @@ public static class DocsOverlapOps
         string name = QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "pairs" : step.name);
         Camera eye = QaGame.PointerCamera();
         var papers = new List<(DeskDocument paper, Rect rect)>();
+        float worstMm = 0f;
         foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
             if (p.Sheet != null && (p.Zone == DeskZone.Counter || p.Zone == DeskZone.Desk) && (p.Drag == null || !p.Drag.IsDragging) && !p.IsSliding && !p.IsDocked)
                 papers.Add((p, Enclose(Verts(p.Sheet, null), eye)));
@@ -140,10 +142,12 @@ public static class DocsOverlapOps
                 float w = Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin), h = Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin);
                 bool hit = w > 0f && h > 0f;
                 worst = Mathf.Max(worst, hit ? Mathf.Min(w, h) : 0f);
-                tsv.AppendLine(string.Join("\t", name, Screen.width + "x" + Screen.height, papers[i].paper.name + "#" + papers[i].paper.Index + "/" + papers[i].paper.Zone, papers[j].paper.name + "#" + papers[j].paper.Index + "/" + papers[j].paper.Zone, F(hit ? w : 0f), F(hit ? h : 0f)));
+                float mm = Shared(papers[i].paper.Sheet, papers[j].paper.Sheet) * 1000f;
+                worstMm = Mathf.Max(worstMm, mm);
+                tsv.AppendLine(string.Join("\t", name, Screen.width + "x" + Screen.height, papers[i].paper.name + "#" + papers[i].paper.Index + "/" + papers[i].paper.Zone, papers[j].paper.name + "#" + papers[j].paper.Index + "/" + papers[j].paper.Zone, F(hit ? w : 0f), F(hit ? h : 0f), F(mm)));
             }
         File.AppendAllText(Path.Combine(runner.OutDir, "docsoverlap.tsv"), tsv.ToString());
-        runner.Assert("docsOverlap." + name, "docs-overlap", worst <= 0.5f, $"{papers.Count} papers, {papers.Count * (papers.Count - 1) / 2} pairs, worst overlap {worst:0.0} px (the smaller side of the shared rect)", "no two papers overlap in the screen");
+        runner.Assert("docsOverlap." + name, "docs-overlap", worstMm <= 1f, $"{papers.Count} papers, {papers.Count * (papers.Count - 1) / 2} pairs, worst overlap {worstMm:0.0} mm on the desk (screen rectangles: {worst:0.0} px)", "no two papers lie over each other by more than 1 mm");
     }
 
     private static IEnumerator RimOp(QaRunner runner, QaStep step)
@@ -217,6 +221,28 @@ public static class DocsOverlapOps
             foreach (Vector3 v in mf.sharedMesh.vertices)
                 world.Add(mf.transform.TransformPoint(v));
         return world;
+    }
+
+    /// <summary>
+    /// How deep two papers lie over each other on the desk (metres, 0 when clear): the smallest shared span along the papers' own edges, seen from above.
+    /// The screen rectangles are not the measure: the tilted camera draws a paper as a trapezoid, so the rectangles of two clear papers overlap.
+    /// </summary>
+    private static float Shared(Transform a, Transform b)
+    {
+        List<Vector3> va = Verts(a, null), vb = Verts(b, null);
+        float least = float.MaxValue;
+        foreach (Vector3 edge in new[] { a.right, a.up, a.forward, b.right, b.up, b.forward })
+        {
+            Vector3 n = Vector3.ProjectOnPlane(edge, Vector3.up);
+            if (n.sqrMagnitude < 0.25f)
+                continue; // the paper's normal
+            n.Normalize();
+            float a0 = float.MaxValue, a1 = float.MinValue, b0 = float.MaxValue, b1 = float.MinValue;
+            foreach (Vector3 v in va) { float d = Vector3.Dot(v, n); a0 = Mathf.Min(a0, d); a1 = Mathf.Max(a1, d); }
+            foreach (Vector3 v in vb) { float d = Vector3.Dot(v, n); b0 = Mathf.Min(b0, d); b1 = Mathf.Max(b1, d); }
+            least = Mathf.Min(least, Mathf.Min(a1, b1) - Mathf.Max(a0, b0));
+        }
+        return va.Count == 0 || vb.Count == 0 || least == float.MaxValue ? 0f : Mathf.Max(0f, least);
     }
 
     private static Rect Enclose(List<Vector3> world, Camera eye)
