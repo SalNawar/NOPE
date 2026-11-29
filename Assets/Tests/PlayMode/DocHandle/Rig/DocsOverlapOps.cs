@@ -64,16 +64,29 @@ public static class DocsOverlapOps
         float clock = Time.timeScale;
         Time.timeScale = 0.25f;
         yield return runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, fromScanned.Value, new Vector2(0.74f * screen.x, 0.24f * screen.y), screen));
-        yield return QaGame.Frames(10);
+        int waited = 0;
+        while (!scanned.IsDocked && waited++ < 120)
+            yield return null;
         bool docked = scanned.IsDocked;
         yield return runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, from.Value, new Vector2(to.x, to.y), screen));
-        yield return QaGame.Frames(10);
-        Time.timeScale = clock;
         _placed = other;
         _placedAt = other.transform.position;
-        Vector3 d = other.transform.position - spot;
-        d.y = 0f;
-        runner.Assert("ejectRest.dropped", "docs-overlap", docked && d.magnitude < 0.06f, $"scan started {docked}; the player's paper #{other.Index} lies {d.magnitude * 100f:0.0} cm from the pick-up place", "the scan started and the paper lies within 6 cm of the pick-up place");
+        Vector3 placed = other.transform.position - spot;
+        placed.y = 0f;
+        int scanFrames = 0;
+        while ((scanned.IsDocked || scanned.IsSliding) && scanFrames++ < 600)
+            yield return null;
+        Time.timeScale = clock;
+        yield return QaGame.Frames(45);
+        Rect ra = Enclose(Verts(scanned.Sheet, null), eye), rb = Enclose(Verts(other.Sheet, null), eye);
+        float w = Mathf.Min(ra.xMax, rb.xMax) - Mathf.Max(ra.xMin, rb.xMin), h = Mathf.Min(ra.yMax, rb.yMax) - Mathf.Max(ra.yMin, rb.yMin);
+        float overlap = w > 0f && h > 0f ? Mathf.Min(w, h) : 0f;
+        Vector3 back = scanned.transform.position - spot;
+        back.y = 0f;
+        runner.Assert("ejectRest.dropped", "docs-overlap", docked && placed.magnitude < 0.06f,
+            $"scan docked {docked} after {waited} frames; the player's paper #{other.Index} lies {placed.magnitude * 100f:0.0} cm from the pick-up place", "the scan started and the paper lies within 6 cm of the pick-up place");
+        runner.Assert("ejectRest.ejectClear", "docs-overlap", docked && scanFrames < 600 && overlap <= 0.5f,
+            $"the scan ran {scanFrames} frames; the ejected paper #{scanned.Index} lies {back.magnitude * 100f:0.0} cm from the pick-up place and overlaps the player's paper {overlap:0.0} px", "the ejected paper does not lie over the player's paper (documents-15)");
     }
 
     private static IEnumerator StayedOp(QaRunner runner, QaStep step)
