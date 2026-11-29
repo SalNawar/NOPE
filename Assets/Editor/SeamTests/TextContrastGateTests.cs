@@ -92,7 +92,7 @@ public class TextContrastGateTests
     {
         foreach (bool picture in new[] { false, true })
         {
-            var host = new GameObject("ContrastEdition", typeof(Canvas));
+            var host = new GameObject("ContrastEdition");
             try
             {
                 var view = host.AddComponent<EveningEditionView>();
