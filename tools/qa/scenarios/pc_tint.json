@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "small2-pc-news (pc-30): the PC desktop with no leader, then each culture leading, for the wallpaper tint."
+   "text": "small2-pc-news (pc-30): the PC desktop with no leader, then each culture leading, for the wallpaper tint. Check the stills with: python tools/qa/pc_tint_check.py <run>/stills (every culture differs from no leader by 1.5 of 255 or more in the patch x 200..500, y 200..400)."
   },
   {
    "op": "title"
