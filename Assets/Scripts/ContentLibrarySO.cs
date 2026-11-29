@@ -224,7 +224,8 @@ public sealed class ContentLibrarySO : ScriptableObject
             return PortalDay.None;
         return PortalSchedule.Resolve(portals, world.day, world.HasUpgrade, plan.PortalRequests(),
                                       place => plan.ClosureOf(GetNationById(place.NationId), GetEraById(place.EraId)),
-                                      place => plan.UnlistedOf(GetNationById(place.NationId), GetEraById(place.EraId)));
+                                      place => plan.UnlistedOf(GetNationById(place.NationId), GetEraById(place.EraId)),
+                                      servicing: n => PortalWear.Servicing(world.GetCounter(PortalWear.ServiceKey(n)), world.day));
     }
 
     /// <summary>

@@ -50,7 +50,8 @@ public sealed class PortalsWindow : MonoBehaviour
         };
         data.Rows = new Dictionary<string, IReadOnlyList<string[]>>
         {
-            { "rows", PortalText.AppRows(day, p => EraName(library, p), p => PlaceName(library, p), UiText.Pc.Get, p => RepairLine(world, library, day, p)) }
+            { "rows", PortalText.AppRows(day, p => EraName(library, p), p => PlaceName(library, p), UiText.Pc.Get, p => RepairLine(world, library, day, p),
+                                         n => world != null ? world.GetCounter(PortalWear.Key(n)) : 0, game != null && game.Config != null ? game.Config.portalWearLimit : 0) }
         };
         page.Show(form.form, data, _ => false);
 

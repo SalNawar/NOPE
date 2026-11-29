@@ -142,6 +142,27 @@ public sealed class GameConfigSO : ScriptableObject
     [Min(0f)]
     public float stabilityCriticalMargin = 3f;
 
+    [Header("Portal wear (gameplay-progression-23; mild defaults, Saleh tunes them)")]
+    /// <summary>Uses a repaired portal takes before it may fail (PortalWear.MistakePercent): each accepted traveller who leaves through it adds one.</summary>
+    [Min(0)]
+    public int portalWearLimit = 40;
+
+    /// <summary>Percent chance a use fails for each use of wear above the limit.</summary>
+    [Min(0)]
+    public int portalMistakePercentPerUse = 2;
+
+    /// <summary>The most the chance of a failed use can reach, in percent.</summary>
+    [Range(0, 100)]
+    public int portalMistakeCap = 30;
+
+    /// <summary>Points of stability a failed use costs (like a wrong decision, StabilityRules.Apply; a wrong decision costs 5).</summary>
+    [Min(0f)]
+    public float portalMistakePoints = 3f;
+
+    /// <summary>What the paid service costs in Orders: it clears a portal's wear and puts the portal under maintenance for the next day.</summary>
+    [Min(0)]
+    public int portalServiceCost = 80;
+
     [Header("Endings")]
     /// <summary>At or below this money total, the player goes bankrupt (run over).</summary>
     public int bankruptcyMoneyThreshold = -100;

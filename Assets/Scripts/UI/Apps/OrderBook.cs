@@ -59,6 +59,55 @@ public static class OrderBook
         return true;
     }
 
+    /// <summary>The game's tuning (null outside a run).</summary>
+    private static GameConfigSO Config => RunManager.HasInstance && RunManager.Instance.Config != null ? RunManager.Instance.Config.gameConfig : null;
+
+    /// <summary>The portal whose repair is <paramref name="upgrade"/> (null: none; the Front portal has no repair, so it has no service either).</summary>
+    public static PortalSpec PortalOf(ContentLibrarySO lib, UpgradeSO upgrade)
+    {
+        if (lib == null || upgrade == null || lib.Agency == null || lib.Agency.portals == null)
+            return null;
+        foreach (PortalSpec p in lib.Agency.portals)
+            if (p != null && p.repair == upgrade.id)
+                return p;
+        return null;
+    }
+
+    /// <summary>True when <paramref name="upgrade"/> is an owned portal repair with wear to clear and no service booked: its node offers the paid service. <paramref name="enabled"/>: it can be ordered now (PortalWear.CanService).</summary>
+    public static bool ServiceOffer(WorldState world, ContentLibrarySO lib, UpgradeSO upgrade, out bool enabled)
+    {
+        enabled = false;
+        PortalSpec portal = PortalOf(lib, upgrade);
+        GameConfigSO config = Config;
+        if (world == null || portal == null || config == null || !world.HasUpgrade(upgrade.id))
+            return false;
+        int wear = world.GetCounter(PortalWear.Key(portal.number));
+        bool booked = ServiceBooked(world, portal.number);
+        enabled = PortalWear.CanService(wear, booked, Orders.CanOrder(world.day, lib.LastDay), world.money, config.portalServiceCost);
+        return wear > 0 && !booked;
+    }
+
+    /// <summary>True when the portal's paid service is booked: it is under maintenance tomorrow.</summary>
+    public static bool ServiceBooked(WorldState world, int portal) => world.GetCounter(PortalWear.ServiceKey(portal)) == world.day + 1;
+
+    /// <summary>The service's price (0 outside a run).</summary>
+    public static int ServiceCost => Config != null ? Config.portalServiceCost : 0;
+
+    /// <summary>Orders the paid service of <paramref name="upgrade"/>'s portal: the cost leaves the wallet, the wear is cleared at once and the portal is under maintenance tomorrow (a day with no departures through it). True when ordered.</summary>
+    public static bool ServicePortal(WorldState world, ContentLibrarySO lib, UpgradeSO upgrade)
+    {
+        if (!ServiceOffer(world, lib, upgrade, out bool enabled) || !enabled)
+            return false;
+        int number = PortalOf(lib, upgrade).number;
+        int cost = Config.portalServiceCost;
+        world.money -= cost;
+        world.AddCounter(PortalWear.Key(number), -world.GetCounter(PortalWear.Key(number)));
+        world.AddCounter(PortalWear.ServiceKey(number), world.day + 1 - world.GetCounter(PortalWear.ServiceKey(number)));
+        WalletEvents.Raise();
+        Debug.Log($"[OrderBook] Day {world.day}: portal {number} serviced for {cost} (money={world.money}); under maintenance on day {world.day + 1}.");
+        return true;
+    }
+
     /// <summary>Cancels today's order for <paramref name="upgrade"/> while it is in transit: the price charged comes back. True when cancelled.</summary>
     public static bool Cancel(WorldState world, UpgradeSO upgrade)
     {

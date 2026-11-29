@@ -31592,6 +31592,36 @@
         "tier": "Flavour"
       },
       {
+        "key": "portals.wear",
+        "text": " · wear {0}/{1}",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "portals.state.service",
+        "text": "Under maintenance · back in service tomorrow",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "app.orders.service",
+        "text": "Service {0}",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "app.orders.serviceBooked",
+        "text": "Serviced, in maintenance tomorrow",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "app.orders.wear",
+        "text": "Wear {0}",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
         "key": "portals.state.locked",
         "text": "Under maintenance · locked: repair {0} first",
         "gloss": "None",
@@ -36272,6 +36302,26 @@
             "text": "تحت الصيانة · أصلحها في الطلبات ({0})"
           },
           {
+            "key": "portals.wear",
+            "text": " · البلى {0}/{1}"
+          },
+          {
+            "key": "portals.state.service",
+            "text": "تحت الصيانة · يعود للخدمة غدا"
+          },
+          {
+            "key": "app.orders.service",
+            "text": "صيانة {0}"
+          },
+          {
+            "key": "app.orders.serviceBooked",
+            "text": "تم · غدا تحت الصيانة"
+          },
+          {
+            "key": "app.orders.wear",
+            "text": "البلى {0}"
+          },
+          {
             "key": "portals.state.locked",
             "text": "تحت الصيانة · مقفلة: أصلح {0} أولا"
           },
@@ -38496,6 +38546,18 @@
           {
             "native": "الصيانة",
             "english": "maintenance"
+          },
+          {
+            "native": "البلى",
+            "english": "wear"
+          },
+          {
+            "native": "يعود",
+            "english": "returns"
+          },
+          {
+            "native": "للخدمة",
+            "english": "to service"
           },
           {
             "native": "الطابور",
@@ -45312,6 +45374,26 @@
             "text": "Σε συντήρηση · επισκεύασέ την στις Παραγγελίες ({0})"
           },
           {
+            "key": "portals.wear",
+            "text": " · φθορά {0}/{1}"
+          },
+          {
+            "key": "portals.state.service",
+            "text": "Σε συντήρηση · επιστρέφει αύριο"
+          },
+          {
+            "key": "app.orders.service",
+            "text": "Συντήρηση {0}"
+          },
+          {
+            "key": "app.orders.serviceBooked",
+            "text": "Συντηρήθηκε, αύριο σε συντήρηση"
+          },
+          {
+            "key": "app.orders.wear",
+            "text": "Φθορά {0}"
+          },
+          {
             "key": "portals.state.locked",
             "text": "Σε συντήρηση · κλειδωμένη: επισκεύασε πρώτα {0}"
           },
@@ -46392,6 +46474,14 @@
           {
             "native": "συγγενούς",
             "english": "of a relative"
+          },
+          {
+            "native": "φθορά",
+            "english": "wear"
+          },
+          {
+            "native": "Συντηρήθηκε",
+            "english": "serviced"
           },
           {
             "native": "ενδοεπικοινωνία",
@@ -53740,6 +53830,26 @@
             "text": "In manutenzione · riparalo in Ordini ({0})"
           },
           {
+            "key": "portals.wear",
+            "text": " · usura {0}/{1}"
+          },
+          {
+            "key": "portals.state.service",
+            "text": "In manutenzione · di nuovo in servizio domani"
+          },
+          {
+            "key": "app.orders.service",
+            "text": "Manutenzione {0}"
+          },
+          {
+            "key": "app.orders.serviceBooked",
+            "text": "Revisionato, domani in manutenzione"
+          },
+          {
+            "key": "app.orders.wear",
+            "text": "Usura {0}"
+          },
+          {
             "key": "portals.state.locked",
             "text": "In manutenzione · bloccato: prima ripara {0}"
           },
@@ -54824,6 +54934,14 @@
           {
             "native": "manca",
             "english": "is missing"
+          },
+          {
+            "native": "usura",
+            "english": "wear"
+          },
+          {
+            "native": "Revisionato",
+            "english": "serviced"
           },
           {
             "native": "l'interfono",
@@ -62280,6 +62398,26 @@
             "text": "In Wartung · in Bestellungen reparieren ({0})"
           },
           {
+            "key": "portals.wear",
+            "text": " · Verschleiß {0}/{1}"
+          },
+          {
+            "key": "portals.state.service",
+            "text": "In Wartung · morgen wieder in Betrieb"
+          },
+          {
+            "key": "app.orders.service",
+            "text": "Warten {0}"
+          },
+          {
+            "key": "app.orders.serviceBooked",
+            "text": "Gewartet, morgen in Wartung"
+          },
+          {
+            "key": "app.orders.wear",
+            "text": "Verschleiß {0}"
+          },
+          {
             "key": "portals.state.locked",
             "text": "In Wartung · gesperrt: zuerst {0} reparieren"
           },
@@ -63360,6 +63498,18 @@
           {
             "native": "Verwandtenakte",
             "english": "kin record"
+          },
+          {
+            "native": "Verschleiß",
+            "english": "wear"
+          },
+          {
+            "native": "wieder",
+            "english": "again"
+          },
+          {
+            "native": "Gewartet",
+            "english": "serviced"
           },
           {
             "native": "Sprechanlage",
@@ -71028,6 +71178,26 @@
             "text": "维修中 · 在订单中修复（{0}）"
           },
           {
+            "key": "portals.wear",
+            "text": " · 磨损 {0}/{1}"
+          },
+          {
+            "key": "portals.state.service",
+            "text": "维修中 · 明日恢复运行"
+          },
+          {
+            "key": "app.orders.service",
+            "text": "维修 {0}"
+          },
+          {
+            "key": "app.orders.serviceBooked",
+            "text": "完成 · 明日维修中"
+          },
+          {
+            "key": "app.orders.wear",
+            "text": "磨损 {0}"
+          },
+          {
             "key": "portals.state.locked",
             "text": "维修中 · 已锁定：请先修复{0}"
           },
@@ -72092,6 +72262,10 @@
           {
             "native": "姐妹",
             "english": "sister"
+          },
+          {
+            "native": "磨损",
+            "english": "wear"
           },
           {
             "native": "对讲机",
@@ -79104,6 +79278,26 @@
             "text": "整備中 · 注文で修理 ({0})"
           },
           {
+            "key": "portals.wear",
+            "text": " · 摩耗 {0}/{1}"
+          },
+          {
+            "key": "portals.state.service",
+            "text": "メンテナンス中 · 明日復帰"
+          },
+          {
+            "key": "app.orders.service",
+            "text": "整備 {0}"
+          },
+          {
+            "key": "app.orders.serviceBooked",
+            "text": "整備済み、明日メンテナンス"
+          },
+          {
+            "key": "app.orders.wear",
+            "text": "摩耗 {0}"
+          },
+          {
             "key": "portals.state.locked",
             "text": "整備中 · ロック: 先に{0}を修理"
           },
@@ -80176,6 +80370,22 @@
           {
             "native": "姉妹",
             "english": "sisters"
+          },
+          {
+            "native": "摩耗",
+            "english": "wear"
+          },
+          {
+            "native": "メンテナンス",
+            "english": "maintenance"
+          },
+          {
+            "native": "整備",
+            "english": "service"
+          },
+          {
+            "native": "復帰",
+            "english": "return"
           },
           {
             "native": "インターホン",

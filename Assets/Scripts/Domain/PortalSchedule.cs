@@ -105,9 +105,14 @@ public readonly struct PortalRoute
     /// <summary>True when its repair is owned at the day's start: a repaired departure portal's open route is one of the day's open destinations (PortalDay.RepairedRoutes).</summary>
     public readonly bool Repaired;
 
+    /// <summary>True when it is under its paid maintenance today (the service ordered yesterday in Orders; State is then UnderMaintenance).</summary>
+    public readonly bool Serviced;
+
     /// <summary>A portal's day.</summary>
-    public PortalRoute(int number, string name, PortalRole role, PortalState state, PlaceRef? place, string closure, string repair, bool repaired = false)
+    public PortalRoute(int number, string name, PortalRole role, PortalState state, PlaceRef? place, string closure, string repair, bool repaired = false,
+                       bool serviced = false)
     {
+        Serviced = serviced;
         Repaired = repaired;
         Number = number;
         Name = name ?? string.Empty;
@@ -120,6 +125,9 @@ public readonly struct PortalRoute
 
     /// <summary>True when a closure forbids its route today.</summary>
     public bool Closed => Closure != null;
+
+    /// <summary>True when the portal wears with use: one whose repair is owned (the Front portal has none and never fails: the default departure is always open, RT4; a Service in Orders is on the repair's node).</summary>
+    public bool Wears => Repaired;
 
     /// <summary>How its ring looks (VX1-VX5): Dimmed under maintenance (nothing inside), the Return Gate's spiral, the glow on an open route, else empty.</summary>
     public PortalLook Look =>
@@ -231,16 +239,19 @@ public static class PortalSchedule
     /// portal's, whose repair opens its route (Saleh's demo 1018a: "top
     /// portals are saying closed even though i unlocked everything"; the
     /// list was written for the portals in service by themselves, so it left
-    /// every repaired portal's route CLOSED). Pure, no draw.
+    /// every repaired portal's route CLOSED). <paramref name="servicing"/> says
+    /// whether a portal's paid maintenance falls today (PortalWear; null:
+    /// none): such a portal is under maintenance for the day. Pure, no draw.
     /// </summary>
     public static PortalDay Resolve(IReadOnlyList<PortalSpec> portals, int day, Func<string, bool> repaired,
                                     IReadOnlyList<PortalRequest> requests, Func<PlaceRef, string> closure,
-                                    Func<PlaceRef, string> unlisted = null)
+                                    Func<PlaceRef, string> unlisted = null, Func<int, bool> servicing = null)
     {
         var routes = new List<PortalRoute>();
         foreach (PortalSpec p in (portals ?? Array.Empty<PortalSpec>()).Where(p => p != null).OrderBy(p => p.number))
         {
-            bool inService = InService(p, day, repaired);
+            bool serviced = servicing != null && servicing(p.number);
+            bool inService = InService(p, day, repaired) && !serviced;
             PlaceRef? place = null;
             string closedBy = null;
             if (inService && p.role == PortalRole.Departures)
@@ -256,7 +267,7 @@ public static class PortalSchedule
                     break;
                 }
             }
-            routes.Add(new PortalRoute(p.number, p.name, p.role, inService ? PortalState.InService : PortalState.UnderMaintenance, place, closedBy, p.repair, Repaired(p, repaired)));
+            routes.Add(new PortalRoute(p.number, p.name, p.role, inService ? PortalState.InService : PortalState.UnderMaintenance, place, closedBy, p.repair, Repaired(p, repaired), serviced));
         }
         return new PortalDay(routes, DefaultPortal(portals));
     }

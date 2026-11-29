@@ -3099,6 +3099,26 @@ MonoBehaviour:
     text: "\u7EF4\u4FEE\u4E2D \xB7 \u5728\u8BA2\u5355\u4E2D\u4FEE\u590D\uFF08{0}\uFF09"
     gloss: 0
     tier: 0
+  - key: portals.wear
+    text: " \xB7 \u78E8\u635F {0}/{1}"
+    gloss: 0
+    tier: 0
+  - key: portals.state.service
+    text: "\u7EF4\u4FEE\u4E2D \xB7 \u660E\u65E5\u6062\u590D\u8FD0\u884C"
+    gloss: 0
+    tier: 0
+  - key: app.orders.service
+    text: "\u7EF4\u4FEE {0}"
+    gloss: 0
+    tier: 0
+  - key: app.orders.serviceBooked
+    text: "\u5B8C\u6210 \xB7 \u660E\u65E5\u7EF4\u4FEE\u4E2D"
+    gloss: 0
+    tier: 0
+  - key: app.orders.wear
+    text: "\u78E8\u635F {0}"
+    gloss: 0
+    tier: 0
   - key: portals.state.locked
     text: "\u7EF4\u4FEE\u4E2D \xB7 \u5DF2\u9501\u5B9A\uFF1A\u8BF7\u5148\u4FEE\u590D{0}"
     gloss: 0
@@ -4168,6 +4188,8 @@ MonoBehaviour:
     english: father
   - native: "\u59D0\u59B9"
     english: sister
+  - native: "\u78E8\u635F"
+    english: wear
   - native: "\u5bf9\u8bb2\u673a"
     english: intercom
   - native: "\u8EBA\u5230\u5E8A\u4E0A"

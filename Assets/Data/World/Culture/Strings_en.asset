@@ -3414,6 +3414,26 @@ MonoBehaviour:
     text: "Under maintenance \xB7 repair it in Orders ({0})"
     gloss: 0
     tier: 1
+  - key: portals.wear
+    text: " \xB7 wear {0}/{1}"
+    gloss: 0
+    tier: 1
+  - key: portals.state.service
+    text: "Under maintenance \xB7 back in service tomorrow"
+    gloss: 0
+    tier: 1
+  - key: app.orders.service
+    text: "Service {0}"
+    gloss: 0
+    tier: 1
+  - key: app.orders.serviceBooked
+    text: "Serviced, in maintenance tomorrow"
+    gloss: 0
+    tier: 1
+  - key: app.orders.wear
+    text: "Wear {0}"
+    gloss: 0
+    tier: 1
   - key: portals.state.locked
     text: "Under maintenance \xB7 locked: repair {0} first"
     gloss: 0
