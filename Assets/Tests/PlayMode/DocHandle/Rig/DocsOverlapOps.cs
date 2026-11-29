@@ -27,6 +27,80 @@ public static class DocsOverlapOps
         QaRunner.RegisterOp("paperRim", RimOp);
         QaRunner.RegisterOp("dropOnPickUp", DropOnPickUpOp);
         QaRunner.RegisterOp("paperStayed", StayedOp);
+        QaRunner.RegisterOp("paperClip", ClipOp);
+        QaRunner.RegisterOp("liftedClutter", ClutterOp);
+    }
+
+    /// <summary>
+    /// <c>paperClip</c> (documents-33): per paper lying on the desk (not held, sliding or docked) the lowest solid vertex against the desk plane
+    /// (DeskSurface), and per pair the span the two solids share seen from above AND in height (a clip through each other; a paper resting on another
+    /// shares no height). Writes docsclip.tsv, asserts <c>docsClip.&lt;name&gt;</c>: no vertex more than 0.5 mm under the desk, no pair through each other by more than 0.5 mm.
+    /// </summary>
+    private static IEnumerator ClipOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string name = QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "clip" : step.name);
+        DeskSurface desk = Object.FindFirstObjectByType<DeskSurface>();
+        var papers = new List<(DeskDocument paper, float lo, float hi)>();
+        float under = 0f, through = 0f;
+        var tsv = new StringBuilder();
+        foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+        {
+            if (p.Sheet == null || p.Zone != DeskZone.Desk || (p.Drag != null && p.Drag.IsDragging) || p.IsSliding || p.IsDocked)
+                continue;
+            float lo = float.MaxValue, hi = float.MinValue;
+            foreach (Vector3 v in Verts(p.Sheet, null)) { lo = Mathf.Min(lo, v.y); hi = Mathf.Max(hi, v.y); }
+            papers.Add((p, lo, hi));
+            float sunk = desk != null ? (desk.transform.position.y - lo) * 1000f : 0f;
+            under = Mathf.Max(under, sunk);
+            tsv.AppendLine(string.Join("	", name, "desk", p.name + "#" + p.Index + "/" + p.Kind, F(sunk), F((hi - lo) * 1000f)));
+        }
+        for (int i = 0; i < papers.Count; i++)
+            for (int j = i + 1; j < papers.Count; j++)
+            {
+                float flat = Shared(papers[i].paper.Sheet, papers[j].paper.Sheet) * 1000f;
+                float high = (Mathf.Min(papers[i].hi, papers[j].hi) - Mathf.Max(papers[i].lo, papers[j].lo)) * 1000f;
+                float both = flat > 0f ? Mathf.Max(0f, high) : 0f;
+                through = Mathf.Max(through, both);
+                tsv.AppendLine(string.Join("	", name, "pair", papers[i].paper.name + "#" + papers[i].paper.Index, papers[j].paper.name + "#" + papers[j].paper.Index, F(flat), F(high)));
+            }
+        File.AppendAllText(Path.Combine(runner.OutDir, "docsclip.tsv"), tsv.ToString());
+        runner.Assert("docsClip." + name, "documents-33", desk != null && papers.Count > 0 && under <= 0.5f && through <= 0.5f,
+            $"{papers.Count} papers on the desk; lowest vertex {under:0.00} mm under the desk plane; worst shared height of two papers over each other {through:0.00} mm", "no paper under the desk, no two papers through each other (0.5 mm)");
+    }
+
+    /// <summary>
+    /// <c>liftedClutter</c> (documents-27): with a paper lifted to read, the Skip button, the compare strip and the stamp plate words show nothing (alpha 0).
+    /// Asserts <c>liftedClutter.&lt;name&gt;</c>; with <c>text</c> "free" asserts they show again once none is lifted.
+    /// </summary>
+    private static IEnumerator ClutterOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string name = QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "clutter" : step.name);
+        bool free = step.text == "free";
+        float worst = free ? 1f : 0f;
+        string seen = "";
+        void Take(string what, float alpha)
+        {
+            worst = free ? Mathf.Min(worst, alpha) : Mathf.Max(worst, alpha);
+            seen += $" {what} {alpha:0.00};";
+        }
+        foreach (GuidePrompt g in Object.FindObjectsByType<GuidePrompt>(FindObjectsInactive.Include))
+            foreach (UnityEngine.UI.Button b in g.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+                if (b.name.ToLowerInvariant().Contains("skip") && b.TryGetComponent(out CanvasGroup cg))
+                    Take("skip", cg.alpha);
+        foreach (CompareController c in Object.FindObjectsByType<CompareController>(FindObjectsInactive.Include))
+        {
+            var bar = typeof(CompareController).GetField("officeBar", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(c) as GameObject;
+            if (bar != null && bar.TryGetComponent(out CanvasGroup cg))
+                Take("strip", cg.alpha);
+        }
+        foreach (DeskStampTray t in Object.FindObjectsByType<DeskStampTray>(FindObjectsInactive.Exclude))
+            foreach (TMPro.TextMeshPro w in t.GetComponentsInChildren<TMPro.TextMeshPro>(false))
+                if (w.name == "Word")
+                    Take("word", w.alpha);
+        bool ok = seen.Length > 0 && DeskDocument.ReadLifted == !free && (free ? worst >= 1f : worst <= 0f);
+        runner.Assert("liftedClutter." + name, "documents-27", ok, $"ReadLifted {DeskDocument.ReadLifted};{seen}", free ? "shown again when no paper is lifted" : "faded to 0 while a paper is lifted");
     }
 
     private static DeskDocument _placed;

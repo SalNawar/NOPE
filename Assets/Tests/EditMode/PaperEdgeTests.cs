@@ -50,4 +50,22 @@ public class PaperEdgeTests
         Assert.AreEqual(PaperLayers.TiltDrop(0.13f, 0.17f, 2f, 4f), PaperLayers.TiltDrop(0.13f, 0.17f, -2f, -4f), Eps, "either way down");
         Assert.Greater(PaperLayers.TiltDrop(0.13f, 0.17f, 1.75f, 0f), 0.004f, "a drop's flutter dips a paper's edge by millimetres: more than its stack lift, so it must be lifted");
     }
+
+    /// <summary>
+    /// documents-17 (a passport photo showed through the paper above it): the room between the photo layer of the lower of two stacked papers and the bottom of the upper stays
+    /// over the depth buffer's step (a 24 bit buffer, near plane 1 m as OfficeGameplay's camera, the farthest the desk is seen from: 6 m; step = d^2 / (near * 2^24)) by ten times.
+    /// </summary>
+    [Test]
+    public void StackedPapers_PhotoLayerRoom_StaysAboveTheDepthBufferStep()
+    {
+        const float near = 1f, farthest = 6f;
+        float step = farthest * farthest / (near * 16777216f);
+        foreach (float[] thickness in new[] { new[] { 0.0006f, 0.0006f }, new[] { 0.004f, 0.0006f }, new[] { 0.0006f, 0.008f } })
+        {
+            float[] lifts = PaperLayers.Lifts(thickness, 0.0002f);
+            float photoTop = lifts[0] + PaperLayers.Photo + PaperLayers.PhotoInset; // the portrait over the photo frame
+            float upperBottom = lifts[1] - thickness[1];
+            Assert.Greater(upperBottom - photoTop, 10f * step, $"thickness {thickness[0]}/{thickness[1]}: the upper paper's bottom clears the lower paper's portrait by ten depth steps ({step * 1000f:0.0000} mm)");
+        }
+    }
 }
