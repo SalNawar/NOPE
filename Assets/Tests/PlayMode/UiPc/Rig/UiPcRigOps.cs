@@ -693,6 +693,15 @@ public static class UiPcRigOps
             yield return QaGame.Frames(120); // the open motion ends (the Lens screen opens slowest)
             opened++;
             DesktopWindow front = manager.FocusedWindow;
+            // A fixed wait was not deterministic (a Lens read 1.9 past the edge in one run, none in another): measure only after the rect holds for 30 frames.
+            for (int tries = 0; front != null && tries < 10; tries++)
+            {
+                Rect before = ((RectTransform)front.transform).rect;
+                Vector3 beforePos = front.transform.position;
+                yield return QaGame.Frames(30);
+                if (((RectTransform)front.transform).rect == before && front.transform.position == beforePos)
+                    break;
+            }
             RectTransform glass = front != null ? front.GetComponentInParent<Canvas>(true)?.rootCanvas.transform as RectTransform : null;
             if (glass == null)
                 misfit.Add(id + ": no window in front");
