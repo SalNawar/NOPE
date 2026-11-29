@@ -115,7 +115,7 @@ public static class PersonPlayOps
     /// <summary>
     /// <c>personResultWatch</c> (text = start): from now on, every frame, notes when a result (the strip or the desk's line) first shows and when
     /// both are gone, and whether either shows again after. text = check (name): asserts <c>result.fade.&lt;name&gt;</c>: the result went
-    /// at most <c>f</c> seconds (default 1.3) after it showed, and stayed gone. The seconds are real time.
+    /// at most <c>f</c> seconds (default 1.4: 1.25 s of hold and fade plus slack for a frame or two) after it showed, and stayed gone. The seconds are real time.
     /// </summary>
     private static IEnumerator ResultWatchOp(QaRunner r, QaStep s)
     {
@@ -129,7 +129,7 @@ public static class PersonPlayOps
         }
         _watchOn = false;
         yield return null;
-        float limit = s.f > 0f ? s.f : 1.3f;
+        float limit = s.f > 0f ? s.f : 1.4f;
         float took = _watchShown >= 0f && _watchGone >= 0f ? _watchGone - _watchShown : -1f;
         bool ok = took >= 0f && took <= limit && !_watchBack;
         string measured = $"result shown at {_watchShown:0.00}, gone at {_watchGone:0.00}, took {took:0.00} s (limit {limit:0.00}), showed again {_watchBack}, last state: {_watchState}";
