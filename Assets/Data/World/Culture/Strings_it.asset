@@ -2067,6 +2067,30 @@ MonoBehaviour:
     text: Nota
     gloss: 0
     tier: 0
+  - key: records.row.relation
+    text: Parentela
+    gloss: 0
+    tier: 0
+  - key: records.relation.father
+    text: "Padre di {0}"
+    gloss: 0
+    tier: 0
+  - key: records.relation.sister
+    text: "Sorella di {0}"
+    gloss: 0
+    tier: 0
+  - key: records.kin.father
+    text: Joram
+    gloss: 0
+    tier: 0
+  - key: records.kin.sister
+    text: Ilse
+    gloss: 0
+    tier: 0
+  - key: records.note.kin
+    text: Scheda di un parente. La scheda del viaggiatore manca.
+    gloss: 0
+    tier: 0
   - key: records.note.none
     text: Nessuna osservazione in archivio.
     gloss: 0
@@ -4197,6 +4221,20 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: "Parentela"
+    english: relation
+  - native: "Padre"
+    english: father
+  - native: "Sorella"
+    english: sister
+  - native: "Joram"
+    english: Joram
+  - native: "Ilse"
+    english: Ilse
+  - native: "parente"
+    english: relative
+  - native: "manca"
+    english: is missing
   - native: 'l''interfono'
     english: the intercom
   - native: "Sdraiati"

@@ -1,0 +1,120 @@
+{
+ "name": "family_record",
+ "owner": "family-record",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "pc-09 family records: day 6, seed 12345. The first ordinary traveller has no record of their own; their father's or sister's is on file. The Registry (Lens dock Records) is asked by the traveller's name, then by the surname: both must show the relative's record (familyRecordFind asserts it). A still at 1920x1080."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 6
+  },
+  {
+   "op": "waitOffice",
+   "n": 6
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "click",
+   "target": "StartButton"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "click",
+   "target": "App_investigation"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "lensScan",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "lensExpect",
+   "name": "paper_scanned",
+   "text": "papers>=1 left=Documents:0 right=none selected=right"
+  },
+  {
+   "op": "lensClick",
+   "name": "registry",
+   "text": "dock:Records"
+  },
+  {
+   "op": "familyRecordFind"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "lensExpect",
+   "name": "registry_right",
+   "text": "left=Documents:0 right=Records"
+  },
+  {
+   "op": "still",
+   "name": "family_record"
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}

@@ -2039,6 +2039,30 @@ MonoBehaviour:
     text: "\u5907\u6CE8"
     gloss: 0
     tier: 0
+  - key: records.row.relation
+    text: "\u5173\u7CFB"
+    gloss: 0
+    tier: 0
+  - key: records.relation.father
+    text: "{0}\u7684\u7236\u4EB2"
+    gloss: 0
+    tier: 0
+  - key: records.relation.sister
+    text: "{0}\u7684\u59D0\u59B9"
+    gloss: 0
+    tier: 0
+  - key: records.kin.father
+    text: "\u7EA6\u62C9\u59C6"
+    gloss: 0
+    tier: 0
+  - key: records.kin.sister
+    text: "\u4F0A\u5C14\u6CFD"
+    gloss: 0
+    tier: 0
+  - key: records.note.kin
+    text: "\u4EB2\u5C5E\u8BB0\u5F55\u3002\u65C5\u5BA2\u672C\u4EBA\u7684\u8BB0\u5F55\u7F3A\u5931\u3002"
+    gloss: 0
+    tier: 0
   - key: records.note.none
     text: "\u65E0\u5B58\u6863\u5907\u6CE8\u3002"
     gloss: 0
@@ -4140,6 +4164,10 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: "\u7236\u4EB2"
+    english: father
+  - native: "\u59D0\u59B9"
+    english: sister
   - native: "\u5bf9\u8bb2\u673a"
     english: intercom
   - native: "\u8EBA\u5230\u5E8A\u4E0A"
