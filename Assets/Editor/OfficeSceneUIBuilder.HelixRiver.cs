@@ -18,8 +18,8 @@ using UnityEngine.UI;
 /// </summary>
 public static partial class OfficeSceneUIBuilder
 {
-    /// <summary>The tray strip's width (desktop units) and its glass's inset from the taskbar's top and bottom.</summary>
-    private const float TrayRiverWidth = 176f, TrayRiverInset = 8f;
+    /// <summary>The tray strip's width (desktop units) and its glass's inset from the taskbar's top and bottom (Saleh: "the helix was too small": as large as the 72-unit bar allows).</summary>
+    private const float TrayRiverWidth = 340f, TrayRiverInset = 2f;
 
     /// <summary>How much of the river's glass the small strips show (the tray, the HUD): the banks and the helix, closer.</summary>
     private const float StripRiverZoom = 1.6f;

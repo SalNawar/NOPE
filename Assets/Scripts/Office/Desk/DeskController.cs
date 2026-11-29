@@ -845,6 +845,7 @@ public sealed partial class DeskController : MonoBehaviour
         ResetStack();
         _docks.Clear();
         _handedOver = 0;
+        _handTarget.Clear();
         _dragged = -1;
 
         int passport = _state.ArrivalIndices.Count > 0 ? _state.ArrivalIndices[0] : -1;
@@ -936,8 +937,10 @@ public sealed partial class DeskController : MonoBehaviour
         if (hardware != null)
             hardware.PaperAdded(paper, _documents[i] != null ? _documents[i].formNumber : null);
 
-        Vector3 target = counter != null ? counter.Spot(_handedOver) : surface.transform.position;
-        _handedOver++;
+        int spot = counter != null ? FirstClearSpot(paper) : _handedOver;
+        Vector3 target = counter != null ? counter.Spot(spot) : surface.transform.position;
+        _handedOver = spot + 1;
+        _handTarget[i] = target;
         target = Rest(paper, target, false);
         Vector3 from = paper.CarriedFrom;
         paper.Carry(Way(from, target, Grow(paper)), paper.transform.rotation, config.handOverSeconds, () =>
@@ -949,6 +952,33 @@ public sealed partial class DeskController : MonoBehaviour
         ApplyLive(paper);
         RefreshHint();
     }
+
+    /// <summary>Where each handed-over paper lands on the counter (by index): a paper still sliding counts there, not where it is (FirstClearSpot).</summary>
+    private readonly Dictionary<int, Vector3> _handTarget = new Dictionary<int, Vector3>();
+
+    /// <summary>
+    /// The counter spot paper <paramref name="paper"/> lands on: the next one, or the first after it where it lies clear of
+    /// the papers on the counter (documents-15: Saleh 2026-10-07, "documents overlap"; two wide sheets at the spots 0.17 m apart
+    /// lay over each other). A paper the player moved to the desk is not counted (D67); with no clear spot it takes the next one.
+    /// </summary>
+    private int FirstClearSpot(DeskDocument paper)
+    {
+        Vector3 origin = surface.transform.position, right = RestRight, forward = RestForward;
+        (float x, float y) Local(Vector3 world) => (Vector3.Dot(world - origin, right), Vector3.Dot(world - origin, forward));
+        var taken = new List<(float x, float y, float w, float h)>();
+        for (int j = 0; j < _papers.Count; j++)
+        {
+            DeskDocument other = _papers[j];
+            if (other == null || other == paper || other.Zone != DeskZone.Counter || other.IsDocked)
+                continue;
+            (float x, float y) = Local(other.IsSliding && _handTarget.TryGetValue(j, out Vector3 landing) ? landing : other.transform.position);
+            taken.Add((x, y, other.ZoneSize.x, other.ZoneSize.y));
+        }
+        return DeskZones.FirstClear(k => Local(counter.Spot(k)), _handedOver, 2 * config.counterSpots, taken, paper.ZoneSize.x, paper.ZoneSize.y, CounterGap);
+    }
+
+    /// <summary>The room kept between two papers handed over on the counter (metres).</summary>
+    private const float CounterGap = 0.005f;
 
     /// <summary>The decision (<paramref name="decision"/>): a drag is cancelled, then every paper still on the desk goes back (a running scan is cancelled) wearing the verdict's ink mark (DeskDocument.ShowVerdict, APPROVED or DENIED; not when the player stamped the passport: their mark is the verdict's; none for a detention), slides inert and out of the raycast to the traveller's side and is destroyed.</summary>
     public void EndCase(DeskStamp decision)

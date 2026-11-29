@@ -3005,6 +3005,10 @@ MonoBehaviour:
       desk"
     gloss: 0
     tier: 1
+  - key: confront.noValueLabel
+    text: "The photo does not match"
+    gloss: 0
+    tier: 1
   - key: deviation.hiddenMismatch.papers
     text: "{0} INCORRECT \xB7 papers: \"{1}\"  /  the machine reads: \"{2}\""
     gloss: 0

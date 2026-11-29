@@ -2729,6 +2729,10 @@ MonoBehaviour:
     text: "{0} \u4E0D\u6B63 \xB7 \u66F8\u985E\u306E\u5199\u771F\u306F\u30C7\u30B9\u30AF\u306E\u6E21\u822A\u8005\u3067\u306F\u306A\u3044"
     gloss: 0
     tier: 0
+  - key: confront.noValueLabel
+    text: "\u5199\u771F \u4E0D\u4E00\u81F4"
+    gloss: 0
+    tier: 0
   - key: deviation.hiddenMismatch.papers
     text: "{0} \u4E0D\u6B63 \xB7 \u66F8\u985E: \u300C{1}\u300D  /  \u6A5F\u68B0\u306E\u8AAD\u307F\u53D6\u308A:
       \u300C{2}\u300D"

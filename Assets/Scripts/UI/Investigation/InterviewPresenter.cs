@@ -444,7 +444,7 @@ public sealed class InterviewPresenter
 
         ReactionIntent intent = ReactionIntents.Of(inst.IsLiar, inst.IsForger);
         ConfrontOutcome outcome = Confrontations.Outcome(intent, inst.legendarySource != null, inst.confess, inst.dialogSeed, difference.category, _cracked);
-        DialogChoice question = InterviewScript.Confront(_day.Lines, _interviewCase, difference, UiText.Category(difference.category), outcome, inst.FaultReason, inst.lie);
+        DialogChoice question = InterviewScript.Confront(_day.Lines, _interviewCase, difference, UiText.Category(difference.category), outcome, inst.FaultReason, inst.lie, UiText.Get("confront.noValueLabel"));
         if (question == null)
         {
             Debug.LogWarning($"[InvestigationUIController] No question about a {difference.provedBy} · {difference.source} difference is authored (world_source.json interview.confront.prompts), so the wheel cannot ask about it. Run Tools > TimeDesk > Generate World.", _context);

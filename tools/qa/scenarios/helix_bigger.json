@@ -1,0 +1,118 @@
+{
+ "name": "helix_bigger",
+ "owner": "helix-bigger",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "helix-bigger (ui-text-11, pc-26, LIST 12): every Helix River on screen, in px, and its overlap with the edge tabs, in the office view and the PC view at 1920x1080 and 1280x1024. The desk CRT in the office view is read from the still: the op measures the PC desktop canvas, which the office view does not show."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "helixPlaces",
+   "name": "office_1920"
+  },
+  {
+   "op": "still",
+   "name": "office_1920"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "helixPlaces",
+   "name": "pc_1920"
+  },
+  {
+   "op": "still",
+   "name": "pc_1920"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "helixPlaces",
+   "name": "office_1280"
+  },
+  {
+   "op": "still",
+   "name": "office_1280"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "helixPlaces",
+   "name": "pc_1280"
+  },
+  {
+   "op": "still",
+   "name": "pc_1280"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}

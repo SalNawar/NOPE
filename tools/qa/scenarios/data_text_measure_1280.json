@@ -1,0 +1,158 @@
+{
+ "name": "data_text_measure_1280",
+ "owner": "data-text-larger",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "data_text_measure (audit ui-text-20): the cap height in px of every shown text at day 12: office view, desk view rack, the PC desktop and the Lens with one paper scanned. qaTexts n=0 writes texts_<name>_WxH.tsv with a cap column; no assertion."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12,
+   "f": 240
+  },
+  {
+   "op": "briefingMemoClear"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "qaTexts",
+   "name": "m_office",
+   "n": 0,
+   "f": 12
+  },
+  {
+   "op": "still",
+   "name": "m_office"
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "qaTexts",
+   "name": "m_rack",
+   "n": 0,
+   "f": 12
+  },
+  {
+   "op": "still",
+   "name": "m_rack"
+  },
+  {
+   "op": "stampView",
+   "n": 0
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "qaTexts",
+   "name": "m_pc",
+   "n": 0,
+   "f": 12
+  },
+  {
+   "op": "still",
+   "name": "m_pc"
+  },
+  {
+   "op": "click",
+   "target": "StartButton"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "click",
+   "target": "App_investigation"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "lensScan",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "qaTexts",
+   "name": "m_lens",
+   "n": 0,
+   "f": 12
+  },
+  {
+   "op": "still",
+   "name": "m_lens"
+  }
+ ]
+}

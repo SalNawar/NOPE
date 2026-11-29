@@ -386,7 +386,7 @@ public static class InterviewScript
     /// key-word spans kept), objecting to the challenge (TravellerPose.Objecting).
     /// Null when no prompt matches.
     /// </summary>
-    public static DialogChoice Confront(InterviewLines lines, InterviewCase c, Discrepancy difference, string categoryWord, ConfrontOutcome outcome, string reason, LieKind? lie)
+    public static DialogChoice Confront(InterviewLines lines, InterviewCase c, Discrepancy difference, string categoryWord, ConfrontOutcome outcome, string reason, LieKind? lie, string plainLabel = null)
     {
         ConfrontWording wording = lines != null ? lines.confront : null;
         ConfrontPrompt prompt = wording != null ? Confrontations.Prompt(wording.prompts, difference) : null;
@@ -395,10 +395,12 @@ public static class InterviewScript
 
         Dictionary<string, string> fills = Confrontations.Fills(difference, categoryWord, c != null ? c.claimPlace : null,
                                                                 DocumentName(c, difference.statementDocument), DocumentName(c, difference.otherDocument));
+        if (!Confrontations.ValueReads(difference))
+            fills[Interview.ValueToken] = Confrontations.EntryLabel(wording, difference, fills, plainLabel); // the desk and the traveller never say a raw key either
         var choice = new DialogChoice
         {
             Id = Confrontations.ChoiceId(difference.category),
-            Label = Confrontations.Fill(wording.entryLabel, fills),
+            Label = Confrontations.EntryLabel(wording, difference, fills, plainLabel),
             Lines = { new DialogLine(Id(prompt.line), DialogSpeaker.Desk, Confrontations.Fill(Text(prompt.line), fills)) },
             OneShot = true,
             Kind = DialogChoiceKind.Question
