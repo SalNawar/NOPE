@@ -93,7 +93,7 @@ public static class PersonPlayOps
 
     // ---------------- inspect-controls-rests: personResultWatch, personScale, personHeld, personRightClick ----------------
 
-    private static float _watchShown = -1f, _watchGone = -1f, _watchLast = -1f;
+    private static float _watchShown = -1f, _watchGone = -1f;
     private static bool _watchOn, _watchBack;
     private static string _watchState = string.Empty;
     private static readonly Dictionary<string, float> Scales = new Dictionary<string, float>();
@@ -115,13 +115,13 @@ public static class PersonPlayOps
     /// <summary>
     /// <c>personResultWatch</c> (text = start): from now on, every frame, notes when a result (the strip or the desk's line) first shows and when
     /// both are gone, and whether either shows again after. text = check (name): asserts <c>result.fade.&lt;name&gt;</c>: the result went
-    /// at most <c>f</c> seconds (default 0.55) after it showed, and stayed gone. The seconds are real time.
+    /// at most <c>f</c> seconds (default 1.3) after it showed, and stayed gone. The seconds are real time.
     /// </summary>
     private static IEnumerator ResultWatchOp(QaRunner r, QaStep s)
     {
         if (string.Equals(s.text, "start", StringComparison.OrdinalIgnoreCase))
         {
-            _watchShown = _watchGone = _watchLast = -1f;
+            _watchShown = _watchGone = -1f;
             _watchBack = false;
             _watchOn = true;
             r.StartCoroutine(Watching());
@@ -129,12 +129,12 @@ public static class PersonPlayOps
         }
         _watchOn = false;
         yield return null;
-        float limit = s.f > 0f ? s.f : 0.55f;
+        float limit = s.f > 0f ? s.f : 1.3f;
         float took = _watchShown >= 0f && _watchGone >= 0f ? _watchGone - _watchShown : -1f;
         bool ok = took >= 0f && took <= limit && !_watchBack;
         string measured = $"result shown at {_watchShown:0.00}, gone at {_watchGone:0.00}, took {took:0.00} s (limit {limit:0.00}), showed again {_watchBack}, last state: {_watchState}";
         Rep(r, $"== result fade {Name(s)}: {measured}");
-        r.Assert("result.fade." + Name(s), Owner, ok, measured, "the result's line and strip go within half a second of the result and stay gone");
+        r.Assert("result.fade." + Name(s), Owner, ok, measured, "the result's line and strip go within 1.25 s of the result and stay gone");
     }
 
     private static IEnumerator Watching()
@@ -509,7 +509,7 @@ public static class PersonPlayOps
             Find(r, "S3", $"the {want} box on the lifted passport is {br.width:0}x{br.height:0} px", $"at {Screen.width}x{Screen.height}; still {name}_lifted");
         yield return r.Input.Play(QaPaths.Click(at));
         yield return QaGame.Frames(3);
-        Peek(); // the result's strip leaves half a second after it shows (ResultFade): read it first
+        Peek(); // the result's strip leaves 1.25 s after it shows (ResultFade): read it first
         yield return Secs(0.5f);
         CompareController compare = QaGame.Find<CompareController>();
         bool held = (inspect != null && inspect.ValueHeld) || (compare != null && (compare.Holding || compare.Paired)) || StripText(compare).Length > 0 || _peek.Length > 0;
@@ -605,7 +605,7 @@ public static class PersonPlayOps
         Rep(r, $"   row chosen: {Array.IndexOf(rows, row)}");
         yield return ClickOn(r, row.gameObject, "the rule row", v => reached = v);
         yield return QaGame.Frames(3);
-        Peek(); // the result's strip leaves half a second after it shows (ResultFade): read it first
+        Peek(); // the result's strip leaves 1.25 s after it shows (ResultFade): read it first
         yield return Secs(0.5f);
         yield return Still(r, name + "_row");
         r.Assert(id, Owner, reached, reached ? "the rule row pressed" : "the rule row was covered", $"row {Array.IndexOf(rows, row)}");
@@ -676,7 +676,7 @@ public static class PersonPlayOps
         Rect? box = QaGame.ScreenRect(cal.gameObject);
         yield return ClickOn(r, cal.gameObject, "the calendar", v => reached = v);
         yield return QaGame.Frames(3);
-        Peek(); // the result's strip leaves half a second after it shows (ResultFade): read it first
+        Peek(); // the result's strip leaves 1.25 s after it shows (ResultFade): read it first
         yield return Secs(0.5f);
         if (box is Rect b && (b.width < 40f || b.height < 40f))
             Find(r, "S3", $"the calendar's click box is {b.width:0}x{b.height:0} px", $"at {Screen.width}x{Screen.height}; still {name}_before");

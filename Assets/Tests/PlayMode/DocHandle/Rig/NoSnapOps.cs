@@ -34,7 +34,7 @@ public static class NoSnapOps
     /// <summary>
     /// <c>resultShown</c> (text = "shown" or "gone", name; small-rests-2, audit desk-interaction-34): asserts <c>result.&lt;name&gt;</c>:
     /// the office compare strip (the bar and its line's alpha) and the desk's result line are all shown, or all gone (the strip hidden or
-    /// transparent, the board's line cleared). The strip and the line leave 1.5 s after the
+    /// transparent, the board's line cleared). The strip and the line leave 1 s (then fade) after the
     /// result shows (MotionTuningSO.resultHoldSeconds).
     /// </summary>
     private static IEnumerator ResultShownOp(QaRunner runner, QaStep step)
@@ -53,7 +53,7 @@ public static class NoSnapOps
         bool ok = wantShown ? stripAlpha > 0.99f && line : stripAlpha <= 0f && !line;
         runner.Assert("result." + QaRunner.Safe(step.name ?? step.text), "SMALL-RESTS", ok,
             $"{(wantShown ? "expected shown" : "expected gone")}: strip alpha {stripAlpha:0.00} ('{(text != null ? text.text : string.Empty)}'), desk line {(line ? "drawn" : "cleared")}, findings logged {logged}",
-            "the strip and the desk line leave by themselves 1.5 s after the result; a finding stays in the log (the count is reported)");
+            "the strip and the desk line leave by themselves 1.25 s after the result; a finding stays in the log (the count is reported)");
     }
 
     private static string Key(QaStep step) => QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "thing" : step.name);

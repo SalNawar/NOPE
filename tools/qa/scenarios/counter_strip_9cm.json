@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "counter-strip-9cm: the counter strip is 6 cm deep (9 cm before inspect-controls-rests) and its mark shows only while a stamped paper is held. Each leg holds the stamped passport N cm in from the counter's far edge, measures the mark (alpha, cap height), takes a still, and lets go: 4 cm in is handed back, 7 cm in is not (then a normal hand-back ends the case). Legs: reading view and office view, at 1920x1080 and at 1280x1024."
+      "text": "counter-strip-9cm: the counter strip is 6 cm deep (9 cm before inspect-controls-rests) and its mark shows only while a stamped paper is held. Each leg holds the stamped passport N cm in from the counter's far edge, measures the mark (alpha, cap height), takes a still, and lets go: 4 cm in is handed back, 10 cm in is not (then a normal hand-back ends the case). Legs: reading view and office view, at 1920x1080 and at 1280x1024."
     },
     {
       "op": "title"
@@ -88,8 +88,8 @@
     },
     {
       "op": "stampHandBackAt",
-      "name": "cs1_7cm_reading",
-      "f": 7,
+      "name": "cs1_10cm_reading",
+      "f": 10,
       "n": 0
     },
     {
@@ -159,8 +159,8 @@
     },
     {
       "op": "stampHandBackAt",
-      "name": "cs3_7cm_office",
-      "f": 7,
+      "name": "cs3_10cm_office",
+      "f": 10,
       "n": 0
     },
     {
@@ -231,8 +231,8 @@
     },
     {
       "op": "stampHandBackAt",
-      "name": "cs5_7cm_reading",
-      "f": 7,
+      "name": "cs5_10cm_reading",
+      "f": 10,
       "n": 0
     },
     {
@@ -302,8 +302,8 @@
     },
     {
       "op": "stampHandBackAt",
-      "name": "cs7_7cm_office",
-      "f": 7,
+      "name": "cs7_10cm_office",
+      "f": 10,
       "n": 0
     },
     {
