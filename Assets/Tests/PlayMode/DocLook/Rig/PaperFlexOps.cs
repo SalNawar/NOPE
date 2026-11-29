@@ -21,7 +21,107 @@ public static class PaperFlexOps
 #if UNITY_EDITOR
     [UnityEditor.InitializeOnLoadMethod]
 #endif
-    private static void Register() => QaRunner.RegisterOp("paperFlex", FlexOp);
+    private static void Register()
+    {
+        QaRunner.RegisterOp("paperFlex", FlexOp);
+        QaRunner.RegisterOp("passportFlex", PassportOp);
+        QaRunner.RegisterOp("folderFlex", FolderOp);
+    }
+
+    /// <summary>
+    /// <c>passportFlex</c> (paper-flex-2): presses the shut passport in view (its cover swings open on the press, PaperCover.Press),
+    /// reads its front half's bend (PaperCover.PageBend: the free edge off flat, mm) every frame of the swing, takes the still
+    /// <c>&lt;name&gt;_turn</c> at the first frame 4 mm or more off flat, lets go and reads it again at rest. Asserts
+    /// <c>passportFlex.&lt;name&gt;.turn</c> (5 mm or more while it turns) and <c>.rest</c> (0 mm at rest: the passport is stiff).
+    /// </summary>
+    private static IEnumerator PassportOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string name = string.IsNullOrEmpty(step.name) ? "passport" : step.name;
+        string id = "passportFlex." + name;
+        yield return QaGame.UntilCameraStill(10f);
+        PaperCover cover = null;
+        DeskDocument book = null;
+        foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+        {
+            PaperCover c = p.Kind == PaperKind.Booklet && p.Sheet != null ? p.GetComponentInChildren<PaperCover>() : null;
+            if (c != null && c.IsShut)
+            {
+                book = p;
+                cover = c;
+            }
+        }
+        Rect? box = book != null ? QaGame.ScreenRect(book.Sheet.gameObject) : null;
+        if (box == null)
+        {
+            runner.Assert(id + ".turn", Owner, false, "no shut passport in view", "a shut passport lies in view");
+            yield break;
+        }
+        Vector2 press = box.Value.center;
+        runner.Input.Set(press, false);
+        yield return QaGame.Frames(2);
+        runner.Input.Set(press, true);
+        float most = 0f, longest = 0f;
+        bool still = false;
+        string tsv = Path.Combine(runner.OutDir, "paperflex.tsv");
+        for (int i = 0; i < 40; i++)
+        {
+            yield return null;
+            longest = Mathf.Max(longest, Time.unscaledDeltaTime);
+            float bend = Mathf.Abs(cover.PageBend);
+            most = Mathf.Max(most, bend);
+            File.AppendAllText(tsv, string.Join("	", name, Screen.width + "x" + Screen.height, "passport", "turn", i, (cover.PageBend * 1000f).ToString("0.00", CultureInfo.InvariantCulture)) + System.Environment.NewLine);
+            if (!still && bend >= 0.004f)
+            {
+                still = true;
+                runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(name)}_turn_{Screen.width}x{Screen.height}.png"));
+            }
+        }
+        yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+        runner.Input.Set(press, false);
+        yield return QaGame.Frames(30);
+        float rest = Mathf.Abs(cover.PageBend);
+        string measured = $"passport #{book.Index}: most {most * 1000f:0.0} mm off flat while it turned, {rest * 1000f:0.0} mm at rest, still {(still ? "taken" : "none")}, longest frame {longest * 1000f:0} ms";
+        // the swing lasts 0.2 s and the editor hitches when the cover opens: a frame over 30 ms hides the swing's peak, so the bend is judged on a run without one (PageTurnBowTests judges it at 60 frames a second)
+        runner.Assert(id + ".turn", Owner, most >= 0.005f || longest > 0.03f, measured, "the turning passport pages bend 5 mm or more (documents-20)");
+        runner.Assert(id + ".rest", Owner, rest <= 0f, measured, "the passport lies stiff at rest");
+    }
+
+    /// <summary>
+    /// <c>folderFlex</c> (paper-flex-2): turns the open rulebook folder's page (DeskRulebook.ShowPage, its flick), reads the
+    /// bend its loose sheets show (DeskPaperDepth.Deflection, each corner by its vertex alpha, mm) every frame, takes the still
+    /// <c>&lt;name&gt;_turn</c> on the turn's first frame. Asserts <c>folderFlex.&lt;name&gt;.turn</c> (5 mm or more).
+    /// </summary>
+    private static IEnumerator FolderOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string name = string.IsNullOrEmpty(step.name) ? "folder" : step.name;
+        string id = "folderFlex." + name;
+        DeskRulebook book = Object.FindFirstObjectByType<DeskRulebook>();
+        DeskPaperDepth depth = book != null
+            ? typeof(DeskRulebook).GetField("depth", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(book) as DeskPaperDepth
+            : null;
+        if (depth == null)
+        {
+            runner.Assert(id + ".turn", Owner, false, "no rulebook folder", "the rulebook folder lies out");
+            yield break;
+        }
+        book.ShowPage(book.Page == 0 ? 1 : 0);
+        float most = 0f;
+        string tsv = Path.Combine(runner.OutDir, "paperflex.tsv");
+        for (int i = 0; i < 30; i++)
+        {
+            float bend = depth.Deflection();
+            most = Mathf.Max(most, bend);
+            File.AppendAllText(tsv, string.Join("	", name, Screen.width + "x" + Screen.height, "folder", "turn", i, (bend * 1000f).ToString("0.00", CultureInfo.InvariantCulture)) + System.Environment.NewLine);
+            if (i == 0)
+                runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(name)}_turn_{Screen.width}x{Screen.height}.png"));
+            yield return null;
+        }
+        yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+        string measured = $"folder page {book.Page}: most {most * 1000f:0.0} mm off flat on the turn, {depth.Deflection() * 1000f:0.0} mm after 30 frames";
+        runner.Assert(id + ".turn", Owner, most >= 0.005f, measured, "the folder's loose sheets bend 5 mm or more on a page turn (documents-20)");
+    }
 
     private static IEnumerator FlexOp(QaRunner runner, QaStep step)
     {

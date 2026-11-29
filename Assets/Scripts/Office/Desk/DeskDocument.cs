@@ -935,6 +935,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
             _feelDirty = true;
     }
 
+    /// <summary>How far a passport's turning pages bend at their free edge at a full swing's bow (metres; DeskConfigSO.pageTurnBow, PaperCover): 0 without the config.</summary>
+    public float PageTurnBow => _config != null ? _config.pageTurnBow : 0f;
+
     /// <summary>How far the worn solid bends from flat now (metres, its own frame; DeskPaperDepth.Deflection): 0 at rest.</summary>
     public float Deflection => depth != null ? depth.Deflection() : 0f;
 

@@ -175,10 +175,13 @@ public static class PaperSolid
     /// edges take <paramref name="pages"/> and <paramref name="line"/> in
     /// bands, the boards and the spine <paramref name="board"/>; the printed
     /// pages darken toward the gutter (<paramref name="gutter"/>: their tint
-    /// at the spine, white away from it).
+    /// at the spine, white away from it). The Front gets
+    /// <paramref name="frontRings"/> rings and edges of at most
+    /// <paramref name="frontStep"/> metres (Slab), so its pages can bend as
+    /// they turn (paper-flex-2).
     /// </summary>
     public static (SolidMesh back, SolidMesh front) Booklet(float width, float height, float spine, float half, float radius,
-                                                             Rgba board, Rgba pages, Rgba line, Rgba gutter)
+                                                             Rgba board, Rgba pages, Rgba line, Rgba gutter, int frontRings = 1, float frontStep = 0f)
     {
         float hw = width / 2f, hh = height / 2f, visa = hh - spine;
         float boardDepth = Math.Min(half * 0.2f, 0.001f);
@@ -205,7 +208,7 @@ public static class PaperSolid
         SolidMesh open = Slab(Outline(-hw, 0f, hw, visa, 0f, radius), half,
                               (x, y) => Spread(x, y + spine), (x, y) => Page(y, 0f),
                               (x, y) => (x / width + 0.5f, 1f - y / Math.Max(1e-6f, visa)), new Rgba(1f, 1f, 1f, 0f), cuts,
-                              (x, y, z) => Math.Abs(y) < 1e-6f ? board : Edge(z, true));
+                              (x, y, z) => Math.Abs(y) < 1e-6f ? board : Edge(z, true), frontRings, frontStep);
         var front = new SolidMesh();
         for (int i = 0; i < open.Vertices.Count; i++)
         {

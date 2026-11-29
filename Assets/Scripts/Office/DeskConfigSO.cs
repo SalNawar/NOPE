@@ -186,7 +186,10 @@ public sealed class DeskConfigSO : ScriptableObject
     [Min(0.0001f)] public float paperThickness = 0.002f, cardThickness = 0.003f, bookletThickness = 0.012f, folderThickness = 0.0055f;
 
     /// <summary>A held sheet's sag (documents-20, Saleh: "make documents behave like paper, not like cardboard"; D63: "a bend under the hand"): its far end droops this far from the grip at a full hold (metres; a card and the passport stay stiff), easing in over heldSagSeconds once picked up and flat again over sagSettleSeconds once let go (under the brief's 0.4 s).</summary>
-    [Min(0f)] public float heldSag = 0.016f, heldSagSeconds = 0.15f, sagSettleSeconds = 0.25f;
+    [Min(0f)] public float heldSag = 0.02f, heldSagSeconds = 0.15f, sagSettleSeconds = 0.25f;
+
+    /// <summary>A passport's turning pages (paper-flex-2, documents-20): the free edge of its front half trails the swing this far from flat at a full swing's bow (metres, BookletFlip.Flex), flat again at rest; the shut passport stays stiff.</summary>
+    [Min(0f)] public float pageTurnBow = 0.012f;
 
     /// <summary>The passport's outer corners' radius (metres; its pages' corners at the gutter stay square).</summary>
     [Min(0f)] public float bookletCorner = 0.003f;

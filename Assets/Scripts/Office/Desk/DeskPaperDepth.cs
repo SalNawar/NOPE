@@ -117,27 +117,42 @@ public sealed class DeskPaperDepth : MonoBehaviour
     /// <summary>The paper's solid as worn (its face's mesh; destroyed with it).</summary>
     private Mesh _solid;
 
-    /// <summary>True when the worn solid takes the bend (Wear), and its corners in the face's unit space.</summary>
-    private bool _flexible;
-    private readonly List<Vector2> _worn = new List<Vector2>();
+    /// <summary>The face mesh's corners in its unit space and how much each takes the bend (z: DocumentCel's vertex alpha); from Wear, or read once from the folder's model.</summary>
+    private readonly List<Vector3> _worn = new List<Vector3>();
 
     /// <summary>
-    /// How far the worn solid's corners lie from flat now, from the nearest
-    /// to the farthest (metres, in the paper's own frame): the bend shown,
-    /// as DocumentCel draws it on the mesh; 0 for a rigid solid.
+    /// How far the face mesh's corners lie from flat now, from the nearest
+    /// to the farthest (metres, in the thing's own frame): the bend shown,
+    /// as DocumentCel draws it on the mesh (each corner by its vertex alpha);
+    /// 0 for a rigid solid.
     /// </summary>
     public float Deflection()
     {
-        if (!_flexible || _bendShown.IsFlat)
+        if (_bendShown.IsFlat)
             return 0f;
-        float least = float.MaxValue, most = float.MinValue;
-        foreach (Vector2 p in _worn)
+        if (_worn.Count == 0 && _solid == null)
         {
-            float d = _bendShown.Depth(p.x * 2f, p.y * 2f, _bendSize.x, _bendSize.y);
+            // the folder's model (its loose sheets take the flick): its corners by their vertex alpha, for the rig's measure;
+            // an unreadable model is unmeasured (0), never a guess that counts its boards
+            Mesh model = face != null ? face.sharedMesh : null;
+            if (model != null && model.isReadable)
+            {
+                Vector3[] corners = model.vertices;
+                Color[] colours = model.colors;
+                for (int i = 0; i < corners.Length; i++)
+                    _worn.Add(new Vector3(corners[i].x, corners[i].y, colours.Length == corners.Length ? colours[i].a : 0f));
+            }
+        }
+        float least = float.MaxValue, most = float.MinValue;
+        foreach (Vector3 p in _worn)
+        {
+            if (p.z <= 0f)
+                continue; // a board or a rigid corner takes no bend: not in the measure
+            float d = _bendShown.Depth(p.x * 2f, p.y * 2f, _bendSize.x, _bendSize.y) * p.z;
             least = Mathf.Min(least, d);
             most = Mathf.Max(most, d);
         }
-        return _worn.Count > 0 ? most - least : 0f;
+        return most >= least ? most - least : 0f;
     }
 
     /// <summary>
@@ -156,11 +171,10 @@ public sealed class DeskPaperDepth : MonoBehaviour
             return;
         _solid ??= new Mesh { name = "PaperSolid" };
         Fill(_solid, solid, size, flexible ? 1f : 0f);
-        _flexible = flexible;
         _worn.Clear();
         float px = Mathf.Max(size.x, 1e-6f), py = Mathf.Max(size.y, 1e-6f);
         foreach ((float x, float y, float z) v in solid.Vertices)
-            _worn.Add(new Vector2(v.x / px, v.y / py));
+            _worn.Add(new Vector3(v.x / px, v.y / py, flexible ? 1f : 0f));
         face.sharedMesh = _solid;
         if (body != null)
             body.sharedMesh = null;
@@ -220,13 +234,29 @@ public sealed class DeskPaperDepth : MonoBehaviour
         _flexBlock ??= new MaterialPropertyBlock();
         foreach (Renderer r in Flexed())
         {
-            r.GetPropertyBlock(_flexBlock);
-            _flexBlock.SetVector(FlexId, new Vector4(bend.DirX, bend.DirY, bend.Bow, bend.Lag));
-            _flexBlock.SetVector(Flex2Id, new Vector4(bend.Twist, bend.Flutter, bend.Phase, bend.Waves));
-            _flexBlock.SetVector(FlexSizeId, new Vector4(size.x, size.y, ShadowReach, 0f));
-            r.SetPropertyBlock(_flexBlock);
+            WriteBend(r, -1, bend, size);
+            // a worn solid's three submeshes carry their own blocks (DeskDocument.Face's print), which hide the renderer's: the bend goes in each (paper-flex-2)
+            if (_solid != null && face != null && r.gameObject == face.gameObject)
+                for (int i = 0; i < 3; i++)
+                    WriteBend(r, i, bend, size);
         }
         Bent?.Invoke(bend);
+    }
+
+    /// <summary>Puts <paramref name="bend"/> over <paramref name="size"/> into <paramref name="r"/>'s own block (<paramref name="index"/> -1) or its material <paramref name="index"/>'s, its other properties kept.</summary>
+    private void WriteBend(Renderer r, int index, PaperBend bend, Vector2 size)
+    {
+        if (index < 0)
+            r.GetPropertyBlock(_flexBlock);
+        else
+            r.GetPropertyBlock(_flexBlock, index);
+        _flexBlock.SetVector(FlexId, new Vector4(bend.DirX, bend.DirY, bend.Bow, bend.Lag));
+        _flexBlock.SetVector(Flex2Id, new Vector4(bend.Twist, bend.Flutter, bend.Phase, bend.Waves));
+        _flexBlock.SetVector(FlexSizeId, new Vector4(size.x, size.y, ShadowReach, 0f));
+        if (index < 0)
+            r.SetPropertyBlock(_flexBlock);
+        else
+            r.SetPropertyBlock(_flexBlock, index);
     }
 
     /// <summary>

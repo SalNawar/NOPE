@@ -122,7 +122,7 @@ public sealed class PaperCover : MonoBehaviour
         if (front != null && front.TryGetComponent(out MeshFilter filter))
         {
             _frontMesh ??= new Mesh { name = "PassportFront" };
-            DeskPaperDepth.Fill(_frontMesh, half, Vector2.one);
+            DeskPaperDepth.Fill(_frontMesh, half, Vector2.one, 1f); // every corner takes the turn's bend (Show; paper-flex-2)
             filter.sharedMesh = _frontMesh;
             front.transform.localPosition = Vector3.zero;
             front.transform.localRotation = Quaternion.identity;
@@ -341,15 +341,16 @@ public sealed class PaperCover : MonoBehaviour
                         Texture2D.whiteTexture, _colour, FaceBake.Flat(emblem.sharedMaterial), _coverParts, _block);
         FaceBake.Restore(_bake, light);
         Graphics.ExecuteCommandBuffer(_bake);
-        _block.Clear();
-        _block.SetColor(BaseColorId, Color.white);
-        if (_paper.FaceTexture != null)
-            _block.SetTexture(BaseMapId, _paper.FaceTexture);
-        front.SetPropertyBlock(_block, 0);
-        _block.SetTexture(BaseMapId, Texture2D.whiteTexture);
-        front.SetPropertyBlock(_block, 1);
-        _block.SetTexture(BaseMapId, _coverTexture);
-        front.SetPropertyBlock(_block, 2);
+        // each face's own block read first: it keeps the turn's bend (Show)
+        for (int i = 0; i < 3; i++)
+        {
+            front.GetPropertyBlock(_block, i);
+            _block.SetColor(BaseColorId, Color.white);
+            Texture art = i == 0 ? _paper.FaceTexture : i == 1 ? Texture2D.whiteTexture : _coverTexture;
+            if (art != null)
+                _block.SetTexture(BaseMapId, art);
+            front.SetPropertyBlock(_block, i);
+        }
     }
 
     /// <summary>The swing's cue when one started.</summary>
@@ -364,12 +365,42 @@ public sealed class PaperCover : MonoBehaviour
     {
         if (hinge != null)
             hinge.localRotation = Quaternion.Euler(_flip.Angle, 0f, 0f);
+        ShowBend(_paper.PageTurnBow * _flip.Flex);
         bool shut = _flip.State != CoverState.Open;
         if (shut == _shut && !force)
             return;
         _shut = shut;
         _paper.ShowShut(shut, _spine);
     }
+
+    /// <summary>How far the front half's free edge bends from flat now (metres, along its own z: positive behind an opening swing): its pages trail the turn (paper-flex-2); 0 shut or open at rest.</summary>
+    public float PageBend { get; private set; }
+
+    /// <summary>
+    /// Bends the front half (its pages and board as one, so it keeps its
+    /// thickness) so its free edge lies <paramref name="bend"/> metres off
+    /// flat and its hinge end stays flat (DocumentCel's _Flex in each of its
+    /// three faces' blocks: a depth of bow times (2 y) squared, y metres from
+    /// the hinge, so the bow is the bend over four times the visa page's height squared).
+    /// </summary>
+    private void ShowBend(float bend)
+    {
+        if (front == null || bend == PageBend)
+            return;
+        PageBend = bend;
+        float visa = Mathf.Max(_coverSize.y, 1e-4f);
+        _flexBlock ??= new MaterialPropertyBlock();
+        for (int i = 0; i < 3; i++)
+        {
+            front.GetPropertyBlock(_flexBlock, i);
+            _flexBlock.SetVector(FlexId, new Vector4(0f, 1f, bend / (4f * visa * visa), 0f));
+            _flexBlock.SetVector(Flex2Id, Vector4.zero);
+            _flexBlock.SetVector(FlexSizeId, new Vector4(_coverSize.x, visa, 0f, 0f));
+            front.SetPropertyBlock(_flexBlock, i);
+        }
+    }
+
+    private MaterialPropertyBlock _flexBlock;
 
     private void OnDestroy()
     {
