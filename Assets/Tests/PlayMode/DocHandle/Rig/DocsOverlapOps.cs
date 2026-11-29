@@ -29,6 +29,7 @@ public static class DocsOverlapOps
         QaRunner.RegisterOp("paperStayed", StayedOp);
         QaRunner.RegisterOp("paperClip", ClipOp);
         QaRunner.RegisterOp("liftedClutter", ClutterOp);
+        QaRunner.RegisterOp("rulebookTab", TabOp);
     }
 
     /// <summary>
@@ -98,6 +99,18 @@ public static class DocsOverlapOps
         yield return QaGame.Frames(40);
         (bool lifted, float worst, string seen) down = Clutter(true);
         runner.Assert("liftedClutter." + name + ".back", "documents-27", !down.lifted && down.worst >= 1f && down.seen.Length > 0, $"lifted {down.lifted};{down.seen}", "shown again when no paper is lifted");
+    }
+
+    /// <summary><c>rulebookTab</c> (documents-25): a real click on the folder's tab number <c>n</c> (0 RULES, 1 PAPERS, 2 GUIDE), for a frame recording of the page flip.</summary>
+    private static IEnumerator TabOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        DeskRulebook rb = Object.FindFirstObjectByType<DeskRulebook>();
+        var tabs = rb != null ? typeof(DeskRulebook).GetField("tabs", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(rb) as Clickable[] : null;
+        Vector2? at = tabs != null && step.n >= 0 && step.n < tabs.Length && tabs[step.n] != null ? QaGame.ScreenPoint(tabs[step.n].gameObject) : null;
+        runner.Assert("rulebookTab." + step.n, "documents-25", at != null, at != null ? $"tab {step.n} at {at.Value}" : "no such tab on the screen", "the tab can be clicked");
+        if (at != null)
+            yield return runner.Input.Play(QaPaths.Click(at.Value));
     }
 
     /// <summary>The Skip button's, the compare strip's and the plate words' alpha now: whether a paper is lifted, the highest (or <paramref name="lowest"/>: the lowest) and each.</summary>

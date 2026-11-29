@@ -84,6 +84,46 @@
       "name": "b1080_folder"
     },
     {
+      "op": "recStart",
+      "name": "b_tab_papers",
+      "w": 1920
+    },
+    {
+      "op": "rulebookTab",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "b_papers_page"
+    },
+    {
+      "op": "recStart",
+      "name": "b_tab_rules",
+      "w": 1920
+    },
+    {
+      "op": "rulebookTab",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "b_rules_page"
+    },
+    {
       "op": "camres",
       "w": 1280,
       "h": 1024
