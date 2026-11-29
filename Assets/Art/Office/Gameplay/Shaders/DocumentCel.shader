@@ -113,7 +113,7 @@ Shader "TimeDesk/DocumentCel"
                 // The bend, as much as the part's vertex alpha lets it (PaperBend.hlsl; flat at rest).
                 float3 p = input.positionOS.xyz;
                 float2 slope;
-                float depth = PaperBendDepth(p.xy, _Flex, _Flex2, _FlexSize.xy, slope) * input.color.a;
+                float depth = PaperBendDepth(p.xy, _Flex, _Flex2, _FlexSize, slope) * input.color.a;
                 slope *= input.color.a;
                 p.z += depth;
                 // the bent normal: a face's normal (0, 0, -1) tilts to (slope, -1); sides barely change

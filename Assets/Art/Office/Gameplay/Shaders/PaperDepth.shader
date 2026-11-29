@@ -60,7 +60,7 @@ Shader "TimeDesk/PaperDepth"
                 Varyings output;
                 float3 p = input.positionOS.xyz;
                 float2 slope;
-                p.z += PaperBendDepth(p.xy, _Flex, _Flex2, _FlexSize.xy, slope);
+                p.z += PaperBendDepth(p.xy, _Flex, _Flex2, _FlexSize, slope);
                 // its corners lie up to _FlexSize.z metres beside the face over them (its spread and lean): it sinks by as
                 // much as the bend's slope rises over that, so a steep bend never lifts it through the face
                 p.z += length(slope / max(_FlexSize.xy, 1e-4)) * _FlexSize.z;

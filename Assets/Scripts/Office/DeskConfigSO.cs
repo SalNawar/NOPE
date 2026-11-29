@@ -188,6 +188,9 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>A held sheet's sag (documents-20, Saleh: "make documents behave like paper, not like cardboard"; D63: "a bend under the hand"): its far end droops this far from the grip at a full hold (metres; a card and the passport stay stiff), easing in over heldSagSeconds once picked up and flat again over sagSettleSeconds once let go (under the brief's 0.4 s).</summary>
     [Min(0f)] public float heldSag = 0.02f, heldSagSeconds = 0.15f, sagSettleSeconds = 0.25f;
 
+    /// <summary>A held sheet's curl across where the hand pinches it (paper-flex-3, documents-20): its side edges rise this far toward the viewer at the grip, fading to none at its ends (metres, PaperBend.Sag), eased with the sag. The office camera looks along the droop, so the curl is what makes the arch read there.</summary>
+    [Min(0f)] public float heldCurl = 0.015f;
+
     /// <summary>A passport's turning pages (paper-flex-2, documents-20): the free edge of its front half trails the swing this far from flat at a full swing's bow (metres, BookletFlip.Flex), flat again at rest; the shut passport stays stiff.</summary>
     [Min(0f)] public float pageTurnBow = 0.012f;
 

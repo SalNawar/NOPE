@@ -46,8 +46,11 @@ public readonly struct PaperBend : IEquatable<PaperBend>
     /// <summary>How many half waves the ripple lays along the paper.</summary>
     public readonly float Waves;
 
-    /// <summary>A bend: the travel (normalised here; none: across X), its bow, lag, twist and ripple.</summary>
-    public PaperBend(float dirX, float dirY, float bow, float lag, float twist, float flutter, float phase, float waves)
+    /// <summary>The curl across the travel where the hand holds it (metres: the side edges rise this far toward the viewer at the middle of the travel, fading to none at its ends), as a pinched sheet curls (paper-flex-3).</summary>
+    public readonly float Curl;
+
+    /// <summary>A bend: the travel (normalised here; none: across X), its bow, lag, twist, ripple and curl.</summary>
+    public PaperBend(float dirX, float dirY, float bow, float lag, float twist, float flutter, float phase, float waves, float curl = 0f)
     {
         float length = (float)Math.Sqrt(dirX * dirX + dirY * dirY);
         DirX = length > 1e-6f ? dirX / length : 1f;
@@ -58,6 +61,7 @@ public readonly struct PaperBend : IEquatable<PaperBend>
         Flutter = flutter;
         Phase = phase;
         Waves = waves;
+        Curl = curl;
     }
 
     /// <summary>No bend: the paper lies flat.</summary>
@@ -70,9 +74,13 @@ public readonly struct PaperBend : IEquatable<PaperBend>
     /// face), its far end droops <paramref name="sag"/> metres; held at its
     /// middle both ends droop alike, held near one end the other end droops
     /// and the held end stays nearly flat (the lag grows with the grip's
-    /// distance from the middle). Flat for no sag.
+    /// distance from the middle). It curls across where held
+    /// (<paramref name="curl"/> metres at the side edges, none for a grip at
+    /// an end), as a pinched sheet does: the office camera looks along the
+    /// droop, so the curl is what makes the arch read (paper-flex-3). Flat
+    /// for no sag.
     /// </summary>
-    public static PaperBend Sag(float gripX, float gripY, float width, float height, float sag)
+    public static PaperBend Sag(float gripX, float gripY, float width, float height, float sag, float curl = 0f)
     {
         if (!(sag > 0f))
             return Flat;
@@ -82,11 +90,11 @@ public readonly struct PaperBend : IEquatable<PaperBend>
         float lag = Math.Abs(g);
         // the travel points at the grip: its trailing end (s -1) is the far end, which droops Bow (1 + Lag)
         float sign = g < 0f ? -1f : 1f;
-        return new PaperBend(wide ? sign : 0f, wide ? 0f : sign, sag / (1f + lag), lag, 0f, 0f, 0f, 0f);
+        return new PaperBend(wide ? sign : 0f, wide ? 0f : sign, sag / (1f + lag), lag, 0f, 0f, 0f, 0f, curl * (1f - lag));
     }
 
     /// <summary>True when nothing bends (the printed parts lie where they were printed).</summary>
-    public bool IsFlat => Bow == 0f && Twist == 0f && Flutter == 0f;
+    public bool IsFlat => Bow == 0f && Twist == 0f && Flutter == 0f && Curl == 0f;
 
     /// <summary>
     /// Where (<paramref name="x"/>, <paramref name="y"/>) lies along the
@@ -115,7 +123,7 @@ public readonly struct PaperBend : IEquatable<PaperBend>
             return 0f;
         Frame(x, y, width, height, out float s, out float t, out _, out _, out _, out _);
         float w = (1f - s) * 0.5f;
-        return Bow * s * s * (1f - Lag * s) + Twist * s * t + Flutter * w * w * (float)Math.Sin(Math.PI * Waves * s - Phase);
+        return Bow * s * s * (1f - Lag * s) + Twist * s * t + Flutter * w * w * (float)Math.Sin(Math.PI * Waves * s - Phase) - Curl * t * t * (1f - s * s);
     }
 
     /// <summary>The face's slopes at (<paramref name="x"/>, <paramref name="y"/>): metres of depth per metre across (along the face's x) and up (along its y).</summary>
@@ -127,8 +135,8 @@ public readonly struct PaperBend : IEquatable<PaperBend>
         float w = (1f - s) * 0.5f;
         float angle = (float)(Math.PI * Waves * s - Phase);
         float ds = Bow * (2f * s - 3f * Lag * s * s) + Twist * t
-                   + Flutter * (-w * (float)Math.Sin(angle) + w * w * (float)(Math.Cos(angle) * Math.PI * Waves));
-        float dt = Twist * s;
+                   + Flutter * (-w * (float)Math.Sin(angle) + w * w * (float)(Math.Cos(angle) * Math.PI * Waves)) + 2f * Curl * s * t * t;
+        float dt = Twist * s - 2f * Curl * t * (1f - s * s);
         // X runs -1 to 1 over the width: a metre across is 2 / width of X
         float dX = ds * sx + dt * tx, dY = ds * sy + dt * ty;
         return (dX * 2f / Math.Max(width, 1e-6f), dY * 2f / Math.Max(height, 1e-6f));
@@ -179,11 +187,11 @@ public readonly struct PaperBend : IEquatable<PaperBend>
 
     /// <inheritdoc />
     public bool Equals(PaperBend other) => DirX == other.DirX && DirY == other.DirY && Bow == other.Bow && Lag == other.Lag &&
-                                           Twist == other.Twist && Flutter == other.Flutter && Phase == other.Phase && Waves == other.Waves;
+                                           Twist == other.Twist && Flutter == other.Flutter && Phase == other.Phase && Waves == other.Waves && Curl == other.Curl;
 
     /// <inheritdoc />
     public override bool Equals(object obj) => obj is PaperBend other && Equals(other);
 
     /// <inheritdoc />
-    public override int GetHashCode() => HashCode.Combine(DirX, DirY, Bow, Lag, Twist, Flutter, Phase, Waves);
+    public override int GetHashCode() => HashCode.Combine(HashCode.Combine(DirX, DirY, Bow, Lag, Twist, Flutter, Phase, Waves), Curl);
 }
