@@ -137,13 +137,16 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
 
     /// <summary>
     /// Binds the painted desk's lid (<paramref name="lid"/>, baked standing open about its hinge) to the lid's spring: it rests shut (its
-    /// parent's own turn, the identity) and opens to its baked pose as the lid opens, so no open lid is cut at the screen's edge in the
+    /// parent's own turn, the identity) and opens to its baked pose (no wider than MotionKnobs.scannerPaintedLidAngle) as the lid opens, so no open lid is cut at the screen's edge in the
     /// desk view (wave-f-rests, desk-interaction-10).
     /// </summary>
     public void BindPaintedLid(Transform lid)
     {
         _paintedLid = lid;
-        _paintedOpen = lid.localRotation;
+        // Opens no wider than MotionKnobs.scannerPaintedLidAngle: the baked pose swings the lid out past the frame's right edge in the desk view.
+        Quaternion baked = lid.localRotation;
+        float bakedAngle = Quaternion.Angle(Quaternion.identity, baked);
+        _paintedOpen = bakedAngle > UiMotion.Knobs.scannerPaintedLidAngle ? Quaternion.Slerp(Quaternion.identity, baked, UiMotion.Knobs.scannerPaintedLidAngle / bakedAngle) : baked;
         lid.localRotation = Quaternion.SlerpUnclamped(Quaternion.identity, _paintedOpen, _lid.Value);
     }
 

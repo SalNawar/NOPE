@@ -191,6 +191,9 @@ public sealed class MotionKnobs
     /// <summary>The cream scanner's lid (ScannerLid): how far it swings open (degrees about its hinge), how long it stays open after a scan before it shuts by itself (seconds), and how far past the drop area a dragged paper's pointer opens it (metres).</summary>
     public float scannerLidAngle = 70f, scannerLidIdleSeconds = 2.5f, scannerLidNear = 0.08f;
 
+    /// <summary>The painted scanner's lid (its hinge is at the right edge of the body): the widest it opens (degrees about its hinge; the baked pose is 116, which swings the lid out past the desk view's right edge). The spring overshoots by 7 percent, so 60 peaks near 64 (the lid's box is whole on the screen at 1280 x 1024 up to about 70 at the peak).</summary>
+    public float scannerPaintedLidAngle = 60f;
+
     /// <summary>The feel of the scanner lid's swing (quick and sprung).</summary>
     public MotionFeel scannerLidFeel = MotionFeel.Balanced;
 
