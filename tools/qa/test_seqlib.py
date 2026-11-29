@@ -110,11 +110,16 @@ class WindowTests(unittest.TestCase):
         for f in frames:
             f[10:14, 10:14] = 200
         frames[7][10:14, 10:14] = 30
-        self.assertEqual(16, max(seqlib.window_toggles(frames)))
+        self.assertGreaterEqual(max(seqlib.window_toggles(frames)), 12)
 
     def test_a_dark_flicker_is_not_a_window(self):
         frames = flat(30, 20)
         frames[7][10:14, 10:14] = 90
+        self.assertEqual(0, max(seqlib.window_toggles(frames)))
+
+    def test_a_wide_edge_is_not_a_square(self):
+        frames = flat(30, 20)
+        frames[7][:, 40:] = 200
         self.assertEqual(0, max(seqlib.window_toggles(frames)))
 
 

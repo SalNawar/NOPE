@@ -209,14 +209,16 @@ def flicker(lumas, states=None, static_mask=None, th=24.0, back=8.0, within=3, w
 
 # City-05: the lit window squares of the night city must not turn on and off.
 
-def window_toggles(lumas, lit=120.0, th=24.0, back=8.0, within=3):
-    """Per frame (index 1..n-1), the pixels of a lit window square that toggle: bright (above `lit`) in the frame before or
-    in this one, and an A-B-A toggle by `toggles`. A steady square, a drifting city and a car crossing give none."""
+def window_toggles(lumas, lit=80.0, th=40.0, back=8.0, within=3, size=7):
+    """Per frame (index 1..n-1), the pixels of a lit window square that toggle. A lit square is a bright feature smaller than
+    `size` px: a frame's luma less its grey opening (top-hat) above `lit`. It toggles when its top-hat value jumps more than
+    `th` and comes back within `within` frames (`toggles`). A steady square, a drifting city and a car crossing give none."""
+    from scipy import ndimage
+    hats = [f - ndimage.grey_opening(f, size=(size, size)) for f in lumas]
     out = []
-    for i in range(1, len(lumas)):
-        tog = toggles(lumas, i, th, back, within)
-        bright = (lumas[i - 1] > lit) | (lumas[i] > lit)
-        out.append(int((tog & bright).sum()))
+    for i in range(1, len(hats)):
+        tog = toggles(hats, i, th, back, within)
+        out.append(int((tog & ((hats[i - 1] > lit) | (hats[i] > lit))).sum()))
     return out
 
 

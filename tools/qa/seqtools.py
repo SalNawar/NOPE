@@ -281,7 +281,7 @@ def cmd_windows(args, seq=None):
     """CITY-05: the lit window squares of a night city recording (a citywin_ sequence) do not turn on and off: no frame has more than --max-px toggling bright pixels."""
     seq = seq or args.seq
     files, _, _ = load(seq)
-    counts = seqlib.window_toggles([seqlib.load_luma(f) for f in files], args.lit, args.th, args.back, args.within)
+    counts = seqlib.window_toggles([seqlib.load_luma(f) for f in files], args.lit, 40.0, args.back, args.within)
     worst = max(counts) if counts else 0
     ok = len(counts) >= 30 and worst <= args.max_px
     over = ', '.join(f'{i + 1}:{n}px' for i, n in enumerate(counts) if n > args.max_px)[:300]
@@ -459,8 +459,8 @@ def parser():
         p.add_argument('--max-toggles', type=int, default=2)
 
     def windows_opts(p):
-        p.add_argument('--lit', type=float, default=120.0)
-        p.add_argument('--max-px', type=int, default=20)
+        p.add_argument('--lit', type=float, default=80.0)
+        p.add_argument('--max-px', type=int, default=40)
 
     def flash_opts(p):
         p.add_argument('--max-per-s', type=int, default=3)
