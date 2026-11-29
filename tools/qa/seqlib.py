@@ -207,6 +207,19 @@ def flicker(lumas, states=None, static_mask=None, th=24.0, back=8.0, within=3, w
             'toggles': int(heat.sum())}
 
 
+# City-05: the lit window squares of the night city must not turn on and off.
+
+def window_toggles(lumas, lit=120.0, th=24.0, back=8.0, within=3):
+    """Per frame (index 1..n-1), the pixels of a lit window square that toggle: bright (above `lit`) in the frame before or
+    in this one, and an A-B-A toggle by `toggles`. A steady square, a drifting city and a car crossing give none."""
+    out = []
+    for i in range(1, len(lumas)):
+        tog = toggles(lumas, i, th, back, within)
+        bright = (lumas[i - 1] > lit) | (lumas[i] > lit)
+        out.append(int((tog & bright).sum()))
+    return out
+
+
 # KNOWN RED classes of the flicker check, each a box of a 1920x1080 frame (scaled to the frame) inside one scenario's sequences.
 # tv_*: the traveller figure box, where the time glitch toggles pixels by design (TravellerGlitch.shader). A toggle outside
 # the box stays red.

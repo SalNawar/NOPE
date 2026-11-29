@@ -277,6 +277,18 @@ def cmd_colour(args, seq=None):
     return ok
 
 
+def cmd_windows(args, seq=None):
+    """CITY-05: the lit window squares of a night city recording (a citywin_ sequence) do not turn on and off: no frame has more than --max-px toggling bright pixels."""
+    seq = seq or args.seq
+    files, _, _ = load(seq)
+    counts = seqlib.window_toggles([seqlib.load_luma(f) for f in files], args.lit, args.th, args.back, args.within)
+    worst = max(counts) if counts else 0
+    ok = len(counts) >= 30 and worst <= args.max_px
+    over = ', '.join(f'{i + 1}:{n}px' for i, n in enumerate(counts) if n > args.max_px)[:300]
+    emit(args, seq, 'windows', ok, f'{len(files)} frames; lit window pixels toggling per frame: worst {worst} (max {args.max_px}), total {sum(counts)}', over)
+    return ok
+
+
 def cmd_hitches(args, seq=None):
     seq = seq or args.seq
     _, rows, _ = load(seq)
@@ -294,8 +306,10 @@ def cmd_all(args):
         # A timing sequence has frame times and no frames: the hitch measurement is all it is for.
         return cmd_hitches(args)
     # A rain_ sequence is falling rain, moving pixels by design: it is recorded for its direction, never judged for flicker.
-    rain = os.path.basename(os.path.abspath(args.seq)).startswith('rain_')
-    ok = rain or cmd_flicker(args)
+    name = os.path.basename(os.path.abspath(args.seq))
+    rain = name.startswith('rain_')
+    # A citywin_ sequence is the night city, whose cars and clouds move by design: it is judged by the lit window squares alone.
+    ok = rain or (cmd_windows(args) if name.startswith('citywin_') else cmd_flicker(args))
     ok = cmd_flash(args) and ok
     if not seqlib.is_timing(args.seq):
         ok = cmd_blackrun(args) and ok
@@ -444,6 +458,10 @@ def parser():
         p.add_argument('--within', type=int, default=3)
         p.add_argument('--max-toggles', type=int, default=2)
 
+    def windows_opts(p):
+        p.add_argument('--lit', type=float, default=120.0)
+        p.add_argument('--max-px', type=int, default=20)
+
     def flash_opts(p):
         p.add_argument('--max-per-s', type=int, default=3)
         p.add_argument('--flash-th', type=float, default=20.0)
@@ -474,9 +492,10 @@ def parser():
     p = sub.add_parser('cuts'); p.add_argument('seq'); cuts_opts(p); result_opts(p); p.set_defaults(fn=cmd_cuts)
     p = sub.add_parser('colour'); p.add_argument('seq'); colour_opts(p); result_opts(p); p.set_defaults(fn=cmd_colour)
     p = sub.add_parser('hitches'); p.add_argument('seq'); p.add_argument('--budget-ms', type=float, default=1000.0 / 30 + 0.1); result_opts(p); p.set_defaults(fn=cmd_hitches)
-    p = sub.add_parser('all'); p.add_argument('seq'); flicker_opts(p); flash_opts(p); latency_opts(p); sound_opts(p); cuts_opts(p)
+    p = sub.add_parser('all'); p.add_argument('seq'); flicker_opts(p); windows_opts(p); flash_opts(p); latency_opts(p); sound_opts(p); cuts_opts(p)
     colour_opts(p); result_opts(p)
     p.add_argument('--budget-ms', type=float, default=1000.0 / 30 + 0.1); p.set_defaults(fn=cmd_all)
+    p = sub.add_parser('windows'); p.add_argument('seq'); flicker_opts(p); windows_opts(p); result_opts(p); p.set_defaults(fn=cmd_windows)
     p = sub.add_parser('rain'); p.add_argument('seq'); result_opts(p); p.set_defaults(fn=cmd_rain)
     p = sub.add_parser('gif'); p.add_argument('seq'); p.add_argument('out'); p.add_argument('--scale', type=float, default=0.67)
     p.add_argument('--start', type=int, default=0); p.add_argument('--end', type=int); p.add_argument('--step', type=int, default=1); p.set_defaults(fn=cmd_gif)
