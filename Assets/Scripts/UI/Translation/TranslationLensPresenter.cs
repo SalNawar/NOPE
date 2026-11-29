@@ -368,7 +368,8 @@ public sealed class TranslationLensPresenter : MonoBehaviour
             if (!(text is TextMeshPro) && !RectTransformUtility.RectangleContainsScreenPoint(text.rectTransform, position, cam))
                 continue;
             TextState state = StateOf(text);
-            System.IO.File.AppendAllText("E:/unity/NOPE-tools/reports/night/n1107/tasks/glasses-click/make/lensdiag.txt", text.name + "|" + state.Occurrences.Count + "|" + text.text + "|" + text.textInfo.characterCount + "|" + System.Environment.NewLine); // TEMPDIAG
+            System.IO.File.AppendAllText("E:/unity/NOPE-tools/reports/night/n1107/tasks/glasses-click/make/lensdiag.txt", $"{text.name}	{state.Occurrences.Count}	{text.text}	{text.textInfo.characterCount}
+"); // TEMPDIAG
             if (state.Occurrences.Count == 0)
                 continue;
             int index = text is TextMeshPro ? DeskCharacterAt(text, position, cam) : TMP_TextUtilities.FindIntersectingCharacter(text, position, cam, false);
