@@ -563,6 +563,9 @@ public static class UiPcRigOps
     /// <summary>The frames OnGlass watches after Esc: the window's whole open motion (about 0.75 s at 60 fps).</summary>
     private const int OnGlassFrames = 45;
 
+    /// <summary>The smallest usable app window, canvas units (the smallest app, Portals, is 880x600).</summary>
+    private static readonly Vector2 AppMinSize = new Vector2(480f, 320f);
+
     /// <summary>
     /// Settings closed, then opened by Esc (asserts <c>onglass</c>). On each of
     /// the next <see cref="OnGlassFrames"/> frames, every shown window's rect
@@ -674,6 +677,7 @@ public static class UiPcRigOps
             yield break;
         }
         int opened = 0;
+        var misfit = new List<string>(); // pc-28: the apps whose window lies off the glass or below AppMinSize
         foreach (string id in DesktopAppIds.DefaultOrder)
         {
             yield return LensHome(runner);
@@ -686,10 +690,37 @@ public static class UiPcRigOps
                 continue;
             }
             yield return ClickObject(runner, entry);
-            yield return QaGame.Frames(6);
+            yield return QaGame.Frames(120); // the open motion ends (the Lens screen opens slowest)
             opened++;
+            DesktopWindow front = manager.FocusedWindow;
+            // A fixed wait was not deterministic (a Lens read 1.9 past the edge in one run, none in another): measure only after the rect holds for 30 frames.
+            for (int tries = 0; front != null && tries < 10; tries++)
+            {
+                Rect before = ((RectTransform)front.transform).rect;
+                Vector3 beforePos = front.transform.position;
+                yield return QaGame.Frames(30);
+                if (((RectTransform)front.transform).rect == before && front.transform.position == beforePos)
+                    break;
+            }
+            RectTransform glass = front != null ? front.GetComponentInParent<Canvas>(true)?.rootCanvas.transform as RectTransform : null;
+            if (glass == null)
+                misfit.Add(id + ": no window in front");
+            else
+            {
+                (float past, string edge) = PastEdge((RectTransform)front.transform, glass);
+                Rect size = ((RectTransform)front.transform).rect;
+                if (past > 0.5f || size.width < AppMinSize.x || size.height < AppMinSize.y)
+                    misfit.Add($"{id}: {size.width:0}x{size.height:0}, {past:0.0} past the {edge} edge");
+                bool lens = id == DesktopAppIds.Investigation; // the Lens screen has no title bar by design
+                var close = (Button)typeof(DesktopWindow).GetField("closeButton", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(front);
+                if (!lens && (close == null || front.GetComponentInChildren<WindowDrag>(true) == null))
+                    misfit.Add($"{id}: no close button or no draggable title bar (pc-25)");
+            }
             yield return LensHome(runner);
         }
+        runner.Assert("appsfit." + QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "pc" : step.name), Owner, misfit.Count == 0,
+            misfit.Count == 0 ? $"{opened} apps opened, each window on the glass and at least {AppMinSize.x:0}x{AppMinSize.y:0} canvas units" : string.Join("; ", misfit),
+            "every PC app opens inside the glass at a usable size at this resolution (pc-28)");
         yield return runner.Input.Tap(Key.F1); // and the shortcut card, a window too
         yield return QaGame.Frames(5);
 

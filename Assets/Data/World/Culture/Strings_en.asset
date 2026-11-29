@@ -24,7 +24,7 @@ MonoBehaviour:
     gloss: 1
     tier: 1
   - key: taskbar.start
-    text: Start
+    text: Menu
     gloss: 0
     tier: 1
   - key: taskbar.moreHint
