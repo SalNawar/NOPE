@@ -1,0 +1,76 @@
+{
+ "name": "contrast_stills",
+ "owner": "contrast-gate",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "contrast_stills: the title, the desk with the AVAILABLE sign, and Home, for the contrast gate (ui-text-04)."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 30
+  },
+  {
+   "op": "still",
+   "name": "title"
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 60
+  },
+  {
+   "op": "still",
+   "name": "desk_sign"
+  },
+  {
+   "op": "cheat",
+   "name": "EndShift"
+  },
+  {
+   "op": "waitActive",
+   "target": "DayFlowUIController.resultsPanel",
+   "f": 120
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "button",
+   "target": "DayFlowUIController.goHomeButton"
+  },
+  {
+   "op": "waitScene",
+   "name": "HomeScene",
+   "f": 120
+  },
+  {
+   "op": "wait",
+   "f": 60
+  },
+  {
+   "op": "still",
+   "name": "home"
+  }
+ ]
+}
