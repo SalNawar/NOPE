@@ -170,7 +170,10 @@ public sealed class TravellerWheel : MonoBehaviour, IPointerClickHandler
             }
 
             if (centreSlot != null)
+            {
                 centreSlot.sizeDelta = config.wheelCentreSize;
+                centreSlot.anchoredPosition = config.wheelCentreOffset;
+            }
 
             _speech = new SpeechQueue(config.bubbleCharsPerSecond, config.bubbleMinSeconds, config.bubbleSeconds);
         }

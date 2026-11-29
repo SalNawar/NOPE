@@ -238,6 +238,9 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>The centre slot's size ("&lt; Back"; read at runtime; Build Office UI checks that the content's menu fits).</summary>
     public Vector2 wheelCentreSize = new Vector2(150f, 44f);
 
+    /// <summary>Where the centre slot (the round BACK) sits from the ring's centre: in the ring's top-left corner, clear of the traveller's face and chest and of every pill (the ellipse never reaches the corner).</summary>
+    public Vector2 wheelCentreOffset = new Vector2(-380f, 260f);
+
     /// <summary>The least gap between two ring items, or an item and the centre (the builder's fit check).</summary>
     [Min(0f)] public float wheelItemGap = 8f;
 
