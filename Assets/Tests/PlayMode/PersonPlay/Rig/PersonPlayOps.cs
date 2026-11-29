@@ -85,6 +85,125 @@ public static class PersonPlayOps
         QaRunner.RegisterOp("personCitation", CitationOp);
         QaRunner.RegisterOp("personSlipDrag", SlipDragOp);
         QaRunner.RegisterOp("personPenalties", PenaltiesOp);
+        QaRunner.RegisterOp("personResultWatch", ResultWatchOp);
+        QaRunner.RegisterOp("personScale", ScaleOp);
+        QaRunner.RegisterOp("personHeld", HeldOp);
+        QaRunner.RegisterOp("personRightClick", RightClickOp);
+    }
+
+    // ---------------- inspect-controls-rests: personResultWatch, personScale, personHeld, personRightClick ----------------
+
+    private static float _watchShown = -1f, _watchGone = -1f, _watchLast = -1f;
+    private static bool _watchOn, _watchBack;
+    private static string _watchState = string.Empty;
+    private static readonly Dictionary<string, float> Scales = new Dictionary<string, float>();
+
+    /// <summary>The compare strip's opacity (0 when its bar is hidden or empty) and whether the desk's result line is drawn.</summary>
+    private static void ResultNow(out float strip, out bool line, out string state)
+    {
+        CompareController compare = QaGame.Find<CompareController>();
+        DeskInspect inspect = QaGame.Find<DeskInspect>();
+        MatchBoard board = inspect != null ? QaGame.Field(inspect, "board") as MatchBoard : null;
+        GameObject bar = compare != null ? QaGame.Field(compare, "officeBar") as GameObject : null;
+        TMP_Text text = compare != null ? QaGame.Field(compare, "officeText") as TMP_Text : null;
+        CanvasGroup group = bar != null ? bar.GetComponent<CanvasGroup>() : null;
+        strip = bar != null && bar.activeInHierarchy && text != null && text.text.Length > 0 ? (group != null ? group.alpha : 1f) : 0f;
+        line = board != null && board.Line.a != null;
+        state = compare == null ? "no compare" : $"holding {compare.Holding}, paired {compare.Paired}, kept {QaGame.Field(compare, "_stripKept")}, kept age {UiMotion.Now - (float)QaGame.Field(compare, "_keptAt"):0.00} s, text '{(text != null ? text.text : string.Empty)}'";
+    }
+
+    /// <summary>
+    /// <c>personResultWatch</c> (text = start): from now on, every frame, notes when a result (the strip or the desk's line) first shows and when
+    /// both are gone, and whether either shows again after. text = check (name): asserts <c>result.fade.&lt;name&gt;</c>: the result went
+    /// at most <c>f</c> seconds (default 0.55) after it showed, and stayed gone. The seconds are real time.
+    /// </summary>
+    private static IEnumerator ResultWatchOp(QaRunner r, QaStep s)
+    {
+        if (string.Equals(s.text, "start", StringComparison.OrdinalIgnoreCase))
+        {
+            _watchShown = _watchGone = _watchLast = -1f;
+            _watchBack = false;
+            _watchOn = true;
+            r.StartCoroutine(Watching());
+            yield break;
+        }
+        _watchOn = false;
+        yield return null;
+        float limit = s.f > 0f ? s.f : 0.55f;
+        float took = _watchShown >= 0f && _watchGone >= 0f ? _watchGone - _watchShown : -1f;
+        bool ok = took >= 0f && took <= limit && !_watchBack;
+        string measured = $"result shown at {_watchShown:0.00}, gone at {_watchGone:0.00}, took {took:0.00} s (limit {limit:0.00}), showed again {_watchBack}, last state: {_watchState}";
+        Rep(r, $"== result fade {Name(s)}: {measured}");
+        r.Assert("result.fade." + Name(s), Owner, ok, measured, "the result's line and strip go within half a second of the result and stay gone");
+    }
+
+    private static IEnumerator Watching()
+    {
+        while (_watchOn)
+        {
+            ResultNow(out float strip, out bool line, out string state);
+            bool any = strip > 0f || line;
+            if (any && _watchShown < 0f)
+                _watchShown = Time.unscaledTime;
+            else if (any && _watchGone >= 0f)
+                _watchBack = true;
+            else if (!any && _watchShown >= 0f && _watchGone < 0f)
+                _watchGone = Time.unscaledTime;
+            if (any)
+                _watchState = $"strip {strip:0.00}, line {line}, {state}";
+            yield return null;
+        }
+    }
+
+    /// <summary>
+    /// <c>personScale</c> (text = mark or check, name): mark notes the passport's world scale; check asserts <c>scale.&lt;name&gt;</c>: the scale
+    /// now over the marked one is 1.00 within 1 percent (f percent when given). The proof that a paper keeps its size through a stamp.
+    /// </summary>
+    private static IEnumerator ScaleOp(QaRunner r, QaStep s)
+    {
+        yield return null;
+        DeskDocument paper = Passport();
+        if (paper == null)
+        {
+            r.Assert("scale." + Name(s), Owner, false, "no passport", string.Empty);
+            yield break;
+        }
+        float now = paper.transform.lossyScale.x;
+        if (string.Equals(s.text, "mark", StringComparison.OrdinalIgnoreCase))
+        {
+            Scales[Name(s)] = now;
+            Rep(r, $"== scale mark {Name(s)}: {now:0.0000} (zone {paper.Zone})");
+            yield break;
+        }
+        float then = Scales.TryGetValue(Name(s), out float t) ? t : 0f;
+        float ratio = then > 0f ? now / then : 0f;
+        float within = (s.f > 0f ? s.f : 1f) / 100f;
+        string measured = $"scale {then:0.0000} then {now:0.0000}, ratio {ratio:0.000} (zone {paper.Zone})";
+        Rep(r, $"== scale check {Name(s)}: {measured}");
+        r.Assert("scale." + Name(s), Owner, Mathf.Abs(ratio - 1f) <= within, measured, "a paper keeps its size from the pick-up through the stamp");
+    }
+
+    /// <summary>personHeld (text = held or none, name): asserts <c>held.&lt;name&gt;</c>: a value is held on the workbench (CompareController.Holding) or none is; the inspect mode state is reported.</summary>
+    private static IEnumerator HeldOp(QaRunner r, QaStep s)
+    {
+        yield return QaGame.Frames(3);
+        CompareController compare = QaGame.Find<CompareController>();
+        DeskInspect inspect = QaGame.Find<DeskInspect>();
+        bool want = !string.Equals(s.text, "none", StringComparison.OrdinalIgnoreCase);
+        bool held = compare != null && compare.Holding;
+        string measured = $"value held {held} (expected {want}), inspect {(inspect != null && inspect.IsOn ? "on" : "off")}";
+        Rep(r, $"== held {Name(s)}: {measured}");
+        r.Assert("held." + Name(s), Owner, held == want, measured, "a right click lets go of a started compare pick, as it cancels other holds");
+    }
+
+    /// <summary>personRightClick: a right click where the pointer is.</summary>
+    private static IEnumerator RightClickOp(QaRunner r, QaStep s)
+    {
+        UnityEngine.InputSystem.InputSystem.QueueStateEvent(r.Input.Mouse, new UnityEngine.InputSystem.LowLevel.MouseState { position = r.Input.Position }.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Right));
+        yield return null;
+        yield return null;
+        UnityEngine.InputSystem.InputSystem.QueueStateEvent(r.Input.Mouse, new UnityEngine.InputSystem.LowLevel.MouseState { position = r.Input.Position });
+        yield return QaGame.Frames(12);
     }
 
     // ---------------- helpers ----------------

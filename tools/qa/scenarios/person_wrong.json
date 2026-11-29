@@ -54,6 +54,11 @@
       "text": "office"
     },
     {
+      "op": "personScale",
+      "text": "mark",
+      "name": "passport"
+    },
+    {
       "op": "wait",
       "f": 2
     },
@@ -106,6 +111,10 @@
       "name": "c1_face"
     },
     {
+      "op": "personResultWatch",
+      "text": "start"
+    },
+    {
       "op": "personPick",
       "text": "Photo",
       "name": "c1_photo"
@@ -114,6 +123,19 @@
       "op": "personReadout",
       "text": "face vs photo",
       "name": "c1_readout_photo"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "c1_after_result"
+    },
+    {
+      "op": "personResultWatch",
+      "text": "check",
+      "name": "c1_photo"
     },
     {
       "op": "key",
@@ -141,6 +163,11 @@
       "x": 0.5,
       "y": 0.73,
       "name": "w1_stamp"
+    },
+    {
+      "op": "personScale",
+      "text": "check",
+      "name": "passport"
     },
     {
       "op": "wait",
