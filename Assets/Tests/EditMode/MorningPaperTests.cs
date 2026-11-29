@@ -36,6 +36,20 @@ public class MorningPaperTests
     }
 
     [Test]
+    public void QuietDay_TheQuietSmallStoryFillsTheColumn()
+    {
+        // ui-text-14: day 1 had one headline and no small story.
+        MorningPaper p = MorningPaper.Compose(null, None, None, "Debt Relief Departures reach a record high.", new[] { "12,000 accounts frozen in default.", " " });
+        Assert.AreEqual("briefing.newsHeader", p.StoryTitleKey);
+        CollectionAssert.AreEqual(new[] { "12,000 accounts frozen in default." }, p.StoryLines);
+        // A day with its own lines keeps them: the quiet lines do not join.
+        MorningPaper q = MorningPaper.Compose(null, None, new[] { "Desk 3 is short-handed." }, null, new[] { "Extra." });
+        CollectionAssert.AreEqual(new[] { "Desk 3 is short-handed." }, q.StoryLines);
+        // No headline, no small story.
+        Assert.AreEqual(0, MorningPaper.Compose(null, null, null, " ", new[] { "Extra." }).StoryLines.Count);
+    }
+
+    [Test]
     public void EmptyDay_PrintsNothing()
     {
         MorningPaper p = MorningPaper.Compose(null, null, null, " ");
