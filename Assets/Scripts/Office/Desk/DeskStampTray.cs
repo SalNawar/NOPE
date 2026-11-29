@@ -11,12 +11,12 @@ using UnityEngine.UI;
 /// 2026-10-07: "the stamps need to be retro two-click stamps … one saying
 /// approved, one denied"; before it, 2026-10-06: Papers, Please's grey tab,
 /// TAB, and "two stamps that I physically move ... I should be able to stamp
-/// anywhere on the document"). The rack is FIXED (Saleh's D4, the desk plan
-/// v2 of 2026-10-18, after his 1018a playtest: "we need a better location for
-/// the stamp drawer it is in the way"; he rejected the slide-out bar on
-/// 2026-10-08): the brass drawer's box stands on its own home off the paper
-/// mat (DeskLayoutSettings.stampRack, laid by the office binder: Lay) and
-/// never moves; laid, it gets a drawn contact shadow in the cel kit's ink
+/// anywhere on the document"). The rack stands on its own home off the paper
+/// mat (Saleh's D4, the desk plan v2 of 2026-10-18, after his 1018a playtest:
+/// "we need a better location for the stamp drawer it is in the way";
+/// DeskLayoutSettings.stampRack, laid by the office binder: Lay); it rests
+/// closed aside and out of the way and slides to that home when the desk view
+/// is on (MoveDrawer; 2026-11-28: "the stamp drawer is always visible??"); laid, it gets a drawn contact shadow in the cel kit's ink
 /// under its footprint (PaperDepth.Shadow, as the papers have). Its brass
 /// mechanism (BrassDrawer: a lever, a rack and pinion, a cradle per dater)
 /// stands the daters up the moment a case begins, DENIED then APPROVED, each
@@ -88,7 +88,7 @@ public sealed class DeskStampTray : MonoBehaviour
     /// <summary>The desk plane (the daters are dragged over it).</summary>
     [SerializeField] private DeskSurface surface;
 
-    /// <summary>The rack in the office (the brass drawer or the built lip, the two daters): always shown, fixed on its home.</summary>
+    /// <summary>The rack in the office (the brass drawer or the built lip, the two daters): shown when the desk view is on (MoveDrawer), else closed aside.</summary>
     [SerializeField] private Transform rack;
 
     /// <summary>The brass drawer's mechanism on the rack (optional: the built rack has none; its daters stand all the time).</summary>
@@ -1507,7 +1507,7 @@ public sealed class DeskStampTray : MonoBehaviour
     /// <summary>
     /// The stamp drawer (Saleh: "the stamp drawer is always visible??", "a heavy
     /// brass drawer ... as the drawer opens when you summon the stamps"): it
-    /// rests closed, aside to the right of its place and unseen, until the desk view
+    /// rests closed, aside to the right of its place and shrunk to nothing, until the desk view
     /// is on with a case open (<paramref name="open"/>; <paramref name="away"/>:
     /// a dater is out, so it stays out). It slides up on a heavy spring and one
     /// drawer_open cue plays as it starts; the daters take input once it is out.
@@ -1532,6 +1532,8 @@ public sealed class DeskStampTray : MonoBehaviour
             _slide.Step(dt, config.stampDrawerSlide);
         float out01 = Mathf.Clamp01(_slide.Value);
         rack.position = _laidAt + _laidRight * (config.stampDrawerReach * (1f - out01));
+        // The rest place is in view (the plate's far end), so the closed drawer shrinks away there instead of popping (verify round 1).
+        rack.localScale = Vector3.one * (config.stampDrawerScale * Mathf.Max(0.001f, Mathf.SmoothStep(0f, 1f, out01 / config.stampDrawerGrowShare)));
         bool hide = !want && out01 < 0.002f;
         if (hide != _hidden)
         {

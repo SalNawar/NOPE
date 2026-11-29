@@ -314,6 +314,9 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>How far the stamp drawer rests to the right of its place while it is closed (metres, along the desk's right): it slides in from there when the desk view is on and back out of sight when it ends (sound-02, desk-interaction-23).</summary>
     [Range(0.05f, 1f)] public float stampDrawerReach = 0.4f;
 
+    /// <summary>The share of its slide inside which the closed drawer shrinks to nothing on its rest place (the rest place is in view, so it never pops out: it sinks away as it closes and grows as it opens; 0.3 = the last 30 percent of the slide).</summary>
+    [Range(0.05f, 1f)] public float stampDrawerGrowShare = 0.3f;
+
     /// <summary>The stamp drawer's slide (a heavy drawer: it does not overshoot; about half a second to come out).</summary>
     public SpringTuning stampDrawerSlide = SpringTuning.WithRatio(120f, 1.05f, 2f);
 
