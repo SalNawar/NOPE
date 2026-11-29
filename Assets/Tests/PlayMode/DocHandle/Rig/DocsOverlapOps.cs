@@ -87,19 +87,24 @@ public static class DocsOverlapOps
         Vector3 placed = other.transform.position - spot;
         placed.y = 0f;
         int scanFrames = 0;
-        while ((scanned.IsDocked || scanned.IsSliding) && scanFrames++ < 600)
+        float giveUp = Time.unscaledTime + 40f; // real seconds: the slow clock makes a frame count a poor limit
+        while ((scanned.IsDocked || scanned.IsSliding) && Time.unscaledTime < giveUp)
+        {
+            scanFrames++;
             yield return null;
+        }
+        bool back = !scanned.IsDocked && !scanned.IsSliding;
         Time.timeScale = clock;
         yield return QaGame.Frames(45);
         Rect ra = Enclose(Verts(scanned.Sheet, null), eye), rb = Enclose(Verts(other.Sheet, null), eye);
         float w = Mathf.Min(ra.xMax, rb.xMax) - Mathf.Max(ra.xMin, rb.xMin), h = Mathf.Min(ra.yMax, rb.yMax) - Mathf.Max(ra.yMin, rb.yMin);
         float overlap = w > 0f && h > 0f ? Mathf.Min(w, h) : 0f;
-        Vector3 back = scanned.transform.position - spot;
-        back.y = 0f;
+        Vector3 away = scanned.transform.position - spot;
+        away.y = 0f;
         runner.Assert("ejectRest.dropped", "docs-overlap", placed.magnitude < 0.06f,
             $"FeedStack took {fed}; paper #{scanned.Index} docked after {waited} frames; the player's paper #{other.Index} lies {placed.magnitude * 100f:0.0} cm from the pick-up place", "the paper lies within 6 cm of the pick-up place");
-        runner.Assert("ejectRest.ejectClear", "docs-overlap", scanFrames < 600 && overlap <= 0.5f,
-            $"the scan ran {scanFrames} frames; the ejected paper #{scanned.Index} lies {back.magnitude * 100f:0.0} cm from the pick-up place and overlaps the player's paper {overlap:0.0} px", "the ejected paper does not lie over the player's paper (documents-15)");
+        runner.Assert("ejectRest.ejectClear", "docs-overlap", back && overlap <= 0.5f,
+            $"the scan ran {scanFrames} frames; the ejected paper #{scanned.Index} lies {away.magnitude * 100f:0.0} cm from the pick-up place and overlaps the player's paper {overlap:0.0} px", "the ejected paper does not lie over the player's paper (documents-15)");
     }
 
     private static IEnumerator StayedOp(QaRunner runner, QaStep step)
