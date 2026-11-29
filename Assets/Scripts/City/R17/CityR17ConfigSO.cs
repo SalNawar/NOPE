@@ -159,6 +159,48 @@ public sealed class CityR17ConfigSO : ScriptableObject
     [Tooltip("How fast the dressing cars move (metres a second).")]
     public float dressingSpeed = 8f;
 
+    [Header("Depth (city-02)")]
+    [Tooltip("Multiplies the page's parallax (45 plate px at the nearest plane), so the look moves the near planes further than the far ones. Read when the city is built. 1: the page's.")]
+    [Range(1f, 3f)] public float parallaxGain = 1.8f;
+
+    [Tooltip("Depth of field: the blur radius (plate px) of the farthest plane P00. Each nearer plane is blurred less, down to sharp at plane number Blur Planes. Not a URP Volume: the city view draws through its own command buffer, with no camera. 0 off.")]
+    public float farBlur = 5f;
+
+    [Tooltip("The planes P00 up to this number are soft; this plane and the nearer ones stay sharp (6 keeps the Justice Hall's plane P07 and its neighbours clear).")]
+    [Range(1, 11)] public int blurPlanes = 6;
+
+    [Tooltip("Light trails behind the moving vehicles: the opacity of the brightest part (0 off).")]
+    [Range(0f, 1f)] public float trailAlpha = 0.5f;
+
+    [Tooltip("A trail's length and its thickness, in vehicle lengths.")]
+    public Vector2 trailSize = new Vector2(2.2f, 0.22f);
+
+    [Tooltip("The trail's colour (a warm lamp tone, not a neon).")]
+    public Color trailColor = new Color(1f, 0.6f, 0.35f);
+
+    [Tooltip("Trails start at this traffic slot: the slots before it are cut by the megatowers' depth mask, which a flat quad would draw over.")]
+    public int trailFromSlot = 5;
+
+    [Tooltip("The Justice Hall's two spotlights: the opacity of the brightest part (0 off) and the plane they stand on (the Hall's, P07).")]
+    [Range(0f, 1f)] public float spotAlpha = 0.6f;
+    public int spotPlane = 7;
+
+    [Tooltip("The spotlights' colour (a pale lamp white).")]
+    public Color spotColor = new Color(1f, 0.94f, 0.78f);
+
+    [Tooltip("Where the left spotlight stands (plate px) and how far right the second one stands.")]
+    public Vector2 spotFoot = new Vector2(1400f, 900f);
+    public float spotGap = 215f;
+
+    [Tooltip("Each spotlight leans out from straight up by this many degrees at rest and sweeps this many degrees each way.")]
+    public float spotRest = 14f, spotSweep = 16f;
+
+    [Tooltip("The first spotlight's period (s); the second takes 1.3 times as long, from the other end of its swing.")]
+    public float spotPeriod = 16f;
+
+    [Tooltip("A spotlight's length and width (plate px).")]
+    public Vector2 spotSize = new Vector2(950f, 280f);
+
     [Header("Budget")]
     [Tooltip("The city's CPU budget a frame (ms): over it, the hall windows' redraw rate halves until it fits.")]
     public float budgetMs = 2f;

@@ -5,6 +5,7 @@
 //   pass 1 Add        'lighter': adds colour x alpha x _Tint.a (the furnace spill, the train's window glow)
 //   pass 2 DepthMask  writes the nearest depth where the texture is opaque (the far towers cut the far traffic)
 //   pass 3 Morph      a cloud: two drawings cross-dissolved in premultiplied colour by _Morph, then source-over
+// _Blur: the depth of field of a far plane: the uv size of its blur radius (xy; 0 is sharp). 12 taps in two rings, weighted by alpha so clear texels never darken an edge.
 // _UV / _UV2: the region (offset xy, scale zw; a negative x scale mirrors). _ClipX: a world-x window (the train's mattes).
 Shader "NOPE/City R17 Sprite"
 {
@@ -30,6 +31,7 @@ Shader "NOPE/City R17 Sprite"
         float4 _Tint;
         float4 _Haze;
         float4 _ClipX;
+        float4 _Blur;
         float _Morph;
 
         struct Attributes
@@ -62,6 +64,20 @@ Shader "NOPE/City R17 Sprite"
             clip(i.wx - _ClipX.x);
             clip(_ClipX.y - i.wx);
             half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv);
+            if (_Blur.x > 0.0)
+            {
+                half3 sum = c.rgb * c.a;
+                half wsum = c.a;
+                [unroll] for (int k = 0; k < 12; k++)
+                {
+                    float ang = 0.5235988 * k;   // 30 degrees apart: the outer ring at the radius, the inner at half of it, interleaved
+                    float2 off = float2(cos(ang), sin(ang)) * _Blur.xy * ((k & 1) ? 0.5 : 1.0);
+                    half4 t = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv + off);
+                    sum += t.rgb * t.a;
+                    wsum += t.a;
+                }
+                c = half4(wsum > 0.0001 ? sum / wsum : c.rgb, wsum / 13.0);
+            }
             c.rgb = lerp(c.rgb, (half3)_Haze.rgb, (half)_Haze.a);
             return c * (half4)_Tint;
         }

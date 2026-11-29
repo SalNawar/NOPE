@@ -1,0 +1,209 @@
+{
+  "name": "city_depth",
+  "owner": "CITY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "city-02 (depth): the city view with depth of field on the far planes, light trails behind the moving vehicles, the Justice Hall's two sweeping spotlights and a larger parallax. Stills at 1920x1080 (day, night), a 12 frame sequence at each pointer edge (the parallax ratio of a far strip against a near strip), the pointer's travel (px per frame), and the frame time with and without the effects."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "depth_day"
+    },
+    {
+      "op": "record",
+      "name": "depth_day_seq",
+      "f": 0.4,
+      "w": 1920
+    },
+    {
+      "op": "move",
+      "x": 0.02,
+      "y": 0.5,
+      "n": 10
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "depth_left"
+    },
+    {
+      "op": "record",
+      "name": "depth_left_seq",
+      "f": 0.4,
+      "w": 1920
+    },
+    {
+      "op": "move",
+      "x": 0.98,
+      "y": 0.5,
+      "n": 10
+    },
+    {
+      "op": "record",
+      "name": "depth_move_seq",
+      "f": 5
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "depth_right"
+    },
+    {
+      "op": "record",
+      "name": "depth_right_seq",
+      "f": 0.4,
+      "w": 1920
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5,
+      "n": 10
+    },
+    {
+      "op": "realtime",
+      "n": 1
+    },
+    {
+      "op": "record",
+      "name": "time_on",
+      "f": 5
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Off"
+    },
+    {
+      "op": "record",
+      "name": "time_off",
+      "f": 5
+    },
+    {
+      "op": "realtime",
+      "n": 0
+    },
+    {
+      "op": "still",
+      "name": "depth_off"
+    },
+    {
+      "op": "record",
+      "name": "depth_off_seq",
+      "f": 0.4,
+      "w": 1920
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.On"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "record",
+      "name": "depth_on_seq",
+      "f": 0.4,
+      "w": 1920
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Beacon"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "depth_beacon"
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.On"
+    },
+    {
+      "op": "hour",
+      "f": 22
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "depth_night"
+    },
+    {
+      "op": "record",
+      "name": "depth_night_seq",
+      "f": 0.4,
+      "w": 1920
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "hour",
+      "f": -1
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
