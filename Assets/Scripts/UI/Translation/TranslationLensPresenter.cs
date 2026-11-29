@@ -826,9 +826,14 @@ public sealed class TranslationLensPresenter : MonoBehaviour
 
     /// <summary>
     /// The character of a desk word under the screen point, or -1: each
-    /// letter's box as the camera draws it (its four corners on the screen),
+    /// letter's cell as the camera draws it (its four corners on the screen),
     /// so a word printed on a paper lying at any angle is found where it shows
-    /// (TMP's own test found nothing on some of the papers' and the folder's words).
+    /// (TMP's own test found nothing on some of the papers' and the folder's
+    /// words). The cell is the letter's advance (origin to xAdvance) by its
+    /// line's descender to ascender, not its ink box: the cells of a word
+    /// touch, so a still pointer stays on the word while its letters flip and
+    /// change width (glasses-paper: with ink boxes the pointer fell in the gap
+    /// between two letters every other frame and the word never finished).
     /// </summary>
     private static int DeskCharacterAt(TMP_Text text, Vector2 position, Camera cam)
     {
@@ -839,10 +844,11 @@ public sealed class TranslationLensPresenter : MonoBehaviour
         for (int i = 0; i < info.characterCount; i++)
         {
             TMP_CharacterInfo c = info.characterInfo[i];
-            Vector2 bl = cam.WorldToScreenPoint(t.TransformPoint(c.bottomLeft));
-            Vector2 tl = cam.WorldToScreenPoint(t.TransformPoint(new Vector3(c.bottomLeft.x, c.topRight.y, c.bottomLeft.z)));
-            Vector2 tr = cam.WorldToScreenPoint(t.TransformPoint(c.topRight));
-            Vector2 br = cam.WorldToScreenPoint(t.TransformPoint(new Vector3(c.topRight.x, c.bottomLeft.y, c.bottomLeft.z)));
+            float z = c.bottomLeft.z;
+            Vector2 bl = cam.WorldToScreenPoint(t.TransformPoint(new Vector3(c.origin, c.descender, z)));
+            Vector2 tl = cam.WorldToScreenPoint(t.TransformPoint(new Vector3(c.origin, c.ascender, z)));
+            Vector2 tr = cam.WorldToScreenPoint(t.TransformPoint(new Vector3(c.xAdvance, c.ascender, z)));
+            Vector2 br = cam.WorldToScreenPoint(t.TransformPoint(new Vector3(c.xAdvance, c.descender, z)));
             if (InQuad(position, bl, tl, tr, br))
                 return i;
         }
