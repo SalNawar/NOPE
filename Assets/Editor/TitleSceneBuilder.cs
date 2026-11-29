@@ -425,7 +425,7 @@ public static class TitleSceneBuilder
         EditorUtility.SetDirty(name);
 
         KitScreens.Place(problem.rectTransform, fieldLeft + 4f, 282f, new Vector2(fieldWidth - 8f, 120f));
-        KitScreens.Body(problem, kit, kit.signalRed, KitText.Body);
+        KitScreens.Body(problem, kit, ProblemInk, KitText.Body);
         problem.fontStyle = FontStyles.Bold;
 
         KitScreens.PlaceBottomRight((RectTransform)go.transform, Inset, 32f, new Vector2(380f, 72f));
@@ -504,6 +504,9 @@ public static class TitleSceneBuilder
 
     /// <summary>The name field's placeholder ink (muted, on the kit's field).</summary>
     private static readonly Color PlaceholderInk = new Color(0.45f, 0.4f, 0.37f, 1f);
+
+    /// <summary>The kit's signal red, 6 % darker (same hue), so the problem line holds 4.5:1 on the adoption paper (TextContrastGateTests: 4.24:1 before).</summary>
+    private static readonly Color ProblemInk = new Color(0.715f, 0.213f, 0.169f, 1f);
 
     /// <summary>A pet's choice card at <paramref name="left"/>, <paramref name="top"/>: the kit's choicecard (rest and hover swapped; its selected face shown while it is the chosen card, which takes no clicks), the kind's tile and its name in the kit's label face under it.</summary>
     private static void ChoiceCard(Button card, UiKitSO kit, string tile, float left, float top)

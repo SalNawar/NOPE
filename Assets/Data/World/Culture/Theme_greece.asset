@@ -105,25 +105,25 @@ MonoBehaviour:
     textClass: 1
   - role: 13
     hasFill: 1
-    fill: {r: 0.12156863, g: 0.43529412, b: 0.54509807, a: 0.95}
+    fill: {r: 0.11372549, g: 0.40392157, b: 0.5058824, a: 0.95}
     hasInk: 1
     ink: {r: 1, g: 1, b: 1, a: 1}
     textClass: 1
   - role: 14
     hasFill: 1
-    fill: {r: 0.12156863, g: 0.43529412, b: 0.54509807, a: 1}
+    fill: {r: 0.11372549, g: 0.40392157, b: 0.5058824, a: 1}
     hasInk: 1
     ink: {r: 1, g: 1, b: 1, a: 1}
     textClass: 1
   - role: 15
     hasFill: 1
-    fill: {r: 0.12156863, g: 0.43529412, b: 0.54509807, a: 0.85}
+    fill: {r: 0.11372549, g: 0.40392157, b: 0.5058824, a: 0.85}
     hasInk: 1
     ink: {r: 1, g: 1, b: 1, a: 1}
     textClass: 1
   - role: 16
     hasFill: 1
-    fill: {r: 0.12156863, g: 0.43529412, b: 0.54509807, a: 0.95}
+    fill: {r: 0.11372549, g: 0.40392157, b: 0.5058824, a: 0.95}
     hasInk: 1
     ink: {r: 1, g: 1, b: 1, a: 1}
     textClass: 1
@@ -189,7 +189,7 @@ MonoBehaviour:
     textClass: 0
   - role: 27
     hasFill: 1
-    fill: {r: 0.12156863, g: 0.43529412, b: 0.54509807, a: 1}
+    fill: {r: 0.11372549, g: 0.40392157, b: 0.5058824, a: 1}
     hasInk: 1
     ink: {r: 1, g: 1, b: 1, a: 1}
     textClass: 1
@@ -273,7 +273,7 @@ MonoBehaviour:
     textClass: 1
   - role: 51
     hasFill: 1
-    fill: {r: 0.12156863, g: 0.43529412, b: 0.54509807, a: 1}
+    fill: {r: 0.11372549, g: 0.40392157, b: 0.5058824, a: 1}
     hasInk: 1
     ink: {r: 1, g: 1, b: 1, a: 1}
     textClass: 1
@@ -285,13 +285,13 @@ MonoBehaviour:
     textClass: 1
   - role: 53
     hasFill: 1
-    fill: {r: 0.12156863, g: 0.43529412, b: 0.54509807, a: 1}
+    fill: {r: 0.11372549, g: 0.40392157, b: 0.5058824, a: 1}
     hasInk: 0
     ink: {r: 0, g: 0, b: 0, a: 0}
     textClass: 0
   - role: 54
     hasFill: 1
-    fill: {r: 0.12156863, g: 0.43529412, b: 0.54509807, a: 0.45}
+    fill: {r: 0.11372549, g: 0.40392157, b: 0.5058824, a: 0.45}
     hasInk: 0
     ink: {r: 0, g: 0, b: 0, a: 0}
     textClass: 0
