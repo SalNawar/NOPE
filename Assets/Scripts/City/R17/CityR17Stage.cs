@@ -256,7 +256,6 @@ public sealed class CityR17Stage : IDisposable
                     break;
                 case StepKind.Lights:
                     DrawLamps(cmd, plane);
-                    DrawSpots(cmd, plane);
                     break;
                 case StepKind.Ads: DrawAds(cmd); break;
                 case StepKind.Train: DrawTrain(cmd); break;
@@ -271,6 +270,7 @@ public sealed class CityR17Stage : IDisposable
                     if (_config.rainLayers[l].afterPlane == plane)
                         DrawRainLayer(cmd, fr, l);
         }
+        DrawSpots(cmd);
         if (state.Rain)
             DrawRainTint(cmd, fr);
         cmd.Blit(_target, _output);
@@ -395,8 +395,8 @@ public sealed class CityR17Stage : IDisposable
         b.SetVector(TintId, tint);
         b.SetVector(HazeId, haze);
         b.SetVector(ClipXId, new Vector4(clipMin, clipMax, 0, 0));
-        if (blurPx > 0f)
-            b.SetVector(BlurId, new Vector4((float)(blurPx / sizeW), (float)(blurPx / sizeH), 0, 0));
+        // always set: the pooled blocks keep what an earlier draw put in them
+        b.SetVector(BlurId, blurPx > 0f ? new Vector4((float)(blurPx / sizeW), (float)(blurPx / sizeH), 0, 0) : Vector4.zero);
         cmd.DrawMesh(_quad, m, _sprite, 0, pass, b);
     }
 
@@ -577,14 +577,14 @@ public sealed class CityR17Stage : IDisposable
     }
 
     /// <summary>
-    /// The Justice Hall's two spotlights (city-02): slow additive beams that sweep over the sky from the Hall's feet, on the Hall's plane
-    /// (held at their rest angle under Reduced Motion).
+    /// The Justice Hall's two spotlights (city-02): slow additive beams that sweep over the sky from the Hall's feet, on the Hall's plane's parallax,
+    /// drawn last so no plane's alpha can hide them (held at their rest angle under Reduced Motion).
     /// </summary>
-    private void DrawSpots(CommandBuffer cmd, int p)
+    private void DrawSpots(CommandBuffer cmd)
     {
-        if (p != _config.spotPlane || _config.spotAlpha <= 0f)
+        if (_config.spotAlpha <= 0f)
             return;
-        double f = _scene.ParallaxOf(p);
+        double f = _scene.ParallaxOf(_config.spotPlane);
         Color c = _config.spotColor;
         var tint = new Vector4(c.r, c.g, c.b, _config.spotAlpha);
         for (int i = 0; i < 2; i++)

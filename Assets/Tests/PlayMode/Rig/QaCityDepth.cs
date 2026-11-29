@@ -8,6 +8,7 @@ using UnityEngine;
 public static class QaCityDepth
 {
     private static float _blur, _trail, _spot;
+    private static Vector2 _size;
 
     /// <summary>Saves the knobs and zeroes the effects.</summary>
     public static void Off()
@@ -16,18 +17,33 @@ public static class QaCityDepth
         _blur = c.farBlur;
         _trail = c.trailAlpha;
         _spot = c.spotAlpha;
+        _size = Vector2.zero;
         c.farBlur = 0f;
         c.trailAlpha = 0f;
         c.spotAlpha = 0f;
     }
 
-    /// <summary>Puts the knobs back as <see cref="Off"/> saved them.</summary>
+    /// <summary>Saves the knobs and makes the spotlights huge and fully bright, to see where they stand (a diagnosis).</summary>
+    public static void Beacon()
+    {
+        CityR17ConfigSO c = Resources.Load<CityR17ConfigSO>(CityR17.ConfigResource);
+        _blur = c.farBlur;
+        _trail = c.trailAlpha;
+        _spot = c.spotAlpha;
+        _size = c.spotSize;
+        c.spotAlpha = 1f;
+        c.spotSize = new Vector2(1500f, 400f);
+    }
+
+    /// <summary>Puts the knobs back as <see cref="Off"/> or <see cref="Beacon"/> saved them.</summary>
     public static void On()
     {
         CityR17ConfigSO c = Resources.Load<CityR17ConfigSO>(CityR17.ConfigResource);
         if (_trail <= 0f)
             return;
         c.farBlur = _blur;
+        if (_size != Vector2.zero)
+            c.spotSize = _size;
         c.trailAlpha = _trail;
         c.spotAlpha = _spot;
     }

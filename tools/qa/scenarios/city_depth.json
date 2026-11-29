@@ -156,6 +156,22 @@
       "w": 1920
     },
     {
+      "op": "call",
+      "target": "QaCityDepth.Beacon"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "depth_beacon"
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.On"
+    },
+    {
       "op": "hour",
       "f": 22
     },
