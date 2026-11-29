@@ -16,10 +16,13 @@ MonoBehaviour:
   visitorsCount: 14
   shiftStartMinute: 780
   shiftEndMinute: 1260
-  bulletin: 'ORDER: the Stranding Waiver. A Standard passport on an Economy transponder also needs a signed waiver: ask for it. The Bureau issues you a UV torch: pass it over a paper to see its hidden marks.'
+  bulletin: 'ORDER: the Stranding Waiver. A Standard passport on an Economy transponder
+    also needs a signed waiver: ask for it. The Bureau issues you a UV torch: pass
+    it over a paper to see its hidden marks.'
   papers:
   - TC-101
   - TC-230
+  - TC-520
   - TC-610
   - TC-240
   - TC-310
@@ -32,6 +35,9 @@ MonoBehaviour:
     weight: 2
     honest: 0
   - blueprint: {fileID: 11400000, guid: 008d4e5dfc4a491396679dcae81673aa, type: 2}
+    weight: 2
+    honest: 0
+  - blueprint: {fileID: 11400000, guid: baa4a99b576b463cb6e604fe113a409c, type: 2}
     weight: 2
     honest: 0
   - blueprint: {fileID: 11400000, guid: fa83cd422b2f8da4a8f7a743254e4841, type: 2}
@@ -106,6 +112,7 @@ MonoBehaviour:
   activeTravelRules:
   - {fileID: 11400000, guid: 1576e3e3a476a1f4d88296c1c2951433, type: 2}
   - {fileID: 11400000, guid: b602c20a1789b29499c9167a6fe79b80, type: 2}
+  - {fileID: 11400000, guid: 36d1729a417c5814a919ed120e2e43fb, type: 2}
   - {fileID: 11400000, guid: b271c2d47a8059545988115228811f21, type: 2}
   - {fileID: 11400000, guid: e09af0da9ce92184a87ab3dc9bca91b3, type: 2}
   guaranteeRuleViolators: 1
