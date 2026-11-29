@@ -314,6 +314,9 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>The least distance the stamp drawer rests toward the chair from its place while it is closed (metres; the tray goes further when the camera would still see it there, so it is never seen to appear or vanish); it slides in from there when the desk view is on and back when it ends (sound-02, desk-interaction-23).</summary>
     [Range(0.05f, 3f)] public float stampDrawerReach = 2f;
 
+    /// <summary>How wide the painted glasses lie across their stand, as a share of the stand's width (1 = as wide as the stand, so the whole glasses lie inside their tray; the bake's glasses are 0.24 m wide over a 0.17 m stand: desk-interaction-55, "Put the glasses in the right place").</summary>
+    [Range(0.3f, 1.2f)] public float glassesFit = 1f;
+
     /// <summary>The stamp drawer's slide (a heavy drawer: it does not overshoot; stiff enough that it has stopped creeping 0.6 s after the camera stops, wave-f-rests).</summary>
     public SpringTuning stampDrawerSlide = SpringTuning.WithRatio(200f, 1.05f, 2f);
 

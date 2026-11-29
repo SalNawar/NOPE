@@ -1046,6 +1046,42 @@ public sealed class OfficeSceneBinder : MonoBehaviour
     }
 
     /// <summary>
+    /// Seats the painted glasses on their stand (desk-interaction-55, Saleh 2026-10-28 "glasses misplaces"): the bake lays them 0.24 m wide over a
+    /// 0.17 m stand, across the tray's left wall. They shrink about their centre to <see cref="DeskConfigSO.glassesFit"/> of the stand's width, centre on
+    /// the stand in the desk's frame and keep their height, so the whole glasses lie inside the tray in every view.
+    /// </summary>
+    private void SeatGlassesOnStand()
+    {
+        Transform glasses = paintedDesk.SliderOf(PaintedGlasses), stand = paintedDesk.Mesh("Desk_GlassesStand");
+        if (glasses == null || stand == null || !_hasFrame)
+            return;
+        Vector4 g = FrameSpan(glasses), s = FrameSpan(stand); // x min, x max, y min, y max in the desk's frame
+        float k = Mathf.Min(1f, config.glassesFit * (s.y - s.x) / Mathf.Max(0.001f, g.y - g.x));
+        Vector3 pivot = _frame.Point(new Vector2((g.x + g.y) / 2f, (g.z + g.w) / 2f));
+        glasses.position = pivot + (glasses.position - pivot) * k;
+        glasses.localScale *= k;
+        glasses.position += _frame.Point(new Vector2((s.x + s.y) / 2f, (s.z + s.w) / 2f)) - pivot;
+    }
+
+    /// <summary>The span (x min, x max, y min, y max, desk frame) of the mesh boxes under <paramref name="root"/>.</summary>
+    private Vector4 FrameSpan(Transform root)
+    {
+        var span = new Vector4(float.MaxValue, float.MinValue, float.MaxValue, float.MinValue);
+        foreach (MeshFilter mf in root.GetComponentsInChildren<MeshFilter>(false))
+        {
+            if (mf.sharedMesh == null)
+                continue;
+            Bounds b = mf.sharedMesh.bounds;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector2 c = _frame.Local(mf.transform.TransformPoint(new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z)));
+                span = new Vector4(Mathf.Min(span.x, c.x), Mathf.Max(span.y, c.x), Mathf.Min(span.z, c.y), Mathf.Max(span.w, c.y));
+            }
+        }
+        return span;
+    }
+
+    /// <summary>
     /// The slide-in (desk v3, Saleh: "yes but they need to slide"; DESK-HOMES):
     /// the desk's DeskSlideIn on the office camera with the plan's slides and
     /// homes (nothing near while the PC is open; the forced retract when the
@@ -1429,6 +1465,7 @@ public sealed class OfficeSceneBinder : MonoBehaviour
                 paintedDesk.Show(o.name);
                 paintedDesk.EnsureClickable(o.name, () => Sounds.Play(SoundCues.PropClick));
             }
+        SeatGlassesOnStand();
         DeskLayout.Track(DeskHomeMap.Glasses, paintedDesk.SliderOf(PaintedGlasses));
         DeskLayout.Track(DeskHomeMap.Bell, paintedDesk.Mesh(PaintedBell));
         // The desk bell takes a click (Saleh 2026-10-19): it summons the next traveller while the AVAILABLE sign is on (GameManager.RingBell).
