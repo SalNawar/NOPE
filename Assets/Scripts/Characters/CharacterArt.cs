@@ -128,11 +128,14 @@ public sealed class CharacterArt : IDisposable
     public void PresentTraveller(TravellerLook look)
     {
         Retain(look != null ? look.Keys : null);
-        _set = LookArtSets.For(look, name => HasArtIn(LookArtSets.Retro, name));
+        _set = LookArtSets.For(look);
     }
 
     /// <summary>True when <paramref name="keyName"/> has its own drawing in the current set (no stand-in): what a pose frame needs (TravellerPose.Posed).</summary>
-    public bool HasOwnArt(string keyName) => HasArtIn(_set, keyName);
+    public bool HasOwnArt(string keyName) => _set == LookArtSets.Retro ? RetroName(keyName) != null : HasArtIn(_set, keyName);
+
+    /// <summary>The 80s drawing a key is drawn from (its own, else its stand-in nation's: LookArtSets.RetroName), or null.</summary>
+    private string RetroName(string keyName) => LookArtSets.RetroName(keyName, name => HasArtIn(LookArtSets.Retro, name));
 
     /// <summary>The layer's full-canvas sprite: its own art, else its nearest stand-in's; null when there is none (the layer is not drawn).</summary>
     public Sprite Get(LookKey key) => EntryOf(key)?.Full;
@@ -266,11 +269,12 @@ public sealed class CharacterArt : IDisposable
     {
         if (_set != LookArtSets.Classic)
         {
-            string own = LookArtSets.PathOf(_set, key.Name);
-            if (HasArt(own))
-                return own;
+            string own = RetroName(key.Name);
+            if (own != null)
+                return LookArtSets.PathOf(_set, own);
             if (Debug.isDebugBuild)
-                Debug.Log($"[CharacterArt] The {_set} set has no '{key.Name}'; drawing it from the classic set.");
+                Debug.Log($"[CharacterArt] The {_set} set has no '{key.Name}' and no stand-in; the layer is not drawn.");
+            return null;
         }
 
         foreach (LookKey candidate in LookArtFallback.Candidates(key, _table, _universe))

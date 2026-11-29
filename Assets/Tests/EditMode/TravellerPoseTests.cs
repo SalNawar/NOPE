@@ -225,14 +225,27 @@ public class TravellerPoseTests
     // --- Art sets ---
 
     [Test]
-    public void ArtSet_Retro_OnlyWhenEveryKeyIsDrawnInIt()
+    public void ArtSet_Retro_ForAnyLookWithParts_ClassicOnlyForNone()
     {
-        TravellerLook look = Egyptian();
-        string[] keys = look.Keys.Select(k => k.Name).ToArray();
-        Assert.AreEqual(LookArtSets.Retro, LookArtSets.For(look, Drawn(keys)));
-        Assert.AreEqual(LookArtSets.Classic, LookArtSets.For(look, Drawn(keys.Skip(1).ToArray())), "one key missing: the whole look stays classic");
-        Assert.AreEqual(LookArtSets.Classic, LookArtSets.For(null, Drawn(keys)));
-        Assert.AreEqual(LookArtSets.Retro, LookArtSets.For(Caesar(), Drawn("premade_caesar_neutral")));
+        Assert.AreEqual(LookArtSets.Retro, LookArtSets.For(Egyptian()));
+        Assert.AreEqual(LookArtSets.Retro, LookArtSets.For(Caesar()));
+        Assert.AreEqual(LookArtSets.Classic, LookArtSets.For(null));
+    }
+
+    [Test]
+    public void RetroName_OwnDrawingFirst_ElseTheGptNationsInTheEraOrItsStandIn()
+    {
+        var has = Drawn("outfit_m_egypt_modern", "outfit_m_egypt_medieval", "hair_f_egypt_modern", "hair_m_egypt_ancient", "outfit_m_egypt_modern__explaining_a", "outfit_m_britain_modern");
+        Assert.AreEqual("outfit_m_britain_modern", LookArtSets.RetroName("outfit_m_britain_modern", has), "own drawing wins");
+        Assert.AreEqual("outfit_m_egypt_medieval", LookArtSets.RetroName("outfit_m_china_medieval", has));
+        Assert.AreEqual("outfit_m_egypt_medieval", LookArtSets.RetroName("outfit_m_china_medieval2", has), "the era without its number");
+        Assert.AreEqual("outfit_m_egypt_modern", LookArtSets.RetroName("outfit_m_china_future", has), "a future place wears modern");
+        Assert.AreEqual("hair_f_egypt_modern", LookArtSets.RetroName("hair_f_japan_modern_black", has), "the colour is dropped when the stand-in has none");
+        Assert.AreEqual("hair_m_egypt_ancient", LookArtSets.RetroName("hair_m_iraq_ancient_grey", has));
+        Assert.AreEqual("outfit_m_egypt_modern__explaining_a", LookArtSets.RetroName("outfit_m_italy_modern__explaining_a", has), "a pose frame follows its neutral drawing");
+        Assert.IsNull(LookArtSets.RetroName("outfit_m_italy_medieval__explaining_a", has), "no frame for the stand-in");
+        Assert.IsNull(LookArtSets.RetroName("outfit_f_italy_modern", has), "no art for the sex: not drawn, never classic");
+        Assert.IsNull(LookArtSets.RetroName("body_m_skin9", has));
     }
 
     [Test]
