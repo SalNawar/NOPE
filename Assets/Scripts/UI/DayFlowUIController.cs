@@ -244,7 +244,7 @@ public sealed class DayFlowUIController : MonoBehaviour
                 sb.AppendLine(UiText.Format("list.bullet", lines[i]));
             if (shown < lines.Count)
                 sb.AppendLine(UiText.Format("briefing.moreStories", lines.Count - shown));
-            briefingStoryText.text = sb.ToString();
+            briefingStoryText.text = sb.ToString().TrimEnd(); // no empty last line: the dummy type under the text starts at its last line
             briefingStoryText.ForceMeshUpdate();
             if (shown <= 1 || briefingStoryText.textBounds.size.y <= rect.rect.height)
                 break;
@@ -285,7 +285,6 @@ public sealed class DayFlowUIController : MonoBehaviour
         if (briefingStoryText == null)
             return;
         var paper = (RectTransform)briefingStoryText.transform.parent;
-        bool any = false;
         for (int i = 0; i < 2; i++)
         {
             string line = i < articles.Count ? articles[i] : null;
@@ -305,11 +304,7 @@ public sealed class DayFlowUIController : MonoBehaviour
             var text = at.GetComponent<TMP_Text>();
             text.text = UiText.Format("list.bullet", line ?? string.Empty);
             at.gameObject.SetActive(!string.IsNullOrWhiteSpace(line));
-            any |= !string.IsNullOrWhiteSpace(line);
         }
-        foreach (Transform bar in paper)
-            if (bar.name.StartsWith("Lead", StringComparison.Ordinal) && !bar.name.StartsWith("LeadArticle", StringComparison.Ordinal))
-                bar.gameObject.SetActive(!any);
     }
 
     /// <summary>The top and the foot of the main column's stack, as shares of the paper's height: under the date rule (0.74) and over the Start Shift plate.</summary>
@@ -319,7 +314,7 @@ public sealed class DayFlowUIController : MonoBehaviour
     private const float MainScaleMin = 0.75f, MainScaleMax = 1.6f, MainScaleStep = 0.02f;
 
     /// <summary>The widest gap the stack may keep and the least gap (shares of the paper's height).</summary>
-    private const float MainGapMax = 0.025f, MainGapMin = 0.008f;
+    private const float MainGapMax = 0.01f, MainGapMin = 0.004f;
 
     private float _headBase, _deckBase, _artBase;
 
@@ -353,7 +348,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         Rect page = paper.rect;
         bool deck = !string.IsNullOrWhiteSpace(briefingDeckText.text);
         float room = (MainTop - MainFoot) * page.height;
-        int gaps = deck ? 5 : 4;
+        int gaps = deck ? 4 : 3; // the gaps over the headline, under it, under the deck (the rule) and under the rule
 
         float Height(TMP_Text t, float size)
         {
@@ -384,7 +379,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         }
 
         float h = Stack(scale, out float headH, out float deckH, out float artH);
-        float gap = Mathf.Max(0f, (room - h) / gaps);
+        float gap = Mathf.Clamp((room - h) / gaps, 0f, MainGapMax * page.height);
         float y = page.yMin + MainTop * page.height - gap;
         void Place(RectTransform r, float height)
         {
@@ -394,7 +389,7 @@ public sealed class DayFlowUIController : MonoBehaviour
             r.offsetMax = new Vector2(r.offsetMax.x, 0f);
         }
         Place((RectTransform)briefingHeadlineText.transform, headH);
-        y -= headH + gap;
+        y -= headH + gap - HeadlineSlack * _headBase * scale; // capitals have no descenders: the deck sits up under them
         if (deck)
         {
             Place((RectTransform)briefingDeckText.transform, deckH);
@@ -406,7 +401,27 @@ public sealed class DayFlowUIController : MonoBehaviour
         y -= 2f + gap;
         foreach (TMP_Text a in articles)
             Place((RectTransform)a.transform, artH);
+
+        // What the type cannot fill is the scene's dummy type ("Lead<column>_<line>", 9 lines in 3 columns), spread from under the articles to the foot.
+        float barTop = y - artH - gap, barFoot = page.yMin + MainFoot * page.height;
+        foreach (Transform bar in paper)
+        {
+            if (!bar.name.StartsWith("Lead", StringComparison.Ordinal) || bar.name.StartsWith("LeadArticle", StringComparison.Ordinal))
+                continue;
+            int line = int.Parse(bar.name.Substring(bar.name.IndexOf('_') + 1));
+            var r = (RectTransform)bar;
+            r.anchorMin = new Vector2(r.anchorMin.x, (barTop - (line + 0.5f) / LeadLines * (barTop - barFoot) - page.yMin) / page.height);
+            r.anchorMax = new Vector2(r.anchorMax.x, r.anchorMin.y);
+            bar.gameObject.SetActive(barTop - barFoot >= MainBarRoom * page.height);
+        }
     }
+
+    /// <summary>The share of a headline's type size that lies under its capitals (the space of the descenders); the deck rises into it.</summary>
+    private const float HeadlineSlack = 0.2f;
+
+    /// <summary>The scene's lead dummy type has 9 lines; it shows when at least this share of the paper's height is left for it.</summary>
+    private const int LeadLines = 9;
+    private const float MainBarRoom = 0.05f;
 
     /// <summary>The story column's foot as a fraction of the paper's height (the column rule's foot).</summary>
     private const float StoryFoot = 0.13f;
