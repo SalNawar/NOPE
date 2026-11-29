@@ -1951,8 +1951,9 @@ public sealed class CaseFactory
     /// categories), Found, Status ("Awaiting return") and the clerk's Note (not
     /// evidence); the number, incident and found rows only with an agency file.
     /// Records carry the registered identity: an honest traveller's, or a
-    /// liar's cover (claimed origin). They never reveal a true home. (Future:
-    /// deliberately missing/corrupted records + family history.) Every
+    /// liar's cover (claimed origin). They never reveal a true home. On the
+    /// missing-record day one traveller has a relative's record instead
+    /// (FamilyRecords). Every
     /// record ends with the traveller's citizen file (FILE) and, when they
     /// were seen before this run, SEEN BEFORE with the flag of their latest
     /// verdict as of <paramref name="today"/> (CitizenFile.Groups; the
@@ -1965,12 +1966,20 @@ public sealed class CaseFactory
         if (cases == null)
             return registry;
 
+        bool seeded = false;
         foreach (CaseInstance inst in cases)
         {
             if (inst == null || string.IsNullOrWhiteSpace(inst.visitorGivenName))
                 continue;
 
             string origin = !string.IsNullOrEmpty(inst.originLabel) ? inst.originLabel : FallbackOriginLabel(inst.claimedNation, inst.claimedEra);
+            // the missing-record day (audit pc-09): the first ordinary traveller has no record, their father's or sister's is on file
+            if (!seeded && FamilyRecords.IsMissingDay(today) && !inst.isLegendary)
+            {
+                seeded = true;
+                registry.Add(FamilyRecords.Relative(inst.visitorGivenName, (inst.caseIndex & 1) == 0 ? Kin.Father : Kin.Sister, origin, UiText.Pc.Get));
+                continue;
+            }
             List<RecordGroup> fileGroups = CitizenFile.Groups(inst.file, inst.seenBefore, today, UiText.Pc.Get);
             if (inst.account != null)
             {

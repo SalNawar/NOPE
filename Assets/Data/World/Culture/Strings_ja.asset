@@ -2047,6 +2047,30 @@ MonoBehaviour:
     text: "\u5099\u8003"
     gloss: 0
     tier: 0
+  - key: records.row.relation
+    text: "\u7D9A\u67C4"
+    gloss: 0
+    tier: 0
+  - key: records.relation.father
+    text: "{0}\u306E\u7236"
+    gloss: 0
+    tier: 0
+  - key: records.relation.sister
+    text: "{0}\u306E\u59C9\u59B9"
+    gloss: 0
+    tier: 0
+  - key: records.kin.father
+    text: "\u30E8\u30E9\u30E0"
+    gloss: 0
+    tier: 0
+  - key: records.kin.sister
+    text: "\u30A4\u30EB\u30BC"
+    gloss: 0
+    tier: 0
+  - key: records.note.kin
+    text: "\u89AA\u65CF\u306E\u8A18\u9332\u3002\u65C5\u884C\u8005\u672C\u4EBA\u306E\u8A18\u9332\u306F\u6B20\u843D\u3057\u3066\u3044\u308B\u3002"
+    gloss: 0
+    tier: 0
   - key: records.note.none
     text: "\u5099\u8003\u306A\u3057\u3002"
     gloss: 0
@@ -4160,6 +4184,14 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
+  - native: "\u65C5\u884C\u8005"
+    english: traveller
+  - native: "\u6B20\u843D"
+    english: missing
+  - native: "\u7236"
+    english: father
+  - native: "\u59C9\u59B9"
+    english: sisters
   - native: "\u30a4\u30f3\u30bf\u30fc\u30db\u30f3"
     english: intercom
   - native: "\u30D9\u30C3\u30C9"

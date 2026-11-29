@@ -29888,6 +29888,42 @@
         "tier": "Flavour"
       },
       {
+        "key": "records.row.relation",
+        "text": "Relation",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "records.relation.father",
+        "text": "Father of {0}",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "records.relation.sister",
+        "text": "Sister of {0}",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "records.kin.father",
+        "text": "Joram",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "records.kin.sister",
+        "text": "Ilse",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "records.note.kin",
+        "text": "Kin record. The record of the traveller is missing.",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
         "key": "records.note.none",
         "text": "No remarks on file.",
         "gloss": "None",
@@ -35180,6 +35216,30 @@
             "text": "ملاحظة"
           },
           {
+            "key": "records.row.relation",
+            "text": "العلاقة"
+          },
+          {
+            "key": "records.relation.father",
+            "text": "والد {0}"
+          },
+          {
+            "key": "records.relation.sister",
+            "text": "أخت {0}"
+          },
+          {
+            "key": "records.kin.father",
+            "text": "يورام"
+          },
+          {
+            "key": "records.kin.sister",
+            "text": "إلزه"
+          },
+          {
+            "key": "records.note.kin",
+            "text": "سجل قريب. سجل المسافر مفقود."
+          },
+          {
             "key": "records.note.none",
             "text": "لا ملاحظات محفوظة."
           },
@@ -37269,6 +37329,30 @@
           }
         ],
         "words": [
+          {
+            "native": "العلاقة",
+            "english": "relation"
+          },
+          {
+            "native": "والد",
+            "english": "father"
+          },
+          {
+            "native": "أخت",
+            "english": "sister"
+          },
+          {
+            "native": "يورام",
+            "english": "Joram"
+          },
+          {
+            "native": "إلزه",
+            "english": "Ilse"
+          },
+          {
+            "native": "قريب",
+            "english": "relative"
+          },
           {
             "native": "جهاز",
             "english": "device"
@@ -44172,6 +44256,30 @@
             "text": "Σημείωση"
           },
           {
+            "key": "records.row.relation",
+            "text": "Συγγένεια"
+          },
+          {
+            "key": "records.relation.father",
+            "text": "Πατέρας του {0}"
+          },
+          {
+            "key": "records.relation.sister",
+            "text": "Αδελφή του {0}"
+          },
+          {
+            "key": "records.kin.father",
+            "text": "Ιωράμ"
+          },
+          {
+            "key": "records.kin.sister",
+            "text": "Ίλζε"
+          },
+          {
+            "key": "records.note.kin",
+            "text": "Αρχείο συγγενούς. Το αρχείο του ταξιδιώτη λείπει."
+          },
+          {
             "key": "records.note.none",
             "text": "Καμία παρατήρηση στο αρχείο."
           },
@@ -46261,6 +46369,30 @@
           }
         ],
         "words": [
+          {
+            "native": "Συγγένεια",
+            "english": "relation"
+          },
+          {
+            "native": "Πατέρας",
+            "english": "father"
+          },
+          {
+            "native": "Αδελφή",
+            "english": "sister"
+          },
+          {
+            "native": "Ιωράμ",
+            "english": "Joram"
+          },
+          {
+            "native": "Ίλζε",
+            "english": "Ilse"
+          },
+          {
+            "native": "συγγενούς",
+            "english": "of a relative"
+          },
           {
             "native": "ενδοεπικοινωνία",
             "english": "intercom"
@@ -52552,6 +52684,30 @@
             "text": "Nota"
           },
           {
+            "key": "records.row.relation",
+            "text": "Parentela"
+          },
+          {
+            "key": "records.relation.father",
+            "text": "Padre di {0}"
+          },
+          {
+            "key": "records.relation.sister",
+            "text": "Sorella di {0}"
+          },
+          {
+            "key": "records.kin.father",
+            "text": "Joram"
+          },
+          {
+            "key": "records.kin.sister",
+            "text": "Ilse"
+          },
+          {
+            "key": "records.note.kin",
+            "text": "Scheda di un parente. La scheda del viaggiatore manca."
+          },
+          {
             "key": "records.note.none",
             "text": "Nessuna osservazione in archivio."
           },
@@ -54641,6 +54797,34 @@
           }
         ],
         "words": [
+          {
+            "native": "Parentela",
+            "english": "relation"
+          },
+          {
+            "native": "Padre",
+            "english": "father"
+          },
+          {
+            "native": "Sorella",
+            "english": "sister"
+          },
+          {
+            "native": "Joram",
+            "english": "Joram"
+          },
+          {
+            "native": "Ilse",
+            "english": "Ilse"
+          },
+          {
+            "native": "parente",
+            "english": "relative"
+          },
+          {
+            "native": "manca",
+            "english": "is missing"
+          },
           {
             "native": "l'interfono",
             "english": "the intercom"
@@ -61040,6 +61224,30 @@
             "text": "Notiz"
           },
           {
+            "key": "records.row.relation",
+            "text": "Beziehung"
+          },
+          {
+            "key": "records.relation.father",
+            "text": "Vater von {0}"
+          },
+          {
+            "key": "records.relation.sister",
+            "text": "Schwester von {0}"
+          },
+          {
+            "key": "records.kin.father",
+            "text": "Joram"
+          },
+          {
+            "key": "records.kin.sister",
+            "text": "Ilse"
+          },
+          {
+            "key": "records.note.kin",
+            "text": "Verwandtenakte. Die Akte des Reisenden fehlt."
+          },
+          {
             "key": "records.note.none",
             "text": "Keine Vermerke vorhanden."
           },
@@ -63129,6 +63337,30 @@
           }
         ],
         "words": [
+          {
+            "native": "Beziehung",
+            "english": "relation"
+          },
+          {
+            "native": "Vater",
+            "english": "father"
+          },
+          {
+            "native": "Schwester",
+            "english": "sister"
+          },
+          {
+            "native": "Joram",
+            "english": "Joram"
+          },
+          {
+            "native": "Ilse",
+            "english": "Ilse"
+          },
+          {
+            "native": "Verwandtenakte",
+            "english": "kin record"
+          },
           {
             "native": "Sprechanlage",
             "english": "intercom"
@@ -69740,6 +69972,30 @@
             "text": "备注"
           },
           {
+            "key": "records.row.relation",
+            "text": "关系"
+          },
+          {
+            "key": "records.relation.father",
+            "text": "{0}的父亲"
+          },
+          {
+            "key": "records.relation.sister",
+            "text": "{0}的姐妹"
+          },
+          {
+            "key": "records.kin.father",
+            "text": "约拉姆"
+          },
+          {
+            "key": "records.kin.sister",
+            "text": "伊尔泽"
+          },
+          {
+            "key": "records.note.kin",
+            "text": "亲属记录。旅客本人的记录缺失。"
+          },
+          {
             "key": "records.note.none",
             "text": "无存档备注。"
           },
@@ -71829,6 +72085,14 @@
           }
         ],
         "words": [
+          {
+            "native": "父亲",
+            "english": "father"
+          },
+          {
+            "native": "姐妹",
+            "english": "sister"
+          },
           {
             "native": "对讲机",
             "english": "intercom"
@@ -77784,6 +78048,30 @@
             "text": "備考"
           },
           {
+            "key": "records.row.relation",
+            "text": "続柄"
+          },
+          {
+            "key": "records.relation.father",
+            "text": "{0}の父"
+          },
+          {
+            "key": "records.relation.sister",
+            "text": "{0}の姉妹"
+          },
+          {
+            "key": "records.kin.father",
+            "text": "ヨラム"
+          },
+          {
+            "key": "records.kin.sister",
+            "text": "イルゼ"
+          },
+          {
+            "key": "records.note.kin",
+            "text": "親族の記録。旅行者本人の記録は欠落している。"
+          },
+          {
             "key": "records.note.none",
             "text": "備考なし。"
           },
@@ -79873,6 +80161,22 @@
           }
         ],
         "words": [
+          {
+            "native": "旅行者",
+            "english": "traveller"
+          },
+          {
+            "native": "欠落",
+            "english": "missing"
+          },
+          {
+            "native": "父",
+            "english": "father"
+          },
+          {
+            "native": "姉妹",
+            "english": "sisters"
+          },
           {
             "native": "インターホン",
             "english": "intercom"

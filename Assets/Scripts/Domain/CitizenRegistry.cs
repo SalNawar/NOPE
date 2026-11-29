@@ -71,10 +71,12 @@ public sealed class RecordGroup
 public sealed class CitizenRecord
 {
     /// <summary>A record of <paramref name="fullName"/> (<paramref name="number"/>: the agency number, blank when none is on file) with <paramref name="groups"/> (copied; null is none).</summary>
-    public CitizenRecord(string fullName, string number, IEnumerable<RecordGroup> groups)
+    public CitizenRecord(string fullName, string number, IEnumerable<RecordGroup> groups, Kin? kin = null, string relativeOf = null)
     {
         FullName = fullName;
         Number = number;
+        Kin = kin;
+        RelativeOf = relativeOf;
         Groups = groups != null ? groups.Where(g => g != null).ToArray() : Array.Empty<RecordGroup>();
     }
 
@@ -87,6 +89,12 @@ public sealed class CitizenRecord
     /// <summary>The record's groups, in order.</summary>
     public IReadOnlyList<RecordGroup> Groups { get; }
 
+    /// <summary>How this record's person is kin to a traveller whose own record is missing (FamilyRecords); null for an ordinary record.</summary>
+    public Kin? Kin { get; }
+
+    /// <summary>The registered name of the traveller whose kin this is; null for an ordinary record.</summary>
+    public string RelativeOf { get; }
+
     /// <summary>The record's identity in pick keys (PickKeys.Record): the trimmed number, else the name.</summary>
     public string Id => string.IsNullOrWhiteSpace(Number) ? FullName : Number.Trim();
 }
@@ -95,9 +103,8 @@ public sealed class CitizenRecord
 /// The agency's citizen master record: today's records, in order. The Records
 /// tab's lookup by name or number is search's (the index scoped to Records,
 /// redesign phase 19: IndexEntries.Records), so search and the lookup find the
-/// same records. Future (noted, not built): deliberately missing/corrupted
-/// records that force indirect verification via family history (father/sister
-/// records).
+/// same records. A traveller's own record may be missing for a day: then a
+/// relative's record (FamilyRecords) is on file, found by the shared surname.
 /// </summary>
 public sealed class CitizenRegistry
 {
