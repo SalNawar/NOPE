@@ -360,6 +360,27 @@ public sealed class CityR17Traffic
         public bool Changing => LcFrom != null;
     }
 
+    private static readonly Lane DressingLane = new Lane { Id = "dressing" };
+
+    /// <summary>
+    /// A vehicle for the dressing layer (<see cref="CityR17Dressing"/>): the type's dims and one of its liveries, on no
+    /// lane and in no list of the sim, drawing no number from the sim's stream (so the golden record stays whole).
+    /// </summary>
+    public Vehicle MakeDressing(string type, int livery)
+    {
+        TypeInfo ti = _types[_typeIndex[type]];
+        double[][] pick = ti.Livery[livery % ti.Livery.Length];
+        return new Vehicle
+        {
+            Type = _typeIndex[type], Model = ti.ModelIndex, Heavy = ti.Heavy, Len = ti.Len, Sx = ti.Sx, Sy = ti.Sy, Sz = ti.Sz,
+            Ar = pick[0][0], Ag = pick[0][1], Ab = pick[0][2], Br = pick[1][0], Bg = pick[1][1], Bb = pick[1][2],
+            Lane = DressingLane,
+        };
+    }
+
+    /// <summary>The ink hull weight of a vehicle whose length is dev screen px (the page's ramp: none under 7 px, full from 26, thicker up close).</summary>
+    public static double InkFor(double dev) => dev < 7 ? 0 : dev < 16 ? 0.5 * (dev - 7) / 9 : dev < 26 ? 0.5 + 0.5 * (dev - 16) / 10 : dev < 64 ? 1 : dev < 84 ? 1 + 0.5 * (dev - 64) / 20 : 1.5;
+
     private Vehicle MakeVehicle(int type, Lane lane, double s, double v)
     {
         TypeInfo ti = _types[type];
@@ -1046,7 +1067,7 @@ public sealed class CityR17Traffic
             q.Slot = LaneSlot(l, q.S, Z);
             q.Haze = CityR17Json.Clamp(0.5 * (Z - 220) / 2400, 0, 0.5);
             double dev = lenPx * pxPerPlate;
-            q.Ink = dev < 7 ? 0 : dev < 16 ? 0.5 * (dev - 7) / 9 : dev < 26 ? 0.5 + 0.5 * (dev - 16) / 10 : dev < 64 ? 1 : dev < 84 ? 1 + 0.5 * (dev - 64) / 20 : 1.5;
+            q.Ink = InkFor(dev);
             int blink = 0;
             if (q.LcFrom != null && q.LcT < q.LcDur * 0.6)
             {

@@ -40,6 +40,7 @@ public sealed class CityR17 : MonoBehaviour
     private CityR17ConfigSO _config;
     private CityR17Scene _scene;
     private CityR17Traffic _sim;
+    private CityR17Dressing _dressing;
     private CityR17Stage _stage;
     private CityR17Look _look;
     private Material _present;
@@ -136,6 +137,9 @@ public sealed class CityR17 : MonoBehaviour
             _sim.Prefill();
             _sim.Settle(_framing.PxPerPlate);
             _stage.Traffic = new CityR17TrafficDraw(_sim, traffic, models, config.vehicleShader, config.hullPush, config.glint);
+            _dressing = new CityR17Dressing(_sim, traffic, config.dressingCount, config.dressingLenPx, config.dressingSpeed, _scene.PlateW);
+            _dressing.Update(_sim.SimT, _framing.PxPerPlate);
+            _stage.Traffic.Extra = _dressing.Vehicles;
             if (config.presentShader == null)
                 throw new InvalidOperationException("the config lacks the present shader");
             _present = new Material(config.presentShader) { name = "City R17 present", hideFlags = HideFlags.DontSave };
@@ -220,6 +224,7 @@ public sealed class CityR17 : MonoBehaviour
             _sinceRender = 0f;
         }
         _sim.Update(_pending, _framing.PxPerPlate);
+        _dressing.Update(_sim.SimT, _framing.PxPerPlate);
         _pending = 0f;
         double pan = _framing.MaxPan > 0 ? _look.X * _framing.MaxPan : 0;
         var state = new CityR17Stage.FrameState

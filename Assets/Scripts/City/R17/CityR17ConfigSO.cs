@@ -149,6 +149,16 @@ public sealed class CityR17ConfigSO : ScriptableObject
         new RainLayer { afterPlane = 10, speed = 1150f, scale = 0.5f, color = new Color(0.90f, 0.95f, 1f), alpha = 0.8f, veil = 0f, parallax = 1f, streaks = 100, length = new Vector2(36f, 70f), width = 1 },
     };
 
+    [Header("Dressing traffic")]
+    [Tooltip("Extra cars on two near lanes, outside the r17 sim's golden count (city-22, city-38). 0: none. Read when the city is built.")]
+    public int dressingCount = 8;
+
+    [Tooltip("How long a dressing car is on the plate (plate px; 100 is about 20 px in the hall's front windows).")]
+    public float dressingLenPx = 100f;
+
+    [Tooltip("How fast the dressing cars move (metres a second).")]
+    public float dressingSpeed = 14f;
+
     [Header("Budget")]
     [Tooltip("The city's CPU budget a frame (ms): over it, the hall windows' redraw rate halves until it fits.")]
     public float budgetMs = 2f;
