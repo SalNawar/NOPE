@@ -164,6 +164,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         briefingPanel.SetActive(true);
         FitStory(page.StoryLines);
         FillLead(new[] { debt[0], debt[1] });
+        FitMain();
         ClearMemo();
         UiAppear.Of(briefingPanel, AppearStyle.Drop).Open(); // the morning paper drops in and settles like paper (the game feel)
         Sounds.Play(SoundCues.DayStart);
@@ -249,18 +250,31 @@ public sealed class DayFlowUIController : MonoBehaviour
             shown--;
         }
 
+        // The side column's dummy type (the scene's "Side0_<line>" bars, 9 lines from 0.34 down to the foot) is spread from under the text to the foot, so no empty band lies between them (documents-08).
         float bottom = paper.InverseTransformPoint(rect.TransformPoint(briefingStoryText.textBounds.min)).y;
+        float sideTop = lines.Count == 0 ? page.yMin + SideTop * page.height : bottom - StoryMemoGap;
+        float sideFoot = page.yMin + StoryFoot * page.height;
         foreach (Transform bar in paper)
-            if (bar.name.StartsWith("Side", StringComparison.Ordinal))
-                bar.gameObject.SetActive(lines.Count == 0 || paper.InverseTransformPoint(bar.position).y < bottom - StoryMemoGap);
+        {
+            if (!bar.name.StartsWith("Side", StringComparison.Ordinal) || !int.TryParse(bar.name.Substring(bar.name.IndexOf('_') + 1), out int line))
+                continue;
+            float y = sideFoot + (1f - (line + 0.5f) / SideLines) * (sideTop - sideFoot);
+            var r = (RectTransform)bar;
+            r.anchorMin = new Vector2(r.anchorMin.x, (y - page.yMin) / page.height);
+            r.anchorMax = new Vector2(r.anchorMax.x, r.anchorMin.y);
+            bar.gameObject.SetActive(sideTop - sideFoot >= 0.05f * page.height);
+        }
     }
+
+    /// <summary>The scene's side dummy type: its top (share of the paper's height) and its line count (OfficeSceneUIBuilder.Paper).</summary>
+    private const float SideTop = 0.34f;
+    private const int SideLines = 9;
 
     /// <summary>
     /// Prints two short articles in the lower main column, in place of its grey
     /// dummy type (documents-08): each a copy of the story's text in one half
     /// of the column's box (0.03 to 0.64 of the paper's width, 0.09 to 0.27 of
-    /// its height), so the column is full and the memo (right of 0.64) never
-    /// covers it. Lines that are null or blank leave the dummy type as it is.
+    /// its height), so the memo (right of 0.64) never covers it; FitMain sets their size and place. Lines that are null or blank leave the dummy type as it is.
     /// </summary>
     private void FillLead(IReadOnlyList<string> articles)
     {
@@ -278,8 +292,8 @@ public sealed class DayFlowUIController : MonoBehaviour
                 at.name = "LeadArticle" + i;
                 var r = (RectTransform)at;
                 float x0 = 0.03f + i * 0.31f;
-                r.anchorMin = new Vector2(x0, 0.13f - LeadDrop);
-                r.anchorMax = new Vector2(x0 + 0.28f, 0.31f - LeadDrop);
+                r.anchorMin = new Vector2(x0, 0.13f);
+                r.anchorMax = new Vector2(x0 + 0.28f, 0.31f); // FitMain sets the height
                 r.offsetMin = r.offsetMax = Vector2.zero;
             }
             if (at == null)
@@ -292,15 +306,103 @@ public sealed class DayFlowUIController : MonoBehaviour
         foreach (Transform bar in paper)
             if (bar.name.StartsWith("Lead", StringComparison.Ordinal) && !bar.name.StartsWith("LeadArticle", StringComparison.Ordinal))
                 bar.gameObject.SetActive(!any);
-        if (any && paper.Find("RuleStory") is RectTransform rule)
-        {
-            rule.anchorMin = new Vector2(rule.anchorMin.x, 0.32f - LeadDrop);
-            rule.anchorMax = new Vector2(rule.anchorMax.x, 0.32f - LeadDrop);
-        }
     }
 
-    /// <summary>How far (share of the paper's height) the two articles and the rule above them sit below the scene's place, so the gap under the deck and the foot under the articles are both under 15 percent of the paper (documents-08).</summary>
-    private const float LeadDrop = 0.04f;
+    /// <summary>The top and the foot of the main column's stack, as shares of the paper's height: under the date rule (0.74) and over the Start Shift plate.</summary>
+    private const float MainTop = 0.735f, MainFoot = 0.085f;
+
+    /// <summary>The type of the headline, the deck and the two articles grows by one factor between these limits (documents-08).</summary>
+    private const float MainScaleMin = 0.75f, MainScaleMax = 1.6f, MainScaleStep = 0.05f;
+
+    /// <summary>The widest gap the stack may keep and the least gap (shares of the paper's height).</summary>
+    private const float MainGapMax = 0.04f, MainGapMin = 0.012f;
+
+    private float _headBase, _deckBase, _artBase;
+
+    /// <summary>
+    /// Fills the main column (documents-08: day 1 had an empty band of 14.9
+    /// percent of the paper): the headline, the deck, the rule and the two
+    /// articles stack down from the date rule to the Start Shift plate. The
+    /// text is fixed, so only the type can fill the room: it grows by the
+    /// least factor at which the gaps between the blocks are under
+    /// <see cref="MainGapMax"/>, and the rest of the room is shared in equal
+    /// gaps. The panel must be active (the text is measured).
+    /// </summary>
+    private void FitMain()
+    {
+        if (briefingHeadlineText == null || briefingDeckText == null || briefingStoryText == null)
+            return;
+        var paper = (RectTransform)briefingStoryText.transform.parent;
+        var articles = new List<TMP_Text>();
+        for (int i = 0; i < 2; i++)
+            if (paper.Find("LeadArticle" + i) is Transform t && t.gameObject.activeSelf)
+                articles.Add(t.GetComponent<TMP_Text>());
+        var rule = paper.Find("RuleStory") as RectTransform;
+        if (articles.Count == 0 || rule == null)
+            return; // no articles: the scene's own layout stands
+        if (_headBase <= 0f)
+        {
+            _headBase = Mathf.Max(briefingHeadlineText.fontSizeMax, briefingHeadlineText.fontSize);
+            _deckBase = Mathf.Max(briefingDeckText.fontSizeMax, briefingDeckText.fontSize);
+            _artBase = Mathf.Max(briefingStoryText.fontSizeMax, StoryTypeFloor);
+        }
+        Rect page = paper.rect;
+        bool deck = !string.IsNullOrWhiteSpace(briefingDeckText.text);
+        float room = (MainTop - MainFoot) * page.height;
+        int gaps = deck ? 5 : 4;
+
+        float Height(TMP_Text t, float size)
+        {
+            var r = (RectTransform)t.transform;
+            t.enableAutoSizing = false;
+            t.fontSize = size;
+            return t.GetPreferredValues(t.text, (r.anchorMax.x - r.anchorMin.x) * page.width + r.offsetMax.x - r.offsetMin.x, 0f).y;
+        }
+        float Stack(float k, out float head, out float dk, out float art)
+        {
+            head = Height(briefingHeadlineText, _headBase * k);
+            dk = deck ? Height(briefingDeckText, _deckBase * k) : 0f;
+            art = 0f;
+            foreach (TMP_Text a in articles)
+                art = Mathf.Max(art, Height(a, Mathf.Max(StoryTypeFloor, _artBase * k)));
+            return head + dk + art + 2f; // 2: the rule
+        }
+
+        float scale = MainScaleMin;
+        for (float k = MainScaleMin; k <= MainScaleMax + 0.001f; k += MainScaleStep)
+        {
+            float used = Stack(k, out _, out _, out _);
+            if (k > MainScaleMin && used > room - gaps * MainGapMin * page.height)
+                break;
+            scale = k;
+            if (used >= room - gaps * MainGapMax * page.height)
+                break;
+        }
+
+        float h = Stack(scale, out float headH, out float deckH, out float artH);
+        float gap = Mathf.Max(0f, (room - h) / gaps);
+        float y = page.yMin + MainTop * page.height - gap;
+        void Place(RectTransform r, float height)
+        {
+            r.anchorMin = new Vector2(r.anchorMin.x, (y - height - page.yMin) / page.height);
+            r.anchorMax = new Vector2(r.anchorMax.x, (y - page.yMin) / page.height);
+            r.offsetMin = new Vector2(r.offsetMin.x, 0f);
+            r.offsetMax = new Vector2(r.offsetMax.x, 0f);
+        }
+        Place((RectTransform)briefingHeadlineText.transform, headH);
+        y -= headH + gap;
+        if (deck)
+        {
+            Place((RectTransform)briefingDeckText.transform, deckH);
+            y -= deckH + gap;
+        }
+        float ruleAt = (y - page.yMin) / page.height;
+        rule.anchorMin = new Vector2(rule.anchorMin.x, ruleAt);
+        rule.anchorMax = new Vector2(rule.anchorMax.x, ruleAt);
+        y -= 2f + gap;
+        foreach (TMP_Text a in articles)
+            Place((RectTransform)a.transform, artH);
+    }
 
     /// <summary>The story column's foot as a fraction of the paper's height (the column rule's foot).</summary>
     private const float StoryFoot = 0.13f;
