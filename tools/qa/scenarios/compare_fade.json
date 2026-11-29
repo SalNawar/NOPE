@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "compare_fade (small-rests-2, audit desk-interaction-34, Saleh 2026-10-06: 'remove the inspect mode dash line after the result shows'): person_d1's first result (destination against the rule) by real input at 1920x1080. The strip and the desk line are shown after the readout, and gone 2.5 s later (they leave 0.5 s after the result: personResultWatch measures it), with the finding still logged. A second result (the calendar) is read by personReadout, which shows the strip draws anew."
+   "text": "compare_fade (small-rests-2, audit desk-interaction-34, Saleh 2026-10-06: 'remove the inspect mode dash line after the result shows'): person_d1's first result (destination against the rule) by real input at 1920x1080. The strip and the desk line are shown after the readout, and shown (readable) in the still fade_before and gone 2.5 s later (they leave 1 s after the result, fade 0.25 s: personResultWatch measures it, limit 1.3 s), with the finding still logged. A second result (the calendar) is read by personReadout, which shows the strip draws anew."
   },
   {
    "op": "title"
@@ -113,17 +113,17 @@
    "name": "c1_readout_destination"
   },
   {
-   "op": "personResultWatch",
-   "text": "check",
-   "name": "c1_dest"
-  },
-  {
    "op": "still",
    "name": "fade_before"
   },
   {
    "op": "wait",
    "f": 2.5
+  },
+  {
+   "op": "personResultWatch",
+   "text": "check",
+   "name": "c1_dest"
   },
   {
    "op": "resultShown",

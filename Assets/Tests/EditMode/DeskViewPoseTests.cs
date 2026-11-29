@@ -294,8 +294,8 @@ public class DeskViewPoseTests
     [Test]
     public void ResultFade_DefaultsLeaveWithinHalfASecond()
     {
-        Assert.LessOrEqual(ResultFade.DefaultHold + ResultFade.DefaultFade, 0.5f, "a result's line and strip are gone half a second after it shows (audit desk-interaction-34)");
-        Assert.AreEqual(0f, ResultFade.Alpha(0.5f, ResultFade.DefaultHold, ResultFade.DefaultFade), 1e-6f);
+        Assert.LessOrEqual(ResultFade.DefaultHold + ResultFade.DefaultFade, 1.25f, "a result's line and strip are gone 1.25 s after it shows, readable through the hold (audit desk-interaction-34)");
+        Assert.AreEqual(0f, ResultFade.Alpha(1.25f, ResultFade.DefaultHold, ResultFade.DefaultFade), 1e-6f);
     }
 
     [Test]

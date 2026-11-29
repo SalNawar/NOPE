@@ -195,7 +195,7 @@ public sealed class CompareController : MonoBehaviour
     }
 
     /// <summary>
-    /// Fades a kept line out 1.5 s after it showed (MotionTuningSO.resultHoldSeconds; Saleh 2026-10-06,
+    /// Fades a kept line out 1 s after it showed (MotionTuningSO.resultHoldSeconds; Saleh 2026-10-06,
     /// "remove the inspect mode dash line after the result shows"), and takes it away at once when the
     /// player presses anywhere in a later frame (any other action). The logged difference stays in the Deviation Report.
     /// </summary>

@@ -36,7 +36,7 @@ using UnityEngine.UI;
 /// inspect mode's (Saleh 2026-10-06: "inspect mode thing stays after the
 /// result is made, the dash line"): the dashed line follows the pointer only
 /// while a value is held; a result draws its solid line and label instead,
-/// which go by themselves (1.5 s, then an eased fade: MotionTuningSO.resultHoldSeconds) or as the player moves on (the next left-press that makes no new
+/// which go by themselves (1 s, then an eased fade: MotionTuningSO.resultHoldSeconds) or as the player moves on (the next left-press that makes no new
 /// result, or a new value held) and with inspect mode (leaving it clears the
 /// line and lets go of a held value); outside inspect mode nothing is drawn
 /// over the office. The office compare readout (bottom centre) shows the pair too. A logged
