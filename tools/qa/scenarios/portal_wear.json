@@ -3,7 +3,7 @@
   "owner": "PORTAL-WEAR",
   "seed": 12345,
   "steps": [
-    { "op": "note", "text": "portal-wear (gameplay-progression-23): day 1 (long before day 4's schedule is built), the repair of portal 02 is owned and its wear is over the limit. The Portals app prints the wear line; in Orders a click on the repair card and on the Service button orders the paid service once; the next day portal 02 is under maintenance in the Portals app." },
+    { "op": "note", "text": "portal-wear (gameplay-progression-23): day 1 (long before day 4's schedule is built), the repair of portal 02 is owned and its wear is over the limit. The Portals app prints the wear line; in Orders the wheel and a click choose the repair card and a click on the Service button order the paid service once; the next day portal 02 is under maintenance in the Portals app." },
     { "op": "title" },
     { "op": "res", "w": 1920, "h": 1080 },
     { "op": "newRun", "text": "Biscuit" },
@@ -24,6 +24,8 @@
     { "op": "click", "target": "App_orders" },
     { "op": "wait", "f": 1.5 },
     { "op": "still", "name": "d4_orders_before" },
+    { "op": "portalWearSelect" },
+    { "op": "still", "name": "d4_orders_card" },
     { "op": "portalWearService" },
     { "op": "still", "name": "d4_orders_serviced" },
     { "op": "jumpDay", "n": 5 },

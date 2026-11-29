@@ -34,7 +34,7 @@ using UnityEngine.UI;
 /// <item><c>uipcEnter</c>: Enter on the chosen card acts once per press, and two quick presses act once (BUG-58a, CODE-117).</item>
 /// <item><c>uipcZoom</c>: Ctrl+= twice zooms the Orders tree to 150 %.</item>
 /// <item><c>uipcRestore</c>: Orders scrolled by the wheel, minimised by its title bar's button and restored by its taskbar button keeps its scroll, its chosen card and its zoom (BUG-58a, CODE-114).</item>
-/// <item><c>portalWearArrange</c>, <c>portalWearService</c>, <c>portalWearDay</c>: portal wear (gameplay-progression-23): the repair of portal 02 owned with wear over the limit and money to spend (arranged before the shift); a click on its Orders card and on the action button orders the paid service once (charged once, wear cleared, booked); the next day the Portals schedule has portal 02 under maintenance.</item>
+/// <item><c>portalWearArrange</c>, <c>portalWearSelect</c>, <c>portalWearService</c>, <c>portalWearDay</c>: portal wear (gameplay-progression-23): the repair of portal 02 owned with wear over the limit and money to spend (arranged before the shift); the mouse wheel and a click choose its Orders card and a click on the action button orders the paid service once (charged once, wear cleared, booked); the next day the Portals schedule has portal 02 under maintenance.</item>
 /// <item><c>uipcBalance</c>: with the Citizen Account open and scrolled, money arriving redraws it in place, and the Account, Orders and the office's credits readout show the same balance (BUG-58a, CODE-121).</item>
 /// </list>
 /// Compiled only in the editor and QA player builds.
@@ -73,6 +73,7 @@ public static class UiPcRigOps
         QaRunner.RegisterOp("uipcBalance", Balance);
         QaRunner.RegisterOp("uipcTray", Tray);
         QaRunner.RegisterOp("portalWearArrange", PortalWearArrange);
+        QaRunner.RegisterOp("portalWearSelect", PortalWearSelect);
         QaRunner.RegisterOp("portalWearService", PortalWearService);
         QaRunner.RegisterOp("portalWearDay", PortalWearDay);
     }
@@ -998,15 +999,14 @@ public static class UiPcRigOps
         runner.Assert("portalWear.arrange", "PORTAL-WEAR", world.GetCounter(PortalWear.Key(2)) == config.portalWearLimit + 5, $"wear {world.GetCounter(PortalWear.Key(2))}, money {world.money}", "the repair is owned and portal 02 is worn past the limit");
     }
 
-    /// <summary>With Orders open: a click on portal 02's repair card, then on the action button, orders the service once: the cost leaves the wallet, the wear is back to 0 and tomorrow's maintenance is booked.</summary>
-    private static IEnumerator PortalWearService(QaRunner runner, QaStep step)
+    /// <summary>With Orders open: the wheel scrolls the tree to portal 02's repair card, as a player's would (at most 40 notches), and a click chooses it; the card shows the wear and the action button the service.</summary>
+    private static IEnumerator PortalWearSelect(QaRunner runner, QaStep step)
     {
-        WorldState world = RunManager.HasInstance ? RunManager.Instance.World : null;
         ContentLibrarySO lib = RunManager.HasInstance ? RunManager.Instance.Library : null;
         OrdersWindow orders = QaGame.Find<OrdersWindow>();
-        if (world == null || lib == null || orders == null)
+        if (lib == null || orders == null)
         {
-            runner.Assert("portalWear.service", "PORTAL-WEAR", false, "no run or no Orders app", "open Orders in the office first");
+            runner.Assert("portalWear.select", "PORTAL-WEAR", false, "no run or no Orders app", "open Orders in the office first");
             yield break;
         }
         Transform node = FindDeep(orders.transform, "Node_repair_portal_02");
@@ -1014,7 +1014,6 @@ public static class UiPcRigOps
         Vector2? over = tree != null ? QaGame.ScreenPoint(tree.gameObject) : null;
         if (node != null && over.HasValue)
         {
-            // the card lies below the first cards: the wheel scrolls the tree to it, as a player's would (at most 40 notches)
             yield return runner.Input.MoveTo(over.Value, 5);
             for (int notch = 0; notch < 40 && !InView(orders, node); notch++)
             {
@@ -1022,13 +1021,25 @@ public static class UiPcRigOps
                 yield return QaGame.Frames(3);
             }
         }
-        if (node == null || !InView(orders, node))
+        bool inView = node != null && InView(orders, node);
+        if (inView)
         {
-            runner.Assert("portalWear.service", "PORTAL-WEAR", false, node == null ? "no card for repair_portal_02" : "the card is out of the tree's view", "the Portals card must be in view");
+            yield return ClickObject(runner, node);
+            yield return QaGame.Frames(5);
+        }
+        runner.Assert("portalWear.select", "PORTAL-WEAR", inView && orders.Chosen != null, node == null ? "no card for repair_portal_02" : $"card in view {inView}, chosen {orders.Chosen ?? "none"}", "the Portals card is scrolled into view and chosen by the mouse");
+    }
+
+    /// <summary>With portal 02's card chosen: one click on the action button orders the service once: the cost leaves the wallet, the wear is back to 0 and tomorrow's maintenance is booked.</summary>
+    private static IEnumerator PortalWearService(QaRunner runner, QaStep step)
+    {
+        WorldState world = RunManager.HasInstance ? RunManager.Instance.World : null;
+        OrdersWindow orders = QaGame.Find<OrdersWindow>();
+        if (world == null || orders == null)
+        {
+            runner.Assert("portalWear.service", "PORTAL-WEAR", false, "no run or no Orders app", "open Orders in the office first");
             yield break;
         }
-        yield return ClickObject(runner, node);
-        yield return QaGame.Frames(5);
         Transform button = FindDeep(orders.transform, "ActionButton");
         bool shown = button != null && button.gameObject.activeInHierarchy;
         TMP_Text label = shown ? button.GetComponentInChildren<TMP_Text>(true) : null;
@@ -1039,7 +1050,7 @@ public static class UiPcRigOps
         int cost = OrderBook.ServiceCost;
         bool ok = shown && money - world.money == cost && world.GetCounter(PortalWear.Key(2)) == 0 && OrderBook.ServiceBooked(world, 2) && wear > 0;
         runner.Assert("portalWear.service", "PORTAL-WEAR", ok, $"button '{text}', charged {money - world.money} (cost {cost}), wear {wear}->{world.GetCounter(PortalWear.Key(2))}, booked {OrderBook.ServiceBooked(world, 2)}",
-            "one click on the card and one on the action button order the service once");
+            "one click on the action button orders the service once");
     }
 
     /// <summary>The day after the service: the schedule has portal 02 under maintenance, serviced, and nobody leaves through it.</summary>
