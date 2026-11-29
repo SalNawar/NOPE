@@ -59,6 +59,9 @@ public sealed class CityR17 : MonoBehaviour
     /// <summary>True while the full-screen city view shows (the city view's fade is above 0).</summary>
     public bool ViewShown { get; set; }
 
+    /// <summary>The hall's night share (0 day, 1 night) the city view reads from the hour; it fades the Justice Hall's spotlights.</summary>
+    public float Night { get; set; }
+
     /// <summary>True when today rains on the city (CityWeather.Rains over the day's seed and GameConfigSO.rainChance; the cheat's forced state wins; clear without a run).</summary>
     public static bool Rains
     {
@@ -227,7 +230,7 @@ public sealed class CityR17 : MonoBehaviour
         _sim.Update(_pending, _framing.PxPerPlate);
         _dressing.Update(_sim.SimT, _framing.PxPerPlate);
         _pending = 0f;
-        double pan = _framing.MaxPan > 0 ? _look.X * _framing.MaxPan : 0;
+        double pan = _framing.MaxPan > 0 ? _look.X * _framing.MaxPan * _config.panShare : 0;
         var state = new CityR17Stage.FrameState
         {
             Seconds = _clock,
@@ -236,6 +239,7 @@ public sealed class CityR17 : MonoBehaviour
             Pan = pan,
             Reduced = reduced,
             Rain = Rains,
+            Night = Night,
         };
         ReadCulture(ref state);
         _stage.Render(state);
