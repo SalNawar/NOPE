@@ -1,0 +1,81 @@
+{
+ "name": "pc_tint",
+ "owner": "small-pc",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "small-pc (pc-30): the PC desktop with the leading culture greece, then egypt, for the before and after of the tint."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 5
+  },
+  {
+   "op": "waitOffice",
+   "n": 5
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "AddMoney",
+   "n": 500
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_none"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "greece"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_greece"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "egypt"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_egypt"
+  }
+ ]
+}
