@@ -1,0 +1,76 @@
+{
+ "name": "pc_apps_fit",
+ "owner": "small-pc",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "small-pc (pc-28, pc-25): every PC app opens inside the glass, above a minimum size, with a close button and a draggable title bar, at 1920x1080 and 1280x1024."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 5
+  },
+  {
+   "op": "waitOffice",
+   "n": 5
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "AddMoney",
+   "n": 500
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "uipcWindows",
+   "name": "1920x1080"
+  },
+  {
+   "op": "still",
+   "name": "apps_1920"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "uipcWindows",
+   "name": "1280x1024"
+  },
+  {
+   "op": "still",
+   "name": "apps_1280"
+  }
+ ]
+}
