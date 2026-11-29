@@ -37,6 +37,7 @@ public sealed class CityR17Stage : IDisposable
     private readonly Material _sprite, _lamp;
     private readonly Mesh _quad;
     private readonly Texture2D _soft;
+    private readonly Texture2D _beam;
     private readonly Mesh[] _lampMeshes;
     private readonly Color32[][] _lampColors;
     private readonly List<CityR17Lamp>[] _lampsByPlane;
@@ -73,7 +74,8 @@ public sealed class CityR17Stage : IDisposable
         _sprite = NewMaterial(config.spriteShader, "City R17 sprites");
         _lamp = NewMaterial(config.lampShader, "City R17 lamps");
         _quad = UnitQuad();
-        _soft = SoftTile();
+        _soft = SoftTile(false);
+        _beam = SoftTile(true);
 
         _planeTex = new Texture2D[scene.Planes.Length];
         _planeRect = new CityR17Rect[scene.Planes.Length];
@@ -594,12 +596,12 @@ public sealed class CityR17Stage : IDisposable
             double deg = 90 - CityR17Fx.SpotAngle(_f.Seconds, lean, _config.spotSweep, _config.spotPeriod * (1 + 0.3 * i), 0.5 * i, _f.Reduced);
             Matrix4x4 m = Matrix4x4.TRS(new Vector3((float)WorldX(_config.spotFoot.x + i * _config.spotGap, f), (float)-PlacedY(_config.spotFoot.y, f), 0), Quaternion.Euler(0, 0, (float)deg),
                                         new Vector3(_config.spotSize.x, _config.spotSize.y, 1)) * Matrix4x4.Translate(new Vector3(0, -0.5f, 0));
-            Sprite(cmd, PassAdd, _soft, 1, 1, new CityR17Rect(0, 0, 1, 1), m, tint, NoHaze);
+            Sprite(cmd, PassAdd, _beam, 1, 1, new CityR17Rect(0, 0, 1, 1), m, tint, NoHaze);
         }
     }
 
-    /// <summary>The streak and beam texture: white, its alpha strongest at the start (u = 0) and fading to nothing along its length, soft across it.</summary>
-    private static Texture2D SoftTile()
+    /// <summary>The streak and beam texture: white, soft across, fading to nothing along its length. The streak is strongest at u = 0; the beam (<paramref name="rampFoot"/>) grows from 0 over its first fifth so its foot shows no hard edge.</summary>
+    private static Texture2D SoftTile(bool rampFoot)
     {
         const int W = 64, H = 32;
         var px = new Color32[W * H];
@@ -608,13 +610,19 @@ public sealed class CityR17Stage : IDisposable
             double across = Math.Pow(Math.Sin(Math.PI * (y + 0.5) / H), 1.5);
             for (int x = 0; x < W; x++)
             {
-                double along = Math.Pow(1 - (x + 0.5) / W, 1.2);
+                double u = (x + 0.5) / W;
+                double along = Math.Pow(1 - u, 1.2);
+                if (rampFoot)
+                {
+                    double r = Math.Min(1, u / 0.2);
+                    along *= r * r * (3 - 2 * r);
+                }
                 px[y * W + x] = new Color32(255, 255, 255, (byte)Math.Round(255 * along * across));
             }
         }
         var tex = new Texture2D(W, H, TextureFormat.RGBA32, false, true)
         {
-            name = "City R17 soft streak",
+            name = rampFoot ? "City R17 beam" : "City R17 soft streak",
             wrapMode = TextureWrapMode.Clamp,
             filterMode = FilterMode.Bilinear,
             hideFlags = HideFlags.DontSave,
@@ -968,6 +976,7 @@ public sealed class CityR17Stage : IDisposable
         CityR17.Release(_lamp);
         CityR17.Release(_quad);
         CityR17.Release(_soft);
+        CityR17.Release(_beam);
         foreach (Mesh m in _lampMeshes)
             if (m != null)
                 CityR17.Release(m);
