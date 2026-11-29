@@ -1010,6 +1010,18 @@ public static class UiPcRigOps
             yield break;
         }
         Transform node = FindDeep(orders.transform, "Node_repair_portal_02");
+        TreeScrollRect tree = orders.GetComponentInChildren<TreeScrollRect>(true);
+        Vector2? over = tree != null ? QaGame.ScreenPoint(tree.gameObject) : null;
+        if (node != null && over.HasValue)
+        {
+            // the card lies below the first cards: the wheel scrolls the tree to it, as a player's would (at most 40 notches)
+            yield return runner.Input.MoveTo(over.Value, 5);
+            for (int notch = 0; notch < 40 && !InView(orders, node); notch++)
+            {
+                yield return Wheel(runner, -1f);
+                yield return QaGame.Frames(3);
+            }
+        }
         if (node == null || !InView(orders, node))
         {
             runner.Assert("portalWear.service", "PORTAL-WEAR", false, node == null ? "no card for repair_portal_02" : "the card is out of the tree's view", "the Portals card must be in view");
