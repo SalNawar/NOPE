@@ -189,7 +189,7 @@ public sealed class CityR17ConfigSO : ScriptableObject
     public int spotPlane = 7;
 
     [Tooltip("How much of the spotlights' opacity shows by day and at night (city-02): the hall's night share blends from the first to the second. Night is above 1 because the hour's tint darkens the city and the beams with it.")]
-    public float spotDay = 0f, spotNight = 1.6f;
+    public float spotDay = 0f, spotNight = 2f;
 
     [Tooltip("The spotlights' colour (a pale lamp white).")]
     public Color spotColor = new Color(1f, 0.94f, 0.78f);
