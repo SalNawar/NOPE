@@ -486,7 +486,7 @@ public sealed class CityR17Stage : IDisposable
         var haze = new Vector4((float)hz[0], (float)hz[1], (float)hz[2], (float)Math.Min(0.85, plane.Haze));
         CityR17Art.Entry e = Entry("Planes/" + plane.File);
         Sprite(cmd, PassAlpha, tex, e.SizeW, e.SizeH, new CityR17Rect(0, 0, e.SizeW, e.SizeH), Placed(r.X, r.Y, r.W, r.H, plane.Parallax), White, haze,
-            blurPx: p < _config.planeBlur.Length ? _config.planeBlur[p] : 0f);
+            blurPx: _config.farBlur * Math.Max(0f, 1f - p / (float)_config.blurPlanes));
     }
 
     /// <summary>The far planes P01 (and P02 from slot 2) written into depth as the nearest thing, so the far traffic never draws on a megatower face (the page cuts slots 1-4 with the towers' own alpha).</summary>
@@ -587,12 +587,13 @@ public sealed class CityR17Stage : IDisposable
         double f = _scene.ParallaxOf(p);
         Color c = _config.spotColor;
         var tint = new Vector4(c.r, c.g, c.b, _config.spotAlpha);
-        foreach (CityR17ConfigSO.Spot s in _config.spots)
+        for (int i = 0; i < 2; i++)
         {
-            // degrees from straight up, + to the right: a beam pointing up is 90 degrees in the world
-            double deg = 90 - CityR17Fx.SpotAngle(_f.Seconds, s.rest, s.sweep, s.period, s.phase, _f.Reduced);
-            Matrix4x4 m = Matrix4x4.TRS(new Vector3((float)WorldX(s.at.x, f), (float)-PlacedY(s.at.y, f), 0), Quaternion.Euler(0, 0, (float)deg), new Vector3(s.size.x, s.size.y, 1))
-                          * Matrix4x4.Translate(new Vector3(0, -0.5f, 0));
+            // degrees from straight up, + to the right: a beam pointing up is 90 degrees in the world; the left one leans left, the right one right
+            double lean = (i == 0 ? -1 : 1) * _config.spotRest;
+            double deg = 90 - CityR17Fx.SpotAngle(_f.Seconds, lean, _config.spotSweep, _config.spotPeriod * (1 + 0.3 * i), 0.5 * i, _f.Reduced);
+            Matrix4x4 m = Matrix4x4.TRS(new Vector3((float)WorldX(_config.spotFoot.x + i * _config.spotGap, f), (float)-PlacedY(_config.spotFoot.y, f), 0), Quaternion.Euler(0, 0, (float)deg),
+                                        new Vector3(_config.spotSize.x, _config.spotSize.y, 1)) * Matrix4x4.Translate(new Vector3(0, -0.5f, 0));
             Sprite(cmd, PassAdd, _soft, 1, 1, new CityR17Rect(0, 0, 1, 1), m, tint, NoHaze);
         }
     }

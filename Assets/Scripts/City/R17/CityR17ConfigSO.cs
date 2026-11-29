@@ -163,43 +163,43 @@ public sealed class CityR17ConfigSO : ScriptableObject
     [Tooltip("Multiplies the page's parallax (45 plate px at the nearest plane), so the look moves the near planes further than the far ones. Read when the city is built. 1: the page's.")]
     [Range(1f, 3f)] public float parallaxGain = 1.8f;
 
-    [Tooltip("Depth of field: the blur radius (plate px) of each plane P00 to P10, far to near. 0 is sharp: the Justice Hall's plane (P07) and the nearer ones stay sharp. Not a URP Volume: the city view draws through its own command buffer, with no camera.")]
-    public float[] planeBlur = { 4f, 3.5f, 3f, 2.5f, 1.5f, 0.8f, 0f, 0f, 0f, 0f, 0f };
+    [Tooltip("Depth of field: the blur radius (plate px) of the farthest plane P00. Each nearer plane is blurred less, down to sharp at plane number Blur Planes. Not a URP Volume: the city view draws through its own command buffer, with no camera. 0 off.")]
+    public float farBlur = 5f;
+
+    [Tooltip("The planes P00 up to this number are soft; this plane and the nearer ones stay sharp (6 keeps the Justice Hall's plane P07 and its neighbours clear).")]
+    [Range(1, 11)] public int blurPlanes = 6;
 
     [Tooltip("Light trails behind the moving vehicles: the opacity of the brightest part (0 off).")]
-    [Range(0f, 1f)] public float trailAlpha = 0.5f;
+    [Range(0f, 1f)] public float trailAlpha = 0.55f;
 
-    [Tooltip("A trail's length in vehicle lengths, and its thickness in vehicle lengths.")]
-    public Vector2 trailSize = new Vector2(3.5f, 0.16f);
+    [Tooltip("A trail's length and its thickness, in vehicle lengths.")]
+    public Vector2 trailSize = new Vector2(2.2f, 0.28f);
 
-    [Tooltip("The trail's colour (a warm lamp white, not a neon).")]
-    public Color trailColor = new Color(1f, 0.62f, 0.4f);
+    [Tooltip("The trail's colour (a warm lamp tone, not a neon).")]
+    public Color trailColor = new Color(1f, 0.6f, 0.35f);
 
     [Tooltip("Trails start at this traffic slot: the slots before it are cut by the megatowers' depth mask, which a flat quad would draw over.")]
     public int trailFromSlot = 5;
 
-    [Tooltip("The Justice Hall's two spotlights: the opacity of the brightest part (0 off), the plane they stand on (the Hall's, P07).")]
-    [Range(0f, 1f)] public float spotAlpha = 0.3f;
+    [Tooltip("The Justice Hall's two spotlights: the opacity of the brightest part (0 off) and the plane they stand on (the Hall's, P07).")]
+    [Range(0f, 1f)] public float spotAlpha = 0.45f;
     public int spotPlane = 7;
 
     [Tooltip("The spotlights' colour (a pale lamp white).")]
     public Color spotColor = new Color(1f, 0.94f, 0.78f);
 
-    [Tooltip("Each spotlight: where it stands (plate px), its rest angle (degrees from up, + right), its sweep each way (degrees), its period (s) and phase (0..1), its length and width (plate px).")]
-    public Spot[] spots =
-    {
-        new Spot { at = new Vector2(1400f, 900f), rest = -14f, sweep = 16f, period = 16f, phase = 0f, size = new Vector2(760f, 120f) },
-        new Spot { at = new Vector2(1615f, 900f), rest = 14f, sweep = 16f, period = 21f, phase = 0.5f, size = new Vector2(760f, 120f) },
-    };
+    [Tooltip("Where the left spotlight stands (plate px) and how far right the second one stands.")]
+    public Vector2 spotFoot = new Vector2(1400f, 900f);
+    public float spotGap = 215f;
 
-    /// <summary>One Justice Hall spotlight.</summary>
-    [System.Serializable]
-    public struct Spot
-    {
-        public Vector2 at;
-        public float rest, sweep, period, phase;
-        public Vector2 size;
-    }
+    [Tooltip("Each spotlight leans out from straight up by this many degrees at rest and sweeps this many degrees each way.")]
+    public float spotRest = 14f, spotSweep = 16f;
+
+    [Tooltip("The first spotlight's period (s); the second takes 1.3 times as long, from the other end of its swing.")]
+    public float spotPeriod = 16f;
+
+    [Tooltip("A spotlight's length and width (plate px).")]
+    public Vector2 spotSize = new Vector2(760f, 150f);
 
     [Header("Budget")]
     [Tooltip("The city's CPU budget a frame (ms): over it, the hall windows' redraw rate halves until it fits.")]

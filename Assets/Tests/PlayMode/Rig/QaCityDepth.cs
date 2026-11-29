@@ -1,3 +1,4 @@
+#if UNITY_EDITOR || TIMEDESK_QA
 using UnityEngine;
 
 /// <summary>
@@ -6,17 +7,16 @@ using UnityEngine;
 /// </summary>
 public static class QaCityDepth
 {
-    private static float[] _blur;
-    private static float _trail, _spot;
+    private static float _blur, _trail, _spot;
 
     /// <summary>Saves the knobs and zeroes the effects.</summary>
     public static void Off()
     {
         CityR17ConfigSO c = Resources.Load<CityR17ConfigSO>(CityR17.ConfigResource);
-        _blur = (float[])c.planeBlur.Clone();
+        _blur = c.farBlur;
         _trail = c.trailAlpha;
         _spot = c.spotAlpha;
-        c.planeBlur = new float[c.planeBlur.Length];
+        c.farBlur = 0f;
         c.trailAlpha = 0f;
         c.spotAlpha = 0f;
     }
@@ -25,10 +25,11 @@ public static class QaCityDepth
     public static void On()
     {
         CityR17ConfigSO c = Resources.Load<CityR17ConfigSO>(CityR17.ConfigResource);
-        if (_blur == null)
+        if (_trail <= 0f)
             return;
-        c.planeBlur = _blur;
+        c.farBlur = _blur;
         c.trailAlpha = _trail;
         c.spotAlpha = _spot;
     }
 }
+#endif

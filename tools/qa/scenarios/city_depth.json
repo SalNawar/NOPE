@@ -128,12 +128,32 @@
       "f": 5
     },
     {
+      "op": "realtime",
+      "n": 0
+    },
+    {
+      "op": "still",
+      "name": "depth_off"
+    },
+    {
+      "op": "record",
+      "name": "depth_off_seq",
+      "f": 0.4,
+      "w": 1920
+    },
+    {
       "op": "call",
       "target": "QaCityDepth.On"
     },
     {
-      "op": "realtime",
-      "n": 0
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "record",
+      "name": "depth_on_seq",
+      "f": 0.4,
+      "w": 1920
     },
     {
       "op": "hour",
