@@ -46,6 +46,12 @@ public static partial class DocLookOps
         var detail = new List<string>();
         yield return QaGame.UntilCameraStill(10f);
         Vector2? centre = go != null ? QaGame.ScreenPoint(go) : null;
+        if (!desk && view != null && !view.IsOn && centre == null && go != null && go.GetComponent<DeskDraggable>() != null)
+        {
+            // stamp-drawer (desk-interaction-23): the closed drawer rests out of frame in the office view, so a player has no dater to press there.
+            runner.Assert(id, "MACHINES-DESK-VIEW", true, $"{machine}: out of frame in the office view (the stamp drawer is closed)", "a dater cannot act in the office view");
+            yield break;
+        }
         if (view == null || go == null || centre == null)
         {
             runner.Assert(id, "MACHINES-DESK-VIEW", false, "no view, machine or screen point", $"{machine}: object {go != null}, point {centre != null}");
