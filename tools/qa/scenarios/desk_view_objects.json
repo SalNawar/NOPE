@@ -1,0 +1,167 @@
+{
+ "name": "desk_view_objects",
+ "owner": "DESK-VIEW-OBJECTS",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "desk-view-objects (Saleh 2026-11-07 'Scanner is fading on top view from the right side'; 2026-10-28 'glasses misplaces', 'Switchboard isnt visible instead it looks weird from the desk'). Day 12 with every machine. The desk view's rack framing (the machines' view) and the mat framing at 1920x1080 and 1280x1024: the screen boxes of the painted scanner, the glasses with their stand, the mat and the switchboard board; scanner, glasses and stand must lie whole on the screen in the rack framing."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "scanner",
+   "n": 0,
+   "name": "o1920"
+  },
+  {
+   "op": "deskViewObjects",
+   "name": "1920_rack",
+   "text": "rack"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "deskViewClick",
+   "text": "mat",
+   "name": "1920_mat"
+  },
+  {
+   "op": "deskViewObjects",
+   "name": "1920_mat"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "camres",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "scanner",
+   "n": 0,
+   "name": "o1280"
+  },
+  {
+   "op": "deskViewObjects",
+   "name": "1280_rack",
+   "text": "rack"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "deskViewClick",
+   "text": "mat",
+   "name": "1280_mat"
+  },
+  {
+   "op": "deskViewObjects",
+   "name": "1280_mat"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}
