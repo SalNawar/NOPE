@@ -1,0 +1,70 @@
+{
+  "name": "city_windows_flicker",
+  "owner": "CITY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "city-05: 60 full-size frames (2 s at 30 fps) of the city view at 22:00 with the pointer still; seqtools windows counts the lit window squares that change between frames (the sequence name starts with citywin_)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "hour",
+      "f": 22
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "record",
+      "name": "citywin_a1_h5",
+      "f": 2,
+      "w": 1920
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "hour",
+      "f": -1
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}

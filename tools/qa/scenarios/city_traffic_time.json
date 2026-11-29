@@ -1,0 +1,82 @@
+{
+  "name": "city_traffic_time",
+  "owner": "CITY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "city-22: real frame times of 10 s in the city view and 10 s in the office view at noon, for the traffic density change (no capture)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "realtime",
+      "n": 1
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "record",
+      "name": "timing_city_view",
+      "f": 10
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "record",
+      "name": "timing_city_office",
+      "f": 10
+    },
+    {
+      "op": "realtime",
+      "n": 0
+    },
+    {
+      "op": "hour",
+      "f": -1
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
