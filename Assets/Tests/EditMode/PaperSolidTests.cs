@@ -97,4 +97,17 @@ public class PaperSolidTests
                 Assert.LessOrEqual(System.Math.Sqrt((bx - ax) * (bx - ax) + (by - ay) * (by - ay)), 0.015f + 1e-6f, "no outline edge is longer than the step");
             }
     }
+
+    [Test]
+    public void ThePassportsTurningFrontHalf_Ringed_IsStillOneClosedSolid_WithCornersBetweenHingeAndFreeEdge()
+    {
+        (SolidMesh back, SolidMesh front) = PaperSolid.Booklet(0.125f, 0.176f, 0f, 0.006f, 0.003f, White, White, White, White, 8, 0.015f);
+        Assert.IsTrue(PaperSolid.IsClosed(front), "the ringed front half is one closed solid");
+        Assert.IsTrue(PaperSolid.IsClosed(back), "the back half is unchanged and closed");
+        int between = 0;
+        foreach ((float x, float y, float z) p in front.Vertices)
+            if (p.y < -0.02f && p.y > -0.07f && System.Math.Abs(p.x) < 0.04f)
+                between++;
+        Assert.Greater(between, 4, "the front half has corners between its hinge and its free edge, so the turn's bend curves (paper-flex-2)");
+    }
 }
