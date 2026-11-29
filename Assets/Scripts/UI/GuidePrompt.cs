@@ -76,6 +76,18 @@ public sealed class GuidePrompt : MonoBehaviour
         Hide();
     }
 
+    /// <summary>A paper lifted to read keeps the Skip button off its print (documents-27): it fades to nothing and takes no press.</summary>
+    private void Update()
+    {
+        if (skipButton == null)
+            return;
+        if (!skipButton.TryGetComponent(out CanvasGroup group))
+            group = skipButton.gameObject.AddComponent<CanvasGroup>();
+        bool lifted = DeskDocument.ReadLifted;
+        group.alpha = lifted ? 0f : 1f;
+        group.blocksRaycasts = !lifted;
+    }
+
     /// <summary>Shows the plate with <paramref name="headerText"/> and <paramref name="lineText"/>, its Skip button when <paramref name="skip"/>, else its Got it button; with <paramref name="buttons"/> false neither (a reminder that leaves by itself).</summary>
     public void Show(string headerText, string lineText, bool skip, bool buttons = true)
     {

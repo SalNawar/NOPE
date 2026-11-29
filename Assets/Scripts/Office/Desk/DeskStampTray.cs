@@ -1277,6 +1277,9 @@ public sealed class DeskStampTray : MonoBehaviour
         if (DeskDocument.ReadLifted != _hintLifted)
         {
             _hintLifted = DeskDocument.ReadLifted;
+            foreach ((TextMeshPro word, bool _) in _plateWords)
+                if (word != null)
+                    word.alpha = _hintLifted ? 0f : 1f; // the plate words keep off a lifted paper's print (documents-27)
             Show();
         }
         Vector3? hand = Hand(out Ray pointer);
