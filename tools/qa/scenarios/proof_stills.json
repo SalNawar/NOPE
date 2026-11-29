@@ -80,8 +80,41 @@
    "f": 2.5
   },
   {
+   "op": "key",
+   "key": "Tab"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
    "op": "still",
    "name": "desk_rest"
+  },
+  {
+   "op": "recStart",
+   "name": "torch_held"
+  },
+  {
+   "op": "toolsTorch",
+   "name": "proof",
+   "path": "Plain",
+   "target2": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "torch_after"
+  },
+  {
+   "op": "wait",
+   "f": 1
   },
   {
    "op": "recStart",
@@ -106,27 +139,6 @@
    "name": "desk_scanned"
   },
   {
-   "op": "recStart",
-   "name": "torch_held"
-  },
-  {
-   "op": "toolsTorch",
-   "name": "proof",
-   "path": "Plain",
-   "target2": "PaperTemplate(Clone)"
-  },
-  {
-   "op": "wait",
-   "f": 0.8
-  },
-  {
-   "op": "recStop"
-  },
-  {
-   "op": "still",
-   "name": "torch_after"
-  },
-  {
    "op": "restTrace",
    "text": "on"
   },
@@ -143,7 +155,7 @@
    "target": "Rulebook",
    "x2": 0.29,
    "y2": 0.725,
-   "f": 8
+   "f": 80
   },
   {
    "op": "wait",
@@ -152,7 +164,7 @@
   {
    "op": "restTrace",
    "name": "f_shut_detain",
-   "f": 8
+   "f": 80
   },
   {
    "op": "still",
