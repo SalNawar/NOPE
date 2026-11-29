@@ -1,0 +1,93 @@
+{
+ "name": "helix_bigger_home",
+ "owner": "helix-bigger",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "helix-bigger: the shift report's river and the Home HUD's river in px, and their overlap with any tab, at 1280x1024 and 1920x1080."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "EndShift"
+  },
+  {
+   "op": "waitActive",
+   "target": "DayFlowUIController.resultsPanel",
+   "f": 120
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "helixPlaces",
+   "name": "report_1280"
+  },
+  {
+   "op": "still",
+   "name": "report_1280"
+  },
+  {
+   "op": "button",
+   "target": "DayFlowUIController.goHomeButton"
+  },
+  {
+   "op": "waitScene",
+   "name": "HomeScene",
+   "f": 120
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "helixPlaces",
+   "name": "home_1280"
+  },
+  {
+   "op": "still",
+   "name": "home_1280"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "helixPlaces",
+   "name": "home_1920"
+  },
+  {
+   "op": "still",
+   "name": "home_1920"
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}

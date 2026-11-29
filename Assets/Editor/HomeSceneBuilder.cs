@@ -261,10 +261,10 @@ public static class HomeSceneBuilder
     private const float HomeRiverZoom = 2f;
 
     /// <summary>The HUD's height (reference px), along the top of the screen.</summary>
-    private const float HudHeight = 50f;
+    private const float HudHeight = 88f;
 
     /// <summary>The HUD's readouts' size (reference px, as seen): the day's, the wallet's, and the place the Helix River takes.</summary>
-    private static readonly Vector2 DayReadoutSize = new Vector2(150f, 46f), WalletReadoutSize = new Vector2(220f, 46f), RiverSize = new Vector2(280f, 46f);
+    private static readonly Vector2 DayReadoutSize = new Vector2(150f, 46f), WalletReadoutSize = new Vector2(220f, 46f), RiverSize = new Vector2(440f, 84f);
 
     /// <summary>
     /// Re-applies the HUD on every build: along the top of the screen, the
