@@ -39,11 +39,19 @@ public static class DocsOverlapOps
     private static IEnumerator DropOnPickUpOp(QaRunner runner, QaStep step)
     {
         yield return null;
+        // A desk scan takes 0.8 s, shorter than a drag: the game clock runs slow while the rig drags, so the paper is still on the scanner at the release.
+        float clock = Time.timeScale;
+        Time.timeScale = 0.1f;
         Camera eye = QaGame.PointerCamera();
         DeskDocument scanned = null, other = null;
-        foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
-            if (p.IsDocked && p.Drag != null)
-                scanned = p;
+        for (int f = 0; f < 90 && scanned == null; f++)
+        {
+            foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+                if (p.IsDocked && p.Drag != null)
+                    scanned = p;
+            if (scanned == null)
+                yield return null;
+        }
         foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
             if (p != scanned && p.Sheet != null && p.Zone == DeskZone.Counter && !p.IsSliding && !p.IsDocked)
             {
@@ -53,6 +61,7 @@ public static class DocsOverlapOps
         Vector2? from = other != null ? QaGame.ScreenPoint(other.gameObject) : null;
         if (scanned == null || other == null || eye == null || from == null)
         {
+            Time.timeScale = clock;
             runner.Assert("ejectRest.dropped", "docs-overlap", false, "no scanned paper or no second counter paper", "a paper is on the scanner and another on the counter");
             yield break;
         }
@@ -60,6 +69,7 @@ public static class DocsOverlapOps
         Vector3 to = eye.WorldToScreenPoint(spot);
         yield return runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, from.Value, new Vector2(to.x, to.y), new Vector2(Screen.width, Screen.height)));
         yield return QaGame.Frames(45);
+        Time.timeScale = clock;
         _placed = other;
         _placedAt = other.transform.position;
         Vector3 d = other.transform.position - spot;

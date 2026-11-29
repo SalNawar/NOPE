@@ -458,14 +458,6 @@
    "target2": "Scanner"
   },
   {
-   "op": "wait",
-   "f": 2.5
-  },
-  {
-   "op": "paperPairs",
-   "name": "d20_scan_in"
-  },
-  {
    "op": "dropOnPickUp"
   },
   {
