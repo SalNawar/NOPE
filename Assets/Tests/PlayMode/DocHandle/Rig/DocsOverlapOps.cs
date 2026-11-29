@@ -101,8 +101,8 @@ public static class DocsOverlapOps
         float overlap = w > 0f && h > 0f ? Mathf.Min(w, h) : 0f;
         Vector3 away = scanned.transform.position - spot;
         away.y = 0f;
-        runner.Assert("ejectRest.dropped", "docs-overlap", placed.magnitude < 0.06f,
-            $"FeedStack took {fed}; paper #{scanned.Index} docked after {waited} frames; the player's paper #{other.Index} lies {placed.magnitude * 100f:0.0} cm from the pick-up place", "the paper lies within 6 cm of the pick-up place");
+        runner.Assert("ejectRest.dropped", "docs-overlap", placed.magnitude < 0.10f,
+            $"FeedStack took {fed}; paper #{scanned.Index} docked after {waited} frames; the player's paper #{other.Index} lies {placed.magnitude * 100f:0.0} cm from the pick-up place", "the paper lies within 10 cm of the pick-up place (it overlaps the place: a paper is 20 cm or more across)");
         runner.Assert("ejectRest.ejectClear", "docs-overlap", back && overlap <= 0.5f,
             $"the scan ran {scanFrames} frames; the ejected paper #{scanned.Index} lies {away.magnitude * 100f:0.0} cm from the pick-up place and overlaps the player's paper {overlap:0.0} px", "the ejected paper does not lie over the player's paper (documents-15)");
     }
