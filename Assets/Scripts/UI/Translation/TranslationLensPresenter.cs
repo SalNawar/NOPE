@@ -138,8 +138,17 @@ public sealed class TranslationLensPresenter : MonoBehaviour
     /// <summary>The one presenter (on the culture host), or null.</summary>
     public static TranslationLensPresenter Instance { get; private set; }
 
-    /// <summary>How far a hover reads right now (TranslationLens.Reach for the run's day and owned upgrades); None with no run.</summary>
-    public static LensReach CurrentReach
+    /// <summary>How far a hover reads right now (TranslationLens.Reach for the run's day and owned upgrades, None with the glasses off); None with no run.</summary>
+    public static LensReach CurrentReach => TranslationLens.Worn(OwnedReach, GlassesOn);
+
+    /// <summary>True while the player wears the glasses (a click on them on the desk puts them on, a click on their stand takes them off); the lens reads nothing without them. Kept for the session, never saved.</summary>
+    public static bool GlassesOn { get; set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetGlasses() => GlassesOn = false;
+
+    /// <summary>How far the lens reads by the run's day and owned upgrades, glasses on or off.</summary>
+    public static LensReach OwnedReach
     {
         get
         {

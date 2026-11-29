@@ -1045,6 +1045,21 @@ public sealed class OfficeSceneBinder : MonoBehaviour
         return root;
     }
 
+    /// <summary>The click on the glasses or on their stand (desk-interaction-61): puts the glasses on or takes them off, with the press's tick.</summary>
+    private void ToggleGlasses()
+    {
+        TranslationLensPresenter.GlassesOn = !TranslationLensPresenter.GlassesOn;
+        ShowGlasses();
+        Sounds.Play(SoundCues.PropClick);
+    }
+
+    /// <summary>Draws the pair on its stand only while it is not worn; the click box stays so a click on the pair's place still answers.</summary>
+    private void ShowGlasses()
+    {
+        foreach (Renderer r in paintedDesk.RenderersOf(PaintedGlasses))
+            r.enabled = !TranslationLensPresenter.GlassesOn;
+    }
+
     /// <summary>
     /// Seats the painted glasses on their stand (desk-interaction-55, Saleh 2026-10-28 "glasses misplaces"): the bake lays them 0.24 m wide over a
     /// 0.2 m stand, across the tray's left wall. They shrink to <see cref="DeskConfigSO.glassesFit"/> of the stand's width about their near edge and base (the depth and the height of the pair the bake painted on the
@@ -1191,7 +1206,7 @@ public sealed class OfficeSceneBinder : MonoBehaviour
 
     /// <summary>The bake's objects the install hands to the gameplay objects or binds itself.</summary>
     private const string PaintedScanner = "Desk_Scanner", PaintedReader = "Desk_ChipReader", PaintedIntercom = "Desk_Intercom", PaintedTorch = "Desk_UvTorch",
-                         PaintedDetain = "Desk_Detain", PaintedGuard = "Desk_DetainGuard", PaintedGlasses = "Desk_Glasses", PaintedBell = "Desk_Bell",
+                         PaintedDetain = "Desk_Detain", PaintedGuard = "Desk_DetainGuard", PaintedGlasses = "Desk_Glasses", PaintedGlassesStand = "Desk_GlassesStand", PaintedBell = "Desk_Bell",
                          PaintedPocket = "Desk_Pocket", PaintedPc = "PC_Crt", PaintedSign = "Desk_AvailableSign";
 
     /// <summary>How far the scanner's sweep light runs over its bed (metres): over a paper lying there.</summary>
@@ -1468,9 +1483,12 @@ public sealed class OfficeSceneBinder : MonoBehaviour
             if (o.role == PaintedRole.Slider)
             {
                 paintedDesk.Show(o.name);
-                paintedDesk.EnsureClickable(o.name, () => Sounds.Play(SoundCues.PropClick));
+                paintedDesk.EnsureClickable(o.name, o.name == PaintedGlasses ? (UnityEngine.Events.UnityAction)ToggleGlasses : () => Sounds.Play(SoundCues.PropClick));
             }
         SeatGlassesOnStand();
+        // Their rest place takes them off again (the pair is not drawn while worn; the stand stays and answers the click).
+        paintedDesk.EnsureClickable(PaintedGlassesStand, ToggleGlasses);
+        ShowGlasses();
         DeskLayout.Track(DeskHomeMap.Glasses, paintedDesk.SliderOf(PaintedGlasses));
         DeskLayout.Track(DeskHomeMap.Bell, paintedDesk.Mesh(PaintedBell));
         // The desk bell takes a click (Saleh 2026-10-19): it summons the next traveller while the AVAILABLE sign is on (GameManager.RingBell).
