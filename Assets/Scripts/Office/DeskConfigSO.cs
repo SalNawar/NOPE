@@ -317,8 +317,8 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>How wide the painted glasses lie across their stand, as a share of the stand's width (1 = as wide as the stand, so the whole glasses lie inside their tray; the bake's glasses are 0.24 m wide over a 0.17 m stand: desk-interaction-55, "Put the glasses in the right place").</summary>
     [Range(0.3f, 1.2f)] public float glassesFit = 1f;
 
-    /// <summary>The stamp drawer's slide (a heavy drawer: it does not overshoot; stiff enough that it has stopped creeping 0.6 s after the camera stops, wave-f-rests).</summary>
-    public SpringTuning stampDrawerSlide = SpringTuning.WithRatio(200f, 1.05f, 2f);
+    /// <summary>The stamp drawer's slide (a heavy drawer: it does not overshoot; stiff enough that it has stopped creeping 0.6 s after the camera stops, wave-f-rests: 120 left a 537 px frame diff there, 200 did not close it).</summary>
+    public SpringTuning stampDrawerSlide = SpringTuning.WithRatio(500f, 1.05f, 2f);
 
     /// <summary>The daters' ink (the desk machine spec §1; DaterInk): how much lighter each print since inking is.</summary>
     [Range(0f, 0.2f)] public float daterInkFade = 0.035f;
