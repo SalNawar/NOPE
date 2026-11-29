@@ -70,37 +70,61 @@ public static class DocsOverlapOps
     }
 
     /// <summary>
-    /// <c>liftedClutter</c> (documents-27): with a paper lifted to read, the Skip button, the compare strip and the stamp plate words show nothing (alpha 0).
-    /// Asserts <c>liftedClutter.&lt;name&gt;</c>; with <c>text</c> "free" asserts they show again once none is lifted.
+    /// <c>liftedClutter</c> (documents-27): in the desk view, SPACE (inspect mode) and the pointer on the first paper on the desk lift it to read: asserts
+    /// <c>liftedClutter.&lt;name&gt;</c> that the Skip button, the compare strip and the stamp plate words show nothing (alpha 0); then SPACE again and the pointer
+    /// away: asserts <c>liftedClutter.&lt;name&gt;.back</c> that they show again.
     /// </summary>
     private static IEnumerator ClutterOp(QaRunner runner, QaStep step)
     {
-        yield return null;
         string name = QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "clutter" : step.name);
-        bool free = step.text == "free";
-        float worst = free ? 1f : 0f;
+        DeskDocument paper = null;
+        foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+            if (p.Sheet != null && p.Zone == DeskZone.Desk && (paper == null || p.Kind != PaperKind.Booklet))
+                paper = p;
+        Vector2? on = paper != null ? QaGame.ScreenPoint(paper.gameObject) : null;
+        if (on == null)
+        {
+            runner.Assert("liftedClutter." + name, "documents-27", false, "no paper on the desk to lift", "a paper lies on the desk");
+            yield break;
+        }
+        Vector2 away = new Vector2(Screen.width * 0.5f, Screen.height * 0.03f);
+        yield return runner.Input.Tap(UnityEngine.InputSystem.Key.Space);
+        yield return runner.Input.MoveTo(on.Value, 1);
+        yield return QaGame.Frames(40);
+        (bool lifted, float worst, string seen) up = Clutter(false);
+        runner.Assert("liftedClutter." + name, "documents-27", up.lifted && up.worst <= 0f && up.seen.Length > 0, $"{paper.name} lifted {up.lifted};{up.seen}", "faded to 0 while a paper is lifted");
+        yield return runner.Input.Tap(UnityEngine.InputSystem.Key.Space);
+        yield return runner.Input.MoveTo(away, 1);
+        yield return QaGame.Frames(40);
+        (bool lifted, float worst, string seen) down = Clutter(true);
+        runner.Assert("liftedClutter." + name + ".back", "documents-27", !down.lifted && down.worst >= 1f && down.seen.Length > 0, $"lifted {down.lifted};{down.seen}", "shown again when no paper is lifted");
+    }
+
+    /// <summary>The Skip button's, the compare strip's and the plate words' alpha now: whether a paper is lifted, the highest (or <paramref name="lowest"/>: the lowest) and each.</summary>
+    private static (bool lifted, float worst, string seen) Clutter(bool lowest)
+    {
+        float worst = lowest ? 1f : 0f;
         string seen = "";
         void Take(string what, float alpha)
         {
-            worst = free ? Mathf.Min(worst, alpha) : Mathf.Max(worst, alpha);
+            worst = lowest ? Mathf.Min(worst, alpha) : Mathf.Max(worst, alpha);
             seen += $" {what} {alpha:0.00};";
         }
         foreach (GuidePrompt g in Object.FindObjectsByType<GuidePrompt>(FindObjectsInactive.Include))
             foreach (UnityEngine.UI.Button b in g.GetComponentsInChildren<UnityEngine.UI.Button>(true))
-                if (b.name.ToLowerInvariant().Contains("skip") && b.TryGetComponent(out CanvasGroup cg))
+                if (b.name.ToLowerInvariant().Contains("skip") && b.gameObject.activeInHierarchy && b.TryGetComponent(out CanvasGroup cg))
                     Take("skip", cg.alpha);
         foreach (CompareController c in Object.FindObjectsByType<CompareController>(FindObjectsInactive.Include))
         {
             var bar = typeof(CompareController).GetField("officeBar", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(c) as GameObject;
-            if (bar != null && bar.TryGetComponent(out CanvasGroup cg))
-                Take("strip", cg.alpha);
+            if (bar != null)
+                Take("strip", bar.TryGetComponent(out CanvasGroup cg) ? cg.alpha : 1f);
         }
         foreach (DeskStampTray t in Object.FindObjectsByType<DeskStampTray>(FindObjectsInactive.Exclude))
             foreach (TMPro.TextMeshPro w in t.GetComponentsInChildren<TMPro.TextMeshPro>(false))
                 if (w.name == "Word")
                     Take("word", w.alpha);
-        bool ok = seen.Length > 0 && DeskDocument.ReadLifted == !free && (free ? worst >= 1f : worst <= 0f);
-        runner.Assert("liftedClutter." + name, "documents-27", ok, $"ReadLifted {DeskDocument.ReadLifted};{seen}", free ? "shown again when no paper is lifted" : "faded to 0 while a paper is lifted");
+        return (DeskDocument.ReadLifted, worst, seen);
     }
 
     private static DeskDocument _placed;

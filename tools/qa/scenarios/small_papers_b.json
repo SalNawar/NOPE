@@ -1,0 +1,118 @@
+{
+  "name": "small_papers_b",
+  "owner": "small-papers",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "small_papers_b (documents-18, -25): day 21, the rulebook folder open on its RULES page at 1920x1080 and 1280x1024: stills, the text heights (qaTexts), and frames around a tab click for the tab flick."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 21
+    },
+    {
+      "op": "waitOffice",
+      "n": 21
+    },
+    {
+      "op": "briefingMemoClear"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "personRulebook",
+      "name": "b1080"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "qaTexts",
+      "name": "b1080",
+      "n": 0,
+      "f": 12
+    },
+    {
+      "op": "still",
+      "name": "b1080_folder"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "personRulebook",
+      "name": "b1024"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "qaTexts",
+      "name": "b1024",
+      "n": 0,
+      "f": 12
+    },
+    {
+      "op": "still",
+      "name": "b1024_folder"
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
