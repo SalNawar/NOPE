@@ -61,7 +61,6 @@ public static class ToolsOps
         QaRunner.RegisterOp("toolsLens", Lens);
         QaRunner.RegisterOp("toolsRevert", Revert);
         QaRunner.RegisterOp("toolsMicro", Micro);
-        QaRunner.RegisterOp("toolsTrace", Trace);
     }
 
     private static string F(float v) => v.ToString("0.###", CultureInfo.InvariantCulture);
@@ -476,29 +475,6 @@ public static class ToolsOps
         if (s.text == "reach")
             runner.Assert($"tools.lens.{name}.reach", Owner, translated > 0, $"{translated} translated text-frames, {log.Count} candidate texts; {swept}",
                 "D7 surfaces (the newspaper, the documents): the hover reaches their world-language words (a UI text needs a raycast-target graphic in its panel)");
-    }
-
-    /// <summary>TEMP diagnostic (glasses-paper): each frame for f seconds, the target text, its hovered character and the lens state, into lens_trace_*.txt.</summary>
-    private static IEnumerator Trace(QaRunner runner, QaStep s)
-    {
-        TMP_Text t = QaGame.GameObjectAt(s.target).GetComponent<TMP_Text>();
-        var at = typeof(TranslationLensPresenter).GetMethod("DeskCharacterAt", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
-        var sb = new System.Text.StringBuilder();
-        var shown = new List<TMP_Text>();
-        float end = Time.unscaledTime + (s.f > 0f ? s.f : 1.6f);
-        DeskDocument paper = t.GetComponentInParent<DeskDocument>();
-        while (Time.unscaledTime < end)
-        {
-            yield return null;
-            Vector2 p = runner.Input.Position;
-            int i = (int)at.Invoke(null, new object[] { t, p, QaGame.PointerCamera() });
-            char c = i >= 0 && i < t.textInfo.characterCount ? t.textInfo.characterInfo[i].character : '-';
-            TranslationLensPresenter.Instance.Translated(shown, true);
-            Vector2? ptr = UnityEngine.InputSystem.Pointer.current != null ? UnityEngine.InputSystem.Pointer.current.position.ReadValue() : (Vector2?)null;
-            sb.Append($"{Time.frameCount} {F(Time.unscaledTime)} input {F(p.x)},{F(p.y)} ptr {ptr} idx {i} '{c}' count {t.textInfo.characterCount} active {shown.Count} has {shown.Contains(t)} faceDrawn {(paper != null && paper.FaceDrawn)} text [{t.text.Replace('\n', '|')}] subs {t.GetComponentsInChildren<TMP_SubMesh>(true).Length}");
-            sb.AppendLine();
-        }
-        File.WriteAllText(Path.Combine(runner.OutDir, $"lens_trace_{QaRunner.Safe(Name(s, "trace"))}.txt"), sb.ToString());
     }
 
     private static Rect Grown(Rect r, float by) => Rect.MinMaxRect(r.xMin - by, r.yMin - by, r.xMax + by, r.yMax + by);
