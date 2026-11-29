@@ -230,6 +230,7 @@ public sealed class DayFlowUIController : MonoBehaviour
                 floor = Mathf.Max(floor, paper.InverseTransformPoint(c).y + StoryMemoGap);
         }
         rect.anchorMin = new Vector2(rect.anchorMin.x, (floor - page.yMin) / page.height);
+        rect.anchorMax = new Vector2(rect.anchorMax.x, StoryTop); // up under the heading, so no empty band lies between them (documents-08)
         rect.offsetMin = new Vector2(rect.offsetMin.x, 0f);
         rect.ForceUpdateRectTransforms();
         briefingStoryText.fontSizeMin = Mathf.Max(briefingStoryText.fontSizeMin, StoryTypeFloor);
@@ -258,7 +259,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         {
             if (!bar.name.StartsWith("Side", StringComparison.Ordinal) || !int.TryParse(bar.name.Substring(bar.name.IndexOf('_') + 1), out int line))
                 continue;
-            float y = sideFoot + (1f - (line + 0.5f) / SideLines) * (sideTop - sideFoot);
+            float y = sideFoot + (1f - (float)line / SideLines) * (sideTop - sideFoot);
             var r = (RectTransform)bar;
             r.anchorMin = new Vector2(r.anchorMin.x, (y - page.yMin) / page.height);
             r.anchorMax = new Vector2(r.anchorMax.x, r.anchorMin.y);
@@ -268,6 +269,9 @@ public sealed class DayFlowUIController : MonoBehaviour
 
     /// <summary>The scene's side dummy type: its top (share of the paper's height) and its line count (OfficeSceneUIBuilder.Paper).</summary>
     private const float SideTop = 0.34f;
+
+    /// <summary>The small story text's top (share of the paper's height; the scene builds it at 0.64, 0.02 under the heading's band).</summary>
+    private const float StoryTop = 0.665f;
     private const int SideLines = 9;
 
     /// <summary>
@@ -312,10 +316,10 @@ public sealed class DayFlowUIController : MonoBehaviour
     private const float MainTop = 0.735f, MainFoot = 0.085f;
 
     /// <summary>The type of the headline, the deck and the two articles grows by one factor between these limits (documents-08).</summary>
-    private const float MainScaleMin = 0.75f, MainScaleMax = 1.6f, MainScaleStep = 0.05f;
+    private const float MainScaleMin = 0.75f, MainScaleMax = 1.6f, MainScaleStep = 0.02f;
 
     /// <summary>The widest gap the stack may keep and the least gap (shares of the paper's height).</summary>
-    private const float MainGapMax = 0.04f, MainGapMin = 0.012f;
+    private const float MainGapMax = 0.025f, MainGapMin = 0.008f;
 
     private float _headBase, _deckBase, _artBase;
 
@@ -353,10 +357,10 @@ public sealed class DayFlowUIController : MonoBehaviour
 
         float Height(TMP_Text t, float size)
         {
-            var r = (RectTransform)t.transform;
             t.enableAutoSizing = false;
             t.fontSize = size;
-            return t.GetPreferredValues(t.text, (r.anchorMax.x - r.anchorMin.x) * page.width + r.offsetMax.x - r.offsetMin.x, 0f).y;
+            t.ForceMeshUpdate(true); // the rendered text's height: the gaps are then the gaps the eye sees
+            return t.textBounds.size.y;
         }
         float Stack(float k, out float head, out float dk, out float art)
         {
