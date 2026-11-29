@@ -1,0 +1,245 @@
+{
+  "name": "small_papers_a",
+  "owner": "small-papers",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "small_papers_a (documents-33, -27, -17): day 18, every item. Each document type is dragged to the desk (readSpread), dropped on another (a card on the passport: two stacked papers with photos), and inspected (SPACE, pointer on a paper); paperClip fails on a vertex under the desk or two papers through each other in height; liftedClutter fails when the skip button, the compare strip or the stamp plate words show over a lifted paper. At 1920x1080 then 1280x1024."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 18
+    },
+    {
+      "op": "waitOffice",
+      "n": 18
+    },
+    {
+      "op": "briefingMemoClear"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Toggle"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "readSpread",
+      "name": "a1080"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "a1080_spread"
+    },
+    {
+      "op": "paperClip",
+      "name": "a1080_spread"
+    },
+    {
+      "op": "paperPairs",
+      "name": "a1080_spread"
+    },
+    {
+      "op": "drag",
+      "name": "a1080_card_on_passport",
+      "path": "Plain",
+      "target": "chip:card",
+      "target2": "chip:passport"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "a1080_stack"
+    },
+    {
+      "op": "paperClip",
+      "name": "a1080_stack"
+    },
+    {
+      "op": "drag",
+      "name": "a1080_sheet_on_stack",
+      "path": "Fast",
+      "target": "chip:nochip",
+      "target2": "chip:passport"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "a1080_stack2"
+    },
+    {
+      "op": "paperClip",
+      "name": "a1080_stack2"
+    },
+    {
+      "op": "liftedClutter",
+      "name": "a1080"
+    },
+    {
+      "op": "still",
+      "name": "a1080_after"
+    },
+    {
+      "op": "paperClip",
+      "name": "a1080_after_inspect"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Toggle"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "readSpread",
+      "name": "a1024"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "a1024_spread"
+    },
+    {
+      "op": "paperClip",
+      "name": "a1024_spread"
+    },
+    {
+      "op": "paperPairs",
+      "name": "a1024_spread"
+    },
+    {
+      "op": "drag",
+      "name": "a1024_card_on_passport",
+      "path": "Plain",
+      "target": "chip:card",
+      "target2": "chip:passport"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "a1024_stack"
+    },
+    {
+      "op": "paperClip",
+      "name": "a1024_stack"
+    },
+    {
+      "op": "drag",
+      "name": "a1024_sheet_on_stack",
+      "path": "Fast",
+      "target": "chip:nochip",
+      "target2": "chip:passport"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "a1024_stack2"
+    },
+    {
+      "op": "paperClip",
+      "name": "a1024_stack2"
+    },
+    {
+      "op": "liftedClutter",
+      "name": "a1024"
+    },
+    {
+      "op": "still",
+      "name": "a1024_after"
+    },
+    {
+      "op": "paperClip",
+      "name": "a1024_after_inspect"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}

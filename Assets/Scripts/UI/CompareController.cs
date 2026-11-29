@@ -67,6 +67,9 @@ public sealed class CompareController : MonoBehaviour
     /// <summary>The strip's opacity group (made when the first line fades).</summary>
     private CanvasGroup _stripGroup;
 
+    /// <summary>True while a paper lifted to read hides the strip (documents-27).</summary>
+    private bool _stripLifted;
+
     /// <summary>
     /// Raised when the second side is picked, with both sides' typed evidence.
     /// The discrepancy system listens to auto-register true contradictions.
@@ -204,6 +207,11 @@ public sealed class CompareController : MonoBehaviour
         // Every listener has read a pair by the next frame: let it go, so its line is a kept result that fades (audit desk-interaction-34: a face against the photo stood through the stamp step).
         if (_pair.IsPaired && Time.frameCount > _pairedFrame)
             Release();
+        if (DeskDocument.ReadLifted != _stripLifted)
+        {
+            _stripLifted = DeskDocument.ReadLifted;
+            SetStripAlpha(1f); // a paper lifted to read keeps the strip off its print (documents-27)
+        }
         if (!_stripKept || _pair.HasA)
             return;
         MotionTuningSO tuning = UiMotion.Tuning;
@@ -221,6 +229,8 @@ public sealed class CompareController : MonoBehaviour
     /// <summary>Sets the strip's opacity (a CanvasGroup on the bar, made on first use).</summary>
     private void SetStripAlpha(float alpha)
     {
+        if (_stripLifted)
+            alpha = 0f;
         if (officeBar == null || (alpha >= 1f && _stripGroup == null))
             return;
         if (_stripGroup == null && (_stripGroup = officeBar.GetComponent<CanvasGroup>()) == null)
