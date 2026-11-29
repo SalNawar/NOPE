@@ -124,6 +124,10 @@
       "name": "b_rules_page"
     },
     {
+      "op": "still",
+      "name": "b1080_left"
+    },
+    {
       "op": "camres",
       "w": 1280,
       "h": 1024
