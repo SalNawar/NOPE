@@ -210,6 +210,9 @@ public sealed class CityR17Stage : IDisposable
         /// <summary>Reduced Motion: the smoke and the fire hold one drawing.</summary>
         public bool Reduced;
 
+        /// <summary>The hall's night share, 0 to 1: it fades the spotlights in.</summary>
+        public float Night;
+
         /// <summary>The day's weather: true draws the rain over the city (the cooler tint and the streaks).</summary>
         public bool Rain;
 
@@ -584,11 +587,12 @@ public sealed class CityR17Stage : IDisposable
     /// </summary>
     private void DrawSpots(CommandBuffer cmd)
     {
-        if (_config.spotAlpha <= 0f)
+        float alpha = _config.spotAlpha * Mathf.Lerp(_config.spotDay, _config.spotNight, Mathf.Clamp01(_f.Night));
+        if (alpha <= 0f)
             return;
         double f = _scene.ParallaxOf(_config.spotPlane);
         Color c = _config.spotColor;
-        var tint = new Vector4(c.r, c.g, c.b, _config.spotAlpha);
+        var tint = new Vector4(c.r, c.g, c.b, alpha);
         for (int i = 0; i < 2; i++)
         {
             // degrees from straight up, + to the right: a beam pointing up is 90 degrees in the world; the left one leans left, the right one right
