@@ -189,7 +189,7 @@ public sealed class DeskConfigSO : ScriptableObject
     [Min(0f)] public float heldSag = 0.02f, heldSagSeconds = 0.15f, sagSettleSeconds = 0.25f;
 
     /// <summary>A passport's turning pages (paper-flex-2, documents-20): the free edge of its front half trails the swing this far from flat at a full swing's bow (metres, BookletFlip.Flex), flat again at rest; the shut passport stays stiff.</summary>
-    [Min(0f)] public float pageTurnBow = 0.016f;
+    [Min(0f)] public float pageTurnBow = 0.012f;
 
     /// <summary>The passport's outer corners' radius (metres; its pages' corners at the gutter stay square).</summary>
     [Min(0f)] public float bookletCorner = 0.003f;
