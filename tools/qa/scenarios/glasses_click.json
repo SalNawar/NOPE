@@ -127,9 +127,9 @@
    "op": "toolsLens",
    "name": "paper_on",
    "target": "Office/Desk/Papers/PaperTemplate(Clone)/Sheet/Title",
-   "x": 0.05,
+   "x": 0.3,
    "y": 0.72,
-   "x2": 0.95,
+   "x2": 0.7,
    "y2": 0.72,
    "f": 4,
    "text": "reach"
