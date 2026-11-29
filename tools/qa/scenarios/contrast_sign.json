@@ -16,6 +16,10 @@
    "h": 1080
   },
   {
+   "op": "wait",
+   "f": 30
+  },
+  {
    "op": "newRun",
    "text": "Biscuit"
   },
