@@ -1816,6 +1816,10 @@ MonoBehaviour:
     text: 'Richiami oggi: {0}'
     gloss: 0
     tier: 0
+  - key: results.portalFaults
+    text: 'Guasti dei portali oggi: {0}'
+    gloss: 0
+    tier: 0
   - key: results.unproven
     text: 'Rifiuti non documentati: {0} (registra una deviazione prima di rifiutare)'
     gloss: 0
@@ -5253,6 +5257,8 @@ MonoBehaviour:
     english: item
   - native: oggi
     english: today
+  - native: Guasti
+    english: faults
   - native: ogni
     english: every
   - native: oltre

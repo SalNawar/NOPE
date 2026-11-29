@@ -367,6 +367,9 @@ public sealed class DayFlowUIController : MonoBehaviour
             if (world.citationsToday > 0)
                 sb.AppendLine(UiText.Format("results.citations", world.citationsToday));
 
+            if (ledger.portalFaults > 0)
+                sb.AppendLine(UiText.Format("results.portalFaults", ledger.portalFaults));
+
             if (ledger.UnprovenDenialCount > 0)
                 sb.AppendLine(UiText.Format("results.unproven", ledger.UnprovenDenialCount));
 

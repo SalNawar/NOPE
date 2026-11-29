@@ -48,6 +48,9 @@ public sealed class ShiftLedger
     /// <summary>The stranding fines the failure reports charged at the shift's end (GameConfigSO.strandingFine per stranded traveller without a valid signed waiver; Saleh's Q10 = D).</summary>
     public int strandingFines;
 
+    /// <summary>How many portal uses failed through wear this shift (GameManager.WearPortal); the results panel prints the count.</summary>
+    public int portalFaults;
+
     /// <summary>The stability the shift's strandings moved at its end (a tremor's loss; signed).</summary>
     public float strandingStabilityDelta;
 
