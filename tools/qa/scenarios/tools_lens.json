@@ -55,6 +55,15 @@
    "text": "The morning paper is up (the day's briefing). Retarget the sweep to its columns if its layout moved."
   },
   {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "greece"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
    "op": "toolsLens",
    "name": "newspaper",
    "x": 0.3,

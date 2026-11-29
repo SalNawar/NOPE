@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "desk-interaction-61 (Saleh 2026-10-19: translation glasses on the desk; the player clicks to put them on, then hover translates). Real input at 1920x1080. A click on the glasses puts them on (the pair leaves the stand, the lens reads), a click on their stand takes them off (the lens reads nothing). Day 11 is the lens's day. The hover reaches the newspaper and a desk paper with the glasses on and neither with them off."
+   "text": "desk-interaction-61 (Saleh 2026-10-19: translation glasses on the desk; the player clicks to put them on, then hover translates). Real input at 1920x1080. A click on the glasses puts them on (the pair leaves the stand, the lens reads), a click on their stand takes them off (the lens reads nothing). Day 11 is the lens's day. The hover reaches the newspaper and a desk paper with the glasses on and neither with them off. The world's language is forced to Greek (cheat ForceLeader) so the newspaper and the papers carry foreign words: the October scenario tools_lens met none at this seed (0 candidate texts at the base too)."
   },
   {
    "op": "title"
@@ -55,12 +55,21 @@
    "n": 11
   },
   {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "greece"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
    "op": "toolsLens",
    "name": "newspaper_on",
-   "x": 0.3,
-   "y": 0.35,
-   "x2": 0.7,
-   "y2": 0.7,
+   "x": 0.22,
+   "y": 0.14,
+   "x2": 0.78,
+   "y2": 0.14,
    "f": 3,
    "text": "reach"
   },
@@ -181,12 +190,21 @@
    "n": 12
   },
   {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "greece"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
    "op": "toolsLens",
    "name": "newspaper_off",
-   "x": 0.3,
-   "y": 0.35,
-   "x2": 0.7,
-   "y2": 0.7,
+   "x": 0.22,
+   "y": 0.14,
+   "x2": 0.78,
+   "y2": 0.14,
    "f": 3,
    "text": "none"
   },
