@@ -488,33 +488,37 @@ public static partial class DocLookOps
             runner.Assert(id, "SCANNER-LID-FRAME", false, "no camera or no painted lid", string.Empty);
             yield break;
         }
-        float worstOut = 0f, widest = -1f, bestAngle = 0f;
+        // Before the scan the lid is still: its openings from 20 to 120 degrees about its hinge, each measured on the screen (detail only).
+        var table = new List<string>();
+        Quaternion shut = lid.localRotation;
+        var openField = typeof(DeskScanner).GetField("_paintedOpen", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        if (openField != null && openField.GetValue(scanner) is Quaternion open && Quaternion.Angle(Quaternion.identity, open) > 1f)
+        {
+            float openDeg = Quaternion.Angle(Quaternion.identity, open);
+            for (float a = 20f; a <= 120f; a += 10f)
+            {
+                lid.localRotation = Quaternion.SlerpUnclamped(Quaternion.identity, open, a / openDeg);
+                yield return null;
+                table.Add(string.Format(CultureInfo.InvariantCulture, "{0:0} deg {1:0.0} px", a, LidOutside(cam, lid, out _)));
+            }
+            lid.localRotation = shut;
+            yield return null;
+        }
+        float worstOut = 0f, bestAngle = 0f;
         Rect widestRect = default;
         bool stillTaken = false;
         float end = Time.unscaledTime + Mathf.Max(0.5f, step.f);
         while (Time.unscaledTime < end)
         {
-            float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
-            foreach (MeshFilter mf in lid.GetComponentsInChildren<MeshFilter>(false))
-            {
-                if (mf.sharedMesh == null || !(mf.GetComponent<Renderer>() is Renderer r) || !r.enabled)
-                    continue;
-                Bounds b = mf.sharedMesh.bounds;
-                for (int i = 0; i < 8; i++)
-                {
-                    Vector3 s = cam.WorldToScreenPoint(mf.transform.TransformPoint(new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z)));
-                    x0 = Mathf.Min(x0, s.x); y0 = Mathf.Min(y0, s.y); x1 = Mathf.Max(x1, s.x); y1 = Mathf.Max(y1, s.y);
-                }
-            }
+            float outside = LidOutside(cam, lid, out Rect rect);
             float angle = Quaternion.Angle(Quaternion.identity, lid.localRotation);
-            float outside = Mathf.Max(0f, -x0, x1 - Screen.width, -y0, y1 - Screen.height);
             worstOut = Mathf.Max(worstOut, outside);
             if (angle > bestAngle)
             {
                 bestAngle = angle;
-                widestRect = Rect.MinMaxRect(x0, y0, x1, y1);
+                widestRect = rect;
             }
-            if (!stillTaken && angle > 0.98f * Mathf.Max(bestAngle, 1f) && angle > 30f && !runner.Recorder.StillPending && outside >= worstOut)
+            if (!stillTaken && angle > 30f && !runner.Recorder.StillPending && Mathf.Abs(angle - 90f) < 8f)
             {
                 runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
                 stillTaken = true;
@@ -522,7 +526,26 @@ public static partial class DocLookOps
             yield return null;
         }
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
-        runner.Assert(id, "SCANNER-LID-FRAME", bestAngle > 20f && worstOut <= 0.5f, $"{Screen.width}x{Screen.height}, lid opened {bestAngle:0.0} deg, {worstOut:0.0} px outside the frame", string.Format(CultureInfo.InvariantCulture, "widest lid rect x {0:0}..{1:0}, y {2:0}..{3:0} of {4}x{5}", widestRect.xMin, widestRect.xMax, widestRect.yMin, widestRect.yMax, Screen.width, Screen.height));
+        runner.Assert(id, "SCANNER-LID-FRAME", bestAngle > 20f && worstOut <= 0.5f, $"{Screen.width}x{Screen.height}, lid opened {bestAngle:0.0} deg, {worstOut:0.0} px outside the frame", string.Format(CultureInfo.InvariantCulture, "widest lid rect x {0:0}..{1:0}, y {2:0}..{3:0} of {4}x{5}; px outside by opening: {6}", widestRect.xMin, widestRect.xMax, widestRect.yMin, widestRect.yMax, Screen.width, Screen.height, string.Join(", ", table)));
+    }
+
+    /// <summary>How many pixels of <paramref name="lid"/>'s mesh boxes lie outside the screen (0: whole), and their screen rect.</summary>
+    private static float LidOutside(Camera cam, Transform lid, out Rect rect)
+    {
+        float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+        foreach (MeshFilter mf in lid.GetComponentsInChildren<MeshFilter>(false))
+        {
+            if (mf.sharedMesh == null || !(mf.GetComponent<Renderer>() is Renderer r) || !r.enabled)
+                continue;
+            Bounds b = mf.sharedMesh.bounds;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 s = cam.WorldToScreenPoint(mf.transform.TransformPoint(new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z)));
+                x0 = Mathf.Min(x0, s.x); y0 = Mathf.Min(y0, s.y); x1 = Mathf.Max(x1, s.x); y1 = Mathf.Max(y1, s.y);
+            }
+        }
+        rect = Rect.MinMaxRect(x0, y0, x1, y1);
+        return Mathf.Max(0f, -x0, x1 - Screen.width, -y0, y1 - Screen.height);
     }
 
     /// <summary>The screen rect of what <paramref name="go"/> draws (its enabled renderers' bounds, no click boxes, text excluded), or null.</summary>
