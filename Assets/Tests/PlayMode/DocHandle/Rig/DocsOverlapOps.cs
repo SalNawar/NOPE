@@ -127,7 +127,7 @@ public static class DocsOverlapOps
         Vector2? at = tabs != null && step.n >= 0 && step.n < tabs.Length && tabs[step.n] != null ? QaGame.ScreenPoint(tabs[step.n].gameObject) : null;
         runner.Assert("rulebookTab." + step.n, "documents-25", at != null, at != null ? $"tab {step.n} at {at.Value}" : "no such tab on the screen", "the tab can be clicked");
         if (at != null)
-            yield return runner.Input.Play(QaPaths.Click(at.Value));
+            yield return runner.Input.Play(QaPaths.Click(at.Value, 1)); // a click acts on the release (Clickable); a 1-frame hold puts it one frame after the press, the 1-frame latency limit
     }
 
     /// <summary>The Skip button's, the compare strip's and the plate words' alpha now: whether a paper is lifted, the highest (or <paramref name="lowest"/>: the lowest) and each.</summary>
