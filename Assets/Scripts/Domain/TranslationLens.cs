@@ -116,6 +116,9 @@ public static class TranslationLens
         return (LensReach)level;
     }
 
+    /// <summary>What a hover reads (Saleh 2026-10-19, desk-interaction-61: "the player clicks to put them on, then hover translates"): the owned <paramref name="reach"/> with the glasses on, nothing with them off.</summary>
+    public static LensReach Worn(LensReach reach, bool worn) => worn ? reach : LensReach.None;
+
     /// <summary>
     /// Grants the lens up to <paramref name="level"/> (the debug cheats'
     /// hook): adds each level's id up to it to <paramref name="owned"/>

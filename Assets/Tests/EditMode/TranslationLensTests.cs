@@ -35,6 +35,16 @@ public class TranslationLensTests
     }
 
     [Test]
+    public void Worn_GlassesOff_ReadNothing_GlassesOn_ReadTheOwnedReach()
+    {
+        foreach (LensReach owned in new[] { LensReach.None, LensReach.Word, LensReach.Sentence, LensReach.Object })
+        {
+            Assert.AreEqual(LensReach.None, TranslationLens.Worn(owned, false), $"off: {owned} reads nothing");
+            Assert.AreEqual(owned, TranslationLens.Worn(owned, true), $"on: {owned} reads as owned");
+        }
+    }
+
+    [Test]
     public void Reach_None_BeforeTheLensDay_EvenWithLaterLevelsBought()
     {
         Assert.AreEqual(LensReach.None, TranslationLens.Reach(10, Ramp(), Levels, Owning()));

@@ -385,7 +385,7 @@ public static class ToolsOps
     /// allowed to read there) is logged and must hold no PC text. With text
     /// "pc" the PC is open and the sweep runs over its windows: the pointer
     /// must have been over the PC's desktop (its layer the top UI hit) on
-    /// some frame, else the 0 proves nothing. With text "reach" the sweep is
+    /// some frame, else the 0 proves nothing. With text "none" (glasses off) nothing may be translated. With text "reach" the sweep is
     /// over a surface that shows the world's language (the newspaper, a
     /// document): something must have been translated on it.
     /// </summary>
@@ -468,6 +468,10 @@ public static class ToolsOps
         if (s.text == "pc")
             runner.Assert($"tools.lens.{name}.overPc", Owner, overPc > 0, $"pointer over the PC's desktop {overPc}/{frames} frames",
                 "the PC open and under the sweep, so tools.lens.*.pc tests the candidate set's PC exclusion (open it with key Q first)");
+        if (s.text == "none")
+            runner.Assert($"tools.lens.{name}.none", Owner, translated == 0 && !TranslationLensPresenter.GlassesOn,
+                $"{translated} translated text-frames, glasses on {TranslationLensPresenter.GlassesOn}; {swept}",
+                "desk-interaction-61: with the glasses off the hover translates nothing");
         if (s.text == "reach")
             runner.Assert($"tools.lens.{name}.reach", Owner, translated > 0, $"{translated} translated text-frames, {log.Count} candidate texts; {swept}",
                 "D7 surfaces (the newspaper, the documents): the hover reaches their world-language words (a UI text needs a raycast-target graphic in its panel)");

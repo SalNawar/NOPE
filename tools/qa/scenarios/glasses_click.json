@@ -1,0 +1,198 @@
+{
+ "name": "glasses_click",
+ "owner": "GLASSES-CLICK",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "desk-interaction-61 (Saleh 2026-10-19: translation glasses on the desk; the player clicks to put them on, then hover translates). Real input at 1920x1080. A click on the glasses puts them on (the pair leaves the stand, the lens reads), a click on their stand takes them off (the lens reads nothing). Day 11 is the lens's day. The hover reaches the newspaper and a desk paper with the glasses on and neither with them off."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "glasses_off"
+  },
+  {
+   "op": "click",
+   "target": "Desk_Glasses"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "glasses_on"
+  },
+  {
+   "op": "jumpDay",
+   "n": 11
+  },
+  {
+   "op": "waitOffice",
+   "n": 11
+  },
+  {
+   "op": "toolsLens",
+   "name": "newspaper_on",
+   "x": 0.3,
+   "y": 0.35,
+   "x2": 0.7,
+   "y2": 0.7,
+   "f": 3,
+   "text": "reach"
+  },
+  {
+   "op": "still",
+   "name": "newspaper_on"
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "hour",
+   "f": 12
+  },
+  {
+   "op": "click",
+   "name": "paper_open",
+   "target": "Office/Desk/Papers/PaperTemplate(Clone)"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "drag",
+   "path": "P-SLOW",
+   "target": "Office/Desk/Papers/PaperTemplate(Clone)",
+   "x2": 0.5,
+   "y2": 0.17,
+   "name": "paper"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "toolsLens",
+   "name": "paper_on",
+   "target": "Office/Desk/Papers/PaperTemplate(Clone)/Sheet/Title",
+   "x": 0.05,
+   "y": 0.72,
+   "x2": 0.95,
+   "y2": 0.72,
+   "f": 4,
+   "text": "reach"
+  },
+  {
+   "op": "still",
+   "name": "paper_on"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "click",
+   "target": "Desk_GlassesStand"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "glasses_off_again"
+  },
+  {
+   "op": "drag",
+   "path": "P-SLOW",
+   "target": "Office/Desk/Papers/PaperTemplate(Clone)",
+   "x2": 0.5,
+   "y2": 0.17,
+   "name": "paper_again"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "toolsLens",
+   "name": "paper_off",
+   "target": "Office/Desk/Papers/PaperTemplate(Clone)/Sheet/Title",
+   "x": 0.05,
+   "y": 0.72,
+   "x2": 0.95,
+   "y2": 0.72,
+   "f": 4,
+   "text": "none"
+  },
+  {
+   "op": "still",
+   "name": "paper_off"
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "toolsLens",
+   "name": "newspaper_off",
+   "x": 0.3,
+   "y": 0.35,
+   "x2": 0.7,
+   "y2": 0.7,
+   "f": 3,
+   "text": "none"
+  },
+  {
+   "op": "still",
+   "name": "newspaper_off"
+  }
+ ]
+}
