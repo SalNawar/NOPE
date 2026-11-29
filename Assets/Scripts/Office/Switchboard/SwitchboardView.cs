@@ -146,6 +146,7 @@ public sealed partial class SwitchboardView : MonoBehaviour
         if (_board != null && !PauseState.Shared.FullHeld)
         {
             _board.Tick(dt);
+            ChargeWaitFee();
             PlayEvents();
             Remind();
         }
@@ -388,9 +389,28 @@ public sealed partial class SwitchboardView : MonoBehaviour
             WalletEvents.Raise();
             Rise(rise.Plus(0f, -34f), Words(SwitchboardWords.Bonus, e.Bonus, UiText.Currency(UiText.WalletForm.Short)), LampWarm, 0.35f);
         }
-        SwitchDestination d = _directory != null && e.Route.Destination < _directory.Destinations.Count ? _directory.Destinations[e.Route.Destination] : null;
-        string where = Dialer ? RouteName(e.Route) : d != null && e.Route.Period < d.Periods.Count ? d.Label + ", " + d.Periods[e.Route.Period].Label : e.Route.ToString();
-        Debug.Log($"[Switchboard] Module {module.Id} sent {e.Travellers} to {where} (group bonus {e.Bonus}).");
+        Debug.Log($"[Switchboard] Module {module.Id} sent {e.Travellers} to {RouteLabel(e.Route)} (group bonus {e.Bonus}).");
+    }
+
+    /// <summary>A route by its destination and period names (the log's, and the Portals app's waiting list).</summary>
+    public string RouteLabel(SwitchRoute route)
+    {
+        SwitchDestination d = _directory != null && route.Destination < _directory.Destinations.Count ? _directory.Destinations[route.Destination] : null;
+        return Dialer ? RouteName(route) : d != null && route.Period < d.Periods.Count ? d.Label + ", " + d.Periods[route.Period].Label : route.ToString();
+    }
+
+    /// <summary>Takes the wait fee the waiting calls grew (never more than the wallet holds) into the wallet and the shift's ledger (its own report line).</summary>
+    private void ChargeWaitFee()
+    {
+        int fee = _board.TakeWaitFee();
+        if (fee <= 0 || _game == null || _game.World == null || _game.Ledger == null)
+            return;
+        fee = Mathf.Min(fee, Mathf.Max(0, _game.World.money));
+        if (fee == 0)
+            return;
+        _game.World.money -= fee;
+        _game.Ledger.waitFees += fee;
+        WalletEvents.Raise();
     }
 
     /// <summary>A soft buzz again while a call blinks unanswered (SwitchboardConfigSO.reminderBuzzSeconds).</summary>

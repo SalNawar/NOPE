@@ -59,6 +59,14 @@ MonoBehaviour:
       shares: []
       options: []
       field: -1
+      slot: 'waiting'
+    - kind: 6
+      text: 
+      cells: []
+      columns: []
+      shares: []
+      options: []
+      field: -1
       slot: 'footer'
     - kind: 8
       text: 

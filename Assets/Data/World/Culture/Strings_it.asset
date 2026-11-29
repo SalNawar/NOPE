@@ -1877,6 +1877,10 @@ MonoBehaviour:
     text: Altro denaro
     gloss: 0
     tier: 0
+  - key: results.row.waitFee
+    text: "Tassa di attesa"
+    gloss: 0
+    tier: 0
   - key: results.row.net
     text: Netto del turno
     gloss: 0
@@ -3125,6 +3129,22 @@ MonoBehaviour:
   - key: portals.footer
     text: "Le rotte sono stabilite dalla Direzione. Finch\xE9 il Varco di ritorno
       non \xE8 riparato, gli sfollati partono dal Portale {0}."
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.title
+    text: "Chiamate in attesa"
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.none
+    text: "Nessuna chiamata in attesa."
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.row
+    text: "{0}: {1} in attesa, {2} s"
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.calibrating
+    text: "calibrazione, mancano {0} s"
     gloss: 0
     tier: 0
   - key: switchboard.hint
@@ -6385,3 +6405,13 @@ MonoBehaviour:
     english: night
   - native: "\u0064\u006F\u0072\u006D\u0069\u0072\u0065"
     english: sleep
+  - native: "Tassa"
+    english: fee
+  - native: "Chiamate"
+    english: calls
+  - native: "chiamata"
+    english: call
+  - native: "calibrazione"
+    english: calibration
+  - native: "mancano"
+    english: remain

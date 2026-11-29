@@ -1863,6 +1863,10 @@ MonoBehaviour:
     text: "\u305D\u306E\u4ED6\u306E\u53CE\u652F"
     gloss: 0
     tier: 0
+  - key: results.row.waitFee
+    text: "\u5F85\u6A5F\u6599"
+    gloss: 0
+    tier: 0
   - key: results.row.net
     text: "\u52E4\u52D9\u306E\u7D14\u76CA"
     gloss: 0
@@ -3105,6 +3109,22 @@ MonoBehaviour:
     tier: 0
   - key: portals.footer
     text: "\u8DEF\u7DDA\u306F\u7DCF\u5C40\u304C\u6C7A\u3081\u307E\u3059\u3002\u5E30\u9084\u30B2\u30FC\u30C8\u304C\u4FEE\u7406\u3055\u308C\u308B\u307E\u3067\u3001\u6F02\u6D41\u8005\u306F\u30DD\u30FC\u30BF\u30EB{0}\u304B\u3089\u51FA\u767A\u3057\u307E\u3059\u3002"
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.title
+    text: "\u5F85\u6A5F\u4E2D\u306E\u547C\u3073\u51FA\u3057"
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.none
+    text: "\u5F85\u6A5F\u4E2D\u306E\u547C\u3073\u51FA\u3057\u306F\u3042\u308A\u307E\u305B\u3093\u3002"
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.row
+    text: "{0}\uFF1A{1}\u4EBA\u5F85\u6A5F\u4E2D\uFF0C{2}\u79D2"
+    gloss: 0
+    tier: 0
+  - key: portals.waiting.calibrating
+    text: "\u8ABF\u6574\u4E2D\uFF0C\u6B8B\u308A{0}\u79D2"
     gloss: 0
     tier: 0
   - key: switchboard.hint
@@ -6144,3 +6164,11 @@ MonoBehaviour:
     english: night slots
   - native: "\u5C31\u5BDD\u3059\u308B"
     english: turn in
+  - native: "\u6599"
+    english: fee
+  - native: "\u547C\u3073\u51FA\u3057"
+    english: call
+  - native: "\u79D2"
+    english: s
+  - native: "\u8ABF\u6574"
+    english: calibration

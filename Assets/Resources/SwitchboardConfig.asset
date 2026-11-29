@@ -16,6 +16,7 @@ MonoBehaviour:
   calibrationSeconds: 20
   fuseSeconds: 2
   bonusPerExtraTraveller: 5
+  waitFeePerSecond: 0.05
   powerCords: 2
   blinkHz: 1.2
   blinkHzMax: 4
