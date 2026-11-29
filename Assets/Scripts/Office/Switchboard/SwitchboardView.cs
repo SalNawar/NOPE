@@ -403,7 +403,8 @@ public sealed partial class SwitchboardView : MonoBehaviour
     private void ChargeWaitFee()
     {
         int fee = _board.TakeWaitFee();
-        if (fee <= 0 || _game == null || _game.World == null || _game.Ledger == null)
+        // The shift report is final once the shift closed: a fee after it would be a hidden loss.
+        if (fee <= 0 || _game == null || _game.World == null || _game.Ledger == null || _game.World.phase == RunPhase.Home)
             return;
         fee = Mathf.Min(fee, Mathf.Max(0, _game.World.money));
         if (fee == 0)
