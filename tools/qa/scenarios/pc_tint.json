@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "small-pc (pc-30): the PC desktop with the leading culture greece, then egypt, for the before and after of the tint."
+   "text": "small2-pc-news (pc-30): the PC desktop with no leader, then each culture leading, for the wallpaper tint."
   },
   {
    "op": "title"
@@ -48,6 +48,14 @@
    "f": 1.0
   },
   {
+   "op": "cheat",
+   "name": "ForceLeader"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
    "op": "still",
    "name": "tint_none"
   },
@@ -65,14 +73,6 @@
    "name": "tint_greece"
   },
   {
-   "op": "wait",
-   "f": 3.0
-  },
-  {
-   "op": "still",
-   "name": "tint_greece_late"
-  },
-  {
    "op": "cheat",
    "name": "ForceLeader",
    "text": "egypt"
@@ -86,21 +86,13 @@
    "name": "tint_egypt"
   },
   {
-   "op": "wait",
-   "f": 3.0
-  },
-  {
-   "op": "still",
-   "name": "tint_egypt_late"
-  },
-  {
    "op": "cheat",
    "name": "ForceLeader",
    "text": "china"
   },
   {
    "op": "wait",
-   "f": 3.0
+   "f": 1.0
   },
   {
    "op": "still",
@@ -109,15 +101,67 @@
   {
    "op": "cheat",
    "name": "ForceLeader",
-   "text": "greece"
+   "text": "britain"
   },
   {
    "op": "wait",
-   "f": 3.0
+   "f": 1.0
   },
   {
    "op": "still",
-   "name": "tint_greece_again"
+   "name": "tint_britain"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "germany"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_germany"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "iraq"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_iraq"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "italy"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_italy"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "japan"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_japan"
   }
  ]
 }
