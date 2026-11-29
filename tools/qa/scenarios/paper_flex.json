@@ -1,0 +1,122 @@
+{
+ "name": "paper_flex",
+ "owner": "paper-flex",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "paper-flex (audit documents-20, Saleh: 'make documents behave like paper, not like cardboard'). paperFlex holds a sheet (not a card, not the passport), writes its bend in mm (paperflex.tsv) and the seconds to lie flat after the release; office view and desk view at 1920x1080, office view at 1280x1024."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 18
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "still",
+   "name": "pf_office_before"
+  },
+  {
+   "op": "paperFlex",
+   "name": "office_1080"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "pf_office_after"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperFlex",
+   "name": "desk_1080"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "pf_desk_after"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "paperFlex",
+   "name": "office_1280"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "pf_office_after"
+  }
+ ]
+}
