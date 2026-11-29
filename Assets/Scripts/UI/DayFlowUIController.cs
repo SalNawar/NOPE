@@ -134,11 +134,11 @@ public sealed class DayFlowUIController : MonoBehaviour
         // (the desk's own stories, days 7-15, Q9, among them); the clerk's bulletin goes on the memo.
         ContentLibrarySO library = RunManager.HasInstance ? RunManager.Instance.Library : null;
         string quiet = library != null ? DebtNews.Line(library.News.debt, world.runSeed, world.day) : null;
-        // The next lines of the debt pool after the quiet headline: the small story of a quiet day (ui-text-14) and the lower main column's two articles and the deck under a headline with none (documents-08).
+        // The next lines of the debt pool after the quiet headline: the lower main column's two articles, the small story of a quiet day (ui-text-14), and the deck under a headline with none (documents-08; the pool holds five lines, so the quiet day's headline, two articles, one small story line and the deck use them all).
         string[] debt = new string[5];
         for (int k = 0; k < debt.Length && library != null; k++)
             debt[k] = DebtNews.Line(library.News.debt, world.runSeed, world.day + 1 + k);
-        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet, new[] { debt[2], debt[3] }, debt[4]);
+        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet, new[] { debt[2] }, new[] { debt[3], debt[4] });
         if (briefingDateText != null)
         {
             string today = library != null ? AgencyCalendar.Today(library.Agency.firstDate, world.day) : null;
