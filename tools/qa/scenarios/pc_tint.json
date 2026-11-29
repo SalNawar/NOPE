@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "small-pc (pc-30): the PC desktop with the leading culture greece, then egypt, for the before and after of the tint."
+   "text": "small2-pc-news (pc-30): the PC desktop with no leader, then each culture leading, for the wallpaper tint. Check the stills with: python tools/qa/pc_tint_check.py <run>/stills (every culture differs from no leader by 1.5 of 255 or more in the patch x 200..500, y 200..400)."
   },
   {
    "op": "title"
@@ -48,6 +48,14 @@
    "f": 1.0
   },
   {
+   "op": "cheat",
+   "name": "ForceLeader"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
    "op": "still",
    "name": "tint_none"
   },
@@ -76,6 +84,84 @@
   {
    "op": "still",
    "name": "tint_egypt"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "china"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_china"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "britain"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_britain"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "germany"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_germany"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "iraq"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_iraq"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "italy"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_italy"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "japan"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "tint_japan"
   }
  ]
 }

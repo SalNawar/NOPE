@@ -31,8 +31,8 @@ public sealed class MorningPaper
 
     private readonly List<string> _story = new List<string>();
 
-    /// <summary>The page for a day's tomorrow package lines (null lists count as empty), with <paramref name="quietDayStory"/> (empty or null: none) leading on a day with no news and no notes, and <paramref name="quietSmallStory"/> (null: none) the small story when the page has a headline and no other line.</summary>
-    public static MorningPaper Compose(IReadOnlyList<string> briefingLines, IReadOnlyList<string> newsLines, IReadOnlyList<string> deskLines, string quietDayStory, IReadOnlyList<string> quietSmallStory = null)
+    /// <summary>The page for a day's tomorrow package lines (null lists count as empty), with <paramref name="quietDayStory"/> (empty or null: none) leading on a day with no news and no notes, and <paramref name="quietSmallStory"/> (null: none) the small story when the page has a headline and no other line, and the first of <paramref name="deckCandidates"/> (null: none) that the page does not print yet as its deck when it has a headline and no deck (documents-08: no empty band under the headline).</summary>
+    public static MorningPaper Compose(IReadOnlyList<string> briefingLines, IReadOnlyList<string> newsLines, IReadOnlyList<string> deskLines, string quietDayStory, IReadOnlyList<string> quietSmallStory = null, IReadOnlyList<string> deckCandidates = null)
     {
         var page = new MorningPaper();
         var notes = Clean(briefingLines);
@@ -59,9 +59,28 @@ public sealed class MorningPaper
         page._story.AddRange(notes);
         if (page._story.Count == 0 && page.Headline.Length > 0)
             page._story.AddRange(Clean(quietSmallStory)); // ui-text-14: a page with a headline and nothing else gets a small story (a quiet day's debt lines)
+        if (page.Headline.Length > 0 && page.Deck.Length == 0)
+            foreach (string candidate in Clean(deckCandidates))
+                if (!Printed(page, candidate))
+                {
+                    page.Deck = candidate;
+                    break;
+                }
         if (page._story.Count > 0)
             page.StoryTitleKey = news.Count > 0 || desk.Count == 0 ? "briefing.newsHeader" : "briefing.deskHeader";
         return page;
+    }
+
+    /// <summary>True when the page's headline or a line of its small story is <paramref name="line"/> (ignoring case and a closing full stop).</summary>
+    private static bool Printed(MorningPaper page, string line)
+    {
+        string key = AsHeadline(line);
+        if (string.Equals(key, page.Headline, StringComparison.OrdinalIgnoreCase))
+            return true;
+        foreach (string story in page._story)
+            if (string.Equals(key, AsHeadline(story), StringComparison.OrdinalIgnoreCase))
+                return true;
+        return false;
     }
 
     /// <summary>The trimmed, non-empty lines of a list.</summary>

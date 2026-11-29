@@ -134,11 +134,11 @@ public sealed class DayFlowUIController : MonoBehaviour
         // (the desk's own stories, days 7-15, Q9, among them); the clerk's bulletin goes on the memo.
         ContentLibrarySO library = RunManager.HasInstance ? RunManager.Instance.Library : null;
         string quiet = library != null ? DebtNews.Line(library.News.debt, world.runSeed, world.day) : null;
-        // The next lines of the debt pool after the quiet headline: the small story of a quiet day (ui-text-14) and the lower main column's two articles (documents-08).
-        string[] debt = new string[4];
+        // The next lines of the debt pool after the quiet headline: the lower main column's two articles, the small story of a quiet day (ui-text-14), and the deck under a headline with none (documents-08; the pool holds five lines, so the quiet day's headline, two articles, one small story line and the deck use them all).
+        string[] debt = new string[5];
         for (int k = 0; k < debt.Length && library != null; k++)
             debt[k] = DebtNews.Line(library.News.debt, world.runSeed, world.day + 1 + k);
-        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet, new[] { debt[2], debt[3] });
+        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet, new[] { debt[2] }, new[] { debt[3], debt[4] });
         if (briefingDateText != null)
         {
             string today = library != null ? AgencyCalendar.Today(library.Agency.firstDate, world.day) : null;
@@ -258,7 +258,7 @@ public sealed class DayFlowUIController : MonoBehaviour
     /// <summary>
     /// Prints two short articles in the lower main column, in place of its grey
     /// dummy type (documents-08): each a copy of the story's text in one half
-    /// of the column's box (0.03 to 0.64 of the paper's width, 0.13 to 0.31 of
+    /// of the column's box (0.03 to 0.64 of the paper's width, 0.09 to 0.27 of
     /// its height), so the column is full and the memo (right of 0.64) never
     /// covers it. Lines that are null or blank leave the dummy type as it is.
     /// </summary>
@@ -278,8 +278,8 @@ public sealed class DayFlowUIController : MonoBehaviour
                 at.name = "LeadArticle" + i;
                 var r = (RectTransform)at;
                 float x0 = 0.03f + i * 0.31f;
-                r.anchorMin = new Vector2(x0, 0.13f);
-                r.anchorMax = new Vector2(x0 + 0.28f, 0.31f);
+                r.anchorMin = new Vector2(x0, 0.13f - LeadDrop);
+                r.anchorMax = new Vector2(x0 + 0.28f, 0.31f - LeadDrop);
                 r.offsetMin = r.offsetMax = Vector2.zero;
             }
             if (at == null)
@@ -292,7 +292,15 @@ public sealed class DayFlowUIController : MonoBehaviour
         foreach (Transform bar in paper)
             if (bar.name.StartsWith("Lead", StringComparison.Ordinal) && !bar.name.StartsWith("LeadArticle", StringComparison.Ordinal))
                 bar.gameObject.SetActive(!any);
+        if (any && paper.Find("RuleStory") is RectTransform rule)
+        {
+            rule.anchorMin = new Vector2(rule.anchorMin.x, 0.32f - LeadDrop);
+            rule.anchorMax = new Vector2(rule.anchorMax.x, 0.32f - LeadDrop);
+        }
     }
+
+    /// <summary>How far (share of the paper's height) the two articles and the rule above them sit below the scene's place, so the gap under the deck and the foot under the articles are both under 15 percent of the paper (documents-08).</summary>
+    private const float LeadDrop = 0.04f;
 
     /// <summary>The story column's foot as a fraction of the paper's height (the column rule's foot).</summary>
     private const float StoryFoot = 0.13f;

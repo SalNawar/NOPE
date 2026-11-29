@@ -58,6 +58,17 @@ public class MorningPaperTests
     }
 
     [Test]
+    public void DeckCandidates_FillAnEmptyDeck_WithTheFirstLineNotPrintedYet_NeverReplaceOne()
+    {
+        var spare = new[] { "Quiet day.", " A deck line. " };
+        Assert.AreEqual("A deck line.", MorningPaper.Compose(null, null, null, "Quiet day.", null, spare).Deck, "the headline's own line is skipped");
+        Assert.AreEqual("A deck line.", MorningPaper.Compose(null, new[] { "News." }, null, null, null, new[] { "News", "A deck line." }).Deck);
+        Assert.AreEqual("Note.", MorningPaper.Compose(new[] { "Note." }, new[] { "News." }, null, null, null, spare).Deck);
+        Assert.AreEqual(string.Empty, MorningPaper.Compose(null, null, null, "Quiet day.", null, new[] { "Quiet day." }).Deck, "every candidate is printed already");
+        Assert.AreEqual(string.Empty, MorningPaper.Compose(null, null, null, " ", null, spare).Deck, "no headline: no deck");
+    }
+
+    [Test]
     public void Memo_TheBulletinsFirstSentenceIsItsTitle_TheRestItsBody()
     {
         BureauMemo m = BureauMemo.Of("ORDER: Debt Relief labourers. They carry a Work Permit. New hours from today: the desk opens at 09:00 and closes at 18:00.");

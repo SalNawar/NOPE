@@ -67,6 +67,61 @@
     },
     {
       "op": "jumpDay",
+      "n": 3
+    },
+    {
+      "op": "waitOffice",
+      "n": 3,
+      "f": 240
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "d3_briefing"
+    },
+    {
+      "op": "briefingNewsFit",
+      "name": "d3_A1"
+    },
+    {
+      "op": "briefingMemoClear",
+      "name": "d3_A1"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "d3_briefing"
+    },
+    {
+      "op": "briefingNewsFit",
+      "name": "d3_A4"
+    },
+    {
+      "op": "briefingMemoClear",
+      "name": "d3_A4"
+    },
+    {
+      "op": "jumpDay",
       "n": 12
     },
     {
