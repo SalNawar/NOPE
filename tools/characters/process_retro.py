@@ -44,6 +44,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -57,8 +58,9 @@ from charkit import contract, imgops as io, layers, landmarks as lm, measure, re
 import process_library as pl
 
 ROOT = Path(contract.ROOT)
-RAW = ROOT / 'ArtDeliverables/TimeDesk/Characters/RetroRegeneration/Raw'
-STAGE = ROOT / 'Temp/CharacterRetro'
+# RETRO_RAW and RETRO_STAGE move the raw sources and the stage out of the repo (the raws stay out of this branch).
+RAW = Path(os.environ.get('RETRO_RAW') or ROOT / 'ArtDeliverables/TimeDesk/Characters/RetroRegeneration/Raw')
+STAGE = Path(os.environ.get('RETRO_STAGE') or ROOT / 'Temp/CharacterRetro')
 ART_SET = '80s'
 INSTALL = ROOT / contract.resources_folder() / ART_SET
 C = contract.canvas()
@@ -380,7 +382,7 @@ def split_head(rgb, alpha, f):
 
 
 def process(name):
-    rec = {'source': str((RAW / (name + '.png')).relative_to(ROOT)).replace('\\', '/'), 'name': name, 'keys': {}}
+    rec = {'source': (RAW / (name + '.png')).as_posix(), 'name': name, 'keys': {}}
     try:
         kind, g, keys, pose = plan(name)
         rec.update({'kind': kind, 'pose': pose, 'produces': keys})
