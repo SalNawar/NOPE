@@ -159,6 +159,7 @@ public sealed class PaperCover : MonoBehaviour
             {
                 float line = width * titleShare, room = width * 0.9f;
                 TmpFormText.Style(_title, FormTextRole.Title, line);
+                _title.font = UiText.PaperFace(_title.font); // the culture's own font, as on the folder cover
                 _title.fontStyle |= FontStyles.UpperCase;
                 _title.text = title;
                 _title.color = emblemInk;
