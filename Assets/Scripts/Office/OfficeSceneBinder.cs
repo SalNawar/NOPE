@@ -1429,6 +1429,13 @@ public sealed class OfficeSceneBinder : MonoBehaviour
             }
         DeskLayout.Track(DeskHomeMap.Glasses, paintedDesk.SliderOf(PaintedGlasses));
         DeskLayout.Track(DeskHomeMap.Bell, paintedDesk.Mesh(PaintedBell));
+        // The desk bell takes a click (Saleh 2026-10-19): it summons the next traveller while the AVAILABLE sign is on (GameManager.RingBell).
+        Clickable bell = game != null ? paintedDesk.EnsureClickable(PaintedBell, null) : null;
+        if (bell != null)
+        {
+            bell.onClick.RemoveListener(game.RingBell);
+            bell.onClick.AddListener(game.RingBell);
+        }
         DeskLayout.Track(DeskHomeMap.RulebookPocket, paintedDesk.Mesh(PaintedPocket));
     }
 

@@ -66,6 +66,14 @@ public sealed partial class GameManager
         Debug.Log($"[GameManager] Desk {(_desk.IsAvailable ? "available" : "paused")} (waiting={_desk.IsWaiting}, departing={_desk.IsDeparting}, travellerAtDesk={_travellerAtDesk}).");
     }
 
+    /// <summary>The desk bell's click (DeskAvailability.Ring): it rings (call_next) and summons the waiting traveller while the AVAILABLE sign is on; with the sign off it gives the dull error cue and nothing comes.</summary>
+    public void RingBell()
+    {
+        bool rang = _desk.Ring();
+        Sounds.Play(rang ? SoundCues.CallNext : SoundCues.UiError);
+        Debug.Log($"[GameManager] Bell {(rang ? "rang" : "dull")} (sign {(_desk.IsAvailable ? "on" : "off")}, waiting={_desk.IsWaiting}, travellerAtDesk={_travellerAtDesk}).");
+    }
+
     /// <summary>The shift is over (closing time or the day's end): nobody else is called and the AVAILABLE sign goes off and takes no clicks.</summary>
     private void CloseDesk()
     {
