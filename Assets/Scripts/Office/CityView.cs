@@ -462,6 +462,7 @@ public sealed class CityView : MonoBehaviour
         {
             // the r17 city draws itself while the view shows (its own clock, look and Reduced Motion)
             _r17.ViewShown = reveal > 0f;
+            _r17.Night = _lights != null ? HallBakedCycle.Weights(_lights.Hour).w : 0f;
             if (fitter != null && !Mathf.Approximately(fitter.aspectRatio, _r17.Aspect))
                 fitter.aspectRatio = _r17.Aspect;
             return;

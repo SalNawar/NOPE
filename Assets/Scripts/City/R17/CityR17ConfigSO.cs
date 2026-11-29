@@ -163,6 +163,9 @@ public sealed class CityR17ConfigSO : ScriptableObject
     [Tooltip("Multiplies the page's parallax (45 plate px at the nearest plane), so the look moves the near planes further than the far ones. Read when the city is built. 1: the page's.")]
     [Range(1f, 3f)] public float parallaxGain = 1.8f;
 
+    [Tooltip("How much of the fill mode's pan across the plate the look keeps (city-02). The pan moves every plane the same, so it hides the parallax that tells near from far; a small share lets the near planes move at least 3 times the far ones. 1: the whole pan, 0: none.")]
+    [Range(0f, 1f)] public float panShare = 0.02f;
+
     [Tooltip("Depth of field: the blur radius (plate px) of the farthest plane P00. Each nearer plane is blurred less, down to sharp at plane number Blur Planes. Not a URP Volume: the city view draws through its own command buffer, with no camera. 0 off.")]
     public float farBlur = 5f;
 
@@ -184,6 +187,9 @@ public sealed class CityR17ConfigSO : ScriptableObject
     [Tooltip("The Justice Hall's two spotlights: the opacity of the brightest part (0 off) and the plane they stand on (the Hall's, P07).")]
     [Range(0f, 1f)] public float spotAlpha = 0.6f;
     public int spotPlane = 7;
+
+    [Tooltip("How much of the spotlights' opacity shows by day and at night (city-02): the hall's night share blends from the first to the second. Night is above 1 because the hour's tint darkens the city and the beams with it.")]
+    public float spotDay = 0f, spotNight = 2f;
 
     [Tooltip("The spotlights' colour (a pale lamp white).")]
     public Color spotColor = new Color(1f, 0.94f, 0.78f);
