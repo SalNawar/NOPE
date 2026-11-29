@@ -1047,8 +1047,8 @@ public sealed class OfficeSceneBinder : MonoBehaviour
 
     /// <summary>
     /// Seats the painted glasses on their stand (desk-interaction-55, Saleh 2026-10-28 "glasses misplaces"): the bake lays them 0.24 m wide over a
-    /// 0.17 m stand, across the tray's left wall. They shrink about their centre to <see cref="DeskConfigSO.glassesFit"/> of the stand's width, centre on
-    /// the stand in the desk's frame and keep their height, so the whole glasses lie inside the tray in every view.
+    /// 0.17 m stand, across the tray's left wall. They shrink to <see cref="DeskConfigSO.glassesFit"/> of the stand's width about their near edge and base (the depth and the height of the pair the bake painted on the
+    /// stand's top stay) and centre across the stand, so the whole glasses lie inside the tray in every view.
     /// </summary>
     private void SeatGlassesOnStand()
     {
@@ -1057,10 +1057,15 @@ public sealed class OfficeSceneBinder : MonoBehaviour
             return;
         Vector4 g = FrameSpan(glasses), s = FrameSpan(stand); // x min, x max, y min, y max in the desk's frame
         float k = Mathf.Min(1f, config.glassesFit * (s.y - s.x) / Mathf.Max(0.001f, g.y - g.x));
-        Vector3 pivot = _frame.Point(new Vector2((g.x + g.y) / 2f, (g.z + g.w) / 2f));
+        float baseY = float.MaxValue;
+        foreach (Renderer r in glasses.GetComponentsInChildren<Renderer>(false))
+            baseY = Mathf.Min(baseY, r.bounds.min.y);
+        // About the glasses' near edge and base: the bake painted a pair on the stand's top and laid the meshes over it (same depth and height), only wider and 2 cm to the left.
+        Vector3 pivot = _frame.Point(new Vector2((g.x + g.y) / 2f, g.z));
+        pivot.y = baseY;
         glasses.position = pivot + (glasses.position - pivot) * k;
         glasses.localScale *= k;
-        glasses.position += _frame.Point(new Vector2((s.x + s.y) / 2f, (s.z + s.w) / 2f)) - pivot;
+        glasses.position += _frame.Right * ((s.x + s.y) / 2f - (g.x + g.y) / 2f);
     }
 
     /// <summary>The span (x min, x max, y min, y max, desk frame) of the mesh boxes under <paramref name="root"/>.</summary>
