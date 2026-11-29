@@ -1047,7 +1047,7 @@ public sealed class OfficeSceneBinder : MonoBehaviour
 
     /// <summary>
     /// Seats the painted glasses on their stand (desk-interaction-55, Saleh 2026-10-28 "glasses misplaces"): the bake lays them 0.24 m wide over a
-    /// 0.17 m stand, across the tray's left wall. They shrink to <see cref="DeskConfigSO.glassesFit"/> of the stand's width about their near edge and base (the depth and the height of the pair the bake painted on the
+    /// 0.2 m stand, across the tray's left wall. They shrink to <see cref="DeskConfigSO.glassesFit"/> of the stand's width about their near edge and base (the depth and the height of the pair the bake painted on the
     /// stand's top stay) and centre across the stand, so the whole glasses lie inside the tray in every view.
     /// </summary>
     private void SeatGlassesOnStand()
