@@ -33,42 +33,55 @@ public static class DocsOverlapOps
     private static Vector3 _placedAt;
 
     /// <summary>
-    /// <c>dropOnPickUp</c> (wave-f-rests, documents-15 rest): drags the counter paper lying on the desk onto the scanner, then, while the scan runs,
-    /// drags another counter paper onto the place the scanned paper was picked up from (its pick-up place, where the scan sends it back to);
-    /// asserts it lies there (<c>ejectRest.dropped</c>). <c>paperStayed</c> then asserts the player's paper did not move (D67).
+    /// <c>dropOnPickUp</c> (wave-f-rests, documents-15 rest): clicks the Auto-Feed tray (<c>DeskController.FeedStack</c>, the way e2e_run scans), and while the
+    /// first paper scans drags another paper onto the place the scanned one will come back to; asserts it lies there (<c>ejectRest.dropped</c>) and, once
+    /// the scanned paper is back, that it does not lie over the player's paper (<c>ejectRest.ejectClear</c>). <c>paperStayed</c> then asserts the player's paper did not move (D67).
     /// </summary>
     private static IEnumerator DropOnPickUpOp(QaRunner runner, QaStep step)
     {
         yield return null;
         Camera eye = QaGame.PointerCamera();
-        DeskDocument scanned = null, other = null;
+        DeskController desk = Object.FindFirstObjectByType<DeskController>();
+        var lay = new Dictionary<DeskDocument, Vector3>();
         foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
             if (p.Sheet != null && !p.IsSliding && !p.IsDocked)
-            {
-                if (p.Zone == DeskZone.Desk)
-                    scanned = p;
-                else if (p.Zone == DeskZone.Counter && other == null)
-                    other = p;
-            }
-        Vector2? fromScanned = scanned != null ? QaGame.ScreenPoint(scanned.gameObject) : null;
-        Vector2? from = other != null ? QaGame.ScreenPoint(other.gameObject) : null;
-        if (scanned == null || other == null || eye == null || from == null || fromScanned == null)
+                lay[p] = p.transform.position;
+        if (desk == null || eye == null || lay.Count < 2)
         {
-            runner.Assert("ejectRest.dropped", "docs-overlap", false, "no paper on the desk or no paper on the counter", "a paper lies on the desk and another on the counter");
+            runner.Assert("ejectRest.dropped", "docs-overlap", false, $"no desk or {lay.Count} papers", "two papers lie on the desk or the counter");
             yield break;
         }
-        Vector2 screen = new Vector2(Screen.width, Screen.height);
-        Vector3 spot = scanned.transform.position; // the scanned paper's pick-up place
-        Vector3 to = eye.WorldToScreenPoint(spot);
-        // A desk scan takes 0.8 s, shorter than two drags: the game clock runs slow for them, so the paper is still on the scanner at the second release.
+        // A scan takes 0.8 s, shorter than a drag: the game clock runs slow while the rig works, so the paper is still on the scanner at the release.
         float clock = Time.timeScale;
         Time.timeScale = 0.25f;
-        yield return runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, fromScanned.Value, new Vector2(0.74f * screen.x, 0.24f * screen.y), screen));
+        int fed = desk.FeedStack();
+        DeskDocument scanned = null;
         int waited = 0;
-        while (!scanned.IsDocked && waited++ < 120)
-            yield return null;
-        bool docked = scanned.IsDocked;
-        yield return runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, from.Value, new Vector2(to.x, to.y), screen));
+        while (scanned == null && waited++ < 150)
+        {
+            foreach (DeskDocument p in lay.Keys)
+                if (p != null && p.IsDocked)
+                    scanned = p;
+            if (scanned == null)
+                yield return null;
+        }
+        DeskDocument other = null;
+        foreach (DeskDocument p in lay.Keys)
+            if (p != null && p != scanned && !p.IsDocked && !p.IsSliding)
+            {
+                other = p;
+                break;
+            }
+        Vector2? from = other != null ? QaGame.ScreenPoint(other.gameObject) : null;
+        if (scanned == null || other == null || from == null)
+        {
+            Time.timeScale = clock;
+            runner.Assert("ejectRest.dropped", "docs-overlap", false, $"FeedStack took {fed}; no paper reached the scanner in {waited} frames", "a scan starts and a second paper is free to drag");
+            yield break;
+        }
+        Vector3 spot = lay[scanned]; // where the scanned paper comes back to
+        Vector3 to = eye.WorldToScreenPoint(spot);
+        yield return runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, from.Value, new Vector2(to.x, to.y), new Vector2(Screen.width, Screen.height)));
         _placed = other;
         _placedAt = other.transform.position;
         Vector3 placed = other.transform.position - spot;
@@ -83,9 +96,9 @@ public static class DocsOverlapOps
         float overlap = w > 0f && h > 0f ? Mathf.Min(w, h) : 0f;
         Vector3 back = scanned.transform.position - spot;
         back.y = 0f;
-        runner.Assert("ejectRest.dropped", "docs-overlap", docked && placed.magnitude < 0.06f,
-            $"scan docked {docked} after {waited} frames; the player's paper #{other.Index} lies {placed.magnitude * 100f:0.0} cm from the pick-up place", "the scan started and the paper lies within 6 cm of the pick-up place");
-        runner.Assert("ejectRest.ejectClear", "docs-overlap", docked && scanFrames < 600 && overlap <= 0.5f,
+        runner.Assert("ejectRest.dropped", "docs-overlap", placed.magnitude < 0.06f,
+            $"FeedStack took {fed}; paper #{scanned.Index} docked after {waited} frames; the player's paper #{other.Index} lies {placed.magnitude * 100f:0.0} cm from the pick-up place", "the paper lies within 6 cm of the pick-up place");
+        runner.Assert("ejectRest.ejectClear", "docs-overlap", scanFrames < 600 && overlap <= 0.5f,
             $"the scan ran {scanFrames} frames; the ejected paper #{scanned.Index} lies {back.magnitude * 100f:0.0} cm from the pick-up place and overlaps the player's paper {overlap:0.0} px", "the ejected paper does not lie over the player's paper (documents-15)");
     }
 
