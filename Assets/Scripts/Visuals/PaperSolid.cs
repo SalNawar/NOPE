@@ -94,14 +94,23 @@ public static class PaperSolid
     /// side wall is cut at <paramref name="cuts"/> (depths between 0 and
     /// <paramref name="depth"/>: the bands of a booklet's boards and page
     /// edges) and each band takes <paramref name="side"/>'s colour at its
-    /// middle (x, y, z).
+    /// middle (x, y, z). A sheet that bends (documents-20: "behave like
+    /// paper, not like cardboard") takes <paramref name="step"/> (metres:
+    /// the longest edge of its outline; 0 keeps the outline as given) and
+    /// <paramref name="rings"/> (its top and bottom faces cut into that many
+    /// rings round the centre), so DocumentCel's bend has corners inside the
+    /// faces to curve.
     /// </summary>
     public static SolidMesh Slab(IReadOnlyList<(float x, float y)> outline, float depth,
                                  Func<float, float, (float u, float v)> top, Func<float, float, Rgba> topColour,
                                  Func<float, float, (float u, float v)> under, Rgba underColour,
-                                 IReadOnlyList<float> cuts, Func<float, float, float, Rgba> side)
+                                 IReadOnlyList<float> cuts, Func<float, float, float, Rgba> side,
+                                 int rings = 1, float step = 0f)
     {
         var mesh = new SolidMesh();
+        if (step > 0f)
+            outline = Resample(outline, step);
+        rings = Math.Max(1, rings);
         int n = outline.Count;
         float cx = 0f, cy = 0f;
         foreach ((float x, float y) p in outline)
@@ -111,20 +120,9 @@ public static class PaperSolid
         }
         cx /= n;
         cy /= n;
-        // the top face: a fan from the centre, facing the viewer (-z)
-        int centre = mesh.Add((cx, cy, 0f), (0f, 0f, -1f), top(cx, cy), topColour(cx, cy));
-        int ring = mesh.Vertices.Count;
-        foreach ((float x, float y) p in outline)
-            mesh.Add((p.x, p.y, 0f), (0f, 0f, -1f), top(p.x, p.y), topColour(p.x, p.y));
-        for (int i = 0; i < n; i++)
-            Tri(mesh.Top, centre, ring + i, ring + (i + 1) % n);
-        // the bottom face: the same fan facing the desk (+z)
-        int under0 = mesh.Add((cx, cy, depth), (0f, 0f, 1f), under(cx, cy), underColour);
-        int underRing = mesh.Vertices.Count;
-        foreach ((float x, float y) p in outline)
-            mesh.Add((p.x, p.y, depth), (0f, 0f, 1f), under(p.x, p.y), underColour);
-        for (int i = 0; i < n; i++)
-            Tri(mesh.Under, under0, underRing + (i + 1) % n, underRing + i);
+        // the top face facing the viewer (-z), the bottom face facing the desk (+z): rings round the centre
+        Face(mesh, mesh.Top, outline, cx, cy, 0f, -1f, rings, top, topColour);
+        Face(mesh, mesh.Under, outline, cx, cy, depth, 1f, rings, under, (x, y) => underColour);
         // the walls, band by band
         var levels = new List<float> { 0f };
         if (cuts != null)
@@ -263,6 +261,63 @@ public static class PaperSolid
     public static float Overlap(((float x, float y, float z) min, (float x, float y, float z) max) a, ((float x, float y, float z) min, (float x, float y, float z) max) b) =>
         Math.Min(Math.Min(Math.Min(a.max.x, b.max.x) - Math.Max(a.min.x, b.min.x), Math.Min(a.max.y, b.max.y) - Math.Max(a.min.y, b.min.y)),
                  Math.Min(a.max.z, b.max.z) - Math.Max(a.min.z, b.min.z));
+
+    /// <summary>One flat face of a slab at <paramref name="z"/> (normal z <paramref name="facing"/>): a fan from the centre to the first of <paramref name="rings"/> rings, then a band of quads between each ring and the next; wound to face the viewer for -1, the desk for 1.</summary>
+    private static void Face(SolidMesh mesh, List<int> into, IReadOnlyList<(float x, float y)> outline, float cx, float cy, float z, float facing, int rings,
+                             Func<float, float, (float u, float v)> uv, Func<float, float, Rgba> colour)
+    {
+        int n = outline.Count;
+        int centre = mesh.Add((cx, cy, z), (0f, 0f, facing), uv(cx, cy), colour(cx, cy));
+        int inner = -1;
+        for (int k = 1; k <= rings; k++)
+        {
+            float f = (float)k / rings;
+            int ring = mesh.Vertices.Count;
+            foreach ((float x, float y) p in outline)
+            {
+                float x = cx + (p.x - cx) * f, y = cy + (p.y - cy) * f;
+                mesh.Add((x, y, z), (0f, 0f, facing), uv(x, y), colour(x, y));
+            }
+            for (int i = 0; i < n; i++)
+            {
+                int j = (i + 1) % n;
+                if (inner < 0)
+                {
+                    if (facing < 0f)
+                        Tri(into, centre, ring + i, ring + j);
+                    else
+                        Tri(into, centre, ring + j, ring + i);
+                }
+                else if (facing < 0f)
+                {
+                    Tri(into, inner + i, ring + i, ring + j);
+                    Tri(into, inner + i, ring + j, inner + j);
+                }
+                else
+                {
+                    Tri(into, inner + i, ring + j, ring + i);
+                    Tri(into, inner + i, inner + j, ring + j);
+                }
+            }
+            inner = ring;
+        }
+    }
+
+    /// <summary>The outline with points put along each edge so no edge is longer than <paramref name="step"/> metres (its own points kept).</summary>
+    public static List<(float x, float y)> Resample(IReadOnlyList<(float x, float y)> outline, float step)
+    {
+        var points = new List<(float x, float y)>();
+        for (int i = 0; i < outline.Count; i++)
+        {
+            (float ax, float ay) = outline[i];
+            (float bx, float by) = outline[(i + 1) % outline.Count];
+            float length = (float)Math.Sqrt((bx - ax) * (bx - ax) + (by - ay) * (by - ay));
+            int parts = Math.Max(1, (int)Math.Ceiling(length / step));
+            for (int k = 0; k < parts; k++)
+                points.Add((ax + (bx - ax) * k / parts, ay + (by - ay) * k / parts));
+        }
+        return points;
+    }
 
     private static void Tri(List<int> into, int a, int b, int c)
     {

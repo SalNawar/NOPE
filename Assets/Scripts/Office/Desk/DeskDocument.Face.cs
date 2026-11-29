@@ -83,9 +83,12 @@ public sealed partial class DeskDocument
         else
         {
             var metres = outline.ConvertAll(p => (p.x * Size.x, p.y * Size.y));
-            solid = PaperSolid.Slab(metres, Thickness, Spread, (x, y) => new Rgba(1f, 1f, 1f, 0f), Spread, rim, null, (x, y, z) => rim);
+            // a sheet bends (documents-20): its faces get corners inside them to curve (8 rings, edges of at most 15 mm)
+            bool sheet = kind == PaperKind.Sheet;
+            solid = PaperSolid.Slab(metres, Thickness, Spread, (x, y) => new Rgba(1f, 1f, 1f, 0f), Spread, rim, null, (x, y, z) => rim,
+                                    sheet ? 8 : 1, sheet ? 0.015f : 0f);
         }
-        depth.Wear(solid, Size);
+        depth.Wear(solid, Size, kind == PaperKind.Sheet);
     }
 
     /// <summary>A point of the face (sheet metres) as a point of its face texture.</summary>

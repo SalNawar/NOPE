@@ -274,6 +274,10 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>True once the lift has a place (the first SetLift puts it there at once), the drag's state last frame (a pick-up or a drop plays its cue), and whether the sheet must be drawn again this frame (a size, a landing).</summary>
     private bool _liftPlaced, _wasDragged, _feelDirty;
 
+    /// <summary>How far into its held sag a sheet is (0 lying, 1 held: DeskConfigSO.heldSagSeconds in, sagSettleSeconds out) and the sag's bend shown now (PaperBend.Sag; flat on a card and the passport).</summary>
+    private float _sag;
+    private PaperBend _sagBend = PaperBend.Flat;
+
     /// <summary>The held ratio the sheet was last drawn at (HeldOnTop: 1 when not held): a paper let go is drawn once more at 1.</summary>
     private float _shownRatio = 1f;
 
@@ -879,6 +883,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         }
         if (hop > 0f)
             _lift.Kick(knobs.Get(knobs.paperFeel).KickFor(hop));
+        StepSag(dt, dragged, amount);
         if (dragged && dt > 0f && !amount.Still)
         {
             Vector3 travel = transform.InverseTransformDirection(position - _lastPosition) / dt;
@@ -896,7 +901,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
             if (_lowerElapsed >= DeskLiftEase.Seconds)
                 _lowering = false;
         }
-        bool resting = _lift.AtRest && _tiltX.AtRest && _tiltZ.AtRest && !_physics.Moving && !_lowering && _readNow <= 0f; // lifted: drawn every frame, the view may move
+        bool resting = _lift.AtRest && _tiltX.AtRest && _tiltZ.AtRest && !_physics.Moving && !_lowering && _readNow <= 0f && _sag <= 0f; // lifted: drawn every frame, the view may move
         if (resting && !dragged && !_feelDirty && _shownRatio == 1f)
             return;
         SpringTuning tuning = knobs.Get(knobs.paperFeel);
@@ -905,6 +910,33 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _tiltZ.Step(dt, tuning, knobs.settleValue * 10f, knobs.settleSpeed * 10f);
         ShowFeel();
     }
+
+    /// <summary>
+    /// A held sheet sags under the hand (documents-20, D63: "a bend under the
+    /// hand"): its far end droops away from the held point
+    /// (PaperBend.Sag, DeskConfigSO.heldSag), easing in once picked up and
+    /// flat again once let go (smoothstep, so it never snaps); its solid
+    /// bends whole in DocumentCel (DeskPaperDepth.SetBend), its baked print
+    /// with it. A card and the passport stay stiff; none under Reduced Motion.
+    /// </summary>
+    private void StepSag(float dt, bool dragged, MotionAmount amount)
+    {
+        if (_kind != PaperKind.Sheet || _config == null || depth == null)
+            return;
+        float target = dragged && !amount.Still ? 1f : 0f;
+        float seconds = dragged ? _config.heldSagSeconds : _config.sagSettleSeconds;
+        _sag = seconds > 0f && !amount.Still ? Mathf.MoveTowards(_sag, target, dt / seconds) : target;
+        float eased = _sag * _sag * (3f - 2f * _sag);
+        // the held point (root-local metres, kept after the drop) on the face, -1 to 1: the face's y runs up the page, away from the chair
+        float w = Mathf.Max(Size.x * _sizeNow, 1e-6f), h = Mathf.Max(Size.y * _sizeNow, 1e-6f);
+        _sagBend = PaperBend.Sag(_pivot.x * 2f / w, _pivot.y * 2f / h, Size.x, Size.y, _config.heldSag * eased * amount.Share);
+        depth.SetBend(_sagBend, Size);
+        if (_sag > 0f || !_sagBend.IsFlat)
+            _feelDirty = true;
+    }
+
+    /// <summary>How far the worn solid bends from flat now (metres, its own frame; DeskPaperDepth.Deflection): 0 at rest.</summary>
+    public float Deflection => depth != null ? depth.Deflection() : 0f;
 
     /// <summary>True while the paper is being set down (its lift's target lowered): its spring's bounce stays above its place.</summary>
     private bool _settling;
@@ -928,6 +960,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         float lift = _settling ? Mathf.Max(_lift.Value, _lift.Target) : _lift.Value;
         float half = _sizeNow / 2f;
         lift += PaperLayers.TiltDrop(Size.x * half, Size.y * half, _tiltX.Value, _tiltZ.Value);
+        lift += _sagBend.Lowest(Size.x, Size.y); // the sag's far end never droops through the desk or the paper under it
         bool held = drag != null && drag.IsDragging;
         (float ox, float oz) = PaperPhysics.PivotOffset(_pivot.x, _pivot.y, _physics.Yaw);
         Vector3 local = new Vector3(ox + _physics.ShakeX, lift, oz);
