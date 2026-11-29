@@ -76,16 +76,20 @@
    "f": 2.5
   },
   {
-   "op": "still",
-   "name": "top_rest"
+   "op": "machinePress",
+   "n": 0,
+   "name": "rack"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
   },
   {
    "op": "drag",
-   "name": "top_to_scanner",
+   "name": "to_scanner",
    "path": "Plain",
    "target": "PaperTemplate(Clone)",
-   "x2": 0.89,
-   "y2": 0.43
+   "target2": "Scanner"
   },
   {
    "op": "scannerLidFrame",
