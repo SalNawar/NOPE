@@ -33,48 +33,47 @@ public static class DocsOverlapOps
     private static Vector3 _placedAt;
 
     /// <summary>
-    /// <c>dropOnPickUp</c> (wave-f-rests, documents-15 rest): while a scan runs, drags another counter paper onto the pick-up place the scanned paper
-    /// will come back to; asserts it lies there (<c>ejectRest.dropped</c>). <c>paperStayed</c> then asserts the player's paper did not move (D67).
+    /// <c>dropOnPickUp</c> (wave-f-rests, documents-15 rest): drags the counter paper lying on the desk onto the scanner, then, while the scan runs,
+    /// drags another counter paper onto the place the scanned paper was picked up from (its pick-up place, where the scan sends it back to);
+    /// asserts it lies there (<c>ejectRest.dropped</c>). <c>paperStayed</c> then asserts the player's paper did not move (D67).
     /// </summary>
     private static IEnumerator DropOnPickUpOp(QaRunner runner, QaStep step)
     {
         yield return null;
-        // A desk scan takes 0.8 s, shorter than a drag: the game clock runs slow while the rig drags, so the paper is still on the scanner at the release.
-        float clock = Time.timeScale;
-        Time.timeScale = 0.1f;
         Camera eye = QaGame.PointerCamera();
         DeskDocument scanned = null, other = null;
-        for (int f = 0; f < 90 && scanned == null; f++)
-        {
-            foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
-                if (p.IsDocked && p.Drag != null)
-                    scanned = p;
-            if (scanned == null)
-                yield return null;
-        }
         foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
-            if (p != scanned && p.Sheet != null && p.Zone == DeskZone.Counter && !p.IsSliding && !p.IsDocked)
+            if (p.Sheet != null && !p.IsSliding && !p.IsDocked)
             {
-                other = p;
-                break;
+                if (p.Zone == DeskZone.Desk)
+                    scanned = p;
+                else if (p.Zone == DeskZone.Counter && other == null)
+                    other = p;
             }
+        Vector2? fromScanned = scanned != null ? QaGame.ScreenPoint(scanned.gameObject) : null;
         Vector2? from = other != null ? QaGame.ScreenPoint(other.gameObject) : null;
-        if (scanned == null || other == null || eye == null || from == null)
+        if (scanned == null || other == null || eye == null || from == null || fromScanned == null)
         {
-            Time.timeScale = clock;
-            runner.Assert("ejectRest.dropped", "docs-overlap", false, "no scanned paper or no second counter paper", "a paper is on the scanner and another on the counter");
+            runner.Assert("ejectRest.dropped", "docs-overlap", false, "no paper on the desk or no paper on the counter", "a paper lies on the desk and another on the counter");
             yield break;
         }
-        Vector3 spot = scanned.Drag.PickUpPosition;
+        Vector2 screen = new Vector2(Screen.width, Screen.height);
+        Vector3 spot = scanned.transform.position; // the scanned paper's pick-up place
         Vector3 to = eye.WorldToScreenPoint(spot);
-        yield return runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, from.Value, new Vector2(to.x, to.y), new Vector2(Screen.width, Screen.height)));
-        yield return QaGame.Frames(45);
+        // A desk scan takes 0.8 s, shorter than two drags: the game clock runs slow for them, so the paper is still on the scanner at the second release.
+        float clock = Time.timeScale;
+        Time.timeScale = 0.25f;
+        yield return runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, fromScanned.Value, new Vector2(0.74f * screen.x, 0.24f * screen.y), screen));
+        yield return QaGame.Frames(10);
+        bool docked = scanned.IsDocked;
+        yield return runner.Input.Play(QaPaths.Drag(QaPathKind.Plain, from.Value, new Vector2(to.x, to.y), screen));
+        yield return QaGame.Frames(10);
         Time.timeScale = clock;
         _placed = other;
         _placedAt = other.transform.position;
         Vector3 d = other.transform.position - spot;
         d.y = 0f;
-        runner.Assert("ejectRest.dropped", "docs-overlap", d.magnitude < 0.06f, $"the player's paper #{other.Index} lies {d.magnitude * 100f:0.0} cm from the pick-up place", "within 6 cm of the pick-up place");
+        runner.Assert("ejectRest.dropped", "docs-overlap", docked && d.magnitude < 0.06f, $"scan started {docked}; the player's paper #{other.Index} lies {d.magnitude * 100f:0.0} cm from the pick-up place", "the scan started and the paper lies within 6 cm of the pick-up place");
     }
 
     private static IEnumerator StayedOp(QaRunner runner, QaStep step)

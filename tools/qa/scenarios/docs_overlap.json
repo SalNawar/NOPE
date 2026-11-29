@@ -458,6 +458,18 @@
    "target2": "Scanner"
   },
   {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
    "op": "dropOnPickUp"
   },
   {
