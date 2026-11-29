@@ -16,10 +16,12 @@ MonoBehaviour:
   visitorsCount: 14
   shiftStartMinute: 780
   shiftEndMinute: 1260
-  bulletin: 'NOTICE: the Bureau extends the hours. From today the desk opens at 13:00 and closes at 21:00. The Drive cannot wait for morning.'
+  bulletin: 'NOTICE: the Bureau extends the hours. From today the desk opens at 13:00
+    and closes at 21:00. The Drive cannot wait for morning.'
   papers:
   - TC-101
   - TC-230
+  - TC-520
   - TC-610
   - TC-240
   introduces: []
@@ -28,6 +30,9 @@ MonoBehaviour:
     weight: 2
     honest: 0
   - blueprint: {fileID: 11400000, guid: 008d4e5dfc4a491396679dcae81673aa, type: 2}
+    weight: 2
+    honest: 0
+  - blueprint: {fileID: 11400000, guid: baa4a99b576b463cb6e604fe113a409c, type: 2}
     weight: 2
     honest: 0
   - blueprint: {fileID: 11400000, guid: fa83cd422b2f8da4a8f7a743254e4841, type: 2}
@@ -102,6 +107,7 @@ MonoBehaviour:
   activeTravelRules:
   - {fileID: 11400000, guid: c3666c51d7e278c4ba3b8753516c1a39, type: 2}
   - {fileID: 11400000, guid: b602c20a1789b29499c9167a6fe79b80, type: 2}
+  - {fileID: 11400000, guid: 36d1729a417c5814a919ed120e2e43fb, type: 2}
   - {fileID: 11400000, guid: b271c2d47a8059545988115228811f21, type: 2}
   - {fileID: 11400000, guid: bbe3998703b68f240863fa5e82a2049d, type: 2}
   guaranteeRuleViolators: 1

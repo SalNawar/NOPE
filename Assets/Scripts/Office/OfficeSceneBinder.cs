@@ -1187,8 +1187,8 @@ public sealed class OfficeSceneBinder : MonoBehaviour
         return look;
     }
 
-    /// <summary>How far inside the painted scanner's body its glass lies, as shares of the body's size: along the sweep's travel (local z, each end) and across it (local x, each side). Measured on the painting's bed (Saleh's playtest of 2026-11-07, items 10 and 11: the light ran past the frame).</summary>
-    private const float PaintedGlassInsetZ = 0.18f, PaintedGlassInsetX = 0.14f;
+    /// <summary>How far inside the painted scanner's body its glass lies, as shares of the body's size: along the sweep's travel (local z, each end) and across it (local x: the left side, then the right side where the knob plate stands, proof-stills 2026-11-29: the bar ran 7 px at half size onto the knob plate at 1920x1080 and 1280x1024). Measured on the painting's bed (Saleh's playtest of 2026-11-07, items 10 and 11: the light ran past the frame).</summary>
+    private const float PaintedGlassInsetZ = 0.18f, PaintedGlassInsetXLeft = 0.14f, PaintedGlassInsetXRight = 0.21f;
 
     /// <summary>
     /// Fits the sweep light <paramref name="sweep"/> to the painted scanner's
@@ -1197,7 +1197,7 @@ public sealed class OfficeSceneBinder : MonoBehaviour
     /// bar's width (local x) becomes the glass's, its centre the glass's, and
     /// its travel (DeskScanner.FitSweep, local z) keeps its whole depth inside
     /// the glass. The glass is the body's bounds <paramref name="body"/> shrunk
-    /// by PaintedGlassInsetZ and PaintedGlassInsetX.
+    /// by PaintedGlassInsetZ and PaintedGlassInsetXLeft and PaintedGlassInsetXRight.
     /// </summary>
     private void FitSweep(Transform s, Transform sweep, Bounds body)
     {
@@ -1211,14 +1211,14 @@ public sealed class OfficeSceneBinder : MonoBehaviour
             min = Vector3.Min(min, local);
             max = Vector3.Max(max, local);
         }
-        float width = (max.x - min.x) * (1f - 2f * PaintedGlassInsetX), length = max.z - min.z;
+        float span = max.x - min.x, width = span * (1f - PaintedGlassInsetXLeft - PaintedGlassInsetXRight), length = max.z - min.z;
         Bounds mesh = filter.sharedMesh.bounds;
         Vector3 size = Vector3.Scale(mesh.size, sweep.lossyScale);
         Vector3 scale = sweep.localScale;
         scale.x *= width / Mathf.Max(size.x, 1e-5f);
         sweep.localScale = scale;
         Vector3 at = s.InverseTransformPoint(sweep.position);
-        at.x = (min.x + max.x) / 2f - mesh.center.x * sweep.lossyScale.x;
+        at.x = min.x + span * PaintedGlassInsetXLeft + width / 2f - mesh.center.x * sweep.lossyScale.x;
         sweep.position = s.TransformPoint(at);
         float half = size.z / 2f;
         float front = min.z + length * PaintedGlassInsetZ + half, back = max.z - length * PaintedGlassInsetZ - half;
@@ -1431,6 +1431,13 @@ public sealed class OfficeSceneBinder : MonoBehaviour
             }
         DeskLayout.Track(DeskHomeMap.Glasses, paintedDesk.SliderOf(PaintedGlasses));
         DeskLayout.Track(DeskHomeMap.Bell, paintedDesk.Mesh(PaintedBell));
+        // The desk bell takes a click (Saleh 2026-10-19): it summons the next traveller while the AVAILABLE sign is on (GameManager.RingBell).
+        Clickable bell = game != null ? paintedDesk.EnsureClickable(PaintedBell, null) : null;
+        if (bell != null)
+        {
+            bell.onClick.RemoveListener(game.RingBell);
+            bell.onClick.AddListener(game.RingBell);
+        }
         DeskLayout.Track(DeskHomeMap.RulebookPocket, paintedDesk.Mesh(PaintedPocket));
     }
 

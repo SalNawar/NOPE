@@ -16,14 +16,16 @@ MonoBehaviour:
   visitorsCount: 18
   shiftStartMinute: 960
   shiftEndMinute: 1440
-  bulletin: 'ORDER: the Driftbox 3 recall. Every Driftbox 3 transponder is grounded: refuse any departure on one. The Bureau issues you a chip reader: drop a passport or a card on it to read its chip.'
+  bulletin: 'ORDER: the Driftbox 3 recall. Every Driftbox 3 transponder is grounded:
+    refuse any departure on one. The Bureau issues you a chip reader: drop a passport
+    or a card on it to read its chip.'
   papers:
   - TC-101
   - TC-230
+  - TC-520
   - TC-610
   - TC-240
   - TC-310
-  - TC-520
   introduces:
   - tool:chip_reader
   kinds:
@@ -108,6 +110,7 @@ MonoBehaviour:
   activeTravelRules:
   - {fileID: 11400000, guid: ce51c93a792ff9e4aabeb89dff5d13dc, type: 2}
   - {fileID: 11400000, guid: b602c20a1789b29499c9167a6fe79b80, type: 2}
+  - {fileID: 11400000, guid: 36d1729a417c5814a919ed120e2e43fb, type: 2}
   - {fileID: 11400000, guid: b271c2d47a8059545988115228811f21, type: 2}
   - {fileID: 11400000, guid: e09af0da9ce92184a87ab3dc9bca91b3, type: 2}
   - {fileID: 11400000, guid: 24ebbb63f9ddc6e43841a09977251d12, type: 2}

@@ -16,13 +16,21 @@ MonoBehaviour:
   visitorsCount: 10
   shiftStartMinute: -1
   shiftEndMinute: -1
-  bulletin: 'ORDER: Mail, Notes and Settings. The Bureau connects Mail, Notes and Settings to your PC. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk. Hold every Passport to the same checks: the destination open today, its Valid Until against the calendar, its photo against the face.'
+  bulletin: 'ORDER: the Entry Ticket. Most travellers hand the ticket over with their
+    Passport; ask for it when one forgets. Its Citizen ID must match the Passport''s,
+    and its departure date must be today. The Bureau also connects Mail, Notes, Settings
+    and the Internet to your PC. The world widens: Medieval travellers join the queue,
+    and two more nations, China and Britain, travel through this desk.'
   papers:
   - TC-101
+  - TC-230
   introduces:
   - app:mail
   - app:notes
   - app:settings
+  - app:internet
+  - field:CitizenId
+  - field:DepartureDate
   kinds:
   - blueprint: {fileID: 11400000, guid: 8916fc6ed0ad4bcbad607de19e7e5f55, type: 2}
     weight: 3

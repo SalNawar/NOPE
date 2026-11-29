@@ -137,4 +137,24 @@ public class DeskAvailabilityTests
         desk.Close();
         Assert.AreEqual(0, changes[0]);
     }
+
+    [Test]
+    public void TheBell_RingsOnlyWhileTheSignIsOn_AndNeverAfterClosing()
+    {
+        // Saleh 2026-10-19: "a desk bell summons the next traveller and works only while the sign is on".
+        DeskAvailability desk = Desk(out int[] calls, out _);
+        desk.Arm();
+        Assert.IsFalse(desk.Ring(), "the sign is off: the bell is dull");
+        Assert.AreEqual(0, calls[0], "nobody comes");
+        desk.Toggle();
+        Assert.AreEqual(1, calls[0], "the sign calls the waiting traveller");
+        desk.SetDeparting(true);
+        desk.Arm();
+        Assert.IsTrue(desk.Ring(), "the sign is on: the bell rings");
+        Assert.AreEqual(1, calls[0], "the desk is busy: nobody new yet");
+        desk.SetDeparting(false);
+        Assert.AreEqual(2, calls[0]);
+        desk.Close();
+        Assert.IsFalse(desk.Ring(), "closed: the bell is dull");
+    }
 }
