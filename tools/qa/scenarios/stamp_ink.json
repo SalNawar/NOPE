@@ -1,0 +1,164 @@
+{
+  "name": "stamp_ink",
+  "owner": "small2-papers-desk",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "stamp_ink (gameplay-progression-07): day 12, a passport on the desk; two leading cultures in turn tint the dater inks (stampInkCulture asserts the inks and that APPROVED and DENIED stay apart); an APPROVED and a DENIED print under each, a full-size still after each print (1920x1080)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "stampDump",
+      "name": "d12",
+      "text": "cases"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampStack",
+      "x2": 0.6,
+      "y2": 0.1,
+      "name": "t1"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampInkCulture",
+      "n": 0,
+      "name": "c0"
+    },
+    {
+      "op": "stampAim",
+      "text": "Approved",
+      "n": -1,
+      "target": "stack",
+      "x": 0.35,
+      "y": 0.6,
+      "path": "Slow",
+      "name": "c0_approved"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "still",
+      "name": "ink_c0_approved"
+    },
+    {
+      "op": "stampAim",
+      "text": "Denied",
+      "n": -1,
+      "target": "stack",
+      "x": 0.65,
+      "y": 0.35,
+      "path": "Slow",
+      "name": "c0_denied"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "still",
+      "name": "ink_c0_denied"
+    },
+    {
+      "op": "stampInkCulture",
+      "n": 3,
+      "name": "c1"
+    },
+    {
+      "op": "stampAim",
+      "text": "Approved",
+      "n": -1,
+      "target": "stack",
+      "x": 0.35,
+      "y": 0.6,
+      "path": "Slow",
+      "name": "c1_approved"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "still",
+      "name": "ink_c1_approved"
+    },
+    {
+      "op": "stampAim",
+      "text": "Denied",
+      "n": -1,
+      "target": "stack",
+      "x": 0.65,
+      "y": 0.35,
+      "path": "Slow",
+      "name": "c1_denied"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "still",
+      "name": "ink_c1_denied"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 1,
+      "name": "t1"
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
