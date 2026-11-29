@@ -25,8 +25,8 @@ public class ProgressionRhythmTests
 
     /// <summary>The schedule's shape: the run's days, its feature days and the queue of each day (PROGRESSION_21.md sections 5 and 5.1).</summary>
     private const int LastDay = 21;
-    /// <summary>Director's four data moves (2026-11-13, progression-data): the apps arrive on day 2 and the Travel Permit with the displaced on day 6, so days 1 and 2 and days 5 and 6 are consecutive feature days; day 20 is a mastery day with the spoken questions.</summary>
-private static readonly int[] FeatureDays = { 1, 2, 3, 5, 6, 7, 9, 11, 13, 15, 17, 19, 21 };
+    /// <summary>Saleh's order of the kinds (2026-09-26, traveller-kind-order): the ticket and the apps arrive on day 2 and the Work Permit with the labourers on day 3, the Travel Permit with the displaced on day 5; day 6 brings the famous (a notice, no new paper or check) and is a mastery day; day 20 is a mastery day with the spoken questions.</summary>
+private static readonly int[] FeatureDays = { 1, 2, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21 };
 /// <summary>The most a day introduces by name (the load cap: day 1 carried 9).</summary>
 private const int MaxIntroducesPerDay = 6;
     private static readonly int[] Queues = { 8, 10, 12, 12, 13, 14, 14, 14, 14, 16, 16, 16, 16, 17, 17, 17, 18, 18, 18, 18, 18 };
@@ -36,7 +36,7 @@ private const int MaxIntroducesPerDay = 6;
         public int Number;
         public int Queue;
         public string ShiftStart, ShiftEnd, Bulletin;
-        public List<string> Papers = new List<string>(), Rules = new List<string>(), Introduces = new List<string>(), Lies = new List<string>();
+        public List<string> Kinds = new List<string>(), Famous = new List<string>(), Papers = new List<string>(), Rules = new List<string>(), Introduces = new List<string>(), Lies = new List<string>();
     }
 
     private static string Read(string relative, [CallerFilePath] string here = "")
@@ -54,6 +54,8 @@ private const int MaxIntroducesPerDay = 6;
         ShiftStart = d.Get("shiftStart")?.Text,
         ShiftEnd = d.Get("shiftEnd")?.Text,
         Bulletin = d.Get("bulletin")?.Text ?? string.Empty,
+        Kinds = d.Get("kinds").Items.Where(k => float.Parse(k.Get("weight").Text, System.Globalization.CultureInfo.InvariantCulture) > 0f).Select(k => k.Get("kind").Text).ToList(),
+        Famous = Texts(d.Get("premades")).Concat(d.Get("forced") == null ? new List<string>() : d.Get("forced").Items.Select(f => f.Get("premade").Text)).ToList(),
         Papers = Texts(d.Get("papers")),
         Rules = Texts(d.Get("rules")),
         Introduces = Texts(d.Get("introduces")),
@@ -121,6 +123,33 @@ private const int MaxIntroducesPerDay = 6;
         Assert.AreEqual(LastDay, feature[feature.Count - 1], "the run ends on a feature day (the Return Order and the range limit)");
         foreach (Day day in days)
             Assert.LessOrEqual(day.Introduces.Count, MaxIntroducesPerDay, $"day {day.Number} introduces too many named keys at once");
+    }
+
+    /// <summary>Saleh 2026-09-26: "day 1 tourists, day 3 labourers, day 5 displaced, day 6 famous displaced (the premades)". Each kind first arrives on its day and never leaves, with its paper and its rule in place by then.</summary>
+    [Test]
+    public void TravellerKinds_ArriveInHisOrder_EachWithItsPaperAndRule()
+    {
+        ContentNode root = ContentJson.Parse(Read(SourcePath));
+        List<Day> days = Days(root);
+        int First(Func<Day, bool> has) => days.First(has).Number;
+
+        Assert.AreEqual(1, First(d => d.Kinds.Contains("RichTourist") && d.Kinds.Contains("PoorTourist")), "tourists: day 1");
+        Assert.AreEqual(3, First(d => d.Kinds.Contains("Labourer")), "labourers: day 3");
+        Assert.AreEqual(5, First(d => d.Kinds.Contains("Displaced")), "displaced: day 5");
+        Assert.AreEqual(6, First(d => d.Famous.Count > 0), "famous displaced (the premades): day 6");
+        foreach (string kind in new[] { "Labourer", "Displaced" })
+            foreach (Day d in days.Where(d => d.Number >= First(x => x.Kinds.Contains(kind))))
+                CollectionAssert.Contains(d.Kinds, kind, $"day {d.Number} keeps the {kind} kind once it has arrived");
+
+        Day labour = days[2], displaced = days[4];
+        CollectionAssert.Contains(labour.Papers, "TC-520", "a labourer's Work Permit exists on day 3");
+        CollectionAssert.Contains(labour.Rules, "Rule_LabourPermit", "a labourer's rule exists on day 3");
+        CollectionAssert.Contains(displaced.Papers, "TC-610", "a displaced person's Travel Permit exists on day 5");
+        CollectionAssert.Contains(displaced.Rules, "Rule_LeisureDepartures", "the records rule (the Displacement Registry) stands on day 5");
+        foreach (string need in new[] { "field:Employer", "field:Term", "field:Wage" })
+            CollectionAssert.Contains(labour.Introduces, need, "the Work Permit's fields show on day 3");
+        Assert.IsFalse(days.Take(2).Any(d => d.Papers.Contains("TC-520")), "no Work Permit before day 3");
+        Assert.IsFalse(days.Take(4).Any(d => d.Papers.Contains("TC-610")), "no Travel Permit before day 5");
     }
 
     [Test]

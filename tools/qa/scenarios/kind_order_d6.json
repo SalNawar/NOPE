@@ -1,0 +1,61 @@
+{
+ "name": "kind_order_d6",
+ "owner": "traveller-kind-order",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "kind_order_d6 (traveller-kind-order): day 6 from a fresh start (the day jump is rig help, as in person_d2); personQueue lists today's queue with each traveller's kind, so the kinds that arrive on this day show. Read only; no verdict is given."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "jumpday",
+   "n": 6
+  },
+  {
+   "op": "waitOffice",
+   "n": 6,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "d6_briefing"
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personQueue"
+  }
+ ]
+}

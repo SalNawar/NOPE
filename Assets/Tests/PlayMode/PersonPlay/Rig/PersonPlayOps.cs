@@ -316,7 +316,7 @@ public static class PersonPlayOps
         }
 
         foreach (CaseInstance c in cases)
-            Rep(r, $"== queue case {c.caseIndex} {c.visitorDisplayName}: liar {c.IsLiar}, lie {c.lie}, directive {c.directiveFault}, forger {c.IsForger}, shouldAccept {c.ShouldAccept}");
+            Rep(r, $"== queue case {c.caseIndex} {c.visitorDisplayName}: kind {c.kind}, liar {c.IsLiar}, lie {c.lie}, directive {c.directiveFault}, forger {c.IsForger}, shouldAccept {c.ShouldAccept}");
     }
 
     // ---------------- personStep ----------------

@@ -9750,6 +9750,14 @@
       "description": "Records: every paper must match the traveller's record, a citizen's Citizen Account or a displaced person's Displacement Registry entry."
     },
     {
+      "asset": "Rule_LabourPermit",
+      "type": "Procedure",
+      "description": "Debt Relief labourers: a registered Work Permit. Its worker name and Citizen ID must match the Passport's.",
+      "kinds": [
+        "Labourer"
+      ]
+    },
+    {
       "asset": "Rule_DisplacedReturns",
       "type": "Procedure",
       "description": "Displaced returns: every paper a displaced person hands over must match the Displacement Registry."
@@ -10201,14 +10209,18 @@
       "asset": "DayPlan_Inv_Day2",
       "day": 2,
       "queue": 10,
-      "bulletin": "ORDER: Mail, Notes and Settings. The Bureau connects Mail, Notes and Settings to your PC. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk. Hold every Passport to the same checks: the destination open today, its Valid Until against the calendar, its photo against the face.",
+      "bulletin": "ORDER: the Entry Ticket. Most travellers hand the ticket over with their Passport; ask for it when one forgets. Its Citizen ID must match the Passport's, and its departure date must be today. The Bureau also connects Mail, Notes, Settings and the Internet to your PC. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk.",
       "papers": [
-        "TC-101"
+        "TC-101",
+        "TC-230"
       ],
       "introduces": [
         "app:mail",
         "app:notes",
-        "app:settings"
+        "app:settings",
+        "app:internet",
+        "field:CitizenId",
+        "field:DepartureDate"
       ],
       "tells": 1,
       "channels": [
@@ -10283,15 +10295,16 @@
       "asset": "DayPlan_Inv_Day3",
       "day": 3,
       "queue": 12,
-      "bulletin": "ORDER: the Entry Ticket and the Departure Board. Most travellers hand the ticket over with their Passport; ask for it when one forgets. Its Citizen ID must match the Passport's, and its departure date must be today. A second destination opens: a traveller may leave only for a route the Departure Board shows.",
+      "bulletin": "ORDER: the Work Permit and the Departure Board. Debt Relief labourers join the queue. Each carries a Work Permit with an Employer, a Term and a Day Wage. Its worker name and Citizen ID must match the Passport's. A second destination opens: a traveller may leave only for a route the Departure Board shows.",
       "papers": [
         "TC-101",
-        "TC-230"
+        "TC-230",
+        "TC-520"
       ],
       "introduces": [
-        "field:CitizenId",
-        "field:DepartureDate",
-        "app:internet",
+        "field:Employer",
+        "field:Term",
+        "field:Wage",
         "tool:board",
         "app:portals",
         "app:orders"
@@ -10313,6 +10326,10 @@
           "kind": "PoorTourist",
           "weight": 2,
           "honest": true
+        },
+        {
+          "kind": "Labourer",
+          "weight": 2
         }
       ],
       "eras": [
@@ -10332,7 +10349,8 @@
       "countries": [],
       "rules": [
         "Rule_Open_D03",
-        "Rule_PaperDates"
+        "Rule_PaperDates",
+        "Rule_LabourPermit"
       ],
       "premades": [],
       "forced": [],
@@ -10371,7 +10389,8 @@
       "bulletin": "NOTICE: the Industrial age joins the board. A traveller you denied may come back with better papers: check them again from the top.",
       "papers": [
         "TC-101",
-        "TC-230"
+        "TC-230",
+        "TC-520"
       ],
       "tells": 1,
       "channels": [
@@ -10390,6 +10409,10 @@
           "kind": "PoorTourist",
           "weight": 2,
           "honest": true
+        },
+        {
+          "kind": "Labourer",
+          "weight": 2
         }
       ],
       "eras": [
@@ -10413,7 +10436,8 @@
       "countries": [],
       "rules": [
         "Rule_Open_D04",
-        "Rule_PaperDates"
+        "Rule_PaperDates",
+        "Rule_LabourPermit"
       ],
       "premades": [],
       "forced": [],
@@ -10449,10 +10473,12 @@
       "asset": "DayPlan_Inv_Day5",
       "day": 5,
       "queue": 13,
-      "bulletin": "ORDER: the scanner and the records. Scan a paper to read it in the Investigation app on your PC: it must match the traveller's record in the Citizen Account.",
+      "bulletin": "ORDER: the scanner, the records and the Travel Permit. Scan a paper to read it in the Investigation app on your PC: it must match the traveller's record in the Citizen Account. The displaced come home through your desk with a Travel Permit: check its Displacement No. and incident against the Displacement Registry on your PC.",
       "papers": [
         "TC-101",
-        "TC-230"
+        "TC-230",
+        "TC-520",
+        "TC-610"
       ],
       "introduces": [
         "tool:scanner",
@@ -10477,6 +10503,14 @@
         },
         {
           "kind": "PoorTourist",
+          "weight": 2
+        },
+        {
+          "kind": "Labourer",
+          "weight": 2
+        },
+        {
+          "kind": "Displaced",
           "weight": 2
         }
       ],
@@ -10506,6 +10540,7 @@
       "rules": [
         "Rule_Open_D05",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures"
       ],
       "premades": [],
@@ -10542,10 +10577,11 @@
       "asset": "DayPlan_Inv_Day6",
       "day": 6,
       "queue": 14,
-      "bulletin": "ORDER: the Travel Permit. The displaced come home through your desk with a Travel Permit: check its Displacement No. and incident against the Displacement Registry on your PC. Priority arrivals begin: famous travellers from every age come through this desk. Their papers take the same checks as anyone's.",
+      "bulletin": "NOTICE: priority arrivals begin. Famous travellers from every age come through this desk. Their papers take the same checks as anyone's.",
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610"
       ],
       "tells": 1,
@@ -10563,6 +10599,10 @@
         },
         {
           "kind": "PoorTourist",
+          "weight": 2
+        },
+        {
+          "kind": "Labourer",
           "weight": 2
         },
         {
@@ -10596,6 +10636,7 @@
       "rules": [
         "Rule_Open_D06",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures"
       ],
       "premades": [
@@ -10693,6 +10734,7 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240"
       ],
@@ -10720,6 +10762,10 @@
         },
         {
           "kind": "PoorTourist",
+          "weight": 2
+        },
+        {
+          "kind": "Labourer",
           "weight": 2
         },
         {
@@ -10753,6 +10799,7 @@
       "rules": [
         "Rule_Open_D07",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TravelClass"
       ],
@@ -10853,6 +10900,7 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240"
       ],
@@ -10873,6 +10921,10 @@
         },
         {
           "kind": "PoorTourist",
+          "weight": 2
+        },
+        {
+          "kind": "Labourer",
           "weight": 2
         },
         {
@@ -10906,6 +10958,7 @@
       "rules": [
         "Rule_Open_D08",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TravelClass"
       ],
@@ -11006,6 +11059,7 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
         "TC-310"
@@ -11033,6 +11087,10 @@
         },
         {
           "kind": "PoorTourist",
+          "weight": 2
+        },
+        {
+          "kind": "Labourer",
           "weight": 2
         },
         {
@@ -11066,6 +11124,7 @@
       "rules": [
         "Rule_Open_D09",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet"
       ],
@@ -11166,6 +11225,7 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
         "TC-310"
@@ -11189,6 +11249,10 @@
         },
         {
           "kind": "PoorTourist",
+          "weight": 2
+        },
+        {
+          "kind": "Labourer",
           "weight": 2
         },
         {
@@ -11222,6 +11286,7 @@
       "rules": [
         "Rule_Open_D10",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet"
       ],
@@ -11326,19 +11391,16 @@
       "queue": 16,
       "shiftStart": "13:00",
       "shiftEnd": "21:00",
-      "bulletin": "ORDER: Debt Relief labourers. They carry a registered Work Permit, an Economy transponder and a signed Stranding Waiver. From today the papers on your desk carry the world's language: the Bureau issues you a Translation Lens. Hold it over a word to read it. Your PC stays in English: scan a paper to read its copy cleanly.",
+      "bulletin": "ORDER: the labour paper set. A Debt Relief labourer must now also carry an Economy transponder and a signed Stranding Waiver. From today the papers on your desk carry the world's language: the Bureau issues you a Translation Lens. Hold it over a word to read it. Your PC stays in English: scan a paper to read its copy cleanly.",
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
-        "TC-310",
-        "TC-520"
+        "TC-310"
       ],
       "introduces": [
-        "field:Employer",
-        "field:Term",
-        "field:Wage",
         "tool:lens"
       ],
       "tells": 1,
@@ -11398,6 +11460,7 @@
       "rules": [
         "Rule_Open_D11",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet",
         "Rule_LabourPaperSet"
@@ -11499,10 +11562,10 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
-        "TC-310",
-        "TC-520"
+        "TC-310"
       ],
       "tells": 1,
       "channels": [
@@ -11561,6 +11624,7 @@
       "rules": [
         "Rule_Open_D12",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet",
         "Rule_LabourPaperSet"
@@ -11668,10 +11732,10 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
-        "TC-310",
-        "TC-520"
+        "TC-310"
       ],
       "introduces": [
         "wheel:clothes",
@@ -11735,6 +11799,7 @@
       "rules": [
         "Rule_Open_D13",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet",
         "Rule_LabourPaperSet",
@@ -11837,10 +11902,10 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
-        "TC-310",
-        "TC-520"
+        "TC-310"
       ],
       "tells": 1,
       "channels": [
@@ -11900,6 +11965,7 @@
       "rules": [
         "Rule_Open_D14",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet",
         "Rule_LabourPaperSet",
@@ -12004,10 +12070,10 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
-        "TC-310",
-        "TC-520"
+        "TC-310"
       ],
       "introduces": [
         "pc:standing",
@@ -12072,6 +12138,7 @@
       "rules": [
         "Rule_Open_D15",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet",
         "Rule_LabourPaperSet",
@@ -12175,10 +12242,10 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
-        "TC-310",
-        "TC-520"
+        "TC-310"
       ],
       "tells": 1,
       "channels": [
@@ -12239,6 +12306,7 @@
       "rules": [
         "Rule_Open_D16",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet",
         "Rule_LabourPaperSet",
@@ -12349,10 +12417,10 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
-        "TC-310",
-        "TC-520"
+        "TC-310"
       ],
       "introduces": [
         "tool:chip_reader"
@@ -12416,6 +12484,7 @@
       "rules": [
         "Rule_Open_D17",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet",
         "Rule_LabourPaperSet",
@@ -12520,10 +12589,10 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
-        "TC-310",
-        "TC-520"
+        "TC-310"
       ],
       "tells": 1,
       "channels": [
@@ -12585,6 +12654,7 @@
       "rules": [
         "Rule_Open_D18",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet",
         "Rule_LabourPaperSet",
@@ -12732,10 +12802,10 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
         "TC-310",
-        "TC-520",
         "TC-620"
       ],
       "introduces": [
@@ -12808,6 +12878,7 @@
       "rules": [
         "Rule_Open_D19",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet",
         "Rule_LabourPaperSet",
@@ -12913,10 +12984,10 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
         "TC-310",
-        "TC-520",
         "TC-620"
       ],
       "tells": 1,
@@ -12983,6 +13054,7 @@
         "Rule_Open_D20",
         "Rule_NoModernGermany",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet",
         "Rule_LabourPaperSet",
@@ -13122,10 +13194,10 @@
       "papers": [
         "TC-101",
         "TC-230",
+        "TC-520",
         "TC-610",
         "TC-240",
         "TC-310",
-        "TC-520",
         "TC-620",
         "TC-630"
       ],
@@ -13192,6 +13264,7 @@
       "rules": [
         "Rule_Open_D21",
         "Rule_PaperDates",
+        "Rule_LabourPermit",
         "Rule_LeisureDepartures",
         "Rule_TouristWaiverSet",
         "Rule_LabourPaperSet",
@@ -84622,7 +84695,7 @@
       "{inspect}: inspect. Click one value, then another, to compare them.",
       "{stamps} or the grey DESK VIEW tab: the stamps. Drag one onto the Passport and let go: one verdict per Passport.",
       "Once the Passport is stamped, drop a paper on the counter: the papers go back and the case is decided.",
-      "{pc} or the grey PC tab: your PC (from day 2 mail, notes and settings; from day 5 the Investigation app, the records and the books).",
+      "{pc} or the grey PC tab: your PC (from day 2 mail, notes, settings and the internet; from day 5 the Investigation app, the records and the books).",
       "{back}: back out of what you are doing.",
       "F1 lists every key. A new page joins this GUIDE with each new rule: check it every morning."
     ],
@@ -84686,7 +84759,7 @@
         "feature": "app:mail",
         "title": "THE PC APPS",
         "named": "Mail",
-        "check": "The PC's Mail, Notes and Settings, new today: press {pc} and open an icon. Esc opens Settings at any time.",
+        "check": "The PC's Mail, Notes, Settings and Internet, new today: press {pc} and open an icon. Esc opens Settings at any time.",
         "against": "The Mail holds the Bureau's notices; the Notes keep your own lines.",
         "fault": "A new notice in the Mail that you never read.",
         "point": "pc",
@@ -84860,8 +84933,8 @@
         "feature": "paper:TC-520",
         "title": "THE WORK PERMIT",
         "named": "Work Permit",
-        "check": "Debt Relief labourers: a registered Work Permit, an Economy transponder and a signed waiver.",
-        "against": "The labour rule on the RULES tab; its employer, term and wage against the record.",
+        "check": "Debt Relief labourers: a registered Work Permit. From day 11 they also need an Economy transponder and a signed waiver.",
+        "against": "The labour rule on the RULES tab; the Passport's name and Citizen ID. From day 5, its employer, term and wage against the record.",
         "fault": "A contract the record does not list: forged.",
         "point": "paper:TC-520",
         "practice": {

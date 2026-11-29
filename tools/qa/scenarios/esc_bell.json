@@ -1,0 +1,253 @@
+{
+ "name": "esc_bell",
+ "owner": "ESC-BELL",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "desk-interaction-62 (Saleh 2026-10-19: 'pause = the AVAILABLE sign off; a desk bell summons the next traveller and works only while the sign is on; Esc opens the PC Settings'). Real input at 1920x1080: the sign off holds the queue, the bell with the sign off does nothing, the bell with the sign on rings, Esc in the office view, the desk view and the PC."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "escBellState",
+   "name": "sign_off_at_start",
+   "text": "sign=0 traveller=0 settings=0"
+  },
+  {
+   "op": "click",
+   "target": "Desk_Bell"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "escBellState",
+   "name": "bell_sign_off_nobody_comes",
+   "text": "sign=0 traveller=0"
+  },
+  {
+   "op": "still",
+   "name": "bell_sign_off"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "escBellState",
+   "name": "sign_on_traveller_comes",
+   "text": "sign=1 traveller=1"
+  },
+  {
+   "op": "click",
+   "target": "Desk_Bell"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "bell_sign_on"
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "wait",
+   "f": 12
+  },
+  {
+   "op": "escBellState",
+   "name": "pause_nobody_comes_clock_runs",
+   "text": "sign=0 traveller=0 clock=runs",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "paused"
+  },
+  {
+   "op": "click",
+   "target": "Desk_Bell"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "escBellState",
+   "name": "bell_while_paused_nobody_comes",
+   "text": "sign=0 traveller=0"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "escBellState",
+   "name": "resume_traveller_comes",
+   "text": "sign=1 traveller=1 settings=0 pc=0 desk=0"
+  },
+  {
+   "op": "key",
+   "key": "Escape"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "escBellState",
+   "name": "esc_office_view_opens_pc_settings",
+   "text": "settings=1 pc=1 desk=0"
+  },
+  {
+   "op": "still",
+   "name": "esc_office"
+  },
+  {
+   "op": "key",
+   "key": "Escape"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "escBellState",
+   "name": "esc_again_keeps_settings_on_pc",
+   "text": "settings=1 pc=1"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "escBellState",
+   "name": "q_leaves_pc",
+   "text": "settings=0 pc=0 desk=0"
+  },
+  {
+   "op": "deskViewClick",
+   "name": "enter"
+  },
+  {
+   "op": "escBellState",
+   "name": "desk_view_on",
+   "text": "desk=1 pc=0"
+  },
+  {
+   "op": "key",
+   "key": "Escape"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "escBellState",
+   "name": "esc_desk_view_first",
+   "text": "desk=0 settings=0 pc=0"
+  },
+  {
+   "op": "still",
+   "name": "esc_desk_first"
+  },
+  {
+   "op": "key",
+   "key": "Escape"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "escBellState",
+   "name": "esc_desk_view_second",
+   "text": "settings=1 pc=1"
+  },
+  {
+   "op": "still",
+   "name": "esc_desk_second"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "escBellState",
+   "name": "q_leaves_pc_again",
+   "text": "pc=0 settings=0"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "escBellState",
+   "name": "q_opens_pc",
+   "text": "pc=1"
+  },
+  {
+   "op": "key",
+   "key": "Escape"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "escBellState",
+   "name": "esc_on_pc",
+   "text": "settings=1 pc=1"
+  },
+  {
+   "op": "still",
+   "name": "esc_pc"
+  }
+ ]
+}
