@@ -555,7 +555,8 @@ public static class ToolsOps
             $"{where}: settled {F(settle)} s after the turn, turned {shown.Contains(held)}, shows [{last.Replace('\n', '|')}] for [{native[held].Replace('\n', '|')}]",
             $"glasses-paper: a held word is fully drawn in English within {F(HoldSettleSeconds)} s");
 
-        // the pointer leaves: the native word comes back
+        // the pointer leaves: the native word comes back; one frame first, so the still's capture time is not counted (it gave 0.37 s for a 0.2 s revert)
+        yield return null;
         runner.Input.Set(Vector2.Scale(HoldAway, screen), false);
         float left = Time.unscaledTime;
         do
