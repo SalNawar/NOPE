@@ -529,7 +529,7 @@ public static partial class DocLookOps
                     }
                 peak = string.Join(" | ", parts) + string.Format(CultureInfo.InvariantCulture, " peak cam {0}, lid {1}, scanner {2}", cam.transform.position.ToString("F3"), lid.position.ToString("F3"), scanner.transform.position.ToString("F3"));
             }
-            if (!stillTaken && angle > 30f && !runner.Recorder.StillPending && angle > 70f)
+            if (!stillTaken && angle > 30f && !runner.Recorder.StillPending && angle > 55f)
             {
                 runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
                 stillTaken = true;
