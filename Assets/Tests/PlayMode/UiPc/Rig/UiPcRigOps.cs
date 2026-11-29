@@ -690,7 +690,7 @@ public static class UiPcRigOps
                 continue;
             }
             yield return ClickObject(runner, entry);
-            yield return QaGame.Frames(40); // the open motion ends
+            yield return QaGame.Frames(120); // the open motion ends (the Lens screen opens slowest)
             opened++;
             DesktopWindow front = manager.FocusedWindow;
             RectTransform glass = front != null ? front.GetComponentInParent<Canvas>(true)?.rootCanvas.transform as RectTransform : null;
