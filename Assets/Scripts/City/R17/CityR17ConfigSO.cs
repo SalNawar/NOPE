@@ -164,7 +164,7 @@ public sealed class CityR17ConfigSO : ScriptableObject
     [Range(1f, 3f)] public float parallaxGain = 1.8f;
 
     [Tooltip("How much of the fill mode's pan across the plate the look keeps (city-02). The pan moves every plane the same, so it hides the parallax that tells near from far; a small share lets the near planes move at least 3 times the far ones. 1: the whole pan, 0: none.")]
-    [Range(0f, 1f)] public float panShare = 0.04f;
+    [Range(0f, 1f)] public float panShare = 0.02f;
 
     [Tooltip("Depth of field: the blur radius (plate px) of the farthest plane P00. Each nearer plane is blurred less, down to sharp at plane number Blur Planes. Not a URP Volume: the city view draws through its own command buffer, with no camera. 0 off.")]
     public float farBlur = 5f;
