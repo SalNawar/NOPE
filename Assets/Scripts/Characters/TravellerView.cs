@@ -213,6 +213,7 @@ public sealed class TravellerView : MonoBehaviour
         }
         EndGlitch(figure.gameObject);
         ShadeShadow(Shadow, 1f);
+        { var sh = Shadow; Camera c = Camera.main; Debug.Log("[SHADOWDBG] en=" + sh.enabled + " pos=" + sh.transform.position + " fig=" + figure.transform.position + " scale=" + sh.transform.lossyScale + " layer=" + sh.sortingLayerID + "/" + sh.sortingOrder + " go=" + sh.gameObject.layer + " mat=" + (sh.sharedMaterial != null ? sh.sharedMaterial.shader.name : "null") + " col=" + sh.color + " sprite=" + (sh.sprite != null) + " active=" + sh.gameObject.activeInHierarchy + " sill=" + _sillY + " scr=" + (c != null ? c.WorldToScreenPoint(sh.transform.position).ToString() : "nocam")); }
         _forming = null;
         _formSeconds = 0f;
     }
