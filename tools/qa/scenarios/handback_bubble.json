@@ -1,0 +1,76 @@
+{
+  "name": "handback_bubble",
+  "owner": "V7",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "handback-bubble (V7): the stamped passport is handed back from the desk view. No speech bubble may show while the camera moves back to the office view, and the bubble shows once it settled, without moving (handback.bubble.hb.settled and .still)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "counterDrag",
+      "name": "hb0",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "hb0_stamp"
+    },
+    {
+      "op": "handbackBubbleWatch",
+      "n": 1,
+      "name": "hb"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "hb0"
+    },
+    {
+      "op": "handbackBubbleWatch",
+      "n": 0,
+      "name": "hb"
+    }
+  ]
+}
