@@ -42,6 +42,7 @@ using Object = UnityEngine.Object;
 /// <item><c>personDecide</c> with the text wrong: the opposite of the readouts, on purpose (person_wrong).</item>
 /// <item><c>personDecide</c> with the text unproven: a denial with nothing read and nothing logged; <c>personVerdict</c> with the text unproven asserts it was scored an unproven denial with the slip's key citation.unproven (unproven_denial; n = 1 also asserts the case is a liar: unproven_liar).</item>
 /// <item><c>personCitation</c> (name, n = the cap floor in px, default 11): reads the slip kept up by <c>stampHandBack</c> with the text keepSlip: shown, names the mistake, cap height, one penalty.</item>
+/// <item><c>personGuideTrace</c> (text = step:&lt;id&gt; or showing:&lt;kind&gt;, f = seconds, name): every frame for f seconds reads GuideDirector.StepShown (or ShowingNow) and asserts <c>person.ftue.&lt;name&gt;</c>: it is the text on every frame (the tutorial follows what the player did).</item>
 /// <item><c>personPenalties</c> (n = the count): the day's citation count, the ledger's slips and its wrong verdicts all equal n.</item>
 /// </list>
 /// </summary>
@@ -89,6 +90,7 @@ public static class PersonPlayOps
         QaRunner.RegisterOp("personScale", ScaleOp);
         QaRunner.RegisterOp("personHeld", HeldOp);
         QaRunner.RegisterOp("personRightClick", RightClickOp);
+        QaRunner.RegisterOp("personGuideTrace", GuideTraceOp);
     }
 
     // ---------------- inspect-controls-rests: personResultWatch, personScale, personHeld, personRightClick ----------------
@@ -362,6 +364,31 @@ public static class PersonPlayOps
         Rect? arrow = prompt != null && prompt.ArrowShown && QaGame.Field(prompt, "arrow") is Component a ? QaGame.ScreenRect(a.gameObject) : null;
         Rect? face = QaGame.ScreenRect(p.PaperFace.gameObject);
         return arrow == null || face == null ? string.Empty : string.Format(CultureInfo.InvariantCulture, ", arrow {0:0}x{1:0} px, {2:0} px from this paper's middle", arrow.Value.width, arrow.Value.height, Vector2.Distance(arrow.Value.center, face.Value.center));
+    }
+
+    // ---------------- personGuideTrace ----------------
+
+    private static IEnumerator GuideTraceOp(QaRunner r, QaStep s)
+    {
+        GuideDirector guide = QaGame.Find<GuideDirector>();
+        string[] want = (s.text ?? string.Empty).Split(':');
+        bool showing = want[0] == "showing";
+        string expect = want.Length > 1 ? want[1] : string.Empty;
+        int frames = 0, hits = 0;
+        string firstOff = string.Empty;
+        for (float end = Time.unscaledTime + Mathf.Max(s.f, 0.1f); Time.unscaledTime < end;)
+        {
+            string now = guide == null ? "(no guide)" : showing ? guide.ShowingNow : guide.StepShown;
+            frames++;
+            if (now == expect)
+                hits++;
+            else if (firstOff.Length == 0)
+                firstOff = now.Length == 0 ? "(none)" : now;
+            yield return null;
+        }
+        string measured = $"{hits} of {frames} frames show {(showing ? "showing" : "step")} '{expect}'{(firstOff.Length > 0 ? ", first other: " + firstOff : string.Empty)}";
+        Rep(r, $"== guide trace {Name(s)}: {measured}");
+        r.Assert("person.ftue." + Name(s), Owner, frames > 0 && hits == frames, measured, "the plate shows the step after the one the player did, on every frame");
     }
 
     // ---------------- personGrabBeside ----------------
