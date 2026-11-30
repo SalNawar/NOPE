@@ -17,7 +17,7 @@
     { "op": "waitTraveller" },
     { "op": "wait", "f": 3 },
     { "op": "counterDrag", "name": "p1", "text": "office", "x2": 0.5, "y2": 0.25 },
-    { "op": "counterDrag", "name": "p3", "text": "office", "x2": 0.66, "y2": 0.22 },
+    { "op": "counterDrag", "name": "p3", "text": "office", "x2": 0.6, "y2": 0.22 },
     { "op": "wait", "f": 1 },
     { "op": "call", "target": "DeskView.Toggle" },
     { "op": "wait", "f": 1.5 },
