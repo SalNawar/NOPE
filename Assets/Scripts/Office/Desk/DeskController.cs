@@ -2025,9 +2025,9 @@ public sealed partial class DeskController : MonoBehaviour
         paper.SetDocked(true, paper.DockScale);
         ApplyStack();
         scanner.HoldOpen(true);
-        Vector3 from = paper.CarriedFrom, bed = scanner.DockPoint(MachineDock.Bed);
-        // let go over the bed: straight down onto it (scanner-eject: the climb over the casing it already lay in showed as a jump past the bed)
-        List<Vector3> way = scanner.Contains(from) ? new List<Vector3> { bed } : Points(DockPath.OnTo(Tuple(from), Tuple(bed), Casings(), Grow(paper), config.dockClearance));
+        Vector3 from = paper.CarriedFrom;
+        List<Vector3> way = Points(DockPath.OnTo(Tuple(from), Tuple(scanner.DockPoint(MachineDock.Bed)), Casings(), Grow(paper), config.dockClearance));
+        // eased in and out over the whole way (scanner-eject: on the desk's spring it rushed up over the casing and past the bed in two frames)
         paper.Carry(way, scanner.DockFacing(MachineDock.Bed), WaySeconds(from, way), () =>
         {
             scanner.HoldOpen(false);
