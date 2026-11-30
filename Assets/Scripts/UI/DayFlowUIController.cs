@@ -466,7 +466,7 @@ public sealed class DayFlowUIController : MonoBehaviour
             var sb = new System.Text.StringBuilder();
             string cr = UiText.Currency(UiText.WalletForm.Inline); // running text names the currency once, in its long name
             string Amount(int amount) => UiText.Format("results.amount", amount);
-            void Row(string label, int amount) => sb.AppendLine(UiText.Format("results.row", label, Amount(amount)));
+            void Row(string label, int amount) => sb.AppendLine(UiText.Format("results.row", "<b>" + HomeRules.ChangeMark(-amount) + "</b>" + label, Amount(amount)));
 
             sb.AppendLine(UiText.Format("results.hours", hours.Open, hours.Close));
             sb.AppendLine(report.Waiting > 0
