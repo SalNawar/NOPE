@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "qa-desk-controls (night 2026-11-07, Saleh's item 14: \"things should never go some palce you dont want it to\"): every drag kind on the desk at 1920x1080 with a short drag, a long drag, a flick and a drop at each zone edge (the counter, the mat's edge, the tray, the bottom edge). It measures, it does not fix (D32). drop.<name>: the root's move from the release to the rest (px at 1080p, max 8: DOC-HANDLE D1). Five drops are red on purpose, on drop and restTrace: fo_counter and pa_counter (BUGS N-qa-desk-controls-02, the refused counter push) and fo_tray, pa_tray, d12_fo_tray (BUGS N-qa-desk-controls-01, the rail slide). They stay red until those rows close. restTrace.<name>: the desk's own rest trace (rests.tsv: footprint, area, keep-outs, move). counterDrag.<name>: the hold and the rest of a counter paper (counterdrag.tsv). stampHold: a carried dater backs out on a right-click and on Esc."
+      "text": "qa-desk-controls (night 2026-11-07, Saleh's item 14: \"things should never go some palce you dont want it to\"): every drag kind on the desk at 1920x1080 with a short drag, a long drag, a flick and a drop at each zone edge (the counter, the mat's edge, the tray, the bottom edge). It measures, it does not fix (D32). drop.<name>: the root's move from the release to the rest (px at 1080p, max 8: DOC-HANDLE D1). The refused counter hand-back, the rail and the back-step lip are asserted at 1 mm (restTrace f 0.65 px at 1080p) at 1920x1080 and, in a second run at the end, at 1280x1024. restTrace.<name>: the desk's own rest trace (rests.tsv: footprint, area, keep-outs, move). counterDrag.<name>: the hold and the rest of a counter paper (counterdrag.tsv). stampHold: a carried dater backs out on a right-click and on Esc."
     },
     {
       "op": "title"
@@ -174,7 +174,7 @@
     {
       "op": "restTrace",
       "name": "fo_mat_bottom_lip",
-      "f": 8
+      "f": 0.65
     },
     {
       "op": "drop",
@@ -189,7 +189,11 @@
     {
       "op": "restTrace",
       "name": "fo_counter",
-      "f": 8
+      "f": 0.65
+    },
+    {
+      "op": "still",
+      "name": "hold_counter_folder"
     },
     {
       "op": "drop",
@@ -204,7 +208,11 @@
     {
       "op": "restTrace",
       "name": "fo_tray",
-      "f": 8
+      "f": 0.65
+    },
+    {
+      "op": "still",
+      "name": "hold_rail_folder"
     },
     {
       "op": "drop",
@@ -335,7 +343,11 @@
     {
       "op": "restTrace",
       "name": "pa_mat_bottom_lip",
-      "f": 8
+      "f": 0.65
+    },
+    {
+      "op": "still",
+      "name": "hold_lip_paper"
     },
     {
       "op": "drop",
@@ -365,7 +377,7 @@
     {
       "op": "restTrace",
       "name": "pa_tray",
-      "f": 8
+      "f": 0.65
     },
     {
       "op": "still",
@@ -399,7 +411,11 @@
     {
       "op": "restTrace",
       "name": "pa_counter",
-      "f": 8
+      "f": 0.65
+    },
+    {
+      "op": "still",
+      "name": "hold_counter_paper"
     },
     {
       "op": "recStop"
@@ -710,24 +726,190 @@
       "name": "d12_Escape_A_reading"
     },
     {
+      "op": "stampHold",
+      "text": "Denied",
+      "key": "RightClick",
+      "name": "d12_RightClick_D_reading"
+    },
+    {
+      "op": "stampHold",
+      "text": "Denied",
+      "key": "Escape",
+      "name": "d12_Escape_D_reading"
+    },
+    {
       "op": "stampView",
       "n": 0
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "note",
+      "text": "qa_desk_controls at 1280x1024: the refused hand-back at the counter, the folder at the rail and the lip drop must lie 0 mm from the release (limit 1 mm, restTrace f 0.65 px at 1080p)."
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
     },
     {
       "op": "wait",
       "n": 45
     },
     {
-      "op": "stampHold",
-      "text": "Denied",
-      "key": "RightClick",
-      "name": "d12_RightClick_D_office"
+      "op": "counterDrag",
+      "name": "d1_pass_office_flick_1280",
+      "text": "office",
+      "x": 0,
+      "y": 0,
+      "path": "Flick",
+      "target2": "m:0,-0.05"
     },
     {
-      "op": "stampHold",
-      "text": "Denied",
-      "key": "Escape",
-      "name": "d12_Escape_D_office"
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "n": 20
+    },
+    {
+      "op": "restTrace",
+      "text": "on"
+    },
+    {
+      "op": "drop",
+      "text": "root",
+      "name": "fo_mat_bottom_lip_1280",
+      "path": "Plain",
+      "target": "Rulebook",
+      "x2": 0.5,
+      "y2": 0.1,
+      "f": 8
+    },
+    {
+      "op": "restTrace",
+      "name": "fo_mat_bottom_lip_1280",
+      "f": 0.65
+    },
+    {
+      "op": "drop",
+      "text": "root",
+      "name": "fo_counter_1280",
+      "path": "Plain",
+      "target": "Rulebook",
+      "x2": 0.4,
+      "y2": 0.86,
+      "f": 8
+    },
+    {
+      "op": "restTrace",
+      "name": "fo_counter_1280",
+      "f": 0.65
+    },
+    {
+      "op": "still",
+      "name": "hold_counter_folder"
+    },
+    {
+      "op": "drop",
+      "text": "root",
+      "name": "fo_tray_1280",
+      "path": "Plain",
+      "target": "Rulebook",
+      "x2": 0.8225,
+      "y2": 0.4383,
+      "f": 8
+    },
+    {
+      "op": "restTrace",
+      "name": "fo_tray_1280",
+      "f": 0.65
+    },
+    {
+      "op": "still",
+      "name": "hold_rail_folder"
+    },
+    {
+      "op": "drop",
+      "text": "root",
+      "name": "pa_mat_bottom_lip_1280",
+      "path": "Plain",
+      "target": "PaperTemplate(Clone)",
+      "x2": 0.62,
+      "y2": 0.1,
+      "f": 8
+    },
+    {
+      "op": "restTrace",
+      "name": "pa_mat_bottom_lip_1280",
+      "f": 0.65
+    },
+    {
+      "op": "still",
+      "name": "hold_lip_paper"
+    },
+    {
+      "op": "drop",
+      "text": "root",
+      "name": "pa_counter_1280",
+      "path": "Plain",
+      "target": "PaperTemplate(Clone)",
+      "x2": 0.55,
+      "y2": 0.86,
+      "f": 8
+    },
+    {
+      "op": "restTrace",
+      "name": "pa_counter_1280",
+      "f": 0.65
+    },
+    {
+      "op": "still",
+      "name": "hold_counter_paper"
+    },
+    {
+      "op": "drop",
+      "text": "root",
+      "name": "pa_tray_1280",
+      "path": "Plain",
+      "target": "PaperTemplate(Clone)",
+      "x2": 0.8225,
+      "y2": 0.4383,
+      "f": 8
+    },
+    {
+      "op": "restTrace",
+      "name": "pa_tray_1280",
+      "f": 0.65
+    },
+    {
+      "op": "restTrace",
+      "text": "off"
     },
     {
       "op": "probe",
