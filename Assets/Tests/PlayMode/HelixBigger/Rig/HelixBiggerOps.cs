@@ -24,7 +24,26 @@ public static class HelixBiggerOps
 #if UNITY_EDITOR
     [UnityEditor.InitializeOnLoadMethod]
 #endif
-    private static void Register() => QaRunner.RegisterOp("helixPlaces", Places);
+    private static void Register()
+    {
+        QaRunner.RegisterOp("helixPlaces", Places);
+        QaRunner.RegisterOp("helixHomeMin", HomeMin);
+    }
+
+    /// <summary>The check <c>helixbigger.&lt;name&gt;</c> passes when the Home HUD's river (the StabilitySlot's) is at least <c>n</c> px wide on screen.</summary>
+    private static IEnumerator HomeMin(QaRunner runner, QaStep s)
+    {
+        yield return QaGame.Frames(3);
+        float width = 0f;
+        foreach (HelixRiverMonitor m in Object.FindObjectsByType<HelixRiverMonitor>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+        {
+            Rect? r = m.transform.parent != null && m.transform.parent.name == "StabilitySlot" ? QaGame.ScreenRect(m.gameObject) : null;
+            if (r.HasValue)
+                width = Mathf.Max(width, r.Value.width);
+        }
+        runner.Assert("helixbigger." + QaRunner.Safe(s.name), Owner, width >= s.n, string.Format(CultureInfo.InvariantCulture, "Home HUD river {0:0} px wide, at least {1} px", width, s.n),
+            width >= s.n ? "wide enough" : "too narrow");
+    }
 
     private static IEnumerator Places(QaRunner runner, QaStep s)
     {
