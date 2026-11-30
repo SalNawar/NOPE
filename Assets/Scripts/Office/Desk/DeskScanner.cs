@@ -200,7 +200,7 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
         if (_scanning && _spill.Length > 0)
         {
             _block ??= new MaterialPropertyBlock();
-            float glow = 0.75f + 0.25f * Mathf.Sin(UiMotion.Now * 40f);
+            float glow = 0.75f + 0.25f * Mathf.Sin(UiMotion.Now * 6.2832f);
             foreach (Renderer r in _spill)
             {
                 r.GetPropertyBlock(_block);
