@@ -1056,6 +1056,9 @@ public sealed partial class SwitchboardView
     /// <summary>True when the view is fully turned to the board.</summary>
     internal bool Turned => _open && _openT >= 1f;
 
+    /// <summary>True when the matte behind the plate is opaque and the 5:4 pads (the plate's own wood over the bars) are drawn: a screen where no desk HUD can read through (QA boardHud).</summary>
+    internal bool BandsClosed => _matte != null && _matte.color.a >= 0.99f && _pads[0] != null && _pads[0].gameObject.activeSelf && _pads[0].color.a >= 0.99f;
+
     /// <summary>The board's plate on the screen (pixels, y up), the shapes' letterbox lying outside it (QA: no desk HUD in the bands).</summary>
     internal Rect PlateOnScreen()
     {

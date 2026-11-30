@@ -225,7 +225,9 @@ def window_toggles(lumas, lit=80.0, th=40.0, back=8.0, within=3, size=7):
 # KNOWN RED classes of the flicker check, each a box of a 1920x1080 frame (scaled to the frame) inside one scenario's sequences.
 # tv_*: the traveller figure box, where the time glitch toggles pixels by design (TravellerGlitch.shader). A toggle outside
 # the box stays red.
-KNOWN_FLICKER_BOXES = {'tv_': [(780, 240, 1140, 780)]}
+# ring_*: dial 01's ring box in the switchboard_dial board view (1920x1080), where the ring turns on purpose and its small glyphs
+# pass each pixel more than twice (a turning dial is not a flicker; a toggle outside the box stays red).
+KNOWN_FLICKER_BOXES = {'tv_': [(780, 240, 1140, 780)], 'ring_': [(330, 280, 690, 660)]}
 
 
 def known_flicker_mask(seq_name, shape):
