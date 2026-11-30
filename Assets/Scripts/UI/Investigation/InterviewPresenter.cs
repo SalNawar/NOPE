@@ -304,7 +304,7 @@ public sealed class InterviewPresenter
         {
             introLine = inst != null ? inst.introLine : null,
             kind = inst != null ? inst.kind : default,
-            claimPlace = inst != null ? OriginLabels.Place(inst.originLabel, inst.claimedEra?.displayName) : null, // place only: the player finds the era (progression-29)
+            claimPlace = inst != null ? inst.originLabel : null,
             keyWords = keyWords,
             claimedEraId = inst != null && inst.claimedEra != null ? inst.claimedEra.id : null,
             documents = documents,

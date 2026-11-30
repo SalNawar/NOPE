@@ -186,7 +186,7 @@ public sealed class CaseFactory
         _bookCategories = lib != null ? lib.ReferenceBookCategories() : new HashSet<ClueCategory>();
         _citizenNames = lib != null ? lib.CitizenNames() : new CitizenNames(null);
         _pastPlaces = lib != null
-            ? lib.Profiles.Where(p => p != null && p.era != null && !p.era.isFuture).Select(p => OriginLabels.Place(p.OriginLabel, p.era.displayName)).ToList()
+            ? lib.Profiles.Where(p => p != null && p.era != null && !p.era.isFuture).Select(p => p.OriginLabel).ToList()
             : new List<string>();
     }
 
