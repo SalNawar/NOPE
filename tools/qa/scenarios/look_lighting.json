@@ -1,0 +1,697 @@
+{
+ "name": "look_lighting",
+ "owner": "look-lighting",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "look-lighting: day 1 office, reading, city look and PC views at hours 9, 12, 17 and 20 (lamps on), at 1920x1080 and 1280x1024, plus a lamp sweep recording."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "hour",
+   "f": 9
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h9_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "a1_h9_reading"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "key",
+   "key": "A"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h9_city"
+  },
+  {
+   "op": "key",
+   "key": "D"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h9_pc"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "hour",
+   "f": 12
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h12_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "a1_h12_reading"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "key",
+   "key": "A"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h12_city"
+  },
+  {
+   "op": "key",
+   "key": "D"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h12_pc"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "hour",
+   "f": 17
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h17_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "a1_h17_reading"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "key",
+   "key": "A"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h17_city"
+  },
+  {
+   "op": "key",
+   "key": "D"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h17_pc"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "hour",
+   "f": 20
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h20_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "a1_h20_reading"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "key",
+   "key": "A"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h20_city"
+  },
+  {
+   "op": "key",
+   "key": "D"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "a1_h20_pc"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "hour",
+   "f": 9
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h9_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "a4_h9_reading"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "key",
+   "key": "A"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h9_city"
+  },
+  {
+   "op": "key",
+   "key": "D"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h9_pc"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "hour",
+   "f": 12
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h12_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "a4_h12_reading"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "key",
+   "key": "A"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h12_city"
+  },
+  {
+   "op": "key",
+   "key": "D"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h12_pc"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "hour",
+   "f": 17
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h17_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "a4_h17_reading"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "key",
+   "key": "A"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h17_city"
+  },
+  {
+   "op": "key",
+   "key": "D"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h17_pc"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "hour",
+   "f": 20
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h20_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "still",
+   "name": "a4_h20_reading"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.8
+  },
+  {
+   "op": "key",
+   "key": "A"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h20_city"
+  },
+  {
+   "op": "key",
+   "key": "D"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "a4_h20_pc"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "recStart",
+   "name": "lamp_sweep"
+  },
+  {
+   "op": "hour",
+   "f": 18.5
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "hour",
+   "f": 19
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "hour",
+   "f": 19.5
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "hour",
+   "f": 19.75
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "hour",
+   "f": 20
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "hour",
+   "f": 20.5
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "hour",
+   "f": 21
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}
