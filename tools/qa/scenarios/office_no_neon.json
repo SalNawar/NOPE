@@ -72,6 +72,11 @@
    "text": "expect=0"
   },
   {
+   "op": "pcHue",
+   "name": "day_office",
+   "text": "target=pc"
+  },
+  {
    "op": "pick",
    "x": 944,
    "y": 415,
@@ -257,6 +262,100 @@
   {
    "op": "wait",
    "f": 2.0
+  },
+  {
+   "op": "hour",
+   "f": 12
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "day_pc"
+  },
+  {
+   "op": "pcHue",
+   "name": "day_pc",
+   "text": "target=pc"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "day_pc_screen"
+  },
+  {
+   "op": "pcHue",
+   "name": "day_pc_screen",
+   "text": "target=screen"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "day_pc_1280"
+  },
+  {
+   "op": "pcHue",
+   "name": "day_pc_1280",
+   "text": "target=pc"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "day_pc_screen_1280"
+  },
+  {
+   "op": "pcHue",
+   "name": "day_pc_screen_1280",
+   "text": "target=screen"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 2
   },
   {
    "op": "cheat",
