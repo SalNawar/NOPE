@@ -1,0 +1,102 @@
+{
+  "name": "stamp_hover_lift",
+  "owner": "STAMP",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "V1 and V3 of the owner's recording (2026-11-30, FAULTS.md): the passport lifted to read under the carried stamp, the die jumped toward the screen's middle and the let-go pressed nothing (stamping took three tries). Day 1 with the tutorial off, the passport on the mat, the reading view with inspect mode on (SPACE), as on the tutorial's step 5. stampCarry carries the dater to the passport, holds it there 20 frames, lets go. Pass: carry.noLift.* (the passport takes no read lift on any carried frame), carry.targetStill.* (its screen area stays within 5 % of rest), carry.dieOnPointer.* (the die's foot within 25 px of the pointer at 1080p, scaled by height, over the pause's last 10 frames), aim.* (the first let-go stamps once within 3 mm of the pointer's spot; later ones are refused as AlreadyStamped, no print). h1 Slow and h2 Fast at 1920x1080, h3 Wobble at 1280x720. Needs StampRig's ops."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "stampPaper",
+      "n": -1,
+      "x2": 0.5,
+      "y2": 0.12,
+      "name": "read"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "stampCarry",
+      "text": "Approved",
+      "path": "Slow",
+      "name": "h1"
+    },
+    {
+      "op": "stampCarry",
+      "text": "Approved",
+      "path": "Fast",
+      "name": "h2"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampCarry",
+      "text": "Approved",
+      "path": "Wobble",
+      "name": "h3"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "stampHandBack",
+      "n": 1,
+      "name": "hoverLift"
+    }
+  ]
+}
