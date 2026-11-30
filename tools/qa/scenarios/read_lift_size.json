@@ -3,7 +3,7 @@
   "owner": "DOC-LOOK",
   "seed": 12345,
   "steps": [
-    { "op": "note", "text": "read-lift-size (2026-11-30): day 18 with every item (seed 12345: a passport, a work permit, a ticket and a chip card). Every paper goes from the counter to the desk, then each is lifted to read in inspect mode in the desk view, at 1920x1080 and 1280x1024. readLift lists each paper's lifted box and its smallest value and label cap height (px); a still of each lifted paper." },
+    { "op": "note", "text": "read-lift-size (2026-11-30): day 18 with every item (seed 12345: a passport, a work permit, a ticket and a chip card). The passport and the chip card go from the counter to the desk (the other two papers found no free spot in the office view on 2026-11-30: doc_read_close measures the ticket and the work permit), then each is lifted to read in inspect mode in the desk view, at 1920x1080 and 1280x1024. readLift lists each paper's lifted box and its smallest value and label cap height (px); a still of each lifted paper." },
     { "op": "title" },
     { "op": "camres", "w": 1920, "h": 1080 },
     { "op": "newRun", "text": "Biscuit" },
@@ -17,9 +17,7 @@
     { "op": "waitTraveller" },
     { "op": "wait", "f": 3 },
     { "op": "counterDrag", "name": "p1", "text": "office", "x2": 0.5, "y2": 0.25 },
-    { "op": "counterDrag", "name": "p2", "text": "office", "x2": 0.33, "y2": 0.28 },
     { "op": "counterDrag", "name": "p3", "text": "office", "x2": 0.66, "y2": 0.22 },
-    { "op": "counterDrag", "name": "p4", "text": "office", "x2": 0.42, "y2": 0.16 },
     { "op": "wait", "f": 1 },
     { "op": "call", "target": "DeskView.Toggle" },
     { "op": "wait", "f": 1.5 },
