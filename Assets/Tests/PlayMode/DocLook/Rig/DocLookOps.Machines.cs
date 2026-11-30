@@ -10,7 +10,7 @@ using UnityEngine;
 /// <c>machinePress</c> (text torch, scanner, reader, dater or babel; n 0 the office view, n 1 the desk view). It presses the machine's
 /// visual centre with real pointer input. In the office view nothing may act (torch not held, no dater carried, no scan, no live click
 /// box) and the view must go to the desk view, rack framing. In the desk view the view must stay, and the torch and a dater must act
-/// (held, carried), the others must have a live click box. Asserts <c>machinePress.&lt;machine&gt;.&lt;name&gt;</c>.
+/// (held, carried), the others must have a live click box. In the desk view it also takes a still while the machine is in use (<c>_in_use_</c>). Asserts <c>machinePress.&lt;machine&gt;.&lt;name&gt;</c>.
 /// </summary>
 public static partial class DocLookOps
 {
@@ -71,8 +71,18 @@ public static partial class DocLookOps
         bool live = go.GetComponent<DeskDraggable>() != null ? tray != null && (bool)QaGame.Field(tray, "_acts") : DeskTools.Live;
         UvTorch torch = go.GetComponent<UvTorch>();
         int acted = 0;
+        bool snapped = false;
+        void Snap() // desk view: one still while the machine is in use (lamp, lift, slam), never after it came to rest
+        {
+            if (!desk || snapped || runner.Recorder.StillPending)
+                return;
+            snapped = true;
+            runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_in_use_{Screen.width}x{Screen.height}.png"));
+        }
         void Watch()
         {
+            if (acted > 0)
+                Snap();
             if (torch != null && torch.Held)
                 acted++;
             else if (go.GetComponent<DeskDraggable>() != null && tray != null && QaGame.Field(tray, "_carried") != null)
@@ -92,6 +102,8 @@ public static partial class DocLookOps
             {
                 yield return null;
                 Watch();
+                if (i == 6)
+                    Snap();
             }
         }
         if (!desk)
