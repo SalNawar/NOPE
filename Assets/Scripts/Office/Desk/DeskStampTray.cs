@@ -1562,7 +1562,7 @@ public sealed class DeskStampTray : MonoBehaviour
         bool want = open || away;
         if (want != _wasOpen || _rackRenderers.Length == 0)
         {
-            bool opening = want && !_wasOpen;
+            bool opening = want && !_wasOpen, closing = !want && _wasOpen;
             _wasOpen = want;
             _rackRenderers = rack.GetComponentsInChildren<Renderer>(true);
             if (opening)
@@ -1570,6 +1570,8 @@ public sealed class DeskStampTray : MonoBehaviour
                 _reach = Mathf.Max(_reach, OutOfFrameReach());
                 Sounds.Play(SoundCues.DrawerOpen);
             }
+            else if (closing)
+                Sounds.Play(SoundCues.DrawerClose); // the shut drawer was silent (stamp_drawer sound red)
         }
         _slide.Target = want ? 1f : 0f;
         if (UiMotion.Amount.Still)
