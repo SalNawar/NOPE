@@ -109,6 +109,10 @@
       "op": "recStop"
     },
     {
+      "op": "wait",
+      "f": 2
+    },
+    {
       "op": "recStart",
       "name": "m1b_office_to_desk_again",
       "w": 1280
