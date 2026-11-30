@@ -1,0 +1,121 @@
+{
+  "name": "rulebook_many_rules",
+  "owner": "fb-documents-18",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "rulebook_many_rules (fb-documents-18, 2026-11-30): day 20 has many rules; a still of the open rulebook at 1920x1080 and 1280x1024 to read that no rule text leaves the sheet."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "jumpday",
+      "n": 20
+    },
+    {
+      "op": "waitOffice",
+      "n": 20,
+      "f": 240
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "d20_briefing"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "personStep",
+      "name": "d20_start",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "d20c1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "d20c1_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "many_rules_1920x1080"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "personRulebook",
+      "name": "many_rules_1280x1024"
+    }
+  ]
+}
