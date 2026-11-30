@@ -33,7 +33,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Pc_Neon
-    second: {fileID: 2100000, guid: 3e922fbacd2043d29fa60920ad437f6c, type: 2}
+    second: {fileID: 2100000, guid: 7c1d5a0e9b2f4e63a8d41f6b05c92e17, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
