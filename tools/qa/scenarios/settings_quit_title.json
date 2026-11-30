@@ -51,8 +51,7 @@
    "name": "settings_quit_title_1920"
   },
   {
-   "op": "key",
-   "key": "Q"
+   "op": "title"
   },
   {
    "op": "res",
@@ -93,10 +92,6 @@
   {
    "op": "still",
    "name": "settings_quit_title_1280"
-  },
-  {
-   "op": "key",
-   "key": "Q"
   }
  ]
 }
