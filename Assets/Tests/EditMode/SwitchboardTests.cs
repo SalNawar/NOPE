@@ -620,4 +620,19 @@ public class SwitchboardTests
         Assert.IsTrue(greece.Calibrating, "a module locked the route in");
         Assert.AreEqual(12f, greece.CalibrationLeft, 1e-4f, "20 s less the 8 s");
     }
+
+    [Test]
+    public void ASecretRoute_RaisesSecretOpened_WhenItOpens_AndAnOrdinaryOneDoesNot()
+    {
+        Switchboard board = Board(new SwitchboardRules { SecretRoutes = new[] { ItalyAncient } });
+        Patch(board, 0, ItalyAncient);
+        board.PlugPower(0, 0);
+        Patch(board, 1, GreeceAncient);
+        board.PlugPower(1, 1);
+        board.PullMaster();
+        board.Tick(20f);
+        List<SwitchEvent> events = Events(board).Where(e => e.Kind == SwitchEventKind.SecretOpened).ToList();
+        Assert.AreEqual(1, events.Count);
+        Assert.AreEqual(ItalyAncient, events[0].Route);
+    }
 }

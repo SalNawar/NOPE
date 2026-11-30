@@ -100,7 +100,10 @@ public enum SwitchEventKind
     FuseReset,
 
     /// <summary>MASTER's breaker was closed and a patch waits for it: the breaker opened again (it trips), so it can be pulled for that patch.</summary>
-    BreakerTripped
+    BreakerTripped,
+
+    /// <summary>A module's route opened and the route is one of the rules' secret pairs (Saleh 2026-11-07: "symbols and combinations with hidden meaning"): it follows Opened.</summary>
+    SecretOpened
 }
 
 /// <summary>One thing that happened on the board, for the view to play (the lamps, the sounds, the flare). Not serialized.</summary>
@@ -223,6 +226,9 @@ public sealed class SwitchboardRules
 
     /// <summary>The first day each module (01 first) is in service; 0 = never (the plate paints 04 LOCKED and 05 OUT OF SERVICE). Ours: 01 from day 1, 02 from day 3, 03 from day 5 (LOOP_v5's ramp: "Day 5: power is short").</summary>
     public int[] ModuleFromDay = { 1, 3, 5, 0, 0 };
+
+    /// <summary>The secret routes (a nation and an era nobody lists): dialing one open raises SecretOpened.</summary>
+    public SwitchRoute[] SecretRoutes = new SwitchRoute[0];
 
     /// <summary>The bars a route of each period needs before its module counts as powered (index = the period; the Stargate dialer: the eras Ancient 3, Medieval 2, Early modern 2, Industrial 1, Modern 1, "Move the units"). Empty, or a period past its end: 1 bar (the Classic board's one power cord).</summary>
     public int[] PeriodBars = new int[0];
@@ -762,6 +768,8 @@ public sealed class Switchboard
                         m.CalibrationLeft = 0f;
                         m.State = SwitchModuleState.Open;
                         _events.Add(new SwitchEvent(SwitchEventKind.Opened, m.Index, m.Route));
+                        if (Array.IndexOf(_rules.SecretRoutes ?? new SwitchRoute[0], m.Route) >= 0)
+                            _events.Add(new SwitchEvent(SwitchEventKind.SecretOpened, m.Index, m.Route));
                         RouteOpened?.Invoke(m.Index, m.Route);
                     }
                     break;

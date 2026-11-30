@@ -133,6 +133,9 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     /// <summary>The open gate's horizon (the hub fills with it as the route goes live).</summary>
     public Color horizonColour = new Color(0.62f, 0.86f, 1f, 1f);
 
+    /// <summary>The secret routes: x = the nation's place in the library's order, y = the era (0 Ancient to 4 Modern). Nobody calls them. Dialed open, one opens amber and prints its line (Saleh 2026-11-07: "symbols and combinations with hidden meaning"; what it pays is not decided: nothing yet).</summary>
+    public Vector2Int[] secretRoutes = { new Vector2Int(0, 4), new Vector2Int(1, 3), new Vector2Int(2, 0) };
+
     [Header("MASTER")]
     /// <summary>How far down MASTER must be let go for the pull to count (the portals spec: before 80 % it does nothing).</summary>
     [Range(0.5f, 1f)] public float masterCommitAt = 0.8f;
@@ -169,6 +172,7 @@ public sealed class SwitchboardConfigSO : ScriptableObject
         ModuleFromDay = moduleFromDay != null ? (int[])moduleFromDay.Clone() : new int[0],
         PeriodBars = Dialer && eraBars != null ? (int[])eraBars.Clone() : new int[0],
         CellsPerModule = Dialer ? Mathf.Max(1, cradleSlots) : 1,
+        SecretRoutes = Dialer && secretRoutes != null ? System.Array.ConvertAll(secretRoutes, v => new SwitchRoute(v.x, v.y)) : new SwitchRoute[0],
         MasterNeedsPower = Dialer,
         PlaceTakesOnePlug = !Dialer,
     };

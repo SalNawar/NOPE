@@ -31736,6 +31736,12 @@
         "tier": "Flavour"
       },
       {
+        "key": "switchboard.secret",
+        "text": "-- 000 --",
+        "gloss": "None",
+        "tier": "Full"
+      },
+      {
         "key": "switchboard.bonus",
         "text": "+{0} {1}",
         "gloss": "None",

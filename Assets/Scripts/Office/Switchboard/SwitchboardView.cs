@@ -354,6 +354,11 @@ public sealed partial class SwitchboardView : MonoBehaviour
                     Play(SwitchSound.Opened, 0.7f);
                     Flare(ModuleLampOf(e.Module).Centre, LampGreen, Dialer ? 4f : 2.6f);
                     break;
+                case SwitchEventKind.SecretOpened:
+                    Flare(ModuleLampOf(e.Module).Centre, LampAmber, 6f);
+                    Rise(Dialer ? _gate.DialCentre(e.Module).Plus(0f, 10f) : DisplayAt(e.Module), Words(SwitchboardWords.Secret), LampAmber);
+                    Debug.Log($"[Switchboard] Secret route {e.Route} opened on module {_layout.Modules[e.Module].Id}.");
+                    break;
                 case SwitchEventKind.Departed:
                     Departed(e);
                     break;
