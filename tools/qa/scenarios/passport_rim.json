@@ -1,0 +1,120 @@
+{
+  "name": "passport_rim",
+  "owner": "DOCUMENTS-24",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "passport_rim (2026-11-30, documents-24): Saleh 2026-10-19 'passport highlight doesnt match the new shape'. The passport on the counter at tutorial step 2 wears the hover rim round the shut cover; the still shows the rim against the cover outline. At both resolutions."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "personStep",
+      "name": "rim_shut",
+      "n": 2
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "call",
+      "target": "RunManager.LoadTitleScene"
+    },
+    {
+      "op": "waitScene",
+      "name": "TitleScene",
+      "f": 120
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "personStep",
+      "name": "rim_shut",
+      "n": 2
+    },
+    {
+      "op": "wait",
+      "f": 2
+    }
+  ]
+}
