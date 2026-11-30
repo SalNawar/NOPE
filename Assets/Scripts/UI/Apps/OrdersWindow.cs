@@ -397,6 +397,7 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
         }
         float margin = (cell.x - node.x) / 2f, head = config.ordersBandHead;
         var bandTop = new float[_layout.Bands.Count];
+        var rows = new List<float> { 0f };
         float y = margin;
         for (int b = 0; b < _layout.Bands.Count; b++)
         {
@@ -412,9 +413,26 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
                 _built.Add(h.gameObject);
             }
             bandTop[b] = y + head;
+            if (b > 0)
+                rows.Add(y);
+            for (int s = 1; s < band.Slots; s++)
+                rows.Add(bandTop[b] + s * cell.y);
             y += head + band.Slots * cell.y;
         }
-        treeContent.sizeDelta = new Vector2(Mathf.Max(1, _layout.Tiers) * cell.x, y + margin);
+        float height = y + margin;
+        if (view != null)
+        {
+            // The scroll rests on a row top, so the last stop needs room below: pad the tree to one whole view past the last row top that reaches its end.
+            float viewH = view.ViewHeight;
+            foreach (float r in rows)
+                if (r + viewH >= height)
+                {
+                    height = r + viewH;
+                    break;
+                }
+            view.SetRows(rows);
+        }
+        treeContent.sizeDelta = new Vector2(Mathf.Max(1, _layout.Tiers) * cell.x, height);
         if (view != null)
             view.ShowCorner();
 

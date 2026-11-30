@@ -74,6 +74,7 @@ public static class UiPcRigOps
         QaRunner.RegisterOp("uipcTray", Tray);
         QaRunner.RegisterOp("portalWearArrange", PortalWearArrange);
         QaRunner.RegisterOp("portalWearSelect", PortalWearSelect);
+        QaRunner.RegisterOp("ordersTopCut", OrdersTopCut);
         QaRunner.RegisterOp("portalWearService", PortalWearService);
         QaRunner.RegisterOp("portalWearUse", PortalWearUse);
         QaRunner.RegisterOp("portalWearDay", PortalWearDay);
@@ -1029,6 +1030,33 @@ public static class UiPcRigOps
             yield return QaGame.Frames(5);
         }
         runner.Assert("portalWear.select", "PORTAL-WEAR", inView && orders.Chosen != null, node == null ? "no card for repair_portal_02" : $"card in view {inView}, chosen {orders.Chosen ?? "none"}", "the Portals card is scrolled into view and chosen by the mouse");
+    }
+
+    /// <summary>At rest, no Orders card straddles the tree view's top edge (sweep 1129 fault 15); a card cut at the bottom edge is counted and shown, not failed.</summary>
+    private static IEnumerator OrdersTopCut(QaRunner runner, QaStep step)
+    {
+        OrdersWindow orders = QaGame.Find<OrdersWindow>();
+        TreeScrollRect view = orders != null ? orders.GetComponentInChildren<TreeScrollRect>(true) : null;
+        Rect? port = view != null && view.viewport != null ? QaGame.ScreenRect(view.viewport.gameObject) : null;
+        int top = 0, bottom = 0, seen = 0;
+        if (port.HasValue)
+            foreach (Transform t in view.content.GetComponentsInChildren<Transform>(false))
+            {
+                if (!t.name.StartsWith("Node_"))
+                    continue;
+                Rect? r = QaGame.ScreenRect(t.gameObject);
+                if (!r.HasValue)
+                    continue;
+                seen++;
+                Rect p = port.Value;
+                if (r.Value.yMin < p.yMax - 2f && r.Value.yMax > p.yMax + 2f)
+                    top++;
+                if (r.Value.yMin < p.yMin - 2f && r.Value.yMax > p.yMin + 2f)
+                    bottom++;
+            }
+        runner.Assert("orders.topCut", "ORDERS-TOP", port.HasValue && seen > 0 && top == 0, $"{seen} cards, {top} cut at the top edge, {bottom} cut at the bottom edge",
+            "the tree rests on a row top, so no card is cut at the view's top edge");
+        yield return null;
     }
 
     /// <summary>With portal 02's card chosen: one click on the action button orders the service once: the cost leaves the wallet, the wear is back to 0 and tomorrow's maintenance is booked.</summary>

@@ -27,10 +27,42 @@ public sealed class TreeScrollRect : ScrollRect
 
     private readonly Vector3[] _corners = new Vector3[4];
     private IReadOnlyList<int> _levels = new[] { AppZoom.Normal };
-    private bool _panning;
+    private bool _panning, _dragging;
+    private IReadOnlyList<float> _rows = Array.Empty<float>();
+    private float _lastY, _idle;
 
     /// <summary>The view's width in content units at 100 % (the tree's cells are fitted to it).</summary>
     public float ViewWidth => viewRect != null ? viewRect.rect.width : 0f;
+
+    /// <summary>The rows' tops (content units at 100 %, ascending): at rest the scroll glides to one, so no card is cut at the view's top edge.</summary>
+    public void SetRows(IReadOnlyList<float> tops) => _rows = tops ?? Array.Empty<float>();
+
+    /// <summary>Glides the scroll to a row's top once it has been still for a moment (not while a drag or a wheel moves it).</summary>
+    private void LateUpdate()
+    {
+        if (content == null || _rows.Count == 0 || viewRect == null)
+            return;
+        float y = Scroll.y;
+        if (_dragging || _panning || velocity.sqrMagnitude > 1f || Mathf.Abs(y - _lastY) > 0.01f)
+        {
+            _lastY = y;
+            _idle = 0f;
+            return;
+        }
+        _idle += Time.unscaledDeltaTime;
+        if (_idle < 0.15f)
+            return;
+        float most = Mathf.Max(0f, content.rect.height * AppZoom.Scale(Level) - viewRect.rect.height);
+        float target = TreeZoom.SnapRow(y, _rows, AppZoom.Scale(Level), 0, most);
+        if (Mathf.Abs(target - y) < 0.5f)
+            return;
+        float next = Mathf.Abs(target - y) < 1f ? target : Mathf.Lerp(y, target, 1f - Mathf.Exp(-14f * Time.unscaledDeltaTime));
+        content.anchoredPosition = new Vector2(content.anchoredPosition.x, next);
+        _lastY = next;
+    }
+
+    /// <summary>The view's height in content units at 100 %.</summary>
+    public float ViewHeight => viewRect != null ? viewRect.rect.height : 0f;
 
     /// <summary>The zoom level shown (percent).</summary>
     public int Level { get; private set; } = AppZoom.Normal;
@@ -76,7 +108,11 @@ public sealed class TreeScrollRect : ScrollRect
         Rect view = viewRect.rect;
         Vector2 scroll = Scroll;
         scroll.x = TreeZoom.Reveal(scroll.x, min.x * scale, max.x * scale, view.width, margin);
-        scroll.y = TreeZoom.Reveal(scroll.y, -max.y * scale, -min.y * scale, view.height, margin);
+        float y = TreeZoom.Reveal(scroll.y, -max.y * scale, -min.y * scale, view.height, margin);
+        // A scroll up rests on the row at or above, a scroll down on the row at or below, so the node stays whole.
+        if (y != scroll.y)
+            y = TreeZoom.SnapRow(y, _rows, scale, y < scroll.y ? -1 : 1, Mathf.Max(0f, content.rect.height * scale - view.height));
+        scroll.y = y;
         SetScroll(scroll);
     }
 
@@ -109,6 +145,7 @@ public sealed class TreeScrollRect : ScrollRect
     {
         if (data.button != PointerEventData.InputButton.Middle)
         {
+            _dragging = true;
             base.OnBeginDrag(data);
             return;
         }
@@ -137,6 +174,7 @@ public sealed class TreeScrollRect : ScrollRect
     {
         if (data.button != PointerEventData.InputButton.Middle)
         {
+            _dragging = false;
             base.OnEndDrag(data);
             return;
         }

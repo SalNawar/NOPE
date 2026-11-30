@@ -95,4 +95,27 @@ public static class TreeZoom
             return end + margin - view;
         return scroll;
     }
+
+    /// <summary>
+    /// The row boundary <paramref name="scroll"/> rests on, so no card is cut at the view's top edge
+    /// (sweep 1129 fault 15). <paramref name="tops"/> are the rows' tops at 100 % in ascending order;
+    /// <paramref name="direction"/> -1 takes the boundary at or above, 1 the one at or below, 0 the nearest.
+    /// A boundary past <paramref name="most"/> (the last scroll) gives way to the last one inside it.
+    /// </summary>
+    public static float SnapRow(float scroll, IReadOnlyList<float> tops, float scale, int direction, float most)
+    {
+        float best = scroll, gap = float.MaxValue;
+        for (int i = 0; i < tops.Count; i++)
+        {
+            float t = tops[i] * scale;
+            if (t > most)
+                break;
+            float d = direction < 0 ? scroll - t : direction > 0 ? t - scroll : System.Math.Abs(t - scroll);
+            if (d < -0.01f || d >= gap)
+                continue;
+            gap = d;
+            best = t;
+        }
+        return best;
+    }
 }
