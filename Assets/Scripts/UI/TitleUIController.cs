@@ -182,11 +182,11 @@ public sealed class TitleUIController : MonoBehaviour
             return;
 
         words ??= new PetContent();
-        if (titlePanel != null) titlePanel.SetActive(false);
+        Fade(titlePanel, false);
         if (endingPanel != null) endingPanel.SetActive(false);
         if (worldPanel != null) worldPanel.SetActive(false);
         if (endingPicture != null) endingPicture.gameObject.SetActive(false);
-        adoptPanel.SetActive(true);
+        Fade(adoptPanel, true);
 
         if (adoptTitleText != null)
             adoptTitleText.text = UiText.Get("adopt.title");
@@ -237,7 +237,7 @@ public sealed class TitleUIController : MonoBehaviour
                 ShowNameRefused(true);
                 return;
             }
-            adoptPanel.SetActive(false);
+            Fade(adoptPanel, false);
             onAdopt?.Invoke(_adoptKind, PetNames.Clean(adoptNameInput.text), _adoptCoat);
         });
     }
@@ -342,10 +342,11 @@ public sealed class TitleUIController : MonoBehaviour
         if (titlePanel == null)
             return;
 
-        if (adoptPanel != null) adoptPanel.SetActive(false);
+        Fade(adoptPanel, false);
         if (endingPanel != null) endingPanel.SetActive(false);
         if (worldPanel != null) worldPanel.SetActive(false);
-        titlePanel.SetActive(true);
+        if (UiAppear.IsClosing(titlePanel)) Fade(titlePanel, true); // Back during the title's fade out: it comes back
+        else titlePanel.SetActive(true);
 
         if (continueButton != null)
         {
@@ -445,6 +446,20 @@ public sealed class TitleUIController : MonoBehaviour
     }
 
     /// <summary>Points a button at <paramref name="action"/> alone.</summary>
+    /// <summary>Switches <paramref name="panel"/> on with a fade in or off with a fade out (Fade style), so the title and the adoption panel never cut on one frame; nothing when it is already so.</summary>
+    private static void Fade(GameObject panel, bool on)
+    {
+        if (panel == null || (panel.activeSelf == on && !(on && UiAppear.IsClosing(panel))))
+            return;
+        if (on)
+        {
+            panel.SetActive(true);
+            UiAppear.Of(panel, AppearStyle.Fade).Open();
+        }
+        else
+            UiAppear.Of(panel, AppearStyle.Fade).Close();
+    }
+
     private static void Wire(Button button, Action action)
     {
         if (button == null)
