@@ -220,8 +220,11 @@ public sealed class TravellerWheel : MonoBehaviour, IPointerClickHandler
         if (_speech != null)
         {
             _speech.ShowsAtOnce = UiMotion.Amount.Reduced; // Reduced Motion: each line shows whole at once
-            _speech.Tick(Time.deltaTime);
-            ShowSpeech();
+            if (!DeskViewRules.SpeechWaits(DeskView.MoveSecondsLeft, _bubbleUp)) // V7: no new bubble while the camera moves
+            {
+                _speech.Tick(Time.deltaTime);
+                ShowSpeech();
+            }
         }
         if (traveller != null)
             traveller.SetPose(TravellerPose.ForBeat(_speech != null && _speech.Showing ? CurrentLine : null, IsOpen));
@@ -398,7 +401,7 @@ public sealed class TravellerWheel : MonoBehaviour, IPointerClickHandler
         Silence();
         _reacting = true;
         Speak(lines);
-        return _speech.SecondsUntilShown + linger;
+        return DeskView.MoveSecondsLeft + _speech.SecondsUntilShown + linger; // the line starts when the camera settles
     }
 
     /// <summary>The traveller has left (or the next is called): the reaction's bubble hides and its lines are dropped.</summary>
@@ -526,7 +529,8 @@ public sealed class TravellerWheel : MonoBehaviour, IPointerClickHandler
         if (translated)
             TongueTranslated?.Invoke(_translation.TongueId);
 
-        ShowSpeech();
+        if (!DeskViewRules.SpeechWaits(DeskView.MoveSecondsLeft, _bubbleUp))
+            ShowSpeech();
     }
 
     /// <summary>The kind's icon: the UI kit's pictogram tile (UiKitNames.WheelTile), else final art from Resources/WheelIcons by DialogChoiceKinds.IconName, else a generated placeholder (kept in memory, destroyed with the wheel); null when none exists.</summary>

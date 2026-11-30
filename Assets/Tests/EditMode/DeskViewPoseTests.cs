@@ -284,6 +284,18 @@ public class DeskViewPoseTests
     }
 
     [Test]
+    public void SpeechWaits_OnlyForANewBubbleWhileTheCameraMoves()
+    {
+        Assert.AreEqual(0.5f, DeskViewRules.MoveSecondsLeft(0f, 0.5f), 1e-6f, "V7: the hand-back frame, the whole blend is left");
+        Assert.AreEqual(0.2f, DeskViewRules.MoveSecondsLeft(0.3f, 0.5f), 1e-6f);
+        Assert.AreEqual(0f, DeskViewRules.MoveSecondsLeft(0.6f, 0.5f), "the blend is over");
+        Assert.AreEqual(0f, DeskViewRules.MoveSecondsLeft(0f, 0f), "a view that never moved");
+        Assert.IsTrue(DeskViewRules.SpeechWaits(0.5f, false), "V7: no new bubble while the camera moves");
+        Assert.IsFalse(DeskViewRules.SpeechWaits(0f, false), "the camera is still");
+        Assert.IsFalse(DeskViewRules.SpeechWaits(0.5f, true), "a bubble already up stays as it is");
+    }
+
+    [Test]
     public void DeadPressAsksRack_NeverFromADaterThatActs()
     {
         Assert.IsTrue(DeskViewRules.DeadPressAsksRack(true, false), "the office view: a press on a dater takes the rack framing");
