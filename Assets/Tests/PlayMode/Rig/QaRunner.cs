@@ -755,7 +755,7 @@ public sealed class QaRunner : MonoBehaviour
                 largest = Mathf.Max(largest, QaCameraMoves.To1080((a.picture - b.picture).magnitude, Screen.height));
         string measured = float.IsNaN(release)
             ? "no picture at the release"
-            : FormattableString.Invariant($"{release:0.00} px at the release (max 3, or the held step before it: {heldStep:0.00} px); press {press:0.00} px; the picture moved {whole:0.0} px in all, its largest step {largest:0.0} px");
+            : FormattableString.Invariant($"{release:0.00} px at the release (max 2, or the held step before it: {heldStep:0.00} px); press {press:0.00} px; the picture moved {whole:0.0} px in all, its largest step {largest:0.0} px");
         // The steps of the frames round the release (px at 1080p, picture against root), so a red names its frame (USE-PAPERS).
         var around = new List<string>();
         for (int f = releaseFrame - 2; f <= releaseFrame + 6; f++)
@@ -785,7 +785,7 @@ public sealed class QaRunner : MonoBehaviour
     /// <summary>
     /// The drop op's jump rule (pure, QaRigTests): the release frame's step
     /// (px at 1080p, against the root) is at most <see cref="FlutterStep"/>
-    /// (the landing flutter's first frame, measured 1.2 to 2.1 px: the paper's
+    /// (the landing flutter's first frame, measured 1.2 to 1.4 px: the paper's
     /// designed kick, DeskDocument.Feel, a tilt and not a place), or at most
     /// the held frame's step before it (<paramref name="heldStep"/>). No step
     /// measured at the release fails. A snap to another place is many px and
@@ -795,7 +795,7 @@ public sealed class QaRunner : MonoBehaviour
         !float.IsNaN(release) && (release <= FlutterStep || (!float.IsNaN(heldStep) && release <= heldStep));
 
     /// <summary>The most a paper's picture moves on the release frame from its landing flutter (px at 1080p, against its root).</summary>
-    private const float FlutterStep = 3f;
+    private const float FlutterStep = 2f;
 
     /// <summary>
     /// Asserts <paramref name="id"/>: at most <paramref name="most"/> (a share)
