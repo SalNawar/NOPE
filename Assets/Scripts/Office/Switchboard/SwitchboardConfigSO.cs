@@ -139,6 +139,17 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     /// <summary>The open gate's horizon (the hub fills with it as the route goes live).</summary>
     public Color horizonColour = new Color(0.62f, 0.86f, 1f, 1f);
 
+    /// <summary>The hidden routes (D54 c2): a nation and era no traveller calls. Dialed and pulled, one opens with the amber horizon and "+0 SENT", pays nothing, costs nothing, and the next morning's paper notes it.</summary>
+    public SecretRoute[] secretRoutes =
+    {
+        new SecretRoute { nation = "egypt", era = 4 },
+        new SecretRoute { nation = "japan", era = 0 },
+        new SecretRoute { nation = "iraq", era = 2 },
+    };
+
+    /// <summary>The horizon of a secret route.</summary>
+    public Color secretHorizonColour = new Color(0.95f, 0.72f, 0.42f, 1f);
+
     [Header("MASTER")]
     /// <summary>How far down MASTER must be let go for the pull to count (the portals spec: before 80 % it does nothing).</summary>
     [Range(0.5f, 1f)] public float masterCommitAt = 0.8f;

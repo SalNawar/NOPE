@@ -353,6 +353,8 @@ public sealed partial class SwitchboardView : MonoBehaviour
                 case SwitchEventKind.Opened:
                     Play(SwitchSound.Opened, 0.7f);
                     Flare(ModuleLampOf(e.Module).Centre, LampGreen, Dialer ? 4f : 2.6f);
+                    if (Dialer)
+                        NoteSecret(e);
                     break;
                 case SwitchEventKind.Departed:
                     Departed(e);
