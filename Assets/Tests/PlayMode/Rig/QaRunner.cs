@@ -326,7 +326,7 @@ public sealed class QaRunner : MonoBehaviour
                 break;
             case "startshift":
                 yield return Press(QaGame.ButtonAt("DayFlowUIController.startShiftButton"), s, note);
-                yield return QaGame.Until(() => !QaGame.BriefingShown(), 10f, "the briefing to close");
+                yield return QaGame.Until(() => !QaGame.BriefingShown(), Timeout(s, 10f), "the briefing to close");
                 break;
             case "sign":
             {
