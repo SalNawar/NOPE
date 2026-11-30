@@ -488,8 +488,9 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
     /// face (ShutDepth: out of sight and out of the raycast, so a click there
     /// meets the folder's own box and opens it), its own box covers the board's
     /// side alone (ShutBox: DOC-LOOK review, S3, the cut left board used to take
-    /// hovers, clicks and drags over the bare desk), and its cover's words and
-    /// the tabs over the left board hide; open, all of it shows again.
+    /// hovers, clicks and drags over the bare desk), and its cover's words
+    /// hide; open, they show again. The tabs stay as they are, by page availability alone
+    /// (documents-25: tabs that came and went with the board read as a glitch).
     /// </summary>
     private void ShowShut(bool shut)
     {
@@ -504,16 +505,6 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
                 word.gameObject.SetActive(false);
         if (!shut)
             ShowCover();
-        Transform face = folderFace != null ? folderFace.transform : null;
-        for (int i = 0; i < tabs.Length; i++)
-        {
-            if (tabs[i] == null || face == null || (i == SealsPageIndex && !_sealsIntroduced))
-                continue;
-            bool show = !shut || face.InverseTransformPoint(tabs[i].transform.position).x > folderCover.Spine;
-            tabs[i].gameObject.SetActive(show);
-            if (i < tabPlates.Length && tabPlates[i] != null)
-                tabPlates[i].gameObject.SetActive(show);
-        }
     }
 
     /// <summary>The folder's own box: as built while open; shut, cut at the spine to the side its board covers (the spine's and the face's right edge measured into the box's space through the face, so the cut follows the art whatever the box's frame).</summary>
