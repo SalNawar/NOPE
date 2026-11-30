@@ -123,7 +123,7 @@ public sealed class LensDock : MonoBehaviour
         TMP_Text nameText = button.transform.Find("Label").GetComponent<TMP_Text>();
         nameText.text = item.Label;
         if (button.TryGetComponent(out LayoutElement fit))
-            fit.minWidth = Mathf.Max(fit.minWidth, item.Label.Split(' ').Max(word => nameText.GetPreferredValues(word, 0f, 0f).x) + ItemPadding); // the name never shrinks: the item is at least as wide as its longest word
+            fit.minWidth = Mathf.Max(fit.minWidth, item.Label.Split(' ').Max(word => nameText.GetPreferredValues(word, float.PositiveInfinity, float.PositiveInfinity).x) + ItemPadding); // the name never shrinks: the item is at least as wide as its longest word
         Band(button.transform.Find("Icon"), item.Group);
         bool missing = item.Action == ShelfAction.FlagMissing;
         Transform frame = button.transform.Find("Missing");
