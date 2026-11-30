@@ -1,0 +1,230 @@
+{
+ "name": "use_dayflow_1280",
+ "owner": "DAYFLOW",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "use-dayflow (Saleh 2026-11-13: test and see what is broken): the day flow by frame sequences at 1280x1024: title to day 1, briefing, available, a traveller arrives, the camera views, a decision, the traveller leaves, closing time, report, Home, sleep, day 2. Read each sequence with seqtools flicker, flash, cuts, frozen."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "recStart",
+   "name": "title_to_d1"
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "d1_briefing"
+  },
+  {
+   "op": "probe",
+   "name": "briefing"
+  },
+  {
+   "op": "recStart",
+   "name": "avail"
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "d1_traveller_tutorial"
+  },
+  {
+   "op": "probe",
+   "name": "traveller"
+  },
+  {
+   "op": "counterDrag",
+   "name": "passport",
+   "text": "office"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "d1_passport_desk"
+  },
+  {
+   "op": "key",
+   "key": "Tab"
+  },
+  {
+   "op": "record",
+   "name": "to_reading",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "d1_reading"
+  },
+  {
+   "op": "key",
+   "key": "Tab"
+  },
+  {
+   "op": "record",
+   "name": "from_reading",
+   "f": 2.5
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "record",
+   "name": "pc_open",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "d1_pc"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "record",
+   "name": "pc_close",
+   "f": 3
+  },
+  {
+   "op": "recStart",
+   "name": "decide_leave"
+  },
+  {
+   "op": "cheat",
+   "name": "DecideCorrectly"
+  },
+  {
+   "op": "wait",
+   "f": 6
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "d1_after_leave"
+  },
+  {
+   "op": "cheat",
+   "name": "EndShift"
+  },
+  {
+   "op": "recStart",
+   "name": "dayend"
+  },
+  {
+   "op": "flowPayoff",
+   "f": 60
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "d1_report"
+  },
+  {
+   "op": "recStart",
+   "name": "gohome"
+  },
+  {
+   "op": "button",
+   "target": "DayFlowUIController.goHomeButton"
+  },
+  {
+   "op": "waitScene",
+   "name": "HomeScene",
+   "f": 120
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "d1_home"
+  },
+  {
+   "op": "recStart",
+   "name": "sleep"
+  },
+  {
+   "op": "call",
+   "target": "RunManager.Sleep"
+  },
+  {
+   "op": "waitOffice",
+   "n": 2,
+   "f": 240
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "d2_briefing"
+  }
+ ]
+}

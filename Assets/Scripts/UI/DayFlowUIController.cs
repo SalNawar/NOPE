@@ -511,6 +511,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         }
 
         resultsPanel.SetActive(true);
+        UiAppear.Of(resultsPanel, AppearStyle.Drop).Open(); // the evening paper drops in like the morning one (it came in on one frame)
     }
 
     /// <summary>Briefing start clicked: close and begin the shift.</summary>
@@ -589,7 +590,7 @@ public sealed class DayFlowUIController : MonoBehaviour
     private void HandleStartShiftClicked()
     {
         if (briefingPanel != null)
-            briefingPanel.SetActive(false);
+            UiAppear.Of(briefingPanel, AppearStyle.Drop).Close(); // the morning paper goes as it came (it left on one frame)
 
         Action cb = _onStartShift;
         _onStartShift = null;
@@ -600,7 +601,7 @@ public sealed class DayFlowUIController : MonoBehaviour
     private void HandleGoHomeClicked()
     {
         if (resultsPanel != null)
-            resultsPanel.SetActive(false);
+            UiAppear.Of(resultsPanel, AppearStyle.Drop).Close(); // the evening paper goes as it came (it left on one frame)
 
         Action cb = _onGoHome;
         _onGoHome = null;
