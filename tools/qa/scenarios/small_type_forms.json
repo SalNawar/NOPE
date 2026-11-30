@@ -133,6 +133,14 @@
       "name": "n1_reading"
     },
     {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "n": 10
+    },
+    {
       "op": "call",
       "target": "DeskView.Return"
     },
@@ -176,6 +184,14 @@
     {
       "op": "readLift",
       "name": "n4_reading"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "n": 10
     },
     {
       "op": "call",
