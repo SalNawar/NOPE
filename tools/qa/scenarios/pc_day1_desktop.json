@@ -1,0 +1,20 @@
+{
+ "name": "pc_day1_desktop",
+ "owner": "pc-desktop-day1",
+ "seed": 12345,
+ "steps": [
+  { "op": "note", "text": "pc-desktop-day1: the PC desktop on day 1 (no icons by design, apps from day 2) at 1920x1080 and 1280x1024. Check the wallpaper file with: python tools/qa/wallpaper_fringe_check.py Assets/Art/UI/PcCyber/wallpaper_skyline.png. Look at the stills: the skyline outline is smooth, no loose teal specks." },
+  { "op": "title" },
+  { "op": "res", "w": 1920, "h": 1080 },
+  { "op": "newRun", "text": "Biscuit" },
+  { "op": "waitOffice", "n": 1 },
+  { "op": "startShift" },
+  { "op": "key", "key": "Q" },
+  { "op": "wait", "f": 1.5 },
+  { "op": "still", "name": "pc_d1_1920x1080" },
+  { "op": "res", "w": 1280, "h": 1024 },
+  { "op": "wait", "f": 0.8 },
+  { "op": "still", "name": "pc_d1_1280x1024" },
+  { "op": "res", "w": 1920, "h": 1080 }
+ ]
+}
