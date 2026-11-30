@@ -590,10 +590,20 @@ class RainMotionTests(unittest.TestCase):
         self.assertGreater(seqlib.rain_motion(self.frames(0, 5), fps=30)['angle'], 20)
 
 
+class MeanAbsDiffTests(unittest.TestCase):
+    def test_equal_stills_give_zero_and_a_changed_one_gives_its_mean(self):
+        a = np.zeros((4, 4, 3), dtype=np.uint8)
+        b = a.copy()
+        b[:2] = 10
+        self.assertEqual(seqlib.mean_abs_diff(a, a), 0.0)
+        self.assertEqual(seqlib.mean_abs_diff(a, b), 5.0)
+
+
 class KnownFlickerTests(unittest.TestCase):
     def test_traveller_box_is_ignored_and_the_rest_is_not(self):
         mask = seqlib.known_flicker_mask('tv_leave_ok', (H, W))
         self.assertTrue(mask[H // 2, W // 2])  # the figure box
+        self.assertTrue(mask[224 * H // 1080, 480 * W // 1920])  # the ring box: the walk's end and the glitch-out (city-37)
         self.assertFalse(mask[2, 2])  # a corner of the hall stays judged
         self.assertIsNone(seqlib.known_flicker_mask('handover', (H, W)))
 

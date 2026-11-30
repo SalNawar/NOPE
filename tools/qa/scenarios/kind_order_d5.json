@@ -55,7 +55,8 @@
    "op": "personWatch"
   },
   {
-   "op": "personQueue"
+   "op": "personQueue",
+   "text": "has:Labourer;has:Displaced"
   },
   {
    "op": "res",

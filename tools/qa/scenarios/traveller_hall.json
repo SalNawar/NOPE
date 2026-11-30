@@ -120,5 +120,19 @@
     {
       "op": "recstop"
     }
+    ,
+    {"op": "note", "text": "a still 0.2 s into the arrival glitch (the pulse peaks at 0.25 s): the red and blue split and the slipped slices show"},
+    {"op": "camres", "w": 1920, "h": 1080},
+    {"op": "cheat", "name": "DecideCorrectly"},
+    {"op": "waitTraveller", "f": 90},
+    {"op": "wait", "f": 0.2},
+    {"op": "still", "name": "tv_glitch_1920x1080"}
+    ,
+    {"op": "note", "text": "a still 0.2 s into the arrival glitch (the pulse peaks at 0.25 s): the red and blue split and the slipped slices show"},
+    {"op": "camres", "w": 1280, "h": 1024},
+    {"op": "cheat", "name": "DecideCorrectly"},
+    {"op": "waitTraveller", "f": 90},
+    {"op": "wait", "f": 0.2},
+    {"op": "still", "name": "tv_glitch_1280x1024"}
   ]
 }

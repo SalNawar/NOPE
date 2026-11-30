@@ -131,6 +131,8 @@ public static class FlowOps
             QaRunner.RegisterOp("flowEarlyFinish", EarlyFinish);
         if (!QaRunner.IsKnownOp("flowTransit"))
             QaRunner.RegisterOp("flowTransit", SceneChange);
+        if (!QaRunner.IsKnownOp("flowVeil"))
+            QaRunner.RegisterOp("flowVeil", VeilBlack);
         if (!QaRunner.IsKnownOp("flowQueue"))
             QaRunner.RegisterOp("flowQueue", Queue);
         if (!QaRunner.IsKnownOp("flowRecLoad"))
@@ -561,6 +563,24 @@ public static class FlowOps
         runner.Assert($"transit.{step.name}", Owner, down && there && up && !SceneTransit.Loading,
             $"shutter seen down {down}, '{scene}' loaded {there}, shutter up and off {up}, still loading {SceneTransit.Loading}",
             "BUG-31a / J5: a scene change brings the booth's shutter down, loads behind it and lifts it once the scenes have settled");
+    }
+
+    /// <summary>
+    /// flowVeil (transitions-camera-12): waits for a scene change's fade to reach full
+    /// black and asserts that the veil is one plain black image, no shutter art. The
+    /// still that follows is taken while the scene loads behind the black.
+    /// </summary>
+    private static IEnumerator VeilBlack(QaRunner runner, QaStep step)
+    {
+        float end = Time.realtimeSinceStartup + (step.f > 0f ? step.f : 10f);
+        while (Time.realtimeSinceStartup < end && !(ShutterShown() && ShutterCover() >= 0.999f))
+            yield return null;
+        TransitFade veil = QaGame.Find<TransitFade>();
+        bool black = ShutterShown() && ShutterCover() >= 0.999f;
+        int graphics = veil != null ? veil.GetComponentsInChildren<UnityEngine.UI.Graphic>(true).Length : -1;
+        runner.Assert($"transit.veil.{step.name}", Owner, black && graphics == 1,
+            $"veil shown at full black {black}, graphics under the veil {graphics}",
+            "transitions-camera-12: a scene change is a plain black fade, with no shutter art");
     }
 
     /// <summary>True while the scene change's shutter (TransitFade) is shown.</summary>

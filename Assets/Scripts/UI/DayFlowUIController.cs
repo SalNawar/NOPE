@@ -134,11 +134,11 @@ public sealed class DayFlowUIController : MonoBehaviour
         // (the desk's own stories, days 7-15, Q9, among them); the clerk's bulletin goes on the memo.
         ContentLibrarySO library = RunManager.HasInstance ? RunManager.Instance.Library : null;
         string quiet = library != null ? DebtNews.Line(library.News.debt, world.runSeed, world.day) : null;
-        // The next lines of the debt pool after the quiet headline: the lower main column's two articles, the small story of a quiet day (ui-text-14), and the deck under a headline with none (documents-08; the pool holds twelve lines, so the quiet day's headline, two articles of two lines each, three small story lines and the two deck candidates use ten of them, and the grey side rules have real type to give way to).
-        string[] debt = new string[9];
+        // The next lines of the debt pool after the quiet headline: the lower main column's two articles, the small story of a quiet day (ui-text-14), and the deck under a headline with none (documents-08; the pool holds twelve lines, so the quiet day's headline, two articles of two lines each, five small story lines and the two deck candidates use eleven of them, so real type runs down to the memo's top and the grey side rules give way).
+        string[] debt = new string[11];
         for (int k = 0; k < debt.Length && library != null; k++)
             debt[k] = DebtNews.Line(library.News.debt, world.runSeed, world.day + 1 + k);
-        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet, new[] { debt[4], debt[5], debt[6] }, new[] { debt[7], debt[8] });
+        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet, new[] { debt[4], debt[5], debt[6], debt[9], debt[10] }, new[] { debt[7], debt[8] });
         if (briefingDateText != null)
         {
             string today = library != null ? AgencyCalendar.Today(library.Agency.firstDate, world.day) : null;
@@ -254,7 +254,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         // The side column's dummy type (the scene's "Side0_<line>" bars, 9 lines from 0.34 down to the foot) is spread from under the text to the foot, so no empty band lies between them (documents-08).
         float bottom = paper.InverseTransformPoint(rect.TransformPoint(briefingStoryText.textBounds.min)).y;
         float sideTop = lines.Count == 0 ? page.yMin + SideTop * page.height : bottom - StoryMemoGap;
-        float sideFoot = page.yMin + StoryFoot * page.height;
+        float sideFoot = floor; // the memo's top when it shows: the grey rules never peek out beside or behind it (documents-08)
         foreach (Transform bar in paper)
         {
             if (!bar.name.StartsWith("Side", StringComparison.Ordinal) || !int.TryParse(bar.name.Substring(bar.name.IndexOf('_') + 1), out int line))

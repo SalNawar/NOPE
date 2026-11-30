@@ -558,7 +558,8 @@
   },
   {
    "op": "click",
-   "target": "PaperTemplate(Clone)"
+   "target": "PaperTemplate(Clone)",
+   "direct": true
   },
   {
    "op": "wait",
