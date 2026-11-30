@@ -1643,7 +1643,7 @@ public sealed class DeskStampTray : MonoBehaviour
         foreach (Handle h in _handles)
             away |= h == _carried || h.Stroke != Stroke.None || h.Returning;
         bool open = _passport >= 0; // the cradles stand on the case's first frame (R6, BUG-73b), the drawer out or not
-        MoveDrawer(dt, open && (deskView == null || deskView.IsOn), away);
+        MoveDrawer(dt, open && _flow.NeedsStamp && (deskView == null || deskView.IsOn), away); // the drawer shuts once the passport has its stamp (Saleh: "hide it when not needed")
         if (drawer == null || (_drawer.Closed && !open))
             return;
         DrawerEvents events = _drawer.Step(dt, open, UiMotion.Knobs, UiMotion.Amount.Still, away);
