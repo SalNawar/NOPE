@@ -245,6 +245,31 @@
       "name": "hall_dry_night"
     },
     {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "weather",
+      "f": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "rain_cityview_night_1280"
+    },
+    {
       "op": "weather",
       "f": -1
     },
