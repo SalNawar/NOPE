@@ -65,20 +65,6 @@
       "f": 12
     },
     {
-      "op": "note",
-      "text": "use-board: the host Office/DeskHardware/UvTorch never leaves the cradle; the body that lifts and the pool of light are its children, so the motion mask tracks those two (the first run tracked the host: its rect stood still for 249 frames and the torch's own motion counted as flicker)"
-    },
-    {
-      "op": "track",
-      "name": "torch",
-      "target": "Office/DeskHardware/UvTorch/UvTorch"
-    },
-    {
-      "op": "track",
-      "name": "torch_pool",
-      "target": "Office/DeskHardware/UvTorch/UvPool"
-    },
-    {
       "op": "toolsTorch",
       "name": "office_fast",
       "path": "P-FAST",
