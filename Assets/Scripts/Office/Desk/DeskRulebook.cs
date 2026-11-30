@@ -765,8 +765,12 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             // the same size and ink as the RULES rows (it auto-sized small and printed light: gp-waiver-line)
             if (rows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text ruleText)
             {
-                text.enableAutoSizing = false;
-                text.fontSize = ruleText.fontSizeMax;
+                float size = ruleText.enableAutoSizing ? ruleText.fontSizeMax : ruleText.fontSize; // what the RULES rows print at now
+                text.textWrappingMode = TextWrappingModes.NoWrap; // one line on its ruled line; a long label shrinks to fit the width
+                text.enableAutoSizing = true;
+                text.fontSizeMax = size;
+                text.fontSizeMin = size * 0.6f;
+                text.fontSize = size;
             }
             text.color = _inspecting ? inspectInk : rowInk;
         }
