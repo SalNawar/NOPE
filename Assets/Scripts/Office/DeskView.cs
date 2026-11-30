@@ -360,15 +360,16 @@ public sealed class DeskView : MonoBehaviour
     /// <summary>The desk's front edge (the side by the chair) in the desk's frame.</summary>
     private static float FrontEdge(DeskRect deskTop) => deskTop.CentreY - deskTop.Height / 2f;
 
-    /// <summary>Where the reading view's ray through <paramref name="viewport"/> (0..1 each, from the bottom left) meets the level plane at <paramref name="height"/>: what of the desk the view shows there at rest (false while unbound, or for a ray that never comes down to it).</summary>
-    public bool TryViewPoint(Vector2 viewport, float height, out Vector3 point)
+    /// <summary>Where the reading view's ray through <paramref name="viewport"/> (0..1 each, from the bottom left) meets the level plane at <paramref name="height"/>: what of the desk the view shows there at rest (false while unbound, or for a ray that never comes down to it); <paramref name="matFraming"/>: in the mat framing, which crops the mat on a wide screen (the paper's rest area, D81), else in the rack framing (the widest).</summary>
+    public bool TryViewPoint(Vector2 viewport, float height, out Vector3 point, bool matFraming = false)
     {
         point = default;
         if (_office == null || deskCamera == null)
             return false;
         // What the view shows at rest is the rack framing (the widest: the old reading view): the counter strip and the desk's rest area follow it (DeskCounter.Edges, DeskController.InViewFrame), whatever framing the camera holds now (D81: the mat framing crops the mat).
-        Vector3 position = _rackPose != null ? _rackPose.Position : deskCamera.transform.position;
-        Quaternion turn = _rackPose != null ? _rackPose.Rotation : deskCamera.transform.rotation;
+        CameraPose pose = matFraming && _matPose != null ? _matPose : _rackPose;
+        Vector3 position = pose != null ? pose.Position : deskCamera.transform.position;
+        Quaternion turn = pose != null ? pose.Rotation : deskCamera.transform.rotation;
         float tan = Mathf.Tan(_readingFov * 0.5f * Mathf.Deg2Rad);
         float aspect = Screen.height > 0 ? (float)Screen.width / Screen.height : 16f / 9f;
         Vector3 ray = turn * Vector3.forward + turn * Vector3.up * ((viewport.y * 2f - 1f) * tan) + turn * Vector3.right * ((viewport.x * 2f - 1f) * tan * aspect);
