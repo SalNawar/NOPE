@@ -102,6 +102,9 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <inheritdoc cref="handOverSeconds"/>
     [Min(0f)] public float handOverStagger = 0.08f;
 
+    /// <summary>The turn in degrees a handed-over paper starts with: it twists back to lie square as it slides in (documents-12, Saleh 2026-10-07: "slided and twist then become a document on the desk"); the sign alternates paper by paper.</summary>
+    [Range(0f, 45f)] public float handOverTwist = 14f;
+
     /// <inheritdoc cref="handOverSeconds"/>
     [Min(0)] public int paperPool = 6;
 
