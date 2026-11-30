@@ -225,6 +225,10 @@ public static class PersonPlayOps
 
     private static IEnumerator Still(QaRunner r, string name)
     {
+        // a line types out at 40 characters a second (D26): a still taken mid-reveal shows a cut line ("Same time tomo", sweep 1129 fault 9)
+        TravellerWheel wheel = Object.FindFirstObjectByType<TravellerWheel>();
+        if (wheel != null)
+            yield return QaGame.Until(() => wheel.LineShown, 5f, "the bubble's line typed out");
         r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"{QaRunner.Safe(name)}_{Screen.width}x{Screen.height}.png"));
         yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
     }
