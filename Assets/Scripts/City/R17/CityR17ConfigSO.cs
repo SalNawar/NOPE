@@ -51,6 +51,10 @@ public sealed class CityR17ConfigSO : ScriptableObject
     public float cultureMinW = 42f;
     public float cultureMinH = 18f;
 
+    [Range(0f, 1f)]
+    [Tooltip("How far the city's lamps blend from their own colour toward the leading culture's ground colour (0 keeps them; none before a leader).")]
+    public float lampCultureTint = 0.35f;
+
     [Header("Traffic")]
     [Tooltip("How far (m) the ink hull sits behind its body in depth, so it only shows round the silhouette (the look-dev culls front faces; the port draws both and pushes the ink back).")]
     public float hullPush = 0.8f;

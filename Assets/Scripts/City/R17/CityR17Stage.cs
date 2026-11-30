@@ -547,8 +547,12 @@ public sealed class CityR17Stage : IDisposable
         {
             byte a = (byte)Math.Round(Math.Max(0, Math.Min(1, CityR17Loops.LampAlpha(lamps[i], t))) * 255);
             int v = i * 8;   // each lamp: its cel lamp quad (4) then its base disc quad (4)
+            CityR17Loops.LampLook(lamps[i].Kind, out _, out double r, out double g, out double b);
+            float tint = _f.Emblem != null ? _config.lampCultureTint : 0f;   // the leader's ground colour tints the lamps (city-39)
+            var c = new Color32((byte)Math.Round(Mathf.Lerp((float)r, _f.Ground.r, tint) * 255), (byte)Math.Round(Mathf.Lerp((float)g, _f.Ground.g, tint) * 255),
+                (byte)Math.Round(Mathf.Lerp((float)b, _f.Ground.b, tint) * 255), a);
             for (int k = 0; k < 4; k++)
-                cols[v + k].a = a;
+                cols[v + k] = c;
         }
         mesh.colors32 = cols;
         cmd.DrawMesh(mesh, Glue(_scene.ParallaxOf(p)), _lamp, 0, 0);
