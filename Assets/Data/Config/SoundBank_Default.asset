@@ -52,9 +52,10 @@ MonoBehaviour:
     bus: 1
     loop: 0
     priority: 1
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 66360500dbf44a8393aafca8a897b33d, type: 3}
     placeholder: 0
-    volume: 1
+    volume: 0.8
   - id: stamp_thunk
     bus: 1
     loop: 0
