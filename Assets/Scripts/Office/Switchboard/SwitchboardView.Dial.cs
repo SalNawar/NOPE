@@ -383,6 +383,11 @@ public sealed partial class SwitchboardView
         Debug.Log($"[Switchboard] Dial {_layout.Modules[e.Module].Id}: an unregistered route ({RouteName(e.Route)}) opened.");
     }
 
+    /// <summary>True when dial <paramref name="module"/> (0 for 01) holds an opened secret route and its memo flag is set (the QA rig's "secret:N").</summary>
+    internal bool SecretNoted(int module) =>
+        _dials != null && module >= 0 && module < _dials.Length && _dials[module].Secret
+        && _game != null && _game.World != null && _game.World.HasFlag(SecretRoutes.Flag(module + 1));
+
     /// <summary>A route as the log names it ("EGYPT, ANCIENT").</summary>
     private string RouteName(SwitchRoute r) =>
         (r.Destination >= 0 && r.Destination < _nationNames.Length ? _nationNames[r.Destination] : "nation " + r.Destination) + ", "
