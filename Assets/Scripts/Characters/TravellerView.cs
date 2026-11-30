@@ -95,6 +95,9 @@ public sealed class TravellerView : MonoBehaviour
     private Vector3? _ring;
     private System.Action _departing;
 
+    /// <summary>How far the shadow's centre stands above the sill, as a share of its height: high enough that the dark band shows above the desk beside the legs.</summary>
+    private const float ShadowLift = 0.3f;
+
     private static SpriteRenderer MakeShadow(Transform parent)
     {
         if (_ellipse == null)
@@ -131,7 +134,7 @@ public sealed class TravellerView : MonoBehaviour
     private void PlaceShadow(SpriteRenderer shadow, Vector3 feet, Quaternion turn, float scale, int below = 1)
     {
         MotionKnobs k = UiMotion.Knobs;
-        shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + k.travellerShadowHeight * scale * 0.12f, feet.z), turn);
+        shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + k.travellerShadowHeight * scale * ShadowLift, feet.z), turn);
         shadow.transform.localScale = new Vector3(k.travellerShadowWidth * scale, k.travellerShadowHeight * scale, 1f);
         SpriteRenderer layer = figure != null ? figure.GetComponentInChildren<SpriteRenderer>(true) : null;
         if (layer == null)
