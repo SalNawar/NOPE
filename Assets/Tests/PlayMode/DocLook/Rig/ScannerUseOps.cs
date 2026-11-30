@@ -43,7 +43,7 @@ public static class ScannerUseOps
         while (Time.unscaledTime < end)
         {
             DeskDocument paper = OnBed(scanner);
-            if (lid != null && Top(lid, true) > float.MinValue) // an inactive lid has no renderers here
+            if (lid != null && Top(lid, true) > float.MinValue)
                 lidDrawn++;
             if (paper != null && !paper.IsSliding)
             {
@@ -78,7 +78,7 @@ public static class ScannerUseOps
     {
         float y = float.MinValue;
         foreach (Renderer r in t.GetComponentsInChildren<Renderer>(false))
-            if (r.enabled && !(r is ParticleSystemRenderer))
+            if (r.enabled && r.gameObject.activeInHierarchy && !(r is ParticleSystemRenderer)) // an inactive root still lists its own renderers
                 y = Mathf.Max(y, max ? r.bounds.max.y : r.bounds.center.y);
         return y;
     }

@@ -618,7 +618,7 @@ public static partial class DocLookOps
         float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
         foreach (MeshFilter mf in lid.GetComponentsInChildren<MeshFilter>(false))
         {
-            if (mf.sharedMesh == null || !(mf.GetComponent<Renderer>() is Renderer r) || !r.enabled)
+            if (mf.sharedMesh == null || !(mf.GetComponent<Renderer>() is Renderer r) || !r.enabled || !r.gameObject.activeInHierarchy) // an inactive root still lists its own renderers
                 continue;
             Bounds b = mf.sharedMesh.bounds;
             for (int i = 0; i < 8; i++)
