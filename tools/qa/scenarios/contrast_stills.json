@@ -43,6 +43,11 @@
    "name": "desk_sign"
   },
   {
+   "op": "qaSignInk",
+   "name": "desk_sign",
+   "f": 4.5
+  },
+  {
    "op": "res",
    "w": 1280,
    "h": 1024
@@ -54,6 +59,11 @@
   {
    "op": "still",
    "name": "desk_sign_1280"
+  },
+  {
+   "op": "qaSignInk",
+   "name": "desk_sign_1280",
+   "f": 4.5
   },
   {
    "op": "cheat",
