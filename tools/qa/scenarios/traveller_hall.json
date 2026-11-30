@@ -63,6 +63,11 @@
       "name": "tv_counter_1920x1080"
     },
     {
+      "op": "tvshadow",
+      "name": "1920x1080",
+      "n": 0
+    },
+    {
       "op": "camres",
       "w": 1280,
       "h": 1024
@@ -74,6 +79,11 @@
     {
       "op": "still",
       "name": "tv_counter_1280x1024"
+    },
+    {
+      "op": "tvshadow",
+      "name": "1280x1024",
+      "n": 1
     },
     {
       "op": "camres",
