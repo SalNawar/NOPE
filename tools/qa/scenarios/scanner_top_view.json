@@ -1,0 +1,125 @@
+{
+ "name": "scanner_top_view",
+ "owner": "SCANNER-TOP-VIEW",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "scanner-top-view (Saleh 2026-11-30: the big scanner has visual bugs in the top view of the desk). Day 12 with every item. Lists the renderers over the scanner, stills of the painted lid at 0, 30, 60 and 90 degrees, frames of the lid opening, the paper on the glass and the scan."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "track",
+   "name": "passport",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "track",
+   "name": "scanner",
+   "target": "Scanner"
+  },
+  {
+   "op": "drag",
+   "name": "counter_to_desk",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "target2": "Scanner"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "machinePress",
+   "text": "scanner",
+   "n": 0,
+   "name": "rack"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "scannerTopLook",
+   "name": "idle"
+  },
+  {
+   "op": "recstart",
+   "name": "scan",
+   "w": 1920
+  },
+  {
+   "op": "drag",
+   "name": "to_scanner",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "target2": "Scanner"
+  },
+  {
+   "op": "scannerLidFrame",
+   "name": "scan",
+   "f": 5.0
+  },
+  {
+   "op": "recstop"
+  },
+  {
+   "op": "still",
+   "name": "after_scan"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  }
+ ]
+}
