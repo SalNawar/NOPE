@@ -114,6 +114,8 @@ public static class FlowQaOps
             QaRunner.RegisterOp("qaHome", Home);
         if (!QaRunner.IsKnownOp("qaWallet"))
             QaRunner.RegisterOp("qaWallet", Wallet);
+        if (!QaRunner.IsKnownOp("qaSignInk"))
+            QaRunner.RegisterOp("qaSignInk", SignInk);
     }
 
     // -----------------------------------------------------------------
@@ -343,6 +345,18 @@ public static class FlowQaOps
         public string Words;
         public float Cap;
         public readonly List<string> Flags = new List<string>();
+    }
+
+    /// <summary>qaSignInk (name, f): asserts <c>signink.&lt;name&gt;</c>, the AVAILABLE caption's drawn ink against the pale sign plate (184, 198, 127) is at least f:1 (WCAG ratio).</summary>
+    private static IEnumerator SignInk(QaRunner runner, QaStep step)
+    {
+        yield return QaGame.Frames(3);
+        AvailableSignLink link = Object.FindFirstObjectByType<AvailableSignLink>();
+        TMP_Text caption = link != null ? QaGame.Field(link, "_caption") as TMP_Text : null;
+        Color c = caption != null ? caption.color : Color.white;
+        double ratio = Contrast.Ratio(new Rgba(c.r, c.g, c.b), new Rgba(184f / 255f, 198f / 255f, 127f / 255f));
+        runner.Assert($"signink.{step.name}", Owner, caption != null && ratio >= step.f, $"{ratio:0.00}:1",
+            $"the AVAILABLE caption reads at {step.f:0.0}:1 or more on the sign plate");
     }
 
     /// <summary>qaHas (name, text): asserts that a visible text on screen contains <c>text</c> (case blind).</summary>
