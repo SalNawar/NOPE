@@ -99,6 +99,9 @@ public sealed class DayOrchestrator : MonoBehaviour
         _dayLoopRoutine = StartCoroutine(DayLoop());
     }
 
+    /// <summary>Travellers still queued behind the one being run (0 before the day starts).</summary>
+    public int Waiting => _slots?.Waiting ?? 0;
+
     /// <summary>
     /// Called by your GameManager to resume the day flow after the current case is finished.
     /// </summary>

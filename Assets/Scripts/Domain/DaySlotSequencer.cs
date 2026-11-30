@@ -24,6 +24,12 @@ public sealed class DaySlotSequencer
     /// <summary>True when the current slot was abandoned before its traveller was called in.</summary>
     public bool SlotAbandoned { get; private set; }
 
+    /// <summary>Travellers still queued behind the slot being run.</summary>
+    public int Waiting => Math.Max(0, TotalSlots - CurrentSlot);
+
+    /// <summary>The queue figures the hall draws for <paramref name="waiting"/> travellers: one each, never above <paramref name="limit"/>.</summary>
+    public static int QueueFigures(int waiting, int limit) => Math.Clamp(waiting, 0, Math.Max(0, limit));
+
     /// <summary>True when the next slot may start (booth open, queue not empty).</summary>
     public bool CanStartSlot => !CloseRequested && CurrentSlot <= TotalSlots;
 

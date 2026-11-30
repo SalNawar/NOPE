@@ -231,6 +231,22 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>Tint on the traveller's layers and photo (the art is unlit; this sits it into the room's light).</summary>
     public Color travellerTint = new Color(0.9f, 0.88f, 0.84f, 1f);
 
+    [Header("Hall queue (the travellers waiting behind the one at the desk)")]
+    /// <summary>The most queue figures the hall draws (one per waiting traveller).</summary>
+    [Min(0)] public int hallQueueLimit = 6;
+
+    /// <summary>Where the first figure stands from the traveller's feet: metres to the right, metres back.</summary>
+    public Vector2 hallQueueFirst = new Vector2(1.1f, 1.2f);
+
+    /// <summary>The step from one figure to the next in line: metres to the right, metres back.</summary>
+    public Vector2 hallQueueStep = new Vector2(0.45f, 1f);
+
+    /// <summary>Tint on the queue figures: dim, so they read as the hall's background.</summary>
+    public Color hallQueueTint = new Color(0.3f, 0.32f, 0.38f, 1f);
+
+    /// <summary>How fast a figure steps forward, metres per second.</summary>
+    [Min(0.1f)] public float hallQueueSpeed = 1.2f;
+
     [Header("Traveller wheel (overlay reference px; Build Office UI checks the fit)")]
     /// <summary>The ring's horizontal and vertical radii (read at runtime; Build Office UI checks that the content's menu fits): 365 x 225 fits nine choices, the hub's worst case with the differences entry (wave 5, lesson 3).</summary>
     public Vector2 wheelRadii = new Vector2(365f, 225f);
