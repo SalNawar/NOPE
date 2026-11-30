@@ -676,11 +676,11 @@ public sealed partial class SwitchboardView
             SwitchModule module = _board != null ? _board.Modules[m] : null;
             SwitchModuleState state = module != null ? module.State : SwitchModuleState.Closed;
             if (state == SwitchModuleState.Committed)
-                _moduleLamps[m].Phase += dt * (module.Powered ? 1.4f : 0.8f);
+                _moduleLamps[m].Phase += dt * (module.Powered ? 1f : 0.8f);
             else if (state == SwitchModuleState.Blown)
-                _moduleLamps[m].Phase += dt * 5f;
+                _moduleLamps[m].Phase += dt * 1f;
         }
-        _masterLamp.Phase += dt * 2f;
+        _masterLamp.Phase += dt * 1f;
     }
 
     /// <summary>A call lamp: blinking amber faster the longer a call waits, steady amber connected, green DONE.</summary>

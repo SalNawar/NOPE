@@ -46,10 +46,10 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     public int powerCords = 2;
 
     /// <summary>A fresh call's blink rate (blinks a second).</summary>
-    public float blinkHz = 1.2f;
+    public float blinkHz = 0.5f;
 
     /// <summary>The fastest blink, after blinkRampSeconds of waiting.</summary>
-    public float blinkHzMax = 4f;
+    public float blinkHzMax = 1f;
 
     /// <summary>Seconds from the fresh blink to the fastest.</summary>
     public float blinkRampSeconds = 90f;
@@ -128,7 +128,7 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     public float chevronFlashSeconds = 0.45f;
 
     /// <summary>The red flicker of a failed lock (a wrong era) while the fuse is out (blinks a second; under 2, the flicker rule).</summary>
-    public float fuseFlickerHz = 1.5f;
+    public float fuseFlickerHz = 1f;
 
     /// <summary>The open gate's horizon (the hub fills with it as the route goes live).</summary>
     public Color horizonColour = new Color(0.62f, 0.86f, 1f, 1f);
