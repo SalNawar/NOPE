@@ -228,9 +228,10 @@ def window_toggles(lumas, lit=80.0, th=40.0, back=8.0, within=3, size=7):
 # toggles pixels by design (TravellerGlitch.shader). A toggle outside the boxes stays red.
 # ring_*: dial 01's ring box in the switchboard_dial board view (1920x1080), where the ring turns on purpose and its small glyphs
 # pass each pixel more than twice (a turning dial is not a flicker; a toggle outside the box stays red).
+# dml_move_office: the hall window of the office view (documents-22): the city's traffic behind the glass toggles 1 to 4 px there (D64, BUG-13 class); the paper on the counter is judged outside the box.
 # master, fuse: the MASTER lever's travel (the pull slides it on purpose) and, for the fuse, the sparks over dial 01's ring.
 KNOWN_FLICKER_BOXES = {'tv_': [(780, 240, 1140, 780), (400, 150, 580, 300)], 'ring_': [(330, 280, 690, 660)],
-                       'master': [(1450, 280, 1650, 860)], 'fuse': [(330, 220, 690, 660), (1450, 280, 1650, 860)]}
+                       'dml_move_office': [(200, 60, 800, 340)], 'master': [(1450, 280, 1650, 860)], 'fuse': [(330, 220, 690, 660), (1450, 280, 1650, 860)]}
 
 
 def known_flicker_mask(seq_name, shape):
