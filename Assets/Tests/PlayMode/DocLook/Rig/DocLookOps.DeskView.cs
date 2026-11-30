@@ -33,6 +33,7 @@ public static partial class DocLookOps
         QaRunner.RegisterOp("deskViewRack", DeskViewRackOp);
         QaRunner.RegisterOp("deskViewObjects", DeskViewObjectsOp);
         QaRunner.RegisterOp("scannerLidFrame", ScannerLidFrameOp);
+        QaRunner.RegisterOp("scannerTopLook", ScannerTopLookOp);
     }
 
     /// <summary>
