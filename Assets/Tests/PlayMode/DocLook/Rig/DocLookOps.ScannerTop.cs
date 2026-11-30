@@ -41,6 +41,10 @@ public static partial class DocLookOps
         if (lid != null && openField != null && openField.GetValue(scanner) is Quaternion open)
         {
             Quaternion was = lid.localRotation;
+            Renderer[] look = lid.GetComponentsInChildren<Renderer>(true);
+            bool[] shown = System.Array.ConvertAll(look, r => r.enabled);
+            foreach (Renderer r in look)
+                r.enabled = true; // the shut lid is not drawn (DeskScanner): shown here to still it at each opening
             float openDeg = Mathf.Max(1f, Quaternion.Angle(Quaternion.identity, open));
             rows.Add(string.Format(CultureInfo.InvariantCulture, "lid open {0:0.0} deg, now {1:0.0} deg, axis {2}", openDeg, Quaternion.Angle(Quaternion.identity, was), lid.parent != null ? lid.parent.name : "-"));
             foreach (float a in new[] { 0f, 30f, 60f, 90f })
@@ -51,6 +55,8 @@ public static partial class DocLookOps
                 yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
             }
             lid.localRotation = was;
+            for (int i = 0; i < look.Length; i++)
+                look[i].enabled = shown[i];
             yield return null;
         }
         runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
