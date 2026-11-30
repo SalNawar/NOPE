@@ -14,7 +14,11 @@ using UnityEngine;
 /// </summary>
 public static partial class DocLookOps
 {
-    private static void RegisterMachines() => QaRunner.RegisterOp("machinePress", MachinePressOp);
+    private static void RegisterMachines()
+    {
+        QaRunner.RegisterOp("machinePress", MachinePressOp);
+        QaRunner.RegisterOp("babelTune", BabelTuneOp);
+    }
 
     private static GameObject MachineObject(string machine)
     {
@@ -131,6 +135,68 @@ public static partial class DocLookOps
         }
         yield return Pause(0.5f);
         runner.Assert(id, "MACHINES-DESK-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+
+    /// <summary>
+    /// <c>babelTune</c> (desk-interaction-63; the desk view, a traveller at the desk). Presses each tuner lever of the BABEL rack with real
+    /// pointer input: the lever must be on screen with its click box on top, and a press must flip its bit (<c>babelTune.&lt;name&gt;.lever</c>).
+    /// Then it sets the combination of the first seated bay with the levers: the bay locks; one more flip gives static (<c>babelTune.&lt;name&gt;.lock</c>).
+    /// A still shows the locked rack.
+    /// </summary>
+    private static IEnumerator BabelTuneOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        BabelRack rack = QaGame.Find<BabelRack>();
+        var levers = rack != null ? QaGame.Field(rack, "levers") as Transform[] : null;
+        var owned = rack != null ? QaGame.Field(rack, "_owned") as bool[] : null;
+        string id = $"babelTune.{step.name}";
+        if (levers == null || owned == null || levers.Length != BabelTuner.Switches)
+        {
+            runner.Assert(id + ".lever", "BABEL-TUNER", false, "no rack or levers", $"rack {rack != null}, levers {levers?.Length}");
+            yield break;
+        }
+        yield return QaGame.UntilCameraStill(10f);
+        var wrong = new List<string>();
+        var detail = new List<string>();
+        for (int i = 0; i < levers.Length; i++)
+        {
+            Vector2? p = QaGame.ScreenPoint(levers[i].gameObject);
+            bool onScreen = p != null && p.Value.x > 0f && p.Value.y > 0f && p.Value.x < Screen.width && p.Value.y < Screen.height;
+            GameObject hit = onScreen ? QaGame.TopAt(p.Value) : null;
+            detail.Add($"lever {i} at {(p != null ? $"({p.Value.x:0},{p.Value.y:0})" : "none")} hit {(hit != null ? QaGame.Where(hit) : "nothing")}");
+            if (!onScreen || hit == null || !hit.name.StartsWith("LeverClick_"))
+            {
+                wrong.Add($"lever {i} is not pressable on screen");
+                continue;
+            }
+            int before = rack.Bits;
+            yield return runner.Input.MoveTo(p.Value, 3);
+            yield return runner.Input.Play(QaPaths.Click(p.Value));
+            yield return Pause(0.3f);
+            if ((rack.Bits ^ before) != 1 << i)
+                wrong.Add($"lever {i}: bits {before} to {rack.Bits}");
+        }
+        runner.Assert(id + ".lever", "BABEL-TUNER", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+        wrong.Clear();
+        int bay = System.Array.IndexOf(owned, true);
+        if (bay < 0)
+        {
+            runner.Assert(id + ".lock", "BABEL-TUNER", false, "no seated cartridge", "owned bays none");
+            yield break;
+        }
+        int goal = rack.Combination(bay);
+        for (int i = 0; i < levers.Length; i++)
+            if ((rack.Bits >> i & 1) != (goal >> i & 1))
+                rack.Flip(i); // the presses above proved the click path; this sets the rest
+        yield return Pause(1.0f);
+        if (rack.Locked != bay)
+            wrong.Add($"bay {bay} with combination {goal} is not locked (bits {rack.Bits}, locked {rack.Locked})");
+        runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_locked_{Screen.width}x{Screen.height}.png"));
+        yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+        rack.Flip(0);
+        if (rack.Locked >= 0)
+            wrong.Add($"one more flip still locks bay {rack.Locked}");
+        runner.Assert(id + ".lock", "BABEL-TUNER", wrong.Count == 0, $"bay {bay}, combination {goal}, {wrong.Count} wrong", wrong.Count > 0 ? string.Join("; ", wrong) : "locked, then static");
     }
 }
 #endif
