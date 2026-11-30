@@ -372,8 +372,8 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <inheritdoc cref="uvNoteAt"/>
     [Min(0f)] public float uvNoteLift = 0.145f;
 
-    /// <summary>Where the chip reader's first-day note floats, as <see cref="uvNoteAt"/>: on the desk's near edge right of the UV note, clear of the reader's READY readout (it lay across it and ran off the screen when it floated over the reader, audit ui-text-03).</summary>
-    public Vector2 chipNoteAt = new Vector2(0.42f, -0.72f);
+    /// <summary>Where the chip reader's first-day note floats, as <see cref="uvNoteAt"/>: just below the mat right of the UV note, clear of the reader's READY readout (it lay across it and ran off the screen when it floated over the reader, audit ui-text-03).</summary>
+    public Vector2 chipNoteAt = new Vector2(0.42f, -0.60f);
 
     /// <inheritdoc cref="uvNoteLift"/>
     [Min(0f)] public float chipNoteLift = 0.145f;
