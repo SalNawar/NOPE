@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 
 /// <summary>
-/// The city's dressing traffic (city-22, city-38): a few extra cars on two near lanes, outside the r17 sim and its
+/// The city's dressing traffic (city-22, city-38): a few extra cars and trucks on two near lanes, outside the r17 sim and its
 /// golden record. Each car crosses the whole plate at a fixed depth on a fixed plate row (the lanes run east on the
 /// upper row and west, faster, on the lower), so its length on the plate is the same everywhere and it never pops (it wraps
 /// off the plate). Type and livery come from a seeded stream of its own. The cars are <see cref="CityR17Traffic.Vehicle"/>s
@@ -12,14 +12,16 @@ public sealed class CityR17Dressing
 {
     // shortcut: the two rows sit inside the hall's left window slot (plate x 1743 to 1800, y 172 to 277); move them if that slot moves.
     private static readonly double[] RowsY = { 190, 270 };
-    private static readonly string[] Fleet = { "taxi", "compact", "coupe" };
+    private static readonly string[] Fleet = { "taxi", "compact", "coupe", "van", "panel", "hauler", "flatbed", "tanker" };
     private const int Liveries = 10;
+    private const double RefLen = 4.5;   // m: a car of this length sets the plate speed of every dressing vehicle, so a deep truck keeps the window slot full
 
     private readonly CityR17Traffic _sim;
     private readonly CityR17TrafficData _d;
     private readonly double _speed, _pad, _span;
     private readonly double[] _x0;
     private readonly double[] _z;
+    private readonly double _zRef;
 
     /// <summary>The dressing cars, in a fixed order.</summary>
     public readonly List<CityR17Traffic.Vehicle> Vehicles = new List<CityR17Traffic.Vehicle>();
@@ -34,6 +36,7 @@ public sealed class CityR17Dressing
         _speed = speed;
         _pad = lenPx * 1.5 + 40;
         _span = plateW + 2 * _pad;
+        _zRef = RefLen * data.CamF / lenPx;
         var rnd = new CityR17Rng(data.Seed ^ 0xD2E55u);
         _x0 = new double[Math.Max(0, count)];
         _z = new double[_x0.Length];
@@ -56,7 +59,7 @@ public sealed class CityR17Dressing
             CityR17Traffic.Vehicle q = Vehicles[i];
             int lane = i % 2, dir = lane == 0 ? 1 : -1;
             double z = _z[i];
-            double xp = (_x0[i] + dir * _speed * (1 + 0.5 * lane) * f / z * simT) % _span;
+            double xp = (_x0[i] + dir * _speed * (1 + 0.5 * lane) * f / _zRef * simT) % _span;
             if (xp < 0)
                 xp += _span;
             xp -= _pad;
