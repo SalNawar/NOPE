@@ -62,11 +62,30 @@ public sealed class BoothUnderlay : MonoBehaviour
 
     private const string PaintedShader = "NOPE/Desk Painted";
 
+    /// <summary>The booth's bars as laid (null before Install or without them): a lifted paper must lie nearer the eye than their nearest point, or the bars draw over it (BarsDepth).</summary>
+    private static Renderer _bars;
+
+    /// <summary>The distance along <paramref name="eye"/>'s axis of the bars' nearest point (their bounds' corners: never farther than the mesh); false without the bars.</summary>
+    public static bool BarsDepth(Camera eye, out float depth)
+    {
+        depth = float.MaxValue;
+        if (_bars == null || eye == null)
+            return false;
+        Bounds b = _bars.bounds;
+        for (int i = 0; i < 8; i++)
+        {
+            var corner = new Vector3(i % 2 == 0 ? b.min.x : b.max.x, i / 2 % 2 == 0 ? b.min.y : b.max.y, i / 4 == 0 ? b.min.z : b.max.z);
+            depth = Mathf.Min(depth, Vector3.Dot(corner - eye.transform.position, eye.transform.forward));
+        }
+        return true;
+    }
+
     /// <summary>Lays the surfaces under <paramref name="desk"/> (once; again replaces them). <paramref name="bars"/> is the booth's bars (their bounds give the bars' foot); without them the counter's floor is not laid.</summary>
     public static BoothUnderlay Install(Transform desk, Renderer bars)
     {
         if (desk == null)
             return null;
+        _bars = bars;
         Transform old = desk.Find("BoothUnderlay");
         if (old != null)
             Destroy(old.gameObject);

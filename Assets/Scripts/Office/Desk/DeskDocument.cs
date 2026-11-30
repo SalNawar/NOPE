@@ -1112,6 +1112,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         // the sheet faces the eye: it must lie nearer than the desk front's top edge, or at 5:4 the front's face and its edge line cover the sheet's foot
         float lip = Vector3.Dot(new Vector3(eye.transform.position.x, BoothUnderlay.ApronTop, BoothUnderlay.ApronZ - DeskFrontMargin) - eye.transform.position, eye.transform.forward);
         ratio = ReadClose.KeepFront(ratio, lip, centre.z, DeskFrontShare);
+        // and nearer than the booth's bars, or at 5:4 their upper part draws over the passport's header (sweep fault 5)
+        if (BoothUnderlay.BarsDepth(eye, out float barsDepth))
+            ratio = ReadClose.KeepFront(ratio, barsDepth, centre.z, DeskFrontShare);
         Vector3 direction = eye.ScreenPointToRay(new Vector3(x, y, 0f)).direction;
         float along = Vector3.Dot(direction, eye.transform.forward);
         if (along <= 1e-4f)
