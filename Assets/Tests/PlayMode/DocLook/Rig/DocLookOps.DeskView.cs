@@ -496,11 +496,12 @@ public static partial class DocLookOps
         if (openField != null && openField.GetValue(scanner) is Quaternion open && Quaternion.Angle(Quaternion.identity, open) > 1f)
         {
             float openDeg = Quaternion.Angle(Quaternion.identity, open);
-            for (float a = 20f; a <= 120f; a += 10f)
+            for (float a = 10f; a <= 120f; a += 10f)
             {
                 lid.localRotation = Quaternion.SlerpUnclamped(Quaternion.identity, open, a / openDeg);
                 yield return null;
-                table.Add(string.Format(CultureInfo.InvariantCulture, "{0:0} deg {1:0.0} px", a, LidOutside(cam, lid, out _)));
+                float outsideA = LidOutside(cam, lid, out Rect rectA);
+                table.Add(string.Format(CultureInfo.InvariantCulture, "{0:0} deg {1:0.0} px (right edge {2:0}, shut {3:0})", a, outsideA, rectA.xMax, ShutRight(cam, lid)));
             }
             lid.localRotation = shut;
             yield return null;
@@ -510,12 +511,20 @@ public static partial class DocLookOps
         string peak = string.Empty;
         Rect widestRect = default;
         bool stillTaken = false;
+        float overPlate = float.MinValue, plateAt = 0f, plateLid = 0f; // the worst lid right edge past the plate edge, both measured in the same frame (the camera moves during a scan)
         float end = Time.unscaledTime + Mathf.Max(0.5f, step.f);
         while (Time.unscaledTime < end)
         {
             float outside = LidOutside(cam, lid, out Rect rect);
             float angle = Quaternion.Angle(Quaternion.identity, lid.localRotation);
             worstOut = Mathf.Max(worstOut, outside);
+            float plateNow = ShutRight(cam, lid) + 0.005f * Screen.width;
+            if (rect.xMax - plateNow > overPlate)
+            {
+                overPlate = rect.xMax - plateNow;
+                plateAt = plateNow;
+                plateLid = rect.xMax;
+            }
             if (angle > bestAngle)
             {
                 bestAngle = angle;
@@ -540,8 +549,8 @@ public static partial class DocLookOps
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
         // scanner-top-view (2026-11-30): the open lid stays inside the brass plate. The shut lid's box (it lies on the body's top, its right edge at the
         // body's) ends within 3 px of the plate's edge in the stills (run 1: 1832 against 1829 at 1920 x 1080), so the plate is that box's right edge grown by 0.5 percent of the screen's width.
-        float shutRight = ShutRight(cam, lid), plate = shutRight + 0.005f * Screen.width;
-        runner.Assert(id + ".plate", "SCANNER-TOP-VIEW", bestAngle > 20f && widestRect.xMax <= plate, string.Format(CultureInfo.InvariantCulture, "{0}x{1}, widest lid right edge {2:0} px, plate edge {3:0} px (shutRight lid's right edge {4:0})", Screen.width, Screen.height, widestRect.xMax, plate, shutRight), "the lid at its widest opening against the shutRight lid's box grown by 0.5 percent of the screen's width, in the same camera");
+        // Each frame measures the lid and the plate edge together, so a moving camera cannot flip the result.
+        runner.Assert(id + ".plate", "SCANNER-TOP-VIEW", bestAngle > 20f && overPlate <= 0f, string.Format(CultureInfo.InvariantCulture, "{0}x{1}, worst frame: lid right edge {2:0} px, plate edge {3:0} px (over by {4:0.0})", Screen.width, Screen.height, plateLid, plateAt, overPlate), "every frame: the lid's right edge against the shut lid's box grown by 0.5 percent of the screen's width, in the same camera");
         runner.Assert(id, "SCANNER-LID-FRAME", bestAngle > 20f && worstOut <= 0.5f, $"{Screen.width}x{Screen.height}, lid opened {bestAngle:0.0} deg, {worstOut:0.0} px outside the frame", string.Format(CultureInfo.InvariantCulture, "widest lid rect x {0:0}..{1:0}, y {2:0}..{3:0} of {4}x{5}; px outside by opening: {6}", widestRect.xMin, widestRect.xMax, widestRect.yMin, widestRect.yMax, Screen.width, Screen.height, string.Join(", ", table) + "; " + peak));
     }
 
