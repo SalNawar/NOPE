@@ -72,6 +72,15 @@
   {
    "op": "machinePress",
    "text": "babel",
+   "n": 0
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "machinePress",
+   "text": "babel",
    "n": 1,
    "name": "babel_1920"
   },
@@ -99,6 +108,15 @@
   {
    "op": "wait",
    "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "babel",
+   "n": 0
+  },
+  {
+   "op": "wait",
+   "f": 1.5
   },
   {
    "op": "machinePress",
