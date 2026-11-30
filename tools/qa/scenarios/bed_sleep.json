@@ -30,7 +30,8 @@
       "n": 1000
     },
     {
-      "op": "startShift"
+      "op": "startShift",
+      "f": 40
     },
     {
       "op": "cheat",
