@@ -23,14 +23,16 @@ using UnityEngine;
 /// As the reading view comes in, its lens pushes in softly to the solved
 /// reading pose (DeskView.ReadingFov: it starts readingPushIn wider and
 /// narrows on the Heavy spring), tagged with the view's cause while it moves.
-/// On top of it, DESK-HOMES' D6 framing focus (Focus: FramingFocus picks the
+/// On top of it, DESK-HOMES' D6 framing focus (Focus: the removed FramingFocus picked the
 /// machine; CAM.md's hand-off, one lens writer) narrows the reading view a
 /// little more from that rest lens, push-in and focus together never past
 /// their cap of the lens the view entered at, and turns it a little toward
 /// the machine (a CinemachineRecomposer on the reading camera, applied after
 /// its body so the impulses still add on top), on the same spring, each move
 /// tagged SlideInFocus; it is refused out of the reading view and when
-/// motion is still.
+/// motion is still. Nothing calls Focus since V2 (2026-11-30: the desk
+/// view's camera never moves for the pointer, overruling D6); the focus half
+/// stays until the owner agrees to delete it.
 /// The Motion intensity scales every amplitude, live; Reduced Motion and no
 /// intensity (MotionAmount.Still) turn the breathing, the impulses, the
 /// push-in and the focus off, live.
@@ -119,7 +121,7 @@ public sealed class CameraFeel : MonoBehaviour, IMotionTick
     /// and turns toward <paramref name="aim"/> (shares of the frame from its
     /// centre, x right, y up: SlideFocus.Turn), on the push-in's spring, each
     /// move tagged SlideInFocus for the QA camera logger. Refused (let go) out
-    /// of the reading view and when motion is still; FramingFocus also
+    /// of the reading view and when motion is still; the removed FramingFocus also
     /// refuses it while anything is held and while a blend runs. The caller
     /// scales the share by the Motion intensity. Nothing without the office's
     /// cameras.

@@ -101,6 +101,17 @@ public class QaCameraMovesTests
     }
 
     [Test]
+    public void TheOldFramingFocus_WasOverTheStillBudget_AFixedCameraIsNot()
+    {
+        // V2: the D6 focus narrowed the reading lens by 3 % of 47.5 degrees and turned it; the desk view's still budget must catch that.
+        var rest = new QaCameraPose(Vector3.zero, Quaternion.identity, 47.5f, 16f / 9f);
+        var focused = new QaCameraPose(Vector3.zero, Yaw(0.5f), 47.5f * 0.97f, 16f / 9f);
+        Assert.Greater(QaCameraMoves.ShiftPx(rest, focused), QaCameraMoves.StillBudgetPx);
+        Assert.Greater(Mathf.Abs(focused.FieldOfView - rest.FieldOfView), QaCameraMoves.StillBudgetFov);
+        Assert.LessOrEqual(QaCameraMoves.ShiftPx(rest, rest), QaCameraMoves.StillBudgetPx);
+    }
+
+    [Test]
     public void To1080_ScalesBySceenHeight()
     {
         Assert.AreEqual(3f, QaCameraMoves.To1080(2f, 720f), 1e-4f);

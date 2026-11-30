@@ -9,8 +9,8 @@ using System;
 /// re-aims it once that one has settled, never out and back in; the cursor
 /// leaving, or a slider that will not come (busy at home), lets it go. Off
 /// whenever it is not allowed (Allowed: the reading view on, nothing held,
-/// no tilt blend running, motion not still). It only picks: FramingFocus
-/// hands the target to CameraFeel, the one lens writer, which narrows the
+/// no tilt blend running, motion not still). It only picks: the removed FramingFocus
+/// handed the target to CameraFeel, the one lens writer, which narrows the
 /// lens by Total. Pure.
 /// </summary>
 public sealed class SlideFocus
@@ -98,6 +98,6 @@ public sealed class SlideFocus
         return cap > 0f ? Math.Min(narrow, Math.Max(push, cap * baseFov)) : narrow;
     }
 
-    /// <summary>True when a focus may show at all (FramingFocus's rule; DESK-HOMES P3, Q5's default; CAM's hand-off: refused while holding and when motion is still, never while the reading blend runs): the <paramref name="readingView"/> on, nothing <paramref name="held"/> (a tool, a decoration or a dragged paper), no camera <paramref name="blending"/> (the drop tilt) and motion not <paramref name="still"/> (Reduced Motion or Motion intensity 0).</summary>
+    /// <summary>True when a focus may show at all (the removed FramingFocus's rule; DESK-HOMES P3, Q5's default; CAM's hand-off: refused while holding and when motion is still, never while the reading blend runs): the <paramref name="readingView"/> on, nothing <paramref name="held"/> (a tool, a decoration or a dragged paper), no camera <paramref name="blending"/> (the drop tilt) and motion not <paramref name="still"/> (Reduced Motion or Motion intensity 0).</summary>
     public static bool Allowed(bool readingView, bool held, bool blending, bool still) => readingView && !held && !blending && !still;
 }
