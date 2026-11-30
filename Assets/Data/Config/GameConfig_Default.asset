@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameConfigSO
   basePayPerCorrect: 10
   legendaryBonusPay: 15
+  detainBonusPay: 10
   freeWarningsPerDay: 1
   wrongDecisionPenalty: 25
   stabilityChangeRate: 0.005
