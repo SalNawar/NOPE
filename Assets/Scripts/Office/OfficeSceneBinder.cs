@@ -1670,6 +1670,11 @@ public sealed class OfficeSceneBinder : MonoBehaviour
     {
         // The Blender PC (retro sci-fi 80s anime, cyberpunk twist) over the painted CRT and keyboard, first: the outline takes it in.
         GameObject worn = PaintedPcModel.Wear(paintedDesk, config != null ? config.pcModel : null);
+        // The painted keyboard is hidden under the model: its hover outline goes on the model's keyboard, or the click shows nothing.
+        Transform wornKeys = worn != null ? worn.transform.Find("PcRetro_Keyboard") : null;
+        Transform keyBox = paintedDesk.Mesh("PC_Keyboard");
+        if (wornKeys != null && keyBox != null && keyBox.TryGetComponent(out Clickable keys))
+            keys.SetOutline(wornKeys.GetComponentsInChildren<Renderer>(true));
         // The CRT face, the casing's recess and the glass's scanlines (desk v3 round 12), before the clone measures the glass.
         Vector2 visible = PaintedCrt.Fit(paintedDesk.Screen, config != null ? config.cloneFill : 1f);
         // The recess plate is the painted casing's size: round the model's smaller face it showed as a flat card (item 4, verify 0).
