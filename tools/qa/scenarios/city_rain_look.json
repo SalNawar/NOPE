@@ -223,11 +223,6 @@
       "name": "rain_hall_night"
     },
     {
-      "op": "record",
-      "name": "rain_hall_night",
-      "f": 0.7
-    },
-    {
       "op": "weather",
       "f": 0
     },
