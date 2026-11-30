@@ -487,8 +487,8 @@ public sealed class DeskStampTray : MonoBehaviour
         return root;
     }
 
-    /// <summary>The word plate's width over its face's width, its height over its width, its largest height over the face's height, its thickness (metres) and its text's share of the plate.</summary>
-    private const float PlateWidthShare = 0.75f, PlateAspect = 0.3f, PlateDepthShare = 0.6f, PlateThickness = 0.002f, PlateTextShare = 0.9f;
+    /// <summary>The word plate's width over its face's width, its height over its width, its largest height over the face's height, its thickness (metres), its text's share of the plate and the height stretch of its word (a condensed engraving: the word is as wide as the barrel lets it be, so only a taller letter reads larger).</summary>
+    private const float PlateWidthShare = 1.1f, PlateAspect = 0.3f, PlateDepthShare = 0.6f, PlateThickness = 0.002f, PlateTextShare = 0.96f, PlateCondense = 1.25f;
 
     /// <summary>
     /// Puts the verdict word on the dater <paramref name="kind"/> as a 3D plate
@@ -573,8 +573,9 @@ public sealed class DeskStampTray : MonoBehaviour
         word.margin = Vector4.zero;
         word.enableAutoSizing = true;
         word.fontSizeMin = 0.01f;
-        word.fontSizeMax = height * PlateTextShare / 0.1f; // PaintedReadout.EmPerFontSize: a font size of 1 is an em of 0.1 m
-        word.rectTransform.sizeDelta = new Vector2(width * PlateTextShare, height * PlateTextShare);
+        word.fontSizeMax = height * PlateTextShare / PlateCondense / 0.1f; // PaintedReadout.EmPerFontSize: a font size of 1 is an em of 0.1 m
+        word.rectTransform.sizeDelta = new Vector2(width * PlateTextShare, height * PlateTextShare / PlateCondense);
+        word.transform.localScale = new Vector3(1f, PlateCondense, 1f); // taller than wide, within the same plate
         word.rectTransform.localPosition = new Vector3(0f, 0f, -PlateThickness - 0.0002f); // printed on the plate's front
         word.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
     }
