@@ -723,3 +723,8 @@ def judge_run(run, patterns):
     if not run.get('ok') and not unexpected and not known:
         unexpected.append('the run stopped before its last step')
     return unexpected, known
+
+
+def mean_abs_diff(a, b):
+    """CITY-02 depth: the mean absolute difference (0 to 255) between two same-size RGB stills. A city whose effects are on differs from the same city with them off."""
+    return float(np.abs(a.astype(np.int16) - b.astype(np.int16)).mean())

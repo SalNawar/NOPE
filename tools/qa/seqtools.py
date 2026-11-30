@@ -340,6 +340,22 @@ def cmd_rain(args, seq=None):
     return ok
 
 
+def cmd_depth(args):
+    """CITY-02 depth (city_depth2): at each size the night city with the effects off differs from the city with them on (beams, trails, blur), and the pointer at the left edge shows another city than at the right edge (parallax)."""
+    stills = os.path.join(args.run, 'stills')
+    ok = True
+    for size in ('1920x1080', '1280x1024'):
+        def img(n):
+            return np.asarray(Image.open(os.path.join(stills, f'{n}_{size}.png')).convert('RGB'))
+        fx = seqlib.mean_abs_diff(img('beam_night_on'), img('beam_night_off'))
+        pan = seqlib.mean_abs_diff(img('p_left'), img('p_right'))
+        good = fx >= args.min_fx and pan >= args.min_pan
+        ok = ok and good
+        emit(args, args.run, 'depth_' + size, good, f'effects on vs off {fx:.2f}, pointer left vs right {pan:.2f} (of 255) at {size}',
+             f'needs at least {args.min_fx} and {args.min_pan}')
+    return ok
+
+
 def cmd_gif(args):
     files, rows, _ = load(args.seq)
     frames = []
@@ -497,6 +513,8 @@ def parser():
     p.add_argument('--budget-ms', type=float, default=1000.0 / 30 + 0.1); p.set_defaults(fn=cmd_all)
     p = sub.add_parser('windows'); p.add_argument('seq'); flicker_opts(p); windows_opts(p); result_opts(p); p.set_defaults(fn=cmd_windows)
     p = sub.add_parser('rain'); p.add_argument('seq'); result_opts(p); p.set_defaults(fn=cmd_rain)
+    p = sub.add_parser('depth'); p.add_argument('run'); p.add_argument('--min-fx', type=float, default=0.3); p.add_argument('--min-pan', type=float, default=1.0)
+    result_opts(p); p.set_defaults(fn=cmd_depth)
     p = sub.add_parser('gif'); p.add_argument('seq'); p.add_argument('out'); p.add_argument('--scale', type=float, default=0.67)
     p.add_argument('--start', type=int, default=0); p.add_argument('--end', type=int); p.add_argument('--step', type=int, default=1); p.set_defaults(fn=cmd_gif)
     p = sub.add_parser('sheet'); p.add_argument('seq'); p.add_argument('out'); p.add_argument('--start', type=int, default=0)
