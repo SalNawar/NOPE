@@ -1,0 +1,210 @@
+{
+ "name": "machine_feel_1280",
+ "owner": "DESK-INTERACTION-18",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "machine-feel (Saleh 2026-10-17: 'and a satysfing interaction'; item desk-interaction-18). Day 18 with every machine. Desk view at 1920x1080 and 1280x1024: one still after a press on each machine (torch, scanner, chip reader, BABEL rack, dater) so the feel (lamp state, pop, lift) is judged from frames. Then a real stamp (dater slam, still on the frame the print lands) and a real scan (still on the 8th scan light frame)."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 18
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "camres",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "desk_1280"
+  },
+  {
+   "op": "machinePress",
+   "text": "torch",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 0.4
+  },
+  {
+   "op": "still",
+   "name": "torch_1280"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "scanner",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 0.4
+  },
+  {
+   "op": "still",
+   "name": "scanner_1280"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "reader",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 0.4
+  },
+  {
+   "op": "still",
+   "name": "reader_1280"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "babel",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 0.4
+  },
+  {
+   "op": "still",
+   "name": "babel_1280"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "dater",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 0.4
+  },
+  {
+   "op": "still",
+   "name": "dater_1280"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "stampAim",
+   "text": "correct",
+   "n": -1,
+   "target2": "slam",
+   "name": "dater_use_1280"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "drag",
+   "name": "to_scanner_1280",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "target2": "Scanner"
+  },
+  {
+   "op": "scannerUse",
+   "name": "use_1280",
+   "f": 5.0
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}
