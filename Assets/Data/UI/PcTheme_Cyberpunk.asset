@@ -17,13 +17,13 @@ MonoBehaviour:
   glass: {r: 0.93, g: 0.87, b: 0.74, a: 1}
   glassRaised: {r: 0.86, g: 0.77, b: 0.6, a: 1}
   glassDeep: {r: 0.74, g: 0.62, b: 0.45, a: 1}
-  phosphor: {r: 0, g: 0.47, b: 0.5, a: 1}
+  phosphor: {r: 0.5, g: 0.3, b: 0.1, a: 1}
   accent: {r: 0.84, g: 0.54, b: 0.12, a: 1}
   amber: {r: 0.8, g: 0.6, b: 0.25, a: 1}
   danger: {r: 0.68, g: 0.2, b: 0.16, a: 1}
   ink: {r: 0.09, g: 0.22, b: 0.25, a: 1}
   inkMuted: {r: 0.25, g: 0.35, b: 0.37, a: 1}
-  inkDeep: {r: 0, g: 0.18, b: 0.19, a: 1}
+  inkDeep: {r: 0.28, g: 0.17, b: 0.07, a: 1}
   edge: {r: 0.4, g: 0.24, b: 0.12, a: 1}
   cultureAccent: 0.6
   cornerRadius: 10
