@@ -12,6 +12,9 @@ public static class HomeRules
     /// <summary>A member's points for the medical drain: their condition, never below 0.</summary>
     public static int DrainPoints(int condition) => Math.Max(0, condition);
 
+    /// <summary>The change mark of the bill card's pet line: "(-) " when the pet got worse overnight, "(+) " when it got better, none when unchanged.</summary>
+    public static string ChangeMark(int lastChange) => lastChange > 0 ? "(-) " : lastChange < 0 ? "(+) " : "";
+
     /// <summary>A treated member's condition: one point better, never below 0.</summary>
     public static int Treated(int condition) => Math.Max(0, condition - 1);
 
