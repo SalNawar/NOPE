@@ -65,9 +65,6 @@
    "name": "skip1"
   },
   {
-   "op": "sign"
-  },
-  {
    "op": "waitTraveller",
    "f": 90
   },
@@ -79,9 +76,6 @@
    "op": "stampHandBack",
    "n": 1,
    "name": "skip2"
-  },
-  {
-   "op": "sign"
   },
   {
    "op": "waitTraveller",
@@ -104,9 +98,6 @@
   {
    "op": "recStart",
    "name": "use_a1"
-  },
-  {
-   "op": "sign"
   },
   {
    "op": "waitTraveller",
@@ -252,9 +243,6 @@
   {
    "op": "recStart",
    "name": "use_b1"
-  },
-  {
-   "op": "sign"
   },
   {
    "op": "waitTraveller",
