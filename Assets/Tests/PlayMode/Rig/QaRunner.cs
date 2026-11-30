@@ -945,6 +945,9 @@ public sealed class QaRunner : MonoBehaviour
         _ledgerBills = LedgerRow(body, UiText.Get("results.row.bills"));
         _ledgerAfter = LedgerRow(body, UiText.Get("results.row.after"));
         _ledgerWallet = RunManager.Instance.World.money;
+        string plain = System.Text.RegularExpressions.Regex.Replace(body, "<[^>]*>", string.Empty);
+        int marks = System.Text.RegularExpressions.Regex.Matches(plain, @"\((\+|-)\) ").Count;
+        Assert("ledger.marks", "home-night-17", marks > 0, $"change marks in the ledger: {marks}", "the shift ledger puts a (+) or (-) mark before its money lines (HomeRules.ChangeMark); not plainer than before");
     }
 
     /// <summary>The number that ends the line of <paramref name="body"/> that starts with <paramref name="label"/> (rich text tags dropped; the sign kept).</summary>
