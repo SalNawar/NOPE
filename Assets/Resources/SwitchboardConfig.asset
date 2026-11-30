@@ -18,8 +18,8 @@ MonoBehaviour:
   bonusPerExtraTraveller: 5
   waitFeePerSecond: 0.05
   powerCords: 2
-  blinkHz: 1.2
-  blinkHzMax: 4
+  blinkHz: 0.5
+  blinkHzMax: 1
   blinkRampSeconds: 90
   moduleFromDay: 0100000003000000050000000000000000000000
   hintUntilDay: 1
@@ -48,7 +48,7 @@ MonoBehaviour:
   cellSeatSeconds: 0.12
   cellSettlePixels: 2
   chevronFlashSeconds: 0.45
-  fuseFlickerHz: 1.5
+  fuseFlickerHz: 1
   horizonColour: {r: 0.62, g: 0.86, b: 1, a: 1}
   masterCommitAt: 0.8
   leverStiffness: 260

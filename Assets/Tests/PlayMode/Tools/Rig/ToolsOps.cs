@@ -89,6 +89,12 @@ public static class ToolsOps
                                                      : QaGame.ScreenPoint(QaGame.GameObjectAt(s.target2)) ?? throw new InvalidOperationException($"{s.target2} is not on the screen.");
         QaPath path = QaPaths.Drag(QaRunner.ParseKind(s.path), from, to, new Vector2(Screen.width, Screen.height));
         string name = Name(s, "torch");
+        // The motion mask follows the body that lifts and the pool of light, not the host (its collider stays in the cradle: a tracked host stood still while the torch crossed the desk, so its own motion read as flicker).
+        Transform bodyT = torch.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t != torch.transform && t.name == "UvTorch");
+        if (bodyT != null)
+            runner.Recorder.Track("torch", () => QaGame.ScreenRect(bodyT.gameObject));
+        if (pool != null)
+            runner.Recorder.Track("torch_pool", () => QaGame.ScreenRect(pool.gameObject));
 
         int held = 0, under = 0, unmeasured = 0, poolFrames = 0, offDesk = 0;
         float worst = 1f;

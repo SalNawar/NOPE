@@ -65,15 +65,6 @@
       "f": 12
     },
     {
-      "op": "track",
-      "name": "torch",
-      "target": "Office/DeskHardware/UvTorch"
-    },
-    {
-      "op": "recStart",
-      "name": "torch_office"
-    },
-    {
       "op": "toolsTorch",
       "name": "office_fast",
       "path": "P-FAST",
@@ -84,6 +75,18 @@
     {
       "op": "wait",
       "f": 0.6
+    },
+    {
+      "op": "note",
+      "text": "use-board: a press on the desk in the office view tilts the camera into the desk view (DeskController), so each office drag starts from the office view again; the tilt is camera motion, so it is not recorded as a flicker sequence"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
     },
     {
       "op": "toolsTorch",
@@ -98,15 +101,24 @@
       "f": 0.6
     },
     {
+      "op": "note",
+      "text": "use-board: a press on the desk in the office view tilts the camera into the desk view (DeskController), so each office drag starts from the office view again; the tilt is camera motion, so it is not recorded as a flicker sequence"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
       "op": "toolsTorch",
       "name": "office_wobble",
       "path": "P-WOBBLE",
       "x2": 0.4,
       "y2": 0.22,
       "text": "still"
-    },
-    {
-      "op": "recStop"
     },
     {
       "op": "note",

@@ -213,10 +213,10 @@ public sealed class SwitchboardRules
     public int PowerCords = 2;
 
     /// <summary>A fresh call's blink rate (blinks a second).</summary>
-    public float BlinkHz = 1.2f;
+    public float BlinkHz = 0.5f;
 
     /// <summary>The fastest blink, reached after <see cref="BlinkRampSeconds"/> of waiting.</summary>
-    public float BlinkHzMax = 4f;
+    public float BlinkHzMax = 1f;
 
     /// <summary>Seconds of waiting from the fresh blink to the fastest (LOOP_v5: calls blink faster the longer they wait).</summary>
     public float BlinkRampSeconds = 90f;

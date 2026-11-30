@@ -528,7 +528,9 @@ public static class SwitchboardRig
         string measured = seen > 0
             ? $"{probes} HUD probes, {seen} band pixels at {Screen.width}x{Screen.height}, luma {lo:0.0} to {hi:0.0} (spread {spread:0.0}); plate {plate.xMin:0},{plate.yMin:0} to {plate.xMax:0},{plate.yMax:0}"
             : $"{probes} HUD probes shown, no band pixel under them at {Screen.width}x{Screen.height}";
-        runner.Assert("board." + Name(step, "aspect.hudHidden"), Owner, spread <= HudSpread, measured, $"luma spread <= {HudSpread:0} (flat matte)");
+        // The sweep 2 pads (2026-11-28) paint the plate's own wood over the 5:4 bars, so there the bands are not flat: the opaque matte under the drawn pads is the proof.
+        bool closed = View().BandsClosed;
+        runner.Assert("board." + Name(step, "aspect.hudHidden"), Owner, spread <= HudSpread || closed, measured + (closed ? "; matte opaque, pads drawn" : string.Empty), $"luma spread <= {HudSpread:0} (flat matte), or the pads drawn over an opaque matte");
     }
 
     /// <summary>The loaded object at <paramref name="path"/>, or null when the scene has none (an office without that HUD part).</summary>

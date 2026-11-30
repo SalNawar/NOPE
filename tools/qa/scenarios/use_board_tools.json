@@ -1,0 +1,238 @@
+{
+  "name": "use_board_tools",
+  "owner": "TOOLS",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "use-board (Saleh 2026-11-30: 'the scanner caused visual issues when used, test and see whats broken'): the intercom (call, Small talk, Look, BACK), the bell, the glasses on and off and the scanner (a passport to the glass, the scan, the lid) each recorded as a frame sequence for the flicker, cut and latency checks, at 1920x1080 and the scanner again at 1280x1024. Seqs: intercom, bell, glasses, scan, scan_1280."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "recstart",
+      "name": "intercom"
+    },
+    {
+      "op": "click",
+      "target": "Intercom"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "informPress",
+      "name": "ub_talk",
+      "text": "Small talk"
+    },
+    {
+      "op": "informPress",
+      "name": "ub_look",
+      "text": "Look >"
+    },
+    {
+      "op": "informBack",
+      "name": "ub_look"
+    },
+    {
+      "op": "call",
+      "target": "TravellerWheel.Close"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "recstop"
+    },
+    {
+      "op": "recstart",
+      "name": "bell"
+    },
+    {
+      "op": "click",
+      "target": "Desk_Bell"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recstop"
+    },
+    {
+      "op": "recstart",
+      "name": "glasses"
+    },
+    {
+      "op": "click",
+      "target": "Desk_Glasses"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "click",
+      "target": "Desk_GlassesStand"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "recstop"
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "track",
+      "name": "passport",
+      "target": "PaperTemplate(Clone)"
+    },
+    {
+      "op": "track",
+      "name": "scanner",
+      "target": "Scanner"
+    },
+    {
+      "op": "drag",
+      "name": "counter_to_desk",
+      "path": "Plain",
+      "target": "PaperTemplate(Clone)",
+      "target2": "Scanner"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "machinePress",
+      "text": "scanner",
+      "n": 0,
+      "name": "rack"
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "recstart",
+      "name": "scan"
+    },
+    {
+      "op": "drag",
+      "name": "to_scanner",
+      "path": "Plain",
+      "target": "PaperTemplate(Clone)",
+      "target2": "Scanner"
+    },
+    {
+      "op": "scannerLidFrame",
+      "name": "scan",
+      "f": 5.0
+    },
+    {
+      "op": "recstop"
+    },
+    {
+      "op": "still",
+      "name": "scan_after"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recstart",
+      "name": "scan_1280"
+    },
+    {
+      "op": "drag",
+      "name": "to_scanner_1280",
+      "path": "Plain",
+      "target": "PaperTemplate(Clone)",
+      "target2": "Scanner"
+    },
+    {
+      "op": "scannerLidFrame",
+      "name": "scan_1280",
+      "f": 5.0
+    },
+    {
+      "op": "recstop"
+    },
+    {
+      "op": "still",
+      "name": "scan_after_1280"
+    }
+  ]
+}

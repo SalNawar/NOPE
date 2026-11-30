@@ -328,6 +328,14 @@ public class SwitchboardTests
     }
 
     [Test]
+    public void DefaultCallBlink_NeverPassesOneHz()
+    {
+        // D37 (no lamp blinks above 1 Hz): the default rules' fastest blink stays at or under 1 Hz.
+        var rules = new SwitchboardRules();
+        Assert.LessOrEqual(System.Math.Max(rules.BlinkHz, rules.BlinkHzMax), 1f);
+    }
+
+    [Test]
     public void CallsBlinkFaster_TheLongerTheyWait()
     {
         var rules = new SwitchboardRules { BlinkHz = 1f, BlinkHzMax = 4f, BlinkRampSeconds = 60f };
