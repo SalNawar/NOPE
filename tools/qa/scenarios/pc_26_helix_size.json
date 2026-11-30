@@ -1,0 +1,62 @@
+{
+ "name": "pc_26_helix_size",
+ "owner": "fb-pc-26",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "pc-26 (Saleh 2026-10-07: the timeline helix needs to be bigger). Office at day 1 with a traveller, stills at 1920x1080 and 1280x1024. The helix monitor is 2 times its old width (stabilityMonitorScale 4.8)."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "helix_1920x1080"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "helix_1280x1024"
+  }
+ ]
+}
