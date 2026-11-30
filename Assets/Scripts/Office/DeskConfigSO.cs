@@ -438,7 +438,7 @@ public sealed class DeskConfigSO : ScriptableObject
 
     [Header("The stability monitor (Saleh 2026-10-07: \"the timeline helix needs to be bigger; the screen itself is too small\")")]
     /// <summary>How many times its art size the stability monitor is drawn (the binder grows the art's monitor parts and its stability text at load, so the Helix River on its glass grows with them; 1: as the art draws it). The river is drawn by its shader per pixel, so it stays sharp at any size.</summary>
-    [Min(1f)] public float stabilityMonitorScale = 2.4f;
+    [Min(1f)] public float stabilityMonitorScale = 4.8f;
 
     /// <summary>The point of the monitor that stays put while it grows, as shares of its bounds (x left to right, y bottom to top): near its lower right, so it grows up and to the left, away from the screen's edge and the STAMPS tab.</summary>
     public Vector2 stabilityMonitorPivot = new Vector2(0.9f, 0.25f);
