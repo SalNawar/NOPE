@@ -22,12 +22,12 @@ public static partial class OfficeSceneUIBuilder
         Bounds face = LocalBounds(b, host);
         for (int i = 0; i < BabelTuner.Switches; i++)
         {
-            // a plain lever under the bays on the front face (-Z): the model has none (Saleh's tuner, desk-interaction-63)
+            // a plain lever on the top face (+Y, the face the desk view looks down on; the front face lies at the desk) in front of the bays: the model has none (Saleh's tuner, desk-interaction-63)
             Transform lever = EnsureChild(b, "TunerLever_" + i);
-            lever.localPosition = b.InverseTransformPoint(host.TransformPoint(new Vector3(face.center.x + (i - 1.5f) * face.size.x * 0.16f, face.min.y + face.size.y * 0.12f, face.min.z)));
+            lever.localPosition = b.InverseTransformPoint(host.TransformPoint(new Vector3(face.center.x + (i - 1.5f) * face.size.x * 0.16f, face.max.y, face.min.z + face.size.z * 0.12f)));
             lever.localScale = Vector3.one;
             DestroyChildIfPresent(lever, "Stick");
-            PrimitivePart(lever, "Stick", PrimitiveType.Cube, new Vector3(0f, 0f, -0.01f), new Vector3(0.012f, 0.012f, 0.03f), PropMaterial("Babel_Brass"));
+            PrimitivePart(lever, "Stick", PrimitiveType.Cube, new Vector3(0f, 0.01f, 0f), new Vector3(0.012f, 0.03f, 0.012f), PropMaterial("Babel_Brass"));
             levers[i] = lever;
             leverClicks[i] = PropClick(host, "LeverClick_" + i, lever, 0.01f);
         }
