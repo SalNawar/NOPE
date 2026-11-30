@@ -48,6 +48,28 @@ public class CityR17DressingTests
         return yes / (double)frames;
     }
 
+    /// <summary>The longest run of frames (24 a second) with no vehicle of 20 px or more in the slot, in seconds, over 50 s.</summary>
+    private static double LongestEmptyRun(int count)
+    {
+        CityR17Traffic sim = CityR17Fixture.NewSim();
+        CityR17Dressing dress = Dress(sim, count);
+        int run = 0, worst = 0;
+        for (int f = 0; f < 1200; f++)
+        {
+            sim.Update(1.0 / 24, PxPerPlate);
+            dress.Update(sim.SimT, PxPerPlate);
+            run = Present(sim, dress) ? 0 : run + 1;
+            worst = Math.Max(worst, run);
+        }
+        return worst / 24.0;
+    }
+
+    [Test]
+    public void AHallPlayer_NeverWaitsMoreThan5Seconds_ForAVehicleInTheWindow()
+    {
+        Assert.LessOrEqual(LongestEmptyRun(Count), 5.0, "longest stretch in seconds with no vehicle of 20 px or more in the slot");
+    }
+
     private static CityR17Dressing Dress(CityR17Traffic sim, int count) =>
         new CityR17Dressing(sim, CityR17Fixture.Traffic, count, LenPx, Speed, CityR17Fixture.Scene.PlateW);
 
