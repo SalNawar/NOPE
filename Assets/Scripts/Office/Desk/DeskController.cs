@@ -1743,8 +1743,8 @@ public sealed partial class DeskController : MonoBehaviour
         float step = DeskLayout.TryBackStep(out float stepY) ? InViewFrame(new[] { DeskLayout.Frame.Point(new Vector2(0f, stepY)) }).CentreY : float.PositiveInfinity;
         Rect v = config.restViewport;
         float h = surface.transform.position.y;
-        if (deskView == null || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMin), h, out Vector3 bl) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMin), h, out Vector3 br)
-            || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMax), h, out Vector3 tl) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMax), h, out Vector3 tr))
+        if (deskView == null || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMin), h, out Vector3 bl, true) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMin), h, out Vector3 br, true)
+            || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMax), h, out Vector3 tl, true) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMax), h, out Vector3 tr, true))
             return DropResolver.Area(desk, step, null);
         DeskRect a = InViewFrame(new[] { bl }), b = InViewFrame(new[] { br }), c = InViewFrame(new[] { tl }), d = InViewFrame(new[] { tr });
         _viewCorners[0] = (a.CentreX, a.CentreY);
