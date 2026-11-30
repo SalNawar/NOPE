@@ -55,7 +55,21 @@
    "op": "personWatch"
   },
   {
-   "op": "personQueue"
+   "op": "personQueue",
+   "text": "has:Labourer;none:Displaced"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "d3_queue_1280"
   }
  ]
 }
