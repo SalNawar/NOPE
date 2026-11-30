@@ -27,7 +27,50 @@ public static class NeonOps
 #if UNITY_EDITOR
     [UnityEditor.InitializeOnLoadMethod]
 #endif
-    private static void Register() => QaRunner.RegisterOp("neonScan", Scan);
+    private static void Register()
+    {
+        QaRunner.RegisterOp("neonScan", Scan);
+        QaRunner.RegisterOp("pcHue", PcHue);
+    }
+
+    /// <summary>
+    /// Counts the pixels of the PC area with hue 160 to 260 degrees, saturation over 0.5 and value over 0.6 (blue, cyan, teal) and asserts
+    /// <c>neon.pchue.&lt;name&gt;</c>: none. With text "target=screen" the area is the whole frame (the PC case screen); otherwise it is the
+    /// screen rect of the desk PC model (PcRetro: screen, bezel, base strip, keyboard).
+    /// </summary>
+    private static IEnumerator PcHue(QaRunner runner, QaStep s)
+    {
+        yield return QaGame.Frames(3);
+        yield return new WaitForEndOfFrame();
+        Texture2D shot = ScreenCapture.CaptureScreenshotAsTexture();
+        int x0 = 0, y0 = 0, w = shot.width, h = shot.height;
+        bool whole = (s.text ?? string.Empty).Contains("target=screen");
+        if (!whole)
+        {
+            Transform pc = Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude).FirstOrDefault(t => t.name == "PcRetro");
+            Rect? r = pc != null ? QaGame.ScreenRect(pc.gameObject) : null;
+            if (r == null)
+            {
+                Object.Destroy(shot);
+                runner.Assert("neon.pchue." + QaRunner.Safe(s.name), Owner, false, "the desk PC model PcRetro is not on screen", "no blue pixel in the PC area");
+                yield break;
+            }
+            float sx = shot.width / (float)Screen.width, sy = shot.height / (float)Screen.height;
+            x0 = Mathf.Clamp(Mathf.FloorToInt(r.Value.xMin * sx), 0, shot.width - 1);
+            y0 = Mathf.Clamp(Mathf.FloorToInt(r.Value.yMin * sy), 0, shot.height - 1);
+            w = Mathf.Clamp(Mathf.CeilToInt(r.Value.xMax * sx), x0 + 1, shot.width) - x0;
+            h = Mathf.Clamp(Mathf.CeilToInt(r.Value.yMax * sy), y0 + 1, shot.height) - y0;
+        }
+        int blue = 0;
+        foreach (Color c in shot.GetPixels(x0, y0, w, h))
+        {
+            Color.RGBToHSV(c, out float hue, out float sat, out float val);
+            if (hue * 360f >= 160f && hue * 360f <= 260f && sat > 0.5f && val > 0.6f)
+                blue++;
+        }
+        Object.Destroy(shot);
+        runner.Assert("neon.pchue." + QaRunner.Safe(s.name), Owner, blue == 0, $"{blue} blue pixels of {w * h} in the PC area {w}x{h} at {Screen.width}x{Screen.height}", "no blue pixel in the PC area");
+    }
 
     private static IEnumerator Scan(QaRunner runner, QaStep s)
     {
