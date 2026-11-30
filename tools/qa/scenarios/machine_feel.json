@@ -58,6 +58,13 @@
    "op": "sign"
   },
   {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
    "op": "camres",
    "w": 1920,
    "h": 1080
