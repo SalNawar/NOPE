@@ -63,6 +63,9 @@ public sealed class PcThemeSO : ScriptableObject
     /// <summary>How far the leading culture's colour (its theme's PrimaryAction) replaces the accent, 0 to 1 (0: always magenta).</summary>
     [Range(0f, 1f)] public float cultureAccent = 0.65f;
 
+    /// <summary>The culture accent's share while the papers read the culture's language (pc-30: the PC stays English, its colour answers the language), 0 to 1.</summary>
+    [Range(0f, 1f)] public float languageAccent = 0.95f;
+
     [Header("Chrome (sprite pixels at the kit's 2x: 2 px is one design pixel)")]
     /// <summary>A panel's or a plate's corner radius.</summary>
     [Min(0f)] public float cornerRadius = 10f;
@@ -117,6 +120,9 @@ public sealed class PcThemeSO : ScriptableObject
 
     /// <summary>How far the leading culture's accent tints the wallpaper, 0 to 1 (0: never).</summary>
     [Range(0f, 1f)] public float wallpaperTint = 0.3f;
+
+    /// <summary>The wallpaper tint while the papers read the culture's language, 0 to 1.</summary>
+    [Range(0f, 1f)] public float languageWallpaperTint = 0.6f;
 
     /// <summary>The monitor's power switch glyph on the bezel (white, tinted phosphor).</summary>
     public Sprite powerGlyph;

@@ -167,6 +167,10 @@ public static class PcSkinRules
     /// </summary>
     public static bool TaskbarShowsLabel(float width, float labelLeast) => width >= labelLeast;
 
+    /// <summary>The share of the culture's colour on the PC: the stronger language share while the papers read the culture's language (pc-30), else the base share.</summary>
+    public static float CultureShare(bool papersReadCulture, float baseShare, float languageShare) =>
+        papersReadCulture ? Math.Max(baseShare, languageShare) : baseShare;
+
     /// <summary>The state a sprite's name ends in (rest when it names none).</summary>
     public static KitState StateOf(string sprite)
     {
