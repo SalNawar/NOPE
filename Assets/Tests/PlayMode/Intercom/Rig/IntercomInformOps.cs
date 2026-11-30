@@ -21,6 +21,7 @@ using UnityEngine.UI;
 /// the report and asserts the hub shows (has) or does not show (none) the tell entry; with has, the tell entry's cap height is at least n px (default 11).</item>
 /// <item><c>informOpen</c> (name, text = the categories expected, newest first, comma separated): presses the tell entry and asserts the options, their cap heights (still {name}_options) and that every option's text lies inside its plate.</item>
 /// <item><c>informPick</c> (name): presses the first option and asserts the desk's lines and the traveller's answer came and the traveller still stands at the desk.</item>
+/// <item><c>informShut</c> (name): clicks the traveller (DeskInspect.TravellerClicked, the traveller zone's click) and asserts no wheel opens: the intercom is the only way to talk.</item>
 /// <item><c>informBack</c> (name): presses "&lt; Back" in the ring's centre, to the hub.</item>
 /// <item><c>informPress</c> (name, text = the pill's label, exact): presses that pill of the ring with the virtual mouse and reports the pills and the bubble after it: a talk entry (Small talk) makes the traveller speak, a menu entry (Look &gt;) lists its sub-menu pills.</item>
 /// <item><c>informLog</c> (name, text = categories, comma separated, each "Category" or "Category=value"): logs one difference per category, in order.</item>
@@ -41,6 +42,7 @@ public static class IntercomInformOps
         QaRunner.RegisterOp("informPick", Pick);
         QaRunner.RegisterOp("informLog", Log);
         QaRunner.RegisterOp("informBack", Back);
+        QaRunner.RegisterOp("informShut", Shut);
         QaRunner.RegisterOp("informPress", Press);
     }
 
@@ -119,6 +121,18 @@ public static class IntercomInformOps
         r.Assert($"inform.{name}.entry", Owner, has == wantHas, $"tell entry '{tell}' {(has ? "shown" : "not shown")} among {pills.Count} pills", wantHas ? "a difference is logged: the hub offers it" : "no difference logged: the hub does not offer it");
         if (wantHas)
             r.Assert($"inform.{name}.cap", Owner, least >= floor, $"least cap height {least:0.0} px (floor {floor:0})", $"at {Screen.width}x{Screen.height}");
+    }
+
+    private static IEnumerator Shut(QaRunner r, QaStep s)
+    {
+        string name = Name(s);
+        DeskInspect inspect = QaGame.Find<DeskInspect>();
+        TravellerWheel wheel = QaGame.Find<TravellerWheel>();
+        inspect?.TravellerClicked();
+        yield return Secs(0.8f);
+        bool open = wheel != null && wheel.IsOpen;
+        Rep(r, $"== {name}: the traveller was clicked; wheel {(open ? "OPEN" : "shut")}");
+        r.Assert($"inform.{name}.noWheel", Owner, inspect != null && wheel != null && !open, open ? "a click on the traveller opened the wheel" : "a click on the traveller opened no wheel", "only the desk intercom opens the wheel");
     }
 
     private static string TellLabel()
