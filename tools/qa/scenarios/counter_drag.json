@@ -343,7 +343,7 @@
       "x": 0,
       "y": 0,
       "path": "Plain",
-      "target2": "m:-0.3,-0.48",
+      "target2": "m:-0.3,-0.25",
       "target": "index:0"
     },
     {
@@ -383,7 +383,7 @@
       "x": 0,
       "y": 0,
       "path": "Plain",
-      "target2": "m:0.1,-0.42",
+      "target2": "m:0.1,-0.15",
       "target": "index:0"
     },
     {
@@ -406,7 +406,7 @@
       "x": 0,
       "y": -0.9,
       "path": "Plain",
-      "target2": "m:0.4,-0.50",
+      "target2": "m:0.4,-0.30",
       "target": "index:0"
     },
     {
@@ -781,7 +781,7 @@
       "x": 0,
       "y": 0,
       "path": "Plain",
-      "target2": "m:0.1,-0.46",
+      "target2": "m:0.1,-0.35",
       "target": "index:0"
     },
     {
@@ -1370,7 +1370,7 @@
       "x": 0.8,
       "y": 0.9,
       "path": "Slow",
-      "target2": "m:0.2,-0.1",
+      "target2": "m:0.2,-0.04",
       "target": "index:0"
     },
     {
