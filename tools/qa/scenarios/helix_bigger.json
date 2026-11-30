@@ -42,6 +42,11 @@
    "name": "office_1920"
   },
   {
+   "op": "pcExpect",
+   "name": "crt_river_1920",
+   "text": "river>=0.6 overlaps=0"
+  },
+  {
    "op": "still",
    "name": "office_1920"
   },
@@ -81,6 +86,11 @@
   {
    "op": "helixPlaces",
    "name": "office_1280"
+  },
+  {
+   "op": "pcExpect",
+   "name": "crt_river_1280",
+   "text": "river>=0.6 overlaps=0"
   },
   {
    "op": "still",
