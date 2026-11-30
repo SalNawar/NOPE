@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "gp-permit-edge (sweep 1129 fault 4): the work permit must lie wholly inside the screen at rest and after every drop, in the reading view at 1920x1080. Day 11 (the TC permit comes). The work permit (frame SideBand) is the paper: it is let go low, at the bottom edge, at both sides and at the top, and lifted to read once; deskRoom screen asserts that every paper on the desk lies wholly inside the screen; restTrace asserts each rest within 8 px of its release and wholly in its area."
+   "text": "gp-permit-edge (sweep 1129 fault 4): the work permit must lie wholly inside the screen at rest and after every drop, in the reading view at 1920x1080. Day 11 (the TC permit comes). The work permit (frame Plain) is the paper: it is let go low, at the bottom edge, at both sides and at the top, and lifted to read once; deskRoom screen asserts that every paper on the desk lies wholly inside the screen; restTrace asserts each rest within 8 px of its release and wholly in its area."
   },
   {
    "op": "title"
@@ -79,7 +79,7 @@
   {
    "op": "click",
    "name": "paper_open",
-   "target": "frame:SideBand"
+   "target": "frame:Plain"
   },
   {
    "op": "wait",
@@ -105,7 +105,7 @@
   {
    "op": "drag",
    "path": "P-SLOW",
-   "target": "frame:SideBand",
+   "target": "frame:Plain",
    "x2": 0.5,
    "y2": 0.17,
    "name": "to_low"
@@ -130,7 +130,7 @@
   {
    "op": "click",
    "name": "lift",
-   "target": "frame:SideBand"
+   "target": "frame:Plain"
   },
   {
    "op": "wait",
@@ -148,7 +148,7 @@
   {
    "op": "click",
    "name": "lift_back",
-   "target": "frame:SideBand"
+   "target": "frame:Plain"
   },
   {
    "op": "wait",
@@ -157,7 +157,7 @@
   {
    "op": "drag",
    "path": "P-SLOW",
-   "target": "frame:SideBand",
+   "target": "frame:Plain",
    "x2": 0.5,
    "y2": 0.02,
    "name": "to_edge"
@@ -182,7 +182,7 @@
   {
    "op": "drag",
    "path": "P-SLOW",
-   "target": "frame:SideBand",
+   "target": "frame:Plain",
    "x2": 0.03,
    "y2": 0.5,
    "name": "to_left"
@@ -207,7 +207,7 @@
   {
    "op": "drag",
    "path": "P-SLOW",
-   "target": "frame:SideBand",
+   "target": "frame:Plain",
    "x2": 0.97,
    "y2": 0.5,
    "name": "to_right"
@@ -232,7 +232,7 @@
   {
    "op": "drag",
    "path": "P-SLOW",
-   "target": "frame:SideBand",
+   "target": "frame:Plain",
    "x2": 0.5,
    "y2": 0.97,
    "name": "to_top"
