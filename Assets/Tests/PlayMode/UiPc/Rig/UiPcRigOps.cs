@@ -693,19 +693,29 @@ public static class UiPcRigOps
             if (id == DesktopAppIds.Settings)
             {
                 // use-pc: one track width and one start x for the five sliders (a label's text had moved each track)
-                var widths = new List<float>();
-                var lefts = new List<float>();
+                // measured in the pixels of the desktop canvas camera (world units hid a 34 px spread), per column
+                Camera cam = glass != null ? glass.GetComponent<Canvas>().worldCamera : null;
+                var columns = new Dictionary<Transform, List<Vector2>>(); // per column: (start x, width)
+                int count = 0;
                 foreach (Slider slider in w.GetComponentsInChildren<Slider>(false))
                 {
                     var c = new Vector3[4];
                     ((RectTransform)slider.transform).GetWorldCorners(c);
-                    widths.Add(c[2].x - c[0].x);
-                    lefts.Add(c[0].x);
+                    float x0 = RectTransformUtility.WorldToScreenPoint(cam, c[0]).x, x1 = RectTransformUtility.WorldToScreenPoint(cam, c[2]).x;
+                    Transform column = slider.transform.parent.parent;
+                    if (!columns.TryGetValue(column, out List<Vector2> list))
+                        columns[column] = list = new List<Vector2>();
+                    list.Add(new Vector2(x0, x1 - x0));
+                    count++;
                 }
-                float spreadW = widths.Count > 0 ? Mathf.Max(widths.ToArray()) - Mathf.Min(widths.ToArray()) : 0f;
-                float spreadL = lefts.Count > 0 ? Mathf.Max(lefts.ToArray()) - Mathf.Min(lefts.ToArray()) : 0f;
-                runner.Assert("settings.sliders." + Screen.width, Owner, widths.Count == 5 && spreadW < 1.5f,
-                    $"{widths.Count} sliders, track widths differ by {spreadW:0.0} px, starts by {spreadL:0.0} px (two columns start apart by design)",
+                float spreadW = 0f, spreadL = 0f;
+                foreach (List<Vector2> list in columns.Values)
+                {
+                    spreadL = Mathf.Max(spreadL, Mathf.Max(list.ConvertAll(v => v.x).ToArray()) - Mathf.Min(list.ConvertAll(v => v.x).ToArray()));
+                    spreadW = Mathf.Max(spreadW, Mathf.Max(list.ConvertAll(v => v.y).ToArray()) - Mathf.Min(list.ConvertAll(v => v.y).ToArray()));
+                }
+                runner.Assert("settings.sliders." + Screen.width, Owner, count == 5 && spreadW < 2f && spreadL < 2f,
+                    $"{count} sliders in {columns.Count} columns, track widths differ by {spreadW:0.0} px, starts by {spreadL:0.0} px within a column (canvas camera px)",
                     "use-pc: the Settings sliders share one track width");
             }
             Transform header = FindDeep(w.transform, "Header");

@@ -189,11 +189,27 @@ public sealed class SettingsWindowController : MonoBehaviour, IKitUser
             Fix(slider != null ? slider.gameObject : null, SliderWidth);
         foreach (TMP_Text value in values)
             Fix(value != null ? value.gameObject : null, SliderValueWidth);
+        foreach (Slider slider in sliders)
+            if (slider != null && slider.transform.parent.TryGetComponent(out HorizontalLayoutGroup row))
+            {
+                // The row force-expands every child, so flexibleWidth 0 was ignored: the label takes the rest instead.
+                row.childForceExpandWidth = false;
+                foreach (Transform child in row.transform)
+                {
+                    if (child == slider.transform || values.Exists(v => v != null && v.transform == child))
+                        continue;
+                    if (!child.TryGetComponent(out LayoutElement label))
+                        label = child.gameObject.AddComponent<LayoutElement>();
+                    label.flexibleWidth = 1f;
+                }
+            }
 
         static void Fix(GameObject part, float width)
         {
-            if (part == null || !part.TryGetComponent(out LayoutElement element))
+            if (part == null)
                 return;
+            if (!part.TryGetComponent(out LayoutElement element))
+                element = part.AddComponent<LayoutElement>();
             element.flexibleWidth = 0f;
             element.preferredWidth = width;
         }
