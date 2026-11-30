@@ -51,8 +51,8 @@ public static partial class OfficeSceneUIBuilder
     /// <summary>The header's keys: the Home key, the Inspect key, the findings chip and the time (widths) and the gap between them.</summary>
     private const float LensHomeWidth = 150f, LensInspectWidth = 230f, LensChipWidth = 210f, LensClockWidth = 120f, LensKeyGap = 14f, LensKeyHeight = 56f;
 
-    /// <summary>Text sizes: the traveller line (bold), the answer headline (bold), the answer line, the hold line, the dock label (it shrinks to the least), the tag strip, the empty state, the key words.</summary>
-    private const int LensTravellerText = 30, LensHeadlineText = 26, LensLineText = 24, LensHoldText = 24, LensDockText = 22, LensDockTextMin = 17, LensTagText = 24,
+    /// <summary>Text sizes: the traveller line (bold), the answer headline (bold), the answer line, the hold line, the dock label (22 units read 14 px on the glass at 1280x1024; no shrink), the tag strip, the empty state, the key words.</summary>
+    private const int LensTravellerText = 30, LensHeadlineText = 26, LensLineText = 24, LensHoldText = 24, LensDockText = 22, LensDockTextMin = 22, LensTagText = 24,
                       LensEmptyText = 30, LensKeyText = 24;
 
     /// <summary>A dock item's size: the least width, the wish, the height; its icon (a page with a band on top).</summary>

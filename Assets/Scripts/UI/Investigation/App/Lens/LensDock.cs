@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -108,7 +109,10 @@ public sealed class LensDock : MonoBehaviour
     }
 
     /// <summary>A disabled item: its fade (the ink stays 3 to 1 on the plate) and its width (desktop units).</summary>
-    private const float DisabledAlpha = 0.9f, DisabledWidth = 170f;
+    private const float DisabledAlpha = 0.9f, DisabledWidth = 175f;
+
+    /// <summary>The item's side padding in all (the builder sets 3 units each side).</summary>
+    private const float ItemPadding = 6f;
 
     private void Make(int index, ShelfItem item)
     {
@@ -116,7 +120,10 @@ public sealed class LensDock : MonoBehaviour
         button.gameObject.name = "Item_" + index;
         button.gameObject.SetActive(true);
         _made.Add(button.gameObject);
-        button.transform.Find("Label").GetComponent<TMP_Text>().text = item.Label;
+        TMP_Text nameText = button.transform.Find("Label").GetComponent<TMP_Text>();
+        nameText.text = item.Label;
+        if (button.TryGetComponent(out LayoutElement fit))
+            fit.minWidth = Mathf.Max(fit.minWidth, item.Label.Split(' ').Max(word => nameText.GetPreferredValues(word, 0f, 0f).x) + ItemPadding); // the name never shrinks: the item is at least as wide as its longest word
         Band(button.transform.Find("Icon"), item.Group);
         bool missing = item.Action == ShelfAction.FlagMissing;
         Transform frame = button.transform.Find("Missing");
