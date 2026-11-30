@@ -107,6 +107,42 @@
    "op": "recStop"
   },
   {
+   "op": "still",
+   "name": "labels_before"
+  },
+  {
+   "op": "click",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "still",
+   "name": "labels_passport_open"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "still",
+   "name": "labels_passport_open_later"
+  },
+  {
+   "op": "click",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "still",
+   "name": "labels_after"
+  },
+  {
    "op": "probe",
    "name": "end"
   }
