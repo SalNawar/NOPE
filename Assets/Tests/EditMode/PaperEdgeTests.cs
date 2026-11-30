@@ -43,6 +43,15 @@ public class PaperEdgeTests
     }
 
     [Test]
+    public void Order_PhotoStaysUnderPartsDepth_SoAPaperAboveHidesIt()
+    {
+        for (int i = 1; i < PaperLayers.Order.Length; i++)
+            Assert.Greater(PaperLayers.Order[i], PaperLayers.Order[i - 1], $"part {i} lies over part {i - 1}");
+        Assert.LessOrEqual(PaperLayers.Order[PaperLayers.Order.Length - 1], PaperLayers.PartsDepth, "every part is under PartsDepth");
+        Assert.Greater(PaperLayers.StackStep(0f) - PaperLayers.PartsDepth, 0f, "the upper paper's face is over the lower's highest part");
+    }
+
+    [Test]
     public void TiltDrop_IsTheLowestCornersDip()
     {
         Assert.AreEqual(0f, PaperLayers.TiltDrop(0.13f, 0.17f, 0f, 0f), Eps, "flat: no dip");
