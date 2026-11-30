@@ -457,6 +457,18 @@ public static class CheatOps
                 };
                 detail = "cheats-day-clock: a jumped day opens at its own hour (09:00 days 1-7, 13:00 days 8-14, 16:00 days 15-21; FEATURES, the cheat menu): the clock shows it within 1 minute";
                 break;
+            case "daylie":
+                // gameplay-progression-42: the day's plan enables the lie kind named by target when n is 1 and not when n is 0.
+                test = () =>
+                {
+                    RunManager run = RunManager.HasInstance ? RunManager.Instance : null;
+                    DayPlanSO plan = run != null ? run.GetCurrentDayPlan() : null;
+                    bool has = plan != null && Enum.TryParse(step.target, out LieKind lie) && plan.EnabledLies.Contains(lie);
+                    measured = $"day {QaGame.Day()}, lies {(plan != null ? string.Join(",", plan.EnabledLies) : "no plan")}, {step.target} enabled {has}";
+                    return plan != null && has == (step.n == 1);
+                };
+                detail = "progression: the lie kind of target is on the day's plan when n is 1 and off it when n is 0 (the fake displaced lie waits for day 20)";
+                break;
             case "hour":
                 yield return Hour(runner, step, id);
                 yield break;

@@ -46,6 +46,18 @@
       "f": 0.5
     },
     {
+      "op": "cheatCheck",
+      "name": "daylie",
+      "target": "FakeDisplaced",
+      "n": 0
+    },
+    {
+      "op": "cheatCheck",
+      "name": "daylie",
+      "target": "FalseOrigin",
+      "n": 1
+    },
+    {
       "op": "still",
       "name": "d19_1920"
     },
@@ -87,6 +99,12 @@
     {
       "op": "wait",
       "f": 0.5
+    },
+    {
+      "op": "cheatCheck",
+      "name": "daylie",
+      "target": "FakeDisplaced",
+      "n": 1
     },
     {
       "op": "still",
