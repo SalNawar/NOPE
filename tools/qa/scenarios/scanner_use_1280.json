@@ -134,18 +134,6 @@
    "f": 1.5
   },
   {
-   "op": "click",
-   "target": "StartButton"
-  },
-  {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "click",
-   "target": "App_investigation"
-  },
-  {
    "op": "wait",
    "f": 1.0
   },
