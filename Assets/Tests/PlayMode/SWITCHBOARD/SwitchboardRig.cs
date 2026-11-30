@@ -457,6 +457,7 @@ public static class SwitchboardRig
             switch (what)
             {
                 case "open": return m.State == SwitchModuleState.Open;
+                case "secretroute": return view.IsSecret(m.Index);
                 case "committed": return m.State == SwitchModuleState.Committed;
                 case "blown": return m.State == SwitchModuleState.Blown;
                 case "place": return m.PlaceJack >= 0;
