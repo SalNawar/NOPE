@@ -270,6 +270,14 @@ class FrozenCutsBlockTests(unittest.TestCase):
         self.assertGreater(seqlib.black_run([z] * 11)['seconds'], 0.35)
         self.assertEqual(0, seqlib.black_run(flat(10, 4))['frames'])
 
+    def test_black_patch_counts_dark_share_above_the_end_views(self):
+        patch = np.full((H, W), 100.0, dtype=np.float32)
+        patch[:H // 4, :] = 0.0
+        r = seqlib.black_patch(flat(100, 3) + [patch] + flat(100, 3))
+        self.assertEqual(3, r['frame'])
+        self.assertAlmostEqual((H // 4) / H, r['excess'], places=3)
+        self.assertEqual(0.0, seqlib.black_patch([patch] + flat(100, 3) + [patch])['excess'])
+
     def test_cuts_finds_a_full_screen_jump(self):
         frames = flat(10, 5) + flat(200, 5)
         self.assertEqual([5], [i for i, _ in seqlib.cuts(frames)])
