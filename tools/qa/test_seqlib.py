@@ -603,6 +603,7 @@ class KnownFlickerTests(unittest.TestCase):
     def test_traveller_box_is_ignored_and_the_rest_is_not(self):
         mask = seqlib.known_flicker_mask('tv_leave_ok', (H, W))
         self.assertTrue(mask[H // 2, W // 2])  # the figure box
+        self.assertTrue(mask[224 * H // 1080, 480 * W // 1920])  # the ring box: the walk's end and the glitch-out (city-37)
         self.assertFalse(mask[2, 2])  # a corner of the hall stays judged
         self.assertIsNone(seqlib.known_flicker_mask('handover', (H, W)))
 
