@@ -42,6 +42,12 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     /// <summary>Credits a waiting call costs per second it waits (the wait fee; mild, Saleh tunes it; 0 = off). 0.05 = 3 credits for a minute.</summary>
     public float waitFeePerSecond = 0.05f;
 
+    /// <summary>Seconds a call waits before it pays the long-wait rate (a large penalty for long delays).</summary>
+    public float longWaitSeconds = 60f;
+
+    /// <summary>The wait fee's multiplier once a call has waited longSeconds (1 = no escalation). 5 = 15 credits a minute per traveller.</summary>
+    public float longWaitMultiplier = 5f;
+
     /// <summary>How many power cords the Classic board has (Saleh: power is the cable you keep moving).</summary>
     public int powerCords = 2;
 
@@ -162,6 +168,8 @@ public sealed class SwitchboardConfigSO : ScriptableObject
         FuseSeconds = fuseSeconds,
         BonusPerExtraTraveller = bonusPerExtraTraveller,
         WaitFeePerSecond = waitFeePerSecond,
+        LongWaitSeconds = longWaitSeconds,
+        LongWaitMultiplier = longWaitMultiplier,
         PowerCords = Dialer ? powerCells : powerCords,
         BlinkHz = blinkHz,
         BlinkHzMax = blinkHzMax,
