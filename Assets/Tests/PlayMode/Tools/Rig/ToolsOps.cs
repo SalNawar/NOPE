@@ -40,7 +40,8 @@ using UnityEngine.Rendering;
 /// sweeps (x, y) → (x2, y2) over the target (a text: only it; a paper: any of
 /// its texts) and stops on the first word the lens turns; the word must stop
 /// changing within HoldSettleSeconds, turned and not native, and come back to
-/// its native text when the pointer leaves (stills name_on and name_off).</item>
+/// its native text when the pointer leaves (stills name_on and name_off).
+/// target2 names a text under the target by its path.</item>
 /// <item><c>toolsMicro</c>: the scan view's microprint text: the game's
 /// measure (MicroprintView.CapPx ≥ ScanMicroprint.MinCapPx) and, independent
 /// of it, the line's ink in a screenshot, ≥ the same cap and across the
@@ -497,6 +498,9 @@ public static class ToolsOps
             throw new InvalidOperationException("No Translation Lens presenter.");
         string name = Name(s, "hold");
         GameObject target = QaGame.GameObjectAt(s.target);
+        // target2: a text under the target by its path (a paper found by its frame has no path of its own: frame:BottomBand + Sheet/Title)
+        if (!string.IsNullOrEmpty(s.target2))
+            target = (target.transform.Find(s.target2) ?? throw new InvalidOperationException($"{s.target} has no {s.target2}.")).gameObject;
         TMP_Text only = target.GetComponent<TMP_Text>();
         Rect over = (only != null ? TextRect(only) : QaGame.ScreenRect(target)) ?? throw new InvalidOperationException($"{s.target} is not on the screen.");
         Vector2 screen = new Vector2(Screen.width, Screen.height);
