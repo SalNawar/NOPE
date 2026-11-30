@@ -890,7 +890,7 @@ public static class UiPcRigOps
                 WindowDrag bar = lens || front.IsMaximised ? null : front.GetComponentInChildren<WindowDrag>(true);
                 if (bar != null && QaGame.ScreenRect(bar.gameObject) is Rect barRect)
                 {
-                    Vector3 from = front.transform.position;
+                    Vector2 from = ((RectTransform)front.transform).anchoredPosition; // canvas units: a world-space canvas scales a 30 px drag below one world unit
                     Vector2 grab = barRect.center;
                     // Move toward the side of the layer with the most free room: a window as tall as its layer cannot move up or down (the clamp, by design).
                     Rect own = QaGame.ScreenRect(front.gameObject) ?? barRect;
@@ -904,11 +904,12 @@ public static class UiPcRigOps
                         toward = horizontal ? new Vector2(roomFar.x > -room.x ? 1f : -1f, 0f) : new Vector2(0f, roomFar.y > -room.y ? 1f : -1f);
                     }
                     runner.Input.Set(grab, true);
+                    yield return QaGame.Frames(2); // the game sees the press at the grab point before the pointer moves
                     yield return runner.Input.MoveTo(grab + toward * 30f, 6);
                     runner.Input.Set(runner.Input.Position, false);
                     yield return QaGame.Frames(3);
-                    if (toward != Vector2.zero && (front.transform.position - from).sqrMagnitude < 1f)
-                        misfit.Add($"{id}: the title bar drag did not move the window (pc-25)");
+                    if (toward != Vector2.zero && (((RectTransform)front.transform).anchoredPosition - from).sqrMagnitude < 1f)
+                        misfit.Add($"{id}: the title bar drag did not move the window by {((RectTransform)front.transform).anchoredPosition - from} canvas units (pc-25)");
                 }
             }
             yield return LensHome(runner);
