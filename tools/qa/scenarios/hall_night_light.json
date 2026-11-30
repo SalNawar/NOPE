@@ -91,6 +91,36 @@
    "name": "h1200"
   },
   {
+   "op": "still",
+   "name": "hnl_lamps_1200"
+  },
+  {
+   "op": "hallLampLuma",
+   "name": "noon"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "hnl_lamps_1200"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
    "op": "record",
    "name": "hnl_office_1200",
    "f": 6
@@ -246,6 +276,36 @@
   {
    "op": "probe",
    "name": "h2200"
+  },
+  {
+   "op": "still",
+   "name": "hnl_lamps_2200"
+  },
+  {
+   "op": "hallLampLuma",
+   "name": "night"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "hnl_lamps_2200"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1.5
   },
   {
    "op": "record",
