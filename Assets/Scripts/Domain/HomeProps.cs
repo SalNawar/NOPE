@@ -33,6 +33,9 @@ public static class HomeProps
     /// <summary>The bed's click box (x, y, w, h in plate px): the whole bed on the evening plate that a 5:4 frame still shows (the sleep prompt lies left of it since 2026-11-28). A click here ends the night.</summary>
     public static readonly int[] Bed = { 1340, 740, 840, 270 };
 
+    /// <summary>The box (x, y, w, h in plate px) of the 3D table with the glass tablet and the pet: inside the first keep-out box, left of the bed (home-night-12).</summary>
+    public static readonly int[] TableBox = { 740, 520, 580, 520 };
+
     /// <summary>The plate part a 5:4 frame still shows (plate px): x from 380 to 2180.</summary>
     public static readonly int[] SafeX = { 380, 2180 };
 
