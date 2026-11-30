@@ -737,7 +737,11 @@ public sealed class QaRunner : MonoBehaviour
         string measured = float.IsNaN(release)
             ? "no picture at the release"
             : FormattableString.Invariant($"{release:0.00} px at the release (max 1, or the held step before it: {heldStep:0.00} px); press {press:0.00} px; the picture moved {whole:0.0} px in all, its largest step {largest:0.0} px");
-        string detail = $"{(dragged != null ? dragged.name : "?")} ({kind}): the picture (what it draws opaque, DropPicture.Of) against its root, frames {releaseFrame - 1} to {releaseFrame}; {pictures.Count} frames measured";
+        // The steps of the frames round the release (px at 1080p, picture against root), so a red names its frame (USE-PAPERS).
+        var around = new List<string>();
+        for (int f = releaseFrame - 2; f <= releaseFrame + 6; f++)
+            around.Add(FormattableString.Invariant($"{f - releaseFrame}:{Step(f):0.0}"));
+        string detail = $"{(dragged != null ? dragged.name : "?")} ({kind}): the picture (what it draws opaque, DropPicture.Of) against its root, frames {releaseFrame - 1} to {releaseFrame}; {pictures.Count} frames measured; steps by frame from the release: {string.Join(" ", around)}";
         if (kind == QaPathKind.Fast || kind == QaPathKind.Flick || kind == QaPathKind.Off)
         {
             note($"drop.{name}.jump (not asserted: {kind} is released moving): {measured}");
