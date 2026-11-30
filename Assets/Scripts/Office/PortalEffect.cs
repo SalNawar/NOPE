@@ -155,6 +155,9 @@ public sealed class PortalEffect : MonoBehaviour
     /// <summary>A group went through this ring: the kawoosh plays once its event horizon is open and the dwell has passed (nothing once it has closed).</summary>
     public void Send() => _gate.Send();
 
+    /// <summary>A traveller goes through this ring while the board drives it: the kawoosh plays at once (PortalGateTrack.Flash).</summary>
+    public void Flash() => _gate.Flash();
+
     private void LateUpdate()
     {
         if (vortex == null || portals == null)
