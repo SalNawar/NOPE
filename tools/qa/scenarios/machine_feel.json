@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "machine-feel (Saleh 2026-10-17: 'and a satysfing interaction'; item desk-interaction-18). Day 12 with every machine. Desk view at 1920x1080 and 1280x1024: one still after a press on each machine (torch, scanner, chip reader, BABEL rack, dater) so the feel (lamp state, pop, lift) is judged from frames."
+   "text": "machine-feel (Saleh 2026-10-17: 'and a satysfing interaction'; item desk-interaction-18). Day 18 with every machine. Desk view at 1920x1080 and 1280x1024: one still after a press on each machine (torch, scanner, chip reader, BABEL rack, dater) so the feel (lamp state, pop, lift) is judged from frames. Then a real stamp (dater slam, still on the frame the print lands) and a real scan (still on the 8th scan light frame)."
   },
   {
    "op": "title"
@@ -37,11 +37,11 @@
   },
   {
    "op": "jumpDay",
-   "n": 12
+   "n": 18
   },
   {
    "op": "waitOffice",
-   "n": 12
+   "n": 18
   },
   {
    "op": "wait",
@@ -171,6 +171,33 @@
    "f": 1.0
   },
   {
+   "op": "stampAim",
+   "text": "correct",
+   "n": -1,
+   "target2": "slam",
+   "name": "dater_use_1920"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "drag",
+   "name": "to_scanner_1920",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "target2": "Scanner"
+  },
+  {
+   "op": "scannerUse",
+   "name": "use_1920",
+   "f": 5.0
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
    "op": "call",
    "target": "DeskView.Return"
   },
@@ -279,6 +306,33 @@
   {
    "op": "still",
    "name": "dater_1280"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "stampAim",
+   "text": "correct",
+   "n": -1,
+   "target2": "slam",
+   "name": "dater_use_1280"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "drag",
+   "name": "to_scanner_1280",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "target2": "Scanner"
+  },
+  {
+   "op": "scannerUse",
+   "name": "use_1280",
+   "f": 5.0
   },
   {
    "op": "wait",

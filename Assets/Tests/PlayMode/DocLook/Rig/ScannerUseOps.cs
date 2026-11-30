@@ -8,7 +8,7 @@ using UnityEngine;
 /// seconds (a scan and the lid's open time after it) every frame measures, in world metres, the paper on the scanner's bed and the
 /// scan light (SweepBar, while it shows), and counts the frames the painted lid draws. Asserts <c>scannerUse.&lt;name&gt;</c>: the scan
 /// light runs over the paper's printed face (DeskDocument.FaceTop) at every scanning frame (it never hides under the paper), and the
-/// painted lid draws in 0 frames (scanner-lid-paper: it covered the docked paper open and sank under it shut).
+/// painted lid draws in 0 frames (scanner-lid-paper: it covered the docked paper open and sank under it shut). On the 8th scan-light frame it takes a still (<c>_scanning_</c>).
 /// </summary>
 public static class ScannerUseOps
 {
@@ -54,6 +54,8 @@ public static class ScannerUseOps
                 if (bar.gameObject.activeInHierarchy)
                 {
                     barFrames++;
+                    if (barFrames == 8 && !runner.Recorder.StillPending) // the scan light over the paper: the machine in use
+                        runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_scanning_{Screen.width}x{Screen.height}.png"));
                     worstBar = Mathf.Min(worstBar, Top(bar, false) - paper.FaceTop);
                 }
             }
