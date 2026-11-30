@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "stamp_use (use-stamps): day 12, one case recorded as a 30 fps SEQ at 1920x1080 then 1280x1024. Stamp APPROVED on the passport, DENIED on paper 0 and paper 1, a second stamp on the passport, a stamp at the edge of paper 0, TAB with a paper under the rack, the hand-back. Frames are read by eye; the asserts are the rig's aim.* and setup.* lines."
+   "text": "stamp_use (use-stamps): day 12, one case recorded as a 30 fps SEQ at 1920x1080 then 1280x1024. Stamp APPROVED on the passport, DENIED on paper 1 and paper 2 (refused: only the passport takes a verdict), a second stamp on the passport (AlreadyStamped), the first stamp at the right edge of the passport (second resolution), TAB from the office view, the hand-back. Frames are read by eye; the asserts are the rig's aim.* and setup.* lines."
   },
   {
    "op": "title"
@@ -160,7 +160,7 @@
   {
    "op": "stampAim",
    "text": "Approved",
-   "n": 1,
+   "n": -1,
    "name": "a1_twice"
   },
   {
@@ -172,20 +172,12 @@
    "name": "use_a1_twice"
   },
   {
-   "op": "stampAim",
-   "text": "Approved",
-   "n": 2,
-   "name": "a1_edge",
-   "x": 0.985,
-   "y": 0.03
-  },
-  {
    "op": "wait",
    "f": 0.5
   },
   {
-   "op": "still",
-   "name": "use_a1_edge"
+   "op": "stampView",
+   "n": 0
   },
   {
    "op": "stampTab",
@@ -250,7 +242,9 @@
    "op": "stampAim",
    "text": "Approved",
    "n": -1,
-   "name": "b1_appr_pass"
+   "name": "b1_edge",
+   "x": 0.985,
+   "y": 0.03
   },
   {
    "op": "wait",
@@ -258,7 +252,7 @@
   },
   {
    "op": "still",
-   "name": "use_b1_appr_pass"
+   "name": "use_b1_edge"
   },
   {
    "op": "stampAim",
@@ -291,7 +285,7 @@
   {
    "op": "stampAim",
    "text": "Approved",
-   "n": 1,
+   "n": -1,
    "name": "b1_twice"
   },
   {
@@ -303,20 +297,12 @@
    "name": "use_b1_twice"
   },
   {
-   "op": "stampAim",
-   "text": "Approved",
-   "n": 2,
-   "name": "b1_edge",
-   "x": 0.985,
-   "y": 0.03
-  },
-  {
    "op": "wait",
    "f": 0.5
   },
   {
-   "op": "still",
-   "name": "use_b1_edge"
+   "op": "stampView",
+   "n": 0
   },
   {
    "op": "stampTab",
