@@ -438,6 +438,8 @@ public static class SwitchboardRig
                 foreach (DocumentField f in d.fields)
                     if (f.category == ClueCategory.Destination)
                         values.Add(f.value);
+        if (inst != null)
+            values.Add(InterviewPresenter.CaseFor(inst, null, null, null, false, false).claimPlace); // the greeting line names the place only too
         measured = values.Count == 0 ? "no Destination field" : string.Join(" | ", values);
         return values.Count > 0 && values.TrueForAll(v => v != null && !v.EndsWith(")", StringComparison.Ordinal));
     }
