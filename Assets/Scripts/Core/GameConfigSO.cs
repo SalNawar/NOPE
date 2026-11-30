@@ -30,6 +30,10 @@ public sealed class GameConfigSO : ScriptableObject
     [Min(0)]
     public int legendaryBonusPay = 15;
 
+    /// <summary>Extra pay for a right detention (a traveller who breaks the law; Saleh: DETAIN gets a real payoff).</summary>
+    [Min(0)]
+    public int detainBonusPay = 10;
+
     [Header("Citations (one penalty per wrong decision)")]
     /// <summary>Wrong decisions per day forgiven with a warning only (no money penalty; the slip says so); 0 fines every mistake (Saleh: "one free warning but configurable and tunable").</summary>
     [Min(0)]

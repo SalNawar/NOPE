@@ -35,6 +35,9 @@ public static class VerdictRules
     public static bool IsCorrect(DeskStamp verdict, bool shouldAccept, bool curedAtDesk, bool breaksLaw) =>
         verdict == DeskStamp.Detained ? breaksLaw : IsCorrect(verdict == DeskStamp.Approved, shouldAccept, curedAtDesk);
 
+    /// <summary>The extra pay of a right detention (call it for a correct verdict only): <paramref name="bonus"/> when the traveller was detained, else 0.</summary>
+    public static int DetainBonus(bool detained, int bonus) => detained ? bonus : 0;
+
     /// <summary>True when <paramref name="verdict"/> detains a traveller who broke no law (<paramref name="breaksLaw"/> false): wrong, the one citation ("Detained a traveller who broke no law").</summary>
     public static bool IsWrongDetention(DeskStamp verdict, bool breaksLaw) => verdict == DeskStamp.Detained && !breaksLaw;
 
