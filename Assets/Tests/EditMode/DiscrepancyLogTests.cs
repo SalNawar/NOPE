@@ -344,6 +344,20 @@ public class DiscrepancyLogTests
     }
 
     [Test]
+    public void TwoDisagreeingPapers_ShadeAsProof_AndAnAnswerAgainstAPaper_ShadesAsHint()
+    {
+        CompareEvidence deben = Paper(0, ClueCategory.Currency, "Deben", false), denarius = Paper(1, ClueCategory.Currency, "Denarius", true);
+        CompareEvidence said = CompareEvidence.ForAnswer(ClueCategory.Currency, "Denarius", true);
+        Discrepancy cross = DiscrepancyLog.Prove(deben, denarius, ClaimNation, ClaimEra, Traveller);
+        FindingKind crossKind = FindingRules.Classify(deben, denarius, cross, ClaimNation, ClaimEra, Traveller);
+        Assert.AreEqual(FindingShade.Proof, FindingShades.Of(crossKind, cross != null));
+        Discrepancy none = DiscrepancyLog.Prove(deben, said, ClaimNation, ClaimEra, Traveller);
+        FindingKind hintKind = FindingRules.Classify(deben, said, none, ClaimNation, ClaimEra, Traveller);
+        Assert.IsNull(none);
+        Assert.AreEqual(FindingShade.Hint, FindingShades.Of(hintKind, none != null));
+    }
+
+    [Test]
     public void OneProofPerCategory_TheCrossProofAndTheRecordProofOfOneCategory_DocumentOnce()
     {
         var log = new DiscrepancyLog();
