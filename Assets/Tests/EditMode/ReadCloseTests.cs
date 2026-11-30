@@ -2,8 +2,8 @@ using NUnit.Framework;
 
 /// <summary>
 /// The papers' real sizes and the read-close lift (doc-read-close, Saleh
-/// 2026-11-11: "A: lift to read"): the table at rest, the lift's scale against
-/// the type bars, the clamp inside the frame, and a pick that outlives a
+/// 2026-11-11: "A: lift to read"): the table at rest, the lift's fill of the
+/// room (read-lift-size), the clamp inside the frame, and a pick that outlives a
 /// settle. The arts' aspects are the templates' (FormLook.aspect); the type
 /// shares are measured in the doc-legibility report (cap pixels over the
 /// paper's pixel height at 1920x1080).
@@ -20,8 +20,8 @@ public class ReadCloseTests
         ("TC-520 contract", FormFrame.BottomBand, 0.7728f, 7.3f / 449.0f, 3.0f / 449.0f),
     };
 
-    /// <summary>The reading view's pixels per metre at the paper (doc-legibility REPORT 3.2): 756 at 1920x1080, 509 at 1280x1024.</summary>
-    private static readonly (int w, int h, float ppm, float valueBar)[] Screens = { (1920, 1080, 756f, 11f), (1280, 1024, 509f, 9f) };
+    /// <summary>The reading view's pixels per metre at the paper (doc-legibility REPORT 3.2): 756 at 1920x1080, 509 at 1280x1024; and the brief's bars for the smallest value (read-lift-size: 16 px at 1920x1080, 13 px at 1280x1024).</summary>
+    private static readonly (int w, int h, float ppm, float valueBar)[] Screens = { (1920, 1080, 756f, 16f), (1280, 1024, 509f, 13f) };
 
     [Test]
     public void TheSizeTable_KeepsTheRealWidthRatios_AndTheFolderIsTheLargest()
@@ -50,42 +50,44 @@ public class ReadCloseTests
         Assert.Less(passport / 0.65435f, folderH);
     }
 
+    /// <summary>read-lift-size: every kind other than the open passport (ReadClose.PageFrame) fills the room inside the 16 px margin and above the band on the axis that limits first, never past it; the card's and the ticket's smallest values then reach the brief's bars.</summary>
     [Test]
-    public void TheLift_BringsEveryKindsSmallestValueToTheBar_AtBothScreens()
+    public void TheLift_FillsTheRoomForEveryKind_AtBothScreens()
     {
         var table = new PaperRealSizes();
+        float margin = table.passportMarginPx;
         foreach ((int w, int h, float ppm, float valueBar) in Screens)
             foreach ((string name, FormFrame frame, float aspect, float value, float label) in Kinds)
             {
+                if (frame == FormFrame.Booklet)
+                    continue;
                 float heightPx = table.RestWidth(frame, aspect) / aspect * ppm, widthPx = heightPx * aspect;
-                float bottom = table.bottomMargin * h;
-                float magnify = ReadClose.Magnify(value * heightPx, label * heightPx, table.valueCapPx, table.labelCapPx, widthPx, heightPx, w, h, bottom, table.topCrop);
-                Assert.GreaterOrEqual(value * heightPx * magnify, valueBar - 1e-3f, $"{name} at {w}x{h}: its smallest value");
-                Assert.LessOrEqual(widthPx * magnify, w + 1e-2f, $"{name} at {w}x{h}: inside the frame");
-                Assert.LessOrEqual(heightPx * magnify, (h - bottom) * (1f + table.topCrop) + 1e-2f, $"{name} at {w}x{h}: at most the crop share over the room");
-                bool fills = widthPx * magnify >= w - 1e-2f || heightPx * magnify >= (h - bottom) * (1f + table.topCrop) - 1e-2f;
-                if (w == 1920 && label > 0f)
-                    Assert.IsTrue(label * heightPx * magnify >= table.labelCapPx - 1e-3f || fills, $"{name}: its smallest label reaches the label bar (9 px), or the paper fills the frame");
+                float bottom = table.bottomMargin * h, roomW = w - 2f * margin, roomH = h - margin - bottom;
+                float magnify = ReadClose.Fill(widthPx, heightPx, roomW, h - margin, bottom);
+                Assert.LessOrEqual(widthPx * magnify, roomW + 1e-2f, $"{name} at {w}x{h}: inside the side margins");
+                Assert.LessOrEqual(heightPx * magnify, roomH + 1e-2f, $"{name} at {w}x{h}: under the top margin, above the band");
+                Assert.IsTrue(widthPx * magnify >= roomW - 1e-2f || heightPx * magnify >= roomH - 1e-2f, $"{name} at {w}x{h}: fills the room on one axis");
+                if (frame == FormFrame.Card || frame == FormFrame.Ticket)
+                    Assert.GreaterOrEqual(value * heightPx * magnify, valueBar - 1e-3f, $"{name} at {w}x{h}: its smallest value");
             }
     }
 
     [Test]
-    public void Magnify_NeverShrinks_AndAsksNothingForNoText()
+    public void Fill_NeverShrinks_AndStopsAtTheAxisThatLimitsFirst()
     {
-        Assert.AreEqual(1f, ReadClose.Magnify(20f, 10f, 11f, 8f, 100f, 100f, 1920f, 1080f, 97f), "print already readable");
-        Assert.AreEqual(1f, ReadClose.Magnify(0f, 0f, 11f, 8f, 100f, 100f, 1920f, 1080f, 97f), "no text");
-        Assert.AreEqual(1f, ReadClose.Magnify(2f, 0f, 11f, 8f, 2000f, 100f, 1920f, 1080f, 97f), "a paper wider than the screen does not shrink");
-        Assert.AreEqual(5.5f, ReadClose.Magnify(2f, 0f, 11f, 8f, 100f, 100f, 1920f, 1080f, 97f), 1e-4f);
-        Assert.AreEqual(4f, ReadClose.Magnify(5f, 2f, 11f, 8f, 100f, 100f, 1920f, 1080f, 97f), 1e-4f, "the label asks more than the value");
-        Assert.AreEqual(1.4f, ReadClose.Magnify(1f, 0f, 11f, 8f, 100f, 1000f, 1920f, 1080f, 80f, 0.4f), 1e-3f, "a tall paper may pass the room by the crop share (1000 * 1.4 px)");
+        Assert.AreEqual(1f, ReadClose.Fill(2000f, 100f, 1920f, 1080f, 97f), "a paper wider than the screen does not shrink");
+        Assert.AreEqual(1f, ReadClose.Fill(0f, 0f, 1920f, 1080f, 97f), "no size");
+        Assert.AreEqual((1080f - 97f) / 100f, ReadClose.Fill(100f, 100f, 1920f, 1080f, 97f), 1e-4f, "a square paper is held by the height");
+        Assert.AreEqual(1920f / 400f, ReadClose.Fill(400f, 100f, 1920f, 1080f, 97f), 1e-4f, "a wide paper is held by the width");
+        Assert.AreEqual(1.4f * 920f / 1000f, ReadClose.Fill(100f, 1000f, 1920f, 1000f, 80f, 0.4f), 1e-3f, "a tall paper may pass the room by the crop share");
     }
 
     [Test]
-    public void Magnify_OfTheWholePassport_FitsTheScreenUnderAMarginAboveTheBand()
+    public void Fill_OfTheWholePassport_FitsTheScreenUnderAMarginAboveTheBand()
     {
-        // D74: the screen height less the margin, the band kept clear, no crop: a 158 x 241 px sheet that asks 6 x lifts 3.99 x at most, and its top edge stays on the screen
+        // D74: the screen height less the margin, the band kept clear, no crop: a 158 x 241 px sheet fills the room, and its top edge stays on the screen
         const float Margin = 16f, Band = 97f;
-        float m = ReadClose.Magnify(2f, 1.3f, 11f, 8f, 158f, 241.4f, 1920f, 1080f - Margin, Band, 0f);
+        float m = ReadClose.Fill(158f, 241.4f, 1920f, 1080f - Margin, Band, 0f);
         Assert.AreEqual((1080f - Margin - Band) / 241.4f, m, 1e-3f);
         (float x, float y) = ReadClose.Clamp(960f, 1000f, 158f * m / 2f, 241.4f * m / 2f, 1920f, 1080f, Band);
         Assert.LessOrEqual(y + 241.4f * m / 2f, 1080f + 1e-3f, "the top edge is on the screen");

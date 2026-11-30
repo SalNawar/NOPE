@@ -1068,8 +1068,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// drawn now: the sheet turned to face the eye, moved toward it by
     /// <paramref name="ratio"/> (HeldOnTop: in front of every prop) and grown
     /// so it shows <paramref name="magnify"/> times its face-on size at rest
-    /// (ReadClose.Magnify: its smallest printed value and label, measured on
-    /// its texts, at the type bars, the paper inside the frame), its centre
+    /// (ReadClose.Fill: it fills the room above the bottom band), its centre
     /// at <paramref name="at"/> (ReadClose.Clamp: no edge leaves the screen,
     /// the bottom band clear). False when the paper is behind the eye.
     /// </summary>
@@ -1084,7 +1083,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         // face-on at its rest depth: pixels per metre there
         float perMetre = eye.pixelHeight / (2f * Mathf.Tan(eye.fieldOfView * 0.5f * Mathf.Deg2Rad) * centre.z);
         float h = worldH * perMetre, w = sheet.TransformVector(Size.x, 0f, 0f).magnitude * perMetre;
-        (float valueShare, float labelShare) = LeastCapShares(worldH);
         PaperRealSizes knobs = _config.readClose;
         // D74 for every paper kind (lift-whole-2): the lifted paper lies whole on the screen (a margin round it, no crop, the band still clear)
         bool whole = knobs.passportMarginPx > 0f;
@@ -1103,7 +1101,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         }
         else
         {
-            magnify = ReadClose.Magnify(valueShare * h, labelShare * h, knobs.valueCapPx, knobs.labelCapPx, w, h, Screen.width - 2f * margin, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
+            magnify = ReadClose.Fill(w, h, Screen.width - 2f * margin, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
             (x, y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f + margin, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
         }
         _readBox = Rect.MinMaxRect(x - w * magnify / 2f, y - h * magnify / 2f, x + w * magnify / 2f, y + h * magnify / 2f);
@@ -1121,32 +1119,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
             return false;
         at = eye.transform.position + direction * (centre.z * ratio / along);
         return true;
-    }
-
-    /// <summary>The cap height of the smallest value (a Value or a Hand text) and of the smallest label printed on the sheet (a sheet with neither: its smallest printed line is the value), each as a share of the sheet's world height <paramref name="worldH"/> (0: none): the fonts' cap lines at the texts' sizes, as the reader sees them.</summary>
-    private (float value, float label) LeastCapShares(float worldH)
-    {
-        float value = float.MaxValue, label = float.MaxValue, other = float.MaxValue;
-        foreach (TMP_Text text in sheet.GetComponentsInChildren<TMP_Text>(false))
-        {
-            bool data = text.name == nameof(FormTextRole.Value) || text.name == nameof(FormTextRole.Hand);
-            if (string.IsNullOrWhiteSpace(text.text) || text.font == null || text.font.faceInfo.pointSize <= 0f)
-                continue;
-            float capLocal = text.font.faceInfo.capLine / text.font.faceInfo.pointSize * text.fontSize * TmpFormText.WorldEmPerFontSize;
-            float share = text.transform.TransformVector(0f, capLocal, 0f).magnitude / worldH;
-            if (share <= 0f)
-                continue;
-            if (data)
-                value = Mathf.Min(value, share);
-            else if (text.name == nameof(FormTextRole.Label))
-                label = Mathf.Min(label, share);
-            else
-                other = Mathf.Min(other, share);
-        }
-        // a paper of printed lines only (the citation slip: no value, no label) is read at its smallest line, as a value is
-        if (value == float.MaxValue && label == float.MaxValue)
-            value = other;
-        return (value == float.MaxValue ? 0f : value, label == float.MaxValue ? 0f : label);
     }
 
     /// <summary>Where a point the press met on the drawn paper lies at rest (DeskDraggable.PressAtRest): on a lifted paper, the same point of the sheet in its rest pose, so a drag begun on it holds it as at rest; else the point itself.</summary>
