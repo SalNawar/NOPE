@@ -515,25 +515,25 @@ public sealed class Guide
     }
 
     /// <summary>
-    /// Records <paramref name="e"/>: every open step it completes is done (a
-    /// later step done early stays done; the prompt still asks the first
-    /// open one), and when none is left the FTUE is over. True when a step
-    /// was done.
+    /// Records <paramref name="e"/>: the last open step it completes is done, and
+    /// so is every set step before it (the prompt follows the player, so it never
+    /// asks again for what the player has passed), and when none is left the FTUE
+    /// is over. True when a step was done.
     /// </summary>
     public bool Record(GuideState state, GuideEvent e)
     {
         if (!FtueOpen(state))
             return false;
-        bool any = false;
-        foreach (GuideStep step in Content.ftue ?? new List<GuideStep>())
-            if (step != null && !state.ftueSteps.Contains(step.id) && step.Matches(e))
-            {
-                state.ftueSteps.Add(step.id);
-                any = true;
-            }
-        if (any && CurrentStep(state) == null)
+        List<GuideStep> steps = Content.ftue ?? new List<GuideStep>();
+        int last = steps.FindLastIndex(s => s != null && !state.ftueSteps.Contains(s.id) && s.Matches(e));
+        if (last < 0)
+            return false;
+        for (int i = 0; i <= last; i++)
+            if (steps[i] != null && steps[i].IsSet && !state.ftueSteps.Contains(steps[i].id))
+                state.ftueSteps.Add(steps[i].id);
+        if (CurrentStep(state) == null)
             state.ftueDone = true;
-        return any;
+        return true;
     }
 
     /// <summary>The player skips the FTUE: it is over (Settings and the F1 card replay it).</summary>

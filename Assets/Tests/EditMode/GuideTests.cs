@@ -60,6 +60,23 @@ public class GuideTests
         ftueDone = "Done."
     };
 
+    /// <summary>The seven steps of day 1 (world_source.json guide.ftue), in their order.</summary>
+    private static GuideContent DayOneContent()
+    {
+        GuideContent content = Content();
+        content.ftue = new List<GuideStep>
+        {
+            Step("call", GuideAction.Call),
+            Step("desk", GuideAction.OnDesk, "paper:TC-101"),
+            Step("inspect", GuideAction.Inspect, "paper:TC-101"),
+            Step("destination", GuideAction.Compare, "rulebook", ClueCategory.Destination),
+            Step("expiry", GuideAction.Compare, "calendar", ClueCategory.Expiry),
+            Step("stamp", GuideAction.Stamp, "stamp_rack"),
+            Step("handback", GuideAction.HandBack, "counter"),
+        };
+        return content;
+    }
+
     [Test]
     public void PagesOn_GrowWithTheRamp_ByDayThenAuthoredOrder()
     {
@@ -117,7 +134,7 @@ public class GuideTests
     }
 
     [Test]
-    public void Ftue_StepsCompleteByTheirActions_ALaterOneEarly_ThenOver()
+    public void Ftue_StepsCompleteByTheirActions_ALaterOneDoesTheEarlierOnes_ThenOver()
     {
         var guide = new Guide(Content(), Ramp());
         var state = new GuideState();
@@ -127,15 +144,33 @@ public class GuideTests
         Assert.IsFalse(guide.Record(state, new GuideEvent(GuideAction.Inspect)), "no step waits for it");
         Assert.IsTrue(guide.Record(state, new GuideEvent(GuideAction.Call)));
         Assert.AreEqual("desk", guide.CurrentStep(state).id);
-        Assert.IsTrue(guide.Record(state, new GuideEvent(GuideAction.HandBack)), "a later step done early");
-        Assert.AreEqual("desk", guide.CurrentStep(state).id, "the prompt still asks the first open step");
-        Assert.IsTrue(guide.Record(state, new GuideEvent(GuideAction.OnDesk, form: "TC-230")));
         Assert.IsFalse(guide.Record(state, new GuideEvent(GuideAction.Compare, ClueCategory.Expiry)), "not the destination");
-        Assert.IsTrue(guide.Record(state, new GuideEvent(GuideAction.Compare, ClueCategory.Destination)));
+        Assert.IsTrue(guide.Record(state, new GuideEvent(GuideAction.Compare, ClueCategory.Destination)), "a later step done early");
+        Assert.AreEqual("back", guide.CurrentStep(state).id, "the prompt follows the player: the desk step is done with it");
+        Assert.IsTrue(guide.Record(state, new GuideEvent(GuideAction.HandBack)));
         Assert.IsNull(guide.CurrentStep(state));
         Assert.IsTrue(state.ftueDone);
         Assert.IsFalse(Guide.FtueOpen(state));
-        CollectionAssert.AreEqual(new[] { "call", "back", "desk", "dest" }, state.ftueSteps);
+        CollectionAssert.AreEqual(new[] { "call", "desk", "dest", "back" }, state.ftueSteps);
+    }
+
+    [Test]
+    public void Ftue_AStampAndAHandBack_SkipTheCalendarStepAndTheOnesBeforeIt()
+    {
+        var guide = new Guide(DayOneContent(), Ramp());
+        var state = new GuideState();
+        guide.Record(state, new GuideEvent(GuideAction.Call));
+        guide.Record(state, new GuideEvent(GuideAction.OnDesk, form: "TC-101"));
+        guide.Record(state, new GuideEvent(GuideAction.Inspect));
+        guide.Record(state, new GuideEvent(GuideAction.Compare, ClueCategory.Destination));
+        Assert.AreEqual("expiry", guide.CurrentStep(state).id);
+        Assert.AreEqual(5, guide.StepNumber(state));
+        Assert.IsTrue(guide.Record(state, new GuideEvent(GuideAction.Stamp)));
+        Assert.AreEqual("handback", guide.CurrentStep(state).id, "the stamp is done, so the calendar step is over");
+        Assert.AreEqual(7, guide.StepNumber(state));
+        Assert.IsFalse(state.ftueDone);
+        Assert.IsTrue(guide.Record(state, new GuideEvent(GuideAction.HandBack)));
+        Assert.IsTrue(state.ftueDone, "the hand-back ends the FTUE");
     }
 
     [Test]
