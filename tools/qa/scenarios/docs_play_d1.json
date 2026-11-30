@@ -1,0 +1,129 @@
+{
+ "name": "docs_play_d1",
+ "owner": "PERSON-PLAY",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "docs_play_d1 (audit documents-33, Saleh 2026-10-19: 'how did this pass your checks?'). Day 1, real input only: the passport is dragged from the counter and dropped, inspect mode opens, a value is picked and let go, the paper rests. Stills at 1920x1080 and 1280x1024. This is the play check that the pixel sweeps lacked: it moves, drops and inspects a document the way a player does."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "counterDrag",
+   "name": "c_passport_1080",
+   "text": "office"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "dropped_1080"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "inspect_1080"
+  },
+  {
+   "op": "personPick",
+   "text": "Destination",
+   "name": "pick_1080"
+  },
+  {
+   "op": "personHeld",
+   "text": "held",
+   "name": "held_1080"
+  },
+  {
+   "op": "personRightClick"
+  },
+  {
+   "op": "personHeld",
+   "text": "none",
+   "name": "let_go_1080"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "rest_1080"
+  },
+  {
+   "op": "camres",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "rest_1280"
+  }
+ ]
+}
