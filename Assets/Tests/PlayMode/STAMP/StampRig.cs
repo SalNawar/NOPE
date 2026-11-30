@@ -54,6 +54,9 @@ using Object = UnityEngine.Object;
 /// <item><c>stampHold</c> (text = the dater; key = Escape, Q, A, Tab or RightClick): R5 (BUG-55b), the dater held over
 /// the passport, the key, then the button let go; asserted as <c>hold.&lt;name&gt;</c> (nothing stamped, the hold
 /// ended, the dater home).</item>
+/// <item><c>stampCarry</c> (text = the dater; path; inspect mode on in the reading view): the dater is carried to the passport and held there
+/// 20 frames, then let go; asserted as <c>carry.noLift.&lt;name&gt;</c>, <c>.targetStill</c>, <c>.dieOnPointer</c> and <c>aim.&lt;name&gt;</c>
+/// (no read lift while a desk object is held: the target stays at rest under the held tool, and the stamp lands where the player let go).</item>
 /// <item><c>stampDump</c>: the desk's state (rack, papers, folder, daters, machines, view) into stamp_report.txt.</item>
 /// </list>
 /// </summary>
@@ -82,6 +85,7 @@ public static class StampRig
         QaRunner.RegisterOp("stampView", View);
         QaRunner.RegisterOp("stampStack", Stack);
         QaRunner.RegisterOp("stampHold", Hold);
+        QaRunner.RegisterOp("stampCarry", Carry);
         QaRunner.RegisterOp("stampInkCulture", InkCulture);
     }
 
@@ -1944,6 +1948,119 @@ public static class StampRig
         runner.Assert($"hold.{name}", Owner, fails.Count == 0, measured,
             $"{which} dater held over the passport, then {key}, then the left button let go there" + (fails.Count > 0 ? "; FAIL: " + string.Join("; ", fails) : string.Empty));
         Report(runner, $"== hold.{name}: {(fails.Count == 0 ? "PASS" : "FAIL")} {measured}");
+        yield return QaGame.Frames(15);
+    }
+
+    // ---------------- stampCarry ----------------
+
+    /// <summary>Frames the carried dater hangs still over the passport before the let-go (a player pauses to aim).</summary>
+    private const int CarryPause = 20;
+
+    /// <summary>
+    /// The dater (text) is carried along the path to the passport with inspect mode on, held there <see cref="CarryPause"/> frames, then let go
+    /// (V1 and V3 of the owner's recording of 2026-11-30: the passport lifted under the carried stamp, the die jumped toward the screen's middle
+    /// and the let-go pressed nothing). Every frame from the pick-up to the let-go it logs the read lift, the passport's screen area over its rest
+    /// area and, over the pause's last 10 frames, the die's distance from the pointer. Asserted: carry.noLift.&lt;name&gt; (no lifted frame),
+    /// carry.targetStill.&lt;name&gt; (the area stays within 5 % of rest), carry.dieOnPointer.&lt;name&gt; (the die's foot on the desk within 25 px of
+    /// the pointer at 1080p), aim.&lt;name&gt; (the press is Stamped, or AlreadyStamped after a verdict, prints once or not at all, within 3 mm of the
+    /// pointer's spot). A set-up fault (inspect mode off, the spot in the lift's bottom band, no pause over the passport) is setup.carry.&lt;name&gt;.
+    /// </summary>
+    private static IEnumerator Carry(QaRunner runner, QaStep step)
+    {
+        DeskStampTray tray = Tray();
+        Camera cam = Cam();
+        string name = QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "carry" : step.name);
+        string which = Which(step.text);
+        Clickable dater = Dater(tray, which);
+        Transform die = Die(tray, which);
+        DeskDraggable drag = dater.GetComponent<DeskDraggable>();
+        yield return QaGame.Until(() => drag.enabled && !tray.IsMoving && !tray.IsCarrying, 10f, $"the {which} dater to take input");
+        DeskDocument passport = Paper(tray, -1);
+        Vector2 from = QaGame.ScreenPoint(dater.gameObject) ?? throw new InvalidOperationException($"the {which} dater is off the screen.");
+        runner.Input.Set(from, false); // the pointer rests on the dater's rack, off every paper: the passport is at rest when measured
+        yield return QaGame.Frames(10);
+        yield return QaGame.Until(() => Papers().All(x => !x.IsSliding) && !DeskDocument.ReadLifted, 10f, "the papers to settle");
+        yield return QaGame.UntilCameraStill(5f);
+        Rect restRect = QaGame.ScreenRect(passport.gameObject) ?? throw new InvalidOperationException("stampCarry: the passport is off the screen.");
+        float restArea = restRect.width * restRect.height;
+        Vector2 to = GrabPoint(tray, passport, cam);
+        QaPath path = QaPaths.Drag(QaRunner.ParseKind(step.path), from, to, new Vector2(Screen.width, Screen.height));
+        float band = (float)QaGame.Field(QaGame.Field(QaGame.Field(passport, "_config"), "readClose"), "bottomMargin") * Screen.height;
+        float scale = Screen.height / 1080f;
+
+        bool hadVerdict = tray.HasVerdict;
+        int passportPrints = Prints(passport);
+        int carried = 0, liftedFrames = 0, pausedOnPassport = 0;
+        float biggest = 1f, smallest = 1f, farthest = 0f;
+        Vector3 expected = default;
+        bool aimedThere = false;
+        yield return FixedStep(Stroke());
+
+        IEnumerator Stroke()
+        {
+            // The pick-up and the drag up to the release; then the pause over the passport, the button still down; then the let-go.
+            for (int i = 0; i < path.ReleaseIndex + CarryPause; i++)
+            {
+                QaPathSample sample = i < path.ReleaseIndex ? path.Samples[i] : new QaPathSample(path.End, true);
+                runner.Input.Set(sample.Position, sample.Down);
+                yield return null;
+                if (!tray.IsCarrying)
+                    continue;
+                carried++;
+                if (DeskDocument.ReadLifted)
+                    liftedFrames++;
+                if (QaGame.ScreenRect(passport.gameObject) is Rect now)
+                {
+                    float grown = now.width * now.height / restArea;
+                    biggest = Mathf.Max(biggest, grown);
+                    smallest = Mathf.Min(smallest, grown);
+                }
+                if (i >= path.ReleaseIndex)
+                    pausedOnPassport++;
+                if (i >= path.ReleaseIndex + CarryPause - 10)
+                {
+                    Vector3 foot = die.position - Up(tray) * Height(tray, die.position); // the die's spot on the desk plane
+                    farthest = Mathf.Max(farthest, (Screen2(foot, cam) - path.End).magnitude);
+                }
+            }
+            Ray atRelease = cam.ScreenPointToRay(path.End);
+            aimedThere = HitBoxes(passport, atRelease, out float d);
+            expected = aimedThere ? atRelease.GetPoint(d) : default;
+            runner.Input.Set(path.End, false);
+            for (int frames = 0; frames < 240; frames++)
+            {
+                yield return null;
+                if (frames > 3 && !tray.IsMoving && !tray.IsCarrying)
+                    break;
+            }
+        }
+
+        StampPress want = hadVerdict ? StampPress.AlreadyStamped : StampPress.Stamped;
+        float off = (tray.LastPressPoint - expected).magnitude;
+        int newPrints = Prints(passport) - passportPrints;
+        var setup = new List<string>();
+        if (!passport.Inspecting)
+            setup.Add("inspect mode is off, the passport takes no read lift");
+        if (path.End.y < band)
+            setup.Add($"the pointer's spot (y {path.End.y:0}) lies in the lift's bottom band (below y {band:0})");
+        if (!aimedThere)
+            setup.Add("the pointer's spot was not on the passport at the let-go");
+        if (pausedOnPassport < CarryPause)
+            setup.Add($"the dater was carried {pausedOnPassport} of {CarryPause} frames of the pause");
+        var fails = new List<string>();
+        if (tray.LastPress != want)
+            fails.Add($"press {tray.LastPress}, expected {want}");
+        if (off > 0.003f)
+            fails.Add($"landed {Mm(off)} from the pointer's spot (max 3 mm)");
+        if (newPrints != (want == StampPress.Stamped ? 1 : 0))
+            fails.Add($"{newPrints} print(s) on the passport");
+        string detail = $"{which} dater, {QaRunner.ParseKind(step.path)} path to the passport at {path.End} ({Screen.width}x{Screen.height}), {carried} carried frames";
+        runner.Assert($"setup.carry.{name}", Owner, setup.Count == 0, setup.Count == 0 ? "held" : $"{setup.Count} set-up fault(s)", setup.Count == 0 ? detail : string.Join("; ", setup));
+        runner.Assert($"carry.noLift.{name}", Owner, liftedFrames == 0, $"{liftedFrames} of {carried} carried frames lifted", $"{detail}; the passport takes no read lift while the dater is held");
+        runner.Assert($"carry.targetStill.{name}", Owner, biggest <= 1.05f && smallest >= 0.95f, $"area {smallest:0.00} to {biggest:0.00} times its rest", $"{detail}; rest {restRect.width:0}x{restRect.height:0} px (max 5 % either way)");
+        runner.Assert($"carry.dieOnPointer.{name}", Owner, farthest <= 25f * scale, $"{farthest:0} px", $"{detail}; the die's foot from the pointer over the pause's last 10 frames (max {25f * scale:0} px)");
+        runner.Assert($"aim.{name}", Owner, fails.Count == 0, $"{tray.LastPress}, {Mm(off)} off, prints +{newPrints}", detail + (fails.Count > 0 ? "; FAIL: " + string.Join("; ", fails) : string.Empty));
+        Report(runner, $"== carry.{name}: lifted {liftedFrames}/{carried}, area {smallest:0.00}..{biggest:0.00}, die {farthest:0} px, press {tray.LastPress}, {Mm(off)} off; {detail}{(setup.Count > 0 ? "; SET-UP: " + string.Join("; ", setup) : string.Empty)}");
         yield return QaGame.Frames(15);
     }
 }

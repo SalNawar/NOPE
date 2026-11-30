@@ -652,12 +652,12 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         Clicked?.Invoke(this, slot);
     }
 
-    /// <summary>In inspect mode, the box under the pointer tints, and the paper asks for the read-close lift (not from the bottom band the lift keeps clear: there the lifted paper would leave the pointer and drop back under it again).</summary>
+    /// <summary>In inspect mode, the box under the pointer tints, and the paper asks for the read-close lift (not from the bottom band the lift keeps clear: there the lifted paper would leave the pointer and drop back under it again). Not while a desk object is held: the lift would move the target under the held tool.</summary>
     public void OnPointerMove(PointerEventData eventData)
     {
         _over = true;
         SetHovered(Inspecting && click != null && click.Interactable ? SlotUnder(eventData) : -1);
-        _pointerOn = Inspecting && _config != null && eventData.position.y >= _config.readClose.bottomMargin * Screen.height;
+        _pointerOn = _config != null && DeskViewRules.HoverLifts(Inspecting, HoldRegistry.Desk.IsHolding, eventData.position.y >= _config.readClose.bottomMargin * Screen.height);
         if (!_pointerOn)
         {
             ReadTurns.Leave(GetInstanceID());
@@ -1064,9 +1064,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     private Vector3 _restLocal, _restScale = Vector3.one;
     private Quaternion _restTurn = Quaternion.identity;
 
-    /// <summary>True when the paper takes the read-close lift now: it holds the turn, inspect mode is on, the pointer is over it, it lies on the desk, takes input and is not dragged, carried or docked.</summary>
+    /// <summary>True when the paper takes the read-close lift now: it holds the turn, inspect mode is on, the pointer is over it, it lies on the desk, takes input, is not dragged, carried or docked, and nothing else on the desk is held (a held stamp aims at the paper at rest).</summary>
     private bool ReadWanted => _config != null && _readEye != null && ReadTurns.Lifted == GetInstanceID() && DeskView.PapersOpen && ((Inspecting && _pointerOn) || _pinned)
-        && click != null && click.Interactable && (drag == null || !drag.IsDragging) && !_carry.Running && !_docked && Zone == DeskZone.Desk;
+        && click != null && click.Interactable && (drag == null || !drag.IsDragging) && !HoldRegistry.Desk.IsHolding && !_carry.Running && !_docked && Zone == DeskZone.Desk;
 
     /// <summary>Each frame: the lift's clock moves toward lifted or rest over readClose.seconds (at once under Reduced Motion); a paper that no longer takes the lift gives up its turn.</summary>
     private void StepReadClose(float dt)
