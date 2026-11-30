@@ -58,4 +58,19 @@ public class CityWeatherTests
         Assert.AreEqual(0f, (yb - ya + 128f + 256f) % 256f - 128f, 0.1f, "and in y (mod 256)");
         Assert.AreEqual((0f, 0f), CityWeather.RainSource(5.0, 900f, 256, true));
     }
+
+    [Test]
+    public void SplashSource_HoldsWithinAStep_MovesOnNextStep_StaysInTile_AndHoldsUnderReducedMotion()
+    {
+        (float x0, float y0) = CityWeather.SplashSource(1.01, 0.1, 512, false);
+        Assert.AreEqual((x0, y0), CityWeather.SplashSource(1.09, 0.1, 512, false), "one step, one place");
+        Assert.AreNotEqual((x0, y0), CityWeather.SplashSource(1.11, 0.1, 512, false), "the next step moves on");
+        for (int i = 0; i < 200; i++)
+        {
+            (float x, float y) = CityWeather.SplashSource(i * 0.1, 0.1, 512, false);
+            Assert.That(x, Is.InRange(0f, 511f));
+            Assert.That(y, Is.InRange(0f, 511f));
+        }
+        Assert.AreEqual((0f, 0f), CityWeather.SplashSource(5.0, 0.1, 512, true));
+    }
 }

@@ -274,6 +274,8 @@ public sealed class CityR17Stage : IDisposable
                 for (int l = 0; l < _config.rainLayers.Length; l++)
                     if (_config.rainLayers[l].afterPlane == plane)
                         DrawRainLayer(cmd, fr, l);
+            if (state.Rain && plane == _config.splashAfterPlane && _stepKinds[i] == StepKind.Plane)
+                DrawSplashes(cmd, fr);
         }
         DrawSpots(cmd);
         if (state.Rain)
@@ -438,6 +440,50 @@ public sealed class CityR17Stage : IDisposable
         rx -= (float)(_f.ShiftX * layer.parallax * layer.scale);
         Sprite(cmd, PassAlpha, _rain[l], RainTileSize, RainTileSize, new CityR17Rect(rx, ry, fr.W * layer.scale, fr.H * layer.scale), view,
             new Vector4(layer.color.r, layer.color.g, layer.color.b, layer.alpha), NoHaze);
+    }
+
+    /// <summary>Splash flecks in a band along the bottom of the view (city-43), the pattern flashing to a new place every splashStep seconds.</summary>
+    private void DrawSplashes(CommandBuffer cmd, CityR17Framing fr)
+    {
+        if (_config.splashAlpha <= 0f)
+            return;
+        _splash ??= SplashTile(_config.splashFlecks, 2353 + 7);
+        double h = fr.H * _config.splashBand;
+        (float sx, float sy) = CityWeather.SplashSource(_f.Seconds, _config.splashStep, SplashTileSize, _f.Reduced);
+        Color c = _config.splashColor;
+        Sprite(cmd, PassAlpha, _splash, SplashTileSize, SplashTileSize, new CityR17Rect(sx, sy, fr.W, h), RectMatrix(_x0, _y0 + fr.H - h, fr.W, h),
+            new Vector4(c.r, c.g, c.b, _config.splashAlpha), NoHaze);
+    }
+
+    private const int SplashTileSize = 512;
+    private Texture2D _splash;
+
+    /// <summary>The splash tile: small flat flecks, each a 4 px line with a 2 px crown above it (a drop's splash seen side on); wraps on both edges.</summary>
+    private static Texture2D SplashTile(int flecks, int seed)
+    {
+        var px = new Color32[SplashTileSize * SplashTileSize];
+        for (int i = 0; i < px.Length; i++)
+            px[i] = new Color32(255, 255, 255, 0);
+        var rng = new System.Random(seed);
+        for (int i = 0; i < flecks; i++)
+        {
+            int x = rng.Next(SplashTileSize), y = rng.Next(SplashTileSize);
+            byte v = (byte)(120 + rng.Next(136));
+            for (int k = 0; k < 4; k++)
+                px[y * SplashTileSize + (x + k) % SplashTileSize].a = v;
+            for (int k = 1; k < 3; k++)
+                px[((y + SplashTileSize - 1) % SplashTileSize) * SplashTileSize + (x + k) % SplashTileSize].a = (byte)(v / 2);
+        }
+        var tex = new Texture2D(SplashTileSize, SplashTileSize, TextureFormat.RGBA32, false, true)
+        {
+            name = "City R17 splash tile",
+            wrapMode = TextureWrapMode.Repeat,
+            filterMode = FilterMode.Point,
+            hideFlags = HideFlags.DontSave,
+        };
+        tex.SetPixels32(px);
+        tex.Apply(false, true);
+        return tex;
     }
 
     private const int RainTileSize = 1024;
@@ -980,6 +1026,8 @@ public sealed class CityR17Stage : IDisposable
             foreach (Texture2D t in _rain)
                 if (t != null)
                     CityR17.Release(t);
+        if (_splash != null)
+            CityR17.Release(_splash);
         CityR17.Release(_sprite);
         CityR17.Release(_lamp);
         CityR17.Release(_quad);

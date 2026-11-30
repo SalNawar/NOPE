@@ -38,4 +38,17 @@ public static class CityWeather
         double period = (double)tile * RainSlantRun, s = seconds * speed % period;
         return ((float)(s / RainSlantRun), (float)((period - s) % period));
     }
+
+    /// <summary>
+    /// Where the splash tile is read from at a time: it jumps to a new place every <paramref name="step"/> seconds (a hash of the step number),
+    /// so the flecks seem to flash and move on. Both parts lie in 0 to tile; fixed at 0 under Reduced Motion.
+    /// </summary>
+    public static (float x, float y) SplashSource(double seconds, double step, int tile, bool reduced)
+    {
+        if (reduced || step <= 0.0)
+            return (0f, 0f);
+        uint n = (uint)(long)Math.Floor(seconds / step);
+        uint a = n * 2654435761u, b = (n + 1013904223u) * 2246822519u;
+        return ((a >> 8) % (uint)tile, (b >> 8) % (uint)tile);
+    }
 }
