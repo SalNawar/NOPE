@@ -93,7 +93,7 @@ public static class DocsOverlapOps
 
     /// <summary>
     /// <c>liftedClutter</c> (documents-27): in the desk view, SPACE (inspect mode) and the pointer on the first paper on the desk lift it to read: asserts
-    /// <c>liftedClutter.&lt;name&gt;</c> that the Skip button, the compare strip and the stamp plate words show nothing (alpha 0); then SPACE again and the pointer
+    /// <c>liftedClutter.&lt;name&gt;</c> that the Skip button, the compare strip and the stamp words the lifted paper covers show nothing (alpha 0); then SPACE again and the pointer
     /// away: asserts <c>liftedClutter.&lt;name&gt;.back</c> that they show again.
     /// </summary>
     private static IEnumerator ClutterOp(QaRunner runner, QaStep step)
@@ -154,11 +154,26 @@ public static class DocsOverlapOps
             if (bar != null)
                 Take("strip", bar.TryGetComponent(out CanvasGroup cg) ? cg.alpha : 1f);
         }
+        bool lifted = DeskDocument.TryReadBox(out Rect read);
         foreach (DeskStampTray t in Object.FindObjectsByType<DeskStampTray>(FindObjectsInactive.Exclude))
             foreach (TMPro.TextMeshPro w in t.GetComponentsInChildren<TMPro.TextMeshPro>(false))
-                if (w.name == "Word")
+                if (w.name == "Word" && (!lifted || read.Overlaps(ScreenBox(w)))) // a word beside the lifted paper keeps showing (gp-stamp-faces fault 6, V4); stampPlateWatch asserts it
                     Take("word", w.alpha);
         return (DeskDocument.ReadLifted, worst, seen);
+    }
+
+    /// <summary>The word's screen box (pixels, y up) through the main camera, as DeskStampTray's lift rule takes it.</summary>
+    private static Rect ScreenBox(TMPro.TextMeshPro word)
+    {
+        Camera cam = Camera.main;
+        Bounds wb = word.GetComponent<MeshRenderer>().bounds;
+        Rect on = Rect.MinMaxRect(float.MaxValue, float.MaxValue, float.MinValue, float.MinValue);
+        for (int i = 0; cam != null && i < 8; i++)
+        {
+            Vector3 p = cam.WorldToScreenPoint(wb.center + Vector3.Scale(wb.extents, new Vector3((i & 1) * 2 - 1, (i >> 1 & 1) * 2 - 1, (i >> 2 & 1) * 2 - 1)));
+            on = Rect.MinMaxRect(Mathf.Min(on.xMin, p.x), Mathf.Min(on.yMin, p.y), Mathf.Max(on.xMax, p.x), Mathf.Max(on.yMax, p.y));
+        }
+        return on;
     }
 
     private static DeskDocument _placed;
