@@ -35,6 +35,14 @@ public static class QaCityDepth
         c.spotSize = new Vector2(1500f, 400f);
     }
 
+    /// <summary>Logs the city's smoothed CPU cost of a frame (look-city: the hall windows halve their rate while it is over budgetMs).</summary>
+    public static void Cpu()
+    {
+        CityR17 city = Object.FindAnyObjectByType<CityR17>();
+        CityR17ConfigSO c = Resources.Load<CityR17ConfigSO>(CityR17.ConfigResource);
+        Debug.Log($"QA look-city: city cpu {(city != null ? city.CpuMs : -1f):0.00} ms, budget {c.budgetMs} ms, window fps knob {c.windowFps}");
+    }
+
     /// <summary>Puts the knobs back as <see cref="Off"/> or <see cref="Beacon"/> saved them.</summary>
     public static void On()
     {

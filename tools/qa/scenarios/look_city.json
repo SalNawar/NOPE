@@ -61,6 +61,10 @@
       "f": 10
     },
     {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
+    },
+    {
       "op": "key",
       "key": "A"
     },
@@ -72,6 +76,10 @@
       "op": "record",
       "name": "lc_city_day_1920",
       "f": 10
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
     },
     {
       "op": "key",
@@ -105,6 +113,10 @@
       "f": 10
     },
     {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
+    },
+    {
       "op": "key",
       "key": "A"
     },
@@ -116,6 +128,10 @@
       "op": "record",
       "name": "lc_city_rain_1920",
       "f": 10
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
     },
     {
       "op": "key",
@@ -149,6 +165,10 @@
       "f": 10
     },
     {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
+    },
+    {
       "op": "key",
       "key": "A"
     },
@@ -160,6 +180,10 @@
       "op": "record",
       "name": "lc_city_night_1920",
       "f": 10
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
     },
     {
       "op": "move",
@@ -233,6 +257,10 @@
       "f": 10
     },
     {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
+    },
+    {
       "op": "key",
       "key": "A"
     },
@@ -244,6 +272,10 @@
       "op": "record",
       "name": "lc_city_day_1280",
       "f": 10
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
     },
     {
       "op": "key",
@@ -277,6 +309,10 @@
       "f": 10
     },
     {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
+    },
+    {
       "op": "key",
       "key": "A"
     },
@@ -288,6 +324,10 @@
       "op": "record",
       "name": "lc_city_rain_1280",
       "f": 10
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
     },
     {
       "op": "key",
@@ -321,6 +361,10 @@
       "f": 10
     },
     {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
+    },
+    {
       "op": "key",
       "key": "A"
     },
@@ -332,6 +376,10 @@
       "op": "record",
       "name": "lc_city_night_1280",
       "f": 10
+    },
+    {
+      "op": "call",
+      "target": "QaCityDepth.Cpu"
     },
     {
       "op": "move",
