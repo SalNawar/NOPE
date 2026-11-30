@@ -36,7 +36,8 @@ using Object = UnityEngine.Object;
 /// die's face stops within 0.5 mm of the surface it met (no sink); a refused one prints nothing. The case's
 /// layout is its own line, <c>setup.&lt;name&gt;</c> (GATE-20: a set-up failure is never an aim miss): red when the
 /// case asked was not laid out (no rulebook over the passport, no 3-paper stack, no pressable point, or the aim
-/// point could not be found); the aim is then n/a unless its stroke failed too.</item>
+/// point could not be found); the aim is then n/a unless its stroke failed too. With target2 "slam" it also takes a still on the
+/// frame the print lands (<c>aim.&lt;name&gt;.slam_&lt;W&gt;x&lt;H&gt;.png</c>).</item>
 /// <item><c>stampRegrab</c> (as stampAim): the same try, then the dater pressed again 2 frames after the let-go
 /// and dragged (R4 c): asserted as <c>aim.&lt;name&gt;</c>, also that the re-grab carried nothing until the stroke
 /// ended and the print landed.</item>
@@ -1019,7 +1020,7 @@ public static class StampRig
         Sounds.Fired += hear;
         float minFace = float.MaxValue, minBody = float.MaxValue;
         string dieAtRelease = "-";
-        int carriedDuringStroke = 0, regrabbed = 0;
+        int carriedDuringStroke = 0, regrabbed = 0, slamStill = 0;
         bool strokeSeen = false;
         string dragged = "nothing";
         try
@@ -1067,6 +1068,11 @@ public static class StampRig
                         minBody = Mathf.Min(minBody, Lowest(tray, r.bounds));
                 if (strokeSeen && tray.IsCarrying)
                     carriedDuringStroke++;
+                if (step.target2 == "slam" && slamStill == 0 && AllPrints() > allPrints && !runner.Recorder.StillPending)
+                {
+                    slamStill = frames; // the frame the print lands: the dater's slam, the machine in use
+                    runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"aim.{name}.slam_{Screen.width}x{Screen.height}.png"));
+                }
                 if (frames == regrabAt)
                 {
                     // R4 (c): the player presses the dater again within 100 ms of the let-go and drags.
