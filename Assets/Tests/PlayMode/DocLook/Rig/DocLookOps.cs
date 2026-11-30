@@ -252,6 +252,7 @@ public static partial class DocLookOps
             lifted++;
             Rect top = up[up.Count - 1];
             (float value, float label, float wrapped) = LeastCaps(paper, camera, out string who);
+            int overlaps = LiftTexts(runner, paper, camera, $"{id}_{papers.IndexOf(paper)}_{Screen.width}x{Screen.height}");
             float bottomPx = ((DeskConfigSO)QaGame.Field(paper, "_config")).readClose.bottomMargin * Screen.height;
             // D81 part D: an open passport lifts until the page under the click fills the height (the whole booklet passes the screen's edge): its bars are 20 px values and 12 px labels at 1080 lines (15 and 10 under)
             bool booklet = (FormFrame)QaGame.Field(paper, "_frame") == FormFrame.Booklet;
@@ -276,9 +277,9 @@ public static partial class DocLookOps
                 yield return runner.Input.Tap(UnityEngine.InputSystem.Key.Space);
             float downStep = MostStep(top, down), back = Travel(down[down.Count - 1], rest);
             detail.Add(string.Format(CultureInfo.InvariantCulture,
-                "{0} {16}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px at ({5:0},{6:0})-({7:0},{8:0}), value {9:0.0} px{17}, label {10:0.0} px{11}, lift {12} frames, most step {13:0}% up {14:0}% down, back {15:0.0} px, smallest: {18}",
+                "{0} {16}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px at ({5:0},{6:0})-({7:0},{8:0}), value {9:0.0} px{17}, label {10:0.0} px{11}, lift {12} frames, most step {13:0}% up {14:0}% down, back {15:0.0} px, smallest: {18}, {19} text pairs overlap",
                 paper.name, rest.width, rest.height, top.width, top.height, top.xMin, top.yMin, top.xMax, top.yMax, value, label, fills ? " (fills the frame)" : string.Empty,
-                frames, upStep * 100f, downStep * 100f, back, QaGame.Field(paper, "_frame"), value + 1e-3f < valueBarNow ? $" (under the {valueBarNow} px bar)" : string.Empty, who));
+                frames, upStep * 100f, downStep * 100f, back, QaGame.Field(paper, "_frame"), value + 1e-3f < valueBarNow ? $" (under the {valueBarNow} px bar)" : string.Empty, who, overlaps));
             if (!booklet && !fills) // read-lift-size: every paper kind fills the room above the band
                 wrong.Add($"{paper.name} does not fill the frame ({top.width:0}x{top.height:0} px)");
             if (!fills && value + 1e-3f < valueBarNow) // lift-whole-2: a paper that fills the frame at its whole-paper cap may stay under the bar
@@ -385,6 +386,39 @@ public static partial class DocLookOps
         }
         at = default;
         return false;
+    }
+
+    /// <summary>
+    /// Writes lifttexts_&lt;name&gt;.tsv (one row a printed text of <paramref name="paper"/>: role, text, cap height in px, mesh bounds on the
+    /// screen) and returns how many pairs of texts overlap (small-type-forms: a larger print must not run into its neighbour).
+    /// </summary>
+    private static int LiftTexts(QaRunner runner, DeskDocument paper, Camera camera, string name)
+    {
+        var rows = new List<string> { "role	text	capPx	x	y	w	h" };
+        var rects = new List<Rect>();
+        foreach (TMP_Text text in paper.Sheet.GetComponentsInChildren<TMP_Text>(false))
+        {
+            if (string.IsNullOrWhiteSpace(text.text) || !(text.GetComponent<Renderer>() is Renderer r) || !r.enabled || !paper.PrintShows(text) || text.font == null)
+                continue;
+            Bounds b = text.textBounds;
+            float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 p = camera.WorldToScreenPoint(text.transform.TransformPoint(new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, 0f)));
+                x0 = Mathf.Min(x0, p.x); x1 = Mathf.Max(x1, p.x); y0 = Mathf.Min(y0, p.y); y1 = Mathf.Max(y1, p.y);
+            }
+            var box = Rect.MinMaxRect(x0, y0, x1, y1);
+            rects.Add(box);
+            rows.Add(string.Join("	", text.name, text.text.Replace((char)10, (char)32), CapPixels(text, camera).ToString("0.0", CultureInfo.InvariantCulture),
+                                 box.x.ToString("0"), box.y.ToString("0"), box.width.ToString("0"), box.height.ToString("0")));
+        }
+        System.IO.File.WriteAllLines(System.IO.Path.Combine(runner.OutDir, $"lifttexts_{QaRunner.Safe(name)}.tsv"), rows);
+        int pairs = 0;
+        for (int i = 0; i < rects.Count; i++)
+            for (int j = i + 1; j < rects.Count; j++)
+                if (rects[i].Overlaps(rects[j]))
+                    pairs++;
+        return pairs;
     }
 
     /// <summary>The smallest value's (Value or Hand) and the smallest label's cap height on the screen on <paramref name="paper"/> (pixels; 0: none).</summary>
