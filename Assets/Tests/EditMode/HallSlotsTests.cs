@@ -243,6 +243,25 @@ public class HallSlotsTests
         Assert.AreEqual(3, files.Count, "runs differ: every alternate shows in some run");
     }
 
+    private static string HallSlotsAsset([CallerFilePath] string here = "")
+    {
+        const string source = "Assets/Data/Config/HallSlots_Default.asset";
+        return File.ReadAllText(File.Exists(source) ? source : Path.Combine(Path.GetDirectoryName(here), "..", "..", "..", source));
+    }
+
+    [Test]
+    public void Banners_AndBoardPlate_HangBelowTheBoothWindowsTopEdge()
+    {
+        // The booth window shows the hall from canvas y 137 (1280x1024) to 170 (1920x1080) down: art above it is never seen (hall-art-17).
+        string yaml = HallSlotsAsset();
+        foreach (string id in new[] { "13-flag-left-cloth", "14-flag-right-cloth", "15-departure-board-frame" })
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(yaml, "- id: " + id + @"\r?\n(?:.*\r?\n){2}\s+x: \d+\r?\n\s+y: (\d+)");
+            Assert.IsTrue(m.Success, id);
+            Assert.GreaterOrEqual(int.Parse(m.Groups[1].Value), 175, id + " hangs in the part of the canvas the window shows");
+        }
+    }
+
     [Test]
     public void Problems_NameEachSlotsMistake()
     {
