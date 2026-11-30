@@ -1,0 +1,307 @@
+{
+ "name": "stamp_use",
+ "owner": "use-stamps",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "stamp_use (use-stamps): day 12, one case recorded as a 30 fps SEQ at 1920x1080 then 1280x1024. Stamp APPROVED on the passport, DENIED on paper 0 and paper 1, a second stamp on the passport, a stamp at the edge of paper 0, TAB with a paper under the rack, the hand-back. Frames are read by eye; the asserts are the rig's aim.* and setup.* lines."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "stampDump",
+   "name": "d12",
+   "text": "cases"
+  },
+  {
+   "op": "stampRackWatch",
+   "n": 1,
+   "name": "a1"
+  },
+  {
+   "op": "recStart",
+   "name": "use_a1"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "n": 45
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "still",
+   "name": "use_a1_open"
+  },
+  {
+   "op": "stampAim",
+   "text": "Approved",
+   "n": -1,
+   "name": "a1_appr_pass"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_a1_appr_pass"
+  },
+  {
+   "op": "stampAim",
+   "text": "Denied",
+   "n": 0,
+   "name": "a1_deny_p0"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_a1_deny_p0"
+  },
+  {
+   "op": "stampAim",
+   "text": "Denied",
+   "n": 1,
+   "name": "a1_deny_p1"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_a1_deny_p1"
+  },
+  {
+   "op": "stampAim",
+   "text": "Approved",
+   "n": -1,
+   "name": "a1_twice"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_a1_twice"
+  },
+  {
+   "op": "stampAim",
+   "text": "Approved",
+   "n": 0,
+   "x": 0.985,
+   "y": 0.03,
+   "name": "a1_edge"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_a1_edge"
+  },
+  {
+   "op": "stampTab",
+   "name": "a1"
+  },
+  {
+   "op": "still",
+   "name": "use_a1_tabbed"
+  },
+  {
+   "op": "stampHandBack",
+   "n": 0,
+   "name": "a1"
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "stampRackWatch",
+   "n": 0,
+   "name": "a1"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "n": 45
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "stampRackWatch",
+   "n": 1,
+   "name": "b1"
+  },
+  {
+   "op": "recStart",
+   "name": "use_b1"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "n": 45
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "still",
+   "name": "use_b1_open"
+  },
+  {
+   "op": "stampAim",
+   "text": "Approved",
+   "n": -1,
+   "name": "b1_appr_pass"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_b1_appr_pass"
+  },
+  {
+   "op": "stampAim",
+   "text": "Denied",
+   "n": 0,
+   "name": "b1_deny_p0"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_b1_deny_p0"
+  },
+  {
+   "op": "stampAim",
+   "text": "Denied",
+   "n": 1,
+   "name": "b1_deny_p1"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_b1_deny_p1"
+  },
+  {
+   "op": "stampAim",
+   "text": "Approved",
+   "n": -1,
+   "name": "b1_twice"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_b1_twice"
+  },
+  {
+   "op": "stampAim",
+   "text": "Approved",
+   "n": 0,
+   "x": 0.985,
+   "y": 0.03,
+   "name": "b1_edge"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_b1_edge"
+  },
+  {
+   "op": "stampTab",
+   "name": "b1"
+  },
+  {
+   "op": "still",
+   "name": "use_b1_tabbed"
+  },
+  {
+   "op": "stampHandBack",
+   "n": 0,
+   "name": "b1"
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "stampRackWatch",
+   "n": 0,
+   "name": "b1"
+  }
+ ]
+}
