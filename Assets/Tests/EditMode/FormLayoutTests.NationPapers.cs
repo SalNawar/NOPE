@@ -54,6 +54,10 @@ public partial class FormLayoutTests
         Assert.AreEqual(1, marks.Count, "a card, a paper with no watermark block");
         Assert.AreEqual("Crown", marks[0].Text);
         Assert.AreEqual(0, Of(FormLayout.Layout(Card(), CardData(), 520f, M, new FakeMeasure()), FormItemKind.Watermark).Count(), "no nation, no mark");
-        Assert.AreEqual(1, Of(FormLayout.Layout(Booklet(), BookletData(), 520f, M, new FakeMeasure()), FormItemKind.Watermark).Count(), "a passport keeps its own");
+        FormData passport = BookletData();
+        passport.Emblem = "Crown";
+        PlacedForm page = FormLayout.Layout(Booklet(), passport, 520f, M, new FakeMeasure());
+        Assert.AreEqual(1, Of(page, FormItemKind.Watermark).Count(), "a passport shows the large mark under its page too");
+        Assert.AreEqual(1, Of(page, FormItemKind.Emblem).Count(), "beside the header's small emblem");
     }
 }
