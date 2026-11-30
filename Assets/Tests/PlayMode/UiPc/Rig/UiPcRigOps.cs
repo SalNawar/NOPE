@@ -868,6 +868,8 @@ public static class UiPcRigOps
                 if (((RectTransform)front.transform).rect == before && front.transform.position == beforePos)
                     break;
             }
+            runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"app_{id}_{Screen.width}x{Screen.height}.png")); // pc-28: each window as the player sees it
+            yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the app still");
             RectTransform glass = front != null ? front.GetComponentInParent<Canvas>(true)?.rootCanvas.transform as RectTransform : null;
             if (glass == null)
                 misfit.Add(id + ": no window in front");
