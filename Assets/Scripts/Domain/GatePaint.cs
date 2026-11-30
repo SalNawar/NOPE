@@ -251,11 +251,6 @@ public static class GatePaint
             canvas.Annulus(e.X - ox, e.Y - oy, 25f, 28f, Brass, BrassDeep);
             canvas.Annulus(l.X - ox, l.Y - oy, 0f, 13f, BrassLight, BrassDeep);
             canvas.Annulus(l.X - ox, l.Y - oy, 0f, 10f, new GateColour(58, 36, 26), new GateColour(34, 20, 14));
-            for (int p = 0; p < periods; p++)
-            {
-                BoardPoint pip = layout.CallPip(d, p, periods);
-                canvas.Annulus(pip.X - ox, pip.Y - oy, 0f, 8f, SlateWell, Ink);
-            }
         }
 
         for (int m = 0; m < dials; m++)
