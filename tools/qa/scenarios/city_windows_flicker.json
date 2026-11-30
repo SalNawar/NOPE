@@ -37,6 +37,10 @@
       "f": 22
     },
     {
+      "op": "wait",
+      "f": 2
+    },
+    {
       "op": "record",
       "name": "citywin_office_h5",
       "f": 1.5,
