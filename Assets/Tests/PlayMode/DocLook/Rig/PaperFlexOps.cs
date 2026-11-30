@@ -85,6 +85,13 @@ public static class PaperFlexOps
         // the swing lasts 0.2 s and the editor hitches when the cover opens: a frame over 30 ms hides the swing's peak, so the bend is judged on a run without one (PageTurnBowTests judges it at 60 frames a second)
         runner.Assert(id + ".turn", Owner, most >= 0.005f || longest > 0.03f, measured, "the turning passport pages bend 5 mm or more (documents-20)");
         runner.Assert(id + ".rest", Owner, rest <= 0f, measured, "the passport lies stiff at rest");
+        // a short drag on the counter and back shuts the cover again (PaperCover.Update), so the next passportFlex step finds a shut passport
+        Vector2 aside = press + new Vector2(60f, 0f);
+        runner.Input.Set(press, true);
+        yield return QaGame.Frames(2);
+        yield return runner.Input.MoveTo(aside, 10);
+        runner.Input.Set(aside, false);
+        yield return QaGame.Frames(40);
     }
 
     /// <summary>
