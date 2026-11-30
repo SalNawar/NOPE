@@ -511,7 +511,7 @@ public static partial class DocLookOps
         string peak = string.Empty;
         Rect widestRect = default;
         bool stillTaken = false;
-        Vector3 plateWorld = ShutRightPoint(cam, lid); // the shut lid's right edge, taken now while the lid is shut: the plate does not move, the lid's box does
+        Vector3 plateWorld = ShutRightPoint(cam, lid) + Vector3.right * UiMotion.Knobs.scannerPaintedLidInset; // the shut lid's right edge where the bake stood it (before the inset), taken now while the lid is shut: the plate does not move, the lid does
         float overPlate = float.MinValue, plateAt = 0f, plateLid = 0f; // the worst lid right edge past the plate edge, both measured in the same frame
         float end = Time.unscaledTime + Mathf.Max(0.5f, step.f);
         while (Time.unscaledTime < end)

@@ -144,6 +144,7 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
     public void BindPaintedLid(Transform lid)
     {
         _paintedLid = lid;
+        lid.position += Vector3.left * UiMotion.Knobs.scannerPaintedLidInset; // draws the hinge in: the open lid lay on the wood past the brass plate (scanner-top-view)
         // Opens no wider than MotionKnobs.scannerPaintedLidAngle: the baked pose swings the lid out past the frame's right edge in the desk view.
         Quaternion baked = lid.localRotation;
         float bakedAngle = Quaternion.Angle(Quaternion.identity, baked);
