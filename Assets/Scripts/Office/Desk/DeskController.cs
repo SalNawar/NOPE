@@ -2027,12 +2027,11 @@ public sealed partial class DeskController : MonoBehaviour
         scanner.HoldOpen(true);
         Vector3 from = paper.CarriedFrom;
         List<Vector3> way = Points(DockPath.OnTo(Tuple(from), Tuple(scanner.DockPoint(MachineDock.Bed)), Casings(), Grow(paper), config.dockClearance));
-        // eased in and out over the whole way (scanner-eject: on the desk's spring it rushed up over the casing and past the bed in two frames)
         paper.Carry(way, scanner.DockFacing(MachineDock.Bed), WaySeconds(from, way), () =>
         {
             scanner.HoldOpen(false);
             ApplyLive(paper);
-        }, () => scanner.HoldOpen(false), true);
+        }, () => scanner.HoldOpen(false));
         ApplyLive(paper);
         Sounds.Play(SoundCues.ScannerStart);
     }
