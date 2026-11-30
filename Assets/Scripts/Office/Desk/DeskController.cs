@@ -508,7 +508,9 @@ public sealed partial class DeskController : MonoBehaviour
         // Only a machine that takes this paper gives way: a refused paper is held clear of it, so it does not slide off after the release (Saleh item 14).
         IPaperDock over = DockAt(PaperFootprint(paper, settled), settled.y);
         bool overMachine = over != null && MachineIntake.Accepts(over.Machine, feed);
-        return Inward(footprint, at, grow, paper.Zone == DeskZone.Desk, where, overMachine, null, false, feed);
+        // A desk paper with no verdict yet is not taken at the counter (DropOutcome.NotStamped): it is held clear of the counter, so the release does not push it off (Saleh item 14).
+        bool offCounter = _state.ZoneOf(paper.Index) == DeskZone.Desk && !(stamps != null && stamps.HasVerdict);
+        return Inward(footprint, at, grow, paper.Zone == DeskZone.Desk, where, overMachine, null, offCounter, feed);
     }
 
     /// <summary>PaperBound's buffer (a paper's four corners).</summary>
