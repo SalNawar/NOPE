@@ -100,6 +100,8 @@ public static class FlowQaOps
             QaRunner.RegisterOp("qaSnap", Snap);
         if (!QaRunner.IsKnownOp("qaTexts"))
             QaRunner.RegisterOp("qaTexts", Texts);
+        if (!QaRunner.IsKnownOp("qaChipNote"))
+            QaRunner.RegisterOp("qaChipNote", ChipNote);
         if (!QaRunner.IsKnownOp("qaHas"))
             QaRunner.RegisterOp("qaHas", Has);
         if (!QaRunner.IsKnownOp("qaMotion"))
@@ -370,6 +372,34 @@ public static class FlowQaOps
         }
         runner.Assert($"has.{step.name}", Owner, hit != null, hit != null ? $"'{Short(hit)}'" : "not shown",
             hit != null ? $"'{step.text}' is on screen" : $"no visible text holds '{step.text}'");
+    }
+
+    /// <summary>qaChipNote (name): asserts <c>chipnote.name</c>, the chip reader's note is shown whole inside the frame (8 px margin) and covers no other text.</summary>
+    private static IEnumerator ChipNote(QaRunner runner, QaStep step)
+    {
+        yield return QaGame.Frames(3);
+        var screen = new Rect(0f, 0f, UnityEngine.Screen.width, UnityEngine.Screen.height);
+        DeskHardware hardware = Object.FindFirstObjectByType<DeskHardware>();
+        TMP_Text note = hardware != null && hardware.ChipNote != null ? hardware.ChipNote.GetComponent<TMP_Text>() : null;
+        Shown s = note != null ? Read(note, screen, 0f) : null;
+        string why = s == null ? "the note is not on screen" : null;
+        if (s != null)
+        {
+            Rect r = s.Rect;
+            if (r.xMin < 8f || r.yMin < 8f || r.xMax > screen.width - 8f || r.yMax > screen.height - 8f)
+                why = $"the note box {r} leaves the frame {screen.size}";
+            else
+                foreach (TMP_Text t in Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                {
+                    Shown o = t == note ? null : Read(t, screen, 0f);
+                    if (o != null && Shared(r, o.Rect) > 1f)
+                    {
+                        why = $"the note covers '{Short(o.Words)}' ({PathOf(o.Text)})";
+                        break;
+                    }
+                }
+        }
+        runner.Assert($"chipnote.{step.name}", Owner, why == null, why ?? "whole in the frame, covers no text", "the chip note is inside the frame and covers no text");
     }
 
     private static IEnumerator Texts(QaRunner runner, QaStep step)
