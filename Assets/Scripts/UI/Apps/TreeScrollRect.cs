@@ -38,8 +38,9 @@ public sealed class TreeScrollRect : ScrollRect
     public void SetRows(IReadOnlyList<float> tops) => _rows = tops ?? Array.Empty<float>();
 
     /// <summary>Glides the scroll to a row's top once it has been still for a moment (not while a drag or a wheel moves it).</summary>
-    private void LateUpdate()
+    protected override void LateUpdate()
     {
+        base.LateUpdate();
         if (content == null || _rows.Count == 0 || viewRect == null)
             return;
         float y = Scroll.y;
