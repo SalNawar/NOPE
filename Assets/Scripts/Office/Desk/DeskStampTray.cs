@@ -490,6 +490,23 @@ public sealed class DeskStampTray : MonoBehaviour
     /// <summary>The word plate's width over its dater's width, its height over its width, its thickness (metres) and its text's share of the plate: wide enough that APPROVED keeps a cap height of 11 px at 1080p in the stamp view (the stamp-plates-ink run).</summary>
     private const float PlateOverhang = 1.3f, PlateAspect = 0.3f, PlateThickness = 0.004f, PlateTextShare = 0.9f;
 
+    /// <summary>The bounds of a dater's look.</summary>
+    private static Bounds LookBounds(Renderer[] look)
+    {
+        Bounds b = look[0].bounds;
+        foreach (Renderer r in look)
+            b.Encapsulate(r.bounds);
+        return b;
+    }
+
+    /// <summary>The width (m) a dater's look takes across the readout's lean: both plates take the wider dater's, so both words print at one size and one stroke weight (gp-stamp-faces: the smaller APPROVED dater's word was thin and grey).</summary>
+    public static float DaterAcross(Renderer[] look, Quaternion facing)
+    {
+        Bounds b = LookBounds(look);
+        Vector3 right = facing * Vector3.right;
+        return Mathf.Abs(right.x) * b.size.x + Mathf.Abs(right.z) * b.size.z;
+    }
+
     /// <summary>
     /// Puts the verdict word on the dater <paramref name="kind"/> as a 3D plate
     /// (D63; Saleh: the stamps carry their words): a cream slab
@@ -499,19 +516,18 @@ public sealed class DeskStampTray : MonoBehaviour
     /// verdict's ink and the daters' own font. It rides the dater's root (a
     /// lift, a stroke and the way back), has no click box and is no old part of
     /// the painted desk (its name's "StandIn_" prefix). Does nothing without
-    /// the dater, its look or the font.
+    /// the dater, its look or the font. <paramref name="minAcross"/> is the
+    /// least width (m) of the dater the plate fits (both plates take the wider one).
     /// </summary>
-    public void WearWord(DeskStamp kind, Renderer[] look, Quaternion facing)
+    public void WearWord(DeskStamp kind, Renderer[] look, Quaternion facing, float minAcross = 0f)
     {
         Clickable click = kind == DeskStamp.Approved ? approvedStamp : kind == DeskStamp.Denied ? deniedStamp : null;
         if (click == null || look == null || look.Length == 0 || daterFont == null)
             return;
         Transform root = click.transform;
-        Bounds b = look[0].bounds;
-        foreach (Renderer r in look)
-            b.Encapsulate(r.bounds);
+        Bounds b = LookBounds(look);
         Vector3 right = facing * Vector3.right;
-        float across = Mathf.Abs(right.x) * b.size.x + Mathf.Abs(right.z) * b.size.z;
+        float across = Mathf.Max(DaterAcross(look, facing), minAcross);
         float width = across * PlateOverhang, height = width * PlateAspect;
         bool approved = kind == DeskStamp.Approved;
 
@@ -552,6 +568,31 @@ public sealed class DeskStampTray : MonoBehaviour
         word.rectTransform.sizeDelta = new Vector2(width * PlateTextShare, height * PlateTextShare);
         word.rectTransform.localPosition = new Vector3(0f, 0f, -0.0002f);
         word.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+    }
+
+    /// <summary>The plate words keep off a lifted paper's print (documents-27), and only where it lies over them: a word the paper does not cover stays (gp-stamp-faces: both plates were blank at 1280x1024 beside a lifted slip).</summary>
+    private void KeepWordsOffLiftedPaper()
+    {
+        bool lifted = DeskDocument.TryReadBox(out Rect box);
+        Camera cam = Camera.main;
+        foreach ((TextMeshPro word, bool _) in _plateWords)
+        {
+            if (word == null)
+                continue;
+            bool covered = false;
+            if (lifted && cam != null)
+            {
+                Bounds wb = word.GetComponent<MeshRenderer>().bounds;
+                Rect on = Rect.MinMaxRect(float.MaxValue, float.MaxValue, float.MinValue, float.MinValue);
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 p = cam.WorldToScreenPoint(wb.center + Vector3.Scale(wb.extents, new Vector3((i & 1) * 2 - 1, (i >> 1 & 1) * 2 - 1, (i >> 2 & 1) * 2 - 1)));
+                    on = Rect.MinMaxRect(Mathf.Min(on.xMin, p.x), Mathf.Min(on.yMin, p.y), Mathf.Max(on.xMax, p.x), Mathf.Max(on.yMax, p.y));
+                }
+                covered = box.Overlaps(on);
+            }
+            word.alpha = covered || (lifted && cam == null) ? 0f : 1f;
+        }
     }
 
     /// <summary>The meshes of the rack's box: the drawer's Tray part or, for the built rack, every part (<paramref name="withoutDaters"/>: none of a dater's, wherever it is).</summary>
@@ -1288,11 +1329,9 @@ public sealed class DeskStampTray : MonoBehaviour
         if (DeskDocument.ReadLifted != _hintLifted)
         {
             _hintLifted = DeskDocument.ReadLifted;
-            foreach ((TextMeshPro word, bool _) in _plateWords)
-                if (word != null)
-                    word.alpha = _hintLifted ? 0f : 1f; // the plate words keep off a lifted paper's print (documents-27)
             Show();
         }
+        KeepWordsOffLiftedPaper();
         Vector3? hand = Hand(out Ray pointer);
         foreach (Handle handle in _handles)
             Move(handle, dt, hand, pointer);
