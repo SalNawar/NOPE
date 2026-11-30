@@ -76,8 +76,38 @@
    "f": 2.5
   },
   {
+   "op": "key",
+   "key": "Tab"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
    "op": "still",
    "name": "s01_top_rest"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "s01_top_rest"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1.0
   },
   {
    "op": "recStart",
@@ -88,8 +118,7 @@
    "name": "top_to_scanner",
    "path": "Plain",
    "target": "PaperTemplate(Clone)",
-   "x2": 0.89,
-   "y2": 0.43
+   "target2": "Scanner"
   },
   {
    "op": "wait",
@@ -101,6 +130,28 @@
   {
    "op": "still",
    "name": "s02_top_scanned"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "s02_top_scanned"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1.0
   },
   {
    "op": "call",

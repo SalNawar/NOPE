@@ -690,6 +690,24 @@ public static class UiPcRigOps
             var rt = (RectTransform)w.transform;
             var glass = w.GetComponentInParent<Canvas>(true)?.rootCanvas.transform as RectTransform;
             yield return Still(runner, "sweep_" + id + "_rest");
+            if (id == DesktopAppIds.Settings)
+            {
+                // use-pc: one track width and one start x for the five sliders (a label's text had moved each track)
+                var widths = new List<float>();
+                var lefts = new List<float>();
+                foreach (Slider slider in w.GetComponentsInChildren<Slider>(false))
+                {
+                    var c = new Vector3[4];
+                    ((RectTransform)slider.transform).GetWorldCorners(c);
+                    widths.Add(c[2].x - c[0].x);
+                    lefts.Add(c[0].x);
+                }
+                float spreadW = widths.Count > 0 ? Mathf.Max(widths.ToArray()) - Mathf.Min(widths.ToArray()) : 0f;
+                float spreadL = lefts.Count > 0 ? Mathf.Max(lefts.ToArray()) - Mathf.Min(lefts.ToArray()) : 0f;
+                runner.Assert("settings.sliders." + Screen.width, Owner, widths.Count == 5 && spreadW < 1.5f,
+                    $"{widths.Count} sliders, track widths differ by {spreadW:0.0} px, starts by {spreadL:0.0} px (two columns start apart by design)",
+                    "use-pc: the Settings sliders share one track width");
+            }
             Transform header = FindDeep(w.transform, "Header");
             if (header != null && glass != null && id != DesktopAppIds.Investigation)
             {
@@ -736,11 +754,29 @@ public static class UiPcRigOps
                 }
             }
             var close = (Button)typeof(DesktopWindow).GetField("closeButton", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(w);
-            if (close != null && w.IsOpen)
+            if (close != null && w.IsOpen && id != DesktopAppIds.Investigation) // the Lens screen has no title bar by design
             {
                 runner.Recorder.Begin(System.IO.Path.Combine(runner.OutDir, "seq", "sweep_" + id + "_close"));
                 yield return ClickObject(runner, close.transform);
-                yield return QaGame.Frames(30);
+                yield return QaGame.Frames(6);
+                // use-pc: while the window fades, every graphic in it fades with it (a ghost that outlives its window is a fault)
+                var group = w.GetComponent<CanvasGroup>();
+                float windowAlpha = group != null ? group.alpha : 1f;
+                string ghost = null;
+                if (group != null && windowAlpha < 0.9f)
+                    foreach (Graphic g in w.GetComponentsInChildren<Graphic>(false))
+                    {
+                        if (g.canvasRenderer.cull || g.color.a < 0.05f)
+                            continue;
+                        float inherited = g.canvasRenderer.GetInheritedAlpha();
+                        if (inherited > windowAlpha + 0.15f)
+                        {
+                            ghost = $"{g.transform.name} alpha {inherited:0.00} while its window is at {windowAlpha:0.00}";
+                            break;
+                        }
+                    }
+                if (ghost != null) faults.Add($"{id}: close ghost: {ghost}");
+                yield return QaGame.Frames(24);
                 runner.Recorder.Stop();
                 if (w.IsOpen) faults.Add($"{id}: still open after the close button");
             }
