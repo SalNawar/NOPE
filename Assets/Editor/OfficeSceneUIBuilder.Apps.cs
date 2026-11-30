@@ -372,13 +372,9 @@ public static partial class OfficeSceneUIBuilder
         // The right column: the PC basics (BUG-62; Reduce flashing is the Display group's), then Quit game.
         SettingsWindowController controller = GetOrAdd<SettingsWindowController>(win.gameObject);
         BuildSettingsBasics(controller, right);
-        Button quit = SettingsChoice(SettingsRow(right, "QuitRow"), "QuitButton", "startmenu.quit");
-        TMP_Text quitLabel = quit.transform.Find("Label").GetComponent<TMP_Text>();
-        TMP_Text forfeit = Text(quit.transform, QuitControl.WarningName, null, PcType.Body, quitLabel.alignment, Vector2.zero, Vector2.one, quitLabel.color,
-                                ThemeRoleId.Button, "startmenu.quitForfeit", FontStyles.Bold, ThemeTextKind.Button, true);
-        forfeit.margin = quitLabel.margin;
-        forfeit.raycastTarget = false;
-        forfeit.gameObject.SetActive(false);
+        Transform quitRow = SettingsRow(right, "QuitRow");
+        Button quit = BuildQuitChoice(quitRow, "QuitButton", "startmenu.quit");
+        Button quitTitle = BuildQuitChoice(quitRow, "QuitTitleButton", "startmenu.quitTitle");
 
         TMP_Text note = Text(right, "NoteText", null, PcType.Caption, TextAlignmentOptions.TopLeft, Vector2.zero, Vector2.one, Ink,
                              ThemeRoleId.WindowBody, "settings.note");
@@ -408,6 +404,7 @@ public static partial class OfficeSceneUIBuilder
         SetRef(so, "showShortcutsButton", shortcuts);
         SetRef(so, "shortcutsWindow", card);
         SetRef(so, "quitButton", quit);
+        SetRef(so, "quitTitleButton", quitTitle);
         so.ApplyModifiedProperties();
         win.gameObject.SetActive(false);
         return chrome;
@@ -496,6 +493,19 @@ public static partial class OfficeSceneUIBuilder
         Button choice = SettingsChoice(row, name, key);
         GetOrAdd<PcSwitch>(choice.gameObject);
         return choice;
+    }
+
+    /// <summary>A Quit choice in the Settings window: a choice plate with its hidden warning label, for a QuitControl.</summary>
+    private static Button BuildQuitChoice(Transform row, string name, string key)
+    {
+        Button button = SettingsChoice(row, name, key);
+        TMP_Text label = button.transform.Find("Label").GetComponent<TMP_Text>();
+        TMP_Text forfeit = Text(button.transform, QuitControl.WarningName, null, PcType.Body, label.alignment, Vector2.zero, Vector2.one, label.color,
+                                ThemeRoleId.Button, "startmenu.quitForfeit", FontStyles.Bold, ThemeTextKind.Button, true);
+        forfeit.margin = label.margin;
+        forfeit.raycastTarget = false;
+        forfeit.gameObject.SetActive(false);
+        return button;
     }
 
     /// <summary>A choice in a Settings row: a Button-role plate with its keyed label at Body size.</summary>

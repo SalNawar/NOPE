@@ -26636,6 +26636,12 @@
         "tier": "Flavour"
       },
       {
+        "key": "startmenu.quitTitle",
+        "text": "Quit to title",
+        "gloss": "None",
+        "tier": "Full"
+      },
+      {
         "key": "briefing.masthead",
         "text": "The Temporal Times",
         "gloss": "None",
