@@ -1162,6 +1162,15 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             !rows[row].TryGetComponent(out Collider box))
             return false;
         bounds = box.bounds;
+        // the click box runs a ruled line above a rule's text (into the page heading): the compare box wraps the printed text (BUG sweep 13)
+        TMP_Text text = rows[row].GetComponentInChildren<TMP_Text>(true);
+        if (text != null && text.textInfo != null && text.textInfo.characterCount > 0)
+        {
+            Bounds t = text.textBounds;
+            bounds = new Bounds(text.transform.TransformPoint(new Vector3(t.min.x, t.min.y, 0f)), Vector3.zero);
+            foreach (Vector3 c in new[] { new Vector3(t.max.x, t.min.y, 0f), new Vector3(t.min.x, t.max.y, 0f), new Vector3(t.max.x, t.max.y, 0f) })
+                bounds.Encapsulate(text.transform.TransformPoint(c));
+        }
         return true;
     }
 
