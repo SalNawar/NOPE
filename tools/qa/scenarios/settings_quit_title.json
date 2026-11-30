@@ -51,31 +51,9 @@
    "name": "settings_quit_title_1920"
   },
   {
-   "op": "title"
-  },
-  {
    "op": "res",
    "w": 1280,
    "h": 1024
-  },
-  {
-   "op": "newRun",
-   "text": "Biscuit"
-  },
-  {
-   "op": "waitOffice",
-   "n": 1
-  },
-  {
-   "op": "startShift"
-  },
-  {
-   "op": "wait",
-   "f": 1
-  },
-  {
-   "op": "key",
-   "key": "Escape"
   },
   {
    "op": "wait",
