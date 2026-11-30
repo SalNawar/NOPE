@@ -1489,6 +1489,8 @@ public sealed class OfficeSceneBinder : MonoBehaviour
         SeatGlassesOnStand();
         // Their rest place takes them off again (the pair is not drawn while worn; the stand stays and answers the click).
         paintedDesk.EnsureClickable(PaintedGlassesStand, ToggleGlasses);
+        foreach (string name in DeskPaintedMap.ClickOnly)
+            paintedDesk.EnsureClickable(name, () => Sounds.Play(SoundCues.PropClick));
         ShowGlasses();
         DeskLayout.Track(DeskHomeMap.Glasses, paintedDesk.SliderOf(PaintedGlasses));
         DeskLayout.Track(DeskHomeMap.Bell, paintedDesk.Mesh(PaintedBell));

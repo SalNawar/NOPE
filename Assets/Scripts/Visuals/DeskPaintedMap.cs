@@ -659,6 +659,9 @@ public static class DeskPaintedMap
         }
     }
 
+    /// <summary>The fixed painted objects with no other job that still take a click (the prop click sound and the hover outline; Saleh 2026-09-24: all desk objects are interactable).</summary>
+    public static readonly string[] ClickOnly = { "Desk_UvPouch", "PC_Mouse" };
+
     /// <summary>Every object of the bake (but the lamps), its home and its role.</summary>
     public static readonly PaintedObject[] Objects =
     {
