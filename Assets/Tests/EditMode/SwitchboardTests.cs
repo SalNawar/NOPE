@@ -582,6 +582,17 @@ public class SwitchboardTests
     }
 
     [Test]
+    public void WaitFee_RisesToTheLongWaitRate_AfterTheLongWait()
+    {
+        Switchboard board = Board(new SwitchboardRules { WaitFeePerSecond = 1f, LongWaitSeconds = 10f, LongWaitMultiplier = 5f });
+        board.AddCall(GreeceAncient);
+        board.Tick(10f);
+        Assert.AreEqual(10, board.TakeWaitFee(), "the first 10 s at the base rate");
+        board.Tick(2f);
+        Assert.AreEqual(10, board.TakeWaitFee(), "2 s at 5 x the base rate");
+    }
+
+    [Test]
     public void WaitFee_CarriesTheFraction_AndIsOffAtZero()
     {
         Switchboard board = Board(new SwitchboardRules { WaitFeePerSecond = 0.4f });
