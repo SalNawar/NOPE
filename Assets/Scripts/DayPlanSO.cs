@@ -194,8 +194,8 @@ public sealed class DayPlanSO : ScriptableObject
     /// <summary>The minute the desk closes today as authored (-1: the standard day; the validator reads it).</summary>
     public int ShiftEndMinute => shiftEndMinute;
 
-    /// <summary>Today's desk hours: the plan's own, else <paramref name="config"/>'s standard day (ShiftHours.For; without a config, GameConfigSO's defaults).</summary>
-    public ShiftHours Shift(GameConfigSO config) => ShiftHours.For(shiftStartMinute, shiftEndMinute, GameConfigSO.Standard(config));
+    /// <summary>Today's desk hours: the plan's own, else <paramref name="config"/>'s standard day (ShiftHours.For; without a config, GameConfigSO's defaults). A day a cheat landed on keeps the standard day, so it starts at the beginning of the day (DevToolsState.StandardHoursToday).</summary>
+    public ShiftHours Shift(GameConfigSO config) => ShiftHours.For(DevToolsState.StandardHoursToday ? -1 : shiftStartMinute, shiftEndMinute, GameConfigSO.Standard(config));
 
     /// <summary>The day's bulletin line (blank: nothing new today).</summary>
     public string Bulletin => bulletin ?? string.Empty;

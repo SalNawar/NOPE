@@ -464,6 +464,7 @@ public sealed class RunManager : MonoBehaviour
         reapply?.Invoke(World);
         World.cheated = true;
         OpenMorning();
+        DevToolsState.StandardHoursToday = true;
         return true;
     }
 
