@@ -81,6 +81,22 @@ public class CityR17DressingTests
     }
 
     [Test]
+    public void TheDressing_HoldsFiveOrMoreBodyColours_AndThreeOrMoreHeavyTypes()
+    {
+        CityR17Dressing dress = Dress(CityR17Fixture.NewSim(), Count);
+        var colours = new System.Collections.Generic.HashSet<string>();
+        var heavy = new System.Collections.Generic.HashSet<int>();
+        foreach (CityR17Traffic.Vehicle q in dress.Vehicles)
+        {
+            colours.Add($"{q.Ar:0.00},{q.Ag:0.00},{q.Ab:0.00}");
+            if (q.Heavy)
+                heavy.Add(q.Type);
+        }
+        Assert.GreaterOrEqual(colours.Count, 5, "distinct body colours of the dressing cars");
+        Assert.GreaterOrEqual(heavy.Count, 3, "distinct heavy vehicle types of the dressing cars");
+    }
+
+    [Test]
     public void ACarWrapsOffThePlate_NeverInsideIt()
     {
         CityR17Traffic sim = CityR17Fixture.NewSim();
