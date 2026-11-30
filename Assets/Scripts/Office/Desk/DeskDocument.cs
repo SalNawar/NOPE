@@ -146,12 +146,25 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         into[3] = at + lying * new Vector3(half.x, half.y, 0f);
     }
 
-    /// <summary>The sheet eases from its size now to <paramref name="target"/>.</summary>
+    /// <summary>The sheet eases from its size now to <paramref name="target"/> (in resizeSeconds on the desk's spring).</summary>
     private void EaseTo(float target)
     {
         _sizeFrom = _sizeNow;
         _sizeTarget = target;
         _sizeElapsed = 0f;
+        _sizeSeconds = -1f;
+    }
+
+    /// <summary>
+    /// A docked paper on its way out of a machine (its carry out of <paramref name="seconds"/>) grows to its zone's size in
+    /// step with that carry (eased in and out, TransitCurve), so it lands at its rest size: no later growth on the mat
+    /// (scanner-eject). It stays docked (the machine's hold, its own lift) until the desk undocks it.
+    /// </summary>
+    public void GrowOutOfDock(float seconds)
+    {
+        _dockScale = ZoneScale(Zone);
+        EaseTo(_dockScale);
+        _sizeSeconds = seconds;
     }
 
     /// <summary>The lying sheet: lifted by the stack, holding the paper, its collider and the printed form.</summary>
@@ -267,6 +280,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
 
     /// <summary>The sheet's scale now, the scale it eases toward and where the ease started.</summary>
     private float _sizeNow = 1f, _sizeTarget = 1f, _sizeFrom = 1f, _sizeElapsed;
+
+    /// <summary>The length of the size's ease when it follows a carry (GrowOutOfDock, eased in and out); below 0: resizeSeconds on the desk's spring.</summary>
+    private float _sizeSeconds = -1f;
 
     /// <summary>The sheet's scale when the running drag picked it up: the grab offset grows with the size from there (DeskDraggable.GrabScale).</summary>
     private float _sizeAtGrab = 1f;
@@ -425,9 +441,11 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         if (!Mathf.Approximately(_sizeNow, _sizeTarget))
         {
             _sizeElapsed += Time.deltaTime;
-            float seconds = MotionPreference.Reduced ? 0f : resizeSeconds;
+            bool withCarry = _sizeSeconds >= 0f;
+            float seconds = withCarry ? _sizeSeconds : MotionPreference.Reduced ? 0f : resizeSeconds; // with a carry: its own length, as the carry's position (DeskCarry smooth)
             float eased = seconds > 0f ? Mathf.Clamp01(_sizeElapsed / seconds) : 1f;
-            _sizeNow = eased >= 1f ? _sizeTarget : Mathf.LerpUnclamped(_sizeFrom, _sizeTarget, UiMotion.Ease(eased, UiMotion.Knobs.deskMoveFeel, seconds));
+            float shape = withCarry ? TransitCurve.Ease(eased) : UiMotion.Ease(eased, UiMotion.Knobs.deskMoveFeel, seconds);
+            _sizeNow = eased >= 1f ? _sizeTarget : Mathf.LerpUnclamped(_sizeFrom, _sizeTarget, shape);
             _feelDirty = true;
         }
         KeepHeldPointWhileGrowing();

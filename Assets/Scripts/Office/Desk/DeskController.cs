@@ -1510,14 +1510,16 @@ public sealed partial class DeskController : MonoBehaviour
         ApplyLive(paper);
     }
 
-    /// <summary>A scanned paper comes off the bed to <paramref name="rest"/>, upright, over the casing, keeping its docked size until it lands clear of the scanner (Undock). It is handed off (MachineOccupancy.HandOff): still the scanner's until it lands, but the bed is free, so the Auto-Feed's next paper docks the next frame.</summary>
+    /// <summary>A scanned paper comes off the bed to <paramref name="rest"/>, upright, over the casing, eased in and out over the whole way and growing to its rest size in step with it (scanner-eject: the desk's spring threw it across in two frames, and it grew only on the mat), still docked until it lands (Undock). It is handed off (MachineOccupancy.HandOff): still the scanner's until it lands, but the bed is free, so the Auto-Feed's next paper docks the next frame.</summary>
     private void CarryOut(DeskDocument paper, Vector3 rest)
     {
         int index = paper.Index;
         _docks.HandOff(index);
         Vector3 from = paper.CarriedFrom;
         List<Vector3> way = Way(from, rest, Grow(paper));
-        paper.Carry(way, Upright, WaySeconds(from, way), () => Undock(paper), () => _docks.Leave(index));
+        float seconds = WaySeconds(from, way);
+        paper.GrowOutOfDock(seconds);
+        paper.Carry(way, Upright, seconds, () => Undock(paper), () => _docks.Leave(index), true);
         ApplyLive(paper);
     }
 
