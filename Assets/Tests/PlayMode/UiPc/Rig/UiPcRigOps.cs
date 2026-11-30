@@ -667,6 +667,8 @@ public static class UiPcRigOps
         foreach (string id in DesktopAppIds.DefaultOrder)
         {
             yield return LensHome(runner);
+            foreach (DesktopWindow earlier in OpenWindows()) // the still of an app shows that app alone (the windows stay open for the taskbar count)
+                if (!earlier.IsMinimised) earlier.Minimise();
             yield return ClickObject(runner, start);
             yield return QaGame.Frames(3);
             Transform entry = menu.Find("App_" + id);
@@ -847,6 +849,8 @@ public static class UiPcRigOps
         foreach (string id in DesktopAppIds.DefaultOrder)
         {
             yield return LensHome(runner);
+            foreach (DesktopWindow earlier in OpenWindows()) // the still of an app shows that app alone (the windows stay open for the taskbar count)
+                if (!earlier.IsMinimised) earlier.Minimise();
             yield return ClickObject(runner, start);
             yield return QaGame.Frames(3);
             Transform entry = menu.Find("App_" + id);
