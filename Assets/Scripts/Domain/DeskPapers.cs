@@ -617,6 +617,12 @@ public static class DeskViewRules
     /// <summary>True when a press on a dater that does not act asks for the rack framing: the daters are live but not acting (the office view). A press on a dater that acts (a mid-stroke dater in the desk view) must not pan the mat to the rack.</summary>
     public static bool DeadPressAsksRack(bool stampsLive, bool daterActs) => stampsLive && !daterActs;
 
+    /// <summary>The seconds left of a view move that turned <paramref name="sinceMove"/> seconds ago and lasts <paramref name="moveSeconds"/> (0 when it is over or never began).</summary>
+    public static float MoveSecondsLeft(float sinceMove, float moveSeconds) => Math.Max(0f, moveSeconds - sinceMove);
+
+    /// <summary>True when a new speech bubble must wait (V7): the camera is between the desk view and the office view (<paramref name="moveSecondsLeft"/> above 0) and no bubble is up. A bubble already up stays as it is.</summary>
+    public static bool SpeechWaits(float moveSecondsLeft, bool bubbleUp) => moveSecondsLeft > 0f && !bubbleUp;
+
     /// <summary>The click-lift after a left-click on a paper (D82): a paper that lies lifted goes back; a paper at rest lifts when papers may open and the click picked no value. True: lifted after the click.</summary>
     public static bool LiftedAfterClick(bool lifted, bool papersOpen, bool pickedValue) => papersOpen && !pickedValue && !lifted;
 }

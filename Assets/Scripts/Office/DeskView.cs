@@ -94,6 +94,9 @@ public sealed class DeskView : MonoBehaviour
 
     private static bool _liveBound, _liveOn;
 
+    /// <summary>Seconds left of the move between the desk view and the office view (0 when it is still): from the frame the view turns until the blend ends, so a new speech bubble waits for the camera to settle (V7: a bubble placed through the moving camera lay over the brass plate and the bell).</summary>
+    public static float MoveSecondsLeft => _hookOwner != null ? DeskViewRules.MoveSecondsLeft(_hookOwner.MoveClock(), _hookOwner._moveSeconds) : 0f;
+
     /// <summary>How deep a blend from the middle of another blend is followed (Cinemachine nests one per interrupted blend).</summary>
     private const int MaxNestedBlends = 8;
 
