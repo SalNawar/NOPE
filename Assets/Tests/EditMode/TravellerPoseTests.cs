@@ -249,6 +249,37 @@ public class TravellerPoseTests
     }
 
     [Test]
+    public void RetroName_OwnNationsNearestEraBeforeTheStandInNation()
+    {
+        var has = Drawn("outfit_f_britain_earlymodern", "outfit_f_egypt_industrial", "outfit_m_china_modern", "outfit_m_egypt_modern",
+                        "hair_f_japan_industrial_black", "hair_f_egypt_industrial_black");
+        Assert.AreEqual("outfit_f_britain_earlymodern", LookArtSets.RetroName("outfit_f_britain_industrial", has), "a rejected garment takes the same nation's nearest era, not Egypt's");
+        Assert.AreEqual("outfit_m_china_modern", LookArtSets.RetroName("outfit_m_china_future", has), "a future place wears its own modern");
+        Assert.AreEqual("hair_f_japan_industrial_black", LookArtSets.RetroName("hair_f_japan_industrial2_black", has), "the next number of the family first");
+        Assert.AreEqual("outfit_f_egypt_industrial", LookArtSets.RetroName("outfit_f_italy_industrial", has), "a nation with no such garment at all takes the stand-in nation's");
+    }
+
+    [Test]
+    public void RetroName_AHatOfAGptNationNeverComesFromTheStandInNation()
+    {
+        var has = Drawn("headwear_m_egypt_medieval", "headwear_m_japan_industrial", "headwear_m_japan_modern", "facialhair_m_egypt_medieval_black");
+        Assert.IsNull(LookArtSets.RetroName("headwear_m_italy_medieval", has), "a hat of a GPT nation is not drawn rather than Egypt's");
+        Assert.IsNull(LookArtSets.RetroName("facialhair_m_italy_medieval_black", has), "so is facial hair");
+        Assert.AreEqual("headwear_m_japan_industrial", LookArtSets.RetroName("headwear_m_japan_industrial2", has), "the same family only");
+        Assert.IsNull(LookArtSets.RetroName("headwear_m_japan_medieval", has), "never another family's hat");
+        Assert.AreEqual("headwear_m_egypt_medieval", LookArtSets.RetroName("headwear_m_neutral_medieval", has), "a nation outside the list keeps the stand-in");
+    }
+
+    [Test]
+    public void RetroName_AHairbackFollowsItsHair()
+    {
+        var has = Drawn("hair_f_greece_medieval_black", "hairback_f_greece_medieval_black", "hair_f_greece_ancient_black");
+        Assert.AreEqual("hair_f_greece_medieval_black", LookArtSets.RetroName("hair_f_greece_modern_black", has));
+        Assert.AreEqual("hairback_f_greece_medieval_black", LookArtSets.RetroName("hairback_f_greece_modern_black", has), "the back of the hair that was drawn");
+        Assert.IsNull(LookArtSets.RetroName("hairback_f_greece_ancient_black", has), "no back for a hair that has none");
+    }
+
+    [Test]
     public void ArtSet_Paths()
     {
         Assert.AreEqual("80s/body_m_skin1", LookArtSets.PathOf(LookArtSets.Retro, "body_m_skin1"));

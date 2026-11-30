@@ -284,7 +284,7 @@ coverage still close to a key colour (gd or ms over 100): it must be 0.
 
 ## 1980s sources (`process_retro.py`, 2026-10-07)
 
-GPT's 1980s raw sources (`ArtDeliverables/TimeDesk/Characters/RetroRegeneration/Raw`, merged from `codex/textured-travellers-all`) become the 80s art set (`Assets/Art/Characters/Resources/Characters/80s`, contract section 10). Staging is the ignored `Temp/CharacterRetro` (records, `processing-report.json`); nothing raw is changed.
+GPT's 1980s raw sources (`ArtDeliverables/TimeDesk/Characters/RetroRegeneration/Raw`, merged from `codex/textured-travellers-all`) become the 80s art set (`Assets/Art/Characters/Resources/Characters/80s`, contract section 10). Staging is the ignored `Temp/CharacterRetro` (records, `processing-report.json`); nothing raw is changed. The environment variables `RETRO_RAW` and `RETRO_STAGE` move the raw sources and the stage out of the repo (2026-11-29, gpt-nation-wardrobes: the raws are exported with `git show` and `git lfs` to a folder outside the repo and never committed); `--install` removes the keys it did not stage, so a partial stage must be installed by copying the accepted keys.
 
 ```
 python tools/characters/process_retro.py --workers 10           # stage every source (about 8 minutes)

@@ -10,7 +10,8 @@ using UnityEngine;
 /// arrive and finish forming (TravellerView's glitch), skips the premades and the nations already
 /// seen (DecideCorrectly), and for each of the seven GPT nations (britain, china, germany, greece,
 /// iraq, italy, japan) takes a still of the figure, asserts that every garment layer drawn is of the
-/// traveller's own nation or of a GPT stand-in nation (only Egypt has a full 80s wardrobe), and lifts each paper in inspect mode (DOC-LOOK's ops) for a still of the
+/// traveller's own nation (the stand-in nation only for a nation outside LookArtSets.GptNations), asserts the
+/// 80s art set draws (<c>gptset.set.&lt;nation&gt;</c>), and lifts each paper in inspect mode (DOC-LOOK's ops) for a still of the
 /// passport or card photo. Fields: <c>text</c> "reset" clears the seen nations (first block);
 /// <c>f</c> seconds to wait for each traveller (default 40); <c>n</c> most travellers to pass (default 24).
 /// Asserts <c>gptset.&lt;nation&gt;</c>. The old gpt_set_desk shot the figure before its arrival ended
@@ -104,15 +105,17 @@ public static class GptSetOps
         List<(LookLayer layer, string sprite)> drawn = Drawn(view);
         LookPart outfit = inst.look.Parts.First(p => p.Layer == LookLayer.Outfit);
         bool whole = new[] { LookLayer.Body, LookLayer.Head, LookLayer.Outfit, LookLayer.Hair }.All(l => drawn.Any(d => d.layer == l));
-        // the garment layers: the sprite's nation token (layer_g_nation_era...) is the traveller's own nation or a GPT stand-in nation (LookArtSets.GptNations), never a classic file
+        // the garment layers: the sprite's nation token (layer_g_nation_era...) is the traveller's own; only a nation
+        // with no 80s wardrobe of its own (not in LookArtSets.GptNations) may wear the stand-in nation's
+        bool ownArt = LookArtSets.GptNations.Contains(nation);
         var foreign = drawn.Where(d => d.layer != LookLayer.Body && d.layer != LookLayer.Head
-            && d.sprite.Split('_').ElementAtOrDefault(2) != nation && !LookArtSets.GptNations.Contains(d.sprite.Split('_').ElementAtOrDefault(2))).ToList();
+            && d.sprite.Split('_').ElementAtOrDefault(2) != nation && (ownArt || d.sprite.Split('_').ElementAtOrDefault(2) != LookArtSets.StandInNation)).ToList();
         // the set the figure and the paper photos draw from: the classic set must not draw for a generated traveller
         string set = (QaGame.Field(GameManager.Current, "_characterArt") as CharacterArt)?.Set;
         runner.Assert("gptset.set." + nation, Owner, set == LookArtSets.Retro, $"{nation}: art set '{set}'", set == LookArtSets.Retro ? "the 80s (ChatGPT) set draws; the classic set does not" : "the classic set draws for a generated traveller");
         runner.Assert("gptset." + nation, Owner, whole && foreign.Count == 0,
             $"{nation} {outfit.Key.EraId} {inst.look.Gender}: {string.Join(", ", drawn.Select(d => d.sprite))}",
-            whole ? (foreign.Count == 0 ? "every layer drawn, every garment of the traveller's nation or of a GPT stand-in nation" : "drawn from another nation: " + string.Join(", ", foreign.Select(d => d.sprite))) : "a body, head, outfit or hair layer is missing");
+            whole ? (foreign.Count == 0 ? (ownArt ? "every layer drawn, every garment of the traveller's nation" : "every layer drawn, every garment of the traveller's nation or the stand-in nation") : "drawn from another nation: " + string.Join(", ", foreign.Select(d => d.sprite))) : "a body, head, outfit or hair layer is missing");
         runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"gpt_{nation}_{Seen.Count}_{Screen.width}x{Screen.height}.png"));
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
 
