@@ -1,3 +1,5 @@
+using System;
+
 /// <summary>
 /// The day's weather on the city (CITY-WEATHER, Saleh 2026-11-09: "did you make the city at different times of day
 /// different weather?"): one state a day, Clear or Rain, drawn from the day's seed against
@@ -5,6 +7,13 @@
 /// </summary>
 public static class CityWeather
 {
+    /// <summary>The day's rain chance: <paramref name="stable"/> at 100 % timeline stability, <paramref name="unstable"/> at 0 %, linear between (the city reacts to the player's decisions; Saleh 2026-11-07).</summary>
+    public static float Chance(float stable, float unstable, float stabilityPercent)
+    {
+        float t = Math.Clamp(stabilityPercent / 100f, 0f, 1f);
+        return unstable + (stable - unstable) * t;
+    }
+
     /// <summary>True when the day rains: <paramref name="forced"/> when set, else the day's draw is under <paramref name="rainChance"/> (0: never, 1: always).</summary>
     public static bool Rains(int daySeed, float rainChance, bool? forced)
     {
@@ -28,5 +37,18 @@ public static class CityWeather
             return (0f, 0f);
         double period = (double)tile * RainSlantRun, s = seconds * speed % period;
         return ((float)(s / RainSlantRun), (float)((period - s) % period));
+    }
+
+    /// <summary>
+    /// Where the splash tile is read from at a time: it jumps to a new place every <paramref name="step"/> seconds (a hash of the step number),
+    /// so the flecks seem to flash and move on. Both parts lie in 0 to tile; fixed at 0 under Reduced Motion.
+    /// </summary>
+    public static (float x, float y) SplashSource(double seconds, double step, int tile, bool reduced)
+    {
+        if (reduced || step <= 0.0)
+            return (0f, 0f);
+        uint n = (uint)(long)Math.Floor(seconds / step);
+        uint a = n * 2654435761u, b = (n + 1013904223u) * 2246822519u;
+        return ((a >> 8) % (uint)tile, (b >> 8) % (uint)tile);
     }
 }

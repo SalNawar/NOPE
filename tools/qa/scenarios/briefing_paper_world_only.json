@@ -1,0 +1,48 @@
+{
+  "name": "briefing_paper_world_only",
+  "owner": "FLOW",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "documents-09: the day 1 paper holds the world's lines only. The order about the desk is on the Bureau memo, never in the paper's columns. Stills at 1920x1080 and 1280x1024."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "d1_paper_no_work_talk_1920x1080"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "still",
+      "name": "d1_paper_no_work_talk_1280x1024"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+ "name": "doc_play_check",
+ "owner": "documents-33",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "documents-33 (audit, Saleh 2026-10-19: 'how did this pass your checks?'). The play check the earlier sweeps lacked: in the built player, on day 18 with every item, each document (passport, sheet, chip card) is dragged with the pointer and let go, a still follows each drop, paperPairs lists any px overlap between papers, then each paper is lifted in inspect mode (readLift: the paper fills the frame, no edge leaves the screen). At 1920x1080 and 1280x1024. Answer to the question: REPEAT_ISSUES.md, documents-33."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 18
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "drag",
+   "name": "a1_passport",
+   "path": "Plain",
+   "target": "chip:passport",
+   "x2": 0.5,
+   "y2": 0.25
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "still",
+   "name": "a1_passport_dropped"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a1_passport"
+  },
+  {
+   "op": "drag",
+   "name": "a1_sheet",
+   "path": "Plain",
+   "target": "chip:nochip",
+   "x2": 0.35,
+   "y2": 0.3
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "still",
+   "name": "a1_sheet_dropped"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a1_sheet"
+  },
+  {
+   "op": "drag",
+   "name": "a1_card",
+   "path": "Plain",
+   "target": "chip:card",
+   "x2": 0.62,
+   "y2": 0.22
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "still",
+   "name": "a1_card_dropped"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a1_card"
+  },
+  {
+   "op": "readPick",
+   "name": "a1"
+  },
+  {
+   "op": "readLift",
+   "name": "a1"
+  },
+  {
+   "op": "still",
+   "name": "a1_inspect"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "camres",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "drag",
+   "name": "a4_passport",
+   "path": "Plain",
+   "target": "chip:passport",
+   "x2": 0.5,
+   "y2": 0.25
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "still",
+   "name": "a4_passport_dropped"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a4_passport"
+  },
+  {
+   "op": "drag",
+   "name": "a4_sheet",
+   "path": "Plain",
+   "target": "chip:nochip",
+   "x2": 0.35,
+   "y2": 0.3
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "still",
+   "name": "a4_sheet_dropped"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a4_sheet"
+  },
+  {
+   "op": "drag",
+   "name": "a4_card",
+   "path": "Plain",
+   "target": "chip:card",
+   "x2": 0.62,
+   "y2": 0.22
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "still",
+   "name": "a4_card_dropped"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a4_card"
+  },
+  {
+   "op": "readPick",
+   "name": "a4"
+  },
+  {
+   "op": "readLift",
+   "name": "a4"
+  },
+  {
+   "op": "still",
+   "name": "a4_inspect"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}

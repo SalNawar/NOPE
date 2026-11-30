@@ -71,6 +71,10 @@
       "name": "d1_1920_mat"
     },
     {
+      "op": "still",
+      "name": "d1_1920_desk_texture"
+    },
+    {
       "op": "deskViewLift",
       "name": "d1_1920"
     },
@@ -161,6 +165,10 @@
       "op": "deskViewAssert",
       "n": 1,
       "name": "d1_1280_mat"
+    },
+    {
+      "op": "still",
+      "name": "d1_1280_desk_texture"
     },
     {
       "op": "deskViewLift",

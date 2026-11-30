@@ -27,7 +27,7 @@ using UnityEngine;
 public static class DevToolsState
 {
     /// <summary>The switches cleared at every morning (ResetDay): the forced hour, auto-decide and the forced leader (the culture's day reset); the hall's overrides (HallSlotsDev) go with them.</summary>
-    public static readonly string[] DayScoped = { nameof(ForcedHour), nameof(ForcedRain), nameof(AutoDecide), nameof(ForcedLeaderId) };
+    public static readonly string[] DayScoped = { nameof(ForcedHour), nameof(ForcedRain), nameof(AutoDecide), nameof(ForcedLeaderId), nameof(StandardHoursToday) };
 
     /// <summary>The switches kept for the run until a new or continued one (ResetAll), shown on the cheat badge while on.</summary>
     public static readonly string[] RunScoped = { nameof(UnlockEverything), nameof(ForceStrandings), nameof(ForcedStrandingFate), nameof(ForcedPersonality) };
@@ -139,6 +139,9 @@ public static class DevToolsState
     /// </summary>
     public static float? ForcedHour;
 
+    /// <summary>True on a day a cheat's skip, jump or restart landed on: the day keeps the config's standard hours, not its authored 13:00 or 16:00 opening (Saleh 2026-10-28: cheats "start the day at the wrong time"; DayPlanSO.Shift). Set by RunManager after the landing's morning opens; cleared at the next morning (ResetDay). Not saved.</summary>
+    public static bool StandardHoursToday;
+
     /// <summary>The day's weather override (CityWeather.Rains): true Rain, false Clear, null the day's draw. The QA rig's weather op sets it; cleared at every morning (ResetDay).</summary>
     public static bool? ForcedRain;
 
@@ -158,6 +161,7 @@ public static class DevToolsState
         AutoDecide = false;
         ForcedHour = null;
         ForcedRain = null;
+        StandardHoursToday = false;
         CultureThemeService.ResetForNewDay();
         HallSlotsDev.ShowAllStandIns = false;
         HallSlotsDev.Clear();

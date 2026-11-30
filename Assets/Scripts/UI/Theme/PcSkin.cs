@@ -149,7 +149,7 @@ public sealed class PcSkin : MonoBehaviour
         PaletteEntry lead = culture != null && culture.ActiveCultureId != null && culture.ActiveTheme != null ? culture.ActiveTheme.Get(ThemeRoleId.PrimaryAction) : null;
         if (lead == null || !lead.hasFill)
             return theme.accent;
-        Rgba blended = PcPalette.CultureAccent(PcKit.ToRgba(theme.accent), PcKit.ToRgba(lead.fill), theme.cultureAccent);
+        Rgba blended = PcPalette.CultureAccent(PcKit.ToRgba(theme.accent), PcKit.ToRgba(lead.fill), PcSkinRules.CultureShare(culture.Language == LabelLanguage.Culture, theme.cultureAccent, theme.languageAccent));
         return new Color(blended.R, blended.G, blended.B, blended.A);
     }
 
@@ -338,7 +338,7 @@ public sealed class PcSkin : MonoBehaviour
         if (theme.wallpaper == null)
             return;
         bool leader = CultureThemeService.Instance != null && CultureThemeService.Instance.ActiveCultureId != null;
-        Color tint = leader ? Color.Lerp(Color.white, accent, theme.wallpaperTint) : Color.white;
+        Color tint = leader ? Color.Lerp(Color.white, accent, PcSkinRules.CultureShare(CultureThemeService.Instance.Language == LabelLanguage.Culture, theme.wallpaperTint, theme.languageWallpaperTint)) : Color.white;
         foreach (ThemeTag tag in GetComponentsInChildren<ThemeTag>(true))
         {
             if (tag.Role != ThemeRoleId.Desktop || !tag.TryGetComponent(out Image image))

@@ -1,0 +1,87 @@
+{
+  "name": "switchboard_simple",
+  "owner": "SWITCHBOARD",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "Switchboard day 1 (gameplay-progression-24): one dial only, no era pips on the call row, the closed dials not drawn. Stills at 1920x1080 and 1280x1024."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "cheat",
+      "name": "DecideCorrectly"
+    },
+    {
+      "op": "wait",
+      "f": 5
+    },
+    {
+      "op": "still",
+      "name": "d1_board_simple_1920x1080"
+    },
+    {
+      "op": "boardOpen"
+    },
+    {
+      "op": "boardCall",
+      "text": "ifNone",
+      "name": "d1"
+    },
+    {
+      "op": "wait",
+      "n": 10
+    },
+    {
+      "op": "still",
+      "name": "d1_board_simple_1920x1080"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "n": 10
+    },
+    {
+      "op": "still",
+      "name": "d1_board_simple_1280x1024"
+    }
+  ]
+}

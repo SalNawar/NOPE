@@ -671,6 +671,33 @@
     {
       "op": "still",
       "name": "s_open_let_go_1280"
+    },
+    {
+      "op": "note",
+      "text": "FB desk-interaction-56 (folder clipping DETAIN), 1280x1024: let go with the pointer on DETAIN. The folder lies clear of the housing (DESK-PLAN registry keep-out, 12e2976); covered asserts nothing hides it. The 1920 still is d2_on_detain_counter."
+    },
+    {
+      "op": "drop",
+      "text": "root",
+      "name": "detain_clear_1280",
+      "path": "Plain",
+      "target": "Rulebook",
+      "x2": 0.29,
+      "y2": 0.86,
+      "f": 80
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "covered",
+      "name": "detain_clear_1280",
+      "target": "Rulebook"
+    },
+    {
+      "op": "still",
+      "name": "detain_clear_1280"
     }
   ]
 }

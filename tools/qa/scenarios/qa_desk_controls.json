@@ -368,6 +368,10 @@
       "f": 8
     },
     {
+      "op": "still",
+      "name": "pa_tray_rest"
+    },
+    {
       "op": "drop",
       "text": "root",
       "name": "pa_back_mid",

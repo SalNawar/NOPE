@@ -157,6 +157,7 @@ public static class TimelineService
         HistoryService.ReportPanics(world, lib, news);
         HistoryService.ReportStrandings(world, news);
         desk.AddRange(Returns.Lines(world.returns, world.day, lib.News.returnedAccepted, lib.News.returnedDenied));
+        desk.AddRange(SecretRoutes.TakeLines(world.HasFlag, world.ClearFlag, 5));
         AddDebtLine(world, lib, tomorrow, news);
         AddPetLine(world, lib, tomorrow, news);
         ExpireEffects(world, tomorrow);

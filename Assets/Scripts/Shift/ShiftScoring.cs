@@ -131,6 +131,8 @@ public static class ShiftScoring
         if (v.wasLegendary)
             pay += config.legendaryBonusPay;
 
+        pay += VerdictRules.DetainBonus(v.detained, config.detainBonusPay);
+
         v.payAwarded = Mathf.RoundToInt(pay);
 
         world.money += v.payAwarded;

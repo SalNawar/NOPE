@@ -43,6 +43,19 @@
    "name": "desk_sign"
   },
   {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 30
+  },
+  {
+   "op": "still",
+   "name": "desk_sign_1280"
+  },
+  {
    "op": "cheat",
    "name": "EndShift"
   },

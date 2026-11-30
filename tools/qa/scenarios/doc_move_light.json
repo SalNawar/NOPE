@@ -1,0 +1,137 @@
+{
+ "name": "doc_move_light",
+ "owner": "fb-documents-22",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "documents-22 (Saleh 2026-10-18 playtest: 'weird lighting issue when you move documents'). DocumentCel lights every face from one world-space light, so a held paper keeps its tone while it moves. paperFlex holds a sheet and moves it across the mat; the stills show it moved, in the office view and the desk view at 1920x1080 and in the office view at 1280x1024."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 18
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "still",
+   "name": "dml_office_before"
+  },
+  {
+   "op": "paperFlex",
+   "name": "office_1080",
+   "x2": 0.5,
+   "y2": 0.22
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "dml_office_after"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperFlex",
+   "name": "desk_1080",
+   "x2": 0.5,
+   "y2": 0.5
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "dml_desk_after"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "paperFlex",
+   "name": "office_1280",
+   "x2": 0.5,
+   "y2": 0.22
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "dml_office_after"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 2
+  }
+ ]
+}

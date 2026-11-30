@@ -1460,7 +1460,7 @@ public sealed class CaseFactory
             TakenToday = _agencyNumbers,
             PosedStatus = kind == LieKind.DebtorPosingAsTourist && AccountMaker.StatusOf(inst.kind, out CitizenStatus posed) ? posed : (CitizenStatus?)null,
             Employers = _lib.Agency.EmployersOf(inst.claimedEra != null ? inst.claimedEra.id : null),
-            OpenPlaces = _todays.Where(p => p != place && plan.ClaimAllowed(p.nation, p.era, inst.kind)).Select(PlaceLabel).ToList(),
+            OpenPlaces = _todays.Where(p => p != place && plan.ClaimAllowed(p.nation, p.era, inst.kind)).Select(p => OriginLabels.Place(PlaceLabel(p), p.era.displayName)).ToList(),
             WaiverPrefix = _lib.Agency.accounts != null ? _lib.Agency.accounts.waiverPrefix : null,
             Proofs = _lib.Agency.proofs,
             Canon = _lib.Agency.faults
@@ -1713,7 +1713,7 @@ public sealed class CaseFactory
         {
             case ClueCategory.Name: return inst.visitorGivenName;
             case ClueCategory.BirthDate: return inst.trueBirthDate;
-            case ClueCategory.Destination: return inst.originLabel;
+            case ClueCategory.Destination: return OriginLabels.Place(inst.originLabel, inst.claimedEra?.displayName); // the era is never printed: the player finds it (progression-29)
             case ClueCategory.CitizenId: return AgencyValue(account != null ? account.CitizenId : inst.displacement?.Number, category);
             case ClueCategory.Incident: return AgencyValue(inst.displacement?.Incident, category);
             case ClueCategory.Expiry:
@@ -1974,7 +1974,7 @@ public sealed class CaseFactory
             if (inst == null || string.IsNullOrWhiteSpace(inst.visitorGivenName))
                 continue;
 
-            string origin = !string.IsNullOrEmpty(inst.originLabel) ? inst.originLabel : FallbackOriginLabel(inst.claimedNation, inst.claimedEra);
+            string origin = OriginLabels.Place(!string.IsNullOrEmpty(inst.originLabel) ? inst.originLabel : FallbackOriginLabel(inst.claimedNation, inst.claimedEra), inst.claimedEra?.displayName);
             // the missing-record day (audit pc-09): the first ordinary traveller without record tells has no record, their father's or sister's is on file
             if (inst == missing)
             {

@@ -1,0 +1,130 @@
+{
+ "name": "hall_dusk_lights",
+ "owner": "HALL-LIGHT",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "home-night-07 (Saleh 2026-10-18/19: more lights as it gets darker): the hall at 16:30, 19:30 (mid dusk, the dusk runs 19:00 to 20:30) and 22:00 with the traveller at the desk, a still each at 1920x1080 and 1280x1024 after 4 s. Look for: the ceiling fixtures, signs and portal glow lit at 19:30 and 22:00 and dark at 16:30. The hall is not dark at 22:00 (mean luma 50 or more, D55)."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 4
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "hour",
+   "f": 16.5
+  },
+  {
+   "op": "wait",
+   "f": 4
+  },
+  {
+   "op": "still",
+   "name": "hdl_1630"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "hdl_1630"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "hour",
+   "f": 19.5
+  },
+  {
+   "op": "wait",
+   "f": 4
+  },
+  {
+   "op": "still",
+   "name": "hdl_1930"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "hdl_1930"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "hour",
+   "f": 22
+  },
+  {
+   "op": "wait",
+   "f": 4
+  },
+  {
+   "op": "still",
+   "name": "hdl_2200"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "hdl_2200"
+  }
+ ]
+}

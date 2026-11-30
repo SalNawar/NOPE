@@ -42,6 +42,12 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     /// <summary>Credits a waiting call costs per second it waits (the wait fee; mild, Saleh tunes it; 0 = off). 0.05 = 3 credits for a minute.</summary>
     public float waitFeePerSecond = 0.05f;
 
+    /// <summary>Seconds a call waits before it pays the long-wait rate (a large penalty for long delays).</summary>
+    public float longWaitSeconds = 60f;
+
+    /// <summary>The wait fee's multiplier once a call has waited longSeconds (1 = no escalation). 5 = 15 credits a minute per traveller.</summary>
+    public float longWaitMultiplier = 5f;
+
     /// <summary>How many power cords the Classic board has (Saleh: power is the cable you keep moving).</summary>
     public int powerCords = 2;
 
@@ -133,6 +139,17 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     /// <summary>The open gate's horizon (the hub fills with it as the route goes live).</summary>
     public Color horizonColour = new Color(0.62f, 0.86f, 1f, 1f);
 
+    /// <summary>The hidden routes (D54 c2): a nation and era no traveller calls. Dialed and pulled, one opens with the amber horizon and "+0 SENT", pays nothing, costs nothing, and the next morning's paper notes it.</summary>
+    public SecretRoute[] secretRoutes =
+    {
+        new SecretRoute { nation = "egypt", era = 4 },
+        new SecretRoute { nation = "japan", era = 0 },
+        new SecretRoute { nation = "iraq", era = 2 },
+    };
+
+    /// <summary>The horizon of a secret route.</summary>
+    public Color secretHorizonColour = new Color(0.95f, 0.72f, 0.42f, 1f);
+
     [Header("MASTER")]
     /// <summary>How far down MASTER must be let go for the pull to count (the portals spec: before 80 % it does nothing).</summary>
     [Range(0.5f, 1f)] public float masterCommitAt = 0.8f;
@@ -162,6 +179,8 @@ public sealed class SwitchboardConfigSO : ScriptableObject
         FuseSeconds = fuseSeconds,
         BonusPerExtraTraveller = bonusPerExtraTraveller,
         WaitFeePerSecond = waitFeePerSecond,
+        LongWaitSeconds = longWaitSeconds,
+        LongWaitMultiplier = longWaitMultiplier,
         PowerCords = Dialer ? powerCells : powerCords,
         BlinkHz = blinkHz,
         BlinkHzMax = blinkHzMax,

@@ -17,6 +17,10 @@ public sealed class GameConfigSO : ScriptableObject
     [Range(0f, 1f)]
     public float rainChance = 0.3f;
 
+    /// <summary>The share of days that rain when the timeline is fully unstable (CityWeather.Chance blends from <see cref="rainChance"/> at 100 % stability to this at 0 %).</summary>
+    [Range(0f, 1f)]
+    public float rainChanceUnstable = 1f;
+
     [Header("Pay")]
     /// <summary>Base pay for a correct send (multiplied by WorldState.payRateMultiplier).</summary>
     [Min(0)]
@@ -25,6 +29,10 @@ public sealed class GameConfigSO : ScriptableObject
     /// <summary>Extra pay for correctly handling a legendary case.</summary>
     [Min(0)]
     public int legendaryBonusPay = 15;
+
+    /// <summary>Extra pay for a right detention (a traveller who breaks the law; Saleh: DETAIN gets a real payoff).</summary>
+    [Min(0)]
+    public int detainBonusPay = 10;
 
     [Header("Citations (one penalty per wrong decision)")]
     /// <summary>Wrong decisions per day forgiven with a warning only (no money penalty; the slip says so); 0 fines every mistake (Saleh: "one free warning but configurable and tunable").</summary>

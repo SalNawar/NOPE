@@ -50,7 +50,6 @@ public sealed partial class SwitchboardView
 
     /// <summary>The legend names' smallest font: Outfit's cap height is 0.7 em, so 17.6 px keeps the caps at 12.3 px or more at 1920x1080 (the director's floor is 12 px, D54 amended; at 17.2 px a row's antialiased top read 11 px in the still).</summary>
     private const float LegendFontMin = 17.6f;
-    private static readonly Color PipDark = new Color(0.55f, 0.45f, 0.3f, 0.28f);
 
     /// <summary>A dial not in service today: a darker veil than a Classic module's (a dial's brass reads bright under the Classic one).</summary>
     private static readonly Color DialVeilColor = new Color(0.04f, 0.025f, 0.018f, 0.68f);
@@ -60,9 +59,12 @@ public sealed partial class SwitchboardView
     {
         public int Index;
         public RectTransform Ring;
+        /// <summary>The dial's parts (hub, ring, chevrons); hidden while the dial is closed (gameplay-progression-24: a closed dial is not drawn).</summary>
+        public RectTransform Root;
         public Image[] Lenses;
         public Image[] LensGlows;
         public Image Horizon;
+        public bool Secret;
         public Image Mark;
         public Image[] Bars;
         public Vector2 Centre;
@@ -113,11 +115,10 @@ public sealed partial class SwitchboardView
         public float DrawnScale = 1f;
     }
 
-    /// <summary>One nation's call slot: its emblem and its eras' pips.</summary>
+    /// <summary>One nation call slot: its emblem.</summary>
     private sealed class CallSlot
     {
         public Image Emblem;
-        public Image[] Pips;
     }
 
     private GateBoardLayout _gate;
@@ -210,11 +211,7 @@ public sealed partial class SwitchboardView
             {
                 Emblem = Picture("Emblem " + _nationIds[d], _callLayer, emblem, emblem != null ? EmblemCream : Color.clear, Local(_gate.CallEmblem(d)),
                                  Vector2.one * GateBoardLayout.CallEmblemSize),
-                Pips = new Image[GateEras],
             };
-            for (int e = 0; e < GateEras; e++)
-                slot.Pips[e] = Picture("Pip " + _nationIds[d] + " " + e, _callLayer, _eraSprites[e + 1], PipDark, Local(_gate.CallPip(d, e, GateEras)),
-                                       Vector2.one * GateBoardLayout.PipSize);
             _callSlots[d] = slot;
         }
 
@@ -243,6 +240,7 @@ public sealed partial class SwitchboardView
                 continue;
             BoardPoint c = _gate.DialCentre(m);
             RectTransform root = Layer("Dial " + _layout.Modules[m].Id, _dialLayer);
+            dial.Root = root;
             dial.Horizon = Picture("Horizon", root, horizon, Clear(_config.horizonColour), Local(c), Vector2.one * (2f * GateBoardLayout.HubRadius + 2f));
             Image ring = Picture("Ring", root, _ringSprite, Color.white, Local(c), _ringSprite != null ? _ringSprite.rect.size : Vector2.one * 284f);
             dial.Ring = ring.rectTransform;
@@ -368,6 +366,22 @@ public sealed partial class SwitchboardView
 
     /// <summary>The destination index of nation <paramref name="nationId"/> on the dialer (its call slot and its emblem on the ring), or -1.</summary>
     internal int NationSlot(string nationId) => System.Array.IndexOf(_nationIds, nationId);
+
+    /// <summary>A secret route (SwitchboardConfigSO.secretRoutes) just opened: its horizon turns amber, "+0 SENT" rises (nobody waits there) and the world flag lets the next morning's paper note it (SecretRoutes).</summary>
+    private void NoteSecret(SwitchEvent e)
+    {
+        Dial d = _dials != null && e.Module >= 0 && e.Module < _dials.Length ? _dials[e.Module] : null;
+        if (d == null)
+            return;
+        d.Secret = e.Route.Destination >= 0 && e.Route.Destination < _nationIds.Length
+            && SecretRoutes.Is(_config.secretRoutes, _nationIds[e.Route.Destination], e.Route.Period);
+        if (!d.Secret)
+            return;
+        Rise(_gate.DialCentre(e.Module).Plus(0f, 10f), Words(SwitchboardWords.Sent, 0), LampAmber);
+        if (_game != null && _game.World != null)
+            _game.World.SetFlag(SecretRoutes.Flag(e.Module + 1));
+        Debug.Log($"[Switchboard] Dial {_layout.Modules[e.Module].Id}: an unregistered route ({RouteName(e.Route)}) opened.");
+    }
 
     /// <summary>A route as the log names it ("EGYPT, ANCIENT").</summary>
     private string RouteName(SwitchRoute r) =>
@@ -750,7 +764,7 @@ public sealed partial class SwitchboardView
             DrawCell(c, dt);
     }
 
-    /// <summary>The call row: an emblem bright while its nation calls; the era pips stay dark (gameplay-progression-29: the player reads the era on the ticket, the board does not give it away).</summary>
+    /// <summary>The call row: an emblem bright while its nation calls (gameplay-progression-24, 29: no era pips; the player reads the era on the ticket).</summary>
     private void DrawCalls()
     {
         for (int d = 0; d < _callSlots.Length; d++)
@@ -759,8 +773,6 @@ public sealed partial class SwitchboardView
             bool calling = _board.CallLamp(d) == SwitchCallLamp.Calling;
             if (slot.Emblem.sprite != null)
                 slot.Emblem.color = new Color(EmblemCream.r, EmblemCream.g, EmblemCream.b, calling || _board.WaitingAt(d) > 0 ? 1f : 0.55f);
-            for (int e = 0; e < slot.Pips.Length; e++)
-                slot.Pips[e].color = PipDark;
         }
     }
 
@@ -804,6 +816,8 @@ public sealed partial class SwitchboardView
         }
 
         bool closed = m.State == SwitchModuleState.Closed;
+        if (d.Root.gameObject.activeSelf == closed)
+            d.Root.gameObject.SetActive(!closed);
 
         // The strobe: one chevron engages every calibration / 7 while powered.
         float calibration = _board.Rules.CalibrationSeconds;
@@ -879,7 +893,7 @@ public sealed partial class SwitchboardView
         float ease = d.Horizon01 * d.Horizon01 * (3f - 2f * d.Horizon01);
         d.Breath += dt * 0.35f;
         float breathe = MotionPreference.Reduced ? 1f : 1f + 0.012f * Mathf.Sin(d.Breath * 2f * Mathf.PI);
-        Color h = _config.horizonColour;
+        Color h = d.Secret && live ? _config.secretHorizonColour : _config.horizonColour;
         d.Horizon.color = new Color(h.r, h.g, h.b, 0.92f * ease);
         d.Horizon.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, ease) * breathe;
 

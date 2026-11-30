@@ -51,6 +51,23 @@
       "w": 1920
     },
     {
+      "op": "still",
+      "name": "citywin_still_1920"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "still",
+      "name": "citywin_still_1280"
+    },
+    {
       "op": "key",
       "key": "D"
     },

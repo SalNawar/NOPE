@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "docs-culture-look (audit item documents-16): day 12 with every item, six travellers one after another. For each: the papers on the counter, then the passport moved to the desk and read (inspect on), then at rest; DecideCorrectly sends the traveller away. Judge by eye at full size: the stock and the section bands lean to the nation's colour, the nation's emblem shows faintly in the middle of each paper. The nation of a traveller is read from the passport's cover and emblem."
+      "text": "docs-culture-look (audit item documents-16): day 12 with every item, six travellers one after another. For each: the papers on the counter, then the passport moved to the desk and read (inspect on), then at rest; DecideCorrectly sends the traveller away. Judge by eye at full size: the stock and the section bands lean to the nation's colour, the nation's emblem shows faintly in the middle of each paper. The open passport page also shows the nation's emblem large in the cover colour at its top right, beside the painted header. The nation of a traveller is read from the passport's cover and emblem."
     },
     {
       "op": "title"
@@ -362,6 +362,18 @@
     {
       "op": "wait",
       "f": 3
-    }
+    },
+    {"op": "res", "w": 1280, "h": 1024},
+    {"op": "waitTraveller", "f": 90},
+    {"op": "wait", "f": 3},
+    {"op": "counterDrag", "name": "c7_passport", "text": "office"},
+    {"op": "wait", "f": 2},
+    {"op": "key", "key": "Space"},
+    {"op": "wait", "f": 1.5},
+    {"op": "still", "name": "n7_read_1280"},
+    {"op": "key", "key": "Space"},
+    {"op": "wait", "f": 1},
+    {"op": "cheat", "name": "DecideCorrectly"},
+    {"op": "wait", "f": 3}
   ]
 }

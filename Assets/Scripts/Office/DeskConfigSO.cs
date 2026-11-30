@@ -102,6 +102,9 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <inheritdoc cref="handOverSeconds"/>
     [Min(0f)] public float handOverStagger = 0.08f;
 
+    /// <summary>The turn in degrees a handed-over paper starts with: it twists back to lie square as it slides in (documents-12, Saleh 2026-10-07: "slided and twist then become a document on the desk"); the sign alternates paper by paper.</summary>
+    [Range(0f, 45f)] public float handOverTwist = 14f;
+
     /// <inheritdoc cref="handOverSeconds"/>
     [Min(0)] public int paperPool = 6;
 
@@ -438,7 +441,7 @@ public sealed class DeskConfigSO : ScriptableObject
 
     [Header("The stability monitor (Saleh 2026-10-07: \"the timeline helix needs to be bigger; the screen itself is too small\")")]
     /// <summary>How many times its art size the stability monitor is drawn (the binder grows the art's monitor parts and its stability text at load, so the Helix River on its glass grows with them; 1: as the art draws it). The river is drawn by its shader per pixel, so it stays sharp at any size.</summary>
-    [Min(1f)] public float stabilityMonitorScale = 4.8f;
+    [Min(1f)] public float stabilityMonitorScale = 7.2f;
 
     /// <summary>The point of the monitor that stays put while it grows, as shares of its bounds (x left to right, y bottom to top): near its lower right, so it grows up and to the left, away from the screen's edge and the STAMPS tab.</summary>
     public Vector2 stabilityMonitorPivot = new Vector2(0.9f, 0.25f);
@@ -447,8 +450,11 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>The caption the game writes on the AVAILABLE sign's label (the art's NEXT sign; "AVAILABLE"): a UI string key (world_source.json ui.strings).</summary>
     public string readyCaptionKey = "desk.readyCaption";
 
-    /// <summary>The caption's ink while the desk is paused (the shift's start, a break, after closing; AvailableSignLink): the art's lit ink turned down, like an unlit sign, that still reads on the sign's dark glass (large text: 3.2:1 as drawn in the hall at 1080p, against the lit ink's 16.7:1). Lit, the label keeps the art's own ink.</summary>
-    public Color readyPausedInk = new Color(0.42f, 0.4f, 0.37f, 1f);
+    /// <summary>The caption's ink while the desk is available or invites its first press (AvailableSignLink): dark green, because the art's sign plate is pale green (about 184,198,127), so the art's own pale ink did not read (ui-text-04: 9.5:1 here, against about 1.5:1).</summary>
+    public Color readyLitInk = new Color(0.03f, 0.13f, 0.06f, 1f);
+
+    /// <summary>The caption's ink while the desk is paused (the shift's start, a break, after closing; AvailableSignLink): the lit ink turned up toward the plate, like an unlit sign, that still reads on the pale plate (4.6:1 against the lit ink's 9.5:1; pinned by AvailableSignInkTests).</summary>
+    public Color readyPausedInk = new Color(0.27f, 0.3f, 0.2f, 1f);
 
     /// <summary>The AVAILABLE caption's invitation before the shift opens (AvailableSignLink): one beat of its gentle pulse between the paused and the lit ink, in seconds.</summary>
     [Min(0.1f)] public float readyInviteSeconds = 1.6f;

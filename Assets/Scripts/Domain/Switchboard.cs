@@ -209,6 +209,12 @@ public sealed class SwitchboardRules
     /// <summary>Credits a waiting call costs per second it waits (the wait fee; one traveller on one route). Mild by default: Saleh tunes it. 0 turns the fee off.</summary>
     public float WaitFeePerSecond = 0.05f;
 
+    /// <summary>A call that has waited this long pays the long-wait rate (gameplay-progression-22: a large penalty for long delays).</summary>
+    public float LongWaitSeconds = 60f;
+
+    /// <summary>The wait fee's multiplier once a call has waited <see cref="LongWaitSeconds"/> (1 = no escalation).</summary>
+    public float LongWaitMultiplier = 5f;
+
     /// <summary>The power cords the board has (Saleh: power is the cable you keep moving; 2 for 5 modules).</summary>
     public int PowerCords = 2;
 
@@ -734,7 +740,12 @@ public sealed class Switchboard
     {
         if (seconds < 0f)
             seconds = 0f;
-        _feeOwed += seconds * Math.Max(0f, _rules.WaitFeePerSecond) * WaitingTotal;
+        foreach (KeyValuePair<SwitchRoute, int> w in _waiting)
+        {
+            _waited.TryGetValue(w.Key, out float waited);
+            float rate = Math.Max(0f, _rules.WaitFeePerSecond) * (waited >= _rules.LongWaitSeconds ? Math.Max(1f, _rules.LongWaitMultiplier) : 1f);
+            _feeOwed += seconds * rate * w.Value;
+        }
         _scratch.Clear();
         _scratch.AddRange(_waited.Keys);
         foreach (SwitchRoute r in _scratch)

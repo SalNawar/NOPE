@@ -51,6 +51,10 @@ public sealed class CityR17ConfigSO : ScriptableObject
     public float cultureMinW = 42f;
     public float cultureMinH = 18f;
 
+    [Range(0f, 1f)]
+    [Tooltip("How far the city's lamps blend from their own colour toward the leading culture's ground colour (0 keeps them; none before a leader).")]
+    public float lampCultureTint = 0.35f;
+
     [Header("Traffic")]
     [Tooltip("How far (m) the ink hull sits behind its body in depth, so it only shows round the silhouette (the look-dev culls front faces; the port draws both and pushes the ink back).")]
     public float hullPush = 0.8f;
@@ -73,6 +77,9 @@ public sealed class CityR17ConfigSO : ScriptableObject
 
     [Tooltip("How much the hall's hour tints the full-screen city view, with the hall windows' blend (HourColour; D9, CITY-03). 0: the day city at every hour.")]
     [Range(0f, 1f)] public float viewHourTint = 0.8f;
+
+    [Tooltip("A warm grade over the city in the hall's windows only, so its deep day blue sits in the warm hall (city-41: the left window read as night beside the day floor). White: the city view's own colours.")]
+    public Color windowGrade = new Color(0.97f, 0.86f, 0.70f, 1f);
 
     /// <summary>
     /// The hour's colour on the city for the hall's four state shares (morning, noon, evening, night;
@@ -148,6 +155,25 @@ public sealed class CityR17ConfigSO : ScriptableObject
         new RainLayer { afterPlane = 7, speed = 700f, scale = 1f, color = new Color(0.80f, 0.87f, 0.95f), alpha = 0.65f, veil = 0.02f, parallax = 0.42f, streaks = 700, length = new Vector2(20f, 40f), width = 1 },
         new RainLayer { afterPlane = 10, speed = 1150f, scale = 0.5f, color = new Color(0.90f, 0.95f, 1f), alpha = 0.8f, veil = 0f, parallax = 1f, streaks = 100, length = new Vector2(36f, 70f), width = 1 },
     };
+
+    [Header("Rain splashes")]
+    [Tooltip("Splash flecks on the near roofs and decks, drawn right after this plane (0 sky ... 10 deck) so nearer planes cover them (city-43).")]
+    public int splashAfterPlane = 9;
+
+    [Tooltip("Opacity of the splash flecks (0 to 1). 0: no splashes.")]
+    [Range(0f, 1f)] public float splashAlpha = 0.5f;
+
+    [Tooltip("The splash flecks' colour (a cool white, no neon).")]
+    public Color splashColor = new Color(0.85f, 0.92f, 1f);
+
+    [Tooltip("Flecks in the 512 px splash tile (the density).")]
+    public int splashFlecks = 260;
+
+    [Tooltip("The lower part of the view the splashes cover (0 to 1 of its height, from the bottom): the near roofs.")]
+    [Range(0.05f, 1f)] public float splashBand = 0.4f;
+
+    [Tooltip("Seconds a splash pattern stays before it flashes to a new place.")]
+    public float splashStep = 0.09f;
 
     [Header("Dressing traffic")]
     [Tooltip("Extra cars on two near lanes, outside the r17 sim's golden count (city-22, city-38). 0: none. Read when the city is built.")]

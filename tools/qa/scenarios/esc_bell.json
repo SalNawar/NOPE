@@ -76,6 +76,28 @@
    "name": "bell_sign_on"
   },
   {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "bell_sign_on_1280"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
    "op": "cheat",
    "name": "DecideCorrectly"
   },
