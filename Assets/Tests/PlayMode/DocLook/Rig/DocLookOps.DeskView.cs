@@ -445,9 +445,60 @@ public static partial class DocLookOps
             if (g.x < s.x - 0.002f || g.y > s.y + 0.002f)
                 wrong.Add("the glasses cross a wall of their tray");
         }
-        runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
+        string stillPath = System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png");
+        runner.Recorder.Still(stillPath);
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+        detail.Add("objects: " + ObjectCrops(stillPath, id));
         runner.Assert(id, "DESK-VIEW-OBJECTS", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+
+    /// <summary>
+    /// top-view-objects (Saleh 2026-11-30 "the entire thing was not made for top view you can see so many issues like the bell"): every
+    /// desk object the still shows (each enabled renderer under the screen's half in size, text excluded), how it is built (its mesh, shader
+    /// and paint) and its screen box; a crop of the still per object goes to stills/objects/. Returns the rows (detail only, no assert).
+    /// </summary>
+    private static string ObjectCrops(string stillPath, string id)
+    {
+        Camera cam = QaGame.PointerCamera();
+        if (cam == null || !System.IO.File.Exists(stillPath))
+            return "no camera or no still";
+        var still = new Texture2D(2, 2);
+        still.LoadImage(System.IO.File.ReadAllBytes(stillPath));
+        float k = still.width / (float)Screen.width;
+        string dir = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(stillPath), "objects");
+        System.IO.Directory.CreateDirectory(dir);
+        var rows = new List<string>();
+        var seen = new HashSet<string>();
+        foreach (Renderer rd in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude))
+        {
+            if (!rd.enabled || !rd.isVisible || rd.GetType().Name.Contains("Text") || rd is ParticleSystemRenderer)
+                continue;
+            Rect? box = RenderedRect(rd.gameObject);
+            if (box == null)
+                continue;
+            Rect b = Rect.MinMaxRect(Mathf.Max(0f, box.Value.xMin), Mathf.Max(0f, box.Value.yMin), Mathf.Min(Screen.width, box.Value.xMax), Mathf.Min(Screen.height, box.Value.yMax));
+            if (b.width < 4f || b.height < 4f || b.width * b.height > 0.5f * Screen.width * Screen.height)
+                continue;
+            string name = (rd.transform.parent != null ? rd.transform.parent.name + "/" : string.Empty) + rd.name;
+            if (!seen.Add(name))
+                name += "#" + seen.Count;
+            Material m = rd.sharedMaterial;
+            string mesh = rd is SpriteRenderer ? "sprite" : rd.GetComponent<MeshFilter>() is MeshFilter mf && mf.sharedMesh != null ? mf.sharedMesh.name : rd.GetType().Name;
+            string paint = m == null ? "no material" : m.shader.name + (m.HasProperty("_Reading") && m.GetFloat("_Reading") > 0.5f ? " reading paint" : string.Empty)
+                + (m.mainTexture != null ? " tex " + m.mainTexture.name : " no texture");
+            rows.Add(string.Format(CultureInfo.InvariantCulture, "{0} [{1}; {2}] x {3:0}..{4:0} y {5:0}..{6:0}", name, mesh, paint, b.xMin, b.xMax, b.yMin, b.yMax));
+            int x = Mathf.FloorToInt(b.xMin * k), y = Mathf.FloorToInt(b.yMin * k);
+            int w = Mathf.Min(still.width - x, Mathf.CeilToInt(b.width * k)), h = Mathf.Min(still.height - y, Mathf.CeilToInt(b.height * k));
+            if (w < 2 || h < 2)
+                continue;
+            var crop = new Texture2D(w, h, TextureFormat.RGB24, false);
+            crop.SetPixels(still.GetPixels(x, y, w, h));
+            crop.Apply();
+            System.IO.File.WriteAllBytes(System.IO.Path.Combine(dir, $"{QaRunner.Safe(id + "_" + name)}_{Screen.width}x{Screen.height}.png"), crop.EncodeToPNG());
+            Object.Destroy(crop);
+        }
+        Object.Destroy(still);
+        return rows.Count + " | " + string.Join(" | ", rows);
     }
 
     /// <summary>The span (x min, x max, y min, y max, desk frame) of the mesh boxes under <paramref name="root"/> (the vertices are not readable at runtime).</summary>
