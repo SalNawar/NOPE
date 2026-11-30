@@ -305,9 +305,11 @@ def cmd_all(args):
     if seqlib.is_timing(args.seq):
         # A timing sequence has frame times and no frames: the hitch measurement is all it is for.
         return cmd_hitches(args)
-    # A rain_ sequence is falling rain, moving pixels by design: it is recorded for its direction, never judged for flicker.
     name = os.path.basename(os.path.abspath(args.seq))
-    rain = name.startswith('rain_')
+    # A pan_ sequence is the camera's pan across the desk: the whole frame moves by design, so its textures toggle. It keeps its cue, latency and
+    # sound checks; the same scene at rest is judged for flicker in a steady sequence.
+    # A rain_ sequence is falling rain, moving pixels by design: it is recorded for its direction, never judged for flicker.
+    rain = name.startswith(('rain_', 'pan_'))
     # A citywin_ sequence is the night city, whose cars and clouds move by design: it is judged by the lit window squares alone.
     ok = rain or (cmd_windows(args) if name.startswith('citywin_') else cmd_flicker(args))
     ok = cmd_flash(args) and ok
