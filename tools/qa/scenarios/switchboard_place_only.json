@@ -43,6 +43,11 @@
       "n": 45
     },
     {
+      "op": "boardAssert",
+      "name": "paperNoEra",
+      "text": "paperNoEra"
+    },
+    {
       "op": "cheat",
       "name": "DecideCorrectly"
     },
