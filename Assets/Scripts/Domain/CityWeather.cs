@@ -1,3 +1,5 @@
+using System;
+
 /// <summary>
 /// The day's weather on the city (CITY-WEATHER, Saleh 2026-11-09: "did you make the city at different times of day
 /// different weather?"): one state a day, Clear or Rain, drawn from the day's seed against
@@ -5,6 +7,13 @@
 /// </summary>
 public static class CityWeather
 {
+    /// <summary>The day's rain chance: <paramref name="stable"/> at 100 % timeline stability, <paramref name="unstable"/> at 0 %, linear between (the city reacts to the player's decisions; Saleh 2026-11-07).</summary>
+    public static float Chance(float stable, float unstable, float stabilityPercent)
+    {
+        float t = Math.Clamp(stabilityPercent / 100f, 0f, 1f);
+        return unstable + (stable - unstable) * t;
+    }
+
     /// <summary>True when the day rains: <paramref name="forced"/> when set, else the day's draw is under <paramref name="rainChance"/> (0: never, 1: always).</summary>
     public static bool Rains(int daySeed, float rainChance, bool? forced)
     {

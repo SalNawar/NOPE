@@ -1,0 +1,56 @@
+{
+  "name": "screen_border",
+  "owner": "other-01",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "screen_border (2026-11-30, other-01): the game draws no border around the screen. The only yellow is the amber CHEATS ON text at the bottom left. Stills at two sizes show the whole frame (the yellow border Saleh saw in 2026-09 is the Windows capture frame)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "sb1_office_frame"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "sb2_office_frame"
+    }
+  ]
+}

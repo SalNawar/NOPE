@@ -1,0 +1,21 @@
+{
+  "name": "play_start_read",
+  "owner": "other-09",
+  "seed": 12345,
+  "steps": [
+    { "op": "note", "text": "other-09: Saleh says the game feels unplayable. The director plays title to day 3 and reads these stills at full size: the desk with a traveller and the PC. The fixes are the items desk-top-view, documents-solid and sfx-mix." },
+    { "op": "title" },
+    { "op": "res", "w": 1920, "h": 1080 },
+    { "op": "newRun", "text": "Biscuit" },
+    { "op": "waitOffice", "n": 1 },
+    { "op": "startShift" },
+    { "op": "sign" },
+    { "op": "waitTraveller" },
+    { "op": "wait", "f": 1.5 },
+    { "op": "still", "name": "play_d1_desk_1920x1080" },
+    { "op": "res", "w": 1280, "h": 1024 },
+    { "op": "wait", "f": 0.5 },
+    { "op": "still", "name": "play_d1_desk_1280x1024" },
+    { "op": "probe", "name": "desk" }
+  ]
+}

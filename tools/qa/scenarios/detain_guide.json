@@ -1,0 +1,90 @@
+{
+  "name": "detain_guide",
+  "owner": "gameplay-progression-53",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "gameplay-progression-53: the GUIDE page on a feature day lists the DETAIN line in the BASICS (lift the cover, law-breakers only, a right detention pays a bonus), at 1920x1080 and 1280x1024. Stills detain_guide_1080 and detain_guide_1024."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 2
+    },
+    {
+      "op": "waitOffice",
+      "n": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "detain_guide_1080"
+    },
+    {
+      "op": "call",
+      "target": "RunManager.LoadTitleScene"
+    },
+    {
+      "op": "waitScene",
+      "name": "TitleScene",
+      "f": 120
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 2
+    },
+    {
+      "op": "waitOffice",
+      "n": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "detain_guide_1024"
+    }
+  ]
+}

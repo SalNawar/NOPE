@@ -63,7 +63,7 @@ public sealed class CityR17 : MonoBehaviour
     /// <summary>The hall's night share (0 day, 1 night) the city view reads from the hour; it fades the Justice Hall's spotlights.</summary>
     public float Night { get; set; }
 
-    /// <summary>True when today rains on the city (CityWeather.Rains over the day's seed and GameConfigSO.rainChance; the cheat's forced state wins; clear without a run).</summary>
+    /// <summary>True when today rains on the city (CityWeather.Rains over the day's seed and the chance CityWeather.Chance blends from the timeline stability; the cheat's forced state wins; clear without a run).</summary>
     public static bool Rains
     {
         get
@@ -72,7 +72,8 @@ public sealed class CityR17 : MonoBehaviour
             if (run == null || run.World == null)
                 return DevToolsState.ForcedRain ?? false;
             GameConfigSO game = run.Config != null ? run.Config.gameConfig : null;
-            return CityWeather.Rains(run.GetDaySeed(), game != null ? game.rainChance : 0.3f, DevToolsState.ForcedRain);
+            float chance = game != null ? CityWeather.Chance(game.rainChance, game.rainChanceUnstable, run.World.timelineStability) : 0.3f;
+            return CityWeather.Rains(run.GetDaySeed(), chance, DevToolsState.ForcedRain);
         }
     }
 

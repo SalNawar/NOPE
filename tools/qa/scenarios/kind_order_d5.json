@@ -56,6 +56,19 @@
   },
   {
    "op": "personQueue"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "still",
+   "name": "d5_queue_1280"
   }
  ]
 }

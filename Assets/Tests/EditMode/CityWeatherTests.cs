@@ -30,6 +30,15 @@ public class CityWeatherTests
     }
 
     [Test]
+    public void Chance_BlendsFromStableToUnstableByStability()
+    {
+        Assert.AreEqual(0.3f, CityWeather.Chance(0.3f, 1f, 100f), 1e-5f);
+        Assert.AreEqual(1f, CityWeather.Chance(0.3f, 1f, 0f), 1e-5f);
+        Assert.AreEqual(0.65f, CityWeather.Chance(0.3f, 1f, 50f), 1e-5f);
+        Assert.AreEqual(1f, CityWeather.Chance(0.3f, 1f, -20f), 1e-5f, "clamped");
+    }
+
+    [Test]
     public void ForcedState_WinsOverTheDraw()
     {
         Assert.IsTrue(CityWeather.Rains(1, 0f, true));

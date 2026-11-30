@@ -63,6 +63,7 @@ public sealed partial class SwitchboardView
         public Image[] Lenses;
         public Image[] LensGlows;
         public Image Horizon;
+        public bool Secret;
         public Image Mark;
         public Image[] Bars;
         public Vector2 Centre;
@@ -368,6 +369,22 @@ public sealed partial class SwitchboardView
 
     /// <summary>The destination index of nation <paramref name="nationId"/> on the dialer (its call slot and its emblem on the ring), or -1.</summary>
     internal int NationSlot(string nationId) => System.Array.IndexOf(_nationIds, nationId);
+
+    /// <summary>A secret route (SwitchboardConfigSO.secretRoutes) just opened: its horizon turns amber, "+0 SENT" rises (nobody waits there) and the world flag lets the next morning's paper note it (SecretRoutes).</summary>
+    private void NoteSecret(SwitchEvent e)
+    {
+        Dial d = _dials != null && e.Module >= 0 && e.Module < _dials.Length ? _dials[e.Module] : null;
+        if (d == null)
+            return;
+        d.Secret = e.Route.Destination >= 0 && e.Route.Destination < _nationIds.Length
+            && SecretRoutes.Is(_config.secretRoutes, _nationIds[e.Route.Destination], e.Route.Period);
+        if (!d.Secret)
+            return;
+        Rise(_gate.DialCentre(e.Module).Plus(0f, 10f), Words(SwitchboardWords.Sent, 0), LampAmber);
+        if (_game != null && _game.World != null)
+            _game.World.SetFlag(SecretRoutes.Flag(e.Module + 1));
+        Debug.Log($"[Switchboard] Dial {_layout.Modules[e.Module].Id}: an unregistered route ({RouteName(e.Route)}) opened.");
+    }
 
     /// <summary>A route as the log names it ("EGYPT, ANCIENT").</summary>
     private string RouteName(SwitchRoute r) =>
@@ -879,7 +896,7 @@ public sealed partial class SwitchboardView
         float ease = d.Horizon01 * d.Horizon01 * (3f - 2f * d.Horizon01);
         d.Breath += dt * 0.35f;
         float breathe = MotionPreference.Reduced ? 1f : 1f + 0.012f * Mathf.Sin(d.Breath * 2f * Mathf.PI);
-        Color h = _config.horizonColour;
+        Color h = d.Secret && live ? _config.secretHorizonColour : _config.horizonColour;
         d.Horizon.color = new Color(h.r, h.g, h.b, 0.92f * ease);
         d.Horizon.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, ease) * breathe;
 

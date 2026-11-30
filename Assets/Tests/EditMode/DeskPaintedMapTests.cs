@@ -25,6 +25,13 @@ public class DeskPaintedMapTests
     private static ContentNode Json(string relative, [CallerFilePath] string here = "") =>
         ContentJson.Parse(File.ReadAllText(File.Exists(relative) ? relative : Path.Combine(Path.GetDirectoryName(here), "..", "..", "..", relative)));
 
+    [Test]
+    public void ClickOnlyObjectsAreFixedPaintedObjects()
+    {
+        foreach (string name in DeskPaintedMap.ClickOnly)
+            Assert.AreEqual(PaintedRole.Fixed, DeskPaintedMap.Find(name)?.role, name);
+    }
+
     private static float Num(ContentNode node) => float.Parse(node.Text, CultureInfo.InvariantCulture);
 
     /// <summary>The home <paramref name="id"/>'s rectangle in desk v3's layout, or null.</summary>

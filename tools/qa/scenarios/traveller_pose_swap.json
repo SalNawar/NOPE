@@ -1,0 +1,54 @@
+{
+ "name": "traveller_pose_swap",
+ "owner": "fb-characters-12",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "traveller_pose_swap (characters-12): the traveller shows the Objecting pose by an instant still swap on the reaction beat, no tween. Two still steps at 1920x1080 and 1280x1024 show the traveller at the desk."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "still",
+   "name": "traveller_1920"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "n": 30
+  },
+  {
+   "op": "still",
+   "name": "traveller_1280"
+  }
+ ]
+}

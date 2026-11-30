@@ -172,9 +172,9 @@ public sealed class HomeManager : MonoBehaviour
         sb.AppendLine();
         PetContent words = Words;
         if (Pet.lastChange > 0)
-            sb.AppendLine(words.Fill(words.worse, Pet));
+            sb.AppendLine("<b>" + HomeRules.ChangeMark(Pet.lastChange) + "</b>" + words.Fill(words.worse, Pet));
         else if (Pet.lastChange < 0)
-            sb.AppendLine(words.Fill(words.better, Pet));
+            sb.AppendLine("<b>" + HomeRules.ChangeMark(Pet.lastChange) + "</b>" + words.Fill(words.better, Pet));
         sb.AppendLine(NeedsText(Pet.Needs, " "));
         if (Pet.welfareNights > 0)
             sb.AppendLine("<b>" + words.Fill(words.welfareNotice, Pet) + "</b>");

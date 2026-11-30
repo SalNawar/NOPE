@@ -1,0 +1,68 @@
+{
+ "name": "pc_25_window_drag",
+ "owner": "fb-pc-25",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "pc-25: every PC app window is dragged past each edge of the glass, maximised, restored and closed (uipcSweep), with a still after each drag, at 1920x1080 and 1280x1024. The Lens screen has no title bar by design."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 5
+  },
+  {
+   "op": "waitOffice",
+   "n": 5
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "AddMoney",
+   "n": 500
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "uipcSweep",
+   "name": "1920x1080"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "uipcSweep",
+   "name": "1280x1024"
+  }
+ ]
+}

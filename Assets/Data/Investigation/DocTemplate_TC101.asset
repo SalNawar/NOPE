@@ -301,7 +301,7 @@ MonoBehaviour:
           y0: 0.12823
           x1: 0.91129
           y1: 0.41847
-        stampInk: '#8A2F3B'
+        stampInk: '#5A2A1E'
         stampCaption: "ENTRY VISA \xB7 VISAS D'ENTR\xC9E"
         covers:
         - x0: 0
