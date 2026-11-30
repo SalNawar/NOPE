@@ -5,7 +5,7 @@ using UnityEngine;
 /// The AVAILABLE sign's look (Saleh 2026-09-30: "the button should read
 /// available"): writes the caption (DeskConfigSO.readyCaptionKey) on the art's
 /// NEXT sign label, or on the gameplay's stand-in sign when the art has none,
-/// and lights it in the label's own ink while the desk is available; paused
+/// and lights it in DeskConfigSO.readyLitInk (dark: the plate is pale) while the desk is available; paused
 /// (a break, after closing) it dims to DeskConfigSO.readyPausedInk, still
 /// readable. Until its first press opens the shift (the clock waits for it,
 /// Saleh 2026-10-07) the caption invites the press: lit and steady while the
@@ -30,7 +30,7 @@ public sealed class AvailableSignLink : MonoBehaviour
     /// <summary>The gameplay layer's booth (its phase says when the briefing covers the office), or null.</summary>
     private BoothCoordinator _booth;
 
-    /// <summary>The label's own ink (the lit sign).</summary>
+    /// <summary>The lit sign's ink (DeskConfigSO.readyLitInk).</summary>
     private Color _lit;
 
     /// <summary>When (on <see cref="_clock"/>) the sign began inviting its press; NaN while it does not invite.</summary>
@@ -49,7 +49,7 @@ public sealed class AvailableSignLink : MonoBehaviour
         if (_caption == null || _config == null || _desk == null)
             return;
 
-        _lit = _caption.color;
+        _lit = _config.readyLitInk;
         _invitingSince = float.NaN;
         _booth = BoothOf(gameObject.scene);
         PrintCaption();
