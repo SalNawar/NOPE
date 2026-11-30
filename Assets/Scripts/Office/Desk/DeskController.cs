@@ -913,7 +913,7 @@ public sealed partial class DeskController : MonoBehaviour
             return;
 
         DeskDocument paper = TakeSpare();
-        paper.transform.SetPositionAndRotation(handOverPoint.position, Upright);
+        paper.transform.SetPositionAndRotation(handOverPoint.position, Upright * Quaternion.Euler(0f, (i % 2 == 0 ? 1f : -1f) * config.handOverTwist, 0f));
         paper.gameObject.SetActive(true);
         paper.Bind(i, _documents[i], i < _forms.Count ? _forms[i] : null, config);
         DocumentForm form = i < _forms.Count ? _forms[i] : null;
@@ -943,7 +943,7 @@ public sealed partial class DeskController : MonoBehaviour
         _handTarget[i] = target;
         target = Rest(paper, target, false);
         Vector3 from = paper.CarriedFrom;
-        paper.Carry(Way(from, target, Grow(paper)), paper.transform.rotation, config.handOverSeconds, () =>
+        paper.Carry(Way(from, target, Grow(paper)), Upright, config.handOverSeconds, () =>
         {
             ApplyLive(paper);
             paper.Land();

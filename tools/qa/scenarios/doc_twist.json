@@ -1,0 +1,82 @@
+{
+ "name": "doc_twist",
+ "owner": "documents-12",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "documents-12 (Saleh 2026-10-07, invoice paper: 'slided and twist then become a document on the desk'): a handed-over paper starts turned by DeskConfigSO.handOverTwist and twists square as it slides in. Stills mid-slide and at rest, at 1920x1080 and 1280x1024. The invoice paper kind itself is not built yet."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "still",
+   "name": "twist_slide_1920"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "twist_rest_1920"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "still",
+   "name": "twist_slide_1280"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "twist_rest_1280"
+  }
+ ]
+}
