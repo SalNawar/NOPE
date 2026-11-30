@@ -1,0 +1,392 @@
+{
+  "name": "look_city",
+  "owner": "CITY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "look-city: 10 s of the city at 30 fps in the desk view (the hall windows) and in the city view (A), by day (day 1, hour 12), in rain (hour 12) and at night (hour 22), at 1920x1080 and 1280x1024, plus a 4 s pointer sweep in the city view per resolution (parallax edges). The frames are the evidence for the fault list."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5,
+      "n": 5
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "record",
+      "name": "lc_win_day_1920",
+      "f": 10
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3.5
+    },
+    {
+      "op": "record",
+      "name": "lc_city_day_1920",
+      "f": 10
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "weather",
+      "f": 1
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5,
+      "n": 5
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "record",
+      "name": "lc_win_rain_1920",
+      "f": 10
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3.5
+    },
+    {
+      "op": "record",
+      "name": "lc_city_rain_1920",
+      "f": 10
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "hour",
+      "f": 22
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5,
+      "n": 5
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "record",
+      "name": "lc_win_night_1920",
+      "f": 10
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3.5
+    },
+    {
+      "op": "record",
+      "name": "lc_city_night_1920",
+      "f": 10
+    },
+    {
+      "op": "move",
+      "x": 0.02,
+      "y": 0.5,
+      "n": 10
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "recStart",
+      "name": "lc_sweep_1920"
+    },
+    {
+      "op": "move",
+      "x": 0.98,
+      "y": 0.5,
+      "n": 60
+    },
+    {
+      "op": "move",
+      "x": 0.02,
+      "y": 0.5,
+      "n": 60
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5,
+      "n": 5
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5,
+      "n": 5
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "record",
+      "name": "lc_win_day_1280",
+      "f": 10
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3.5
+    },
+    {
+      "op": "record",
+      "name": "lc_city_day_1280",
+      "f": 10
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "weather",
+      "f": 1
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5,
+      "n": 5
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "record",
+      "name": "lc_win_rain_1280",
+      "f": 10
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3.5
+    },
+    {
+      "op": "record",
+      "name": "lc_city_rain_1280",
+      "f": 10
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "hour",
+      "f": 22
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5,
+      "n": 5
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "record",
+      "name": "lc_win_night_1280",
+      "f": 10
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 3.5
+    },
+    {
+      "op": "record",
+      "name": "lc_city_night_1280",
+      "f": 10
+    },
+    {
+      "op": "move",
+      "x": 0.02,
+      "y": 0.5,
+      "n": 10
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "recStart",
+      "name": "lc_sweep_1280"
+    },
+    {
+      "op": "move",
+      "x": 0.98,
+      "y": 0.5,
+      "n": 60
+    },
+    {
+      "op": "move",
+      "x": 0.02,
+      "y": 0.5,
+      "n": 60
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5,
+      "n": 5
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "weather",
+      "f": -1
+    },
+    {
+      "op": "hour",
+      "f": -1
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
