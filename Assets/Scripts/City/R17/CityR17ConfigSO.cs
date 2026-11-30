@@ -111,7 +111,7 @@ public sealed class CityR17ConfigSO : ScriptableObject
 
     [Header("Rain")]
     [Tooltip("A rainy day's light cooler tint over the whole city (rgb the colour, alpha how much it covers; the view and the hall windows both show it). Alpha 0: no tint.")]
-    public Color rainTint = new Color(0.40f, 0.50f, 0.64f, 0.05f);
+    public Color rainTint = new Color(0.28f, 0.38f, 0.52f, 0.14f);
 
     /// <summary>One depth layer of the rain (CITY-RAIN-LOOK): a streak tile drawn after a plane, so nearer planes hide it.</summary>
     [System.Serializable]
@@ -152,8 +152,8 @@ public sealed class CityR17ConfigSO : ScriptableObject
     public RainLayer[] rainLayers =
     {
         new RainLayer { afterPlane = 3, speed = 380f, scale = 1.5f, color = new Color(0.70f, 0.78f, 0.88f), alpha = 0.55f, veil = 0.07f, parallax = 0.18f, streaks = 2600, length = new Vector2(14f, 28f), width = 1 },
-        new RainLayer { afterPlane = 7, speed = 700f, scale = 1f, color = new Color(0.80f, 0.87f, 0.95f), alpha = 0.65f, veil = 0.02f, parallax = 0.42f, streaks = 700, length = new Vector2(20f, 40f), width = 1 },
-        new RainLayer { afterPlane = 10, speed = 1150f, scale = 0.5f, color = new Color(0.90f, 0.95f, 1f), alpha = 0.8f, veil = 0f, parallax = 1f, streaks = 100, length = new Vector2(36f, 70f), width = 1 },
+        new RainLayer { afterPlane = 7, speed = 700f, scale = 1f, color = new Color(0.80f, 0.87f, 0.95f), alpha = 0.8f, veil = 0.02f, parallax = 0.42f, streaks = 900, length = new Vector2(20f, 40f), width = 2 },
+        new RainLayer { afterPlane = 10, speed = 1150f, scale = 0.5f, color = new Color(0.90f, 0.95f, 1f), alpha = 0.9f, veil = 0f, parallax = 1f, streaks = 140, length = new Vector2(36f, 70f), width = 2 },
     };
 
     [Header("Rain splashes")]
@@ -161,16 +161,16 @@ public sealed class CityR17ConfigSO : ScriptableObject
     public int splashAfterPlane = 9;
 
     [Tooltip("Opacity of the splash flecks (0 to 1). 0: no splashes.")]
-    [Range(0f, 1f)] public float splashAlpha = 0.5f;
+    [Range(0f, 1f)] public float splashAlpha = 0.9f;
 
     [Tooltip("The splash flecks' colour (a cool white, no neon).")]
     public Color splashColor = new Color(0.85f, 0.92f, 1f);
 
     [Tooltip("Flecks in the 512 px splash tile (the density).")]
-    public int splashFlecks = 260;
+    public int splashFlecks = 420;
 
     [Tooltip("The lower part of the view the splashes cover (0 to 1 of its height, from the bottom): the near roofs.")]
-    [Range(0.05f, 1f)] public float splashBand = 0.4f;
+    [Range(0.05f, 1f)] public float splashBand = 0.3f;
 
     [Tooltip("Seconds a splash pattern stays before it flashes to a new place.")]
     public float splashStep = 0.09f;
