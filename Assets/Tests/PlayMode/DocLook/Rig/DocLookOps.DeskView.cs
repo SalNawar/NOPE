@@ -416,7 +416,7 @@ public static partial class DocLookOps
             foreach (Transform t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude))
                 if (t.name == n && (n != "Board" || (t.parent != null && t.parent.name.StartsWith("Switchboard on the wall"))))
                     go = t.gameObject;
-            // The painted scanner's lid rests shut (DeskScanner.BindPaintedLid), so the scanner is asserted whole with its lid.
+            // The painted scanner's lid is never drawn (OfficeSceneBinder.PaintScanner), so the scanner is asserted whole without it.
             Rect? r = go != null ? RenderedRect(go) : null;
             if (r == null)
             {
@@ -526,9 +526,11 @@ public static partial class DocLookOps
     }
 
     /// <summary>
-    /// <c>scannerLidFrame</c> (scanner-lid-in-frame, Saleh 2026-11-07 "Scanner is fading on top view from the right side"): for <c>f</c> seconds
-    /// (a scan's run and the lid's open time after it) every frame measures the painted lid's mesh boxes on the screen; takes a still at the
-    /// widest opening and asserts <c>scannerLidFrame.&lt;name&gt;</c>: 0 px of the lid outside the screen at every frame, and the lid did open.
+    /// <c>scannerLidFrame</c> (scanner-lid-in-frame, Saleh 2026-11-07 "Scanner is fading on top view from the right side"; scanner-lid-paper,
+    /// 2026-11-30): for <c>f</c> seconds (a scan's run and the lid's open time after it) every frame measures the painted lid's drawn mesh
+    /// boxes on the screen (none: it is never drawn since scanner-lid-paper); takes a still as the scanner's lid stands open (the moment the
+    /// painted lid covered the docked paper) and asserts <c>scannerLidFrame.&lt;name&gt;</c>: 0 px of the lid outside the screen at every
+    /// frame and the lid cycle ran, and <c>.plate</c>: the lid never past the brass plate.
     /// </summary>
     private static IEnumerator ScannerLidFrameOp(QaRunner runner, QaStep step)
     {
@@ -536,67 +538,44 @@ public static partial class DocLookOps
         string id = "scannerLidFrame." + (string.IsNullOrEmpty(step.name) ? "lid" : step.name);
         Camera cam = QaGame.PointerCamera();
         DeskScanner scanner = QaGame.Find<DeskScanner>();
-        Transform lid = null;
-        foreach (Transform t in scanner != null ? scanner.GetComponentsInChildren<Transform>(false) : new Transform[0])
+        Transform lid = null, spring = null;
+        foreach (Transform t in scanner != null ? scanner.GetComponentsInChildren<Transform>(true) : new Transform[0])
+        {
             if (t.name == DeskPaintedMap.PaintedLid)
                 lid = t;
-        if (cam == null || lid == null)
+            if (t.name == DeskPaintedMap.Lid)
+                spring = t; // the scanner's own lid: hidden under the painting, it still turns on the lid's spring
+        }
+        if (cam == null || lid == null || spring == null)
         {
-            runner.Assert(id, "SCANNER-LID-FRAME", false, "no camera or no painted lid", string.Empty);
+            runner.Assert(id, "SCANNER-LID-FRAME", false, "no camera, no painted lid or no lid", string.Empty);
             yield break;
         }
-        // Before the scan the lid is still: its openings from 20 to 120 degrees about its hinge, each measured on the screen (detail only).
-        var table = new List<string>();
-        Quaternion shut = lid.localRotation;
-        var openField = typeof(DeskScanner).GetField("_paintedOpen", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (openField != null && openField.GetValue(scanner) is Quaternion open && Quaternion.Angle(Quaternion.identity, open) > 1f)
-        {
-            float openDeg = Quaternion.Angle(Quaternion.identity, open);
-            for (float a = 10f; a <= 120f; a += 10f)
-            {
-                lid.localRotation = Quaternion.SlerpUnclamped(Quaternion.identity, open, a / openDeg);
-                yield return null;
-                float outsideA = LidOutside(cam, lid, out Rect rectA);
-                table.Add(string.Format(CultureInfo.InvariantCulture, "{0:0} deg {1:0.0} px (right edge {2:0}, shut {3:0})", a, outsideA, rectA.xMax, ShutRight(cam, lid)));
-            }
-            lid.localRotation = shut;
-            yield return null;
-        }
-        table.Add(string.Format(CultureInfo.InvariantCulture, "at rest cam {0}, lid {1}, scanner {2}", cam.transform.position.ToString("F3"), lid.position.ToString("F3"), scanner.transform.position.ToString("F3")));
+        Quaternion shut = spring.localRotation;
         float worstOut = 0f, bestAngle = 0f;
-        string peak = string.Empty;
-        Rect widestRect = default;
+        int drawn = 0;
         bool stillTaken = false;
-        Vector3 plateWorld = ShutRightPoint(cam, lid) + Vector3.right * UiMotion.Knobs.scannerPaintedLidInset; // the shut lid's right edge where the bake stood it (before the inset), taken now while the lid is shut: the plate does not move, the lid does
+        Vector3 plateWorld = ShutRightPoint(cam, lid); // the shut lid's right edge where the bake stood it: the plate does not move, the lid does
         float overPlate = float.MinValue, plateAt = 0f, plateLid = 0f; // the worst lid right edge past the plate edge, both measured in the same frame
         float end = Time.unscaledTime + Mathf.Max(0.5f, step.f);
         while (Time.unscaledTime < end)
         {
             float outside = LidOutside(cam, lid, out Rect rect);
-            float angle = Quaternion.Angle(Quaternion.identity, lid.localRotation);
-            worstOut = Mathf.Max(worstOut, outside);
-            float plateNow = cam.WorldToScreenPoint(plateWorld).x + 0.005f * Screen.width;
-            if (rect.xMax - plateNow > overPlate)
+            float angle = Quaternion.Angle(shut, spring.localRotation);
+            bestAngle = Mathf.Max(bestAngle, angle);
+            if (rect.xMax > rect.xMin)
             {
-                overPlate = rect.xMax - plateNow;
-                plateAt = plateNow;
-                plateLid = rect.xMax;
+                drawn++;
+                worstOut = Mathf.Max(worstOut, outside);
+                float plateNow = cam.WorldToScreenPoint(plateWorld).x + 0.005f * Screen.width;
+                if (rect.xMax - plateNow > overPlate)
+                {
+                    overPlate = rect.xMax - plateNow;
+                    plateAt = plateNow;
+                    plateLid = rect.xMax;
+                }
             }
-            if (angle > bestAngle)
-            {
-                bestAngle = angle;
-                widestRect = rect;
-                var parts = new List<string>();
-                foreach (MeshFilter mf in lid.GetComponentsInChildren<MeshFilter>(false))
-                    if (mf.sharedMesh != null)
-                    {
-                        Bounds mb = mf.sharedMesh.bounds;
-                        Vector3 sc = cam.WorldToScreenPoint(mf.transform.TransformPoint(mb.center));
-                        parts.Add($"{mf.name} enabled {mf.GetComponent<Renderer>()?.enabled} centre x {sc.x:0} size {mb.size.ToString("F3")} scale {mf.transform.lossyScale.ToString("F2")}");
-                    }
-                peak = string.Join(" | ", parts) + string.Format(CultureInfo.InvariantCulture, " peak cam {0}, lid {1}, scanner {2}", cam.transform.position.ToString("F3"), lid.position.ToString("F3"), scanner.transform.position.ToString("F3"));
-            }
-            if (!stillTaken && !runner.Recorder.StillPending && angle > 0.9f * UiMotion.Knobs.scannerPaintedLidAngle)
+            if (!stillTaken && !runner.Recorder.StillPending && angle > 0.9f * UiMotion.Knobs.scannerLidAngle)
             {
                 runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
                 stillTaken = true;
@@ -604,15 +583,13 @@ public static partial class DocLookOps
             yield return null;
         }
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
-        // scanner-top-view (2026-11-30): the open lid stays inside the brass plate. The shut lid's box (it lies on the body's top, its right edge at the
-        // body's) ends within 3 px of the plate's edge in the stills (run 1: 1832 against 1829 at 1920 x 1080), so the plate is that box's right edge grown by 0.5 percent of the screen's width.
-        // Each frame measures the lid against the plate edge projected in the same camera: the plate edge is fixed in the world.
-        runner.Assert(id + ".plate", "SCANNER-TOP-VIEW", bestAngle > 20f && overPlate <= 0f, string.Format(CultureInfo.InvariantCulture, "{0}x{1}, worst frame: lid right edge {2:0} px, plate edge {3:0} px (over by {4:0.0})", Screen.width, Screen.height, plateLid, plateAt, overPlate), "every frame: the lid's right edge against the shut lid's box grown by 0.5 percent of the screen's width, in the same camera");
-        runner.Assert(id, "SCANNER-LID-FRAME", bestAngle > 20f && worstOut <= 0.5f, $"{Screen.width}x{Screen.height}, lid opened {bestAngle:0.0} deg, {worstOut:0.0} px outside the frame", string.Format(CultureInfo.InvariantCulture, "widest lid rect x {0:0}..{1:0}, y {2:0}..{3:0} of {4}x{5}; px outside by opening: {6}", widestRect.xMin, widestRect.xMax, widestRect.yMin, widestRect.yMax, Screen.width, Screen.height, string.Join(", ", table) + "; " + peak));
+        bool opened = bestAngle > 0.9f * UiMotion.Knobs.scannerLidAngle;
+        runner.Assert(id + ".plate", "SCANNER-TOP-VIEW", opened && overPlate <= 0f, drawn == 0
+            ? string.Format(CultureInfo.InvariantCulture, "{0}x{1}: the painted lid drew in 0 frames", Screen.width, Screen.height)
+            : string.Format(CultureInfo.InvariantCulture, "{0}x{1}, {2} frames drawn, worst frame: lid right edge {3:0} px, plate edge {4:0} px (over by {5:0.0})", Screen.width, Screen.height, drawn, plateLid, plateAt, overPlate),
+            "every frame the lid draws: its right edge against the shut lid's box grown by 0.5 percent of the screen's width, in the same camera");
+        runner.Assert(id, "SCANNER-LID-FRAME", opened && worstOut <= 0.5f, string.Format(CultureInfo.InvariantCulture, "{0}x{1}, lid opened {2:0.0} deg, painted lid drawn in {3} frames, {4:0.0} px outside the frame", Screen.width, Screen.height, bestAngle, drawn, worstOut), string.Empty);
     }
-
-    /// <summary>The right edge on the screen (pixels) of <paramref name="lid"/>'s mesh box turned shut (its parent's own turn), in the camera as it is now.</summary>
-    private static float ShutRight(Camera cam, Transform lid) => cam.WorldToScreenPoint(ShutRightPoint(cam, lid)).x;
 
     /// <summary>The corner (world) of <paramref name="lid"/>'s mesh box turned shut that lies furthest right on the screen.</summary>
     private static Vector3 ShutRightPoint(Camera cam, Transform lid)
