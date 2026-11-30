@@ -8,7 +8,7 @@ using UnityEngine;
 /// seconds (a scan and the lid's open time after it) every frame measures, in world metres, the paper on the scanner's bed (its
 /// renderers' top), the scan light (SweepBar, while it shows) and the painted lid (its turn from shut; its renderers' lowest point while
 /// shut), and the lid's swing time from shut to 90 percent open. Asserts <c>scannerUse.&lt;name&gt;</c>: the scan light runs over the
-/// paper's printed face (DeskDocument.FaceTop) at every scanning frame (it never hides under the paper), and the lid's first swing takes
+/// paper's printed face (DeskDocument.FaceTop) at every scanning frame (it never hides under the paper), the scan light is never on while the lid is open over 1 degree, and the lid's first swing takes
 /// at least 5 frames to 90 percent open (no pop). The paper's top against the shut lid's lowest point is detail only (the lid's frame
 /// hangs below its glass, so that number does not prove a clip).
 /// </summary>
@@ -39,7 +39,7 @@ public static class ScannerUseOps
             yield break;
         }
         float worstBar = float.MaxValue, worstLid = float.MinValue, openAngle = 0f;
-        int barFrames = 0, lidFrames = 0, swingStart = -1, swingFrames = -1, frame = 0;
+        int barFrames = 0, barOverLid = 0, lidFrames = 0, swingStart = -1, swingFrames = -1, frame = 0;
         float lastAngle = lid != null ? Quaternion.Angle(Quaternion.identity, lid.localRotation) : 0f;
         string sample = string.Empty;
         float end = Time.unscaledTime + Mathf.Max(0.5f, step.f);
@@ -57,6 +57,8 @@ public static class ScannerUseOps
                     swingFrames = frame - swingStart;
             }
             lastAngle = angle;
+            if (lid != null && angle > 1f && bar.gameObject.activeInHierarchy)
+                barOverLid++;
             if (paper != null && !paper.IsSliding)
             {
                 float top = Top(paper.transform, true);
@@ -82,10 +84,10 @@ public static class ScannerUseOps
             yield return null;
         }
         bool barOk = barFrames > 0 && worstBar >= 0f;
-        bool lidOk = lid == null || swingFrames >= 5;
+        bool lidOk = lid == null || (swingFrames >= 5 && barOverLid == 0);
         runner.Assert(id, "USE-SCANNER", barOk && lidOk,
-            string.Format(CultureInfo.InvariantCulture, "{0}x{1}: scan light over the paper's face by {2:0.0} mm at worst ({3} frames); paper top over the shut lid's lowest point by {4:0.0} mm at worst ({5} frames); lid swing to 90 % in {6} frames, opened {7:0.0} deg",
-                Screen.width, Screen.height, barFrames > 0 ? worstBar * 1000f : float.NaN, barFrames, lidFrames > 0 ? worstLid * 1000f : float.NaN, lidFrames, swingFrames, openAngle),
+            string.Format(CultureInfo.InvariantCulture, "{0}x{1}: scan light over the paper's face by {2:0.0} mm at worst ({3} frames); paper top over the shut lid's lowest point by {4:0.0} mm at worst ({5} frames); lid swing to 90 % in {6} frames, opened {7:0.0} deg; scan light on while the lid is open over 1 deg: {8} frames",
+                Screen.width, Screen.height, barFrames > 0 ? worstBar * 1000f : float.NaN, barFrames, lidFrames > 0 ? worstLid * 1000f : float.NaN, lidFrames, swingFrames, openAngle, barOverLid),
             sample);
     }
 

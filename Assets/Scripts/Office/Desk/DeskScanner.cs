@@ -112,6 +112,9 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
     /// <summary>How far over the scanning paper's face the bar runs (metres).</summary>
     private const float BarOverFace = 0.001f;
 
+    /// <summary>The lid spring's distance from shut (0 to 1) under which the scan light may show: the lid plate hides it only once it is shut (a 1 degree swing of the 60 degree lid).</summary>
+    private const float LidShut = 0.015f;
+
     /// <summary>The sweep at <paramref name="progress"/> of a running scan (0 to 1: the bar crosses the glass), or hidden (below 0: no scan), over the scanning paper's face at <paramref name="faceTop"/> (world y; NaN: none): use-scanner 2026-11-30, the bar ran 3.5 mm over the bed and an open passport (6 mm) hid it, so the light never crossed the paper. A scan's start shuts the lid and plays the xerox scan; its end opens the lid again.</summary>
     public void Sweep(float progress, float faceTop = float.NaN)
     {
@@ -133,9 +136,11 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
             ShowCount(ScannerLid.Count(progress));
         if (sweepBar == null)
             return;
-        if (sweepBar.gameObject.activeSelf != on)
-            sweepBar.gameObject.SetActive(on);
-        if (!on)
+        // The light waits for the lid to shut: it drew across the swinging lid plate (use-scanner round 1).
+        bool show = on && Mathf.Abs(_lid.Value) < LidShut;
+        if (sweepBar.gameObject.activeSelf != show)
+            sweepBar.gameObject.SetActive(show);
+        if (!show)
             return;
         Vector3 p = sweepBar.localPosition;
         if (float.IsNaN(_barRest))
