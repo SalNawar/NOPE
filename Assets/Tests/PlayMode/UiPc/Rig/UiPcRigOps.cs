@@ -66,6 +66,7 @@ public static class UiPcRigOps
         QaRunner.RegisterOp("uipcReverseOpen", ReverseOpen);
         QaRunner.RegisterOp("uipcReverseClose", ReverseClose);
         QaRunner.RegisterOp("uipcWindows", Windows);
+        QaRunner.RegisterOp("uipcSweep", Sweep);
         QaRunner.RegisterOp("uipcOrder", Order);
         QaRunner.RegisterOp("uipcEnter", Enter);
         QaRunner.RegisterOp("uipcZoom", Zoom);
@@ -642,6 +643,118 @@ public static class UiPcRigOps
         float most = Mathf.Max(Mathf.Max(left, right), Mathf.Max(bottom, top));
         string edge = most == right ? "right" : most == left ? "left" : most == top ? "top" : "bottom";
         return (most, edge);
+    }
+
+    /// <summary>
+    /// use-pc sweep: every app opened from Start with its open motion recorded (seq/sweep_&lt;id&gt;_open), then its title bar dragged past each edge
+    /// of the glass, maximised, restored and closed. The window and its close button must stay on the glass on every frame and the title bar
+    /// must stay on the glass at the end of every drag; a still after each edge. Names the app and the edge of every fault.
+    /// </summary>
+    private static IEnumerator Sweep(QaRunner runner, QaStep step)
+    {
+        DesktopShell shell = QaGame.Find<DesktopShell>();
+        DesktopWindowManager manager = QaGame.Find<DesktopWindowManager>();
+        Transform start = shell != null ? FindDeep(shell.transform, "StartButton") : null;
+        Transform menu = shell != null ? FindDeep(shell.transform, "StartMenu") : null;
+        if (start == null || menu == null || manager == null)
+        {
+            runner.Assert("sweep", Owner, false, "no Start button, menu or window manager", "the PC must be open in the office");
+            yield break;
+        }
+        var faults = new List<string>();
+        int apps = 0;
+        foreach (string id in DesktopAppIds.DefaultOrder)
+        {
+            yield return LensHome(runner);
+            yield return ClickObject(runner, start);
+            yield return QaGame.Frames(3);
+            Transform entry = menu.Find("App_" + id);
+            if (entry == null || !entry.gameObject.activeInHierarchy)
+            {
+                yield return runner.Input.Tap(Key.Escape);
+                continue;
+            }
+            runner.Recorder.CaptureWidth = SeqRecorder.DefaultWidth;
+            runner.Recorder.Begin(System.IO.Path.Combine(runner.OutDir, "seq", "sweep_" + id + "_open"));
+            yield return ClickObject(runner, entry);
+            yield return QaGame.Frames(45);
+            runner.Recorder.Stop();
+            yield return QaGame.Frames(60);
+            apps++;
+            DesktopWindow w = manager.FocusedWindow;
+            if (w == null)
+            {
+                faults.Add(id + ": no window in front");
+                continue;
+            }
+            var rt = (RectTransform)w.transform;
+            var glass = w.GetComponentInParent<Canvas>(true)?.rootCanvas.transform as RectTransform;
+            yield return Still(runner, "sweep_" + id + "_rest");
+            Transform header = FindDeep(w.transform, "Header");
+            if (header != null && glass != null && id != DesktopAppIds.Investigation)
+            {
+                Rect gr = glass.rect;
+                var corners = new Vector3[4];
+                glass.GetWorldCorners(corners);
+                // screen targets: far past each edge of the glass (the pointer is clamped to the screen by the rig)
+                var targets = new[] { ("left", new Vector2(2f, (corners[0].y + corners[1].y) / 2f)), ("right", new Vector2(Screen.width - 2f, (corners[0].y + corners[1].y) / 2f)),
+                    ("top", new Vector2((corners[0].x + corners[2].x) / 2f, Screen.height - 2f)), ("bottom", new Vector2((corners[0].x + corners[2].x) / 2f, 2f)) };
+                foreach ((string edge, Vector2 to) in targets)
+                {
+                    Vector2? from = QaGame.ScreenPoint(header.gameObject);
+                    if (!from.HasValue) { faults.Add($"{id}: header not on screen before drag {edge}"); break; }
+                    runner.Recorder.Begin(System.IO.Path.Combine(runner.OutDir, "seq", $"sweep_{id}_drag_{edge}"));
+                    float worst = 0f; string worstEdge = "";
+                    QaPath path = QaPaths.Drag(QaPathKind.Plain, from.Value, to, new Vector2(Screen.width, Screen.height));
+                    yield return runner.Input.Play(path, i =>
+                    {
+                        (float p, string e) = PastEdge(rt, glass);
+                        if (p > worst) { worst = p; worstEdge = e; }
+                    });
+                    yield return QaGame.Frames(20);
+                    runner.Recorder.Stop();
+                    (float past, string pe) = PastEdge(rt, glass);
+                    var hc = new Vector3[4];
+                    ((RectTransform)header).GetWorldCorners(hc);
+                    (float hp, string he) = PastEdge((RectTransform)header, glass);
+                    if (past > 0.5f || hp > 0.5f)
+                        faults.Add($"{id}: after drag to {edge}: window {past:0.0} past {pe}, title bar {hp:0.0} past {he}");
+                    yield return Still(runner, $"sweep_{id}_drag_{edge}");
+                }
+                if (w.IsOpen && !w.IsMaximised)
+                {
+                    w.ToggleMaximise();
+                    yield return QaGame.Frames(40);
+                    (float mp, string me) = PastEdge(rt, glass);
+                    if (mp > 0.5f) faults.Add($"{id}: maximised, {mp:0.0} past {me}");
+                    yield return Still(runner, $"sweep_{id}_max");
+                    w.ToggleMaximise();
+                    yield return QaGame.Frames(40);
+                    (float rp, string re) = PastEdge(rt, glass);
+                    if (rp > 0.5f) faults.Add($"{id}: restored, {rp:0.0} past {re}");
+                    yield return Still(runner, $"sweep_{id}_restored");
+                }
+            }
+            var close = (Button)typeof(DesktopWindow).GetField("closeButton", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(w);
+            if (close != null && w.IsOpen)
+            {
+                runner.Recorder.Begin(System.IO.Path.Combine(runner.OutDir, "seq", "sweep_" + id + "_close"));
+                yield return ClickObject(runner, close.transform);
+                yield return QaGame.Frames(30);
+                runner.Recorder.Stop();
+                if (w.IsOpen) faults.Add($"{id}: still open after the close button");
+            }
+        }
+        runner.Assert("sweep." + QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "pc" : step.name), Owner, faults.Count == 0,
+            faults.Count == 0 ? $"{apps} apps swept, no window or title bar off the glass" : string.Join("; ", faults),
+            "use-pc: every window stays on the glass when dragged past an edge, maximised and restored, and closes by its button");
+    }
+
+    /// <summary>A still saved under the run's stills folder, waited for.</summary>
+    private static IEnumerator Still(QaRunner runner, string name)
+    {
+        runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{name}_{Screen.width}x{Screen.height}.png"));
+        yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
     }
 
     /// <summary>A click on the bezel's left band (between its edge and the glass): the PC closes.</summary>

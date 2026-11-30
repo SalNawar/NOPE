@@ -1,0 +1,319 @@
+{
+ "name": "use_pc_sweep",
+ "owner": "use-pc",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "use-pc (Saleh: 'you need to test and see whats broken'): the scanner at the desk (frame sequence of the scan), the PC opened (sequence), the scanned paper in the Papers view and its tabs, every app opened, its title bar dragged past each edge, maximised, restored and closed (uipcSweep), Orders scrolled, Settings by Esc, at 1920x1080 and 1280x1024. Faults are read from the sequences and stills."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "cheat",
+   "name": "AddMoney",
+   "n": 500
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "track",
+   "name": "scanner",
+   "target": "Scanner"
+  },
+  {
+   "op": "drag",
+   "name": "counter_to_desk",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "target2": "Scanner"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "s01_top_rest"
+  },
+  {
+   "op": "recStart",
+   "name": "scan_top"
+  },
+  {
+   "op": "drag",
+   "name": "top_to_scanner",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.89,
+   "y2": 0.43
+  },
+  {
+   "op": "wait",
+   "f": 4.5
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "s02_top_scanned"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "s03_office_after_scan"
+  },
+  {
+   "op": "uipcFullMotion",
+   "name": "pc_open"
+  },
+  {
+   "op": "recStart",
+   "name": "pc_open"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "p01_pc"
+  },
+  {
+   "op": "click",
+   "target": "StartButton"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "p02_start_menu"
+  },
+  {
+   "op": "click",
+   "target": "App_investigation"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "p03_papers"
+  },
+  {
+   "op": "qaTexts",
+   "name": "papers_A1",
+   "n": 0
+  },
+  {
+   "op": "click",
+   "target": "Tab_uv"
+  },
+  {
+   "op": "wait",
+   "f": 0.6
+  },
+  {
+   "op": "still",
+   "name": "p04_uv"
+  },
+  {
+   "op": "click",
+   "target": "Tab_chip"
+  },
+  {
+   "op": "wait",
+   "f": 0.6
+  },
+  {
+   "op": "still",
+   "name": "p05_chip"
+  },
+  {
+   "op": "recStart",
+   "name": "print_tab"
+  },
+  {
+   "op": "click",
+   "target": "Tab_print"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "p06_print"
+  },
+  {
+   "op": "uipcSweep",
+   "name": "a1"
+  },
+  {
+   "op": "still",
+   "name": "p07_after_sweep"
+  },
+  {
+   "op": "click",
+   "target": "StartButton"
+  },
+  {
+   "op": "wait",
+   "f": 0.3
+  },
+  {
+   "op": "click",
+   "target": "App_orders"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "p08_orders"
+  },
+  {
+   "op": "qaTexts",
+   "name": "orders_A1",
+   "n": 0
+  },
+  {
+   "op": "recStart",
+   "name": "esc_settings"
+  },
+  {
+   "op": "key",
+   "key": "Escape"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "p09_settings"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "q01_orders_settings"
+  },
+  {
+   "op": "qaTexts",
+   "name": "settings_A4",
+   "n": 0
+  },
+  {
+   "op": "uipcSweep",
+   "name": "a4"
+  },
+  {
+   "op": "still",
+   "name": "q02_after_sweep"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "recStart",
+   "name": "pc_close"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}
