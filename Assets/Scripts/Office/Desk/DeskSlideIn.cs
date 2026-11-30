@@ -71,7 +71,7 @@ public sealed class DeskSlideIn : MonoBehaviour
     /// <summary>The slide-in's data (the bound plan's DeskLayoutSettings.slides).</summary>
     public DeskSlides Slides => _slides;
 
-    /// <summary>The assist deciding the slides (FramingFocus follows its pick).</summary>
+    /// <summary>The assist deciding the slides (the removed FramingFocus followed its pick).</summary>
     public ProximityAssist Assist => _assist;
 
     /// <summary>The material of the sliders' contact shadows (the papers' Paper_Shadow; null: no shadows).</summary>
@@ -114,7 +114,7 @@ public sealed class DeskSlideIn : MonoBehaviour
             _sliders.Add(slider);
     }
 
-    /// <summary>The attached slider <paramref name="id"/>, or null (FramingFocus aims at it).</summary>
+    /// <summary>The attached slider <paramref name="id"/>, or null (the removed FramingFocus aimed at it).</summary>
     public MachineSlideIn Find(string id)
     {
         for (int i = 0; i < _sliders.Count; i++)

@@ -82,6 +82,12 @@ public static class QaCameraMoves
     /// <summary>A frame moved when its picture shifted more than this, px at 1080p (below it is float noise).</summary>
     public const float MoveThresholdPx = 0.1f;
 
+    /// <summary>The most the picture may move, px at 1080p, while the desk view must stay still (the pointer crossing the rack, a dater taken and put back, a paper lifted).</summary>
+    public const float StillBudgetPx = 1f;
+
+    /// <summary>The most the field of view may change while the desk view must stay still, degrees.</summary>
+    public const float StillBudgetFov = 0.05f;
+
     /// <summary>A window covers this long past its end (a blend's last settle frame), seconds.</summary>
     public const float GraceSeconds = 0.1f;
 

@@ -41,6 +41,7 @@ public sealed class CameraMoveLog : MonoBehaviour
     private readonly Dictionary<int, string> _cameraNames = new Dictionary<int, string>();
     private readonly StringBuilder _line = new StringBuilder(256);
     private QaCameraPose? _last;
+    private QaCameraPose? _stillBase;
     private Camera _lastCamera;
     private int _lastCameraId;
     private bool _wasQuiet;
@@ -60,6 +61,29 @@ public sealed class CameraMoveLog : MonoBehaviour
 
     /// <summary>The frames logged so far.</summary>
     public IReadOnlyList<QaCameraFrame> Frames => _frames;
+
+    /// <summary>The frames measured since <see cref="BeginStill"/>.</summary>
+    public int StillFrames { get; private set; }
+
+    /// <summary>The largest picture shift from the pose at <see cref="BeginStill"/> in any frame since, px at 1080p.</summary>
+    public float StillMaxShiftPx { get; private set; }
+
+    /// <summary>The largest change of the field of view from the pose at <see cref="BeginStill"/> in any frame since, degrees.</summary>
+    public float StillMaxFovDelta { get; private set; }
+
+    /// <summary>The moving frames since <see cref="BeginStill"/> that a SlideInFocus window covered.</summary>
+    public int StillFocusFrames { get; private set; }
+
+    /// <summary>Takes the watched camera's pose as the one it must keep: every later frame is measured against it (a camera that never moves reads 0 px, 0 degrees and 0 focus frames).</summary>
+    public void BeginStill()
+    {
+        Camera cam = Watched();
+        _stillBase = cam != null ? Pose(cam) : (QaCameraPose?)null;
+        StillFrames = 0;
+        StillMaxShiftPx = 0f;
+        StillMaxFovDelta = 0f;
+        StillFocusFrames = 0;
+    }
 
     /// <summary>The cause windows opened so far.</summary>
     public IReadOnlyList<QaCameraTag> Tags => _tags;
@@ -123,6 +147,14 @@ public sealed class CameraMoveLog : MonoBehaviour
         _tagPoses.Add(cam != null ? Pose(cam) : _last ?? default);
     }
 
+    private bool FocusCovers(float time)
+    {
+        for (int i = 0; i < _tags.Count; i++)
+            if (_tags[i].Cause == CameraMoveCause.SlideInFocus && QaCameraMoves.Covers(_tags[i], time))
+                return true;
+        return false;
+    }
+
     private IEnumerator EndOfFrames()
     {
         var eof = new WaitForEndOfFrame();
@@ -155,6 +187,14 @@ public sealed class CameraMoveLog : MonoBehaviour
                 _lastCameraId = cam.GetInstanceID();
                 if (!_cameraNames.ContainsKey(_lastCameraId))
                     _cameraNames[_lastCameraId] = cam.name;
+            }
+            if (_stillBase.HasValue && _lastCamera == cam)
+            {
+                StillFrames++;
+                StillMaxShiftPx = Mathf.Max(StillMaxShiftPx, QaCameraMoves.ShiftPx(_stillBase.Value, pose));
+                StillMaxFovDelta = Mathf.Max(StillMaxFovDelta, Mathf.Abs(pose.FieldOfView - _stillBase.Value.FieldOfView));
+                if (step > QaCameraMoves.MoveThresholdPx && FocusCovers(now))
+                    StillFocusFrames++;
             }
             _last = pose;
             _lastCamera = cam;

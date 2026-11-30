@@ -207,7 +207,7 @@ public sealed class MachineSlideIn : MonoBehaviour
         return Mathf.Sqrt(dx * dx + dy * dy);
     }
 
-    /// <summary>Its middle now (world: its rest footprint's centre moved by its slide, halfway up it); false before its rest is measured (FramingFocus aims at it).</summary>
+    /// <summary>Its middle now (world: its rest footprint's centre moved by its slide, halfway up it); false before its rest is measured (the removed FramingFocus aimed at it).</summary>
     public bool TryCentre(out Vector3 centre)
     {
         centre = default;

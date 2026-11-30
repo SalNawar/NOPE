@@ -32,6 +32,7 @@ public static partial class DocLookOps
         QaRunner.RegisterOp("deskViewLift", DeskViewLiftOp);
         QaRunner.RegisterOp("deskViewRack", DeskViewRackOp);
         QaRunner.RegisterOp("deskViewObjects", DeskViewObjectsOp);
+        QaRunner.RegisterOp("deskViewStill", DeskViewStillOp);
         QaRunner.RegisterOp("scannerLidFrame", ScannerLidFrameOp);
         QaRunner.RegisterOp("scannerTopLook", ScannerTopLookOp);
     }
@@ -654,6 +655,64 @@ public static partial class DocLookOps
             }
         }
         return any ? Rect.MinMaxRect(x0, y0, x1, y1) : (Rect?)null;
+    }
+
+    /// <summary>
+    /// The V2 proof (Saleh's recording of 2026-11-30: "the whole desk jumps up and down"): in the desk view the camera never moves for
+    /// the pointer. From a settled desk view the pointer crosses to the APPROVED dater and rests on it (f seconds, 1 by default), carries
+    /// it out over the bare mat and lets go, rests on the rack again, then carries a desk paper a little way and lets it go. Every frame
+    /// is measured against the pose at the start (CameraMoveLog.BeginStill). Asserts <c>deskStill.&lt;name&gt;.shift</c> (the picture
+    /// moved at most QaCameraMoves.StillBudgetPx), <c>.fov</c> (the lens changed at most StillBudgetFov degrees) and <c>.focus</c> (no
+    /// moving frame under a SlideInFocus window); each also needs the dater and the paper to have been carried.
+    /// </summary>
+    private static IEnumerator DeskViewStillOp(QaRunner runner, QaStep step)
+    {
+        string id = "deskStill." + (string.IsNullOrEmpty(step.name) ? "view" : step.name);
+        DeskView view = QaGame.Find<DeskView>();
+        DeskStampTray tray = QaGame.Find<DeskStampTray>();
+        DeskController papers = QaGame.Find<DeskController>();
+        Camera camera = QaGame.PointerCamera();
+        List<DeskDocument> desk = DeskPapers();
+        var dater = tray != null ? QaGame.Field(tray, "approvedStamp") as Component : null;
+        if (view == null || !view.IsOn || dater == null || papers == null || camera == null || desk.Count == 0)
+        {
+            runner.Assert(id + ".shift", "DESK-TOP-VIEW", false, "the desk view is not on, or it has no dater, desk controller or paper", string.Empty);
+            yield break;
+        }
+        yield return QaGame.UntilCameraStill(10f);
+        var screen = new Vector2(Screen.width, Screen.height);
+        float rest = step.f > 0f ? step.f : 1f;
+        yield return runner.Input.MoveTo(screen * 0.5f, 10);
+        runner.Cameras.BeginStill();
+
+        Vector2 at = QaGame.ScreenPoint(dater.gameObject) ?? screen * 0.8f;
+        yield return runner.Input.MoveTo(at, 30);
+        yield return Pause(rest);
+        bool daterCarried = false;
+        QaPath take = QaPaths.Drag(QaPathKind.Plain, at, at + new Vector2(-0.1f * screen.x, 0f), screen);
+        yield return runner.Input.Play(take, i => daterCarried |= i == take.ReleaseIndex - 1 && tray.IsCarrying);
+        for (float end = Time.realtimeSinceStartup + 5f; (tray.IsCarrying || tray.IsMoving) && Time.realtimeSinceStartup < end;)
+            yield return null;
+        at = QaGame.ScreenPoint(dater.gameObject) ?? at;
+        yield return runner.Input.MoveTo(at, 30);
+        yield return Pause(rest);
+
+        Vector3 onScreen = camera.WorldToScreenPoint(desk[0].Sheet.position);
+        Vector2 from = new Vector2(onScreen.x, onScreen.y);
+        bool paperCarried = false;
+        QaPath lift = QaPaths.Drag(QaPathKind.Plain, from, from + new Vector2(0f, -0.1f * screen.y), screen);
+        yield return runner.Input.Play(lift, i => paperCarried |= i == lift.ReleaseIndex - 1 && papers.IsDragging);
+        yield return Pause(0.5f);
+
+        CameraMoveLog log = runner.Cameras;
+        bool acted = daterCarried && paperCarried && log.StillFrames > 60;
+        string seen = $"{log.StillFrames} frames, dater carried {daterCarried}, paper carried {paperCarried}";
+        runner.Assert(id + ".shift", "DESK-TOP-VIEW", acted && log.StillMaxShiftPx <= QaCameraMoves.StillBudgetPx, $"{log.StillMaxShiftPx:0.00} px at most ({seen})",
+                      $"the picture stays within {QaCameraMoves.StillBudgetPx} px of its start while the pointer crosses the rack, takes a dater and puts it back and lifts a paper");
+        runner.Assert(id + ".fov", "DESK-TOP-VIEW", acted && log.StillMaxFovDelta <= QaCameraMoves.StillBudgetFov, $"{log.StillMaxFovDelta:0.000} degrees at most ({seen})",
+                      $"the lens stays within {QaCameraMoves.StillBudgetFov} degrees of its start");
+        runner.Assert(id + ".focus", "DESK-TOP-VIEW", acted && log.StillFocusFrames == 0, $"{log.StillFocusFrames} moving frames under a SlideInFocus window ({seen})",
+                      "no machine near the pointer frames the shot (V2: the framing focus is gone from the desk view)");
     }
 
     private static bool IsUnder(Transform t, string name)
