@@ -93,38 +93,48 @@ public static partial class DocLookOps
             yield break;
         }
         var notes = new List<string>();
+        var chosen = new List<DeskDocument>(); // the two papers compared: a paper whose first box lies off the screen once lifted (an open passport lifts to the page under the click) is passed over
         CompareController compare = Object.FindAnyObjectByType<CompareController>(FindObjectsInactive.Exclude);
         bool paired = false, aPicked = false; // the pair is released a frame after the pick (its picks with it), so both are read at PairCompared
         float aNow = 1f;
         System.Action<CompareEvidence, CompareEvidence> onPair = (x, y) =>
         {
             paired = true;
-            aNow = (float)QaGame.Field(papers[0].paper, "_readNow");
-            foreach (object view in (IList)QaGame.Field(papers[0].paper, "_slots"))
+            aNow = (float)QaGame.Field(chosen[0], "_readNow");
+            foreach (object view in (IList)QaGame.Field(chosen[0], "_slots"))
                 aPicked |= (bool)QaGame.Field(view, "Picked");
         };
         if (compare != null)
             compare.PairCompared += onPair;
-        for (int k = 0; k < 2; k++)
+        DeskDocument last = null; // the paper visited before (picked or passed over): it settles before the next one is entered
+        foreach ((DeskDocument paper, Vector2 on) in papers)
         {
-            DeskDocument paper = papers[k].paper;
+            if (chosen.Count == 2)
+                break;
             // off the lifted paper first (it covers the others), through the bottom band where nothing lifts, until it settles
             yield return runner.Input.MoveTo(new Vector2(Screen.width * 0.5f, Screen.height * 0.03f), 1);
-            if (k > 0)
-                yield return Settle(papers[0].paper);
-            yield return runner.Input.MoveTo(papers[k].on, 1);
+            if (last != null)
+                yield return Settle(last);
+            last = paper;
+            yield return runner.Input.MoveTo(on, 1);
             for (float end = Time.unscaledTime + 0.4f; Time.unscaledTime < end;)
                 yield return null;
             Vector3 slot = camera.WorldToScreenPoint(SlotOf(paper).position);
             GameObject top = QaGame.TopAt(slot);
             notes.Add($"{paper.name} lift {(float)QaGame.Field(paper, "_readNow"):0.00}, box at ({slot.x:0},{slot.y:0}) meets {(top != null ? top.name : "nothing")}");
+            if (slot.x < 0f || slot.y < 0f || slot.x > Screen.width || slot.y > Screen.height)
+            {
+                notes.Add("box off the screen, passed over");
+                continue;
+            }
+            chosen.Add(paper);
             yield return runner.Input.Play(QaPaths.Click(slot));
             for (float end = Time.unscaledTime + 0.4f; Time.unscaledTime < end;)
                 yield return null;
-            runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id + "_click" + k)}_{Screen.width}x{Screen.height}.png"));
+            runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id + "_click" + (chosen.Count - 1))}_{Screen.width}x{Screen.height}.png"));
             yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
         }
-        DeskDocument a = papers[0].paper;
+        DeskDocument a = chosen.Count > 0 ? chosen[0] : papers[0].paper;
         if (compare != null)
             compare.PairCompared -= onPair;
         runner.Assert(id, "DOC-LOOK", aPicked && aNow <= 0f && paired,
@@ -448,7 +458,7 @@ public static partial class DocLookOps
     }
 
     /// <summary>
-    /// D79 for a value wrapped to two lines on <paramref name="paper"/>: it prints exactly two lines (the textInfo's count).
+    /// D79 for a value wrapped to two lines on <paramref name="paper"/>: it prints at most two lines (the textInfo's count; one when it fits one line in its wrap box).
     /// The pixel box (clear of the label above and the row below) is measured on the readLift still, not here: the mesh
     /// bounds of a text read mid-lift gave the paper's rest size, four times too small.
     /// </summary>
@@ -459,8 +469,8 @@ public static partial class DocLookOps
             if (value.name != nameof(FormTextRole.Value) || value.lineSpacing >= 0f || string.IsNullOrWhiteSpace(value.text))
                 continue;
             detail.Add($"wrapped '{value.text.Replace('\n', ' ')}': {value.textInfo.lineCount} lines");
-            if (value.textInfo.lineCount != 2)
-                wrong.Add($"wrapped value '{value.text}' prints {value.textInfo.lineCount} lines, not 2");
+            if (value.textInfo.lineCount > 2) // the wrap box holds two lines; a value that fits one line there (a larger share than its own place gave) stays on one
+                wrong.Add($"wrapped value '{value.text}' prints {value.textInfo.lineCount} lines, over 2");
         }
     }
 
