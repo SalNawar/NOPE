@@ -537,7 +537,7 @@ public static partial class OfficeSceneUIBuilder
         // The GUIDE page: the help guide's sheet (DeskRulebook.SetGuide), and the tab's NEW badge.
         Transform guidePage = EnsureChild(page, "GuidePage");
         TextMeshPro guideTitle = FlatText(guidePage, "Title", new Vector3(0f, 0.0006f, RulebookSize.y / 2f - 0.022f), new Vector2(RulebookSize.x - 0.02f, 0.03f), 0.15f, ink, FontStyles.Bold);
-        TextMeshPro guideNew = FlatText(guidePage, "New", new Vector3(RulebookSize.x / 2f - 0.035f, 0.0006f, RulebookSize.y / 2f - 0.046f), new Vector2(0.05f, 0.018f), 0.09f, RulebookNewInk, FontStyles.Bold);
+        TextMeshPro guideNew = FlatText(guidePage, "New", new Vector3(RulebookSize.x / 2f - 0.02f, 0.0006f, RulebookSize.y / 2f - 0.0085f), new Vector2(0.03f, 0.014f), 0.09f, RulebookNewInk, FontStyles.Bold);
         guideNew.text = UiText.Get("desk.guide.new");
         Keyed(guideNew, "desk.guide.new");
         TextMeshPro guideBody = FlatText(guidePage, "Body", new Vector3(0f, 0.0006f, RulebookSize.y / 2f - 0.048f - RulebookGuideBody.y / 2f), RulebookGuideBody, 0.15f, ink, FontStyles.Normal);
