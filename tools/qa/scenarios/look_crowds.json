@@ -1,0 +1,254 @@
+{
+ "name": "look_crowds",
+ "owner": "look-crowds",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "look-crowds: the hall crowds on day 1, 8 and 15 at 1920x1080 and 1280x1024: a 6 s recording each (30 fps, full width) and stills."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "hour",
+   "f": 9
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "lc_d1_0900"
+  },
+  {
+   "op": "record",
+   "name": "lc_d1_0900_1920",
+   "f": 6,
+   "w": 1920
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "hour",
+   "f": 9
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "lc_d1_0900"
+  },
+  {
+   "op": "record",
+   "name": "lc_d1_0900_1280",
+   "f": 6,
+   "w": 1280
+  },
+  {
+   "op": "hour",
+   "f": 19
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "lc_d1_1900"
+  },
+  {
+   "op": "hour",
+   "f": 12
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "lc_d1_1200"
+  },
+  {
+   "op": "hour",
+   "f": -1
+  },
+  {
+   "op": "jumpDay",
+   "n": 8
+  },
+  {
+   "op": "waitOffice",
+   "n": 8,
+   "f": 240
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "hour",
+   "f": 13
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "lc_d8_1300"
+  },
+  {
+   "op": "record",
+   "name": "lc_d8_1300_1920",
+   "f": 6,
+   "w": 1920
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "hour",
+   "f": 13
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "lc_d8_1300"
+  },
+  {
+   "op": "record",
+   "name": "lc_d8_1300_1280",
+   "f": 6,
+   "w": 1280
+  },
+  {
+   "op": "hour",
+   "f": -1
+  },
+  {
+   "op": "jumpDay",
+   "n": 15
+  },
+  {
+   "op": "waitOffice",
+   "n": 15,
+   "f": 240
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "hour",
+   "f": 19
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "lc_d15_1900"
+  },
+  {
+   "op": "record",
+   "name": "lc_d15_1900_1920",
+   "f": 6,
+   "w": 1920
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "hour",
+   "f": 19
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "still",
+   "name": "lc_d15_1900"
+  },
+  {
+   "op": "record",
+   "name": "lc_d15_1900_1280",
+   "f": 6,
+   "w": 1280
+  }
+ ]
+}
