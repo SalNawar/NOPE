@@ -101,10 +101,13 @@ public sealed class TravellerView : MonoBehaviour
     /// <summary>The shadow's sorting order on the hall's layers: over every painted hall layer (orders 0 to 57), so the hall's own camera draws it onto the floor.</summary>
     private const int HallShadowOrder = 100;
 
-    private static SpriteRenderer MakeShadow(Transform parent)
+    /// <summary>The soft ellipse sprite of a contact shadow (white, alpha falling off from the middle), made once.</summary>
+    public static Sprite Ellipse
     {
-        if (_ellipse == null)
+        get
         {
+            if (_ellipse != null)
+                return _ellipse;
             const int n = 64;
             var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
             for (int y = 0; y < n; y++)
@@ -117,11 +120,16 @@ public sealed class TravellerView : MonoBehaviour
             tex.Apply();
             _ellipse = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n);
             _ellipse.hideFlags = HideFlags.HideAndDontSave;
+            return _ellipse;
         }
+    }
+
+    private static SpriteRenderer MakeShadow(Transform parent)
+    {
         var go = new GameObject("Contact shadow");
         go.transform.SetParent(parent, false);
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = _ellipse;
+        sr.sprite = Ellipse;
         sr.enabled = false;
         return sr;
     }
