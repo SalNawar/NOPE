@@ -148,6 +148,8 @@ public static class PaperFlexOps
         }
         Rect r = box.Value;
         Vector2 press = new Vector2(r.center.x, r.yMin + r.height * 0.3f), to = new Vector2(Screen.width * (step.x2 > 0f ? step.x2 : 0.5f), Screen.height * (step.y2 > 0f ? step.y2 : 0.5f));
+        // the held sheet crosses the mat on purpose: its own rect is the expected motion of a recorded sequence (the flicker check judges the rest)
+        runner.Recorder.Track(name, () => paper != null ? QaGame.ScreenRect(paper.Sheet.gameObject) : null);
         DeskDraggable drag = paper.GetComponentInChildren<DeskDraggable>();
         string tsv = Path.Combine(runner.OutDir, "paperflex.tsv");
         string Row(string phase, float t) => string.Join("\t", name, Screen.width + "x" + Screen.height, paper.Frame, phase, t.ToString("0.000", CultureInfo.InvariantCulture),
