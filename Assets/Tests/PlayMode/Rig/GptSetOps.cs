@@ -107,6 +107,9 @@ public static class GptSetOps
         // the garment layers: the sprite's nation token (layer_g_nation_era...) is the traveller's own nation or a GPT stand-in nation (LookArtSets.GptNations), never a classic file
         var foreign = drawn.Where(d => d.layer != LookLayer.Body && d.layer != LookLayer.Head
             && d.sprite.Split('_').ElementAtOrDefault(2) != nation && !LookArtSets.GptNations.Contains(d.sprite.Split('_').ElementAtOrDefault(2))).ToList();
+        // the set the figure and the paper photos draw from: the classic set must not draw for a generated traveller
+        string set = (QaGame.Field(GameManager.Current, "_characterArt") as CharacterArt)?.Set;
+        runner.Assert("gptset.set." + nation, Owner, set == LookArtSets.Retro, $"{nation}: art set '{set}'", set == LookArtSets.Retro ? "the 80s (ChatGPT) set draws; the classic set does not" : "the classic set draws for a generated traveller");
         runner.Assert("gptset." + nation, Owner, whole && foreign.Count == 0,
             $"{nation} {outfit.Key.EraId} {inst.look.Gender}: {string.Join(", ", drawn.Select(d => d.sprite))}",
             whole ? (foreign.Count == 0 ? "every layer drawn, every garment of the traveller's nation or of a GPT stand-in nation" : "drawn from another nation: " + string.Join(", ", foreign.Select(d => d.sprite))) : "a body, head, outfit or hair layer is missing");
