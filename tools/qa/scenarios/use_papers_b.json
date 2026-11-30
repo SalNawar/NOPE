@@ -1,0 +1,114 @@
+{
+ "name": "use_papers_b",
+ "owner": "USE-PAPERS",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "use-papers B: the lift to read at 1920x1080 with and without a recording, to tell the recorder's frames from the game's (run A read a 2 frame lift, 76% in one frame, only inside recStart). Then the passport dragged while the view changes."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "Tutorial",
+   "n": 0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "n": 45
+  },
+  {
+   "op": "counterDrag",
+   "name": "setup",
+   "text": "office",
+   "x": 0,
+   "y": 0,
+   "path": "Flick",
+   "target2": "m:0,-0.05"
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "n": 30
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "readLift",
+   "name": "plain"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "recStart",
+   "name": "rec_lift"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "readLift",
+   "name": "recorded"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}
