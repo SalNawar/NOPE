@@ -73,8 +73,8 @@ public static class FlowQaOps
     /// <summary>The parts qaSnap compares when the step names none (the world in memory is compared only when named).</summary>
     private static readonly string[] DefaultParts = { "scene", "day", "phase", "money", "stability", "ending", "hour", "save", "board", "desk", "papers", "pet", "home" };
 
-    /// <summary>Home's buttons in the evening's order, the bed last (HomeUIController's fields: a click on the bed is Sleep; the slots plate is the sleep prompt's choice, opened once and left with the machine's Continue).</summary>
-    private static readonly string[] HomeButtons = { "expensesContinueButton", "petContinueButton", "shopContinueButton", "_slotsButton", "slotContinueButton", "_bed" };
+    /// <summary>Home's buttons in the evening's order, the bed last (HomeUIController's fields: the tablet's entries open each panel and its Continue returns to the table; a click on the bed is Sleep; the slots entry is a choice, opened once and left with the machine's Continue).</summary>
+    private static readonly string[] HomeButtons = { "_tabletBills", "expensesContinueButton", "_tabletPet", "petContinueButton", "_tabletHouse", "shopContinueButton", "_slotsButton", "slotContinueButton", "_bed" };
 
     /// <summary>This play session's snapshots, by name.</summary>
     private static readonly Dictionary<string, Dictionary<string, string>> Snaps = new Dictionary<string, Dictionary<string, string>>();
@@ -112,6 +112,8 @@ public static class FlowQaOps
             QaRunner.RegisterOp("qaTitle", TitleOp);
         if (!QaRunner.IsKnownOp("qaHome"))
             QaRunner.RegisterOp("qaHome", Home);
+        if (!QaRunner.IsKnownOp("qaHomeTable"))
+            QaRunner.RegisterOp("qaHomeTable", HomeTableRoom);
         if (!QaRunner.IsKnownOp("qaWallet"))
             QaRunner.RegisterOp("qaWallet", Wallet);
     }
@@ -806,6 +808,40 @@ public static class FlowQaOps
         runner.Assert($"home.{name}", Owner, slept && blocked.Count == 0 && (!skipSlots || !slotsShown),
             $"pressed {string.Join(" > ", pressed)}; slept {slept}; {blocked.Count} blocked; slot machine shown {slotsShown} (wanted {!skipSlots})",
             "Home's evening played by the virtual mouse, each panel's button where it shows, then the bed, through Sleep" + (blocked.Count > 0 ? ". Blocked: " + string.Join(" | ", blocked) : string.Empty));
+    }
+
+    /// <summary>The panels of Home a kit plate may cover the room with, by HomeUIController field.</summary>
+    private static readonly string[] HomePanels = { "expensesPanel", "petPanel", "shopPanel", "slotPanel", "sleepPanel" };
+
+    /// <summary>qaHomeTable (n: the share of the screen a kit panel may cover, in percent, default 5): asserts <c>home.tablet</c> when Home's room shows the 3D table (its render), the glass tablet with its four entries (Bills, Pet, House, Slots), the pet, and no kit panel covers more than n percent of the screen (home-night-12).</summary>
+    private static IEnumerator HomeTableRoom(QaRunner runner, QaStep step)
+    {
+        Component ui = QaGame.FindComponent("HomeUIController");
+        float limit = step.n > 0 ? step.n : 5f;
+        object table = QaGame.Field(ui, "_table");
+        bool Shown(object holder, string field) => holder != null && QaGame.Field(holder, field) is Component c && c != null && c.gameObject.activeInHierarchy;
+        bool room = table != null && Shown(table, "View");
+        int entries = 0;
+        foreach (string entry in new[] { "Bills", "Pet", "House", "Slots" })
+            if (Shown(table, entry))
+                entries++;
+        bool pet = Shown(table, "PetView");
+        float worst = 0f;
+        string worstName = "none";
+        foreach (string field in HomePanels)
+            if (QaGame.Field(ui, field) is GameObject panel && panel != null && QaGame.ScreenRect(panel) is Rect r)
+            {
+                float share = r.width * r.height / (UnityEngine.Screen.width * (float)UnityEngine.Screen.height) * 100f;
+                if (share > worst)
+                {
+                    worst = share;
+                    worstName = field;
+                }
+            }
+        runner.Assert("home.tablet", Owner, room && entries == 4 && pet && worst <= limit,
+            $"table render {room}; tablet entries {entries} of 4; pet {pet}; widest kit panel {worstName} {worst:0.0} percent (limit {limit:0.#})",
+            "Home's room is a 3D table with a glass tablet and the pet; Bills, Pet, House and Slots are the tablet's entries; no kit panel covers the room");
+        yield return null;
     }
 }
 #endif

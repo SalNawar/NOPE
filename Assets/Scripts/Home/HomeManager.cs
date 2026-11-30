@@ -107,9 +107,9 @@ public sealed class HomeManager : MonoBehaviour
         if (homeUI != null)
             homeUI.ShowProps(_world, HomeEconomy.HouseUpgrades(_lib), false);
 
-        Debug.Log("[HomeManager] <<< Exiting Start (showing the bills).");
+        Debug.Log("[HomeManager] <<< Exiting Start (showing the table).");
 
-        ShowBills();
+        ShowSleep();
     }
 
     // ---------------------------------------------------------------
@@ -214,14 +214,17 @@ public sealed class HomeManager : MonoBehaviour
     private void HandlePay()
     {
         if (_paid)
+        {
+            ShowSleep();
             return;
+        }
         int paid = NightRules.PayBills(_world, _lib, ref _care);
         _paid = true;
         _household += paid;
         RecordStatement();
         RefreshHud();
         Debug.Log($"[HomeManager] Paid tonight's bills: {paid} (food={_care.Food}, heating={_care.Heating}, electricity={_care.Electricity}, tv={_care.Tv}, medicine={_care.Medicine}); money={_world.money}.");
-        ShowPet(string.Empty, false);
+        ShowSleep();
     }
 
     // ---------------------------------------------------------------
@@ -233,7 +236,7 @@ public sealed class HomeManager : MonoBehaviour
     {
         if (homeUI == null || !homeUI.HasPetPanel)
         {
-            ShowShop();
+            ShowSleep();
             return;
         }
 
@@ -253,7 +256,7 @@ public sealed class HomeManager : MonoBehaviour
         string body = NeedsText(tonight, "\n") + (_care.Electricity ? string.Empty : "\n" + UiText.Get("home.pet.dark"));
         homeUI.ShowPet(UiText.Format("home.pet.title", Pet.name), body, Pet.kind, Pet.coat, PetRules.Look(tonight), _care.Electricity, reaction,
                        UiText.Format("home.pet.pat", Pet.name), HandlePat, toys, UiText.Get("home.pet.noToys"),
-                       ShopNext ? UiText.Get("home.next.house") : UiText.Get("home.turnin"), ShowShop, played, _care.Food);
+                       UiText.Get("window.close"), ShowSleep, played, _care.Food);
     }
 
     /// <summary>A pat: the kind's next reaction line (PetContent.InTurn), no change to its needs.</summary>
@@ -445,20 +448,35 @@ public sealed class HomeManager : MonoBehaviour
     private void RecordStatement() =>
         ClerkAccountSource.RecordHome(_world, _household, _purchases, _lib, _config);
 
-    /// <summary>Step 5: sleep prompt (with the plate that opens the Night Slots machine).</summary>
+    /// <summary>The room's hub: the table with the tablet (Bills, Pet, House, Slots) and the pet, and the bed. Every panel returns here.</summary>
     private void ShowSleep()
     {
         Debug.Log("[HomeManager] >>> Entering ShowSleep.");
 
         RefreshHud();
 
-        if (homeUI != null && homeUI.HasSleepPanel)
-            homeUI.ShowSleep(_world, RadioLine(), HandleSleep, ShowSlot);
+        if (homeUI != null && homeUI.HasHub)
+        {
+            PetLook look = PetRules.Look(PetRules.Settle(Pet.Needs, _care, HomeEconomy.NeedMax(_config)));
+            homeUI.ShowHub(RadioLine(), Pet.kind, Pet.coat, look, _care.Electricity, _paid, TrySleep,
+                           homeUI.HasExpensesPanel ? ShowBills : null,
+                           homeUI.HasPetPanel ? () => ShowPet(string.Empty, false) : null,
+                           ShopNext ? ShowShop : null, ShowSlot);
+        }
         else
         {
-            Debug.Log("[HomeManager] ShowSleep: no sleep panel, sleeping immediately.");
+            Debug.Log("[HomeManager] ShowSleep: no table, sleeping immediately.");
             HandleSleep();
         }
+    }
+
+    /// <summary>The bed clicked: the night ends once the bills are paid, else the bills open first (nothing is ever paid for the player).</summary>
+    private void TrySleep()
+    {
+        if (_paid)
+            HandleSleep();
+        else
+            ShowBills();
     }
 
     /// <summary>Tonight's radio line when the house owns the radio (ContentLibrarySO.Home: HomeContent.RadioLine by the day), else "".</summary>

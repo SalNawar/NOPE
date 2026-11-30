@@ -68,6 +68,14 @@
     },
     {
       "op": "button",
+      "target": "HomeUIController._tabletBills"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "button",
       "target": "HomeUIController.expensesContinueButton"
     },
     {
@@ -76,11 +84,27 @@
     },
     {
       "op": "button",
+      "target": "HomeUIController._tabletPet"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "button",
       "target": "HomeUIController.petContinueButton"
     },
     {
       "op": "wait",
       "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController._tabletHouse"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
     },
     {
       "op": "button",
@@ -169,11 +193,27 @@
     },
     {
       "op": "button",
+      "target": "HomeUIController._tabletBills"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "button",
       "target": "HomeUIController.expensesContinueButton"
     },
     {
       "op": "wait",
       "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController._tabletPet"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
     },
     {
       "op": "button",
@@ -186,6 +226,14 @@
     {
       "op": "button",
       "target": "HomeUIController.houseBuyButton"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController._tabletHouse"
     },
     {
       "op": "wait",
@@ -282,6 +330,14 @@
     },
     {
       "op": "button",
+      "target": "HomeUIController._tabletBills"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "button",
       "target": "HomeUIController.expensesContinueButton"
     },
     {
@@ -290,11 +346,27 @@
     },
     {
       "op": "button",
+      "target": "HomeUIController._tabletPet"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "button",
       "target": "HomeUIController.petContinueButton"
     },
     {
       "op": "wait",
       "f": 1.5
+    },
+    {
+      "op": "button",
+      "target": "HomeUIController._tabletHouse"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
     },
     {
       "op": "button",
