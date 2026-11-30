@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 
 /// <summary>
-/// The city's dressing traffic (city-22, city-38): a few extra cars on two near lanes, outside the r17 sim and its
+/// The city's dressing traffic (city-22, city-38): a few extra cars and trucks on two near lanes, outside the r17 sim and its
 /// golden record. Each car crosses the whole plate at a fixed depth on a fixed plate row (the lanes run east on the
 /// upper row and west, faster, on the lower), so its length on the plate is the same everywhere and it never pops (it wraps
 /// off the plate). Type and livery come from a seeded stream of its own. The cars are <see cref="CityR17Traffic.Vehicle"/>s
@@ -12,7 +12,7 @@ public sealed class CityR17Dressing
 {
     // shortcut: the two rows sit inside the hall's left window slot (plate x 1743 to 1800, y 172 to 277); move them if that slot moves.
     private static readonly double[] RowsY = { 190, 270 };
-    private static readonly string[] Fleet = { "taxi", "compact", "coupe" };
+    private static readonly string[] Fleet = { "taxi", "compact", "coupe", "van", "panel", "hauler", "flatbed", "tanker" };
     private const int Liveries = 10;
 
     private readonly CityR17Traffic _sim;
