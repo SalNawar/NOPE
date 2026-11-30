@@ -125,6 +125,9 @@ public sealed class SettingsWindowController : MonoBehaviour, IKitUser
     /// <summary>Quit game, under the Display group (UI-16: the one Settings window carries Quit; a QuitControl, as the Start menu's).</summary>
     [SerializeField] private Button quitButton;
 
+    /// <summary>Quit to title, beside Quit game (a QuitControl with the same forfeit warning; its second press loads the title scene).</summary>
+    [SerializeField] private Button quitTitleButton;
+
     /// <summary>The scene's Settings window controller (null when no Settings window is loaded).</summary>
     private static SettingsWindowController _instance;
 
@@ -253,6 +256,7 @@ public sealed class SettingsWindowController : MonoBehaviour, IKitUser
         if (reduceFlashingOnButton != null)
             reduceFlashingOnButton.onClick.AddListener(() => ChooseReduceFlashing(true));
         QuitControl.On(quitButton, config != null ? config.quitWarningSeconds : 0f);
+        QuitControl.On(quitTitleButton, config != null ? config.quitWarningSeconds : 0f, true);
     }
 
     /// <summary>Stores the papers' language choice and applies it at once (never locked, BUG-3a): the theme service re-reads the papers' language, and every text printed from a UI string follows (CultureThemeService.LabelsChanged).</summary>
