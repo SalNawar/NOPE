@@ -1594,6 +1594,7 @@ public sealed class OfficeSceneBinder : MonoBehaviour
         if (rack == null)
             return;
         Wear(DeskPaintedMap.StampRack, DeskHomeMap.StampRack, rack, rack);
+        var worn = new List<(DeskStamp kind, Renderer[] look, Quaternion facing)>();
         foreach ((DeskStamp kind, string painted, string _) in PaintedDaters)
         {
             Transform mesh = paintedDesk.Mesh(painted);
@@ -1603,8 +1604,14 @@ public sealed class OfficeSceneBinder : MonoBehaviour
             Renderer[] look = Wear(painted, DeskHomeMap.StampRack, root, root);
             FitBox(root, look);
             var (forward, up) = PaintedReadout.LineFacing();
-            stampTray.WearWord(kind, look, paintedDesk.transform.rotation * Quaternion.LookRotation(new Vector3(forward.x, forward.y, forward.z), new Vector3(up.x, up.y, up.z)));
+            worn.Add((kind, look, paintedDesk.transform.rotation * Quaternion.LookRotation(new Vector3(forward.x, forward.y, forward.z), new Vector3(up.x, up.y, up.z))));
         }
+        float widest = 0f; // both plates take the wider dater's width: one word size on both
+        foreach ((DeskStamp _, Renderer[] look, Quaternion facing) in worn)
+            if (look != null && look.Length > 0)
+                widest = Mathf.Max(widest, DeskStampTray.DaterAcross(look, facing));
+        foreach ((DeskStamp kind, Renderer[] look, Quaternion facing) in worn)
+            stampTray.WearWord(kind, look, facing, widest);
     }
 
     /// <summary>
