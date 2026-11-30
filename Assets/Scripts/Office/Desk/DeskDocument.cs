@@ -333,6 +333,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>The lying sheet (its scale is the zone's size).</summary>
     public Transform Sheet => sheet;
 
+    /// <summary>The world height of the paper's printed face (its quad's top; the root's height without one): what a light over it must clear (DeskScanner.Sweep).</summary>
+    public float FaceTop => paperQuad != null ? paperQuad.bounds.max.y : transform.position.y;
+
     /// <summary>How many pickable boxes the paper prints.</summary>
     public int SlotCount => _slots.Count;
 

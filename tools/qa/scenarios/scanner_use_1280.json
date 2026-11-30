@@ -1,0 +1,129 @@
+{
+ "name": "scanner_use_1280",
+ "owner": "USE-SCANNER",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "scanner_use (use-scanner, Saleh 2026-11-30: 'I saw the scanner cause visual issues when used'). Day 18 with every item: the open passport goes from the counter onto the desk, the scanner comes out (rack), the passport goes onto the scanner; scannerUse measures every frame of the scan and the lid's open time after it: the scan light runs over the paper's top (never under it) and the paper's top stays under the shut lid. Frames of the scan (seq scan) and of the scan twice in a row (seq twice)."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 18
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "drag",
+   "name": "counter_to_desk",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "target2": "Scanner"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "machinePress",
+   "text": "scanner",
+   "n": 0,
+   "name": "rack"
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "recStart",
+   "name": "scan"
+  },
+  {
+   "op": "drag",
+   "name": "to_scanner",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "target2": "Scanner"
+  },
+  {
+   "op": "scannerUse",
+   "name": "booklet",
+   "f": 5.0
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "after_scan"
+  },
+  {
+   "op": "recStart",
+   "name": "twice"
+  },
+  {
+   "op": "drag",
+   "name": "again",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "target2": "Scanner"
+  },
+  {
+   "op": "scannerUse",
+   "name": "booklet_again",
+   "f": 5.0
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  }
+ ]
+}

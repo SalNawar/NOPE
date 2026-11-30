@@ -690,7 +690,7 @@ public sealed partial class DeskController : MonoBehaviour
         }
         ScanPass pass = _state.Pass;
         int done = _state.Tick(Time.deltaTime);
-        scanner.Sweep(_state.ScannerBusy ? _state.Progress : -1f);
+        scanner.Sweep(_state.ScannerBusy ? _state.Progress : -1f, onBed >= 0 && onBed < _papers.Count && _papers[onBed] != null ? _papers[onBed].FaceTop : float.NaN);
         if (done < 0)
             return;
 
