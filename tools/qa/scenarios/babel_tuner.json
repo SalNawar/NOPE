@@ -1,0 +1,126 @@
+{
+ "name": "babel_tuner",
+ "owner": "BABEL-TUNER",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "babel-tuner (desk-interaction-63, Saleh 2026-10-19): day 12 with every machine. A still of the BABEL rack in the desk view at 1920x1080 and 1280x1024 must show the four tuner levers under the bays. Step 2 of the tuner: the levers flip on click, a matching set locks a bay; the rig has no lever op yet, so the flip is judged by the director in play."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "babel",
+   "n": 1,
+   "name": "babel_1920"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "babel_levers_1920"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "camres",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "machinePress",
+   "text": "babel",
+   "n": 1,
+   "name": "babel_1280"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "babel_levers_1280"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Return"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  }
+ ]
+}
