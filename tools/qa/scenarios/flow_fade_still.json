@@ -3,7 +3,7 @@
   "owner": "FLOW",
   "seed": 12345,
   "steps": [
-    { "op": "note", "text": "transitions-camera-12: the scene change is a plain black fade, no roll shutter art. One still a few frames after Go Home (the veil near black) and one on the settled Home scene, at 1920x1080 and 1280x1024" },
+    { "op": "note", "text": "transitions-camera-12: the scene change is a plain black fade, no roll shutter art. flowVeil waits until the veil is full black and asserts it is one plain black image; the still then shows that black and one on the settled Home scene, at 1920x1080 and 1280x1024" },
     { "op": "title" },
     { "op": "res", "w": 1920, "h": 1080 },
     { "op": "newRun", "text": "Biscuit" },
@@ -17,7 +17,7 @@
     { "op": "flowPayoff", "f": 30 },
     { "op": "wait", "f": 1 },
     { "op": "button", "target": "DayFlowUIController.goHomeButton" },
-    { "op": "wait", "f": 6 },
+    { "op": "flowVeil", "name": "go_home", "f": 10 },
     { "op": "still", "name": "fade_1920x1080" },
     { "op": "waitScene", "name": "HomeScene", "f": 120 },
     { "op": "wait", "f": 3 },

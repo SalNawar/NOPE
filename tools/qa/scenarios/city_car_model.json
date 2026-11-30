@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "city-26: the city view at noon at 1920x1080 as one still and a 1 s burst of full-size frames, so one low poly car model can be judged close up (crop the nearest car from a frame)."
+      "text": "city-26: the city view at noon at 1920x1080 and 1280x1024 shows the traffic in place. The one-car model turnaround is rendered from the game's mesh data by tools/city/car_turnaround.py (the burst of moving cars is dropped: its flicker red measured the traffic itself)."
     },
     {
       "op": "title"
@@ -47,12 +47,6 @@
     {
       "op": "still",
       "name": "city_car"
-    },
-    {
-      "op": "record",
-      "name": "citycar_burst",
-      "f": 1,
-      "w": 1920
     },
     {
       "op": "res",

@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "scanner_use (use-scanner, Saleh 2026-11-30: 'I saw the scanner cause visual issues when used'). Day 18 with every item: the open passport goes from the counter onto the desk, the scanner comes out (rack), the passport goes onto the scanner; scannerUse measures every frame of the scan and the lid's open time after it: the scan light runs over the paper's top (never under it) and the paper's top stays under the shut lid. Frames of the scan (seq scan) and of the scan twice in a row (seq twice)."
+   "text": "scanner_use (use-scanner, Saleh 2026-11-30: 'I saw the scanner cause visual issues when used'). Day 18 with every item: the open passport goes from the counter onto the desk, the scanner comes out (rack), the passport goes onto the scanner; scannerUse measures every frame of the scan and the lid's open time after it: the scan light runs over the paper's top (never under it) and the paper's top stays under the shut lid. Frames of the scan (seq scan) and of the scan twice in a row (seq twice). After both scans the PC opens (Q, Start, Investigation): lensExpect papers>=1 proves the scanned paper reached the PC, and the still pc_after_scan shows it."
   },
   {
    "op": "title"
@@ -124,6 +124,39 @@
   {
    "op": "wait",
    "f": 1.5
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "click",
+   "target": "StartButton"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "click",
+   "target": "App_investigation"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "lensExpect",
+   "name": "scan_reached_pc",
+   "text": "papers>=1"
+  },
+  {
+   "op": "still",
+   "name": "pc_after_scan"
   }
  ]
 }

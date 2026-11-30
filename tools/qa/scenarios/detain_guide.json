@@ -5,13 +5,13 @@
   "steps": [
     {
       "op": "note",
-      "text": "gameplay-progression-53: the GUIDE page on a feature day lists the DETAIN line in the BASICS (lift the cover, law-breakers only, a right detention pays a bonus), at 1920x1080 and 1280x1024. Stills detain_guide_1080 and detain_guide_1024."
+      "text": "gameplay-progression-53: the GUIDE page on a feature day lists the DETAIN line in the BASICS (lift the cover, law-breakers only, a right detention pays a bonus), at 1920x1080 and 1280x1024. Stills detain_guide_1080 and detain_guide_1024. The rig turns the open GUIDE page back from the new page to the BASICS page with PREV before each still; camres keeps the camera log tagged."
     },
     {
       "op": "title"
     },
     {
-      "op": "res",
+      "op": "camres",
       "w": 1920,
       "h": 1080
     },
@@ -39,6 +39,38 @@
       "f": 2.5
     },
     {
+      "op": "click",
+      "target": "Prev"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "click",
+      "target": "Prev"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "click",
+      "target": "Prev"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "click",
+      "target": "Prev"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
       "op": "still",
       "name": "detain_guide_1080"
     },
@@ -55,7 +87,7 @@
       "op": "title"
     },
     {
-      "op": "res",
+      "op": "camres",
       "w": 1280,
       "h": 1024
     },
@@ -81,6 +113,38 @@
     {
       "op": "wait",
       "f": 2.5
+    },
+    {
+      "op": "click",
+      "target": "Prev"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "click",
+      "target": "Prev"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "click",
+      "target": "Prev"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "click",
+      "target": "Prev"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
     },
     {
       "op": "still",

@@ -18,7 +18,11 @@ using UnityEngine;
 /// again where a cartridge covers it, with its chirp (translator_chirp) and
 /// the needle dancing; with no line to replay the click is the test chirp:
 /// the needle sweeps to the red and back and the seated cartridges' lamps
-/// blink. Built by Build Office UI from BabelRack.fbx (tools/props/machines).
+/// blink. The tuner (desk-interaction-63, Saleh 2026-10-19): four toggle
+/// levers under the bays, one combination per tongue (BabelTuner, fixed by
+/// the world seed). A set that is the combination of a seated cartridge locks
+/// it: its lamp stays lit and the needle holds at half; any other set gives
+/// static (the needle shakes). Built by Build Office UI from BabelRack.fbx (tools/props/machines).
 /// </summary>
 public sealed class BabelRack : MonoBehaviour
 {
@@ -30,6 +34,12 @@ public sealed class BabelRack : MonoBehaviour
 
     /// <summary>The VU needle (it turns about its local Z: +50 rests at the left, -50 is the red).</summary>
     [SerializeField] private Transform needle;
+
+    /// <summary>The four tuner levers and their click boxes (the first lever is bit 0 of the combination).</summary>
+    [SerializeField] private Transform[] levers = System.Array.Empty<Transform>();
+
+    /// <inheritdoc cref="levers"/>
+    [SerializeField] private Clickable[] leverClicks = System.Array.Empty<Clickable>();
 
     /// <summary>The rack's click box.</summary>
     [SerializeField] private Clickable click;
@@ -54,16 +64,37 @@ public sealed class BabelRack : MonoBehaviour
     private bool _rested;
     private System.Func<bool> _replay;
     private int _speaker = -1;
-    private float _replaying;
+    private float _replaying, _static;
+    private int _seed, _bits = -1, _locked = -1;
+    private Spring[] _lever;
+    private Quaternion[] _leverRest;
 
     /// <summary>The bay whose cartridge covers the traveller at the desk (-1: none; the probes read it).</summary>
     public int Speaker => _speaker;
+
+    /// <summary>The levers as set, as bits (bit 0 is the first lever; the probes read it).</summary>
+    public int Bits => _bits;
+
+    /// <summary>The bay the levers lock (-1: none).</summary>
+    public int Locked => _locked;
+
+    /// <summary>The combination that tunes bay <paramref name="bay"/> in this world (the PC app lists it).</summary>
+    public int Combination(int bay) => BabelTuner.Combination(_seed, bay);
+
+    /// <summary>The world seed the combinations come from (DeskUpgrades, once a day).</summary>
+    public void SetSeed(int seed) => _seed = seed;
 
     private void Awake()
     {
         Rest();
         if (click != null)
             click.onClick.AddListener(Test);
+        for (int i = 0; i < leverClicks.Length; i++)
+        {
+            int lever = i;
+            if (leverClicks[i] != null)
+                leverClicks[i].onClick.AddListener(() => Flip(lever));
+        }
     }
 
     private void Rest()
@@ -83,6 +114,15 @@ public sealed class BabelRack : MonoBehaviour
         if (needle != null)
             _needleRest = needle.localRotation; // the model's needle stands straight up
         _needle = Spring.At(0f);
+        _bits = 0;
+        _lever = new Spring[levers.Length];
+        _leverRest = new Quaternion[levers.Length];
+        for (int i = 0; i < levers.Length; i++)
+        {
+            _lever[i] = Spring.At(0f);
+            _leverRest[i] = levers[i] != null ? levers[i].localRotation : Quaternion.identity;
+            PoseLever(i);
+        }
         PoseNeedle();
         _block = new MaterialPropertyBlock();
         for (int i = 0; i < lamps.Length; i++)
@@ -99,6 +139,7 @@ public sealed class BabelRack : MonoBehaviour
     {
         Rest();
         _speaker = -1;
+        _locked = -1;
         bool any = false;
         for (int i = 0; i < cartridges.Length; i++)
         {
@@ -167,8 +208,27 @@ public sealed class BabelRack : MonoBehaviour
         _needle.Kick(4f);
     }
 
-    /// <summary>Lamp <paramref name="i"/>'s glow at rest: the traveller's cartridge's pilot, else off.</summary>
-    private Color LampOf(int i) => _owned[i] && i == _speaker ? LampPilot : LampOff;
+    /// <summary>A click on lever <paramref name="i"/>: it flips; the set that is a seated cartridge's combination locks that bay, any other set gives static.</summary>
+    public void Flip(int i)
+    {
+        Rest();
+        if (i < 0 || i >= levers.Length)
+            return;
+        _bits ^= 1 << i;
+        DeskProps.Aim(ref _lever[i], (_bits >> i & 1) != 0 ? 1f : 0f);
+        _lever[i].Kick(2f);
+        CueSounds.Play(SoundCues.RelayClack, sound, 1f + 0.06f * i);
+        int tuned = BabelTuner.Tuned(_seed, _bits);
+        _locked = tuned >= 0 && tuned < _owned.Length && _owned[tuned] ? tuned : -1;
+        _static = _locked < 0 ? 0.5f : 0f;
+        if (_locked >= 0)
+            CueSounds.Play(SoundCues.TranslatorChirp, sound, 0.9f);
+        for (int b = 0; b < lamps.Length && b < _owned.Length; b++)
+            DeskProps.Tint(lamps[b], LampOf(b), _block);
+    }
+
+    /// <summary>Lamp <paramref name="i"/>'s glow at rest: a locked bay's lamp lit, the traveller's cartridge's pilot, else off.</summary>
+    private Color LampOf(int i) => _owned[i] && i == _locked ? LampOn : _owned[i] && i == _speaker ? LampPilot : LampOff;
 
     private void Update()
     {
@@ -205,12 +265,29 @@ public sealed class BabelRack : MonoBehaviour
             if (_test <= 0.35f && _needle.Target > 0f)
                 DeskProps.Aim(ref _needle, 0f);
         }
+        for (int i = 0; i < levers.Length; i++)
+            if (DeskProps.Step(ref _lever[i], dt, MotionFeel.Firm))
+                PoseLever(i);
+        if (_static > 0f)
+        {
+            _static = Mathf.Max(0f, _static - dt);
+            speaking = true; // static shakes the needle like a line does
+        }
+        else if (_locked >= 0)
+            speaking = true;
         if (speaking && !UiMotion.Amount.Still)
             _needle.Target = 0.35f + 0.3f * Mathf.PerlinNoise(_now * 6f, 0.5f);
         else if (!speaking && _test <= 0f && _needle.Target != 0f)
             DeskProps.Aim(ref _needle, 0f);
         if (DeskProps.Step(ref _needle, dt, MotionFeel.Balanced))
             PoseNeedle();
+    }
+
+    /// <summary>Lever <paramref name="i"/> at its spring: down (0) leans -25 degrees, up (1) +25 about its local X.</summary>
+    private void PoseLever(int i)
+    {
+        if (levers[i] != null)
+            levers[i].localRotation = _leverRest[i] * Quaternion.AngleAxis(Mathf.LerpUnclamped(-25f, 25f, _lever[i].Value), Vector3.right);
     }
 
     /// <summary>The needle at the spring's value: 0 rests at the low end (+50 degrees), 1 is the red (-50).</summary>

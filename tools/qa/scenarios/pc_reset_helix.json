@@ -46,6 +46,8 @@
     {"op": "still", "name": "pcreset_case2"},
     {"op": "res", "w": 1280, "h": 1024},
     {"op": "wait", "f": 1.5},
+    {"op": "pcExpect", "name": "case2_clean_1280", "text": "windows=0 sides=empty"},
+    {"op": "still", "name": "pcreset_case2_1280"},
     {"op": "pcExpect", "name": "crt_river_1280", "text": "river>=0.8 overlaps=0"},
     {"op": "still", "name": "pcreset_crt_1280"},
     {"op": "probe", "name": "end"}

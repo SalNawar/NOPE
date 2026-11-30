@@ -1,6 +1,7 @@
 // The traveller's time glitch (TravellerView, MotionKnobs.traveller*): the figure's own sprite cut into
 // horizontal slices; each slice slips sideways and drops out on its own turn as _Glitch rises from 0
-// (whole) to 1 (gone). _Plain = 1 is the Reduced Motion fade: no slip, one even fade. No colour is added.
+// (whole) to 1 (gone). The red and blue channels split sideways at the same rate (the figure's own colours, none added).
+// _Plain = 1 is the Reduced Motion fade: no slip, no split, one even fade.
 // In Resources so a built player carries it; the sprite layers keep their own material until a glitch runs.
 Shader "NOPE/Traveller Glitch"
 {
@@ -29,7 +30,11 @@ Shader "NOPE/Traveller Glitch"
                 float turn = hash(slice);
                 float slip = (hash(slice + 91.0) * 2.0 - 1.0) * _Shift * sin(_Glitch * 3.14159) * (1.0 - _Plain);
                 float2 uv = float2(v.uv.x + slip, v.uv.y);
-                half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv) * v.colour;
+                float split = _Shift * 0.6 * sin(_Glitch * 3.14159) * (1.0 - _Plain);
+                half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
+                half4 red = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv + float2(split, 0.0));
+                half4 blue = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv - float2(split, 0.0));
+                c = half4(red.r, c.g, blue.b, max(c.a, max(red.a, blue.a))) * v.colour;
                 float inside = step(0.0, uv.x) * step(uv.x, 1.0);
                 // each slice drops out over half of the glitch, on its own turn (a soft dissolve: no frame changes much); whole at 0, gone at 1
                 float keep = lerp(saturate((turn - _Glitch * 1.5 + 0.5) / 0.5), 1.0 - _Glitch, _Plain);
