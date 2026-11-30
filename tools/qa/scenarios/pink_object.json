@@ -1,0 +1,110 @@
+{
+ "name": "pink_object",
+ "owner": "other-03",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "pink_object (audit other-03, Saleh 2026-10-19 'there is a pink thing here?'): day 18 passport dealt, then dragged open on the desk view (its ENTRY VISA box shows). pinkScan reads the still back and asserts pink.<name>: no region of 40 px or more with hue 290 to 350, saturation over 0.3 and value over 0.5 (the rule of tools/qa/pink_pixels.py). 1920x1080 and 1280x1024."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 18
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "drag",
+   "name": "a1_passport_open",
+   "path": "Plain",
+   "target": "chip:passport",
+   "x2": 0.5,
+   "y2": 0.25
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "open_deskview"
+  },
+  {
+   "op": "pinkScan",
+   "name": "open_deskview"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "open_deskview_1280"
+  },
+  {
+   "op": "pinkScan",
+   "name": "open_deskview_1280"
+  }
+ ]
+}
