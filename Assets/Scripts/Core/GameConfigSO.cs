@@ -17,6 +17,10 @@ public sealed class GameConfigSO : ScriptableObject
     [Range(0f, 1f)]
     public float rainChance = 0.3f;
 
+    /// <summary>The share of days that rain when the timeline is fully unstable (CityWeather.Chance blends from <see cref="rainChance"/> at 100 % stability to this at 0 %).</summary>
+    [Range(0f, 1f)]
+    public float rainChanceUnstable = 1f;
+
     [Header("Pay")]
     /// <summary>Base pay for a correct send (multiplied by WorldState.payRateMultiplier).</summary>
     [Min(0)]
