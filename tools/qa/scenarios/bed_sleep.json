@@ -144,6 +144,12 @@
       "name": "bed_next_day_1920"
     },
     {
+      "op": "stillDiff",
+      "name": "next_day_1920",
+      "text": "bed_prompt_1920,bed_next_day_1920",
+      "n": 5
+    },
+    {
       "op": "res",
       "w": 1280,
       "h": 1024
@@ -257,6 +263,12 @@
     {
       "op": "still",
       "name": "bed_next_day_1280"
+    },
+    {
+      "op": "stillDiff",
+      "name": "next_day_1280",
+      "text": "bed_prompt_1280,bed_next_day_1280",
+      "n": 5
     },
     {
       "op": "res",
