@@ -26978,6 +26978,18 @@
         "tier": "Flavour"
       },
       {
+        "key": "briefing.byline0",
+        "text": "By Mara Ilves, Staff Writer",
+        "gloss": "None",
+        "tier": "Full"
+      },
+      {
+        "key": "briefing.byline1",
+        "text": "By Tobias Wren, Bureau Correspondent",
+        "gloss": "None",
+        "tier": "Full"
+      },
+      {
         "key": "briefing.moreStories",
         "text": "+ {0} more",
         "gloss": "None",

@@ -202,6 +202,9 @@ public sealed class DayFlowUIController : MonoBehaviour
     /// <summary>The share of its 1080p size that the morning paper keeps on a small screen.</summary>
     private const float PaperScreenShare = 0.9f;
 
+    /// <summary>The small story text's top (share of the paper's height; the scene builds it at 0.64, 0.02 under the heading's band).</summary>
+    private const float StoryTop = 0.665f;
+
     /// <summary>The story's type never falls under the type scale's body floor (the scene's baked floor is lower).</summary>
     private const float StoryTypeFloor = 16f;
 
@@ -251,31 +254,16 @@ public sealed class DayFlowUIController : MonoBehaviour
             shown--;
         }
 
-        // The side column's dummy type (the scene's "Side0_<line>" bars, 9 lines from 0.34 down to the foot) is spread from under the text to the foot, so no empty band lies between them (documents-08).
-        float bottom = paper.InverseTransformPoint(rect.TransformPoint(briefingStoryText.textBounds.min)).y;
-        float sideTop = lines.Count == 0 ? page.yMin + SideTop * page.height : bottom - StoryMemoGap;
-        float sideFoot = floor; // the memo's top when it shows: the grey rules never peek out beside or behind it (documents-08)
-        foreach (Transform bar in paper)
-        {
-            if (!bar.name.StartsWith("Side", StringComparison.Ordinal) || !int.TryParse(bar.name.Substring(bar.name.IndexOf('_') + 1), out int line))
-                continue;
-            float y = sideTop - line * Mathf.Min((sideTop - sideFoot) / SideLines, SideSpacing * page.height);
-            var r = (RectTransform)bar;
-            r.anchorMin = new Vector2(r.anchorMin.x, (y - page.yMin) / page.height);
-            r.anchorMax = new Vector2(r.anchorMax.x, r.anchorMin.y);
-            bar.gameObject.SetActive(sideTop - sideFoot >= 0.05f * page.height);
-        }
+        HideDummyType(paper, "Side"); // real type runs in the column: no grey rules (ui-text-14)
     }
 
-    /// <summary>The scene's side dummy type: its top (share of the paper's height) and its line count (OfficeSceneUIBuilder.Paper).</summary>
-    private const float SideTop = 0.34f;
-
-    /// <summary>The small story text's top (share of the paper's height; the scene builds it at 0.64, 0.02 under the heading's band).</summary>
-    private const float StoryTop = 0.665f;
-    private const int SideLines = 9;
-
-    /// <summary>The widest space between two dummy lines (share of the paper's height; the scene's own is 0.023).</summary>
-    private const float SideSpacing = 0.034f;
+    /// <summary>Hides the scene's grey dummy rules whose names start with <paramref name="prefix"/> (a real newspaper has none).</summary>
+    private static void HideDummyType(Transform paper, string prefix)
+    {
+        foreach (Transform bar in paper)
+            if (bar.name.StartsWith(prefix, StringComparison.Ordinal) && !bar.name.StartsWith("LeadArticle", StringComparison.Ordinal))
+                bar.gameObject.SetActive(false);
+    }
 
     /// <summary>
     /// Prints two short articles in the lower main column, in place of its grey
@@ -305,7 +293,7 @@ public sealed class DayFlowUIController : MonoBehaviour
             if (at == null)
                 continue;
             var text = at.GetComponent<TMP_Text>();
-            text.text = UiText.Format("list.bullet", line ?? string.Empty);
+            text.text = "<size=70%><i>" + UiText.Get("briefing.byline" + i) + "</i></size>" + System.Environment.NewLine + line; // a byline over the body, as a paper prints it (ui-text-14)
             at.gameObject.SetActive(!string.IsNullOrWhiteSpace(line));
         }
     }
@@ -406,18 +394,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         foreach (TMP_Text a in articles)
             Place((RectTransform)a.transform, artH);
 
-        // What the type cannot fill is the scene's dummy type ("Lead<column>_<line>", 9 lines in 3 columns), spread from under the articles to the foot.
-        float barTop = y - artH - gap, barFoot = page.yMin + MainFoot * page.height;
-        foreach (Transform bar in paper)
-        {
-            if (!bar.name.StartsWith("Lead", StringComparison.Ordinal) || bar.name.StartsWith("LeadArticle", StringComparison.Ordinal))
-                continue;
-            int line = int.Parse(bar.name.Substring(bar.name.IndexOf('_') + 1));
-            var r = (RectTransform)bar;
-            r.anchorMin = new Vector2(r.anchorMin.x, (barTop - (line + 0.5f) / LeadLines * (barTop - barFoot) - page.yMin) / page.height);
-            r.anchorMax = new Vector2(r.anchorMax.x, r.anchorMin.y);
-            bar.gameObject.SetActive(barTop - barFoot >= MainBarRoom * page.height);
-        }
+        HideDummyType(paper, "Lead");
     }
 
     /// <summary>The share of a headline's type size that lies under its capitals (the space of the descenders); the deck rises into it.</summary>
@@ -425,10 +402,6 @@ public sealed class DayFlowUIController : MonoBehaviour
 
     /// <summary>The headline's line spacing (TMP percent; negative is tighter): large capitals set close, as a front page does.</summary>
     private const float HeadlineLeading = -20f;
-
-    /// <summary>The scene's lead dummy type has 9 lines; it shows when at least this share of the paper's height is left for it.</summary>
-    private const int LeadLines = 9;
-    private const float MainBarRoom = 0.05f;
 
     /// <summary>The story column's foot as a fraction of the paper's height (the column rule's foot).</summary>
     private const float StoryFoot = 0.13f;
