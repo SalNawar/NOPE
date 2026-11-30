@@ -135,6 +135,19 @@ public partial class FormLayoutTests
     }
 
     [Test]
+    public void Art_ABookletPageShowsItsNationsEmblemAtTheTopRight_ClearOfTheVisaBox()
+    {
+        PlacedForm form = OnArt(ArtPassport(), BookletData(emblem: "Laurel"));
+
+        FormItem mark = form.Items.Single(i => i.Kind == FormItemKind.Emblem);
+        Assert.AreEqual("Laurel", mark.Text);
+        Assert.AreEqual(ArtLayout.PageEmblemSide * 100f, mark.Rect.Width, Eps);
+        Assert.AreEqual(mark.Rect.Width, mark.Rect.Height, Eps, "square");
+        Assert.AreEqual(ArtLayout.PageEmblemX * 100f, mark.Rect.XMin, Eps, "at the right of the header");
+        Assert.LessOrEqual(mark.Rect.XMax, 100f + Eps);
+    }
+
+    [Test]
     public void Art_ThePrintsThatAreNoField_RepeatTheShownValues_AndAreNeverPicked()
     {
         FormData data = BookletData();
