@@ -1275,6 +1275,9 @@ public sealed class DeskStampTray : MonoBehaviour
     /// <summary>True while the hint was last laid for a lifted paper (it hides then).</summary>
     private bool _hintLifted;
 
+    /// <summary>The plate words' alpha now (1 shown, 0 hidden while a paper is lifted to read).</summary>
+    private float _wordAlpha = 1f;
+
     /// <summary>Moves the cradles, each dater (the stroke, the bounce, the way back, its answer to the hand, the wheels) and lets a note go once its time is up.</summary>
     private void Update()
     {
@@ -1288,10 +1291,17 @@ public sealed class DeskStampTray : MonoBehaviour
         if (DeskDocument.ReadLifted != _hintLifted)
         {
             _hintLifted = DeskDocument.ReadLifted;
+            Show();
+        }
+        // The plate words keep off a lifted paper's print (documents-27), eased over the lift's own seconds so they never pop (USE-PAPERS: they cut to 0 and 1 in one frame).
+        float wordGoal = _hintLifted ? 0f : 1f;
+        if (_wordAlpha != wordGoal)
+        {
+            float seconds = UiMotion.Amount.Still || config == null ? 0f : config.readClose.seconds;
+            _wordAlpha = seconds > 0f ? Mathf.MoveTowards(_wordAlpha, wordGoal, dt / seconds) : wordGoal;
             foreach ((TextMeshPro word, bool _) in _plateWords)
                 if (word != null)
-                    word.alpha = _hintLifted ? 0f : 1f; // the plate words keep off a lifted paper's print (documents-27)
-            Show();
+                    word.alpha = _wordAlpha;
         }
         Vector3? hand = Hand(out Ray pointer);
         foreach (Handle handle in _handles)

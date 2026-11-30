@@ -80,33 +80,6 @@
    "f": 1.0
   },
   {
-   "op": "recStart",
-   "name": "rec_lift"
-  },
-  {
-   "op": "key",
-   "key": "Space"
-  },
-  {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "readLift",
-   "name": "recorded"
-  },
-  {
-   "op": "key",
-   "key": "Space"
-  },
-  {
-   "op": "wait",
-   "f": 1.0
-  },
-  {
-   "op": "recStop"
-  },
-  {
    "op": "still",
    "name": "labels_before"
   },
@@ -141,6 +114,29 @@
   {
    "op": "still",
    "name": "labels_after"
+  },
+  {
+   "op": "recStart",
+   "name": "labels_rec"
+  },
+  {
+   "op": "click",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "click",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "recStop"
   },
   {
    "op": "probe",
