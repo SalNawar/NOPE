@@ -16,7 +16,48 @@ public static class ScannerUseOps
 #if UNITY_EDITOR
     [UnityEditor.InitializeOnLoadMethod]
 #endif
-    private static void Register() => QaRunner.RegisterOp("scannerUse", ScannerUseOp);
+    private static void Register()
+    {
+        QaRunner.RegisterOp("scannerUse", ScannerUseOp);
+        QaRunner.RegisterOp("paperSquare", PaperSquareOp);
+    }
+
+    /// <summary>
+    /// desk-interaction-09's op. <c>paperSquare</c> (<c>text</c> "scanner" or "reader", <c>f</c> seconds): the paper docked and still on that machine
+    /// is measured every frame: the angle (degrees, 0 to 45) between its long edge and the machine's edge, seen from above. Asserts
+    /// <c>paperSquare.&lt;text&gt;</c>: the last measure is 3 degrees or less. It takes a still (<c>_square_</c>) at the first still frame.
+    /// </summary>
+    private static IEnumerator PaperSquareOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string id = "paperSquare." + step.text;
+        bool reader = step.text == "reader";
+        Transform machine = reader ? QaGame.Find<ChipReader>()?.transform : QaGame.Find<DeskScanner>()?.transform;
+        Vector3 at = reader ? (QaGame.Find<ChipReader>()?.DockPoint(MachineDock.Pad) ?? Vector3.zero) : (QaGame.Find<DeskScanner>()?.BedPoint ?? Vector3.zero);
+        float angle = float.NaN;
+        bool shot = false;
+        float end = Time.unscaledTime + Mathf.Max(0.5f, step.f);
+        while (Time.unscaledTime < end && machine != null)
+        {
+            foreach (DeskDocument p in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+            {
+                if (!p.IsDocked || p.IsSliding || Vector3.ProjectOnPlane(p.transform.position - at, Vector3.up).magnitude > 0.15f)
+                    continue;
+                Vector3 a = Vector3.ProjectOnPlane(p.transform.forward, Vector3.up), b = Vector3.ProjectOnPlane(machine.forward, Vector3.up);
+                angle = Mathf.Abs(Mathf.DeltaAngle(0f, Vector3.SignedAngle(b, a, Vector3.up))) % 90f;
+                angle = Mathf.Min(angle, 90f - angle);
+                if (!shot && !runner.Recorder.StillPending)
+                {
+                    shot = true;
+                    runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_square_{Screen.width}x{Screen.height}.png"));
+                }
+            }
+            yield return null;
+        }
+        runner.Assert(id, "DESK-INTERACTION-09", angle <= 3f,
+            string.Format(CultureInfo.InvariantCulture, "{0}x{1}: the docked paper's long edge is {2:0.0} degrees off the {3}'s edge", Screen.width, Screen.height, angle, step.text),
+            string.Empty);
+    }
 
     private static IEnumerator ScannerUseOp(QaRunner runner, QaStep step)
     {
