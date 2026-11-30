@@ -160,7 +160,7 @@ public static partial class DocLookOps
         var detail = new List<string>();
         for (int i = 0; i < levers.Length; i++)
         {
-            Vector2? p = QaGame.ScreenPoint(levers[i].gameObject);
+            Vector2? p = QaGame.ScreenPoint(levers[i].Find("Stick").gameObject);
             bool onScreen = p != null && p.Value.x > 0f && p.Value.y > 0f && p.Value.x < Screen.width && p.Value.y < Screen.height;
             GameObject hit = onScreen ? QaGame.TopAt(p.Value) : null;
             detail.Add($"lever {i} world {levers[i].position:F3}, rack {rack.transform.position:F3} euler {rack.transform.eulerAngles:F0}, at {(p != null ? $"({p.Value.x:0},{p.Value.y:0})" : "none")} hit {(hit != null ? QaGame.Where(hit) : "nothing")}");
