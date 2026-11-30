@@ -1,0 +1,22 @@
+{
+  "name": "desk_plan_still",
+  "owner": "DESK-PLAN",
+  "seed": 12345,
+  "steps": [
+    { "op": "note", "text": "desk-interaction-45: the desk shows one tidy mat and a fixed home for each object (the desk home map), day 12 with every item, at 1920x1080 and 1280x1024. Stills only: the homes and decorations are asserted by desk_plan_homes and desk_plan_decor. On the painted desk the decorations are cut (DESK-V3); the 5:4 band is the open item of desk-54-rests" },
+    { "op": "title" },
+    { "op": "res", "w": 1920, "h": 1080 },
+    { "op": "newRun", "text": "Biscuit" },
+    { "op": "cheat", "name": "GiveAllItems" },
+    { "op": "cheat", "name": "UnlockEverything", "n": 1 },
+    { "op": "jumpDay", "n": 12 },
+    { "op": "waitOffice", "n": 12 },
+    { "op": "startShift" },
+    { "op": "wait", "f": 4 },
+    { "op": "still", "name": "desk_homes_1080" },
+    { "op": "res", "w": 1280, "h": 1024 },
+    { "op": "wait", "f": 1 },
+    { "op": "still", "name": "desk_homes_54" },
+    { "op": "probe", "name": "end" }
+  ]
+}

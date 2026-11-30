@@ -56,6 +56,14 @@ public class VerdictRulesTests
         }
     }
 
+    /// <summary>Saleh: DETAIN gets a real payoff. A right detention adds the bonus; an approval or denial adds none.</summary>
+    [TestCase(true, 10, 10)]
+    [TestCase(false, 10, 0)]
+    public void DetainBonus_OnlyForADetention(bool detained, int bonus, int expected)
+    {
+        Assert.AreEqual(expected, VerdictRules.DetainBonus(detained, bonus));
+    }
+
     [TestCase(1, 0, false)]
     [TestCase(1, 1, true)]
     [TestCase(2, 1, false)]

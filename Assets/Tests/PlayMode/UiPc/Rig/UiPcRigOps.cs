@@ -881,6 +881,19 @@ public static class UiPcRigOps
                 var close = (Button)typeof(DesktopWindow).GetField("closeButton", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(front);
                 if (!lens && (close == null || front.GetComponentInChildren<WindowDrag>(true) == null))
                     misfit.Add($"{id}: no close button or no draggable title bar (pc-25)");
+                WindowDrag bar = lens || front.IsMaximised ? null : front.GetComponentInChildren<WindowDrag>(true);
+                if (bar != null && QaGame.ScreenRect(bar.gameObject) is Rect barRect)
+                {
+                    Vector3 from = front.transform.position;
+                    Vector2 grab = barRect.center;
+                    Vector2 toward = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f) - grab; // toward the glass middle, so the clamp never eats the move
+                    runner.Input.Set(grab, true);
+                    yield return runner.Input.MoveTo(grab + toward.normalized * 60f, 6);
+                    runner.Input.Set(runner.Input.Position, false);
+                    yield return QaGame.Frames(3);
+                    if ((front.transform.position - from).sqrMagnitude < 1f)
+                        misfit.Add($"{id}: the title bar drag did not move the window (pc-25)");
+                }
             }
             yield return LensHome(runner);
         }

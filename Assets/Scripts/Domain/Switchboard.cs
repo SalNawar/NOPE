@@ -100,10 +100,7 @@ public enum SwitchEventKind
     FuseReset,
 
     /// <summary>MASTER's breaker was closed and a patch waits for it: the breaker opened again (it trips), so it can be pulled for that patch.</summary>
-    BreakerTripped,
-
-    /// <summary>A module's route opened and the route is one of the rules' secret pairs (Saleh 2026-11-07: "symbols and combinations with hidden meaning"): it follows Opened.</summary>
-    SecretOpened
+    BreakerTripped
 }
 
 /// <summary>One thing that happened on the board, for the view to play (the lamps, the sounds, the flare). Not serialized.</summary>
@@ -212,6 +209,12 @@ public sealed class SwitchboardRules
     /// <summary>Credits a waiting call costs per second it waits (the wait fee; one traveller on one route). Mild by default: Saleh tunes it. 0 turns the fee off.</summary>
     public float WaitFeePerSecond = 0.05f;
 
+    /// <summary>A call that has waited this long pays the long-wait rate (gameplay-progression-22: a large penalty for long delays).</summary>
+    public float LongWaitSeconds = 60f;
+
+    /// <summary>The wait fee's multiplier once a call has waited <see cref="LongWaitSeconds"/> (1 = no escalation).</summary>
+    public float LongWaitMultiplier = 5f;
+
     /// <summary>The power cords the board has (Saleh: power is the cable you keep moving; 2 for 5 modules).</summary>
     public int PowerCords = 2;
 
@@ -226,9 +229,6 @@ public sealed class SwitchboardRules
 
     /// <summary>The first day each module (01 first) is in service; 0 = never (the plate paints 04 LOCKED and 05 OUT OF SERVICE). Ours: 01 from day 1, 02 from day 3, 03 from day 5 (LOOP_v5's ramp: "Day 5: power is short").</summary>
     public int[] ModuleFromDay = { 1, 3, 5, 0, 0 };
-
-    /// <summary>The secret routes (a nation and an era nobody lists): dialing one open raises SecretOpened.</summary>
-    public SwitchRoute[] SecretRoutes = new SwitchRoute[0];
 
     /// <summary>The bars a route of each period needs before its module counts as powered (index = the period; the Stargate dialer: the eras Ancient 3, Medieval 2, Early modern 2, Industrial 1, Modern 1, "Move the units"). Empty, or a period past its end: 1 bar (the Classic board's one power cord).</summary>
     public int[] PeriodBars = new int[0];
@@ -740,7 +740,12 @@ public sealed class Switchboard
     {
         if (seconds < 0f)
             seconds = 0f;
-        _feeOwed += seconds * Math.Max(0f, _rules.WaitFeePerSecond) * WaitingTotal;
+        foreach (KeyValuePair<SwitchRoute, int> w in _waiting)
+        {
+            _waited.TryGetValue(w.Key, out float waited);
+            float rate = Math.Max(0f, _rules.WaitFeePerSecond) * (waited >= _rules.LongWaitSeconds ? Math.Max(1f, _rules.LongWaitMultiplier) : 1f);
+            _feeOwed += seconds * rate * w.Value;
+        }
         _scratch.Clear();
         _scratch.AddRange(_waited.Keys);
         foreach (SwitchRoute r in _scratch)
@@ -768,8 +773,6 @@ public sealed class Switchboard
                         m.CalibrationLeft = 0f;
                         m.State = SwitchModuleState.Open;
                         _events.Add(new SwitchEvent(SwitchEventKind.Opened, m.Index, m.Route));
-                        if (Array.IndexOf(_rules.SecretRoutes ?? new SwitchRoute[0], m.Route) >= 0)
-                            _events.Add(new SwitchEvent(SwitchEventKind.SecretOpened, m.Index, m.Route));
                         RouteOpened?.Invoke(m.Index, m.Route);
                     }
                     break;

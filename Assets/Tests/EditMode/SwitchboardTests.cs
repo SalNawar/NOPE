@@ -582,6 +582,17 @@ public class SwitchboardTests
     }
 
     [Test]
+    public void WaitFee_RisesToTheLongWaitRate_AfterTheLongWait()
+    {
+        Switchboard board = Board(new SwitchboardRules { WaitFeePerSecond = 1f, LongWaitSeconds = 10f, LongWaitMultiplier = 5f });
+        board.AddCall(GreeceAncient);
+        board.Tick(10f);
+        Assert.AreEqual(10, board.TakeWaitFee(), "the first 10 s at the base rate");
+        board.Tick(2f);
+        Assert.AreEqual(10, board.TakeWaitFee(), "2 s at 5 x the base rate");
+    }
+
+    [Test]
     public void WaitFee_CarriesTheFraction_AndIsOffAtZero()
     {
         Switchboard board = Board(new SwitchboardRules { WaitFeePerSecond = 0.4f });
@@ -619,20 +630,5 @@ public class SwitchboardTests
         WaitingCall greece = board.WaitingCalls()[0];
         Assert.IsTrue(greece.Calibrating, "a module locked the route in");
         Assert.AreEqual(12f, greece.CalibrationLeft, 1e-4f, "20 s less the 8 s");
-    }
-
-    [Test]
-    public void ASecretRoute_RaisesSecretOpened_WhenItOpens_AndAnOrdinaryOneDoesNot()
-    {
-        Switchboard board = Board(new SwitchboardRules { SecretRoutes = new[] { ItalyAncient } });
-        Patch(board, 0, ItalyAncient);
-        board.PlugPower(0, 0);
-        Patch(board, 1, GreeceAncient);
-        board.PlugPower(1, 1);
-        board.PullMaster();
-        board.Tick(20f);
-        List<SwitchEvent> events = Events(board).Where(e => e.Kind == SwitchEventKind.SecretOpened).ToList();
-        Assert.AreEqual(1, events.Count);
-        Assert.AreEqual(ItalyAncient, events[0].Route);
     }
 }

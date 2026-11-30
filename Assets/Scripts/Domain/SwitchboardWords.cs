@@ -38,9 +38,6 @@ public static class SwitchboardWords
     /// <summary>The tally rising from a module as its group leaves ({0}: how many).</summary>
     public const string Sent = "switchboard.sent";
 
-    /// <summary>The line a secret route prints when it opens (one line, no payment yet).</summary>
-    public const string Secret = "switchboard.secret";
-
     /// <summary>The group bonus rising after it ({0}: the amount, {1}: the wallet's short word).</summary>
     public const string Bonus = "switchboard.bonus";
 

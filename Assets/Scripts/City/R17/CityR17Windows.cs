@@ -20,6 +20,7 @@ public sealed class CityR17Windows : MonoBehaviour
     private static readonly int FrontBoxId = Shader.PropertyToID("_FrontBox");
     private static readonly int FrontPlateId = Shader.PropertyToID("_FrontPlate");
     private static readonly int HourTintId = Shader.PropertyToID("_HourTint");
+    private static readonly int GradeId = Shader.PropertyToID("_Grade");
 
     private struct Swap
     {
@@ -113,6 +114,7 @@ public sealed class CityR17Windows : MonoBehaviour
         city.SetVector(FrontBoxId, _config.frontWindowsBox);
         city.SetVector(FrontPlateId, _config.frontWindowsPlate);
         city.SetFloat(HourTintId, _config.windowHourTint);
+        city.SetColor(GradeId, _config.windowGrade);
         city.renderQueue = original.renderQueue;
         r.sharedMaterial = city;
         _swaps.Add(new Swap { Renderer = r, Original = original, City = city });

@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "small-pc (pc-28, pc-25): every PC app opens inside the glass, above a minimum size, with a close button and a draggable title bar, at 1920x1080 and 1280x1024."
+   "text": "small-pc (pc-28, pc-25): every PC app opens inside the glass, above a minimum size, with a close button and a title bar that drags the window (a real drag of each restored window), at 1920x1080 and 1280x1024."
   },
   {
    "op": "title"

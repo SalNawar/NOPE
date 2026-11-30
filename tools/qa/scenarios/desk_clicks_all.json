@@ -1,0 +1,47 @@
+{
+  "name": "desk_clicks_all",
+  "owner": "DESK",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "desk-interaction-04: the painted desk's pouch and PC mouse take a click (the PropClick sound and an outline on hover), as the other painted objects do. Look at the desk right of the mat and the PC's mouse in both stills."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "still",
+      "name": "d1_desk_1920"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "d1_desk_1280"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+ "name": "pc_30_language_colour",
+ "owner": "small-pc",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "pc-30: the PC stays English, its colour answers the papers' language. Day 12, Greece leading: papers in English (setting english), then in the world's language (setting history); the PC accent and wallpaper tint must differ between the two stills. Both resolutions."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1,
+   "f": 240
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12,
+   "f": 240
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "AddMoney",
+   "n": 500
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "textLangChoice",
+   "text": "english"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "greece"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "lang_english"
+  },
+  {
+   "op": "textLangChoice",
+   "text": "history"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "greece"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "lang_world"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "textLangChoice",
+   "text": "english"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "greece"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "lang_english_1280"
+  },
+  {
+   "op": "textLangChoice",
+   "text": "history"
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "greece"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "lang_world_1280"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "textLangChoice",
+   "text": "restore"
+  }
+ ]
+}

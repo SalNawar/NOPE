@@ -557,14 +557,15 @@ public static class FormLayout
     /// <paramref name="form"/> with the issuing nation's emblem
     /// (FormData.Emblem) as a watermark centred on a fixed page, under every
     /// item, so every paper shows its nation (audit item documents-16); the form
-    /// itself when it has no emblem, already prints it (a passport's header,
-    /// a watermark block, an art's stamp) or flows.
+    /// itself when it has no emblem, already prints it as a watermark (a watermark
+    /// block, an art's stamp) or flows; a passport's small header emblem does
+    /// not count, its page shows the large mark as well.
     /// </summary>
     private static PlacedForm NationMark(PlacedForm form, FormSpec spec, FormData data)
     {
         if (form == null || data == null || string.IsNullOrEmpty(data.Emblem) || spec == null || !spec.fixedPage)
             return form;
-        if (form.Items.Any(i => (i.Kind == FormItemKind.Emblem || i.Kind == FormItemKind.Watermark) && i.Text == data.Emblem))
+        if (form.Items.Any(i => i.Kind == FormItemKind.Watermark && i.Text == data.Emblem))
             return form;
         float side = NationMarkShare * Math.Min(form.Width, form.PageHeight);
         var rect = FaceRect.FromTop((form.Width - side) / 2f, (form.PageHeight - side) / 2f, side, side);
