@@ -42,6 +42,8 @@ using Object = UnityEngine.Object;
 /// <item><c>personDecide</c> with the text wrong: the opposite of the readouts, on purpose (person_wrong).</item>
 /// <item><c>personDecide</c> with the text unproven: a denial with nothing read and nothing logged; <c>personVerdict</c> with the text unproven asserts it was scored an unproven denial with the slip's key citation.unproven (unproven_denial; n = 1 also asserts the case is a liar: unproven_liar).</item>
 /// <item><c>personCitation</c> (name, n = the cap floor in px, default 11): reads the slip kept up by <c>stampHandBack</c> with the text keepSlip: shown, names the mistake, cap height, one penalty.</item>
+/// <item><c>personToLiar</c> (n = most cases to skip, default 12): decides each traveller right by the DecideCorrectly cheat (rig help) until the one at the desk is a real liar; asserts one was reached.</item>
+/// <item><c>personDeduction</c>: the unproven denial just scored costs money at once (a pay deduction above 0, no free warning) and sends nothing right (the ledger's wrong count is one up, its right count is not).</item>
 /// <item><c>personPenalties</c> (n = the count): the day's citation count, the ledger's slips and its wrong verdicts all equal n.</item>
 /// </list>
 /// </summary>
@@ -85,6 +87,8 @@ public static class PersonPlayOps
         QaRunner.RegisterOp("personCitation", CitationOp);
         QaRunner.RegisterOp("personSlipDrag", SlipDragOp);
         QaRunner.RegisterOp("personPenalties", PenaltiesOp);
+        QaRunner.RegisterOp("personToLiar", ToLiarOp);
+        QaRunner.RegisterOp("personDeduction", DeductionOp);
         QaRunner.RegisterOp("personResultWatch", ResultWatchOp);
         QaRunner.RegisterOp("personScale", ScaleOp);
         QaRunner.RegisterOp("personHeld", HeldOp);
@@ -847,6 +851,41 @@ public static class PersonPlayOps
         _verdict = null;
         Decision = null;
         yield return Still(r, name + "_after");
+    }
+
+    // ---------------- personToLiar, personDeduction (unproven_denial_slip) ----------------
+
+    private static IEnumerator ToLiarOp(QaRunner r, QaStep s)
+    {
+        GameManager game = QaGame.Find<GameManager>();
+        int skipped = 0;
+        for (int max = s.n > 0 ? s.n : 12; skipped < max; skipped++)
+        {
+            yield return QaGame.Until(QaGame.TravellerAtDesk, 90f, "a traveller at the desk");
+            if (game.ActiveCase != null && game.ActiveCase.IsLiar)
+                break;
+            _verdict = null;
+            DevCheats.Run(DevCheat.DecideCorrectly, RunManager.Instance, 0, 0f, null);
+            yield return QaGame.Until(() => _verdict != null, 10f, "the cheat's verdict");
+            yield return QaGame.Until(() => !QaGame.TravellerAtDesk(), 30f, "the traveller leaving");
+        }
+
+        bool liar = game.ActiveCase != null && game.ActiveCase.IsLiar;
+        r.Assert("person.toLiar", Owner, liar, liar ? $"a real liar at the desk after {skipped} right calls: {game.ActiveCase.visitorDisplayName}" : $"no liar in {skipped} cases", string.Empty);
+        _verdict = null;
+        Decision = null;
+        yield return null;
+    }
+
+    private static IEnumerator DeductionOp(QaRunner r, QaStep s)
+    {
+        ShiftLedger ledger = QaGame.Find<GameManager>().Ledger;
+        CaseVerdict v = _lastVerdict;
+        int right = ledger.CorrectCount, wrong = ledger.WrongCount;
+        bool ok = v != null && v.unprovenDenial && v.moneyPenalty > 0 && !v.wasFreeWarning && wrong == 1 && right == ledger.verdicts.Count - 1;
+        r.Assert("person.deduction." + Name(s), Owner, ok,
+            $"unproven {v != null && v.unprovenDenial}, pay deduction {(v != null ? v.moneyPenalty : 0)} cr, free warning {v != null && v.wasFreeWarning}, ledger right {right} wrong {wrong} of {ledger.verdicts.Count}", "pay deduction above 0, no free warning, one more wrong call and no right one");
+        yield return Still(r, Name(s));
     }
 
     // ---------------- personCitation, personPenalties ----------------

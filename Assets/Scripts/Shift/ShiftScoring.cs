@@ -103,14 +103,14 @@ public static class ShiftScoring
 
         string mistake = UiText.Format(v.MistakeKey, v.destinationLabel);
 
-        if (VerdictRules.IsFreeWarning(world.citationsToday, config.freeWarningsPerDay))
+        if (VerdictRules.IsFreeWarning(world.citationsToday, config.freeWarningsPerDay, v.unprovenDenial))
         {
             v.wasFreeWarning = true;
             v.citationText = Citation(v, mistake, facts, UiText.Format("citation.warning", world.citationsToday, config.freeWarningsPerDay));
         }
         else
         {
-            v.moneyPenalty = VerdictRules.WrongDecisionPenalty(world.citationsToday, config.freeWarningsPerDay, config.wrongDecisionPenalty);
+            v.moneyPenalty = VerdictRules.WrongDecisionPenalty(world.citationsToday, config.freeWarningsPerDay, config.wrongDecisionPenalty, v.unprovenDenial);
             world.money -= v.moneyPenalty;
             WalletEvents.Raise();
             v.citationText = Citation(v, mistake, facts, UiText.Format("citation.penalty", v.moneyPenalty, UiText.Currency(UiText.WalletForm.Inline)));

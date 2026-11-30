@@ -1,0 +1,210 @@
+{
+  "name": "unproven_denial_slip",
+  "owner": "PERSON-PLAY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "unproven_denial_slip (gameplay-progression-04, 2026-12-01): day 3 from a fresh start (the day jump is rig help, as in person_d2). personToLiar decides the travellers before the first real liar right by the DecideCorrectly cheat (rig help) and stops at the liar. The liar is DENIED with nothing read and nothing logged, by real stamp and hand-back drags. Asserts: the verdict is wrong and flagged an unproven denial with the key citation.unproven; the slip on the desk shows that line; the denial costs a pay deduction above 0 with no free warning and adds one wrong call to the ledger and no right one (person.deduction.unproven_denial); stills of the slip at 1920x1080 and 1280x1024. Old rule: the day's first wrong call was a free warning, so the deduction was 0 (red)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "jumpday",
+      "n": 3
+    },
+    {
+      "op": "waitOffice",
+      "n": 3,
+      "f": 240
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "d3_briefing"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "personQueue"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "personToLiar"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "u2_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide",
+      "text": "unproven"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "u2_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "u2_stamped"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "u2"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personVerdict",
+      "text": "unproven",
+      "name": "u2",
+      "n": 1
+    },
+    {
+      "op": "personDeduction",
+      "name": "unproven_denial"
+    },
+    {
+      "op": "personCitation",
+      "name": "u2_slip_1920",
+      "text": "finding"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "personCitation",
+      "name": "u2_slip_desk_1920",
+      "text": "desk"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "personCitation",
+      "name": "u2_slip_1280",
+      "text": "finding"
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "personCitation",
+      "name": "u2_slip_desk_1280",
+      "text": "desk"
+    }
+  ]
+}
