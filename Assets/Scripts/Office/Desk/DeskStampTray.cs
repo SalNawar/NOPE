@@ -488,7 +488,7 @@ public sealed class DeskStampTray : MonoBehaviour
     }
 
     /// <summary>The word plate's width over its dater's width, its height over its width, its thickness (metres) and its text's share of the plate: wide enough that APPROVED keeps a cap height of 11 px at 1080p in the stamp view (the stamp-plates-ink run).</summary>
-    private const float PlateOverhang = 1.3f, PlateAspect = 0.3f, PlateThickness = 0.004f, PlateTextShare = 0.9f;
+    private const float PlateOverhang = 1.7f, PlateHeightShare = 0.39f, PlateThickness = 0.004f, PlateTextShare = 0.9f;
 
     /// <summary>The bounds of a dater's look.</summary>
     private static Bounds LookBounds(Renderer[] look)
@@ -528,7 +528,7 @@ public sealed class DeskStampTray : MonoBehaviour
         Bounds b = LookBounds(look);
         Vector3 right = facing * Vector3.right;
         float across = Mathf.Max(DaterAcross(look, facing), minAcross);
-        float width = across * PlateOverhang, height = width * PlateAspect;
+        float width = across * PlateOverhang, height = across * PlateHeightShare; // the width is for the longest word (APPROVATO fitted at 70 percent of a 1.3 wide plate and printed thin); the height is as it was
         bool approved = kind == DeskStamp.Approved;
 
         var holder = new GameObject("StandIn_WordPlate").transform;
