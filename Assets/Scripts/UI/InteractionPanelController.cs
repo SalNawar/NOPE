@@ -74,6 +74,8 @@ public sealed class InteractionPanelController : MonoBehaviour
             bool round = inCentre && centreTemplate != null;
             Button btn = Instantiate(round ? centreTemplate : actionButtonTemplate, inCentre ? centreSlot : actionsRoot);
             btn.gameObject.SetActive(true);
+            if (round)
+                UiJuice.On(btn); // the round BACK is not skinned by the kit (the pills are), so it gets the press motion and the press cue here
             _spawned.Add(btn.gameObject);
 
             TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
