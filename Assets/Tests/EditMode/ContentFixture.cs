@@ -25,6 +25,39 @@ public static class ContentFixture
     /// <summary>A member's text (blank when absent).</summary>
     private static string Text(ContentNode node, string key) => node.Get(key)?.Text ?? string.Empty;
 
+    /// <summary>Every line a traveller says in the speech bubble, as (where, text): the voice rows' text and then, the confront rows' and replies' text, the missing-form replies' text and the dialog lines' text.</summary>
+    public static List<(string where, string text)> TravellerLines()
+    {
+        var lines = new List<(string, string)>();
+        ContentNode root = Root();
+        void Rows(string where, ContentNode rows, params string[] keys)
+        {
+            int i = 0;
+            foreach (ContentNode row in rows?.Items ?? new ContentNode[0])
+            {
+                i++;
+                foreach (string key in keys)
+                    if (row.Get(key) != null)
+                        lines.Add(($"{where}[{i}].{key}", row.Get(key).Text));
+            }
+        }
+        ContentNode interview = root.Get("interview");
+        foreach (KeyValuePair<string, ContentNode> group in interview.Get("voices").Members)
+            if (group.Key != "waiverPad") // waiverPad.reply is a verdict word (Signs, Refuses), not a line
+                Rows("interview.voices." + group.Key, group.Value, "text", "then");
+        Rows("interview.voices.waiverPad", interview.Get("voices").Get("waiverPad"), "text");
+        Rows("interview.confront.prompts", interview.Get("confront").Get("prompts"), "text", "then");
+        Rows("interview.confront.replies", interview.Get("confront").Get("replies"), "text");
+        Rows("interview.missingFormReplies", interview.Get("missingFormReplies"), "text");
+        foreach (ContentNode dialog in root.Get("dialogs").Items)
+            foreach (ContentNode node in dialog.Get("nodes")?.Items ?? new ContentNode[0])
+                Rows($"dialogs.{Text(dialog, "id")}.{Text(node, "id")}", node.Get("lines"), "text");
+        return lines;
+    }
+
+    /// <summary>The most characters a traveller line may hold in the transcript (interview.maxLineChars).</summary>
+    public static int MaxLineChars() => int.Parse(Text(Root().Get("interview"), "maxLineChars"));
+
     /// <summary>The published fault canon (agency.faults), in order.</summary>
     public static List<FaultEntry> Faults() =>
         Root().Get("agency").Get("faults").Items.Select(n => new FaultEntry
