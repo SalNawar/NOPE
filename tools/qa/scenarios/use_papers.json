@@ -1,0 +1,900 @@
+{
+ "name": "use_papers",
+ "owner": "USE-PAPERS",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "use-papers (Saleh: 'you need to test and see whats broken'): day 12 with every item. The passport and a desk paper are used by play with frame sequences: counter to desk, onto the scanner and the scan, fast and slow drags, drops on the mat, the folder, another paper and the counter, a lift to read, the folder open and its tabs, a flag of a missing paper. Every drop asserts the rest, the jump and the covered share."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "note",
+   "text": "use-papers at 1920x1080"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "track",
+   "name": "passport",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "track",
+   "name": "scanner",
+   "target": "Scanner"
+  },
+  {
+   "op": "still",
+   "name": "u1920_office_rest"
+  },
+  {
+   "op": "recStart",
+   "name": "u1920_scan"
+  },
+  {
+   "op": "drag",
+   "name": "counter_to_desk",
+   "path": "Slow",
+   "target": "PaperTemplate(Clone)",
+   "target2": "Scanner"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "u1920_top_rest"
+  },
+  {
+   "op": "drag",
+   "name": "to_scanner_slow",
+   "path": "Slow",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.89,
+   "y2": 0.43
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "u1920_scan_mid"
+  },
+  {
+   "op": "wait",
+   "f": 4.0
+  },
+  {
+   "op": "still",
+   "name": "u1920_scanned"
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "restTrace",
+   "text": "on"
+  },
+  {
+   "op": "recStart",
+   "name": "u1920_drops"
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1920_fast_mat",
+   "path": "Fast",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.5,
+   "y2": 0.45,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1920_fast_mat",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1920_slow_mat",
+   "path": "Slow",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.4,
+   "y2": 0.35,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1920_slow_mat",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1920_plain_lip",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.6,
+   "y2": 0.1,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1920_plain_lip",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1920_edge_bot",
+   "path": "Edge",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.6,
+   "y2": 0.02,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1920_edge_bot",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1920_onother",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.47,
+   "y2": 0.42,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1920_onother",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1920_back_scanner",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.89,
+   "y2": 0.43,
+   "f": 200
+  },
+  {
+   "op": "restTrace",
+   "name": "u1920_back_scanner",
+   "f": 200
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1920_mat_again",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.55,
+   "y2": 0.45,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1920_mat_again",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1920_counter",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.55,
+   "y2": 0.86,
+   "f": 140
+  },
+  {
+   "op": "restTrace",
+   "name": "u1920_counter",
+   "f": 140
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1920_wobble_mat",
+   "path": "Wobble",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.6,
+   "y2": 0.4,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1920_wobble_mat",
+   "f": 8
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "u1920_after_drops"
+  },
+  {
+   "op": "restTrace",
+   "text": "off"
+  },
+  {
+   "op": "recStart",
+   "name": "u1920_read"
+  },
+  {
+   "op": "move",
+   "x": 0.5,
+   "y": 0.45,
+   "n": 10
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "readLift",
+   "name": "u1920_read"
+  },
+  {
+   "op": "still",
+   "name": "u1920_lifted"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "recStart",
+   "name": "u1920_pages"
+  },
+  {
+   "op": "click",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "still",
+   "name": "u1920_passport_open"
+  },
+  {
+   "op": "click",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "recStart",
+   "name": "u1920_folder"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "call",
+   "target": "DeskRulebook.TakeOut"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1920_fo_mat",
+   "path": "Slow",
+   "target": "Rulebook",
+   "x2": 0.45,
+   "y2": 0.45,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1920_fo_mat",
+   "f": 8
+  },
+  {
+   "op": "click",
+   "target": "Office/Rulebook/Booklet/CardClick"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "u1920_folder_open"
+  },
+  {
+   "op": "click",
+   "target": "Office/Rulebook/Booklet/Tab2"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "still",
+   "name": "u1920_tab2"
+  },
+  {
+   "op": "click",
+   "target": "Office/Rulebook/Booklet/Tab3"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "still",
+   "name": "u1920_tab3"
+  },
+  {
+   "op": "click",
+   "target": "Office/Rulebook/Booklet/Tab4"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "still",
+   "name": "u1920_tab4"
+  },
+  {
+   "op": "click",
+   "target": "Office/Rulebook/Booklet/Tab1"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "still",
+   "name": "u1920_tab1"
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1920_fo_open_move",
+   "path": "Plain",
+   "target": "Rulebook",
+   "x2": 0.55,
+   "y2": 0.4,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1920_fo_open_move",
+   "f": 8
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "probe",
+   "name": "u1920_end"
+  },
+  {
+   "op": "note",
+   "text": "use-papers at 1280x1024"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "track",
+   "name": "passport",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "track",
+   "name": "scanner",
+   "target": "Scanner"
+  },
+  {
+   "op": "still",
+   "name": "u1280_office_rest"
+  },
+  {
+   "op": "recStart",
+   "name": "u1280_scan"
+  },
+  {
+   "op": "drag",
+   "name": "counter_to_desk",
+   "path": "Slow",
+   "target": "PaperTemplate(Clone)",
+   "target2": "Scanner"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "still",
+   "name": "u1280_top_rest"
+  },
+  {
+   "op": "drag",
+   "name": "to_scanner_slow",
+   "path": "Slow",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.89,
+   "y2": 0.43
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "still",
+   "name": "u1280_scan_mid"
+  },
+  {
+   "op": "wait",
+   "f": 4.0
+  },
+  {
+   "op": "still",
+   "name": "u1280_scanned"
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "restTrace",
+   "text": "on"
+  },
+  {
+   "op": "recStart",
+   "name": "u1280_drops"
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1280_fast_mat",
+   "path": "Fast",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.5,
+   "y2": 0.45,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1280_fast_mat",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1280_slow_mat",
+   "path": "Slow",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.4,
+   "y2": 0.35,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1280_slow_mat",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1280_plain_lip",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.6,
+   "y2": 0.1,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1280_plain_lip",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1280_edge_bot",
+   "path": "Edge",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.6,
+   "y2": 0.02,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1280_edge_bot",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1280_onother",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.47,
+   "y2": 0.42,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1280_onother",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1280_back_scanner",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.89,
+   "y2": 0.43,
+   "f": 200
+  },
+  {
+   "op": "restTrace",
+   "name": "u1280_back_scanner",
+   "f": 200
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1280_mat_again",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.55,
+   "y2": 0.45,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1280_mat_again",
+   "f": 8
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1280_counter",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.55,
+   "y2": 0.86,
+   "f": 140
+  },
+  {
+   "op": "restTrace",
+   "name": "u1280_counter",
+   "f": 140
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1280_wobble_mat",
+   "path": "Wobble",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.6,
+   "y2": 0.4,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1280_wobble_mat",
+   "f": 8
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "still",
+   "name": "u1280_after_drops"
+  },
+  {
+   "op": "restTrace",
+   "text": "off"
+  },
+  {
+   "op": "recStart",
+   "name": "u1280_read"
+  },
+  {
+   "op": "move",
+   "x": 0.5,
+   "y": 0.45,
+   "n": 10
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "readLift",
+   "name": "u1280_read"
+  },
+  {
+   "op": "still",
+   "name": "u1280_lifted"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "recStart",
+   "name": "u1280_pages"
+  },
+  {
+   "op": "click",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "still",
+   "name": "u1280_passport_open"
+  },
+  {
+   "op": "click",
+   "target": "PaperTemplate(Clone)"
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "recStart",
+   "name": "u1280_folder"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "call",
+   "target": "DeskRulebook.TakeOut"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1280_fo_mat",
+   "path": "Slow",
+   "target": "Rulebook",
+   "x2": 0.45,
+   "y2": 0.45,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1280_fo_mat",
+   "f": 8
+  },
+  {
+   "op": "click",
+   "target": "Office/Rulebook/Booklet/CardClick"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "u1280_folder_open"
+  },
+  {
+   "op": "click",
+   "target": "Office/Rulebook/Booklet/Tab2"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "still",
+   "name": "u1280_tab2"
+  },
+  {
+   "op": "click",
+   "target": "Office/Rulebook/Booklet/Tab3"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "still",
+   "name": "u1280_tab3"
+  },
+  {
+   "op": "click",
+   "target": "Office/Rulebook/Booklet/Tab4"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "still",
+   "name": "u1280_tab4"
+  },
+  {
+   "op": "click",
+   "target": "Office/Rulebook/Booklet/Tab1"
+  },
+  {
+   "op": "wait",
+   "f": 0.8
+  },
+  {
+   "op": "still",
+   "name": "u1280_tab1"
+  },
+  {
+   "op": "drop",
+   "text": "root",
+   "name": "u1280_fo_open_move",
+   "path": "Plain",
+   "target": "Rulebook",
+   "x2": 0.55,
+   "y2": 0.4,
+   "f": 8
+  },
+  {
+   "op": "restTrace",
+   "name": "u1280_fo_open_move",
+   "f": 8
+  },
+  {
+   "op": "recStop"
+  },
+  {
+   "op": "probe",
+   "name": "u1280_end"
+  }
+ ]
+}
