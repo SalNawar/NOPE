@@ -685,6 +685,9 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
         foreach (TMP_Text name in sealNames)
             if (name != null)
                 name.color = inspecting ? inspectInk : rowInk;
+        foreach (Clickable row in paperRows)
+            if (row != null && row.GetComponentInChildren<TMP_Text>(true) is TMP_Text text)
+                text.color = inspecting ? inspectInk : rowInk;
     }
 
     /// <summary>The SEALS tab shows (and its page can open) from the day the Seal Register is introduced (DeskInspect: Feature.Book(Seal)); before it the tab is hidden.</summary>
@@ -759,6 +762,13 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             text.transform.localPosition = home.TextPosition;
             text.rectTransform.sizeDelta = home.TextSize;
             text.alignment = TextAlignmentOptions.BottomLeft;
+            // the same size and ink as the RULES rows (it auto-sized small and printed light: gp-waiver-line)
+            if (rows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text ruleText)
+            {
+                text.enableAutoSizing = false;
+                text.fontSize = ruleText.fontSizeMax;
+            }
+            text.color = _inspecting ? inspectInk : rowInk;
         }
     }
 
