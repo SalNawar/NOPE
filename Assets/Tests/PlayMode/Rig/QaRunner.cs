@@ -639,9 +639,10 @@ public sealed class QaRunner : MonoBehaviour
         }
         // The picture against the root on every frame (at the frame's end, as it is drawn), from before the press to the settle's end.
         var pictures = new Dictionary<int, (Vector2 picture, Vector2 root)>();
+        var shaking = new HashSet<int>();
         bool sampling = checkRest;
         if (sampling)
-            StartCoroutine(SamplePictures(dragged, pictures, () => sampling));
+            StartCoroutine(SamplePictures(dragged, pictures, () => sampling, shaking));
         yield return Input.Play(path, i =>
         {
             // The sample queued on this frame is seen by the game on the next one.
@@ -687,17 +688,31 @@ public sealed class QaRunner : MonoBehaviour
         Assert($"drop.{name}", Scenario.owner, moved <= limit, $"{moved:0.0} px after the release (max {limit:0.#})",
             $"{dragged.name} ({kind}): released with its centre at {atRelease.Value.center}, at rest at {rest.Value.center}{(byRoot ? " (its root, both through the camera of now)" : string.Empty)}");
         bool carried = rootAtRelease != null && dragged != null && (dragged.transform.position - rootAtRelease.Value).magnitude > 0.001f;
-        AssertJump(name, kind, dragged, pictures, pressFrame, releaseFrame, note, carried);
+        AssertJump(name, kind, dragged, pictures, pressFrame, releaseFrame, note, carried, shaking);
         AssertCovered("drop." + name + ".covered", dragged, 0.005f, note);
     }
 
+    /// <summary>True while the paper or the folder <paramref name="go"/> belongs to shakes its refusal (DeskDocument.IsShaking, DeskRulebook.IsShaking).</summary>
+    private static bool IsShaking(GameObject go)
+    {
+        if (go == null)
+            return false;
+        DeskDocument paper = go.GetComponentInParent<DeskDocument>() ?? go.GetComponentInChildren<DeskDocument>();
+        if (paper != null)
+            return paper.IsShaking;
+        DeskRulebook book = go.GetComponentInParent<DeskRulebook>() ?? go.GetComponentInChildren<DeskRulebook>();
+        return book != null && book.IsShaking;
+    }
+
     /// <summary>Records <paramref name="go"/>'s picture (DropPicture.Of) and its root's screen point at the end of every frame while <paramref name="on"/> says so.</summary>
-    private static IEnumerator SamplePictures(GameObject go, Dictionary<int, (Vector2 picture, Vector2 root)> into, Func<bool> on)
+    private static IEnumerator SamplePictures(GameObject go, Dictionary<int, (Vector2 picture, Vector2 root)> into, Func<bool> on, HashSet<int> shaking)
     {
         var end = new WaitForEndOfFrame();
         while (on())
         {
             yield return end;
+            if (IsShaking(go))
+                shaking.Add(Time.frameCount);
             Camera camera = QaGame.PointerCamera();
             Rect? picture = DropPicture.Of(go, camera);
             if (picture == null || camera == null || go == null)
@@ -721,7 +736,7 @@ public sealed class QaRunner : MonoBehaviour
     /// P-FLICK and P-OFF, or for a thing <paramref name="carried"/> to its
     /// rest.
     /// </summary>
-    private void AssertJump(string name, QaPathKind kind, GameObject dragged, Dictionary<int, (Vector2 picture, Vector2 root)> pictures, int pressFrame, int releaseFrame, Action<string> note, bool carried)
+    private void AssertJump(string name, QaPathKind kind, GameObject dragged, Dictionary<int, (Vector2 picture, Vector2 root)> pictures, int pressFrame, int releaseFrame, Action<string> note, bool carried, HashSet<int> shaking)
     {
         float Step(int frame) =>
             pictures.TryGetValue(frame, out var now) && pictures.TryGetValue(frame - 1, out var was)
@@ -741,10 +756,16 @@ public sealed class QaRunner : MonoBehaviour
         var around = new List<string>();
         for (int f = releaseFrame - 2; f <= releaseFrame + 6; f++)
             around.Add(FormattableString.Invariant($"{f - releaseFrame}:{Step(f):0.0}"));
-        string detail = $"{(dragged != null ? dragged.name : "?")} ({kind}): the picture (what it draws opaque, DropPicture.Of) against its root, frames {releaseFrame - 1} to {releaseFrame}; {pictures.Count} frames measured; steps by frame from the release: {string.Join(" ", around)}";
+        string detail = $"{(dragged != null ? dragged.name : "?")} ({kind}): the picture (what it draws opaque, DropPicture.Of) against its root, frames {releaseFrame - 1} to {releaseFrame}; {pictures.Count} frames measured; steps by frame from the release: {string.Join(" ", around)}; shaking frames: {(shaking.Count > 0 ? (shaking.Min() - releaseFrame) + " to " + (shaking.Max() - releaseFrame) : "none")}";
         if (kind == QaPathKind.Fast || kind == QaPathKind.Flick || kind == QaPathKind.Off)
         {
             note($"drop.{name}.jump (not asserted: {kind} is released moving): {measured}");
+            return;
+        }
+        if (shaking.Contains(releaseFrame) || shaking.Contains(releaseFrame + 1))
+        {
+            // A refusal (the counter, a machine): its shake starts on the release's frame by design (DeskConfigSO.refuseShake*), the one move the release adds.
+            note($"drop.{name}.jump (not asserted: the refusal's shake runs from the release, {shaking.Count} frames): {measured}");
             return;
         }
         if (carried)

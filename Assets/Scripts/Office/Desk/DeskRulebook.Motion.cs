@@ -113,6 +113,9 @@ public sealed partial class DeskRulebook
         RestAt(way, seconds, eye, ratio);
     }
 
+    /// <summary>True while the folder's refusal shake runs (ShakeNo).</summary>
+    public bool IsShaking => _physics != null && _physics.Shaking;
+
     /// <summary>True while the folder is carried (to its rest, out of its pocket or into it).</summary>
     public bool Carrying => _carry.Running;
 
