@@ -147,7 +147,7 @@ public static class PcSkinRules
         if (Starts(sprite, "field_"))
             return new PcPart(PcPiece.Field, sprite == "field_focus" ? PcTone.Primary : sprite == "field_error" ? PcTone.Danger : PcTone.Quiet, KitState.Rest);
         if (Starts(sprite, "badge_"))
-            return new PcPart(PcPiece.Badge, Starts(sprite, "badge_brass") ? PcTone.Amber : PcTone.Accent, KitState.Rest);
+            return new PcPart(PcPiece.Badge, Starts(sprite, "badge_brass") ? PcTone.Amber : PcTone.Danger, KitState.Rest);
         if (Starts(sprite, "scroll_"))
             return new PcPart(PcPiece.Scroll, sprite == "scroll_thumb" ? PcTone.Primary : PcTone.Quiet, KitState.Rest);
         if (Starts(sprite, "checkbox_"))

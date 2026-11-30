@@ -34,7 +34,7 @@ public class PcSkinRulesTests
     [TestCase("listrow_selected", PcPiece.Row, PcTone.Accent, KitState.Hover)]
     [TestCase("field_focus", PcPiece.Field, PcTone.Primary, KitState.Rest)]
     [TestCase("field_error", PcPiece.Field, PcTone.Danger, KitState.Rest)]
-    [TestCase("badge_red", PcPiece.Badge, PcTone.Accent, KitState.Rest)]
+    [TestCase("badge_red", PcPiece.Badge, PcTone.Danger, KitState.Rest)]
     [TestCase("badge_brass", PcPiece.Badge, PcTone.Amber, KitState.Rest)]
     [TestCase("scroll_thumb", PcPiece.Scroll, PcTone.Primary, KitState.Rest)]
     [TestCase("checkbox_on", PcPiece.Check, PcTone.Accent, KitState.Rest)]

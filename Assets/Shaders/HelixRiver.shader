@@ -125,11 +125,11 @@ Shader "TimeDesk/HelixRiver"
             static const float3 AMBER = float3(1.0, 0.72, 0.32);
             static const float3 AMBER_RED = float3(1.0, 0.42, 0.25);
             static const float3 RED = float3(1.0, 0.30, 0.22);
-            static const float3 BLUE = float3(0.45, 0.70, 1.0);
+            static const float3 BLUE = float3(0.95, 0.88, 0.70);
             static const float3 GREEN = float3(0.42, 0.80, 0.50);
-            static const float3 FLOOD = float3(0.35, 0.55, 1.0);
-            static const float3 WATER = float3(0.30, 0.50, 0.85);
-            static const float3 STREAK = float3(0.55, 0.75, 1.0);
+            static const float3 FLOOD = float3(0.85, 0.60, 0.30);
+            static const float3 WATER = float3(0.75, 0.60, 0.35);
+            static const float3 STREAK = float3(0.95, 0.85, 0.60);
             static const float3 MOTE = float3(1.0, 0.95, 0.80);
             static const float3 GLASS_TOP = float3(0.075, 0.085, 0.07);
             static const float3 GLASS_BOTTOM = float3(0.045, 0.05, 0.045);
