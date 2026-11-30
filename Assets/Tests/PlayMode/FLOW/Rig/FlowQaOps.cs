@@ -359,6 +359,14 @@ public static class FlowQaOps
                 hit = s.Words;
                 break;
             }
+
+            // The PC desktop is drawn by the clone camera into a render texture, so no office camera sees it: read it by canvas, as qaTexts does.
+            if (s == null && t.canvas != null && t.isActiveAndEnabled && t.color.a >= 0.05f && GroupAlpha(t.transform) >= 0.05f && PathOf(t).Contains("PcDesktop")
+                && t.GetParsedText().IndexOf(step.text, StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                hit = t.GetParsedText();
+                break;
+            }
         }
         runner.Assert($"has.{step.name}", Owner, hit != null, hit != null ? $"'{Short(hit)}'" : "not shown",
             hit != null ? $"'{step.text}' is on screen" : $"no visible text holds '{step.text}'");
