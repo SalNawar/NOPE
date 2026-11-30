@@ -60,7 +60,7 @@ public static partial class OfficeSceneUIBuilder
         MeshRenderer poolRenderer = poolGo.GetComponent<MeshRenderer>();
         poolRenderer.sharedMaterial = EnsureMaterial("UvPool", "Universal Render Pipeline/Unlit", x =>
         {
-            x.SetColor("_BaseColor", new Color(0.42f, 0.2f, 0.95f, 0.42f));
+            x.SetColor("_BaseColor", new Color(0.62f, 0.5f, 0.95f, 0.3f));
             x.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(UvTextures + "/UvPool.png"));
             x.SetFloat("_Surface", 1f);
             x.SetFloat("_Blend", 0f); // a violet wash over the paper; the marks glow over it (their queues come after)
