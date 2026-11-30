@@ -1,0 +1,139 @@
+{
+  "name": "portal_depart_fake",
+  "owner": "HALL-FX",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "hall-art-10 (Saleh 2026-10-20: 'we dont need art for travellers going to the portal we just need to fake it'): day 1 with the switchboard in the office, one traveller approved at 1920x1080 and one at 1280x1024. The accepted verdict flashes the traveller's ring (PortalEffect.Flash) within 1.0 s: hallDepartWatch takes the still depart_flash on the first frame a ring shows its event horizon, hallDepartAssert asserts depart.flash (lit within 1.0 s) and depart.flicker (lit once)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "t1_passport",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "hallDepartWatch",
+      "name": "depart_flash"
+    },
+    {
+      "op": "stampAim",
+      "text": "Approved",
+      "n": -1,
+      "name": "t1_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0
+    },
+    {
+      "op": "hallDepartAssert"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "t2_passport",
+      "text": "office"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "hallDepartWatch",
+      "name": "depart_flash"
+    },
+    {
+      "op": "stampAim",
+      "text": "Approved",
+      "n": -1,
+      "name": "t2_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0
+    },
+    {
+      "op": "hallDepartAssert"
+    }
+  ]
+}

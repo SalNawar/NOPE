@@ -22,6 +22,25 @@ public class PortalGateTests
     private static readonly PortalGateFeed Off = default;
 
     [Test]
+    public void Flash_OnADarkRing_PlaysTheKawooshAtOnce_ShowsThePoolWhileItPlays_ThenFades()
+    {
+        var gate = new PortalGateTrack();
+        gate.Step(Off, Times, Frame, false);
+        gate.Flash();
+        gate.Step(Off, Times, Frame, false);
+        Assert.IsTrue(gate.BurstStarted, "the kawoosh starts on the first step, with no open horizon and no dwell");
+        Assert.AreEqual(PortalGateState.Sending, gate.State);
+        gate.Step(Off, Times, Frame, false);
+        Assert.Greater(gate.Pool, 0f, "the horizon shows while the kawoosh plays");
+        for (int i = 0; i < 36; i++)
+            gate.Step(Off, Times, Frame, false);
+        Assert.Less(gate.Burst, 0f, "one kawoosh only");
+        for (int i = 0; i < 40; i++)
+            gate.Step(Off, Times, Frame, false);
+        Assert.AreEqual(PortalGateState.Offline, gate.State, "the ring goes dark again");
+    }
+
+    [Test]
     public void ChevronsLit_TheFirstAtTheLockIn_OnePerStep_AllOnceCalibrated()
     {
         Assert.AreEqual(1, PortalGate.ChevronsLit(0f, 20f, 7), "the lock-in lights the first");
