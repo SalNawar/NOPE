@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "desk-interaction-04: the painted desk's pouch and PC mouse take a click (the PropClick sound and an outline on hover), as the other painted objects do. Look at the desk right of the mat and the PC's mouse in both stills."
+      "text": "desk-interaction-04: the painted desk's pouch, PC mouse and PC keyboard take a click (the PropClick sound). Each click step must reach the object under the pointer (the presses assertion fails when another object covers it). Look at the stills after each click, at both resolutions."
     },
     {
       "op": "title"
@@ -31,6 +31,42 @@
       "name": "d1_desk_1920"
     },
     {
+      "op": "click",
+      "target": "PC_Keyboard"
+    },
+    {
+      "op": "wait",
+      "f": 0.3
+    },
+    {
+      "op": "still",
+      "name": "click_keyboard_1920"
+    },
+    {
+      "op": "click",
+      "target": "PC_Mouse"
+    },
+    {
+      "op": "wait",
+      "f": 0.3
+    },
+    {
+      "op": "still",
+      "name": "click_mouse_1920"
+    },
+    {
+      "op": "click",
+      "target": "Desk_UvPouch"
+    },
+    {
+      "op": "wait",
+      "f": 0.3
+    },
+    {
+      "op": "still",
+      "name": "click_pouch_1920"
+    },
+    {
       "op": "camres",
       "w": 1280,
       "h": 1024
@@ -42,6 +78,42 @@
     {
       "op": "still",
       "name": "d1_desk_1280"
+    },
+    {
+      "op": "click",
+      "target": "PC_Keyboard"
+    },
+    {
+      "op": "wait",
+      "f": 0.3
+    },
+    {
+      "op": "still",
+      "name": "click_keyboard_1280"
+    },
+    {
+      "op": "click",
+      "target": "PC_Mouse"
+    },
+    {
+      "op": "wait",
+      "f": 0.3
+    },
+    {
+      "op": "still",
+      "name": "click_mouse_1280"
+    },
+    {
+      "op": "click",
+      "target": "Desk_UvPouch"
+    },
+    {
+      "op": "wait",
+      "f": 0.3
+    },
+    {
+      "op": "still",
+      "name": "click_pouch_1280"
     }
   ]
 }
