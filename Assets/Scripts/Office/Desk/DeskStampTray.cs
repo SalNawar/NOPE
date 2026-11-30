@@ -487,16 +487,16 @@ public sealed class DeskStampTray : MonoBehaviour
         return root;
     }
 
-    /// <summary>The word plate's width over its dater's width, its height over its width, its thickness (metres), its text's share of the plate and its centre's height on the dater (share of the dater's height from its foot: the middle of the shell's flat front, under the rounded top; the desk blockout's dater).</summary>
-    private const float PlateWidthShare = 0.9f, PlateAspect = 0.3f, PlateThickness = 0.002f, PlateTextShare = 0.9f, PlateHeightShare = 0.565f;
+    /// <summary>The word plate's width over its face's width, its height over its width, its largest height over the face's height, its thickness (metres) and its text's share of the plate.</summary>
+    private const float PlateWidthShare = 0.75f, PlateAspect = 0.3f, PlateDepthShare = 0.6f, PlateThickness = 0.002f, PlateTextShare = 0.9f;
 
     /// <summary>
     /// Puts the verdict word on the dater <paramref name="kind"/> as a 3D plate
     /// (D63; Saleh: the stamps carry their words, and a label is part of the
     /// object, never a UI overlay): a lit cream plate <see cref="PlateThickness"/>
-    /// thick, flush on the flat front of its painted look <paramref name="look"/>
-    /// (the dater's own side that faces the chair, <paramref name="facing"/>
-    /// names the chair's way), the word on it in the verdict's ink and the
+    /// thick, flush on the face of its painted look <paramref name="look"/>
+    /// that looks most toward the chair's eye (<paramref name="facing"/>: the
+    /// readouts' lean), the word on it in the verdict's ink and the
     /// daters' own font. It rides the dater's root (a lift, a stroke and the way
     /// back), so it moves, tilts and lights with the dater; it has no click box
     /// and is no old part of the painted desk (its name's "StandIn_" prefix).
@@ -523,19 +523,28 @@ public sealed class DeskStampTray : MonoBehaviour
                 any = true;
             }
         }
-        Vector3 toChair = root.InverseTransformDirection(facing * Vector3.back); // the line's text faces up and toward the chair
-        bool alongX = Mathf.Abs(toChair.x) > Mathf.Abs(toChair.z);
-        Vector3 normal = alongX ? new Vector3(Mathf.Sign(toChair.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(toChair.z)); // the dater's own face nearest the chair
+        Vector3 view = facing * Vector3.back, normal = Vector3.up; // the line's text faces up and toward the chair: the plate takes the dater's own face that looks most that way
+        foreach (Vector3 axis in new[] { Vector3.right, Vector3.left, Vector3.up, Vector3.down, Vector3.forward, Vector3.back })
+            if (Vector3.Dot(root.TransformDirection(axis), view) > Vector3.Dot(root.TransformDirection(normal), view))
+                normal = axis;
+        Vector3 normalWorld = root.TransformDirection(normal).normalized;
+        Vector3 upWorld = Vector3.ProjectOnPlane(facing * Vector3.up, normalWorld);
+        if (upWorld.sqrMagnitude < 1e-6f)
+            upWorld = Vector3.ProjectOnPlane(Vector3.up, normalWorld);
+        Quaternion turn = Quaternion.LookRotation(-normalWorld, upWorld.normalized); // flush on the face, its words reading from the chair
         Vector3 scale = root.lossyScale;
-        float across = (alongX ? b.size.z * scale.z : b.size.x * scale.x);
-        float width = across * PlateWidthShare, height = width * PlateAspect;
+        float Span(Vector3 along) // the look's extent (metres) along a world direction
+        {
+            Vector3 l = root.InverseTransformDirection(along);
+            return Mathf.Abs(l.x) * b.size.x * scale.x + Mathf.Abs(l.y) * b.size.y * scale.y + Mathf.Abs(l.z) * b.size.z * scale.z;
+        }
+        float width = Span(turn * Vector3.right) * PlateWidthShare, height = Mathf.Min(width * PlateAspect, Span(turn * Vector3.up) * PlateDepthShare);
         bool approved = kind == DeskStamp.Approved;
-        Vector3 face = new Vector3(alongX ? (normal.x > 0f ? b.max.x : b.min.x) : b.center.x, b.min.y + b.size.y * PlateHeightShare, alongX ? b.center.z : (normal.z > 0f ? b.max.z : b.min.z));
 
         var holder = new GameObject("StandIn_WordPlate").transform;
         holder.SetParent(root, false);
         holder.gameObject.layer = root.gameObject.layer;
-        holder.SetPositionAndRotation(root.TransformPoint(face), root.rotation * Quaternion.LookRotation(-normal, Vector3.up)); // flush on the face, upright with the dater: it tilts with it
+        holder.SetPositionAndRotation(root.TransformPoint(b.center + Vector3.Scale(normal, b.extents)), turn); // it rides the dater, so it tilts with it
         holder.localScale = new Vector3(1f / Mathf.Max(1e-6f, scale.x), 1f / Mathf.Max(1e-6f, scale.y), 1f / Mathf.Max(1e-6f, scale.z));
 
         var slab = new GameObject("Slab", typeof(MeshFilter), typeof(MeshRenderer));
