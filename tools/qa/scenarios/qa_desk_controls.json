@@ -714,6 +714,10 @@
       "n": 0
     },
     {
+      "op": "wait",
+      "n": 45
+    },
+    {
       "op": "stampHold",
       "text": "Denied",
       "key": "RightClick",
