@@ -29,6 +29,9 @@ public sealed class TreeScrollRect : ScrollRect
     private IReadOnlyList<int> _levels = new[] { AppZoom.Normal };
     private bool _panning;
 
+    /// <summary>The view's width in content units at 100 % (the tree's cells are fitted to it).</summary>
+    public float ViewWidth => viewRect != null ? viewRect.rect.width : 0f;
+
     /// <summary>The zoom level shown (percent).</summary>
     public int Level { get; private set; } = AppZoom.Normal;
 

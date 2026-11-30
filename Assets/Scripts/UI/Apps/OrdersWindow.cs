@@ -137,6 +137,9 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
     /// <summary>The library the tree was laid out from (laid out again only for another one).</summary>
     private ContentLibrarySO _builtFrom;
 
+    /// <summary>The view width the tree was laid out for (a resize or the window's maximise lays it out anew).</summary>
+    private float _fittedTo;
+
     /// <summary>One action per input, each on its own clock (a double-click on the button, two quick Enters).</summary>
     private OrderInputs _inputs;
     /// <summary>The card the detail card shows (under the pointer) and the one the action acts on (chosen).</summary>
@@ -195,7 +198,12 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
     /// <summary>Redraws when the run changes under the open window (a decision's pay, the day's turn).</summary>
     private void Update()
     {
-        if (Signature() != _signature)
+        if (view != null && _builtFrom != null && Mathf.Abs(view.ViewWidth - _fittedTo) > 1f)
+        {
+            Build();
+            Redraw();
+        }
+        else if (Signature() != _signature)
             Redraw();
     }
 
@@ -376,6 +384,17 @@ public sealed class OrdersWindow : MonoBehaviour, IKitUser
 
         _layout = OrderBook.Layout(lib);
         Vector2 cell = config.ordersCellSize, node = config.ordersNodeSize;
+        // The cells narrow to put every tier in the view (a card cut at the view's edge read "NEEDS: PORTA"); the text keeps its size.
+        _fittedTo = view != null ? view.ViewWidth : 0f;
+        if (_fittedTo > 0f)
+        {
+            float fit = Mathf.Max(_fittedTo / Mathf.Max(1, _layout.Tiers), config.ordersCellMin);
+            if (fit < cell.x)
+            {
+                node.x = fit - (cell.x - node.x);
+                cell.x = fit;
+            }
+        }
         float margin = (cell.x - node.x) / 2f, head = config.ordersBandHead;
         var bandTop = new float[_layout.Bands.Count];
         float y = margin;
