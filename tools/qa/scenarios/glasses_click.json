@@ -307,6 +307,14 @@
    "n": 1
   },
   {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
    "op": "cheat",
    "name": "ForceLeader",
    "text": "greece"
