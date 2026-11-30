@@ -194,8 +194,8 @@ public sealed class MotionKnobs
     /// <summary>The painted scanner's lid (its hinge is at the right edge of the body): the widest it opens (degrees about its hinge; the baked pose is 116, which swings the lid out past the desk view's right edge). The spring overshoots by 7 percent, so 60 peaks near 64 (the lid's box is whole on the screen at 1280 x 1024 up to about 70 at the peak).</summary>
     public float scannerPaintedLidAngle = 60f;
 
-    /// <summary>The feel of the scanner lid's swing (quick and sprung).</summary>
-    public MotionFeel scannerLidFeel = MotionFeel.Balanced;
+    /// <summary>The feel of the scanner lid's swing (weighty: use-scanner 2026-11-30, the button's Balanced spring swung it in 2 frames at 30 fps, a pop).</summary>
+    public MotionFeel scannerLidFeel = MotionFeel.Heavy;
 
     /// <summary>The feel of the brass drawer's stop and of its cradles' quarter turns.</summary>
     public MotionFeel drawerFeel = MotionFeel.Drawer, cradleFeel = MotionFeel.Cradle;
