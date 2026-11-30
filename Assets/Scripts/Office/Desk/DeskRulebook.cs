@@ -762,16 +762,11 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             text.transform.localPosition = home.TextPosition;
             text.rectTransform.sizeDelta = home.TextSize;
             text.alignment = TextAlignmentOptions.BottomLeft;
-            // the same size and ink as the RULES rows (it auto-sized small and printed light: gp-waiver-line)
+            // the RULES rows' full size and ink, one line on its ruled line (it auto-sized small and printed light: gp-waiver-line); ShowMissing shrinks all rows together to the widest label
             if (rows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text ruleText)
-            {
-                float size = ruleText.enableAutoSizing ? ruleText.fontSizeMax : ruleText.fontSize; // what the RULES rows print at now
-                text.textWrappingMode = TextWrappingModes.NoWrap; // one line on its ruled line; a long label shrinks to fit the width
-                text.enableAutoSizing = true;
-                text.fontSizeMax = size;
-                text.fontSizeMin = size * 0.6f;
-                text.fontSize = size;
-            }
+                text.fontSize = ruleText.fontSizeMax;
+            text.enableAutoSizing = false;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
             text.color = _inspecting ? inspectInk : rowInk;
         }
     }
@@ -800,6 +795,13 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             if (paperRows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text text)
                 text.text = UiText.Format(key, UiText.DocumentWord(open[r].Label));
         }
+        float fit = 1f; // the widest label sets one size for every row (none runs past its box; Floor-like shrink only when a label is long)
+        for (int r = 0; r < _paperIds.Count; r++)
+            if (paperRows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text t && t.rectTransform.sizeDelta.x > 0f)
+                fit = Mathf.Min(fit, t.rectTransform.sizeDelta.x / Mathf.Max(0.0001f, t.GetPreferredValues(t.text, 0f, 0f).x));
+        for (int r = 0; r < _paperIds.Count; r++)
+            if (paperRows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text t)
+                t.fontSize *= fit;
         if (papersNone != null)
             papersNone.gameObject.SetActive(_paperIds.Count == 0);
     }
