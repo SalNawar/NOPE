@@ -194,10 +194,11 @@ public static partial class DocLookOps
     /// doc-read-close (D65) in inspect mode: the pointer jumps onto each desk
     /// paper in turn (a point where that paper is on top), stays <c>f</c>
     /// seconds (0.5 by default), then jumps into the bottom band and stays as
-    /// long. Asserts <c>readLift.&lt;name&gt;</c>: the lifted paper's smallest
-    /// value at least 11 px cap height at 1080 lines and over (9 under), its
-    /// smallest label 9 px at 1080 and over (unless the paper fills the
-    /// frame), no edge off the screen, its bottom above readClose.bottomMargin,
+    /// long. Asserts <c>readLift.&lt;name&gt;</c>: a lifted paper other than the
+    /// open passport fills the frame (read-lift-size: the room above the band on
+    /// the axis that limits first); its smallest value is marked in the detail
+    /// when under 16 px cap height at 1080 lines and over (13 under); the open
+    /// passport's page bars hold (D81), no edge off the screen, its bottom above readClose.bottomMargin,
     /// one paper lifted at a time, no frame of the lift or the settle moving
     /// more than 20 % of its travel, and the paper back at rest after the
     /// settle. The detail lists each paper's numbers.
@@ -209,7 +210,7 @@ public static partial class DocLookOps
         Camera camera = QaGame.PointerCamera();
         float hold = step.f > 0f ? step.f : 0.5f;
         bool big = Screen.height >= 1080;
-        float valueBar = big ? 11f : 9f, labelBar = big ? 9f : 0f, wrapBar = big ? 9f : 8f; // D79: a wrapped value (two lines) reads at 9 px cap at 1080 lines and over, 8 under
+        float valueBar = big ? 16f : 13f, labelBar = big ? 9f : 0f, wrapBar = big ? 9f : 8f; // D79: a wrapped value (two lines) reads at 9 px cap at 1080 lines and over, 8 under
         var wrong = new List<string>();
         var detail = new List<string>();
         var papers = new List<DeskDocument>();
@@ -275,9 +276,11 @@ public static partial class DocLookOps
                 yield return runner.Input.Tap(UnityEngine.InputSystem.Key.Space);
             float downStep = MostStep(top, down), back = Travel(down[down.Count - 1], rest);
             detail.Add(string.Format(CultureInfo.InvariantCulture,
-                "{0}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px at ({5:0},{6:0})-({7:0},{8:0}), value {9:0.0} px, label {10:0.0} px{11}, lift {12} frames, most step {13:0}% up {14:0}% down, back {15:0.0} px",
+                "{0} {16}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px at ({5:0},{6:0})-({7:0},{8:0}), value {9:0.0} px{17}, label {10:0.0} px{11}, lift {12} frames, most step {13:0}% up {14:0}% down, back {15:0.0} px",
                 paper.name, rest.width, rest.height, top.width, top.height, top.xMin, top.yMin, top.xMax, top.yMax, value, label, fills ? " (fills the frame)" : string.Empty,
-                frames, upStep * 100f, downStep * 100f, back));
+                frames, upStep * 100f, downStep * 100f, back, QaGame.Field(paper, "_frame"), value + 1e-3f < valueBarNow ? $" (under the {valueBarNow} px bar)" : string.Empty));
+            if (!booklet && !fills) // read-lift-size: every paper kind fills the room above the band
+                wrong.Add($"{paper.name} does not fill the frame ({top.width:0}x{top.height:0} px)");
             if (!fills && value + 1e-3f < valueBarNow) // lift-whole-2: a paper that fills the frame at its whole-paper cap may stay under the bar
                 wrong.Add($"{paper.name} value {value:0.0} px < {valueBarNow}");
             if (!fills && label + 1e-3f < labelBarNow)
