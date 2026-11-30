@@ -167,31 +167,78 @@ public static class TravellerPose
 
 /// <summary>
 /// The character art sets (Saleh 2026-10-07: the 1980s anime style replaces
-/// the clean 2D anime one as GPT delivers it, place by place). The classic
-/// set is Resources/Characters/{key}; the 80s set Resources/Characters/80s/{key}.
-/// A traveller is drawn from one set only, never a mix: the 80s set when
-/// every key of their look has its own 80s drawing, else the classic set
-/// (with its stand-ins). Pure, so the choice is tested.
+/// the clean 2D anime one as GPT delivers it; 2026-11-29: "characters use only
+/// the new ChatGPT assets"). The classic set is Resources/Characters/{key};
+/// the 80s (ChatGPT) set Resources/Characters/80s/{key}. A traveller is drawn
+/// from one set only, never a mix, and every generated traveller from the 80s
+/// set: a garment with no 80s drawing in its own nation is drawn from the
+/// nearest GPT nation's drawing of the same layer, sex and era (RetroName).
+/// The classic set stays on disk and is drawn only for no look. Pure, so the
+/// choice is tested.
 /// </summary>
 public static class LookArtSets
 {
     /// <summary>The classic (clean 2D anime) set: the Resources folder itself.</summary>
     public const string Classic = "";
 
-    /// <summary>The 1980s anime set: its sub-folder.</summary>
+    /// <summary>The 1980s anime (ChatGPT) set: its sub-folder.</summary>
     public const string Retro = "80s";
 
-    /// <summary>The set to draw <paramref name="look"/> from: Retro when it has parts and <paramref name="hasRetro"/> holds for every key, else Classic.</summary>
-    public static string For(TravellerLook look, Func<string, bool> hasRetro)
-    {
-        if (look == null || hasRetro == null || look.Parts.Count == 0)
-            return Classic;
-        foreach (LookPart part in look.Parts)
-            if (!hasRetro(part.Key.Name))
-                return Classic;
-        return Retro;
-    }
+    /// <summary>The nations with a complete 80s wardrobe, the stand-in nations of the others (the nearest first). A test checks it against the folder.</summary>
+    public static readonly IReadOnlyList<string> GptNations = new[] { "egypt" };
+
+    /// <summary>The set to draw <paramref name="look"/> from: Retro for any look with parts, Classic for none.</summary>
+    public static string For(TravellerLook look) => look == null || look.Parts.Count == 0 ? Classic : Retro;
 
     /// <summary>A key's path inside the character Resources folder in a set ("80s/body_m_skin1"; the name alone in the classic set).</summary>
     public static string PathOf(string set, string keyName) => string.IsNullOrEmpty(set) ? keyName : set + "/" + keyName;
+
+    /// <summary>
+    /// The 80s drawing for the key <paramref name="keyName"/> (a pose frame too), or null when there is none.
+    /// <paramref name="has"/> says whether a file name exists in the 80s folder. A garment ("{layer}_{g}_{nation}_{era}...")
+    /// without its own drawing takes the same layer and sex in the GptNations, in the era or its stand-in
+    /// (EraChain), with its colour and variant, then without. A pose frame is its neutral drawing's frame.
+    /// </summary>
+    public static string RetroName(string keyName, Func<string, bool> has)
+    {
+        if (string.IsNullOrEmpty(keyName) || has == null)
+            return null;
+        if (has(keyName))
+            return keyName;
+
+        bool posed = LookKeys.TryParsePose(keyName, out string neutral, out string pose);
+        if (posed)
+        {
+            string own = RetroName(neutral, has);
+            return own != null && has(own + LookKeys.PoseSeparator + pose) ? own + LookKeys.PoseSeparator + pose : null;
+        }
+
+        string[] t = keyName.Split('_');
+        if (t.Length < 4 || Array.IndexOf(GarmentLayerTokens, t[0]) < 0)
+            return null;
+
+        string rest = t.Length > 4 ? "_" + string.Join("_", t, 4, t.Length - 4) : string.Empty;
+        foreach (string nation in GptNations)
+            foreach (string era in EraChain(t[3]))
+                foreach (string tail in rest.Length > 0 ? new[] { rest, string.Empty } : new[] { string.Empty })
+                {
+                    string name = $"{t[0]}_{t[1]}_{nation}_{era}{tail}";
+                    if (has(name))
+                        return name;
+                }
+        return null;
+    }
+
+    private static readonly string[] GarmentLayerTokens = { "outfit", "hair", "hairback", "headwear", "accessory", "facialhair" };
+
+    /// <summary>An era and its stand-ins, the nearest first: itself, without its number ("medieval2" to "medieval"), then the present era for a "future" place.</summary>
+    private static IEnumerable<string> EraChain(string era)
+    {
+        yield return era;
+        string plain = era.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+        if (plain != era)
+            yield return plain;
+        if (era == "future")
+            yield return "modern";
+    }
 }

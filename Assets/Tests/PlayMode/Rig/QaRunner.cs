@@ -112,6 +112,10 @@ public sealed class QaRunner : MonoBehaviour
         TrackOps[key] = body ?? throw new ArgumentNullException(nameof(body));
     }
 
+    /// <summary>The body of a registered track op (not a built-in), or null: a track's composite op runs another track's op through it.</summary>
+    public static Func<QaRunner, QaStep, IEnumerator> TrackOp(string name) =>
+        TrackOps.TryGetValue((name ?? string.Empty).Trim().ToLowerInvariant(), out Func<QaRunner, QaStep, IEnumerator> body) ? body : null;
+
     /// <summary>True when <paramref name="op"/> is a built-in or registered op.</summary>
     public static bool IsKnownOp(string op)
     {
