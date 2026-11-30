@@ -1,0 +1,20 @@
+{
+  "name": "credits_ding",
+  "owner": "SOUND",
+  "seed": 12345,
+  "steps": [
+    { "op": "note", "text": "sound-01 (Saleh: 'I like the till readout with the ding'): when the credits rise the till readout changes and the bank cue credits_ding sounds. The run's cues.tsv must hold one credits_ding row after the AddMoney cheat (python tools/qa/cuelog.py <run folder>)." },
+    { "op": "title" },
+    { "op": "res", "w": 1920, "h": 1080 },
+    { "op": "newRun", "text": "Biscuit" },
+    { "op": "waitOffice", "n": 1 },
+    { "op": "startShift" },
+    { "op": "wait", "f": 60 },
+    { "op": "cheat", "name": "AddMoney", "n": 100 },
+    { "op": "wait", "f": 60 },
+    { "op": "still", "name": "ding_1920" },
+    { "op": "res", "w": 1280, "h": 1024 },
+    { "op": "wait", "f": 60 },
+    { "op": "still", "name": "ding_1280" }
+  ]
+}

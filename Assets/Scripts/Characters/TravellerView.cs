@@ -95,6 +95,12 @@ public sealed class TravellerView : MonoBehaviour
     private Vector3? _ring;
     private System.Action _departing;
 
+    /// <summary>How far the shadow's centre stands above the sill, as a share of its height: high enough that the dark band shows above the desk beside the legs.</summary>
+    private const float ShadowLift = 0.3f;
+
+    /// <summary>How far in front of the figure (towards the viewer) the shadow stands, in metres: nearer than the hall, so the depth test keeps it.</summary>
+    private const float ShadowFront = 0.03f;
+
     private static SpriteRenderer MakeShadow(Transform parent)
     {
         if (_ellipse == null)
@@ -128,10 +134,11 @@ public sealed class TravellerView : MonoBehaviour
     }
 
     /// <summary>Stands the shadow at <paramref name="feet"/> (at the sill line when the desk hides the feet: a flat ellipse there would be hidden too, so it stands facing the viewer behind the figure and shows beside the legs), <paramref name="scale"/> times its size, turned with <paramref name="turn"/>, drawn <paramref name="below"/> steps under the figure's group (the leaving copy's shadow lies under the copy, which lies under the live figure).</summary>
-    private void PlaceShadow(SpriteRenderer shadow, Vector3 feet, Quaternion turn, float scale, int below = 1)
+    private void PlaceShadow(SpriteRenderer shadow, Vector3 feet, Quaternion turn, float scale, int below = 0)
     {
         MotionKnobs k = UiMotion.Knobs;
-        shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + k.travellerShadowHeight * scale * 0.12f, feet.z), turn);
+        // Equal sorting order, and a step towards the viewer: the shadow then passes the depth test against the hall.
+        shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + k.travellerShadowHeight * scale * ShadowLift, feet.z) - turn * Vector3.forward * ShadowFront, turn);
         shadow.transform.localScale = new Vector3(k.travellerShadowWidth * scale, k.travellerShadowHeight * scale, 1f);
         SpriteRenderer layer = figure != null ? figure.GetComponentInChildren<SpriteRenderer>(true) : null;
         if (layer == null)
@@ -428,7 +435,7 @@ public sealed class TravellerView : MonoBehaviour
         Vector3 size = t.localScale;
         Quaternion turn = transform.rotation;
         SpriteRenderer shadow = MakeShadow(null);
-        PlaceShadow(shadow, from, turn, 1f, GhostBelow + 1);
+        PlaceShadow(shadow, from, turn, 1f, GhostBelow);
         Glitch(ghost, 0f, still, seed);
         ShadeShadow(shadow, 1f);
 
@@ -440,7 +447,7 @@ public sealed class TravellerView : MonoBehaviour
                 float scale = TravellerGlitch.Scale(e, k.travellerWalkShrink);
                 t.position = Vector3.Lerp(from, to.Value, e);
                 t.localScale = size * scale;
-                PlaceShadow(shadow, t.position, turn, scale, GhostBelow + 1);
+                PlaceShadow(shadow, t.position, turn, scale, GhostBelow);
                 yield return null;
             }
 

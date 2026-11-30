@@ -16,6 +16,14 @@ public class HomeRulesTests
         Assert.AreEqual(expected, HomeRules.DrainPoints(condition));
     }
 
+    [TestCase(1, "(-) ")]
+    [TestCase(-1, "(+) ")]
+    [TestCase(0, "")]
+    public void ChangeMark(int lastChange, string expected)
+    {
+        Assert.AreEqual(expected, HomeRules.ChangeMark(lastChange));
+    }
+
     [TestCase(3, 2)]
     [TestCase(1, 0)]
     [TestCase(0, 0, Description = "never below 0")]

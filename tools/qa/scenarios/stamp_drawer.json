@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "stamp-drawer (sound-02, desk-interaction-23; Saleh: 'the stamp drawer is always visible??', 'a heavy brass drawer ... as the drawer opens when you summon the stamps'). Day 1, case 1. The drawer rests closed (unseen) in the office view, slides out when the stamps' view opens with one drawer_open cue, and slides back when the view ends. Frames are recorded for the opening and the closing; stills closed and open at 1920x1080 and 1280x1024."
+      "text": "stamp-drawer (sound-02, desk-interaction-23; Saleh: 'the stamp drawer is always visible??', 'a heavy brass drawer ... as the drawer opens when you summon the stamps'). Day 1, case 1. The drawer rests closed (unseen) in the office view, slides out when the stamps' view opens with one drawer_open cue, and slides back when the view ends. The drawer shuts once the passport has its stamp (stills drawer_shut_stamped). Frames are recorded for the opening and the closing; stills closed and open at 1920x1080 and 1280x1024. The four sequences named pan_* are the camera's pan to the rack and back: the whole frame moves, so the toggle detector skips them (seqtools cmd_all) and they are kept for the cue, latency and sound checks. The drawer's own noise (Saleh: 'weird shadow noise on it') is judged on the steady sequences drawer_rest_1920 and drawer_rest_1280, with the rack out and the camera still."
     },
     {
       "op": "title"
@@ -57,7 +57,7 @@
     },
     {
       "op": "recStart",
-      "name": "drawer_open"
+      "name": "pan_drawer_open"
     },
     {
       "op": "stampView",
@@ -80,7 +80,18 @@
     },
     {
       "op": "recStart",
-      "name": "drawer_close"
+      "name": "drawer_rest_1920"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "pan_drawer_close"
     },
     {
       "op": "stampView",
@@ -117,7 +128,7 @@
     },
     {
       "op": "recStart",
-      "name": "drawer_open_1280"
+      "name": "pan_drawer_open_1280"
     },
     {
       "op": "stampView",
@@ -140,7 +151,50 @@
     },
     {
       "op": "recStart",
-      "name": "drawer_close_1280"
+      "name": "drawer_rest_1280"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "drawer_stamped"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "drawer_shut_stamped_1280"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "drawer_shut_stamped_1920"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "recStart",
+      "name": "pan_drawer_close_1280"
     },
     {
       "op": "stampView",

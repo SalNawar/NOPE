@@ -45,6 +45,11 @@ public static class DeskRoomOps
             yield break;
         }
         string name = QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "room" : step.name);
+        if (step.text == "screen")
+        {
+            AssertOnScreen(runner, name);
+            yield break;
+        }
         var rects = new List<DeskRect>();
         desk.Resting(rects);
         DeskRect mat = DeskLayout.Mat.Rect;
@@ -76,6 +81,28 @@ public static class DeskRoomOps
         runner.Assert($"deskRoom.{name}.overlap", "desk-full-rest", worst <= 0.25f || noRoom, $"{papers} papers {paperWidth * 1000f:0} mm wide, free mat {free * 1000f:0} mm{(noRoom ? " (no room)" : string.Empty)}, worst overlap {worst * 100f:0.0} %", "no two papers over 25 % of the smaller one's area, unless the mat has no room");
         runner.Assert($"deskRoom.{name}.stitch", "desk-rests-2", name != "after" || stitchOff <= 0.002f, $"{papers} papers, farthest past the stitch line (the mat inset {inset * 1000f:0} mm) {Mathf.Max(0f, stitchOff) * 1000f:0.0} mm", "every paper inside the mat's stitch line (only the check named after, the end of the make-room slide; the others are placed by the rig)");
         runner.Assert($"deskRoom.{name}.mat", "desk-full-rest", off <= 0.002f, $"{rects.Count} things, farthest off the mat {Mathf.Max(0f, off) * 1000f:0.0} mm", "every paper and the folder wholly on the mat");
+    }
+
+    /// <summary>Text "screen" (gp-permit-edge): asserts <c>deskRoom.&lt;name&gt;.screen</c>, every paper lying on the desk wholly inside the screen (2 px of grace), as the pointer camera sees it.</summary>
+    private static void AssertOnScreen(QaRunner runner, string name)
+    {
+        float worst = 0f;
+        int papers = 0;
+        string worstPaper = "none";
+        foreach (DeskDocument paper in Object.FindObjectsByType<DeskDocument>(FindObjectsInactive.Exclude))
+        {
+            Rect? r = paper.Zone == DeskZone.Desk ? QaGame.ScreenRect(paper.gameObject) : null;
+            if (r == null)
+                continue;
+            papers++;
+            float past = Mathf.Max(-r.Value.xMin, r.Value.xMax - Screen.width, -r.Value.yMin, r.Value.yMax - Screen.height);
+            if (past > worst)
+            {
+                worst = past;
+                worstPaper = paper.name;
+            }
+        }
+        runner.Assert($"deskRoom.{name}.screen", "gp-permit-edge", worst <= 2f, $"{papers} papers on the desk at {Screen.width}x{Screen.height}, farthest past the screen edge {worst:0} px ({worstPaper})", "every paper on the desk wholly inside the screen");
     }
 
     private static bool FindFolderOut()

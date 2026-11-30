@@ -34,7 +34,7 @@ public class PcSkinRulesTests
     [TestCase("listrow_selected", PcPiece.Row, PcTone.Accent, KitState.Hover)]
     [TestCase("field_focus", PcPiece.Field, PcTone.Primary, KitState.Rest)]
     [TestCase("field_error", PcPiece.Field, PcTone.Danger, KitState.Rest)]
-    [TestCase("badge_red", PcPiece.Badge, PcTone.Accent, KitState.Rest)]
+    [TestCase("badge_red", PcPiece.Badge, PcTone.Danger, KitState.Rest)]
     [TestCase("badge_brass", PcPiece.Badge, PcTone.Amber, KitState.Rest)]
     [TestCase("scroll_thumb", PcPiece.Scroll, PcTone.Primary, KitState.Rest)]
     [TestCase("checkbox_on", PcPiece.Check, PcTone.Accent, KitState.Rest)]
@@ -55,6 +55,14 @@ public class PcSkinRulesTests
     [TestCase(null)]
     public void ArtTheThemeDoesNotRedraw_Stays(string sprite) =>
         Assert.AreEqual(PcPart.Keep, PcSkinRules.Of(sprite));
+
+    [Test]
+    public void ThePcColour_AnswersTheLanguageThePapersRead()
+    {
+        Assert.AreEqual(0.65f, PcSkinRules.CultureShare(false, 0.65f, 0.95f), "English papers: the base share");
+        Assert.AreEqual(0.95f, PcSkinRules.CultureShare(true, 0.65f, 0.95f), "culture papers: the language share");
+        Assert.AreEqual(0.7f, PcSkinRules.CultureShare(true, 0.7f, 0.5f), "never weaker than the base");
+    }
 
     [Test]
     public void ATaskbarButton_ShowsItsTitle_OnlyWhileWideEnough()

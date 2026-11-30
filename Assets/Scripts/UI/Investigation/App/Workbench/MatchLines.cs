@@ -87,6 +87,9 @@ public sealed class MatchLines : MaskableGraphic
     /// <summary>True when the line's difference is only a hint (FindingShades).</summary>
     private bool _hint;
     private bool _holding;
+
+    /// <summary>False while an end is off the screen (the desk's edge marker): the boxes and dots show, the line does not, so it never runs across the papers to a marker.</summary>
+    private bool _stroke = true;
     private bool _drawn;
 
     /// <summary>The desktop's raycaster (on only while the desktop takes input): the held value's line follows the pointer only then.</summary>
@@ -115,14 +118,15 @@ public sealed class MatchLines : MaskableGraphic
     }
 
     /// <summary>Joins the boxes <paramref name="a"/> and <paramref name="b"/> with a line of <paramref name="look"/> labelled <paramref name="label"/>; a <paramref name="hint"/> (a difference that proves nothing) is amber and dashed.</summary>
-    public void ShowLink(RectTransform a, RectTransform b, FindingLook look, string label, bool hint = false)
+    public void ShowLink(RectTransform a, RectTransform b, FindingLook look, string label, bool hint = false, bool stroke = true)
     {
         string text = label ?? string.Empty;
-        bool same = _a == a && _b == b && _look == look && _hint == hint && !_holding && (labelText == null || labelText.text == text);
+        bool same = _a == a && _b == b && _look == look && _hint == hint && _stroke == stroke && !_holding && (labelText == null || labelText.text == text);
         _a = a;
         _b = b;
         _look = look;
         _hint = hint;
+        _stroke = stroke;
         _holding = false;
         if (labelText != null && labelText.text != text)
         {
@@ -194,7 +198,7 @@ public sealed class MatchLines : MaskableGraphic
             return;
         labelPlate.color = Colour(_look);
         Rect ra = Local(_a), rb = Local(_b);
-        Route(Anchor(ra, rb.center.x), Anchor(rb, ra.center.x));
+        Route(End(ra, rb.center.x), End(rb, ra.center.x));
         var plate = (RectTransform)labelPlate.transform;
         bool gutter = gutterPane != null && gutterPane.activeInHierarchy;
         if (plate.TryGetComponent(out ContentSizeFitter fit))
@@ -265,9 +269,10 @@ public sealed class MatchLines : MaskableGraphic
             return;
         Rect ra = Local(_a), rb = Local(_b);
         Color colour = Colour(_look);
-        Vector2 p = Anchor(ra, rb.center.x), q = Anchor(rb, ra.center.x);
+        Vector2 p = End(ra, rb.center.x), q = End(rb, ra.center.x);
         Route(p, q);
-        Stroke(vh, colour, dashResults || (dashNotes && _look == FindingLook.Info) || IsHint);
+        if (_stroke)
+            Stroke(vh, colour, dashResults || (dashNotes && _look == FindingLook.Info) || IsHint);
         Box(vh, ra, colour);
         Box(vh, rb, colour);
         Dot(vh, p, colour);
@@ -303,6 +308,13 @@ public sealed class MatchLines : MaskableGraphic
         Vector2 min = rectTransform.InverseTransformPoint(_corners[0]);
         Vector2 max = rectTransform.InverseTransformPoint(_corners[2]);
         return Rect.MinMaxRect(Mathf.Min(min.x, max.x), Mathf.Min(min.y, max.y), Mathf.Max(min.x, max.x), Mathf.Max(min.y, max.y));
+    }
+
+    /// <summary>Where a link leaves the box: its side's middle; on the desk (pointerLine) just outside the outline, so the end dot never covers the first letter of a value.</summary>
+    private Vector2 End(Rect box, float towardX)
+    {
+        Vector2 at = Anchor(box, towardX);
+        return pointerLine ? at + Vector2.right * ((towardX >= box.center.x ? 1f : -1f) * (outline + dot / 2f)) : at;
     }
 
     /// <summary>The middle of the box's side facing <paramref name="towardX"/>.</summary>

@@ -155,6 +155,24 @@
       "name": "b1024_folder"
     },
     {
+      "op": "rulebookTab",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "qaTexts",
+      "name": "b1024p",
+      "n": 0,
+      "f": 12
+    },
+    {
+      "op": "still",
+      "name": "b1024_papers_page"
+    },
+    {
       "op": "probe",
       "name": "end"
     }

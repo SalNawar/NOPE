@@ -24,8 +24,8 @@ public struct PaperMm
 /// folder is small", then "A: lift to read"). At rest on the desk every paper
 /// takes its world width from this table at one common scale, so the
 /// proportions hold and the folder is the largest thing. In inspect mode the
-/// paper under the pointer lifts toward the camera until its print is
-/// readable, and settles back when the pointer leaves it, or at once when a value on it is picked (it lifts again after the pointer leaves and returns). Held by
+/// paper under the pointer lifts toward the camera until it fills the room
+/// above the bottom band (read-lift-size, 2026-11-30: every kind by the same rule), and settles back when the pointer leaves it, or at once when a value on it is picked (it lifts again after the pointer leaves and returns). Held by
 /// DeskConfigSO.readClose; the knobs are edited there.
 /// </summary>
 [Serializable]
@@ -45,9 +45,6 @@ public sealed class PaperRealSizes
 
     /// <summary>World metres per real metre on the desk (one scale for every paper): the folder's own scale, measured 0.92 (doc-legibility REPORT, 3.3), times 1.8 (D66, Saleh 2026-11-12: "Yes, grow 1.8x"; the builder grows the folder by the same 1.8, OfficeSceneUIBuilder.RulebookGrowth).</summary>
     public float realScale = 1.656f;
-
-    /// <summary>The lift's bars (cap height in screen pixels): every value at least valueCapPx, every label at least labelCapPx, while the paper still fits the frame.</summary>
-    public float valueCapPx = 11f, labelCapPx = 9f;
 
     /// <summary>How long the lift and the settle take (seconds; instant under Reduced Motion).</summary>
     public float seconds = 0.18f;
@@ -90,26 +87,17 @@ public static class ReadClose
     }
 
     /// <summary>
-    /// How much larger the lifted paper shows than at rest: enough for its
-    /// smallest value (<paramref name="valueCapPx"/> at rest) to reach
-    /// <paramref name="valueBar"/> and its smallest label
-    /// (<paramref name="labelCapPx"/>) <paramref name="labelBar"/>, but never
-    /// more than lets the paper (<paramref name="widthPx"/> by
-    /// <paramref name="heightPx"/> at rest) fit a screen
-    /// <paramref name="screenW"/> by <paramref name="screenH"/> above its
-    /// bottom band <paramref name="bottomPx"/> (its height may pass that room by the share <paramref name="topCrop"/>; Clamp then crops its top); never under 1. A text of 0
-    /// asks nothing.
+    /// How much larger the lifted paper shows than at rest (read-lift-size,
+    /// 2026-11-30: every paper kind by one rule, so its print is as large as the
+    /// screen allows): the paper (<paramref name="widthPx"/> by
+    /// <paramref name="heightPx"/> at rest) grows until it fills a screen
+    /// <paramref name="screenW"/> by <paramref name="screenH"/> above its bottom
+    /// band <paramref name="bottomPx"/> on the axis that limits first (its
+    /// height may pass that room by the share <paramref name="topCrop"/>; Clamp
+    /// then crops its top); never under 1.
     /// </summary>
-    public static float Magnify(float valueCapPx, float labelCapPx, float valueBar, float labelBar, float widthPx, float heightPx, float screenW, float screenH, float bottomPx, float topCrop = 0f)
-    {
-        float need = 1f;
-        if (valueCapPx > 0f)
-            need = Math.Max(need, valueBar / valueCapPx);
-        if (labelCapPx > 0f)
-            need = Math.Max(need, labelBar / labelCapPx);
-        float fit = widthPx > 0f && heightPx > 0f ? Math.Min(screenW / widthPx, (screenH - bottomPx) * (1f + topCrop) / heightPx) : 1f;
-        return Math.Max(1f, Math.Min(need, fit));
-    }
+    public static float Fill(float widthPx, float heightPx, float screenW, float screenH, float bottomPx, float topCrop = 0f) =>
+        widthPx > 0f && heightPx > 0f ? Math.Max(1f, Math.Min(screenW / widthPx, (screenH - bottomPx) * (1f + topCrop) / heightPx)) : 1f;
 
     /// <summary>
     /// The open passport's lift (D81, desk-top-view part D): the page under the click fills the screen's height. The booklet is two pages

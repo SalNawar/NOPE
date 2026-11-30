@@ -586,8 +586,8 @@ public sealed class OfficeSceneBinder : MonoBehaviour
             hardware.Lay(_frame);
             if (hardware.UvNote != null)
                 FaceCamera(hardware.UvNote, _frame.Point(config.uvNoteAt, config.uvNoteLift), viewer);
-            if (hardware.ChipNote != null && hardware.Reader != null)
-                FaceCamera(hardware.ChipNote, hardware.Reader.transform.position + Vector3.up * HintHeight, viewer);
+            if (hardware.ChipNote != null)
+                FaceCamera(hardware.ChipNote, _frame.Point(config.chipNoteAt, config.chipNoteLift), viewer);
         }
         if (_painted && _hasFrame)
             InstallPainted(standIn);
@@ -1237,8 +1237,9 @@ public sealed class OfficeSceneBinder : MonoBehaviour
                 FitSweep(s, sweep, b);
             }
             PaintAddOns(s, b);
+            // The painted lid is never drawn (scanner-lid-paper): from above, a lid hinged on the right covers the docked paper or stands past the brass plate at every angle, and shut it sank under the paper.
             if (body.Find(DeskPaintedMap.PaintedLid) is Transform paintedLid)
-                scanner.BindPaintedLid(paintedLid);
+                paintedLid.gameObject.SetActive(false);
         }
         return look;
     }
@@ -1488,6 +1489,8 @@ public sealed class OfficeSceneBinder : MonoBehaviour
         SeatGlassesOnStand();
         // Their rest place takes them off again (the pair is not drawn while worn; the stand stays and answers the click).
         paintedDesk.EnsureClickable(PaintedGlassesStand, ToggleGlasses);
+        foreach (string name in DeskPaintedMap.ClickOnly)
+            paintedDesk.EnsureClickable(name, () => Sounds.Play(SoundCues.PropClick));
         ShowGlasses();
         DeskLayout.Track(DeskHomeMap.Glasses, paintedDesk.SliderOf(PaintedGlasses));
         DeskLayout.Track(DeskHomeMap.Bell, paintedDesk.Mesh(PaintedBell));
@@ -1667,6 +1670,11 @@ public sealed class OfficeSceneBinder : MonoBehaviour
     {
         // The Blender PC (retro sci-fi 80s anime, cyberpunk twist) over the painted CRT and keyboard, first: the outline takes it in.
         GameObject worn = PaintedPcModel.Wear(paintedDesk, config != null ? config.pcModel : null);
+        // The painted keyboard is hidden under the model: its hover outline goes on the model's keyboard, or the click shows nothing.
+        Transform wornKeys = worn != null ? worn.transform.Find("PcRetro_Keyboard") : null;
+        Transform keyBox = paintedDesk.Mesh("PC_Keyboard");
+        if (wornKeys != null && keyBox != null && keyBox.TryGetComponent(out Clickable keys))
+            keys.SetOutline(wornKeys.GetComponentsInChildren<Renderer>(true));
         // The CRT face, the casing's recess and the glass's scanlines (desk v3 round 12), before the clone measures the glass.
         Vector2 visible = PaintedCrt.Fit(paintedDesk.Screen, config != null ? config.cloneFill : 1f);
         // The recess plate is the painted casing's size: round the model's smaller face it showed as a flat card (item 4, verify 0).

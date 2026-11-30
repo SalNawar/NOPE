@@ -1,0 +1,278 @@
+{
+  "name": "stamp_look",
+  "owner": "look-stamp-ui",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "stamp_look (look-stamp-ui; Saleh 2026-11-30: 'the weird UI of approved and deny on the stamps'). Day 12. The stamp bar closed, opening (frames), open under three leading cultures, during a stamp (frames), at 1920x1080 and 1280x1024. Stills only; the look is judged by eye."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampStack",
+      "x2": 0.6,
+      "y2": 0.1,
+      "name": "t1"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "closed_1920"
+    },
+    {
+      "op": "recStart",
+      "name": "opening_1920"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "stampInkCulture",
+      "n": 0,
+      "name": "c0_1920"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "open_c0_1920"
+    },
+    {
+      "op": "stampInkCulture",
+      "n": 1,
+      "name": "c1_1920"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "open_c1_1920"
+    },
+    {
+      "op": "stampInkCulture",
+      "n": 3,
+      "name": "c3_1920"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "open_c3_1920"
+    },
+    {
+      "op": "recStart",
+      "name": "stamp_1920"
+    },
+    {
+      "op": "stampAim",
+      "text": "Approved",
+      "n": -1,
+      "x": 0.72,
+      "y": 0.3,
+      "path": "Slow",
+      "name": "t1_Approved"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "stamped_1920"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 1,
+      "name": "t1"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampStack",
+      "x2": 0.6,
+      "y2": 0.1,
+      "name": "t2"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "closed_1280"
+    },
+    {
+      "op": "recStart",
+      "name": "opening_1280"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "stampInkCulture",
+      "n": 0,
+      "name": "c0_1280"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "open_c0_1280"
+    },
+    {
+      "op": "stampInkCulture",
+      "n": 1,
+      "name": "c1_1280"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "open_c1_1280"
+    },
+    {
+      "op": "stampInkCulture",
+      "n": 3,
+      "name": "c3_1280"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "open_c3_1280"
+    },
+    {
+      "op": "recStart",
+      "name": "stamp_1280"
+    },
+    {
+      "op": "stampAim",
+      "text": "Denied",
+      "n": -1,
+      "x": 0.72,
+      "y": 0.3,
+      "path": "Slow",
+      "name": "t2_Denied"
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "stamped_1280"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 1,
+      "name": "t2"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}

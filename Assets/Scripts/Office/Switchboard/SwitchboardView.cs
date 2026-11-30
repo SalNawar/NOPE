@@ -47,6 +47,10 @@ public sealed partial class SwitchboardView : MonoBehaviour
     /// <summary>True while the view is turned to the board (or turning there).</summary>
     public bool IsOpen => _open;
 
+    /// <summary>True when dial <paramref name="module"/> (0 = 01) last opened a secret route and the world flag for the morning paper is set (QA rig: boardAssert secret:N).</summary>
+    internal bool IsSecret(int module) => _dials != null && module >= 0 && module < _dials.Length && _dials[module].Secret
+        && _game != null && _game.World != null && _game.World.HasFlag(SecretRoutes.Flag(module + 1));
+
     /// <summary>True while a plug, the dialer's ring or cell, or MASTER is in the hand.</summary>
     public bool IsDragging => _held != null || _leverHeld || DialHolding;
 
@@ -353,6 +357,8 @@ public sealed partial class SwitchboardView : MonoBehaviour
                 case SwitchEventKind.Opened:
                     Play(SwitchSound.Opened, 0.7f);
                     Flare(ModuleLampOf(e.Module).Centre, LampGreen, Dialer ? 4f : 2.6f);
+                    if (Dialer)
+                        NoteSecret(e);
                     break;
                 case SwitchEventKind.Departed:
                     Departed(e);

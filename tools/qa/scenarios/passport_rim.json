@@ -1,0 +1,207 @@
+{
+ "name": "passport_rim",
+ "owner": "DOCUMENTS-24",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "passport_rim (documents-24, Saleh 2026-10-19 'passport highlight doesnt match the new shape'): day 18 passport dealt; paperRim puts the guide's rim on the booklet and asserts docsRim.<name> (solid reaches at most 3 px past the rim mesh per side at 1080 p); stills of the rim on the shut cover in the office view, in the desk view, and on the open booklet in the desk view, at 1920x1080 and 1280x1024. Folder rim not covered (paperRim takes the first booklet)."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 18
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "still",
+   "name": "a1_deal"
+  },
+  {
+   "op": "paperRim",
+   "name": "a1_shut_office"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a1_rim_shut_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperRim",
+   "name": "a1_shut_deskview"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a1_rim_shut_deskview"
+  },
+  {
+   "op": "drag",
+   "name": "a1_passport_open",
+   "path": "Plain",
+   "target": "chip:passport",
+   "x2": 0.5,
+   "y2": 0.25
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperRim",
+   "name": "a1_open_deskview"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a1_rim_open_deskview"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "cheat",
+   "name": "RestartShift"
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "still",
+   "name": "a4_deal"
+  },
+  {
+   "op": "paperRim",
+   "name": "a4_shut_office"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a4_rim_shut_office"
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperRim",
+   "name": "a4_shut_deskview"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a4_rim_shut_deskview"
+  },
+  {
+   "op": "drag",
+   "name": "a4_passport_open",
+   "path": "Plain",
+   "target": "chip:passport",
+   "x2": 0.5,
+   "y2": 0.25
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "paperRim",
+   "name": "a4_open_deskview"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "a4_rim_open_deskview"
+  }
+ ]
+}

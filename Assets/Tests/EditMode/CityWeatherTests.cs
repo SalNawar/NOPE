@@ -30,6 +30,15 @@ public class CityWeatherTests
     }
 
     [Test]
+    public void Chance_BlendsFromStableToUnstableByStability()
+    {
+        Assert.AreEqual(0.3f, CityWeather.Chance(0.3f, 1f, 100f), 1e-5f);
+        Assert.AreEqual(1f, CityWeather.Chance(0.3f, 1f, 0f), 1e-5f);
+        Assert.AreEqual(0.65f, CityWeather.Chance(0.3f, 1f, 50f), 1e-5f);
+        Assert.AreEqual(1f, CityWeather.Chance(0.3f, 1f, -20f), 1e-5f, "clamped");
+    }
+
+    [Test]
     public void ForcedState_WinsOverTheDraw()
     {
         Assert.IsTrue(CityWeather.Rains(1, 0f, true));
@@ -48,5 +57,20 @@ public class CityWeatherTests
         Assert.AreEqual(0f, (xb - xa + 128f + 256f) % 256f - 128f, 0.1f, "one period on: the same tile position in x (mod 256)");
         Assert.AreEqual(0f, (yb - ya + 128f + 256f) % 256f - 128f, 0.1f, "and in y (mod 256)");
         Assert.AreEqual((0f, 0f), CityWeather.RainSource(5.0, 900f, 256, true));
+    }
+
+    [Test]
+    public void SplashSource_HoldsWithinAStep_MovesOnNextStep_StaysInTile_AndHoldsUnderReducedMotion()
+    {
+        (float x0, float y0) = CityWeather.SplashSource(1.01, 0.1, 512, false);
+        Assert.AreEqual((x0, y0), CityWeather.SplashSource(1.09, 0.1, 512, false), "one step, one place");
+        Assert.AreNotEqual((x0, y0), CityWeather.SplashSource(1.11, 0.1, 512, false), "the next step moves on");
+        for (int i = 0; i < 200; i++)
+        {
+            (float x, float y) = CityWeather.SplashSource(i * 0.1, 0.1, 512, false);
+            Assert.That(x, Is.InRange(0f, 511f));
+            Assert.That(y, Is.InRange(0f, 511f));
+        }
+        Assert.AreEqual((0f, 0f), CityWeather.SplashSource(5.0, 0.1, 512, true));
     }
 }

@@ -328,6 +328,14 @@ public class SwitchboardTests
     }
 
     [Test]
+    public void DefaultCallBlink_NeverPassesOneHz()
+    {
+        // D37 (no lamp blinks above 1 Hz): the default rules' fastest blink stays at or under 1 Hz.
+        var rules = new SwitchboardRules();
+        Assert.LessOrEqual(System.Math.Max(rules.BlinkHz, rules.BlinkHzMax), 1f);
+    }
+
+    [Test]
     public void CallsBlinkFaster_TheLongerTheyWait()
     {
         var rules = new SwitchboardRules { BlinkHz = 1f, BlinkHzMax = 4f, BlinkRampSeconds = 60f };
@@ -571,6 +579,17 @@ public class SwitchboardTests
         board.TakeWaitFee();
         board.Tick(30f);
         Assert.AreEqual(0, board.TakeWaitFee(), "nobody waits: the fee stops");
+    }
+
+    [Test]
+    public void WaitFee_RisesToTheLongWaitRate_AfterTheLongWait()
+    {
+        Switchboard board = Board(new SwitchboardRules { WaitFeePerSecond = 1f, LongWaitSeconds = 10f, LongWaitMultiplier = 5f });
+        board.AddCall(GreeceAncient);
+        board.Tick(10f);
+        Assert.AreEqual(10, board.TakeWaitFee(), "the first 10 s at the base rate");
+        board.Tick(2f);
+        Assert.AreEqual(10, board.TakeWaitFee(), "2 s at 5 x the base rate");
     }
 
     [Test]

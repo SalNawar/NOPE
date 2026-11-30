@@ -14,7 +14,8 @@ using UnityEngine.InputSystem;
 /// <item>Everything placed comes from the exported data (<c>Assets/Data/City/R17</c>); the art from
 /// <c>Assets/Art/City/R17</c>; the switch and knobs from <see cref="CityR17ConfigSO"/> (Resources), so a new cut needs
 /// no code.</item>
-/// <item>Time: its own clock on unscaled time (each frame capped at 50 ms, as the page), never Time.time; the loops
+/// <item>Time: its own clock on the game feel's time (<see cref="UiMotion.Delta"/>: real time, or a fixed-rate capture's frame;
+/// each frame capped at 50 ms, as the page), never Time.time; the loops
 /// on the page's 24 fps frames. Hidden (no city view, no window on screen), nothing steps or draws.</item>
 /// <item>Comfort: no idle drift or dolly (sway stays off); the parallax is rate-capped (BUG-69); Reduced Motion
 /// drops the parallax and holds the smoke and fire on one drawing, while the traffic, the train and the clouds keep
@@ -62,7 +63,7 @@ public sealed class CityR17 : MonoBehaviour
     /// <summary>The hall's night share (0 day, 1 night) the city view reads from the hour; it fades the Justice Hall's spotlights.</summary>
     public float Night { get; set; }
 
-    /// <summary>True when today rains on the city (CityWeather.Rains over the day's seed and GameConfigSO.rainChance; the cheat's forced state wins; clear without a run).</summary>
+    /// <summary>True when today rains on the city (CityWeather.Rains over the day's seed and the chance CityWeather.Chance blends from the timeline stability; the cheat's forced state wins; clear without a run).</summary>
     public static bool Rains
     {
         get
@@ -71,7 +72,8 @@ public sealed class CityR17 : MonoBehaviour
             if (run == null || run.World == null)
                 return DevToolsState.ForcedRain ?? false;
             GameConfigSO game = run.Config != null ? run.Config.gameConfig : null;
-            return CityWeather.Rains(run.GetDaySeed(), game != null ? game.rainChance : 0.3f, DevToolsState.ForcedRain);
+            float chance = game != null ? CityWeather.Chance(game.rainChance, game.rainChanceUnstable, run.World.timelineStability) : 0.3f;
+            return CityWeather.Rains(run.GetDaySeed(), chance, DevToolsState.ForcedRain);
         }
     }
 
@@ -181,7 +183,8 @@ public sealed class CityR17 : MonoBehaviour
     {
         if (_stage == null)
             return;
-        float dt = Mathf.Min(0.05f, Time.unscaledDeltaTime);
+        // the game feel's clock: a fixed-rate capture steps the city by its own frame, not the slow editor's real time
+        float dt = Mathf.Min(0.05f, UiMotion.Delta(Time.unscaledDeltaTime));
         bool windows = _windows != null && _windows.Visible;
         if (!ViewShown && !windows)
             return;   // nothing shows the city: it holds

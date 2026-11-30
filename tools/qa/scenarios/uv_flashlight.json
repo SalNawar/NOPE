@@ -1,0 +1,124 @@
+{
+  "name": "uv_flashlight",
+  "owner": "TOOLS",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "desk-interaction-13 (Saleh 2026-10-17: the UV light is a real flashlight that shows hidden watermarks and symbols): day 9, the torch held over the passport in the reading view; the stills torch_uv_b1_lit_1280x1024 and torch_uv_a1_lit_1920x1080 show the cone on the passport with the watermark lit (UvTorch, UvTorchHold, HiddenLayers; tested UvTorchHoldTests)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 9
+    },
+    {
+      "op": "waitOffice",
+      "n": 9
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "note",
+      "text": "Day 9 opens the NEW TODAY prompt (the Stranding Waiver) with the rulebook's GUIDE page in the reading view: acknowledge it, as a player would, before the sign"
+    },
+    {
+      "op": "button",
+      "target": "GuidePrompt.okButton"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "note",
+      "text": "Into the reading view: a click on the mat does not tilt the desk view; a paper landing on the desk full size does (DeskController.Read, DeskView.TiltIn). The first handed-over paper (the passport) is dragged from the counter to the mat; the reading sweeps then cross it."
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "drag",
+      "path": "P-SLOW",
+      "target": "Office/Desk/Papers/PaperTemplate(Clone)",
+      "x2": 0.5,
+      "y2": 0.17,
+      "name": "passport"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "note",
+      "text": "The torch lights the paper it is held over: the pointer follows the cone until its centre lies on the passport (tools.torch.*.onPaper), then the still. The order of the sizes is that of tools_torch: the first torch press of the run in the reading view comes after the passport at the size it was dragged in."
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "toolsTorch",
+      "name": "uv_b1",
+      "path": "P-DIAG",
+      "text": "lit",
+      "target2": "Office/Desk/Papers/PaperTemplate(Clone)"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "toolsTorch",
+      "name": "uv_a1",
+      "path": "P-DIAG",
+      "text": "lit",
+      "target2": "Office/Desk/Papers/PaperTemplate(Clone)"
+    }
+  ]
+}

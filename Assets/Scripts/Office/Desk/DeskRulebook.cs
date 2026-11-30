@@ -685,6 +685,9 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
         foreach (TMP_Text name in sealNames)
             if (name != null)
                 name.color = inspecting ? inspectInk : rowInk;
+        foreach (Clickable row in paperRows)
+            if (row != null && row.GetComponentInChildren<TMP_Text>(true) is TMP_Text text)
+                text.color = inspecting ? inspectInk : rowInk;
     }
 
     /// <summary>The SEALS tab shows (and its page can open) from the day the Seal Register is introduced (DeskInspect: Feature.Book(Seal)); before it the tab is hidden.</summary>
@@ -741,6 +744,33 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
         return true;
     }
 
+    /// <summary>Puts papers row <paramref name="r"/> on the art's ruled line the RULES page's row r sits on, its text on that line (its own pitch ran 0.036 m against the lines' 0.055 m, so the text ran through them; sw-papers-row).</summary>
+    private void SitOnRuledLine(int r)
+    {
+        EnsureRowHomes();
+        if (r >= _rowHomes.Length || rows[r] == null)
+            return;
+        RowHome home = _rowHomes[r];
+        paperRows[r].transform.localPosition = home.Row;
+        if (paperRows[r].GetComponent<BoxCollider>() is BoxCollider box)
+        {
+            box.center = home.BoxCentre;
+            box.size = home.BoxSize;
+        }
+        if (paperRows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text text)
+        {
+            text.transform.localPosition = home.TextPosition;
+            text.rectTransform.sizeDelta = home.TextSize;
+            text.alignment = TextAlignmentOptions.BottomLeft;
+            // the RULES rows' full size and ink, one line on its ruled line (it auto-sized small and printed light: gp-waiver-line); ShowMissing shrinks all rows together to the widest label
+            if (rows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text ruleText)
+                text.fontSize = ruleText.fontSizeMax;
+            text.enableAutoSizing = false;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.color = _inspecting ? inspectInk : rowInk;
+        }
+    }
+
     /// <summary>Lists the traveller's papers not handed over (<paramref name="missing"/>'s open requests over <paramref name="papers"/>), one per row, each with where it stands: to flag, flagged (ask for it on the wheel) or not carried; nothing between travellers.</summary>
     public void ShowMissing(MissingPapers missing, CasePapers papers)
     {
@@ -754,6 +784,7 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             paperRows[r].gameObject.SetActive(on);
             if (!on)
                 continue;
+            SitOnRuledLine(r);
             _paperIds.Add(open[r].Id);
             string key = missing.State(open[r].Id) switch
             {
@@ -764,6 +795,13 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             if (paperRows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text text)
                 text.text = UiText.Format(key, UiText.DocumentWord(open[r].Label));
         }
+        float fit = 1f; // the widest label sets one size for every row (none runs past its box; Floor-like shrink only when a label is long)
+        for (int r = 0; r < _paperIds.Count; r++)
+            if (paperRows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text t && t.rectTransform.sizeDelta.x > 0f)
+                fit = Mathf.Min(fit, t.rectTransform.sizeDelta.x / Mathf.Max(0.0001f, t.GetPreferredValues(t.text, 0f, 0f).x));
+        for (int r = 0; r < _paperIds.Count; r++)
+            if (paperRows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text t)
+                t.fontSize *= fit;
         if (papersNone != null)
             papersNone.gameObject.SetActive(_paperIds.Count == 0);
     }
@@ -884,6 +922,30 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
         ShowPage(page);
     }
 
+    /// <summary>Takes the rule rows' places as built, once (the papers rows sit on the same ruled lines).</summary>
+    private void EnsureRowHomes()
+    {
+        if (_rowHomes.Length != rows.Length)
+        {
+            _rowHomes = new RowHome[rows.Length];
+            for (int r = 0; r < rows.Length; r++)
+            {
+                if (rows[r] == null)
+                    continue;
+                TMP_Text t = rows[r].GetComponentInChildren<TMP_Text>(true);
+                BoxCollider b = rows[r].GetComponent<BoxCollider>();
+                _rowHomes[r] = new RowHome
+                {
+                    Row = rows[r].transform.localPosition,
+                    TextPosition = t != null ? t.transform.localPosition : Vector3.zero,
+                    TextSize = t != null ? t.rectTransform.sizeDelta : Vector2.zero,
+                    BoxCentre = b != null ? b.center : Vector3.zero,
+                    BoxSize = b != null ? b.size : Vector3.zero,
+                };
+            }
+        }
+    }
+
     /// <summary>A rule row as built: its place, its text's place and size, its click box's centre and size (taken on the first LayRows).</summary>
     private struct RowHome
     {
@@ -925,25 +987,7 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
     /// </summary>
     private bool LayRows(int count, bool final)
     {
-        if (_rowHomes.Length != rows.Length)
-        {
-            _rowHomes = new RowHome[rows.Length];
-            for (int r = 0; r < rows.Length; r++)
-            {
-                if (rows[r] == null)
-                    continue;
-                TMP_Text t = rows[r].GetComponentInChildren<TMP_Text>(true);
-                BoxCollider b = rows[r].GetComponent<BoxCollider>();
-                _rowHomes[r] = new RowHome
-                {
-                    Row = rows[r].transform.localPosition,
-                    TextPosition = t != null ? t.transform.localPosition : Vector3.zero,
-                    TextSize = t != null ? t.rectTransform.sizeDelta : Vector2.zero,
-                    BoxCentre = b != null ? b.center : Vector3.zero,
-                    BoxSize = b != null ? b.size : Vector3.zero,
-                };
-            }
-        }
+        EnsureRowHomes();
         count = Mathf.Min(count, rows.Length);
         if (count == 0 || rows[rows.Length - 1] == null)
             return true;
@@ -1134,6 +1178,15 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             !rows[row].TryGetComponent(out Collider box))
             return false;
         bounds = box.bounds;
+        // the click box runs a ruled line above a rule's text (into the page heading): the compare box wraps the printed text (BUG sweep 13)
+        TMP_Text text = rows[row].GetComponentInChildren<TMP_Text>(true);
+        if (text != null && text.textInfo != null && text.textInfo.characterCount > 0)
+        {
+            Bounds t = text.textBounds;
+            bounds = new Bounds(text.transform.TransformPoint(new Vector3(t.min.x, t.min.y, 0f)), Vector3.zero);
+            foreach (Vector3 c in new[] { new Vector3(t.max.x, t.min.y, 0f), new Vector3(t.min.x, t.max.y, 0f), new Vector3(t.max.x, t.max.y, 0f) })
+                bounds.Encapsulate(text.transform.TransformPoint(c));
+        }
         return true;
     }
 

@@ -1,0 +1,234 @@
+{
+  "name": "small_type_forms",
+  "owner": "DOC-LOOK",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "small-type-forms (night run 1130): day 12 with Newton forced first (a displaced traveller: TC-610 and the other TC-6xx papers on the desk). In the reading view at 1920x1080 and at 1280x1024 each lifted paper is measured by readLift: its smallest value and label (cap height in px, with the text that is smallest). The TC-610 (Folded) is dragged from the counter to the desk first (counterDrag), as read_lift_size does. The rulebook folder is taken out and dragged left first, as doc_read_close does, so readRest compares the permit with the folder lying on the mat (before, the folder stayed in its pocket and looked smaller than the permit)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "cheat",
+      "name": "ForceAppearance",
+      "text": "premade:newton"
+    },
+    {
+      "op": "flowSettled"
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "counterDrag",
+      "name": "folded",
+      "target": "frame:Folded",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Toggle"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "call",
+      "target": "DeskRulebook.TakeOut"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "drag",
+      "name": "folder_left",
+      "path": "Plain",
+      "target": "Rulebook",
+      "x2": 0.22,
+      "y2": 0.4
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "still",
+      "name": "rest_office"
+    },
+    {
+      "op": "readRest",
+      "name": "n1_office"
+    },
+    {
+      "op": "deskViewOffice",
+      "name": "n1_office"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "rest_reading"
+    },
+    {
+      "op": "readRest",
+      "name": "n1_reading"
+    },
+    {
+      "op": "readLift",
+      "name": "n1_reading"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "n": 10
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "rest_office"
+    },
+    {
+      "op": "readRest",
+      "name": "n4_office"
+    },
+    {
+      "op": "deskViewOffice",
+      "name": "n4_office"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "rest_reading"
+    },
+    {
+      "op": "readRest",
+      "name": "n4_reading"
+    },
+    {
+      "op": "readLift",
+      "name": "n4_reading"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "n": 10
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}

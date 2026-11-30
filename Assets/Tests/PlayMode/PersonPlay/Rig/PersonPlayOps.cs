@@ -115,7 +115,7 @@ public static class PersonPlayOps
     /// <summary>
     /// <c>personResultWatch</c> (text = start): from now on, every frame, notes when a result (the strip or the desk's line) first shows and when
     /// both are gone, and whether either shows again after. text = check (name): asserts <c>result.fade.&lt;name&gt;</c>: the result went
-    /// at most <c>f</c> seconds (default 1.4: 1.25 s of hold and fade plus slack for a frame or two) after it showed, and stayed gone. The seconds are real time.
+    /// at most <c>f</c> seconds (default 1.65: ResultFade's hold and fade, 1.25 s, plus 0.4 s of slack for the editor's slow frames: 1.41 s was read on a loaded PC) after it showed, and stayed gone. The seconds are real time.
     /// </summary>
     private static IEnumerator ResultWatchOp(QaRunner r, QaStep s)
     {
@@ -129,7 +129,7 @@ public static class PersonPlayOps
         }
         _watchOn = false;
         yield return null;
-        float limit = s.f > 0f ? s.f : 1.4f;
+        float limit = s.f > 0f ? s.f : ResultFade.DefaultHold + ResultFade.DefaultFade + 0.4f;
         float took = _watchShown >= 0f && _watchGone >= 0f ? _watchGone - _watchShown : -1f;
         bool ok = took >= 0f && took <= limit && !_watchBack;
         string measured = $"result shown at {_watchShown:0.00}, gone at {_watchGone:0.00}, took {took:0.00} s (limit {limit:0.00}), showed again {_watchBack}, last state: {_watchState}";
@@ -225,6 +225,10 @@ public static class PersonPlayOps
 
     private static IEnumerator Still(QaRunner r, string name)
     {
+        // a line types out at 40 characters a second (D26): a still taken mid-reveal shows a cut line ("Same time tomo", sweep 1129 fault 9)
+        TravellerWheel wheel = Object.FindFirstObjectByType<TravellerWheel>();
+        if (wheel != null)
+            yield return QaGame.Until(() => wheel.LineShown, 5f, "the bubble's line typed out");
         r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"{QaRunner.Safe(name)}_{Screen.width}x{Screen.height}.png"));
         yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
     }
@@ -317,6 +321,16 @@ public static class PersonPlayOps
 
         foreach (CaseInstance c in cases)
             Rep(r, $"== queue case {c.caseIndex} {c.visitorDisplayName}: kind {c.kind}, liar {c.IsLiar}, lie {c.lie}, directive {c.directiveFault}, forger {c.IsForger}, shouldAccept {c.ShouldAccept}");
+
+        // text "has:Labourer;none:Displaced": a kind that must be in today's queue, and a kind that must not (kind order, gameplay-progression-57).
+        foreach (string rule in (s.text ?? string.Empty).Split(new[] { ';' }, System.StringSplitOptions.RemoveEmptyEntries))
+        {
+            bool wantIn = rule.StartsWith("has:");
+            string kind = rule.Substring(rule.IndexOf(':') + 1);
+            bool present = cases.Any(c => c.kind.ToString() == kind);
+            if (present != wantIn)
+                Find(r, "S2", $"the queue {(wantIn ? "lacks" : "holds")} kind {kind} (kind order)", $"rule '{rule}', {cases.Count} cases");
+        }
     }
 
     // ---------------- personStep ----------------

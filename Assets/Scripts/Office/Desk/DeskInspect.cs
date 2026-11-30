@@ -106,6 +106,7 @@ public sealed class DeskInspect : MonoBehaviour
     private RectTransform _canvas;
     private readonly Vector3[] _corners = new Vector3[8];
     private string _drawnA, _drawnB, _drawnHold;
+    private bool _drawnEdge;
     private int _seenLine;
 
     /// <summary>The board's LineVersion of the result line shown and when it showed (UiMotion.Now): the line fades out ResultFade's hold later.</summary>
@@ -360,8 +361,11 @@ public sealed class DeskInspect : MonoBehaviour
         {
             Place(endA, arrowA, a);
             Place(endB, arrowB, b);
-            if (a != _drawnA || b != _drawnB)
-                lines.ShowLink(endA, endB, look, string.Empty);
+            // an end off the screen waits at the edge with its arrow: no line runs across the papers to it (sweep 14)
+            bool edge = (arrowA != null && arrowA.gameObject.activeSelf) || (arrowB != null && arrowB.gameObject.activeSelf);
+            if (a != _drawnA || b != _drawnB || edge != _drawnEdge)
+                lines.ShowLink(endA, endB, look, string.Empty, false, !edge);
+            _drawnEdge = edge;
             _drawnA = a;
             _drawnB = b;
             if (board.LineVersion != _linkVersion)

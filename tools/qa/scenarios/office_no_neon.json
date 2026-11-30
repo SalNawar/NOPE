@@ -302,6 +302,28 @@
   {
    "op": "wait",
    "f": 0.5
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "day_board_1280"
+  },
+  {
+   "op": "neonScan",
+   "name": "day_board_1280",
+   "text": "expect=0"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
   }
  ]
 }

@@ -62,6 +62,9 @@ public sealed class StampFlow
     /// <summary>The passport's verdict: the stamp of its one accepted press (None: not stamped yet).</summary>
     public DeskStamp Verdict { get; private set; }
 
+    /// <summary>True while the passport still waits for its one stamp (a traveller here, no verdict): the stamp drawer is wanted out only then.</summary>
+    public bool NeedsStamp => TravellerHere && Verdict == DeskStamp.None;
+
     /// <summary>True when the papers can be handed back: the passport carries a verdict and is still on the desk.</summary>
     public bool CanHandBack => Verdict != DeskStamp.None && !HandedBack;
 

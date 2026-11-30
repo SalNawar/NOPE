@@ -1,0 +1,144 @@
+{
+  "name": "switchboard_simple",
+  "owner": "SWITCHBOARD",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "Switchboard day 1 (gameplay-progression-24): one dial only, no era pips on the call row, the closed dials not drawn. Stills at 1920x1080 and 1280x1024."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "cheat",
+      "name": "DecideCorrectly"
+    },
+    {
+      "op": "wait",
+      "f": 5
+    },
+    {
+      "op": "boardOpen"
+    },
+    {
+      "op": "boardCall",
+      "text": "ifNone",
+      "name": "d1"
+    },
+    {
+      "op": "wait",
+      "n": 10
+    },
+    {
+      "op": "still",
+      "name": "d1_board_simple_1920x1080"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "n": 10
+    },
+    {
+      "op": "still",
+      "name": "d1_board_simple_1280x1024"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 10
+    },
+    {
+      "op": "boardAssert",
+      "name": "d1_one_dial",
+      "text": "inService==1"
+    },
+    {
+      "op": "boardAssert",
+      "name": "d1_cells_four",
+      "text": "cells==4"
+    },
+    {
+      "op": "boardDial",
+      "n": 0,
+      "text": "call",
+      "f": 0.9,
+      "name": "place"
+    },
+    {
+      "op": "boardDial",
+      "n": 0,
+      "text": "callEra",
+      "f": 0.9,
+      "name": "era"
+    },
+    {
+      "op": "boardCells",
+      "n": 0,
+      "name": "d1"
+    },
+    {
+      "op": "boardAssert",
+      "name": "ready",
+      "text": "powered:0"
+    },
+    {
+      "op": "wait",
+      "f": 0.6
+    },
+    {
+      "op": "boardMaster",
+      "f": 1
+    },
+    {
+      "op": "boardWait",
+      "text": "sent>=1",
+      "f": 30
+    },
+    {
+      "op": "boardAssert",
+      "name": "first_send_under_30s",
+      "text": "sent>=1"
+    }
+  ]
+}

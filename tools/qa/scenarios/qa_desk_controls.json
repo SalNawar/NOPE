@@ -368,6 +368,10 @@
       "f": 8
     },
     {
+      "op": "still",
+      "name": "pa_tray_rest"
+    },
+    {
       "op": "drop",
       "text": "root",
       "name": "pa_back_mid",
@@ -604,7 +608,7 @@
       "op": "counterDrag",
       "name": "d12_idx1_slow",
       "text": "reading",
-      "target": "index:1",
+      "target": "index:0",
       "x": 0,
       "y": 0,
       "path": "Slow",
@@ -614,7 +618,7 @@
       "op": "counterDrag",
       "name": "d12_idx2_fast",
       "text": "reading",
-      "target": "index:2",
+      "target": "index:0",
       "x": 0,
       "y": 0,
       "path": "Fast",
@@ -623,6 +627,14 @@
     {
       "op": "still",
       "name": "d12_after_counter"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "n": 20
     },
     {
       "op": "restTrace",
@@ -700,6 +712,10 @@
     {
       "op": "stampView",
       "n": 0
+    },
+    {
+      "op": "wait",
+      "n": 45
     },
     {
       "op": "stampHold",

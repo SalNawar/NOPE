@@ -139,6 +139,9 @@ public sealed class TravellerWheel : MonoBehaviour, IPointerClickHandler
     /// <summary>Raised when the bubble's answer is clicked, with the line said.</summary>
     public event Action<DialogLine> LineClicked;
 
+    /// <summary>True when no line is typing out in the bubble (all of it is shown, or none is up); the QA rig waits for it before a still.</summary>
+    public bool LineShown => _speech == null || !_speech.Showing || _speech.VisibleCharacters >= _speech.Text.Length;
+
     /// <summary>The line the bubble shows, or null.</summary>
     public DialogLine CurrentLine => _speech != null && _speech.Tag >= 0 && _speech.Tag < _said.Count ? _said[_speech.Tag] : null;
 
@@ -170,7 +173,10 @@ public sealed class TravellerWheel : MonoBehaviour, IPointerClickHandler
             }
 
             if (centreSlot != null)
+            {
                 centreSlot.sizeDelta = config.wheelCentreSize;
+                centreSlot.anchoredPosition = config.wheelCentreOffset;
+            }
 
             _speech = new SpeechQueue(config.bubbleCharsPerSecond, config.bubbleMinSeconds, config.bubbleSeconds);
         }

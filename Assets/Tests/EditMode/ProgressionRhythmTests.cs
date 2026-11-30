@@ -190,6 +190,15 @@ private const int MaxIntroducesPerDay = 6;
     }
 
     [Test]
+    public void TheFakeDisplacedLie_ArrivesOnDay20_NotWithTheIntakeDeclarationOnDay19()
+    {
+        List<Day> days = Days(ContentJson.Parse(Read(SourcePath)));
+        string[] placeLies = { "FakeDisplaced" };
+        CollectionAssert.IsEmpty(days.Single(d => d.Number == 19).Lies.Intersect(placeLies), "day 19 already brings a paper, three books, a rule and the false origin: the fake displaced waits for day 20");
+        CollectionAssert.AreEquivalent(placeLies, days.Single(d => d.Number == 20).Lies.Intersect(placeLies), "day 20 teaches the fake displaced (the Answer channel is its own)");
+    }
+
+    [Test]
     public void TheKnobs_GrowByWeek_QueueHoursAndChances()
     {
         List<Day> days = Days(ContentJson.Parse(Read(SourcePath)));

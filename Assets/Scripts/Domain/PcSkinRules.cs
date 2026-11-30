@@ -147,7 +147,7 @@ public static class PcSkinRules
         if (Starts(sprite, "field_"))
             return new PcPart(PcPiece.Field, sprite == "field_focus" ? PcTone.Primary : sprite == "field_error" ? PcTone.Danger : PcTone.Quiet, KitState.Rest);
         if (Starts(sprite, "badge_"))
-            return new PcPart(PcPiece.Badge, Starts(sprite, "badge_brass") ? PcTone.Amber : PcTone.Accent, KitState.Rest);
+            return new PcPart(PcPiece.Badge, Starts(sprite, "badge_brass") ? PcTone.Amber : PcTone.Danger, KitState.Rest);
         if (Starts(sprite, "scroll_"))
             return new PcPart(PcPiece.Scroll, sprite == "scroll_thumb" ? PcTone.Primary : PcTone.Quiet, KitState.Rest);
         if (Starts(sprite, "checkbox_"))
@@ -166,6 +166,10 @@ public static class PcSkinRules
     /// the title moves to its hover hint (UI-14: a title is never cut mid-letter).
     /// </summary>
     public static bool TaskbarShowsLabel(float width, float labelLeast) => width >= labelLeast;
+
+    /// <summary>The share of the culture's colour on the PC: the stronger language share while the papers read the culture's language (pc-30), else the base share.</summary>
+    public static float CultureShare(bool papersReadCulture, float baseShare, float languageShare) =>
+        papersReadCulture ? Math.Max(baseShare, languageShare) : baseShare;
 
     /// <summary>The state a sprite's name ends in (rest when it names none).</summary>
     public static KitState StateOf(string sprite)

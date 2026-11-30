@@ -504,8 +504,13 @@ public sealed partial class DeskController : MonoBehaviour
         Vector3 grow = paper.Drag.Regrown(at, paper.SettledGrabScale) - at;
         DeskRect footprint = RestRect(_boundCorners, 4);
         Vector3 settled = at + grow;
-        bool overMachine = DockAt(PaperFootprint(paper, settled), settled.y) != null;
-        return Inward(footprint, at, grow, paper.Zone == DeskZone.Desk, where, overMachine);
+        MachineFeed feed = FeedOf(paper);
+        // Only a machine that takes this paper gives way: a refused paper is held clear of it, so it does not slide off after the release (Saleh item 14).
+        IPaperDock over = DockAt(PaperFootprint(paper, settled), settled.y);
+        bool overMachine = over != null && MachineIntake.Accepts(over.Machine, feed);
+        // A desk paper with no verdict yet is not taken at the counter (DropOutcome.NotStamped): it is held clear of the counter, so the release does not push it off (Saleh item 14).
+        bool offCounter = _state.ZoneOf(paper.Index) == DeskZone.Desk && !(stamps != null && stamps.HasVerdict);
+        return Inward(footprint, at, grow, paper.Zone == DeskZone.Desk, where, overMachine, null, offCounter, feed);
     }
 
     /// <summary>PaperBound's buffer (a paper's four corners).</summary>
@@ -525,11 +530,11 @@ public sealed partial class DeskController : MonoBehaviour
     /// nothing. <paramref name="overMachine"/> (a paper over a machine that
     /// takes a drop there) gives no move (HeldBound.Step).
     /// </summary>
-    private Vector3 Inward(DeskRect footprint, Vector3 at, Vector3 grow, bool onDesk, DeskRect? lies = null, bool overMachine = false, DeskRect? from = null, bool offCounter = false)
+    private Vector3 Inward(DeskRect footprint, Vector3 at, Vector3 grow, bool onDesk, DeskRect? lies = null, bool overMachine = false, DeskRect? from = null, bool offCounter = false, MachineFeed? feed = null)
     {
         if (_restArea == null)
             _restArea = RestArea;
-        FillKeepOuts(onDesk, offCounter, lies != null);
+        FillKeepOuts(onDesk, offCounter, feed);
         (float x, float y) = _held.Step(footprint, Vector3.Dot(grow, RestRight), Vector3.Dot(grow, RestForward), onDesk, lies, _restArea, overMachine, _keepOut, lies ?? from);
         if (Mathf.Approximately(x, 0f) && Mathf.Approximately(y, 0f))
             return at;
@@ -690,7 +695,7 @@ public sealed partial class DeskController : MonoBehaviour
         }
         ScanPass pass = _state.Pass;
         int done = _state.Tick(Time.deltaTime);
-        scanner.Sweep(_state.ScannerBusy ? _state.Progress : -1f);
+        scanner.Sweep(_state.ScannerBusy ? _state.Progress : -1f, onBed >= 0 && onBed < _papers.Count && _papers[onBed] != null ? _papers[onBed].FaceTop : float.NaN, deskView == null || deskView.IsOn);
         if (done < 0)
             return;
 
@@ -913,7 +918,7 @@ public sealed partial class DeskController : MonoBehaviour
             return;
 
         DeskDocument paper = TakeSpare();
-        paper.transform.SetPositionAndRotation(handOverPoint.position, Upright);
+        paper.transform.SetPositionAndRotation(handOverPoint.position, Upright * Quaternion.Euler(0f, (i % 2 == 0 ? 1f : -1f) * config.handOverTwist, 0f));
         paper.gameObject.SetActive(true);
         paper.Bind(i, _documents[i], i < _forms.Count ? _forms[i] : null, config);
         DocumentForm form = i < _forms.Count ? _forms[i] : null;
@@ -943,7 +948,7 @@ public sealed partial class DeskController : MonoBehaviour
         _handTarget[i] = target;
         target = Rest(paper, target, false);
         Vector3 from = paper.CarriedFrom;
-        paper.Carry(Way(from, target, Grow(paper)), paper.transform.rotation, config.handOverSeconds, () =>
+        paper.Carry(Way(from, target, Grow(paper)), Upright, config.handOverSeconds, () =>
         {
             ApplyLive(paper);
             paper.Land();
@@ -1510,14 +1515,16 @@ public sealed partial class DeskController : MonoBehaviour
         ApplyLive(paper);
     }
 
-    /// <summary>A scanned paper comes off the bed to <paramref name="rest"/>, upright, over the casing, keeping its docked size until it lands clear of the scanner (Undock). It is handed off (MachineOccupancy.HandOff): still the scanner's until it lands, but the bed is free, so the Auto-Feed's next paper docks the next frame.</summary>
+    /// <summary>A scanned paper comes off the bed to <paramref name="rest"/>, upright, over the casing, eased in and out over the whole way and growing to its rest size in step with it (scanner-eject: the desk's spring threw it across in two frames, and it grew only on the mat), still docked until it lands (Undock). It is handed off (MachineOccupancy.HandOff): still the scanner's until it lands, but the bed is free, so the Auto-Feed's next paper docks the next frame.</summary>
     private void CarryOut(DeskDocument paper, Vector3 rest)
     {
         int index = paper.Index;
         _docks.HandOff(index);
         Vector3 from = paper.CarriedFrom;
         List<Vector3> way = Way(from, rest, Grow(paper));
-        paper.Carry(way, Upright, WaySeconds(from, way), () => Undock(paper), () => _docks.Leave(index));
+        float seconds = WaySeconds(from, way);
+        paper.GrowOutOfDock(seconds);
+        paper.Carry(way, Upright, seconds, () => Undock(paper), () => _docks.Leave(index), true);
         ApplyLive(paper);
     }
 
@@ -1605,22 +1612,22 @@ public sealed partial class DeskController : MonoBehaviour
 
     /// <summary>
     /// Fills _keepOut with what a thing on the desk may not lie over (RestOf's
-    /// list; _sources names each while the QA rig traces). <paramref name="dockable"/>
-    /// (a held paper): in the reading view the scanner and the chip reader, which
-    /// take a paper dropped on them in the reading view (DockAt), and the
-    /// scanner's clearance are left out, so a held paper can reach them.
+    /// list; _sources names each while the QA rig traces). <paramref name="feed"/>
+    /// (a held paper): in the reading view the scanner and the chip reader, each only
+    /// when it takes that paper (MachineIntake), and the scanner's clearance with the
+    /// scanner, are left out, so a held paper can reach a machine that takes it.
     /// </summary>
-    private void FillKeepOuts(bool onDesk, bool offCounter, bool dockable)
+    private void FillKeepOuts(bool onDesk, bool offCounter, MachineFeed? feed)
     {
         MeasureMachines();
         bool trace = DropTrace.On;
-        bool docks = dockable && DeskTools.Live;
+        bool docks = feed != null && DeskTools.Live;
         _sources.Clear();
         _keepOut.Clear();
         DeskObstacles.Desk.Footprints(_footprints, _ids, _heights);
         for (int i = 0; i < _footprints.Count; i++)
         {
-            if (docks && (_ids[i] == ScannerObstacle || _ids[i] == ReaderObstacle))
+            if (docks && ((_ids[i] == ScannerObstacle && MachineIntake.Accepts(DeskMachine.Scanner, feed.Value)) || (_ids[i] == ReaderObstacle && MachineIntake.Accepts(DeskMachine.ChipReader, feed.Value))))
                 continue;
             _keepOut.Add(InViewFrame(WorldCorners(_footprints[i], surface.transform.position.y)));
             if (trace)
@@ -1637,7 +1644,7 @@ public sealed partial class DeskController : MonoBehaviour
                     _sources.Add($"prop:{_ids[i]} h{_heights[i]:0.000}");
             }
         }
-        if (!docks && scanner != null && !_scanners.Hidden && scanner.OnDesk)
+        if (!(docks && MachineIntake.Accepts(DeskMachine.Scanner, feed.Value)) && scanner != null && !_scanners.Hidden && scanner.OnDesk)
         {
             _keepOut.Add(ScannerClearance.Blocked(InViewFrame(scanner.Corners()), _scannerShadow));
             if (trace)
@@ -1678,7 +1685,7 @@ public sealed partial class DeskController : MonoBehaviour
     /// </summary>
     private Vector3 RestOf(DeskRect footprint, Vector3 at, bool offCounter, bool onDesk, string what)
     {
-        FillKeepOuts(onDesk, offCounter, false);
+        FillKeepOuts(onDesk, offCounter, null);
         bool trace = DropTrace.On;
         DeskRect area = RestArea(footprint, onDesk);
         (float x, float y) = DropResolver.Rest(footprint, area, _keepOut);
@@ -1743,8 +1750,8 @@ public sealed partial class DeskController : MonoBehaviour
         float step = DeskLayout.TryBackStep(out float stepY) ? InViewFrame(new[] { DeskLayout.Frame.Point(new Vector2(0f, stepY)) }).CentreY : float.PositiveInfinity;
         Rect v = config.restViewport;
         float h = surface.transform.position.y;
-        if (deskView == null || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMin), h, out Vector3 bl) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMin), h, out Vector3 br)
-            || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMax), h, out Vector3 tl) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMax), h, out Vector3 tr))
+        if (deskView == null || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMin), h, out Vector3 bl, true) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMin), h, out Vector3 br, true)
+            || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMax), h, out Vector3 tl, true) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMax), h, out Vector3 tr, true))
             return DropResolver.Area(desk, step, null);
         DeskRect a = InViewFrame(new[] { bl }), b = InViewFrame(new[] { br }), c = InViewFrame(new[] { tl }), d = InViewFrame(new[] { tr });
         _viewCorners[0] = (a.CentreX, a.CentreY);

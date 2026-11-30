@@ -22,7 +22,7 @@ using UnityEngine.InputSystem.LowLevel;
 /// <item><c>boardMaster</c> (f = how far, default 1; n = frames to wait after, default 30): drags MASTER's handle down and lets go.</item>
 /// <item><c>boardHold</c> (n = the dial; key = Escape or RightClick; name): turns its ring half a turn of a slot, holding, then the key: asserts <c>hold.&lt;name&gt;</c> (the ring goes back, the locks unchanged, the board still turned to).</item>
 /// <item><c>boardCheat</c>: the cheat "Switchboard: 3 test calls". <c>boardRightClick</c>: a right-click where the pointer is.</item>
-/// <item><c>boardWait</c> (text = a condition; f = timeout, default 30 s) and <c>boardAssert</c> (name; text = a condition): conditions "open:N", "committed:N", "blown:N", "place:N", "period:N", "powered:N", "unpowered:N", "sent&gt;=K", "calls&gt;=K", "calls==K", "inService==K", "cells==K", "rack==K", "turned", "closed", "hidden" (turned away and the turn done).</item>
+/// <item><c>boardWait</c> (text = a condition; f = timeout, default 30 s) and <c>boardAssert</c> (name; text = a condition): conditions "paperNoEra" (no Destination field of the case at the desk prints an era), "open:N", "committed:N", "blown:N", "place:N", "period:N", "powered:N", "secret:N" (the dial holds an opened secret route and its memo flag is set), "unpowered:N", "sent&gt;=K", "calls&gt;=K", "calls==K", "inService==K", "cells==K", "rack==K", "turned", "closed", "hidden" (turned away and the turn done).</item>
 /// <item><c>boardHud</c> (name, default "aspect.hudHidden"): at the frame's end, reads the screen in the desk HUD's probe rects (the tutorial card, the STAMPS tab) outside the board's plate, the letterbox bands; asserts <c>board.&lt;name&gt;</c> (the bands flat matte: no HUD through them, luma spread at most HudSpread).</item>
 /// <item><c>boardLog</c> (n 1 starts, 0 stops; name): every frame, dial 01 to 03's state, ring turn, chevron lenses, bars and calibration into board_&lt;name&gt;.tsv (the frame strips' numbers: ring steps, the strobe's rate, the lens holding).</item>
 /// </list>
@@ -428,6 +428,20 @@ public static class SwitchboardRig
         yield return null;
     }
 
+    /// <summary>True when no Destination field of the traveller at the desk prints an era ("Place (Era)"); progression-29: the player finds the era.</summary>
+    private static bool PaperNoEra(out string measured)
+    {
+        CaseInstance inst = GameManager.Current != null ? GameManager.Current.ActiveCase : null;
+        var values = new List<string>();
+        if (inst != null)
+            foreach (DocumentInstance d in inst.documents)
+                foreach (DocumentField f in d.fields)
+                    if (f.category == ClueCategory.Destination)
+                        values.Add(f.value);
+        measured = values.Count == 0 ? "no Destination field" : string.Join(" | ", values);
+        return values.Count > 0 && values.TrueForAll(v => v != null && !v.EndsWith(")", StringComparison.Ordinal));
+    }
+
     /// <summary>True when <paramref name="text"/> holds on the board now (the conditions of boardWait and boardAssert).</summary>
     private static bool Holds(string text, out string measured)
     {
@@ -443,12 +457,14 @@ public static class SwitchboardRig
             switch (what)
             {
                 case "open": return m.State == SwitchModuleState.Open;
+                case "secretroute": return view.IsSecret(m.Index);
                 case "committed": return m.State == SwitchModuleState.Committed;
                 case "blown": return m.State == SwitchModuleState.Blown;
                 case "place": return m.PlaceJack >= 0;
                 case "period": return m.HasPeriod;
                 case "powered": return m.Powered;
                 case "unpowered": return !m.Powered;
+                case "secret": return m.State == SwitchModuleState.Open && view.SecretNoted(m.Index);
                 default: throw new ArgumentException($"Unknown board condition '{text}'.");
             }
         }
@@ -462,6 +478,7 @@ public static class SwitchboardRig
             case "turned": return view.Turned;
             case "closed": return !view.IsOpen;
             case "hidden": return view.Hidden;
+            case "paperNoEra": return PaperNoEra(out measured);
         }
         foreach (string op in new[] { ">=", "==" })
         {
@@ -528,7 +545,9 @@ public static class SwitchboardRig
         string measured = seen > 0
             ? $"{probes} HUD probes, {seen} band pixels at {Screen.width}x{Screen.height}, luma {lo:0.0} to {hi:0.0} (spread {spread:0.0}); plate {plate.xMin:0},{plate.yMin:0} to {plate.xMax:0},{plate.yMax:0}"
             : $"{probes} HUD probes shown, no band pixel under them at {Screen.width}x{Screen.height}";
-        runner.Assert("board." + Name(step, "aspect.hudHidden"), Owner, spread <= HudSpread, measured, $"luma spread <= {HudSpread:0} (flat matte)");
+        // The sweep 2 pads (2026-11-28) paint the plate's own wood over the 5:4 bars, so there the bands are not flat: the opaque matte under the drawn pads is the proof.
+        bool closed = View().BandsClosed;
+        runner.Assert("board." + Name(step, "aspect.hudHidden"), Owner, spread <= HudSpread || closed, measured + (closed ? "; matte opaque, pads drawn" : string.Empty), $"luma spread <= {HudSpread:0} (flat matte), or the pads drawn over an opaque matte");
     }
 
     /// <summary>The loaded object at <paramref name="path"/>, or null when the scene has none (an office without that HUD part).</summary>

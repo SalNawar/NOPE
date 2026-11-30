@@ -125,6 +125,9 @@ public sealed class SettingsWindowController : MonoBehaviour, IKitUser
     /// <summary>Quit game, under the Display group (UI-16: the one Settings window carries Quit; a QuitControl, as the Start menu's).</summary>
     [SerializeField] private Button quitButton;
 
+    /// <summary>Quit to title, beside Quit game (a QuitControl with the same forfeit warning; its second press loads the title scene).</summary>
+    [SerializeField] private Button quitTitleButton;
+
     /// <summary>The scene's Settings window controller (null when no Settings window is loaded).</summary>
     private static SettingsWindowController _instance;
 
@@ -142,9 +145,13 @@ public sealed class SettingsWindowController : MonoBehaviour, IKitUser
         return true;
     }
 
+    /// <summary>The width of every Settings slider and of its value text (desktop units): a row's label takes the rest, so the five tracks start at one x (use-pc: each track took what its label's text left, 125 to 175 wide).</summary>
+    private const float SliderWidth = 170f, SliderValueWidth = 90f;
+
     private void Awake()
     {
         _instance = this;
+        AlignSliderRows();
         if (followHistoryButton != null)
             followHistoryButton.onClick.AddListener(() => Choose(false));
         if (alwaysEnglishButton != null)
@@ -174,6 +181,41 @@ public sealed class SettingsWindowController : MonoBehaviour, IKitUser
         if (showShortcutsButton != null && shortcutsWindow != null)
             showShortcutsButton.onClick.AddListener(shortcutsWindow.Open);
         WireBasics();
+    }
+
+    /// <summary>Gives the sliders and their value texts one fixed width each, so the label's width no longer moves a track.</summary>
+    private void AlignSliderRows()
+    {
+        var sliders = new List<Slider>(volumeSliders) { motionIntensitySlider, brightnessSlider };
+        var values = new List<TMP_Text>(volumeTexts) { motionIntensityText, brightnessText };
+        foreach (Slider slider in sliders)
+            Fix(slider != null ? slider.gameObject : null, SliderWidth);
+        foreach (TMP_Text value in values)
+            Fix(value != null ? value.gameObject : null, SliderValueWidth);
+        foreach (Slider slider in sliders)
+            if (slider != null && slider.transform.parent.TryGetComponent(out HorizontalLayoutGroup row))
+            {
+                // The row force-expands every child, so flexibleWidth 0 was ignored: the label takes the rest instead.
+                row.childForceExpandWidth = false;
+                foreach (Transform child in row.transform)
+                {
+                    if (child == slider.transform || values.Exists(v => v != null && v.transform == child))
+                        continue;
+                    if (!child.TryGetComponent(out LayoutElement label))
+                        label = child.gameObject.AddComponent<LayoutElement>();
+                    label.flexibleWidth = 1f;
+                }
+            }
+
+        static void Fix(GameObject part, float width)
+        {
+            if (part == null)
+                return;
+            if (!part.TryGetComponent(out LayoutElement element))
+                element = part.AddComponent<LayoutElement>();
+            element.flexibleWidth = 0f;
+            element.preferredWidth = width;
+        }
     }
 
     private void OnDestroy()
@@ -214,6 +256,7 @@ public sealed class SettingsWindowController : MonoBehaviour, IKitUser
         if (reduceFlashingOnButton != null)
             reduceFlashingOnButton.onClick.AddListener(() => ChooseReduceFlashing(true));
         QuitControl.On(quitButton, config != null ? config.quitWarningSeconds : 0f);
+        QuitControl.On(quitTitleButton, config != null ? config.quitWarningSeconds : 0f, true);
     }
 
     /// <summary>Stores the papers' language choice and applies it at once (never locked, BUG-3a): the theme service re-reads the papers' language, and every text printed from a UI string follows (CultureThemeService.LabelsChanged).</summary>

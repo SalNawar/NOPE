@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "paper-flex (audit documents-20, Saleh: 'make documents behave like paper, not like cardboard'). paperFlex holds a sheet (not a card, not the passport), writes its bend in mm (paperflex.tsv) and the seconds to lie flat after the release; office view and desk view at 1920x1080, office view at 1280x1024. paper-flex-2: folderFlex turns the open rulebook folder's page in the desk view and passportFlex presses the shut passport in the office view (its pages bend 5 mm or more while they turn), both at 1920x1080."
+   "text": "paper-flex (audit documents-20, Saleh: 'make documents behave like paper, not like cardboard'). paperFlex holds a sheet (not a card, not the passport), writes its bend in mm (paperflex.tsv) and the seconds to lie flat after the release; office view and desk view at 1920x1080, office view at 1280x1024. paper-flex-2: folderFlex turns the open rulebook folder's page in the desk view and passportFlex presses the shut passport in the office view (its pages bend 5 mm or more while they turn), both at 1920x1080. The passport step ends by dragging the passport a little on the counter so its cover shuts again, and passportFlex then runs a second time at 1280x1024."
   },
   {
    "op": "title"
@@ -176,6 +176,23 @@
   {
    "op": "still",
    "name": "pf_passport_after"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "passportFlex",
+   "name": "office_1280"
+  },
+  {
+   "op": "still",
+   "name": "pf_passport_1280"
   }
  ]
 }

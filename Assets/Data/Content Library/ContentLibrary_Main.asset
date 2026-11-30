@@ -19676,6 +19676,7 @@ MonoBehaviour:
     - '{pc} or the grey PC tab: your PC (from day 2 mail, notes, settings and the
       internet; from day 5 the Investigation app, the records and the books).'
     - '{back}: back out of what you are doing.'
+    - 'DETAIN: lift the cover of the red DETAIN button and press it, only for a traveller who breaks the law. A right detention pays a bonus. A wrong one earns a slip.'
     - 'F1 lists every key. A new page joins this GUIDE with each new rule: check
       it every morning.'
     pages:
@@ -21009,6 +21010,13 @@ MonoBehaviour:
     - 12,000 accounts frozen in default.
     - Premium families book Periclean Athens for the summer.
     - A stranded tourist's family inherits 212,000 cr.
+    - Rent on the lower decks rises for the ninth month running.
+    - The Bureau reminds citizens that every departure is logged.
+    - Wage advances for the Roman works close at noon.
+    - Interest on unpaid travel loans compounds again tonight.
+    - Queues at the Transit Hall reach the second stairway.
+    - Three families clear their debt after a season in the mills.
+    - Insurers decline to cover journeys before the year 1500.
     stranded: 'Stranded: {name}, lost in {place} when an Economy transponder failed.'
     debtReliefCount: 'Citizens who left on Debt Relief yesterday: {count}.'
     returnedAccepted: 'Second time lucky: {name}, turned away on day {day}, stamped

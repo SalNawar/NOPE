@@ -115,6 +115,10 @@
    "f": 0.5
   },
   {
+   "op": "informShut",
+   "name": "d1_traveller_click"
+  },
+  {
    "op": "cheat",
    "name": "DecideCorrectly"
   },

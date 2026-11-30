@@ -134,11 +134,11 @@ public sealed class DayFlowUIController : MonoBehaviour
         // (the desk's own stories, days 7-15, Q9, among them); the clerk's bulletin goes on the memo.
         ContentLibrarySO library = RunManager.HasInstance ? RunManager.Instance.Library : null;
         string quiet = library != null ? DebtNews.Line(library.News.debt, world.runSeed, world.day) : null;
-        // The next lines of the debt pool after the quiet headline: the lower main column's two articles, the small story of a quiet day (ui-text-14), and the deck under a headline with none (documents-08; the pool holds five lines, so the quiet day's headline, two articles, one small story line and the deck use them all).
-        string[] debt = new string[5];
+        // The next lines of the debt pool after the quiet headline: the lower main column's two articles, the small story of a quiet day (ui-text-14), and the deck under a headline with none (documents-08; the pool holds twelve lines, so the quiet day's headline, two articles of two lines each, five small story lines and the two deck candidates use eleven of them, so real type runs down to the memo's top and the grey side rules give way).
+        string[] debt = new string[11];
         for (int k = 0; k < debt.Length && library != null; k++)
             debt[k] = DebtNews.Line(library.News.debt, world.runSeed, world.day + 1 + k);
-        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet, new[] { debt[2] }, new[] { debt[3], debt[4] });
+        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet, new[] { debt[4], debt[5], debt[6], debt[9], debt[10] }, new[] { debt[7], debt[8] });
         if (briefingDateText != null)
         {
             string today = library != null ? AgencyCalendar.Today(library.Agency.firstDate, world.day) : null;
@@ -163,7 +163,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         FitPaperToScreen();
         briefingPanel.SetActive(true);
         FitStory(page.StoryLines);
-        FillLead(new[] { debt[0], debt[1] });
+        FillLead(new[] { debt[0] + " " + debt[1], debt[2] + " " + debt[3] }); // two pool lines make one article body, so real type runs where grey rules stood (ui-text-14)
         FitMain();
         ClearMemo();
         UiAppear.Of(briefingPanel, AppearStyle.Drop).Open(); // the morning paper drops in and settles like paper (the game feel)
@@ -201,6 +201,9 @@ public sealed class DayFlowUIController : MonoBehaviour
 
     /// <summary>The share of its 1080p size that the morning paper keeps on a small screen.</summary>
     private const float PaperScreenShare = 0.9f;
+
+    /// <summary>The small story text's top (share of the paper's height; the scene builds it at 0.64, 0.02 under the heading's band).</summary>
+    private const float StoryTop = 0.665f;
 
     /// <summary>The story's type never falls under the type scale's body floor (the scene's baked floor is lower).</summary>
     private const float StoryTypeFloor = 16f;
@@ -251,31 +254,16 @@ public sealed class DayFlowUIController : MonoBehaviour
             shown--;
         }
 
-        // The side column's dummy type (the scene's "Side0_<line>" bars, 9 lines from 0.34 down to the foot) is spread from under the text to the foot, so no empty band lies between them (documents-08).
-        float bottom = paper.InverseTransformPoint(rect.TransformPoint(briefingStoryText.textBounds.min)).y;
-        float sideTop = lines.Count == 0 ? page.yMin + SideTop * page.height : bottom - StoryMemoGap;
-        float sideFoot = page.yMin + StoryFoot * page.height;
-        foreach (Transform bar in paper)
-        {
-            if (!bar.name.StartsWith("Side", StringComparison.Ordinal) || !int.TryParse(bar.name.Substring(bar.name.IndexOf('_') + 1), out int line))
-                continue;
-            float y = sideTop - line * Mathf.Min((sideTop - sideFoot) / SideLines, SideSpacing * page.height);
-            var r = (RectTransform)bar;
-            r.anchorMin = new Vector2(r.anchorMin.x, (y - page.yMin) / page.height);
-            r.anchorMax = new Vector2(r.anchorMax.x, r.anchorMin.y);
-            bar.gameObject.SetActive(sideTop - sideFoot >= 0.05f * page.height);
-        }
+        HideDummyType(paper, "Side"); // real type runs in the column: no grey rules (ui-text-14)
     }
 
-    /// <summary>The scene's side dummy type: its top (share of the paper's height) and its line count (OfficeSceneUIBuilder.Paper).</summary>
-    private const float SideTop = 0.34f;
-
-    /// <summary>The small story text's top (share of the paper's height; the scene builds it at 0.64, 0.02 under the heading's band).</summary>
-    private const float StoryTop = 0.665f;
-    private const int SideLines = 9;
-
-    /// <summary>The widest space between two dummy lines (share of the paper's height; the scene's own is 0.023).</summary>
-    private const float SideSpacing = 0.034f;
+    /// <summary>Hides the scene's grey dummy rules whose names start with <paramref name="prefix"/> (a real newspaper has none).</summary>
+    private static void HideDummyType(Transform paper, string prefix)
+    {
+        foreach (Transform bar in paper)
+            if (bar.name.StartsWith(prefix, StringComparison.Ordinal) && !bar.name.StartsWith("LeadArticle", StringComparison.Ordinal))
+                bar.gameObject.SetActive(false);
+    }
 
     /// <summary>
     /// Prints two short articles in the lower main column, in place of its grey
@@ -305,7 +293,7 @@ public sealed class DayFlowUIController : MonoBehaviour
             if (at == null)
                 continue;
             var text = at.GetComponent<TMP_Text>();
-            text.text = UiText.Format("list.bullet", line ?? string.Empty);
+            text.text = "<size=70%><i>" + UiText.Get("briefing.byline" + i) + "</i></size>" + System.Environment.NewLine + line; // a byline over the body, as a paper prints it (ui-text-14)
             at.gameObject.SetActive(!string.IsNullOrWhiteSpace(line));
         }
     }
@@ -406,18 +394,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         foreach (TMP_Text a in articles)
             Place((RectTransform)a.transform, artH);
 
-        // What the type cannot fill is the scene's dummy type ("Lead<column>_<line>", 9 lines in 3 columns), spread from under the articles to the foot.
-        float barTop = y - artH - gap, barFoot = page.yMin + MainFoot * page.height;
-        foreach (Transform bar in paper)
-        {
-            if (!bar.name.StartsWith("Lead", StringComparison.Ordinal) || bar.name.StartsWith("LeadArticle", StringComparison.Ordinal))
-                continue;
-            int line = int.Parse(bar.name.Substring(bar.name.IndexOf('_') + 1));
-            var r = (RectTransform)bar;
-            r.anchorMin = new Vector2(r.anchorMin.x, (barTop - (line + 0.5f) / LeadLines * (barTop - barFoot) - page.yMin) / page.height);
-            r.anchorMax = new Vector2(r.anchorMax.x, r.anchorMin.y);
-            bar.gameObject.SetActive(barTop - barFoot >= MainBarRoom * page.height);
-        }
+        HideDummyType(paper, "Lead");
     }
 
     /// <summary>The share of a headline's type size that lies under its capitals (the space of the descenders); the deck rises into it.</summary>
@@ -425,10 +402,6 @@ public sealed class DayFlowUIController : MonoBehaviour
 
     /// <summary>The headline's line spacing (TMP percent; negative is tighter): large capitals set close, as a front page does.</summary>
     private const float HeadlineLeading = -20f;
-
-    /// <summary>The scene's lead dummy type has 9 lines; it shows when at least this share of the paper's height is left for it.</summary>
-    private const int LeadLines = 9;
-    private const float MainBarRoom = 0.05f;
 
     /// <summary>The story column's foot as a fraction of the paper's height (the column rule's foot).</summary>
     private const float StoryFoot = 0.13f;
@@ -466,7 +439,7 @@ public sealed class DayFlowUIController : MonoBehaviour
             var sb = new System.Text.StringBuilder();
             string cr = UiText.Currency(UiText.WalletForm.Inline); // running text names the currency once, in its long name
             string Amount(int amount) => UiText.Format("results.amount", amount);
-            void Row(string label, int amount) => sb.AppendLine(UiText.Format("results.row", label, Amount(amount)));
+            void Row(string label, int amount) => sb.AppendLine(UiText.Format("results.row", "<b>" + HomeRules.ChangeMark(-amount) + "</b>" + label, Amount(amount)));
 
             sb.AppendLine(UiText.Format("results.hours", hours.Open, hours.Close));
             sb.AppendLine(report.Waiting > 0
@@ -511,6 +484,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         }
 
         resultsPanel.SetActive(true);
+        UiAppear.Of(resultsPanel, AppearStyle.Drop).Open(); // the evening paper drops in like the morning one (it came in on one frame)
     }
 
     /// <summary>Briefing start clicked: close and begin the shift.</summary>
@@ -589,7 +563,7 @@ public sealed class DayFlowUIController : MonoBehaviour
     private void HandleStartShiftClicked()
     {
         if (briefingPanel != null)
-            briefingPanel.SetActive(false);
+            UiAppear.Of(briefingPanel, AppearStyle.Drop).Close(); // the morning paper goes as it came (it left on one frame)
 
         Action cb = _onStartShift;
         _onStartShift = null;
@@ -600,7 +574,7 @@ public sealed class DayFlowUIController : MonoBehaviour
     private void HandleGoHomeClicked()
     {
         if (resultsPanel != null)
-            resultsPanel.SetActive(false);
+            UiAppear.Of(resultsPanel, AppearStyle.Drop).Close(); // the evening paper goes as it came (it left on one frame)
 
         Action cb = _onGoHome;
         _onGoHome = null;

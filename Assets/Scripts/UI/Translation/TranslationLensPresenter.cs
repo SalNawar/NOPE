@@ -135,6 +135,13 @@ public sealed class TranslationLensPresenter : MonoBehaviour
     private bool _stale = true;
     private LensReach _reach;
 
+    /// <summary>The desk word the pointer is held on (gp-glasses-permit): its text, label, segment and the box (text space) its letters filled when the hover found it.</summary>
+    private TMP_Text _heldText;
+    private Occurrence _heldOccurrence;
+    private int _heldSegment;
+    private Vector2 _heldMin, _heldMax;
+    private float _heldZ;
+
     /// <summary>The one presenter (on the culture host), or null.</summary>
     public static TranslationLensPresenter Instance { get; private set; }
 
@@ -355,6 +362,13 @@ public sealed class TranslationLensPresenter : MonoBehaviour
         TextState hoveredState = null;
         Occurrence hovered = null;
         int hoveredWord = -1;
+        // A held desk word stays under the pointer while it is inside the box the word filled when found: an English word
+        // shorter than its native one pulls its letters (and on a centred line its neighbours) out from under a still
+        // pointer, which then turned it back every few frames (the permit title stopped at "WORKΑΣΑ").
+        bool keep = _heldText != null && _rootTexts.Contains(_heldText) && ObjectRoot(_heldText.transform) == root && Eligible(_heldText)
+                    && StateOf(_heldText).Occurrences.Contains(_heldOccurrence) && InHeldBox(position);
+        if (!keep)
+            _heldText = null;
         foreach (TMP_Text text in _rootTexts)
         {
             // Only the object's own texts (a window open over a panel is an object of its own), and only those the player can see.
@@ -363,6 +377,15 @@ public sealed class TranslationLensPresenter : MonoBehaviour
             _candidates.Add(text);
             if (hovered != null)
                 continue; // the word is found; the rest of the object's texts are only logged as candidates
+            if (keep)
+            {
+                if (text != _heldText)
+                    continue;
+                hoveredState = StateOf(text);
+                hovered = _heldOccurrence;
+                hoveredWord = _heldSegment >= 0 ? hovered.Phrase.WordRank(_heldSegment) : -1;
+                continue;
+            }
             Camera cam = text is TextMeshPro ? _deskCamera : CameraOf(text);
             // A printed paper word may overflow its box (it shrinks to fit only so far): a desk word is found by its letters alone.
             if (!(text is TextMeshPro) && !RectTransformUtility.RectangleContainsScreenPoint(text.rectTransform, position, cam))
@@ -383,6 +406,8 @@ public sealed class TranslationLensPresenter : MonoBehaviour
                 int at = source - occurrence.ShownStart;
                 int segment = at < occurrence.SegmentOf.Count ? occurrence.SegmentOf[at] : -1;
                 hoveredWord = segment >= 0 ? occurrence.Phrase.WordRank(segment) : -1;
+                if (text is TextMeshPro)
+                    Hold(text, occurrence, segment);
                 break;
             }
         }
@@ -511,6 +536,7 @@ public sealed class TranslationLensPresenter : MonoBehaviour
     /// <summary>The pointer left everything (or the lens is gone): everything translated flips back.</summary>
     private void Release(float now)
     {
+        _heldText = null;
         if (_active.Count == 0)
             return;
         _covered.Clear();
@@ -853,6 +879,38 @@ public sealed class TranslationLensPresenter : MonoBehaviour
                 return i;
         }
         return -1;
+    }
+
+    /// <summary>Holds the desk word found under the pointer: the box (text space) of its letter cells as laid out now (the segment's letters; a label shown whole, all of its letters).</summary>
+    private void Hold(TMP_Text text, Occurrence occurrence, int segment)
+    {
+        TMP_TextInfo info = text.textInfo;
+        Vector2 min = new Vector2(float.MaxValue, float.MaxValue), max = new Vector2(float.MinValue, float.MinValue);
+        for (int i = 0; i < info.characterCount; i++)
+        {
+            TMP_CharacterInfo c = info.characterInfo[i];
+            int at = c.index - occurrence.ShownStart;
+            if (at < 0 || at >= occurrence.ShownLength || (segment >= 0 && (at >= occurrence.SegmentOf.Count || occurrence.SegmentOf[at] != segment)))
+                continue;
+            min = Vector2.Min(min, new Vector2(Mathf.Min(c.origin, c.xAdvance), c.descender));
+            max = Vector2.Max(max, new Vector2(Mathf.Max(c.origin, c.xAdvance), c.ascender));
+            _heldZ = c.bottomLeft.z;
+        }
+        _heldText = min.x <= max.x ? text : null;
+        _heldOccurrence = occurrence;
+        _heldSegment = segment;
+        _heldMin = min;
+        _heldMax = max;
+    }
+
+    /// <summary>True when the screen point lies inside the held word's box as the desk camera draws it now.</summary>
+    private bool InHeldBox(Vector2 position)
+    {
+        if (_deskCamera == null)
+            return false;
+        Transform t = _heldText.transform;
+        Vector2 At(float x, float y) => _deskCamera.WorldToScreenPoint(t.TransformPoint(new Vector3(x, y, _heldZ)));
+        return InQuad(position, At(_heldMin.x, _heldMin.y), At(_heldMin.x, _heldMax.y), At(_heldMax.x, _heldMax.y), At(_heldMax.x, _heldMin.y));
     }
 
     /// <summary>True when <paramref name="p"/> lies inside the convex quad a-b-c-d (either winding; a degenerate quad holds nothing).</summary>

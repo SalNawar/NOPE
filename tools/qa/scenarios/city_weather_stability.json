@@ -1,0 +1,111 @@
+{
+  "name": "city_weather_stability",
+  "owner": "CITY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "CITY-WEATHER: the city at 12:00 clear and in rain, in the city view (A) and in the hall windows. Stills city_clear_1200, city_rain_1200, window_clear_1200, window_rain_1200."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "note",
+      "text": "CITY-39: a collapsed timeline (stability 0) always rains on the city; the draw is not forced. Stills city_unstable_rain_1920x1080 and city_unstable_rain_1280x1024."
+    },
+    {
+      "op": "cheat",
+      "name": "SetStability",
+      "f": 0
+    },
+    {
+      "op": "weather",
+      "f": -1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "city_unstable_rain_1920x1080"
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "city_unstable_rain_1280x1024"
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}

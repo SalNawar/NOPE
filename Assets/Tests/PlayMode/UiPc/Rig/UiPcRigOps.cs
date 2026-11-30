@@ -66,6 +66,7 @@ public static class UiPcRigOps
         QaRunner.RegisterOp("uipcReverseOpen", ReverseOpen);
         QaRunner.RegisterOp("uipcReverseClose", ReverseClose);
         QaRunner.RegisterOp("uipcWindows", Windows);
+        QaRunner.RegisterOp("uipcSweep", Sweep);
         QaRunner.RegisterOp("uipcOrder", Order);
         QaRunner.RegisterOp("uipcEnter", Enter);
         QaRunner.RegisterOp("uipcZoom", Zoom);
@@ -74,6 +75,7 @@ public static class UiPcRigOps
         QaRunner.RegisterOp("uipcTray", Tray);
         QaRunner.RegisterOp("portalWearArrange", PortalWearArrange);
         QaRunner.RegisterOp("portalWearSelect", PortalWearSelect);
+        QaRunner.RegisterOp("ordersTopCut", OrdersTopCut);
         QaRunner.RegisterOp("portalWearService", PortalWearService);
         QaRunner.RegisterOp("portalWearUse", PortalWearUse);
         QaRunner.RegisterOp("portalWearDay", PortalWearDay);
@@ -644,6 +646,166 @@ public static class UiPcRigOps
         return (most, edge);
     }
 
+    /// <summary>
+    /// use-pc sweep: every app opened from Start with its open motion recorded (seq/sweep_&lt;id&gt;_open), then its title bar dragged past each edge
+    /// of the glass, maximised, restored and closed. The window and its close button must stay on the glass on every frame and the title bar
+    /// must stay on the glass at the end of every drag; a still after each edge. Names the app and the edge of every fault.
+    /// </summary>
+    private static IEnumerator Sweep(QaRunner runner, QaStep step)
+    {
+        DesktopShell shell = QaGame.Find<DesktopShell>();
+        DesktopWindowManager manager = QaGame.Find<DesktopWindowManager>();
+        Transform start = shell != null ? FindDeep(shell.transform, "StartButton") : null;
+        Transform menu = shell != null ? FindDeep(shell.transform, "StartMenu") : null;
+        if (start == null || menu == null || manager == null)
+        {
+            runner.Assert("sweep", Owner, false, "no Start button, menu or window manager", "the PC must be open in the office");
+            yield break;
+        }
+        var faults = new List<string>();
+        int apps = 0;
+        foreach (string id in DesktopAppIds.DefaultOrder)
+        {
+            yield return LensHome(runner);
+            foreach (DesktopWindow earlier in OpenWindows()) // the still of an app shows that app alone (the windows stay open for the taskbar count)
+                if (!earlier.IsMinimised) earlier.Minimise();
+            yield return ClickObject(runner, start);
+            yield return QaGame.Frames(3);
+            Transform entry = menu.Find("App_" + id);
+            if (entry == null || !entry.gameObject.activeInHierarchy)
+            {
+                yield return runner.Input.Tap(Key.Escape);
+                continue;
+            }
+            runner.Recorder.CaptureWidth = SeqRecorder.DefaultWidth;
+            runner.Recorder.Begin(System.IO.Path.Combine(runner.OutDir, "seq", "sweep_" + id + "_open"));
+            yield return ClickObject(runner, entry);
+            yield return QaGame.Frames(45);
+            runner.Recorder.Stop();
+            yield return QaGame.Frames(60);
+            apps++;
+            DesktopWindow w = manager.FocusedWindow;
+            if (w == null)
+            {
+                faults.Add(id + ": no window in front");
+                continue;
+            }
+            var rt = (RectTransform)w.transform;
+            var glass = w.GetComponentInParent<Canvas>(true)?.rootCanvas.transform as RectTransform;
+            yield return Still(runner, "sweep_" + id + "_rest");
+            if (id == DesktopAppIds.Settings)
+            {
+                // use-pc: one track width and one start x for the five sliders (a label's text had moved each track)
+                // measured in the pixels of the desktop canvas camera (world units hid a 34 px spread), per column
+                Camera cam = glass != null ? glass.GetComponent<Canvas>().worldCamera : null;
+                var columns = new Dictionary<Transform, List<Vector2>>(); // per column: (start x, width)
+                int count = 0;
+                foreach (Slider slider in w.GetComponentsInChildren<Slider>(false))
+                {
+                    var c = new Vector3[4];
+                    ((RectTransform)slider.transform).GetWorldCorners(c);
+                    float x0 = RectTransformUtility.WorldToScreenPoint(cam, c[0]).x, x1 = RectTransformUtility.WorldToScreenPoint(cam, c[2]).x;
+                    Transform column = slider.transform.parent.parent;
+                    if (!columns.TryGetValue(column, out List<Vector2> list))
+                        columns[column] = list = new List<Vector2>();
+                    list.Add(new Vector2(x0, x1 - x0));
+                    count++;
+                }
+                float spreadW = 0f, spreadL = 0f;
+                foreach (List<Vector2> list in columns.Values)
+                {
+                    spreadL = Mathf.Max(spreadL, Mathf.Max(list.ConvertAll(v => v.x).ToArray()) - Mathf.Min(list.ConvertAll(v => v.x).ToArray()));
+                    spreadW = Mathf.Max(spreadW, Mathf.Max(list.ConvertAll(v => v.y).ToArray()) - Mathf.Min(list.ConvertAll(v => v.y).ToArray()));
+                }
+                runner.Assert("settings.sliders." + Screen.width, Owner, count == 5 && spreadW < 2f && spreadL < 2f,
+                    $"{count} sliders in {columns.Count} columns, track widths differ by {spreadW:0.0} px, starts by {spreadL:0.0} px within a column (canvas camera px)",
+                    "use-pc: the Settings sliders share one track width");
+            }
+            Transform header = FindDeep(w.transform, "Header");
+            if (header != null && glass != null && id != DesktopAppIds.Investigation)
+            {
+                Rect gr = glass.rect;
+                var corners = new Vector3[4];
+                glass.GetWorldCorners(corners);
+                // screen targets: far past each edge of the glass (the pointer is clamped to the screen by the rig)
+                var targets = new[] { ("left", new Vector2(2f, (corners[0].y + corners[1].y) / 2f)), ("right", new Vector2(Screen.width - 2f, (corners[0].y + corners[1].y) / 2f)),
+                    ("top", new Vector2((corners[0].x + corners[2].x) / 2f, Screen.height - 2f)), ("bottom", new Vector2((corners[0].x + corners[2].x) / 2f, 2f)) };
+                foreach ((string edge, Vector2 to) in targets)
+                {
+                    Vector2? from = QaGame.ScreenPoint(header.gameObject);
+                    if (!from.HasValue) { faults.Add($"{id}: header not on screen before drag {edge}"); break; }
+                    runner.Recorder.Begin(System.IO.Path.Combine(runner.OutDir, "seq", $"sweep_{id}_drag_{edge}"));
+                    float worst = 0f; string worstEdge = "";
+                    QaPath path = QaPaths.Drag(QaPathKind.Plain, from.Value, to, new Vector2(Screen.width, Screen.height));
+                    yield return runner.Input.Play(path, i =>
+                    {
+                        (float p, string e) = PastEdge(rt, glass);
+                        if (p > worst) { worst = p; worstEdge = e; }
+                    });
+                    yield return QaGame.Frames(20);
+                    runner.Recorder.Stop();
+                    (float past, string pe) = PastEdge(rt, glass);
+                    var hc = new Vector3[4];
+                    ((RectTransform)header).GetWorldCorners(hc);
+                    (float hp, string he) = PastEdge((RectTransform)header, glass);
+                    if (past > 0.5f || hp > 0.5f)
+                        faults.Add($"{id}: after drag to {edge}: window {past:0.0} past {pe}, title bar {hp:0.0} past {he}");
+                    yield return Still(runner, $"sweep_{id}_drag_{edge}");
+                }
+                if (w.IsOpen && !w.IsMaximised)
+                {
+                    w.ToggleMaximise();
+                    yield return QaGame.Frames(40);
+                    (float mp, string me) = PastEdge(rt, glass);
+                    if (mp > 0.5f) faults.Add($"{id}: maximised, {mp:0.0} past {me}");
+                    yield return Still(runner, $"sweep_{id}_max");
+                    w.ToggleMaximise();
+                    yield return QaGame.Frames(40);
+                    (float rp, string re) = PastEdge(rt, glass);
+                    if (rp > 0.5f) faults.Add($"{id}: restored, {rp:0.0} past {re}");
+                    yield return Still(runner, $"sweep_{id}_restored");
+                }
+            }
+            var close = (Button)typeof(DesktopWindow).GetField("closeButton", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(w);
+            if (close != null && w.IsOpen && id != DesktopAppIds.Investigation) // the Lens screen has no title bar by design
+            {
+                runner.Recorder.Begin(System.IO.Path.Combine(runner.OutDir, "seq", "sweep_" + id + "_close"));
+                yield return ClickObject(runner, close.transform);
+                yield return QaGame.Frames(6);
+                // use-pc: while the window fades, every graphic in it fades with it (a ghost that outlives its window is a fault)
+                var group = w.GetComponent<CanvasGroup>();
+                float windowAlpha = group != null ? group.alpha : 1f;
+                string ghost = null;
+                if (group != null && windowAlpha < 0.9f)
+                    foreach (Graphic g in w.GetComponentsInChildren<Graphic>(false))
+                    {
+                        if (g.canvasRenderer.cull || g.color.a < 0.05f)
+                            continue;
+                        float inherited = g.canvasRenderer.GetInheritedAlpha();
+                        if (inherited > windowAlpha + 0.15f)
+                        {
+                            ghost = $"{g.transform.name} alpha {inherited:0.00} while its window is at {windowAlpha:0.00}";
+                            break;
+                        }
+                    }
+                if (ghost != null) faults.Add($"{id}: close ghost: {ghost}");
+                yield return QaGame.Frames(24);
+                runner.Recorder.Stop();
+                if (w.IsOpen) faults.Add($"{id}: still open after the close button");
+            }
+        }
+        runner.Assert("sweep." + QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "pc" : step.name), Owner, faults.Count == 0,
+            faults.Count == 0 ? $"{apps} apps swept, no window or title bar off the glass" : string.Join("; ", faults),
+            "use-pc: every window stays on the glass when dragged past an edge, maximised and restored, and closes by its button");
+    }
+
+    /// <summary>A still saved under the run's stills folder, waited for.</summary>
+    private static IEnumerator Still(QaRunner runner, string name)
+    {
+        runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{name}_{Screen.width}x{Screen.height}.png"));
+        yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+    }
+
     /// <summary>A click on the bezel's left band (between its edge and the glass): the PC closes.</summary>
     private static IEnumerator Bezel(QaRunner runner, QaStep step)
     {
@@ -687,6 +849,8 @@ public static class UiPcRigOps
         foreach (string id in DesktopAppIds.DefaultOrder)
         {
             yield return LensHome(runner);
+            foreach (DesktopWindow earlier in OpenWindows()) // the still of an app shows that app alone (the windows stay open for the taskbar count)
+                if (!earlier.IsMinimised) earlier.Minimise();
             yield return ClickObject(runner, start);
             yield return QaGame.Frames(3);
             Transform entry = menu.Find("App_" + id);
@@ -708,6 +872,8 @@ public static class UiPcRigOps
                 if (((RectTransform)front.transform).rect == before && front.transform.position == beforePos)
                     break;
             }
+            runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"app_{id}_{Screen.width}x{Screen.height}.png")); // pc-28: each window as the player sees it
+            yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the app still");
             RectTransform glass = front != null ? front.GetComponentInParent<Canvas>(true)?.rootCanvas.transform as RectTransform : null;
             if (glass == null)
                 misfit.Add(id + ": no window in front");
@@ -721,6 +887,30 @@ public static class UiPcRigOps
                 var close = (Button)typeof(DesktopWindow).GetField("closeButton", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(front);
                 if (!lens && (close == null || front.GetComponentInChildren<WindowDrag>(true) == null))
                     misfit.Add($"{id}: no close button or no draggable title bar (pc-25)");
+                WindowDrag bar = lens || front.IsMaximised ? null : front.GetComponentInChildren<WindowDrag>(true);
+                if (bar != null && QaGame.ScreenRect(bar.gameObject) is Rect barRect)
+                {
+                    Vector2 from = ((RectTransform)front.transform).anchoredPosition; // canvas units: a world-space canvas scales a 30 px drag below one world unit
+                    Vector2 grab = barRect.center;
+                    // Move toward the side of the layer with the most free room: a window as tall as its layer cannot move up or down (the clamp, by design).
+                    Rect own = QaGame.ScreenRect(front.gameObject) ?? barRect;
+                    Rect layer = QaGame.ScreenRect(front.transform.parent.gameObject) ?? own;
+                    Vector2 room = new Vector2(layer.xMin - own.xMin, layer.yMin - own.yMin);
+                    Vector2 roomFar = new Vector2(layer.xMax - own.xMax, layer.yMax - own.yMax);
+                    Vector2 toward = Vector2.zero;
+                    if (Mathf.Max(-room.x, roomFar.x, -room.y, roomFar.y) >= 20f)
+                    {
+                        bool horizontal = Mathf.Max(-room.x, roomFar.x) >= Mathf.Max(-room.y, roomFar.y);
+                        toward = horizontal ? new Vector2(roomFar.x > -room.x ? 1f : -1f, 0f) : new Vector2(0f, roomFar.y > -room.y ? 1f : -1f);
+                    }
+                    runner.Input.Set(grab, true);
+                    yield return QaGame.Frames(2); // the game sees the press at the grab point before the pointer moves
+                    yield return runner.Input.MoveTo(grab + toward * 30f, 6);
+                    runner.Input.Set(runner.Input.Position, false);
+                    yield return QaGame.Frames(3);
+                    if (toward != Vector2.zero && (((RectTransform)front.transform).anchoredPosition - from).sqrMagnitude < 1f)
+                        misfit.Add($"{id}: the title bar drag did not move the window by {((RectTransform)front.transform).anchoredPosition - from} canvas units (pc-25)");
+                }
             }
             yield return LensHome(runner);
         }
@@ -1029,6 +1219,33 @@ public static class UiPcRigOps
             yield return QaGame.Frames(5);
         }
         runner.Assert("portalWear.select", "PORTAL-WEAR", inView && orders.Chosen != null, node == null ? "no card for repair_portal_02" : $"card in view {inView}, chosen {orders.Chosen ?? "none"}", "the Portals card is scrolled into view and chosen by the mouse");
+    }
+
+    /// <summary>At rest, no Orders card straddles the tree view's top edge (sweep 1129 fault 15); a card cut at the bottom edge is counted and shown, not failed.</summary>
+    private static IEnumerator OrdersTopCut(QaRunner runner, QaStep step)
+    {
+        OrdersWindow orders = QaGame.Find<OrdersWindow>();
+        TreeScrollRect view = orders != null ? orders.GetComponentInChildren<TreeScrollRect>(true) : null;
+        Rect? port = view != null && view.viewport != null ? QaGame.ScreenRect(view.viewport.gameObject) : null;
+        int top = 0, bottom = 0, seen = 0;
+        if (port.HasValue)
+            foreach (Transform t in view.content.GetComponentsInChildren<Transform>(false))
+            {
+                if (!t.name.StartsWith("Node_"))
+                    continue;
+                Rect? r = QaGame.ScreenRect(t.gameObject);
+                if (!r.HasValue)
+                    continue;
+                seen++;
+                Rect p = port.Value;
+                if (r.Value.yMin < p.yMax - 2f && r.Value.yMax > p.yMax + 2f)
+                    top++;
+                if (r.Value.yMin < p.yMin - 2f && r.Value.yMax > p.yMin + 2f)
+                    bottom++;
+            }
+        runner.Assert("orders.topCut", "ORDERS-TOP", port.HasValue && seen > 0 && top == 0, $"{seen} cards, {top} cut at the top edge, {bottom} cut at the bottom edge",
+            "the tree rests on a row top, so no card is cut at the view's top edge");
+        yield return null;
     }
 
     /// <summary>With portal 02's card chosen: one click on the action button orders the service once: the cost leaves the wallet, the wear is back to 0 and tomorrow's maintenance is booked.</summary>

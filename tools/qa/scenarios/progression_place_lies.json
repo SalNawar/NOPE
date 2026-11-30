@@ -1,0 +1,127 @@
+{
+  "name": "progression_place_lies",
+  "owner": "gameplay-progression-42",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "gameplay-progression-42: the fake displaced lie (FakeDisplaced) waits for day 20, so day 19 teaches the Intake Declaration, the books and one place lie (FalseOrigin). Stills of the day 19 and the day 20 desk at 1920x1080 and 1280x1024. The resolution is set back to 1920x1080 before the jump to day 20, so the day load is not an untagged lens re-fit at 1280x1024."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 19
+    },
+    {
+      "op": "waitOffice",
+      "n": 19,
+      "f": 240
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "cheatCheck",
+      "name": "daylie",
+      "target": "FakeDisplaced",
+      "n": 0
+    },
+    {
+      "op": "cheatCheck",
+      "name": "daylie",
+      "target": "FalseOrigin",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "d19_1920"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "d19_1280"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "jumpDay",
+      "n": 20
+    },
+    {
+      "op": "waitOffice",
+      "n": 20,
+      "f": 240
+    },
+    {
+      "op": "wait",
+      "f": 2.0
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "cheatCheck",
+      "name": "daylie",
+      "target": "FakeDisplaced",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "d20_1920"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "d20_1280"
+    }
+  ]
+}

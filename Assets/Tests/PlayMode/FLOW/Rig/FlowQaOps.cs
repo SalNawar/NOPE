@@ -100,6 +100,8 @@ public static class FlowQaOps
             QaRunner.RegisterOp("qaSnap", Snap);
         if (!QaRunner.IsKnownOp("qaTexts"))
             QaRunner.RegisterOp("qaTexts", Texts);
+        if (!QaRunner.IsKnownOp("qaHas"))
+            QaRunner.RegisterOp("qaHas", Has);
         if (!QaRunner.IsKnownOp("qaMotion"))
             QaRunner.RegisterOp("qaMotion", Motion);
         if (!QaRunner.IsKnownOp("qaSkipUntil"))
@@ -341,6 +343,33 @@ public static class FlowQaOps
         public string Words;
         public float Cap;
         public readonly List<string> Flags = new List<string>();
+    }
+
+    /// <summary>qaHas (name, text): asserts that a visible text on screen contains <c>text</c> (case blind).</summary>
+    private static IEnumerator Has(QaRunner runner, QaStep step)
+    {
+        yield return QaGame.Frames(3);
+        var screen = new Rect(0f, 0f, UnityEngine.Screen.width, UnityEngine.Screen.height);
+        string hit = null;
+        foreach (TMP_Text t in Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+        {
+            Shown s = Read(t, screen, 0f);
+            if (s != null && !s.Flags.Any(f => f.StartsWith("covered", StringComparison.Ordinal)) && s.Words.IndexOf(step.text, StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                hit = s.Words;
+                break;
+            }
+
+            // The PC desktop is drawn by the clone camera into a render texture, so no office camera sees it: read it by canvas, as qaTexts does.
+            if (s == null && t.canvas != null && t.isActiveAndEnabled && t.color.a >= 0.05f && GroupAlpha(t.transform) >= 0.05f && PathOf(t).Contains("PcDesktop")
+                && t.GetParsedText().IndexOf(step.text, StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                hit = t.GetParsedText();
+                break;
+            }
+        }
+        runner.Assert($"has.{step.name}", Owner, hit != null, hit != null ? $"'{Short(hit)}'" : "not shown",
+            hit != null ? $"'{step.text}' is on screen" : $"no visible text holds '{step.text}'");
     }
 
     private static IEnumerator Texts(QaRunner runner, QaStep step)

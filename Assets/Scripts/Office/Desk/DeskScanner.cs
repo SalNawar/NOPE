@@ -75,8 +75,6 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
 
     private Spring _lid;
     private Quaternion _lidRest = Quaternion.identity;
-    private Transform _paintedLid;
-    private Quaternion _paintedOpen = Quaternion.identity;
     private bool _lidOpen, _near, _scanning, _rested;
     private float _sinceScan = float.PositiveInfinity, _refused;
     private int _count = -1;
@@ -106,8 +104,17 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
         ShowCount(0);
     }
 
-    /// <summary>The sweep at <paramref name="progress"/> of a running scan (0 to 1: the bar crosses the glass), or hidden (below 0: no scan). A scan's start shuts the lid and plays the xerox scan; its end opens the lid again.</summary>
-    public void Sweep(float progress)
+    /// <summary>The bar's own height (local y, as the binder fitted it): it runs there, or just over a thicker paper's face.</summary>
+    private float _barRest = float.NaN;
+
+    /// <summary>How far over the scanning paper's face the bar runs (metres).</summary>
+    private const float BarOverFace = 0.001f;
+
+    /// <summary>The lid spring's distance from shut (0 to 1) under which the scan light may show: the lid plate hides it only once it is shut (a 1 degree swing of the 60 degree lid).</summary>
+    private const float LidShut = 0.015f;
+
+    /// <summary>The sweep at <paramref name="progress"/> of a running scan (0 to 1: the bar crosses the glass), or hidden (below 0: no scan), over the scanning paper's face at <paramref name="faceTop"/> (world y; NaN: none): use-scanner 2026-11-30, the bar ran 3.5 mm over the bed and an open passport (6 mm) hid it, so the light never crossed the paper. A scan's start shuts the lid and plays the xerox scan; its end opens the lid again. <paramref name="barVisible"/> false (the office view) keeps the bar hidden: the raised bar's parallax under the office camera put it 12 to 14 px past the glass (desk-interaction-11).</summary>
+    public void Sweep(float progress, float faceTop = float.NaN, bool barVisible = true)
     {
         Rest();
         bool on = progress >= 0f;
@@ -127,27 +134,19 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
             ShowCount(ScannerLid.Count(progress));
         if (sweepBar == null)
             return;
-        if (sweepBar.gameObject.activeSelf != on)
-            sweepBar.gameObject.SetActive(on);
-        if (!on)
+        // The light waits for the lid to shut: it drew across the swinging lid plate (use-scanner round 1).
+        bool show = on && barVisible && Mathf.Abs(_lid.Value) < LidShut;
+        if (sweepBar.gameObject.activeSelf != show)
+            sweepBar.gameObject.SetActive(show);
+        if (!show)
             return;
         Vector3 p = sweepBar.localPosition;
-        sweepBar.localPosition = new Vector3(p.x, p.y, Mathf.Lerp(sweepZ.x, sweepZ.y, Mathf.Clamp01(progress)));
-    }
-
-    /// <summary>
-    /// Binds the painted desk's lid (<paramref name="lid"/>, baked standing open about its hinge) to the lid's spring: it rests shut (its
-    /// parent's own turn, the identity) and opens to its baked pose (no wider than MotionKnobs.scannerPaintedLidAngle) as the lid opens, so no open lid is cut at the screen's edge in the
-    /// desk view (wave-f-rests, desk-interaction-10).
-    /// </summary>
-    public void BindPaintedLid(Transform lid)
-    {
-        _paintedLid = lid;
-        // Opens no wider than MotionKnobs.scannerPaintedLidAngle: the baked pose swings the lid out past the frame's right edge in the desk view.
-        Quaternion baked = lid.localRotation;
-        float bakedAngle = Quaternion.Angle(Quaternion.identity, baked);
-        _paintedOpen = bakedAngle > UiMotion.Knobs.scannerPaintedLidAngle ? Quaternion.Slerp(Quaternion.identity, baked, UiMotion.Knobs.scannerPaintedLidAngle / bakedAngle) : baked;
-        lid.localRotation = Quaternion.SlerpUnclamped(Quaternion.identity, _paintedOpen, _lid.Value);
+        if (float.IsNaN(_barRest))
+            _barRest = p.y;
+        sweepBar.localPosition = new Vector3(p.x, _barRest, Mathf.Lerp(sweepZ.x, sweepZ.y, Mathf.Clamp01(progress)));
+        Vector3 w = sweepBar.position;
+        if (!float.IsNaN(faceTop) && w.y < faceTop + BarOverFace)
+            sweepBar.position = new Vector3(w.x, faceTop + BarOverFace, w.z);
     }
 
     /// <summary>A dragged paper's pointer is near the scanner (<paramref name="near"/>: DeskController while a paper is dragged; false when it is let go): the lid opens for it.</summary>
@@ -175,16 +174,13 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
             if (lid != null)
                 PlayCue(open ? SoundCues.ScannerLidOpen : SoundCues.ScannerLidClose, open ? lidOpenSound : lidCloseSound);
         }
-        if ((lid != null || _paintedLid != null) && !_lid.AtRest)
+        if (lid != null && !_lid.AtRest)
         {
             if (UiMotion.Amount.Still)
                 _lid.Snap(_lid.Target);
             else
                 _lid.Step(dt, knobs.Get(knobs.scannerLidFeel), 1e-3f, 0.02f);
-            if (lid != null)
-                lid.localRotation = Quaternion.AngleAxis(knobs.scannerLidAngle * _lid.Value, Vector3.right) * _lidRest;
-            if (_paintedLid != null)
-                _paintedLid.localRotation = Quaternion.SlerpUnclamped(Quaternion.identity, _paintedOpen, _lid.Value);
+            lid.localRotation = Quaternion.AngleAxis(knobs.scannerLidAngle * _lid.Value, Vector3.right) * _lidRest;
         }
         if (_refused > 0f)
         {
@@ -200,7 +196,7 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
         if (_scanning && _spill.Length > 0)
         {
             _block ??= new MaterialPropertyBlock();
-            float glow = 0.75f + 0.25f * Mathf.Sin(UiMotion.Now * 40f);
+            float glow = 0.75f + 0.25f * Mathf.Sin(UiMotion.Now * 6.2832f);
             foreach (Renderer r in _spill)
             {
                 r.GetPropertyBlock(_block);

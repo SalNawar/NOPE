@@ -487,19 +487,20 @@ public sealed class DeskStampTray : MonoBehaviour
         return root;
     }
 
-    /// <summary>The word plate's width over its dater's width, its height over its width, its thickness (metres) and its text's share of the plate: wide enough that APPROVED keeps a cap height of 11 px at 1080p in the stamp view (the stamp-plates-ink run).</summary>
-    private const float PlateOverhang = 1.3f, PlateAspect = 0.3f, PlateThickness = 0.004f, PlateTextShare = 0.9f;
+    /// <summary>The word plate's width over its face's width, its height over its width, its largest height over the face's height, its thickness (metres), its text's share of the plate and the height stretch of its word (a condensed engraving: the word is as wide as the barrel lets it be, so only a taller letter reads larger) and the share of the face's width that the plate's centre sits toward the dater's handle end (the barrel's flat top lies off the bounds' centre, measured in the stamp view).</summary>
+    private const float PlateWidthShare = 1.05f, PlateAspect = 0.3f, PlateDepthShare = 0.6f, PlateThickness = 0.002f, PlateTextShare = 0.96f, PlateCondense = 1.25f, PlateShift = 0.19f;
 
     /// <summary>
     /// Puts the verdict word on the dater <paramref name="kind"/> as a 3D plate
-    /// (D63; Saleh: the stamps carry their words): a cream slab
-    /// <see cref="PlateThickness"/> thick on top of its painted look
-    /// <paramref name="look"/>, turned to <paramref name="facing"/> (the
-    /// readout's lean, so it reads from the chair), the word on it in the
-    /// verdict's ink and the daters' own font. It rides the dater's root (a
-    /// lift, a stroke and the way back), has no click box and is no old part of
-    /// the painted desk (its name's "StandIn_" prefix). Does nothing without
-    /// the dater, its look or the font.
+    /// (D63; Saleh: the stamps carry their words, and a label is part of the
+    /// object, never a UI overlay): a lit cream plate <see cref="PlateThickness"/>
+    /// thick, flush on the face of its painted look <paramref name="look"/>
+    /// that looks most toward the chair's eye (<paramref name="facing"/>: the
+    /// readouts' lean), the word on it in the verdict's ink and the
+    /// daters' own font. It rides the dater's root (a lift, a stroke and the way
+    /// back), so it moves, tilts and lights with the dater; it has no click box
+    /// and is no old part of the painted desk (its name's "StandIn_" prefix).
+    /// Does nothing without the dater, its look or the font.
     /// </summary>
     public void WearWord(DeskStamp kind, Renderer[] look, Quaternion facing)
     {
@@ -507,33 +508,57 @@ public sealed class DeskStampTray : MonoBehaviour
         if (click == null || look == null || look.Length == 0 || daterFont == null)
             return;
         Transform root = click.transform;
-        Bounds b = look[0].bounds;
+        bool any = false;
+        Bounds b = default; // the look's bounds in the dater's own space, so the plate keeps to its faces however the dater stands
         foreach (Renderer r in look)
-            b.Encapsulate(r.bounds);
-        Vector3 right = facing * Vector3.right;
-        float across = Mathf.Abs(right.x) * b.size.x + Mathf.Abs(right.z) * b.size.z;
-        float width = across * PlateOverhang, height = width * PlateAspect;
+        {
+            Bounds lb = r.localBounds;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 corner = root.InverseTransformPoint(r.transform.TransformPoint(new Vector3((i & 1) == 0 ? lb.min.x : lb.max.x, (i & 2) == 0 ? lb.min.y : lb.max.y, (i & 4) == 0 ? lb.min.z : lb.max.z)));
+                if (!any)
+                    b = new Bounds(corner, Vector3.zero);
+                else
+                    b.Encapsulate(corner);
+                any = true;
+            }
+        }
+        Vector3 view = facing * Vector3.back, normal = Vector3.up; // the line's text faces up and toward the chair: the plate takes the dater's own face that looks most that way
+        foreach (Vector3 axis in new[] { Vector3.right, Vector3.left, Vector3.up, Vector3.down, Vector3.forward, Vector3.back })
+            if (Vector3.Dot(root.TransformDirection(axis), view) > Vector3.Dot(root.TransformDirection(normal), view))
+                normal = axis;
+        Vector3 normalWorld = root.TransformDirection(normal).normalized;
+        Vector3 upWorld = Vector3.ProjectOnPlane(facing * Vector3.up, normalWorld);
+        if (upWorld.sqrMagnitude < 1e-6f)
+            upWorld = Vector3.ProjectOnPlane(Vector3.up, normalWorld);
+        Quaternion turn = Quaternion.LookRotation(-normalWorld, upWorld.normalized); // flush on the face, its words reading from the chair
+        Vector3 scale = root.lossyScale;
+        float Span(Vector3 along) // the look's extent (metres) along a world direction
+        {
+            Vector3 l = root.InverseTransformDirection(along);
+            return Mathf.Abs(l.x) * b.size.x * scale.x + Mathf.Abs(l.y) * b.size.y * scale.y + Mathf.Abs(l.z) * b.size.z * scale.z;
+        }
+        float width = Span(turn * Vector3.right) * PlateWidthShare, height = Mathf.Min(width * PlateAspect, Span(turn * Vector3.up) * PlateDepthShare);
         bool approved = kind == DeskStamp.Approved;
 
         var holder = new GameObject("StandIn_WordPlate").transform;
         holder.SetParent(root, false);
         holder.gameObject.layer = root.gameObject.layer;
-        holder.SetPositionAndRotation(new Vector3(b.center.x, b.max.y, b.center.z) - right * ((width - across) / 2f) + Up * (PlateThickness + height * 0.2f), facing); // the plate's right edge is the dater's: it overhangs to the left only, so it stays in the frame at 5:4
-        Vector3 s = root.lossyScale;
-        holder.localScale = new Vector3(1f / Mathf.Max(1e-6f, s.x), 1f / Mathf.Max(1e-6f, s.y), 1f / Mathf.Max(1e-6f, s.z));
+        holder.SetPositionAndRotation(root.TransformPoint(b.center + Vector3.Scale(normal, b.extents)) - turn * Vector3.right * (Span(turn * Vector3.right) * PlateShift), turn); // it rides the dater, so it tilts with it
+        holder.localScale = new Vector3(1f / Mathf.Max(1e-6f, scale.x), 1f / Mathf.Max(1e-6f, scale.y), 1f / Mathf.Max(1e-6f, scale.z));
 
         var slab = new GameObject("Slab", typeof(MeshFilter), typeof(MeshRenderer));
         slab.transform.SetParent(holder, false);
         slab.layer = holder.gameObject.layer;
         slab.GetComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
         slab.transform.localScale = new Vector3(width, height, PlateThickness);
-        slab.transform.localPosition = new Vector3(0f, 0f, PlateThickness / 2f);
-        var material = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name = "Dater word plate (runtime)" };
+        slab.transform.localPosition = new Vector3(0f, 0f, -PlateThickness / 2f); // on the face, toward the chair
+        var material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Dater word plate (runtime)" }; // lit: it shades and takes shadows as the dater does
         material.SetColor("_BaseColor", new Color(0.8f, 0.76f, 0.66f, 1f));
+        material.SetFloat("_Smoothness", 0.35f);
         var slabRenderer = slab.GetComponent<MeshRenderer>();
         slabRenderer.sharedMaterial = material;
         slabRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        slabRenderer.receiveShadows = false;
         Destroy(slab.GetComponent<Collider>());
 
         var word = new GameObject("Word").AddComponent<TextMeshPro>();
@@ -548,9 +573,10 @@ public sealed class DeskStampTray : MonoBehaviour
         word.margin = Vector4.zero;
         word.enableAutoSizing = true;
         word.fontSizeMin = 0.01f;
-        word.fontSizeMax = height * PlateTextShare / 0.1f; // PaintedReadout.EmPerFontSize: a font size of 1 is an em of 0.1 m
-        word.rectTransform.sizeDelta = new Vector2(width * PlateTextShare, height * PlateTextShare);
-        word.rectTransform.localPosition = new Vector3(0f, 0f, -0.0002f);
+        word.fontSizeMax = height * PlateTextShare / PlateCondense / 0.1f; // PaintedReadout.EmPerFontSize: a font size of 1 is an em of 0.1 m
+        word.rectTransform.sizeDelta = new Vector2(width * PlateTextShare, height * PlateTextShare / PlateCondense);
+        word.transform.localScale = new Vector3(1f, PlateCondense, 1f); // taller than wide, within the same plate
+        word.rectTransform.localPosition = new Vector3(0f, 0f, -PlateThickness - 0.0002f); // printed on the plate's front
         word.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
     }
 
@@ -1275,6 +1301,9 @@ public sealed class DeskStampTray : MonoBehaviour
     /// <summary>True while the hint was last laid for a lifted paper (it hides then).</summary>
     private bool _hintLifted;
 
+    /// <summary>The plate words' alpha now (1 shown, 0 hidden while a paper is lifted to read).</summary>
+    private float _wordAlpha = 1f;
+
     /// <summary>Moves the cradles, each dater (the stroke, the bounce, the way back, its answer to the hand, the wheels) and lets a note go once its time is up.</summary>
     private void Update()
     {
@@ -1288,10 +1317,17 @@ public sealed class DeskStampTray : MonoBehaviour
         if (DeskDocument.ReadLifted != _hintLifted)
         {
             _hintLifted = DeskDocument.ReadLifted;
+            Show();
+        }
+        // The plate words keep off a lifted paper's print (documents-27), eased over the lift's own seconds so they never pop (USE-PAPERS: they cut to 0 and 1 in one frame).
+        float wordGoal = _hintLifted ? 0f : 1f;
+        if (_wordAlpha != wordGoal)
+        {
+            float seconds = UiMotion.Amount.Still || config == null ? 0f : config.readClose.seconds;
+            _wordAlpha = seconds > 0f ? Mathf.MoveTowards(_wordAlpha, wordGoal, dt / seconds) : wordGoal;
             foreach ((TextMeshPro word, bool _) in _plateWords)
                 if (word != null)
-                    word.alpha = _hintLifted ? 0f : 1f; // the plate words keep off a lifted paper's print (documents-27)
-            Show();
+                    word.alpha = _wordAlpha;
         }
         Vector3? hand = Hand(out Ray pointer);
         foreach (Handle handle in _handles)
@@ -1536,7 +1572,7 @@ public sealed class DeskStampTray : MonoBehaviour
         bool want = open || away;
         if (want != _wasOpen || _rackRenderers.Length == 0)
         {
-            bool opening = want && !_wasOpen;
+            bool opening = want && !_wasOpen, closing = !want && _wasOpen;
             _wasOpen = want;
             _rackRenderers = rack.GetComponentsInChildren<Renderer>(true);
             if (opening)
@@ -1544,6 +1580,8 @@ public sealed class DeskStampTray : MonoBehaviour
                 _reach = Mathf.Max(_reach, OutOfFrameReach());
                 Sounds.Play(SoundCues.DrawerOpen);
             }
+            else if (closing)
+                Sounds.Play(SoundCues.DrawerClose); // the shut drawer was silent (stamp_drawer sound red)
         }
         _slide.Target = want ? 1f : 0f;
         if (UiMotion.Amount.Still)
@@ -1605,7 +1643,7 @@ public sealed class DeskStampTray : MonoBehaviour
         foreach (Handle h in _handles)
             away |= h == _carried || h.Stroke != Stroke.None || h.Returning;
         bool open = _passport >= 0; // the cradles stand on the case's first frame (R6, BUG-73b), the drawer out or not
-        MoveDrawer(dt, open && (deskView == null || deskView.IsOn), away);
+        MoveDrawer(dt, open && _flow.NeedsStamp && (deskView == null || deskView.IsOn), away); // the drawer shuts once the passport has its stamp (Saleh: "hide it when not needed")
         if (drawer == null || (_drawer.Closed && !open))
             return;
         DrawerEvents events = _drawer.Step(dt, open, UiMotion.Knobs, UiMotion.Amount.Still, away);

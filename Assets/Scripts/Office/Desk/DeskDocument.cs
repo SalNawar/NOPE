@@ -117,6 +117,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
             _physics.Shake(_config.refuseShakeDistance, _config.refuseShakeSeconds, _config.refuseShakeCycles);
     }
 
+    /// <summary>True while the paper's refusal shake runs (Shake).</summary>
+    public bool IsShaking => _physics.Shaking;
+
     /// <summary>The paper lands where it was carried (a hand-over's slap at the counter, BUG-49b): it stays rigid (no curl) and hops a little, as a full-speed drop does (PaperPhysics.Land); the slap's sound is FEEDBACK's (DeskEvents.DocumentLanded).</summary>
     public void Land()
     {
@@ -143,12 +146,25 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         into[3] = at + lying * new Vector3(half.x, half.y, 0f);
     }
 
-    /// <summary>The sheet eases from its size now to <paramref name="target"/>.</summary>
+    /// <summary>The sheet eases from its size now to <paramref name="target"/> (in resizeSeconds on the desk's spring).</summary>
     private void EaseTo(float target)
     {
         _sizeFrom = _sizeNow;
         _sizeTarget = target;
         _sizeElapsed = 0f;
+        _sizeSeconds = -1f;
+    }
+
+    /// <summary>
+    /// A docked paper on its way out of a machine (its carry out of <paramref name="seconds"/>) grows to its zone's size in
+    /// step with that carry (eased in and out, TransitCurve), so it lands at its rest size: no later growth on the mat
+    /// (scanner-eject). It stays docked (the machine's hold, its own lift) until the desk undocks it.
+    /// </summary>
+    public void GrowOutOfDock(float seconds)
+    {
+        _dockScale = ZoneScale(Zone);
+        EaseTo(_dockScale);
+        _sizeSeconds = seconds;
     }
 
     /// <summary>The lying sheet: lifted by the stack, holding the paper, its collider and the printed form.</summary>
@@ -265,6 +281,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>The sheet's scale now, the scale it eases toward and where the ease started.</summary>
     private float _sizeNow = 1f, _sizeTarget = 1f, _sizeFrom = 1f, _sizeElapsed;
 
+    /// <summary>The length of the size's ease when it follows a carry (GrowOutOfDock, eased in and out); below 0: resizeSeconds on the desk's spring.</summary>
+    private float _sizeSeconds = -1f;
+
     /// <summary>The sheet's scale when the running drag picked it up: the grab offset grows with the size from there (DeskDraggable.GrabScale).</summary>
     private float _sizeAtGrab = 1f;
 
@@ -332,6 +351,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
 
     /// <summary>The lying sheet (its scale is the zone's size).</summary>
     public Transform Sheet => sheet;
+
+    /// <summary>The world height of the paper's printed face (its quad's top; the root's height without one): what a light over it must clear (DeskScanner.Sweep).</summary>
+    public float FaceTop => paperQuad != null ? paperQuad.bounds.max.y : transform.position.y;
 
     /// <summary>How many pickable boxes the paper prints.</summary>
     public int SlotCount => _slots.Count;
@@ -419,9 +441,11 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         if (!Mathf.Approximately(_sizeNow, _sizeTarget))
         {
             _sizeElapsed += Time.deltaTime;
-            float seconds = MotionPreference.Reduced ? 0f : resizeSeconds;
+            bool withCarry = _sizeSeconds >= 0f;
+            float seconds = withCarry ? _sizeSeconds : MotionPreference.Reduced ? 0f : resizeSeconds; // with a carry: its own length, as the carry's position (DeskCarry smooth)
             float eased = seconds > 0f ? Mathf.Clamp01(_sizeElapsed / seconds) : 1f;
-            _sizeNow = eased >= 1f ? _sizeTarget : Mathf.LerpUnclamped(_sizeFrom, _sizeTarget, UiMotion.Ease(eased, UiMotion.Knobs.deskMoveFeel, seconds));
+            float shape = withCarry ? TransitCurve.Ease(eased) : UiMotion.Ease(eased, UiMotion.Knobs.deskMoveFeel, seconds);
+            _sizeNow = eased >= 1f ? _sizeTarget : Mathf.LerpUnclamped(_sizeFrom, _sizeTarget, shape);
             _feelDirty = true;
         }
         KeepHeldPointWhileGrowing();
@@ -516,7 +540,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
                     PlacePhoto(item.Rect, item.Size);
                     break;
                 case FormItemKind.Emblem:
-                    PlaceMark("Emblem", item.Rect, EmblemArt.Texture(item.Text), cover, TextLift);
+                    // after the fills, as the watermark: a fill over the page hid the large emblem of an art passport (alpha-blend queue order, not depth)
+                    OverTheFills(PlaceMark("Emblem", item.Rect, EmblemArt.Texture(item.Text), cover, TextLift));
                     break;
                 case FormItemKind.Watermark:
                     bool isSeal = Seals.TryParse(item.Text, out Seal mark);
@@ -1068,8 +1093,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// drawn now: the sheet turned to face the eye, moved toward it by
     /// <paramref name="ratio"/> (HeldOnTop: in front of every prop) and grown
     /// so it shows <paramref name="magnify"/> times its face-on size at rest
-    /// (ReadClose.Magnify: its smallest printed value and label, measured on
-    /// its texts, at the type bars, the paper inside the frame), its centre
+    /// (ReadClose.Fill: it fills the room above the bottom band), its centre
     /// at <paramref name="at"/> (ReadClose.Clamp: no edge leaves the screen,
     /// the bottom band clear). False when the paper is behind the eye.
     /// </summary>
@@ -1084,7 +1108,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         // face-on at its rest depth: pixels per metre there
         float perMetre = eye.pixelHeight / (2f * Mathf.Tan(eye.fieldOfView * 0.5f * Mathf.Deg2Rad) * centre.z);
         float h = worldH * perMetre, w = sheet.TransformVector(Size.x, 0f, 0f).magnitude * perMetre;
-        (float valueShare, float labelShare) = LeastCapShares(worldH);
         PaperRealSizes knobs = _config.readClose;
         // D74 for every paper kind (lift-whole-2): the lifted paper lies whole on the screen (a margin round it, no crop, the band still clear)
         bool whole = knobs.passportMarginPx > 0f;
@@ -1103,7 +1126,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         }
         else
         {
-            magnify = ReadClose.Magnify(valueShare * h, labelShare * h, knobs.valueCapPx, knobs.labelCapPx, w, h, Screen.width - 2f * margin, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
+            magnify = ReadClose.Fill(w, h, Screen.width - 2f * margin, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
             (x, y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f + margin, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
         }
         _readBox = Rect.MinMaxRect(x - w * magnify / 2f, y - h * magnify / 2f, x + w * magnify / 2f, y + h * magnify / 2f);
@@ -1112,38 +1135,15 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         // the sheet faces the eye: it must lie nearer than the desk front's top edge, or at 5:4 the front's face and its edge line cover the sheet's foot
         float lip = Vector3.Dot(new Vector3(eye.transform.position.x, BoothUnderlay.ApronTop, BoothUnderlay.ApronZ - DeskFrontMargin) - eye.transform.position, eye.transform.forward);
         ratio = ReadClose.KeepFront(ratio, lip, centre.z, DeskFrontShare);
+        // and nearer than the booth's bars, or at 5:4 their upper part draws over the passport's header (sweep fault 5)
+        if (BoothUnderlay.BarsDepth(eye, out float barsDepth))
+            ratio = ReadClose.KeepFront(ratio, barsDepth, centre.z, DeskFrontShare);
         Vector3 direction = eye.ScreenPointToRay(new Vector3(x, y, 0f)).direction;
         float along = Vector3.Dot(direction, eye.transform.forward);
         if (along <= 1e-4f)
             return false;
         at = eye.transform.position + direction * (centre.z * ratio / along);
         return true;
-    }
-
-    /// <summary>The cap height of the smallest value (a Value or a Hand text) and of the smallest label printed on the sheet (a sheet with neither: its smallest printed line is the value), each as a share of the sheet's world height <paramref name="worldH"/> (0: none): the fonts' cap lines at the texts' sizes, as the reader sees them.</summary>
-    private (float value, float label) LeastCapShares(float worldH)
-    {
-        float value = float.MaxValue, label = float.MaxValue, other = float.MaxValue;
-        foreach (TMP_Text text in sheet.GetComponentsInChildren<TMP_Text>(false))
-        {
-            bool data = text.name == nameof(FormTextRole.Value) || text.name == nameof(FormTextRole.Hand);
-            if (string.IsNullOrWhiteSpace(text.text) || text.font == null || text.font.faceInfo.pointSize <= 0f)
-                continue;
-            float capLocal = text.font.faceInfo.capLine / text.font.faceInfo.pointSize * text.fontSize * TmpFormText.WorldEmPerFontSize;
-            float share = text.transform.TransformVector(0f, capLocal, 0f).magnitude / worldH;
-            if (share <= 0f)
-                continue;
-            if (data)
-                value = Mathf.Min(value, share);
-            else if (text.name == nameof(FormTextRole.Label))
-                label = Mathf.Min(label, share);
-            else
-                other = Mathf.Min(other, share);
-        }
-        // a paper of printed lines only (the citation slip: no value, no label) is read at its smallest line, as a value is
-        if (value == float.MaxValue && label == float.MaxValue)
-            value = other;
-        return (value == float.MaxValue ? 0f : value, label == float.MaxValue ? 0f : label);
     }
 
     /// <summary>Where a point the press met on the drawn paper lies at rest (DeskDraggable.PressAtRest): on a lifted paper, the same point of the sheet in its rest pose, so a drag begun on it holds it as at rest; else the point itself.</summary>

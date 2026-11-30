@@ -25,6 +25,10 @@
     { "op": "flowEdition", "f": 30 },
     { "op": "wait", "f": 1 },
     { "op": "recStop" },
-    { "op": "still", "name": "edition" }
+    { "op": "still", "name": "edition" },
+    { "op": "note", "text": "ui-text-06: the edition's Close and Quit game plates are the kit's oxblood plate (EveningEditionView.KitPlate); the stills show them at both sizes" },
+    { "op": "res", "w": 1280, "h": 1024 },
+    { "op": "wait", "f": 2 },
+    { "op": "still", "name": "edition_1280" }
   ]
 }

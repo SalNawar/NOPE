@@ -1,0 +1,28 @@
+{
+  "name": "flow_fade_still",
+  "owner": "FLOW",
+  "seed": 12345,
+  "steps": [
+    { "op": "note", "text": "transitions-camera-12: the scene change is a plain black fade, no roll shutter art. flowVeil waits until the veil is full black and asserts it is one plain black image; the still then shows that black and one on the settled Home scene, at 1920x1080 and 1280x1024" },
+    { "op": "title" },
+    { "op": "res", "w": 1920, "h": 1080 },
+    { "op": "newRun", "text": "Biscuit" },
+    { "op": "waitOffice", "n": 1 },
+    { "op": "startShift" },
+    { "op": "sign" },
+    { "op": "waitTraveller" },
+    { "op": "wait", "f": 1 },
+    { "op": "cheat", "name": "EndShift" },
+    { "op": "cheat", "name": "DecideCorrectly" },
+    { "op": "flowPayoff", "f": 30 },
+    { "op": "wait", "f": 1 },
+    { "op": "button", "target": "DayFlowUIController.goHomeButton" },
+    { "op": "flowVeil", "name": "go_home", "f": 10 },
+    { "op": "still", "name": "fade_1920x1080" },
+    { "op": "waitScene", "name": "HomeScene", "f": 120 },
+    { "op": "wait", "f": 3 },
+    { "op": "res", "w": 1280, "h": 1024 },
+    { "op": "wait", "f": 2 },
+    { "op": "still", "name": "home_1280x1024" }
+  ]
+}

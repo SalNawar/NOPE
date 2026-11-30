@@ -58,6 +58,18 @@ public class TreeZoomTests
     }
 
     [Test]
+    public void SnapRow_RestsOnARowBoundary()
+    {
+        var tops = new[] { 0f, 100f, 200f, 300f };
+        Assert.AreEqual(100f, TreeZoom.SnapRow(130f, tops, 1f, 0, 1000f), "nearest");
+        Assert.AreEqual(200f, TreeZoom.SnapRow(170f, tops, 1f, 0, 1000f));
+        Assert.AreEqual(100f, TreeZoom.SnapRow(170f, tops, 1f, -1, 1000f), "at or above");
+        Assert.AreEqual(200f, TreeZoom.SnapRow(130f, tops, 1f, 1, 1000f), "at or below");
+        Assert.AreEqual(400f, TreeZoom.SnapRow(390f, tops, 2f, 0, 1000f), "zoomed");
+        Assert.AreEqual(200f, TreeZoom.SnapRow(290f, tops, 1f, 0, 250f), "never past the last scroll");
+    }
+
+    [Test]
     public void Reveal_TheLeastScrollThatShowsTheNode()
     {
         Assert.AreEqual(100f, TreeZoom.Reveal(100f, 200f, 300f, 600f, 10f), "already in view: no scroll");

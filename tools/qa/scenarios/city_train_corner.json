@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "city-27: 26 full-size stills of the city view, one every 2 s, across one train cycle (48 s), to see the train where it comes down the corner."
+      "text": "city-27: 26 full-size stills of the city view, one every 2 s, across one train cycle (48 s), to see the train where it comes down the corner. Then 6 more stills at 1280x1024, one every 4 s."
     },
     {
       "op": "title"
@@ -251,6 +251,59 @@
     {
       "op": "still",
       "name": "train_25"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "train_1280_00"
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "train_1280_01"
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "train_1280_02"
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "train_1280_03"
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "train_1280_04"
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "train_1280_05"
     },
     {
       "op": "key",

@@ -1,0 +1,33 @@
+{
+  "name": "ui_pull_tab_plate",
+  "owner": "ui-text-22",
+  "seed": 12345,
+  "steps": [
+    {"op": "note", "text": "ui-text-22: the OFFICE VIEW pull tab breaks onto two lines and keeps a readable cap height (not 6 px) at 1920x1080 and at 1280x1024. Day 12 desk, one still per resolution."},
+    {"op": "title"},
+    {"op": "res", "w": 1920, "h": 1080},
+    {"op": "newRun", "text": "Biscuit"},
+    {"op": "waitOffice", "n": 1},
+    {"op": "cheat", "name": "GiveAllItems"},
+    {"op": "cheat", "name": "UnlockEverything", "n": 1},
+    {"op": "jumpDay", "n": 12},
+    {"op": "waitOffice", "n": 12},
+    {"op": "startShift"},
+    {"op": "sign"},
+    {"op": "waitTraveller", "f": 90},
+    {"op": "wait", "f": 2},
+    {"op": "key", "key": "Q"},
+    {"op": "wait", "f": 1.5},
+    {"op": "click", "target": "StartButton"},
+    {"op": "wait", "f": 0.5},
+    {"op": "click", "target": "App_investigation"},
+    {"op": "wait", "f": 1.0},
+    {"op": "still", "name": "pull_tab_plate_1920"},
+    {"op": "lensExpect", "name": "dock_names_1920", "text": "dockfont>=22 dockcut=1"},
+    {"op": "res", "w": 1280, "h": 1024},
+    {"op": "wait", "f": 1.0},
+    {"op": "still", "name": "pull_tab_plate_1280"},
+    {"op": "lensExpect", "name": "dock_names_1280", "text": "dockfont>=22 dockcut=1"},
+    {"op": "probe", "name": "end"}
+  ]
+}

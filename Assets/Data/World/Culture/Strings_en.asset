@@ -56,6 +56,10 @@ MonoBehaviour:
     text: Quit game
     gloss: 0
     tier: 1
+  - key: startmenu.quitTitle
+    text: Quit to title
+    gloss: 0
+    tier: 0
   - key: briefing.masthead
     text: The Temporal Times
     gloss: 0
@@ -281,6 +285,14 @@ MonoBehaviour:
     text: "\xB7 TIMELINE NEWS \xB7"
     gloss: 0
     tier: 1
+  - key: briefing.byline0
+    text: By Mara Ilves, Staff Writer
+    gloss: 0
+    tier: 0
+  - key: briefing.byline1
+    text: By Tobias Wren, Bureau Correspondent
+    gloss: 0
+    tier: 0
   - key: briefing.moreStories
     text: + {0} more
     gloss: 0
@@ -3476,7 +3488,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: switchboard.hint.dial
-    text: 'A lamp blinks: turn the ring to its emblem, then to the era on the ticket.
+    text: 'A lamp blinks: turn the ring to its emblem, then to the era you found.
       Seat cells to the mark. Pull MASTER'
     gloss: 0
     tier: 1

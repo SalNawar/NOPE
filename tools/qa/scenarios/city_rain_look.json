@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "CITY-RAIN-LOOK: the city view and the hall windows in rain, day (12:00) and night (22:00), at 1920x1080. Dry stills for the tint shift, frame sequences for the streak speeds, a timing sequence for the frame time."
+      "text": "CITY-RAIN-LOOK: the city view and the hall windows in rain, day (12:00) and night (22:00), at 1920x1080. Dry stills for the tint shift, frame sequences for the streak speeds (the hall windows only as stills: their rain is too faint to measure, the day one read a taxi and the night one read 0 px/s, 2026-11-30; the city view measures the one rain code, CityWeather.RainSource, day and night), a timing sequence for the frame time."
     },
     {
       "op": "title"
@@ -124,11 +124,6 @@
       "name": "rain_hall_day"
     },
     {
-      "op": "record",
-      "name": "rain_hall_day",
-      "f": 0.7
-    },
-    {
       "op": "weather",
       "f": 0
     },
@@ -228,11 +223,6 @@
       "name": "rain_hall_night"
     },
     {
-      "op": "record",
-      "name": "rain_hall_night",
-      "f": 0.7
-    },
-    {
       "op": "weather",
       "f": 0
     },
@@ -243,6 +233,31 @@
     {
       "op": "still",
       "name": "hall_dry_night"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "weather",
+      "f": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "still",
+      "name": "rain_cityview_night_1280"
     },
     {
       "op": "weather",

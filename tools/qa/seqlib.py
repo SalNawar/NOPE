@@ -223,9 +223,15 @@ def window_toggles(lumas, lit=80.0, th=40.0, back=8.0, within=3, size=7):
 
 
 # KNOWN RED classes of the flicker check, each a box of a 1920x1080 frame (scaled to the frame) inside one scenario's sequences.
-# tv_*: the traveller figure box, where the time glitch toggles pixels by design (TravellerGlitch.shader). A toggle outside
-# the box stays red.
-KNOWN_FLICKER_BOXES = {'tv_': [(780, 240, 1140, 780)]}
+# tv_*: the traveller figure box and the portal ring's box (the upper left of the hall window, where an approved traveller's
+# walk ends and its glitch-out plays, city-37: 15 to 17 px toggled there in tv_leave_ok and tv_leave_no), where the time glitch
+# toggles pixels by design (TravellerGlitch.shader). A toggle outside the boxes stays red.
+# ring_*: dial 01's ring box in the switchboard_dial board view (1920x1080), where the ring turns on purpose and its small glyphs
+# pass each pixel more than twice (a turning dial is not a flicker; a toggle outside the box stays red).
+# dml_move_office: the hall window of the office view (documents-22): the city's traffic behind the glass toggles 1 to 4 px there (D64, BUG-13 class); the paper on the counter is judged outside the box.
+# master, fuse: the MASTER lever's travel (the pull slides it on purpose) and, for the fuse, the sparks over dial 01's ring.
+KNOWN_FLICKER_BOXES = {'tv_': [(780, 240, 1140, 780), (400, 150, 580, 300)], 'ring_': [(330, 280, 690, 660)],
+                       'dml_move_office': [(200, 60, 800, 340)], 'master': [(1450, 280, 1650, 860)], 'fuse': [(330, 220, 690, 660), (1450, 280, 1650, 860)]}
 
 
 def known_flicker_mask(seq_name, shape):
@@ -505,6 +511,17 @@ def black_run(lumas, black=2.0, fps=FPS):
     return {'frames': best, 'seconds': best / fps, 'start': best_start}
 
 
+def black_patch(lumas, dark=12.0):
+    """Black patches in a camera move (transitions-camera-04): the dark-pixel share (luma under `dark`) of each frame, less the
+    larger share of the first and the last frame, which are the steady views the move joins. Returns the worst excess (0..1)
+    and its frame. A pan that only shifts dark furniture across the frame adds no dark share; a black band or square
+    that shows in mid-move does."""
+    share = [float((np.asarray(l) < dark).mean()) for l in lumas]
+    base = max(share[0], share[-1])
+    worst = max(range(len(share)), key=lambda i: share[i])
+    return {'excess': max(0.0, share[worst] - base), 'frame': worst, 'base': base, 'worst': share[worst]}
+
+
 def cuts(lumas, th=15.0):
     """Single-frame jumps (BUG-32: nothing pops): the frames whose mean luma changes by more than th (0..255; the knob,
     seqtools --cut-th) from the frame before, in one frame, against steady neighbours. Frame i is a cut when
@@ -719,3 +736,8 @@ def judge_run(run, patterns):
     if not run.get('ok') and not unexpected and not known:
         unexpected.append('the run stopped before its last step')
     return unexpected, known
+
+
+def mean_abs_diff(a, b):
+    """CITY-02 depth: the mean absolute difference (0 to 255) between two same-size RGB stills. A city whose effects are on differs from the same city with them off."""
+    return float(np.abs(a.astype(np.int16) - b.astype(np.int16)).mean())

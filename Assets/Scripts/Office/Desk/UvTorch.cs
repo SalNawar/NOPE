@@ -422,8 +422,9 @@ public sealed class UvTorch : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         bool onSurface = UvTorchHold.PoolShows(_lit.x, _lit.z, onDesk.x, onDesk.z);
         bool on = lit && onSurface;
         _glow = UvTorchHold.Fluoresce(_glow, on, dt, still);
-        float flicker = still ? 1f : 1f + 0.025f * Mathf.Sin(Time.unscaledTime * 37f) + 0.015f * Mathf.Sin(Time.unscaledTime * 91f);
-        Shader.SetGlobalVector(ConeId, new Vector4(_lit.x, _lit.y, _lit.z, radius * flicker));
+        // D37 (no flicker above 1 Hz): the light breathes at 1 Hz; the reveal edge and the pool keep their size, so the marks' edge never toggles.
+        float flicker = still ? 1f : 1f + 0.03f * Mathf.Sin(UiMotion.Now * 6.2832f);
+        Shader.SetGlobalVector(ConeId, new Vector4(_lit.x, _lit.y, _lit.z, radius));
         Shader.SetGlobalFloat(ConeOnId, _glow);
         if (spot != null)
         {
@@ -437,7 +438,7 @@ public sealed class UvTorch : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         ShowPool(on);
         if (pool != null && on)
         {
-            float side = radius * 2.5f * flicker / Mathf.Max(1e-4f, transform.lossyScale.x);
+            float side = radius * 2.5f / Mathf.Max(1e-4f, transform.lossyScale.x);
             pool.SetPositionAndRotation(_lit + Vector3.up * PoolLift, Quaternion.Euler(90f, 0f, 0f));
             pool.localScale = new Vector3(side, side, 1f);
         }

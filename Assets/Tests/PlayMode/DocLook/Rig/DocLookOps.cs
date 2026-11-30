@@ -93,38 +93,48 @@ public static partial class DocLookOps
             yield break;
         }
         var notes = new List<string>();
+        var chosen = new List<DeskDocument>(); // the two papers compared: a paper whose first box lies off the screen once lifted (an open passport lifts to the page under the click) is passed over
         CompareController compare = Object.FindAnyObjectByType<CompareController>(FindObjectsInactive.Exclude);
         bool paired = false, aPicked = false; // the pair is released a frame after the pick (its picks with it), so both are read at PairCompared
         float aNow = 1f;
         System.Action<CompareEvidence, CompareEvidence> onPair = (x, y) =>
         {
             paired = true;
-            aNow = (float)QaGame.Field(papers[0].paper, "_readNow");
-            foreach (object view in (IList)QaGame.Field(papers[0].paper, "_slots"))
+            aNow = (float)QaGame.Field(chosen[0], "_readNow");
+            foreach (object view in (IList)QaGame.Field(chosen[0], "_slots"))
                 aPicked |= (bool)QaGame.Field(view, "Picked");
         };
         if (compare != null)
             compare.PairCompared += onPair;
-        for (int k = 0; k < 2; k++)
+        DeskDocument last = null; // the paper visited before (picked or passed over): it settles before the next one is entered
+        foreach ((DeskDocument paper, Vector2 on) in papers)
         {
-            DeskDocument paper = papers[k].paper;
+            if (chosen.Count == 2)
+                break;
             // off the lifted paper first (it covers the others), through the bottom band where nothing lifts, until it settles
             yield return runner.Input.MoveTo(new Vector2(Screen.width * 0.5f, Screen.height * 0.03f), 1);
-            if (k > 0)
-                yield return Settle(papers[0].paper);
-            yield return runner.Input.MoveTo(papers[k].on, 1);
+            if (last != null)
+                yield return Settle(last);
+            last = paper;
+            yield return runner.Input.MoveTo(on, 1);
             for (float end = Time.unscaledTime + 0.4f; Time.unscaledTime < end;)
                 yield return null;
             Vector3 slot = camera.WorldToScreenPoint(SlotOf(paper).position);
             GameObject top = QaGame.TopAt(slot);
             notes.Add($"{paper.name} lift {(float)QaGame.Field(paper, "_readNow"):0.00}, box at ({slot.x:0},{slot.y:0}) meets {(top != null ? top.name : "nothing")}");
+            if (slot.x < 0f || slot.y < 0f || slot.x > Screen.width || slot.y > Screen.height)
+            {
+                notes.Add("box off the screen, passed over");
+                continue;
+            }
+            chosen.Add(paper);
             yield return runner.Input.Play(QaPaths.Click(slot));
             for (float end = Time.unscaledTime + 0.4f; Time.unscaledTime < end;)
                 yield return null;
-            runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id + "_click" + k)}_{Screen.width}x{Screen.height}.png"));
+            runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id + "_click" + (chosen.Count - 1))}_{Screen.width}x{Screen.height}.png"));
             yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
         }
-        DeskDocument a = papers[0].paper;
+        DeskDocument a = chosen.Count > 0 ? chosen[0] : papers[0].paper;
         if (compare != null)
             compare.PairCompared -= onPair;
         runner.Assert(id, "DOC-LOOK", aPicked && aNow <= 0f && paired,
@@ -194,10 +204,11 @@ public static partial class DocLookOps
     /// doc-read-close (D65) in inspect mode: the pointer jumps onto each desk
     /// paper in turn (a point where that paper is on top), stays <c>f</c>
     /// seconds (0.5 by default), then jumps into the bottom band and stays as
-    /// long. Asserts <c>readLift.&lt;name&gt;</c>: the lifted paper's smallest
-    /// value at least 11 px cap height at 1080 lines and over (9 under), its
-    /// smallest label 9 px at 1080 and over (unless the paper fills the
-    /// frame), no edge off the screen, its bottom above readClose.bottomMargin,
+    /// long. Asserts <c>readLift.&lt;name&gt;</c>: a lifted paper other than the
+    /// open passport fills the frame (read-lift-size: the room above the band on
+    /// the axis that limits first); its smallest value is marked in the detail
+    /// when under 16 px cap height at 1080 lines and over (13 under); the open
+    /// passport's page bars hold (D81), no edge off the screen, its bottom above readClose.bottomMargin,
     /// one paper lifted at a time, no frame of the lift or the settle moving
     /// more than 20 % of its travel, and the paper back at rest after the
     /// settle. The detail lists each paper's numbers.
@@ -209,7 +220,7 @@ public static partial class DocLookOps
         Camera camera = QaGame.PointerCamera();
         float hold = step.f > 0f ? step.f : 0.5f;
         bool big = Screen.height >= 1080;
-        float valueBar = big ? 11f : 9f, labelBar = big ? 9f : 0f, wrapBar = big ? 9f : 8f; // D79: a wrapped value (two lines) reads at 9 px cap at 1080 lines and over, 8 under
+        float valueBar = big ? 16f : 13f, labelBar = big ? 9f : 0f, wrapBar = big ? 9f : 8f; // D79: a wrapped value (two lines) reads at 9 px cap at 1080 lines and over, 8 under
         var wrong = new List<string>();
         var detail = new List<string>();
         var papers = new List<DeskDocument>();
@@ -250,7 +261,8 @@ public static partial class DocLookOps
             }
             lifted++;
             Rect top = up[up.Count - 1];
-            (float value, float label, float wrapped) = LeastCaps(paper, camera);
+            (float value, float label, float wrapped) = LeastCaps(paper, camera, out string who);
+            int overlaps = LiftTexts(runner, paper, camera, $"{id}_{papers.IndexOf(paper)}_{Screen.width}x{Screen.height}");
             float bottomPx = ((DeskConfigSO)QaGame.Field(paper, "_config")).readClose.bottomMargin * Screen.height;
             // D81 part D: an open passport lifts until the page under the click fills the height (the whole booklet passes the screen's edge): its bars are 20 px values and 12 px labels at 1080 lines (15 and 10 under)
             bool booklet = (FormFrame)QaGame.Field(paper, "_frame") == FormFrame.Booklet;
@@ -275,9 +287,11 @@ public static partial class DocLookOps
                 yield return runner.Input.Tap(UnityEngine.InputSystem.Key.Space);
             float downStep = MostStep(top, down), back = Travel(down[down.Count - 1], rest);
             detail.Add(string.Format(CultureInfo.InvariantCulture,
-                "{0}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px at ({5:0},{6:0})-({7:0},{8:0}), value {9:0.0} px, label {10:0.0} px{11}, lift {12} frames, most step {13:0}% up {14:0}% down, back {15:0.0} px",
+                "{0} {16}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px at ({5:0},{6:0})-({7:0},{8:0}), value {9:0.0} px{17}, label {10:0.0} px{11}, lift {12} frames, most step {13:0}% up {14:0}% down, back {15:0.0} px, smallest: {18}, {19} text pairs overlap",
                 paper.name, rest.width, rest.height, top.width, top.height, top.xMin, top.yMin, top.xMax, top.yMax, value, label, fills ? " (fills the frame)" : string.Empty,
-                frames, upStep * 100f, downStep * 100f, back));
+                frames, upStep * 100f, downStep * 100f, back, QaGame.Field(paper, "_frame"), value + 1e-3f < valueBarNow ? $" (under the {valueBarNow} px bar)" : string.Empty, who, overlaps));
+            if (!booklet && !fills) // read-lift-size: every paper kind fills the room above the band
+                wrong.Add($"{paper.name} does not fill the frame ({top.width:0}x{top.height:0} px)");
             if (!fills && value + 1e-3f < valueBarNow) // lift-whole-2: a paper that fills the frame at its whole-paper cap may stay under the bar
                 wrong.Add($"{paper.name} value {value:0.0} px < {valueBarNow}");
             if (!fills && label + 1e-3f < labelBarNow)
@@ -384,10 +398,47 @@ public static partial class DocLookOps
         return false;
     }
 
+    /// <summary>
+    /// Writes lifttexts_&lt;name&gt;.tsv (one row a printed text of <paramref name="paper"/>: role, text, cap height in px, mesh bounds on the
+    /// screen) and returns how many pairs of texts overlap (small-type-forms: a larger print must not run into its neighbour).
+    /// </summary>
+    private static int LiftTexts(QaRunner runner, DeskDocument paper, Camera camera, string name)
+    {
+        var rows = new List<string> { "role	text	capPx	x	y	w	h" };
+        var rects = new List<Rect>();
+        foreach (TMP_Text text in paper.Sheet.GetComponentsInChildren<TMP_Text>(false))
+        {
+            if (string.IsNullOrWhiteSpace(text.text) || !(text.GetComponent<Renderer>() is Renderer r) || !r.enabled || !paper.PrintShows(text) || text.font == null)
+                continue;
+            Bounds b = text.textBounds;
+            float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 p = camera.WorldToScreenPoint(text.transform.TransformPoint(new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, 0f)));
+                x0 = Mathf.Min(x0, p.x); x1 = Mathf.Max(x1, p.x); y0 = Mathf.Min(y0, p.y); y1 = Mathf.Max(y1, p.y);
+            }
+            var box = Rect.MinMaxRect(x0, y0, x1, y1);
+            rects.Add(box);
+            rows.Add(string.Join("	", text.name, text.text.Replace((char)10, (char)32), CapPixels(text, camera).ToString("0.0", CultureInfo.InvariantCulture),
+                                 box.x.ToString("0"), box.y.ToString("0"), box.width.ToString("0"), box.height.ToString("0")));
+        }
+        System.IO.File.WriteAllLines(System.IO.Path.Combine(runner.OutDir, $"lifttexts_{QaRunner.Safe(name)}.tsv"), rows);
+        int pairs = 0;
+        for (int i = 0; i < rects.Count; i++)
+            for (int j = i + 1; j < rects.Count; j++)
+                if (rects[i].Overlaps(rects[j]))
+                    pairs++;
+        return pairs;
+    }
+
     /// <summary>The smallest value's (Value or Hand) and the smallest label's cap height on the screen on <paramref name="paper"/> (pixels; 0: none).</summary>
-    private static (float value, float label, float wrapped) LeastCaps(DeskDocument paper, Camera camera)
+    private static (float value, float label, float wrapped) LeastCaps(DeskDocument paper, Camera camera) => LeastCaps(paper, camera, out _);
+
+    /// <summary>LeastCaps, and <paramref name="who"/>: the text of the smallest value and of the smallest label (small-type-forms: a number alone does not say which print to enlarge).</summary>
+    private static (float value, float label, float wrapped) LeastCaps(DeskDocument paper, Camera camera, out string who)
     {
         float value = float.MaxValue, label = float.MaxValue, wrapped = float.MaxValue;
+        string valueText = string.Empty, labelText = string.Empty;
         foreach (TMP_Text text in paper.Sheet.GetComponentsInChildren<TMP_Text>(false))
         {
             if (string.IsNullOrWhiteSpace(text.text) || !(text.GetComponent<Renderer>() is Renderer r) || !r.enabled || !paper.PrintShows(text) || text.font == null)
@@ -397,16 +448,17 @@ public static partial class DocLookOps
                 continue;
             if (text.name == nameof(FormTextRole.Value) && text.lineSpacing < 0f) // TmpFormText.OnArt sets WrapLineSpacing on a value wrapped to two lines (D79)
                 wrapped = Mathf.Min(wrapped, px);
-            else if (text.name == nameof(FormTextRole.Value) || text.name == nameof(FormTextRole.Hand))
-                value = Mathf.Min(value, px);
-            else if (text.name == nameof(FormTextRole.Label))
-                label = Mathf.Min(label, px);
+            else if ((text.name == nameof(FormTextRole.Value) || text.name == nameof(FormTextRole.Hand)) && px < value)
+                (value, valueText) = (px, text.text);
+            else if (text.name == nameof(FormTextRole.Label) && px < label)
+                (label, labelText) = (px, text.text);
         }
+        who = $"value '{valueText.Replace((char)10, (char)32)}', label '{labelText.Replace((char)10, (char)32)}'";
         return (value == float.MaxValue ? 0f : value, label == float.MaxValue ? 0f : label, wrapped == float.MaxValue ? 0f : wrapped);
     }
 
     /// <summary>
-    /// D79 for a value wrapped to two lines on <paramref name="paper"/>: it prints exactly two lines (the textInfo's count).
+    /// D79 for a value wrapped to two lines on <paramref name="paper"/>: it prints at most two lines (the textInfo's count; one when it fits one line in its wrap box).
     /// The pixel box (clear of the label above and the row below) is measured on the readLift still, not here: the mesh
     /// bounds of a text read mid-lift gave the paper's rest size, four times too small.
     /// </summary>
@@ -417,8 +469,8 @@ public static partial class DocLookOps
             if (value.name != nameof(FormTextRole.Value) || value.lineSpacing >= 0f || string.IsNullOrWhiteSpace(value.text))
                 continue;
             detail.Add($"wrapped '{value.text.Replace('\n', ' ')}': {value.textInfo.lineCount} lines");
-            if (value.textInfo.lineCount != 2)
-                wrong.Add($"wrapped value '{value.text}' prints {value.textInfo.lineCount} lines, not 2");
+            if (value.textInfo.lineCount > 2) // the wrap box holds two lines; a value that fits one line there (a larger share than its own place gave) stays on one
+                wrong.Add($"wrapped value '{value.text}' prints {value.textInfo.lineCount} lines, over 2");
         }
     }
 

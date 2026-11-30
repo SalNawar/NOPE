@@ -128,6 +128,9 @@ public sealed class DesktopConfigSO : ScriptableObject
     /// <summary>A link's thickness in the tree.</summary>
     [Min(1f)] public float ordersLinkWidth = 3f;
 
+    /// <summary>The least width of an Orders cell: the tree's cells narrow to fit all its tiers in the view (a card is never cut at the view's edge), down to this; under it the tree pans.</summary>
+    [Min(1f)] public float ordersCellMin = 250f;
+
     /// <summary>The Orders tree's zoom levels in percent (Saleh 2026-09-29: "zoom drag and scroll"): Ctrl+wheel, the - and + buttons, Ctrl+= and Ctrl+- step through them, Ctrl+0 goes back to 100 %; a level that would draw a node's smallest text under <see cref="ordersTextFloor"/> is left out (TreeZoom.ReadableLevels).</summary>
     public int[] ordersZoomLevels = { 100, 125, 150, 175, 200 };
 

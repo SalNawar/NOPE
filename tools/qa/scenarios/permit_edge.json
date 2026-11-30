@@ -1,0 +1,258 @@
+{
+ "name": "permit_edge",
+ "owner": "GP-PERMIT-EDGE",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "gp-permit-edge (sweep 1129 fault 4): the work permit must lie wholly inside the screen at rest and after every drop, in the reading view at 1920x1080. Day 11 (the TC permit comes). The work permit (frame BottomBand, TC-520) is the paper: it is let go low, at the bottom edge, at both sides and at the top, and lifted to read once; deskRoom screen asserts that every paper on the desk lies wholly inside the screen; restTrace asserts each rest within 8 px of its release and wholly in its area."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "jumpDay",
+   "n": 11
+  },
+  {
+   "op": "waitOffice",
+   "n": 11
+  },
+  {
+   "op": "cheat",
+   "name": "ForceLeader",
+   "text": "greece"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "wait",
+   "f": 0.6
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 2.5
+  },
+  {
+   "op": "hour",
+   "f": 12
+  },
+  {
+   "op": "click",
+   "name": "paper_open",
+   "target": "frame:BottomBand"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "restTrace",
+   "text": "on"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "still",
+   "name": "opened"
+  },
+  {
+   "op": "deskRoom",
+   "name": "opened",
+   "text": "screen"
+  },
+  {
+   "op": "drag",
+   "path": "P-SLOW",
+   "target": "frame:BottomBand",
+   "x2": 0.5,
+   "y2": 0.17,
+   "name": "to_low"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "restTrace",
+   "name": "to_low"
+  },
+  {
+   "op": "still",
+   "name": "rest_low"
+  },
+  {
+   "op": "deskRoom",
+   "name": "rest_low",
+   "text": "screen"
+  },
+  {
+   "op": "click",
+   "name": "lift",
+   "target": "frame:BottomBand"
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "still",
+   "name": "lifted"
+  },
+  {
+   "op": "deskRoom",
+   "name": "lifted",
+   "text": "screen"
+  },
+  {
+   "op": "click",
+   "name": "lift_back",
+   "target": "frame:BottomBand"
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "drag",
+   "path": "P-SLOW",
+   "target": "frame:BottomBand",
+   "x2": 0.5,
+   "y2": 0.02,
+   "name": "to_edge"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "restTrace",
+   "name": "to_edge"
+  },
+  {
+   "op": "still",
+   "name": "rest_edge"
+  },
+  {
+   "op": "deskRoom",
+   "name": "rest_edge",
+   "text": "screen"
+  },
+  {
+   "op": "drag",
+   "path": "P-SLOW",
+   "target": "frame:BottomBand",
+   "x2": 0.03,
+   "y2": 0.5,
+   "name": "to_left"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "restTrace",
+   "name": "to_left"
+  },
+  {
+   "op": "still",
+   "name": "rest_left"
+  },
+  {
+   "op": "deskRoom",
+   "name": "rest_left",
+   "text": "screen"
+  },
+  {
+   "op": "drag",
+   "path": "P-SLOW",
+   "target": "frame:BottomBand",
+   "x2": 0.97,
+   "y2": 0.5,
+   "name": "to_right"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "restTrace",
+   "name": "to_right"
+  },
+  {
+   "op": "still",
+   "name": "rest_right"
+  },
+  {
+   "op": "deskRoom",
+   "name": "rest_right",
+   "text": "screen"
+  },
+  {
+   "op": "drag",
+   "path": "P-SLOW",
+   "target": "frame:BottomBand",
+   "x2": 0.5,
+   "y2": 0.97,
+   "name": "to_top"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "restTrace",
+   "name": "to_top"
+  },
+  {
+   "op": "still",
+   "name": "rest_top"
+  },
+  {
+   "op": "deskRoom",
+   "name": "rest_top",
+   "text": "screen"
+  }
+ ]
+}

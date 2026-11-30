@@ -60,6 +60,9 @@ public sealed class PaperPhysics
     /// <summary>True while any of its motion still runs.</summary>
     public bool Moving => _shakeSeconds > 0f || !_yaw.AtRest;
 
+    /// <summary>True while a refusal's shake runs (<see cref="Shake"/>); the QA rig reads it to tell a refusal's designed shake from a snap.</summary>
+    public bool Shaking => _shakeSeconds > 0f;
+
     /// <summary>
     /// One frame of <paramref name="dt"/> seconds: the body's place now
     /// (<paramref name="x"/>, <paramref name="z"/>, metres, in its frame) and

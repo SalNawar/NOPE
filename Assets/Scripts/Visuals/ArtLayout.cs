@@ -46,6 +46,9 @@ public static class ArtLayout
     /// <summary>The nation's emblem inside a visa box, as a share of the box's smaller side.</summary>
     public const float EmblemShare = 0.7f;
 
+    /// <summary>The nation's emblem at a booklet page's top right, in the cover colour, free of the painted header: its left edge and top as shares of the page's width and height, its side as a share of the width (audit item documents-16: the open page names its nation at first glance).</summary>
+    public const float PageEmblemX = 0.82f, PageEmblemY = 0.035f, PageEmblemSide = 0.15f;
+
     /// <summary>The visa box's caption's size as a share of the box's height.</summary>
     public const float CaptionShare = 0.06f;
 
@@ -151,6 +154,8 @@ public static class ArtLayout
             FaceRect box = On(art.stamp);
             if (!string.IsNullOrEmpty(data.Emblem))
             {
+                float page = PageEmblemSide * width;
+                items.Add(Item(FormItemKind.Emblem, FaceRect.FromTop(PageEmblemX * width, PageEmblemY * height, page, page), data.Emblem));
                 float side = EmblemShare * Math.Min(box.Width, box.Height);
                 items.Add(Item(FormItemKind.Watermark, FaceRect.FromTop(box.CentreX - side / 2f, box.CentreY - side / 2f, side, side), data.Emblem));
             }
