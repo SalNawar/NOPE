@@ -5,12 +5,10 @@ using UnityEngine;
 
 /// <summary>
 /// use-scanner's rig op (Saleh 2026-11-30: "I saw the scanner cause visual issues when used"). <c>scannerUse</c>: for <c>f</c>
-/// seconds (a scan and the lid's open time after it) every frame measures, in world metres, the paper on the scanner's bed (its
-/// renderers' top), the scan light (SweepBar, while it shows) and the painted lid (its turn from shut; its renderers' lowest point while
-/// shut), and the lid's swing time from shut to 90 percent open. Asserts <c>scannerUse.&lt;name&gt;</c>: the scan light runs over the
-/// paper's printed face (DeskDocument.FaceTop) at every scanning frame (it never hides under the paper), the scan light is never on while the lid is open over 1 degree, and the lid's first swing takes
-/// at least 5 frames to 90 percent open (no pop). The paper's top against the shut lid's lowest point is detail only (the lid's frame
-/// hangs below its glass, so that number does not prove a clip).
+/// seconds (a scan and the lid's open time after it) every frame measures, in world metres, the paper on the scanner's bed and the
+/// scan light (SweepBar, while it shows), and counts the frames the painted lid draws. Asserts <c>scannerUse.&lt;name&gt;</c>: the scan
+/// light runs over the paper's printed face (DeskDocument.FaceTop) at every scanning frame (it never hides under the paper), and the
+/// painted lid draws in 0 frames (scanner-lid-paper: it covered the docked paper open and sank under it shut).
 /// </summary>
 public static class ScannerUseOps
 {
@@ -38,56 +36,30 @@ public static class ScannerUseOps
             runner.Assert(id, "USE-SCANNER", false, "no scanner or no scan light", string.Empty);
             yield break;
         }
-        float worstBar = float.MaxValue, worstLid = float.MinValue, openAngle = 0f;
-        int barFrames = 0, barOverLid = 0, lidFrames = 0, swingStart = -1, swingFrames = -1, frame = 0;
-        float lastAngle = lid != null ? Quaternion.Angle(Quaternion.identity, lid.localRotation) : 0f;
+        float worstBar = float.MaxValue;
+        int barFrames = 0, lidDrawn = 0;
         string sample = string.Empty;
         float end = Time.unscaledTime + Mathf.Max(0.5f, step.f);
         while (Time.unscaledTime < end)
         {
-            frame++;
             DeskDocument paper = OnBed(scanner);
-            float angle = lid != null ? Quaternion.Angle(Quaternion.identity, lid.localRotation) : 0f;
-            openAngle = Mathf.Max(openAngle, angle);
-            if (lid != null && swingFrames < 0)
-            {
-                if (swingStart < 0 && lastAngle < 1f && angle >= 1f)
-                    swingStart = frame - 1;
-                if (swingStart >= 0 && angle >= 0.9f * MaxOpen(scanner, lid))
-                    swingFrames = frame - swingStart;
-            }
-            lastAngle = angle;
-            if (lid != null && angle > 1f && bar.gameObject.activeInHierarchy)
-                barOverLid++;
+            if (lid != null && Top(lid, true) > float.MinValue)
+                lidDrawn++;
             if (paper != null && !paper.IsSliding)
             {
-                float top = Top(paper.transform, true);
                 if (sample.Length == 0)
                     sample = "renderer tops: " + Tops(paper.transform) + "; ";
                 if (bar.gameObject.activeInHierarchy)
                 {
                     barFrames++;
-                    float gap = Top(bar, false) - paper.FaceTop;
-                    worstBar = Mathf.Min(worstBar, gap);
-                }
-                if (lid != null && angle < 1f)
-                {
-                    lidFrames++;
-                    float poke = top - Bottom(lid);
-                    if (poke > worstLid)
-                    {
-                        worstLid = poke;
-                        sample += string.Format(CultureInfo.InvariantCulture, "paper {0} top {1:0.0000}, lid lowest {2:0.0000}, bed {3:0.0000}, bar {4:0.0000}", paper.Frame, top, Bottom(lid), scanner.BedPoint.y, Top(bar, false));
-                    }
+                    worstBar = Mathf.Min(worstBar, Top(bar, false) - paper.FaceTop);
                 }
             }
             yield return null;
         }
-        bool barOk = barFrames > 0 && worstBar >= 0f;
-        bool lidOk = lid == null || (swingFrames >= 5 && barOverLid == 0);
-        runner.Assert(id, "USE-SCANNER", barOk && lidOk,
-            string.Format(CultureInfo.InvariantCulture, "{0}x{1}: scan light over the paper's face by {2:0.0} mm at worst ({3} frames); paper top over the shut lid's lowest point by {4:0.0} mm at worst ({5} frames); lid swing to 90 % in {6} frames, opened {7:0.0} deg; scan light on while the lid is open over 1 deg: {8} frames",
-                Screen.width, Screen.height, barFrames > 0 ? worstBar * 1000f : float.NaN, barFrames, lidFrames > 0 ? worstLid * 1000f : float.NaN, lidFrames, swingFrames, openAngle, barOverLid),
+        runner.Assert(id, "USE-SCANNER", barFrames > 0 && worstBar >= 0f && lidDrawn == 0,
+            string.Format(CultureInfo.InvariantCulture, "{0}x{1}: scan light over the paper's face by {2:0.0} mm at worst ({3} frames); painted lid drawn in {4} frames",
+                Screen.width, Screen.height, barFrames > 0 ? worstBar * 1000f : float.NaN, barFrames, lidDrawn),
             sample);
     }
 
@@ -106,7 +78,7 @@ public static class ScannerUseOps
     {
         float y = float.MinValue;
         foreach (Renderer r in t.GetComponentsInChildren<Renderer>(false))
-            if (r.enabled && !(r is ParticleSystemRenderer))
+            if (r.enabled && r.gameObject.activeInHierarchy && !(r is ParticleSystemRenderer)) // an inactive root still lists its own renderers
                 y = Mathf.Max(y, max ? r.bounds.max.y : r.bounds.center.y);
         return y;
     }
@@ -119,23 +91,6 @@ public static class ScannerUseOps
             if (r.enabled)
                 parts.Add(string.Format(CultureInfo.InvariantCulture, "{0} {1:0.0000}", r.name, r.bounds.max.y));
         return string.Join(", ", parts);
-    }
-
-    /// <summary>The lowest world y of the lid's enabled renderers.</summary>
-    private static float Bottom(Transform lid)
-    {
-        float y = float.MaxValue;
-        foreach (Renderer r in lid.GetComponentsInChildren<Renderer>(false))
-            if (r.enabled)
-                y = Mathf.Min(y, r.bounds.min.y);
-        return y;
-    }
-
-    /// <summary>The painted lid's open angle (DeskScanner._paintedOpen), or 60 degrees.</summary>
-    private static float MaxOpen(DeskScanner scanner, Transform lid)
-    {
-        var field = typeof(DeskScanner).GetField("_paintedOpen", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        return field != null && field.GetValue(scanner) is Quaternion open ? Mathf.Max(1f, Quaternion.Angle(Quaternion.identity, open)) : 60f;
     }
 }
 #endif

@@ -75,9 +75,6 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
 
     private Spring _lid;
     private Quaternion _lidRest = Quaternion.identity;
-    private Transform _paintedLid;
-    private Renderer[] _paintedLidLook = new Renderer[0];
-    private Quaternion _paintedOpen = Quaternion.identity;
     private bool _lidOpen, _near, _scanning, _rested;
     private float _sinceScan = float.PositiveInfinity, _refused;
     private int _count = -1;
@@ -152,34 +149,6 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
             sweepBar.position = new Vector3(w.x, faceTop + BarOverFace, w.z);
     }
 
-    /// <summary>
-    /// Binds the painted desk's lid (<paramref name="lid"/>, baked standing open about its hinge) to the lid's spring: it rests shut (its
-    /// parent's own turn, the identity, not drawn: shut it lies in the body's top face) and opens to its baked pose (no wider than MotionKnobs.scannerPaintedLidAngle) as the lid opens, so no open lid is cut at the screen's edge in the
-    /// desk view (wave-f-rests, desk-interaction-10).
-    /// </summary>
-    public void BindPaintedLid(Transform lid)
-    {
-        _paintedLid = lid;
-        lid.position += Vector3.left * UiMotion.Knobs.scannerPaintedLidInset; // draws the hinge in: the open lid lay on the wood past the brass plate (scanner-top-view)
-        // Opens no wider than MotionKnobs.scannerPaintedLidAngle: the baked pose swings the lid out past the frame's right edge in the desk view.
-        Quaternion baked = lid.localRotation;
-        float bakedAngle = Quaternion.Angle(Quaternion.identity, baked);
-        _paintedOpen = bakedAngle > UiMotion.Knobs.scannerPaintedLidAngle ? Quaternion.Slerp(Quaternion.identity, baked, UiMotion.Knobs.scannerPaintedLidAngle / bakedAngle) : baked;
-        _paintedLidLook = lid.GetComponentsInChildren<Renderer>(true);
-        PosePaintedLid();
-    }
-
-    /// <summary>How far open (share of the spring) the painted lid shows: shut, it lies in the body's top face and its paint fought the body's there (scanner-top-view, 2026-11-30).</summary>
-    private const float PaintedLidShown = 0.02f;
-
-    /// <summary>Turns the painted lid to the spring's opening and draws it only while it stands open.</summary>
-    private void PosePaintedLid()
-    {
-        _paintedLid.localRotation = Quaternion.SlerpUnclamped(Quaternion.identity, _paintedOpen, _lid.Value);
-        foreach (Renderer r in _paintedLidLook)
-            r.enabled = _lid.Value > PaintedLidShown;
-    }
-
     /// <summary>A dragged paper's pointer is near the scanner (<paramref name="near"/>: DeskController while a paper is dragged; false when it is let go): the lid opens for it.</summary>
     public void SetNear(bool near) => _near = near;
 
@@ -205,16 +174,13 @@ public sealed class DeskScanner : MonoBehaviour, IPaperDock
             if (lid != null)
                 PlayCue(open ? SoundCues.ScannerLidOpen : SoundCues.ScannerLidClose, open ? lidOpenSound : lidCloseSound);
         }
-        if ((lid != null || _paintedLid != null) && !_lid.AtRest)
+        if (lid != null && !_lid.AtRest)
         {
             if (UiMotion.Amount.Still)
                 _lid.Snap(_lid.Target);
             else
                 _lid.Step(dt, knobs.Get(knobs.scannerLidFeel), 1e-3f, 0.02f);
-            if (lid != null)
-                lid.localRotation = Quaternion.AngleAxis(knobs.scannerLidAngle * _lid.Value, Vector3.right) * _lidRest;
-            if (_paintedLid != null)
-                PosePaintedLid();
+            lid.localRotation = Quaternion.AngleAxis(knobs.scannerLidAngle * _lid.Value, Vector3.right) * _lidRest;
         }
         if (_refused > 0f)
         {
