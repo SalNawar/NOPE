@@ -49,6 +49,54 @@
    "text": "cases"
   },
   {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "n": 45
+  },
+  {
+   "op": "stampHandBack",
+   "n": 1,
+   "name": "skip1"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "n": 45
+  },
+  {
+   "op": "stampHandBack",
+   "n": 1,
+   "name": "skip2"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "n": 45
+  },
+  {
+   "op": "stampHandBack",
+   "n": 1,
+   "name": "skip3"
+  },
+  {
    "op": "stampRackWatch",
    "n": 1,
    "name": "a1"
@@ -93,20 +141,6 @@
   {
    "op": "stampAim",
    "text": "Denied",
-   "n": 0,
-   "name": "a1_deny_p0"
-  },
-  {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "still",
-   "name": "use_a1_deny_p0"
-  },
-  {
-   "op": "stampAim",
-   "text": "Denied",
    "n": 1,
    "name": "a1_deny_p1"
   },
@@ -121,7 +155,35 @@
   {
    "op": "stampAim",
    "text": "Approved",
-   "n": -1,
+   "n": 2,
+   "name": "a1_appr_p2"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_a1_appr_p2"
+  },
+  {
+   "op": "stampAim",
+   "text": "Denied",
+   "n": 3,
+   "name": "a1_deny_p3"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_a1_deny_p3"
+  },
+  {
+   "op": "stampAim",
+   "text": "Approved",
+   "n": 1,
    "name": "a1_twice"
   },
   {
@@ -135,10 +197,10 @@
   {
    "op": "stampAim",
    "text": "Approved",
-   "n": 0,
+   "n": 2,
+   "name": "a1_edge",
    "x": 0.985,
-   "y": 0.03,
-   "name": "a1_edge"
+   "y": 0.03
   },
   {
    "op": "wait",
@@ -227,20 +289,6 @@
   {
    "op": "stampAim",
    "text": "Denied",
-   "n": 0,
-   "name": "b1_deny_p0"
-  },
-  {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "still",
-   "name": "use_b1_deny_p0"
-  },
-  {
-   "op": "stampAim",
-   "text": "Denied",
    "n": 1,
    "name": "b1_deny_p1"
   },
@@ -255,7 +303,35 @@
   {
    "op": "stampAim",
    "text": "Approved",
-   "n": -1,
+   "n": 2,
+   "name": "b1_appr_p2"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_b1_appr_p2"
+  },
+  {
+   "op": "stampAim",
+   "text": "Denied",
+   "n": 3,
+   "name": "b1_deny_p3"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "still",
+   "name": "use_b1_deny_p3"
+  },
+  {
+   "op": "stampAim",
+   "text": "Approved",
+   "n": 1,
    "name": "b1_twice"
   },
   {
@@ -269,10 +345,10 @@
   {
    "op": "stampAim",
    "text": "Approved",
-   "n": 0,
+   "n": 2,
+   "name": "b1_edge",
    "x": 0.985,
-   "y": 0.03,
-   "name": "b1_edge"
+   "y": 0.03
   },
   {
    "op": "wait",
