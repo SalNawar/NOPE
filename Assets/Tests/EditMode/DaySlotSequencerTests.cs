@@ -116,25 +116,4 @@ public class DaySlotSequencerTests
         Assert.IsFalse(slots.SlotAbandoned);
         Assert.AreEqual(2, slots.CurrentSlot);
     }
-
-    [Test]
-    public void Waiting_CountsTheTravellersBehindTheCurrentSlot()
-    {
-        var slots = new DaySlotSequencer(12);
-        Assert.AreEqual(11, slots.Waiting);
-        slots.Advance();
-        Assert.AreEqual(10, slots.Waiting);
-        for (int i = 0; i < 20; i++)
-            slots.Advance();
-        Assert.AreEqual(0, slots.Waiting);
-    }
-
-    [TestCase(11, 6, 6)]
-    [TestCase(4, 6, 4)]
-    [TestCase(0, 6, 0)]
-    [TestCase(-3, 6, 0)]
-    public void QueueFigures_FollowTheWaitingUpToTheLimit(int waiting, int limit, int expected)
-    {
-        Assert.AreEqual(expected, DaySlotSequencer.QueueFigures(waiting, limit));
-    }
 }

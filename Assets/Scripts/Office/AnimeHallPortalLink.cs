@@ -260,20 +260,15 @@ public sealed class AnimeHallPortalLink : MonoBehaviour
                     t.gameObject.layer = layer >= 0 ? layer : _ownLayers[i];
     }
 
-    /// <summary>An accepted traveller leaves through <paramref name="portal"/>: its ring plays the kawoosh at once (with a switchboard the ring flashes though its module is idle; the board's own sends still play theirs).</summary>
+    /// <summary>An accepted traveller left through <paramref name="portal"/>: without a switchboard its ring plays the kawoosh (with one, the board's send does).</summary>
     private void HandleDeparted(int portal)
     {
         HallPortalRing[] rings = _portals != null ? _portals.rings : null;
-        if (rings == null)
+        if (rings == null || _board)
             return;
         for (int i = 0; i < rings.Length && i < _effects.Length; i++)
             if (rings[i] != null && rings[i].portal == portal && _effects[i] != null)
-            {
-                if (_board)
-                    _effects[i].Flash();
-                else
-                    _effects[i].Send();
-            }
+                _effects[i].Send();
     }
 
     /// <summary>One warning naming a missing HallPortalsSO, the drawing and each ring layer the hall lacks (a renamed layer is a HallPortals.asset edit), and a missing effect.</summary>

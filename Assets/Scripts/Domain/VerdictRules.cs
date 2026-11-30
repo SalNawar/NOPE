@@ -68,13 +68,11 @@ public static class VerdictRules
         requireEvidence && evidenceCount == 0 && !accepted && (hasDeviationFault || hasDirectiveFault);
 
     /// <summary>
-    /// True while the day's free warnings last (never for an unproven denial:
-    /// Saleh, 2026-07-03, "I get a citation and a deduction"): the day's
+    /// True while the day's free warnings last: the day's
     /// <paramref name="citationNumberToday"/>-th citation (1-based) is at or
     /// under <paramref name="freeWarningsPerDay"/> (GameConfigSO).
     /// </summary>
-    public static bool IsFreeWarning(int citationNumberToday, int freeWarningsPerDay, bool unprovenDenial = false) =>
-        !unprovenDenial && citationNumberToday <= freeWarningsPerDay;
+    public static bool IsFreeWarning(int citationNumberToday, int freeWarningsPerDay) => citationNumberToday <= freeWarningsPerDay;
 
     /// <summary>
     /// The one penalty for a wrong decision (redesign phase 23; Saleh: "clerk
@@ -89,6 +87,6 @@ public static class VerdictRules
     /// signed waiver (GameConfigSO.strandingFine; ShiftStrandings), a
     /// consequence of a stranding, not of a decision.
     /// </summary>
-    public static int WrongDecisionPenalty(int citationNumberToday, int freeWarningsPerDay, int penalty, bool unprovenDenial = false) =>
-        IsFreeWarning(citationNumberToday, freeWarningsPerDay, unprovenDenial) ? 0 : Math.Max(0, penalty);
+    public static int WrongDecisionPenalty(int citationNumberToday, int freeWarningsPerDay, int penalty) =>
+        IsFreeWarning(citationNumberToday, freeWarningsPerDay) ? 0 : Math.Max(0, penalty);
 }

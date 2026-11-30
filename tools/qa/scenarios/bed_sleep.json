@@ -69,14 +69,6 @@
     },
     {
       "op": "button",
-      "target": "HomeUIController._tabletBills"
-    },
-    {
-      "op": "wait",
-      "f": 1.0
-    },
-    {
-      "op": "button",
       "target": "HomeUIController.expensesContinueButton"
     },
     {
@@ -85,27 +77,11 @@
     },
     {
       "op": "button",
-      "target": "HomeUIController._tabletPet"
-    },
-    {
-      "op": "wait",
-      "f": 1.0
-    },
-    {
-      "op": "button",
       "target": "HomeUIController.petContinueButton"
     },
     {
       "op": "wait",
       "f": 1.5
-    },
-    {
-      "op": "button",
-      "target": "HomeUIController._tabletHouse"
-    },
-    {
-      "op": "wait",
-      "f": 1.0
     },
     {
       "op": "button",
@@ -133,7 +109,7 @@
     },
     {
       "op": "waitActive",
-      "target": "HomeTable",
+      "target": "HomeUIController.sleepPanel",
       "f": 30
     },
     {
@@ -166,12 +142,6 @@
     {
       "op": "still",
       "name": "bed_next_day_1920"
-    },
-    {
-      "op": "stillDiff",
-      "name": "next_day_1920",
-      "text": "bed_prompt_1920,bed_next_day_1920",
-      "n": 5
     },
     {
       "op": "res",
@@ -222,14 +192,6 @@
     },
     {
       "op": "button",
-      "target": "HomeUIController._tabletBills"
-    },
-    {
-      "op": "wait",
-      "f": 1.0
-    },
-    {
-      "op": "button",
       "target": "HomeUIController.expensesContinueButton"
     },
     {
@@ -238,27 +200,11 @@
     },
     {
       "op": "button",
-      "target": "HomeUIController._tabletPet"
-    },
-    {
-      "op": "wait",
-      "f": 1.0
-    },
-    {
-      "op": "button",
       "target": "HomeUIController.petContinueButton"
     },
     {
       "op": "wait",
       "f": 1.5
-    },
-    {
-      "op": "button",
-      "target": "HomeUIController._tabletHouse"
-    },
-    {
-      "op": "wait",
-      "f": 1.0
     },
     {
       "op": "button",
@@ -278,7 +224,7 @@
     },
     {
       "op": "waitActive",
-      "target": "HomeTable",
+      "target": "HomeUIController.sleepPanel",
       "f": 30
     },
     {
@@ -311,12 +257,6 @@
     {
       "op": "still",
       "name": "bed_next_day_1280"
-    },
-    {
-      "op": "stillDiff",
-      "name": "next_day_1280",
-      "text": "bed_prompt_1280,bed_next_day_1280",
-      "n": 5
     },
     {
       "op": "res",

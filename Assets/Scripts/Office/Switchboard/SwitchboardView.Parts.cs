@@ -152,6 +152,7 @@ public sealed partial class SwitchboardView
     private Display[] _displays;
     private Image[] _veils;
     private RectTransform[] _rods;
+    private Vector2 _rodSize;
     private RectTransform _handle;
     private readonly List<Cord> _cords = new List<Cord>();
     private readonly List<BoardSocket> _placeJacks = new List<BoardSocket>();
@@ -397,22 +398,18 @@ public sealed partial class SwitchboardView
         _hint.gameObject.SetActive(false);
     }
 
-    /// <summary>MASTER's two copper posts (fixed) and its red rocker handle on top.</summary>
+    /// <summary>MASTER's two copper rods (stretched from their pivots) and its red handle on top.</summary>
     private void BuildLever(RectTransform layer)
     {
         LayoutMaster master = _layout.Master;
         Sprite rod = Sprite("master_rod"), handle = Sprite("master_handle");
         Vector2 rodSize = rod != null ? rod.rect.size : new Vector2(34f, 362f);
+        _rodSize = rodSize;
         _rods = new RectTransform[master.RodPivots.Count];
         for (int i = 0; i < _rods.Length; i++)
         {
             _rods[i] = Picture("Rod " + i, layer, rod, rod != null ? Color.white : new Color(0.72f, 0.4f, 0.22f, 1f), Local(master.RodPivots[i]), rodSize).rectTransform;
             _rods[i].pivot = new Vector2(master.RodAxisX / rodSize.x, (rodSize.y - master.RodPivotY) / rodSize.y);
-            // The rods are the breaker's fixed posts: stretched once from their pivots to the handle at rest.
-            BoardPoint top = master.From.Plus(master.RodTops[i].X, master.RodTops[i].Y);
-            Vector2 pivot = Local(master.RodPivots[i]), dir = Local(top) - pivot;
-            _rods[i].sizeDelta = new Vector2(rodSize.x, rodSize.y * dir.magnitude / Mathf.Max(1f, master.RodPivotY - master.RodTopY));
-            _rods[i].localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f);
         }
         Vector2 handleSize = handle != null ? handle.rect.size : new Vector2(148f, 61f);
         _handle = Picture("Handle", layer, handle, handle != null ? Color.white : LampRed, Local(master.From), handleSize).rectTransform;
@@ -804,12 +801,27 @@ public sealed partial class SwitchboardView
         _lastLeft[m] = left;
     }
 
-    /// <summary>MASTER at its spring's place on its throw: the handle rocks about its own centre (a breaker, it does not travel), open one way, closed the other.</summary>
+    /// <summary>How much bigger MASTER's handle draws when thrown fully down: the breaker swings out of the board toward the clerk on its pivots (the rods foreshorten as it comes), so its handle comes nearer.</summary>
+    private const float HandleThrownScale = 1.12f;
+
+    /// <summary>MASTER at its spring's place on its throw: the handle down its path (nearer the further it swings), the rods stretched from their pivots to it.</summary>
     private void DrawLever(float dt)
     {
         StepLever(dt);
+        LayoutMaster master = _layout.Master;
         float t = Mathf.Clamp(_lever.Value, -0.06f, 1f);
-        _handle.localRotation = Quaternion.Euler(0f, 0f, Mathf.LerpUnclamped(_config.masterSwingDegrees / 2f, -_config.masterSwingDegrees / 2f, t));
+        BoardPoint hc = master.From.Lerp(master.To, t);
+        _handle.anchoredPosition = Local(hc);
+        _handle.localScale = Vector3.one * Mathf.LerpUnclamped(1f, HandleThrownScale, t);
+        for (int i = 0; i < _rods.Length; i++)
+        {
+            BoardPoint top = hc.Plus(master.RodTops[i].X, master.RodTops[i].Y);
+            Vector2 pivot = Local(master.RodPivots[i]), dir = Local(top) - pivot;
+            float k = dir.magnitude / Mathf.Max(1f, master.RodPivotY - master.RodTopY);
+            _rods[i].anchoredPosition = pivot;
+            _rods[i].sizeDelta = new Vector2(_rodSize.x, _rodSize.y * k);
+            _rods[i].localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f);
+        }
     }
 
     /// <summary>Every cord: a plug at home alone, or the root plug at home, the plug where it is (seated, in the hand, or flying home) and the cord hanging between their tails, swinging as it settles.</summary>

@@ -35,8 +35,6 @@ public static class HallGateRig
         QaRunner.RegisterOp("hallGateClear", Clear);
         QaRunner.RegisterOp("hallGateWait", Wait);
         QaRunner.RegisterOp("hallGateTrack", Track);
-        QaRunner.RegisterOp("hallDepartWatch", DepartWatch);
-        QaRunner.RegisterOp("hallDepartAssert", DepartAssert);
     }
 
     /// <summary>The ring numbered <paramref name="portal"/>'s effect (HallPortalsSO's order), or null.</summary>
@@ -173,68 +171,6 @@ public static class HallGateRig
         if ((want == PortalGateState.LockedIn || want == PortalGateState.Sending) && (module == null || !module.Holding))
             throw new InvalidOperationException($"hallGateWait: ring {portal}'s module is {(module != null ? module.State.ToString() : "missing")}, not locked in, so ring {portal} cannot reach {want}.");
         yield return QaGame.Until(() => ring.Gate.State == want, step.f > 0f ? step.f : 120f, $"ring {portal} {want}");
-    }
-
-    private static float _departAt = -1f;
-    private static float _litAt = -1f;
-    private static int _lightings;
-    private static bool _departBoard;
-
-    /// <summary>
-    /// <c>hallDepartWatch</c> (name = the still's name): arms the fake departure check (hall-art-10). From the accepted verdict
-    /// (GameManager.Departed) it samples every frame for 3 s whether any ring shows its event horizon (Gate.Pool above 0.05),
-    /// notes the first frame it does, takes the still on that frame (stills/name_WxH.png) and counts the times a ring lights up.
-    /// </summary>
-    private static IEnumerator DepartWatch(QaRunner runner, QaStep step)
-    {
-        GameManager game = QaGame.Find<GameManager>() ?? throw new InvalidOperationException("hallDepartWatch: no GameManager.");
-        _departAt = _litAt = -1f;
-        _lightings = 0;
-        _departBoard = false;
-        game.Departed += _ => { if (_departAt < 0f) _departAt = Time.realtimeSinceStartup; };
-        runner.StartCoroutine(DepartSample(runner, step.name));
-        yield break;
-    }
-
-    private static IEnumerator DepartSample(QaRunner runner, string name)
-    {
-        bool lit = false;
-        while (_departAt < 0f || Time.realtimeSinceStartup - _departAt < 3f)
-        {
-            yield return null;
-            if (_departAt < 0f)
-                continue;
-            bool now = false;
-            foreach (PortalEffect e in UnityEngine.Object.FindObjectsByType<PortalEffect>(FindObjectsInactive.Include))
-                now |= e.Gate.Pool > 0.05f;
-            if (now && !lit)
-            {
-                _lightings++;
-                if (_litAt < 0f)
-                {
-                    _litAt = Time.realtimeSinceStartup;
-                    _departBoard = HallGateFeed.Present;
-                    runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"{name}_{Screen.width}x{Screen.height}.png"));
-                }
-            }
-            lit = now;
-        }
-    }
-
-    /// <summary>
-    /// <c>hallDepartAssert</c>: waits for the watch to end, then asserts depart.flash (a ring showed its event horizon within
-    /// 1.0 s of the accepted verdict, with the switchboard in the office) and depart.flicker (it lit up once, under 1 Hz).
-    /// </summary>
-    private static IEnumerator DepartAssert(QaRunner runner, QaStep step)
-    {
-        yield return QaGame.Until(() => _departAt >= 0f && Time.realtimeSinceStartup - _departAt >= 3.1f, 120f, "the accepted verdict's 3 s watch");
-        float after = _litAt >= 0f ? _litAt - _departAt : -1f;
-        string at = $"{Screen.width}x{Screen.height}";
-        runner.Assert("depart.flash." + at, "HALL-FX", _litAt >= 0f && after <= 1f && _departBoard,
-            $"ring lit {(after >= 0f ? after.ToString("0.00", CultureInfo.InvariantCulture) + " s after the verdict" : "never")}, switchboard present {_departBoard}",
-            "after the accept stamp a ring shows its event horizon within 1.0 s, with a switchboard in the office (hall-art-10: the faked traveller into the portal)");
-        runner.Assert("depart.flicker." + at, "HALL-FX", _lightings == 1,
-            $"the ring lit up {_lightings} time(s) in 3 s", "one flash only: under 1 Hz");
     }
 
     private static IEnumerator Track(QaRunner runner, QaStep step)

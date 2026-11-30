@@ -162,8 +162,6 @@ public sealed class PortalGateTrack
     private float _chevrons;
     private bool _pending;
     private float _since = float.MaxValue;
-    private bool _flashAsked;
-    private float _flashLeft;
 
     /// <summary>Where the ring is now.</summary>
     public PortalGateState State { get; private set; }
@@ -192,26 +190,12 @@ public sealed class PortalGateTrack
     /// <summary>A group goes through: the kawoosh plays once the event horizon is open and the dwell has passed (a close first drops it).</summary>
     public void Send() => _pending = true;
 
-    /// <summary>A traveller goes through a ring the board does not drive (Saleh: "we just need to fake it"): the kawoosh plays at once and the event horizon shows while it plays, whatever the feed asks, then fades.</summary>
-    public void Flash() => _flashAsked = true;
-
     /// <summary>Advances the ring by <paramref name="dt"/> seconds toward what <paramref name="feed"/> asks, on <paramref name="times"/>; with <paramref name="reduced"/> motion it cuts between steady states.</summary>
     public void Step(in PortalGateFeed feed, in PortalGateTimes times, float dt, bool reduced)
     {
         dt = Math.Max(0f, dt);
         BurstStarted = false;
         _since += dt;
-        if (_flashAsked)
-        {
-            _flashAsked = false;
-            _flashLeft = times.KawooshSeconds;
-            _open = 1f;
-            Burst = 0f;
-            BurstStarted = true;
-            _since = 0f;
-        }
-        bool horizon = feed.Horizon || _flashLeft > 0f;
-        _flashLeft = Math.Max(0f, _flashLeft - dt);
 
         // The chevrons: they cut in at the lock-in, step up one at a time and hold; they fade out with the close.
         if (feed.Chevrons)
@@ -230,7 +214,7 @@ public sealed class PortalGateTrack
         }
 
         // The event horizon: an eased iris and a quicker fade in; a fade out with the iris held.
-        if (horizon)
+        if (feed.Horizon)
         {
             if (_pool <= 0f && _open <= 0f)
                 _since = 0f;
@@ -253,9 +237,9 @@ public sealed class PortalGateTrack
             if (Burst >= 1f)
                 Burst = -1f;
         }
-        if (!horizon && _pool <= 0f)
+        if (!feed.Horizon && _pool <= 0f)
             _pending = false;
-        if (_pending && Burst < 0f && horizon && _open >= 1f && _since >= times.DwellSeconds)
+        if (_pending && Burst < 0f && feed.Horizon && _open >= 1f && _since >= times.DwellSeconds)
         {
             _pending = false;
             Burst = 0f;
@@ -263,8 +247,8 @@ public sealed class PortalGateTrack
             _since = 0f;
         }
 
-        State = Burst >= 0f && horizon ? PortalGateState.Sending
-            : horizon ? PortalGateState.Open
+        State = Burst >= 0f && feed.Horizon ? PortalGateState.Sending
+            : feed.Horizon ? PortalGateState.Open
             : feed.Dialing ? PortalGateState.LockedIn
             : _pool > 0f || _chevrons > 0f ? PortalGateState.Closing
             : PortalGateState.Offline;

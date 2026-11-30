@@ -1066,11 +1066,6 @@ public sealed partial class SwitchboardView
     /// <summary>A plate point on the screen (pixels, origin bottom left).</summary>
     internal Vector2 ScreenOf(BoardPoint p) => RectTransformUtility.WorldToScreenPoint(null, _plate.TransformPoint(Local(p)));
 
-    /// <summary>MASTER's handle: its centre on the screen (pixels) and its tilt (degrees, signed).</summary>
-    internal Vector2 HandleScreen => RectTransformUtility.WorldToScreenPoint(null, _handle.position);
-
-    internal float HandleTilt => Mathf.DeltaAngle(0f, _handle.localEulerAngles.z);
-
     /// <summary>MASTER's handle centre on the plate (at rest) and its fully thrown place.</summary>
     internal BoardPoint MasterFrom => _layout.Master.From;
 

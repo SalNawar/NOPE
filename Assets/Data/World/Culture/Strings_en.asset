@@ -3620,18 +3620,6 @@ MonoBehaviour:
     text: Continue to the House
     gloss: 0
     tier: 1
-  - key: home.tablet.bills
-    text: Bills
-    gloss: 0
-    tier: 0
-  - key: home.tablet.pet
-    text: Pet
-    gloss: 0
-    tier: 0
-  - key: home.tablet.house
-    text: House
-    gloss: 0
-    tier: 0
   - key: home.slots
     text: Night Slots
     gloss: 0

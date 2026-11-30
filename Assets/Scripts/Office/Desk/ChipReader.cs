@@ -366,30 +366,9 @@ public sealed class ChipReader : MonoBehaviour, IPaperDock
         if (dock == MachineDock.Slot)
             return Quaternion.LookRotation(Slot.way, Vector3.up);
         if (_padFacing.HasValue)
-            return SquareToPad(_padFacing.Value);
+            return _padFacing.Value;
         Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
         return Quaternion.LookRotation(forward.sqrMagnitude > 1e-8f ? forward.normalized : Vector3.forward, Vector3.up);
-    }
-
-    /// <summary>The reader's own edge that is nearest to <paramref name="upright"/> (the way a passport reads upright to the player): the passport lies square to the pad, never tilted by the reader's turn on the desk (desk-interaction-09).</summary>
-    private Quaternion SquareToPad(Quaternion upright)
-    {
-        Vector3 want = upright * Vector3.forward;
-        Vector3 best = Vector3.forward;
-        float bestDot = float.MinValue;
-        foreach (Vector3 axis in new[] { transform.forward, transform.right, -transform.forward, -transform.right })
-        {
-            Vector3 flat = Vector3.ProjectOnPlane(axis, Vector3.up);
-            if (flat.sqrMagnitude < 1e-8f)
-                continue;
-            float dot = Vector3.Dot(flat.normalized, want);
-            if (dot > bestDot)
-            {
-                bestDot = dot;
-                best = flat.normalized;
-            }
-        }
-        return Quaternion.LookRotation(best, Vector3.up);
     }
 
     /// <summary>The desk tells the reader where the player sits (<paramref name="levelForward"/>: the office view's level forward, away from the chair): a passport lies on the pad upright to them.</summary>

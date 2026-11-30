@@ -27,7 +27,7 @@ MonoBehaviour:
     layer: '13 Flag left cloth'
     shows: 'the left red hanging banner of the hall''s ceiling (painted red cloth, no emblem)'
     x: 786
-    y: 180
+    y: 0
     width: 70
     height: 204
     order: 60
@@ -77,7 +77,7 @@ MonoBehaviour:
     layer: '14 Flag right cloth'
     shows: 'the right red hanging banner'
     x: 1360
-    y: 180
+    y: 0
     width: 70
     height: 200
     order: 60
@@ -127,9 +127,9 @@ MonoBehaviour:
     layer: '15 Departure board frame'
     shows: 'the band above the departure board between its two hanging rods (empty today): a header plate hangs here'
     x: 950
-    y: 201
+    y: 36
     width: 226
-    height: 47
+    height: 40
     order: 60
     variants:
     - id: egypt

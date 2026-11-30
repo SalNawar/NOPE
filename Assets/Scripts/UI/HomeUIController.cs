@@ -179,14 +179,11 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>Pending callback for the sleep button.</summary>
     private Action _onSleep;
 
-    /// <summary>The table with the glass tablet and the pet (HomeTable): the only way into Bills, Pet, House and Slots (home-night-12). Built in Awake.</summary>
-    private HomeTable _table;
+    /// <summary>Opens the Night Slots machine from the sleep prompt (a copy of the Sleep plate at the foot left, made in Awake; the slots are a choice, never a step).</summary>
+    private Button _slotsButton;
 
-    /// <summary>The tablet's entries (the QA rig presses them by these names); Slots opens the Night Slots machine, a choice and never a step.</summary>
-    private Button _tabletBills, _tabletPet, _tabletHouse, _slotsButton;
-
-    /// <summary>Pending callbacks for the tablet's entries.</summary>
-    private Action _onBills, _onPet, _onHouse, _onSlots;
+    /// <summary>Pending callback for the slots plate.</summary>
+    private Action _onSlots;
 
     /// <summary>True if the expenses panel and its continue button are wired, so it can be shown and left (audit R4-014: a panel without its button would strand the flow).</summary>
     public bool HasExpensesPanel => expensesPanel != null && expensesContinueButton != null;
@@ -200,8 +197,8 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>True if the slot panel and its continue button are wired, so it can be shown and left.</summary>
     public bool HasSlotPanel => slotPanel != null && slotContinueButton != null && slotMachine != null;
 
-    /// <summary>True if the room's table is built, so the hub can be shown.</summary>
-    public bool HasHub => _table != null;
+    /// <summary>True if the sleep panel is wired and can be shown.</summary>
+    public bool HasSleepPanel => sleepPanel != null && backdrop != null;
 
     /// <summary>Hides all panels on scene start and wires static buttons.</summary>
     private void Awake()
@@ -234,31 +231,50 @@ public sealed class HomeUIController : MonoBehaviour
             slotContinueButton.onClick.AddListener(HandleSlotContinueClicked);
 
         BuildBed();
-        BuildTable();
+        LayOutSleepPrompt();
+        MakeSlotsButton();
     }
 
-    /// <summary>Builds the table on the room plate (<see cref="HomeProps.TableBox"/>) and wires the tablet's entries; it stays hidden until the hub shows.</summary>
-    private void BuildTable()
+    /// <summary>The sleep prompt's width (reference px): narrow enough that the whole bed shows beside it.</summary>
+    private const float SleepPromptWidth = 470f;
+
+    /// <summary>The sleep prompt's x from the screen centre (reference px): its right edge stands left of the bed at 16:9 and at 5:4 (the bed starts at plate x 1330; the scene file holds the old 800 wide centred panel, and no batch job rebuilds Home UI).</summary>
+    private const float SleepPromptX = -200f;
+
+    /// <summary>Narrows the sleep prompt and moves it left of the bed (home-night-08: it covered the bed's left half at 16:9).</summary>
+    private void LayOutSleepPrompt()
     {
-        if (backdrop == null)
+        if (sleepPanel == null)
             return;
-        _table = HomeTable.Build(backdrop.rectTransform);
-        Place((RectTransform)_table.transform, HomeProps.TableBox);
-        (_tabletBills, _tabletPet, _tabletHouse, _slotsButton) = (_table.Bills, _table.Pet, _table.House, _table.Slots);
-        _tabletBills.onClick.AddListener(() => OpenFromTablet(_onBills));
-        _tabletPet.onClick.AddListener(() => OpenFromTablet(_onPet));
-        _tabletHouse.onClick.AddListener(() => OpenFromTablet(_onHouse));
-        _slotsButton.onClick.AddListener(() => OpenFromTablet(_onSlots));
-        _table.gameObject.SetActive(false);
+        var rt = (RectTransform)sleepPanel.transform;
+        rt.sizeDelta = new Vector2(SleepPromptWidth, rt.sizeDelta.y);
+        rt.anchoredPosition = new Vector2(SleepPromptX, rt.anchoredPosition.y);
     }
 
-    /// <summary>A tablet entry clicked: the room's hub steps back and the entry's panel opens.</summary>
-    private void OpenFromTablet(Action open)
+    /// <summary>The slots plate: an oxblood plate (the expenses Continue copied) at the foot left of the sleep prompt, where the Sleep plate stood, so the machine is an object the player may open and never a step (audit gameplay-progression-19).</summary>
+    private void MakeSlotsButton()
     {
-        _table.gameObject.SetActive(false);
-        _bed.gameObject.SetActive(false);
-        _bedGlow.SetActive(false);
-        open?.Invoke();
+        if (expensesContinueButton == null || sleepPanel == null)
+            return;
+        _slotsButton = Instantiate(expensesContinueButton, sleepPanel.transform);
+        _slotsButton.name = "SlotsButton";
+        var rt = (RectTransform)_slotsButton.transform;
+        rt.anchorMin = rt.anchorMax = rt.pivot = Vector2.zero;
+        rt.anchoredPosition = new Vector2(36f, 30f);
+        rt.sizeDelta = new Vector2(300f, rt.sizeDelta.y);
+        TMP_Text label = _slotsButton.GetComponentInChildren<TMP_Text>(true);
+        if (label != null)
+            label.text = UiText.Get("home.slots");
+        _slotsButton.onClick.AddListener(HandleSlotsClicked);
+    }
+
+    /// <summary>The slots plate clicked: close the sleep prompt and open the machine.</summary>
+    private void HandleSlotsClicked()
+    {
+        if (sleepPanel != null)
+            sleepPanel.SetActive(false);
+
+        OneShot.Fire(ref _onSlots);
     }
 
     /// <summary>
@@ -640,7 +656,7 @@ public sealed class HomeUIController : MonoBehaviour
         _onShopContinue = onContinue;
         TMP_Text continueLabel = shopContinueButton.GetComponentInChildren<TMP_Text>(true);
         if (continueLabel != null)
-            continueLabel.text = UiText.Get("window.close");
+            continueLabel.text = UiText.Get("home.turnin");
         _houseWorld = world;
         _houseLib = lib;
         _houseUpgrades = upgrades ?? Array.Empty<UpgradeSO>();
@@ -1035,35 +1051,33 @@ public sealed class HomeUIController : MonoBehaviour
     // =========================================================
 
     /// <summary>
-    /// Shows the room's hub: the table with the glass tablet and the pet, and
-    /// the bed. The tablet's entries open Bills, Pet, House and Slots (an
-    /// entry whose callback is null is hidden; Pet, House and Slots wait until
-    /// <paramref name="billsPaid"/>); a click on the bed invokes
-    /// <paramref name="onSleep"/>. <paramref name="radioLine"/> is tonight's
-    /// radio line ("" when the house has no radio).
+    /// Shows the sleep prompt, with <paramref name="radioLine"/> ("On the
+    /// radio: ...") when the house owns the radio. Invokes onSleep when the
+    /// player clicks the bed (or immediately if unwired): HomeManager then
+    /// advances to the next day. <paramref name="onSlots"/> opens the Night
+    /// Slots machine, which the prompt offers when it is wired.
     /// </summary>
-    public void ShowHub(string radioLine, PetKind kind, string coat, PetLook look, bool lit, bool billsPaid,
-                        Action onSleep, Action onBills, Action onPet, Action onHouse, Action onSlots)
+    public void ShowSleep(WorldState world, string radioLine, Action onSleep, Action onSlots)
     {
-        if (!HasHub)
+        if (!HasSleepPanel || world == null)
         {
             onSleep?.Invoke();
             return;
         }
 
         _onSleep = onSleep;
-        _onBills = onBills;
-        _onPet = onPet;
-        _onHouse = onHouse;
         _onSlots = onSlots;
-        _tabletBills.gameObject.SetActive(onBills != null);
-        _tabletPet.gameObject.SetActive(onPet != null);
-        _tabletHouse.gameObject.SetActive(onHouse != null);
-        _slotsButton.gameObject.SetActive(HasSlotPanel && onSlots != null);
-        _tabletPet.interactable = _tabletHouse.interactable = _slotsButton.interactable = billsPaid;
-        _table.Caption.text = string.IsNullOrEmpty(radioLine) ? string.Empty : UiText.Format("home.sleep.radio", radioLine);
-        _table.PetView.Show(kind, coat, look, lit);
-        _table.gameObject.SetActive(true);
+        if (_slotsButton != null)
+            _slotsButton.gameObject.SetActive(HasSlotPanel && onSlots != null);
+
+        if (sleepTitleText != null)
+            sleepTitleText.text = UiText.Format("home.sleep.title", world.day, UiText.Get("home.turnin"));
+
+        if (sleepBodyText != null)
+            sleepBodyText.text = UiText.Get("home.sleep.body")
+                                 + (string.IsNullOrEmpty(radioLine) ? string.Empty : "\n\n" + UiText.Format("home.sleep.radio", radioLine));
+
+        sleepPanel.SetActive(true);
         _bed.gameObject.SetActive(true);
     }
 
@@ -1131,7 +1145,8 @@ public sealed class HomeUIController : MonoBehaviour
     {
         _bed.gameObject.SetActive(false);
         _bedGlow.SetActive(false);
-        _table.gameObject.SetActive(false);
+        if (sleepPanel != null)
+            sleepPanel.SetActive(false);
 
         OneShot.Fire(ref _onSleep);
     }

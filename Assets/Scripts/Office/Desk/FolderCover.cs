@@ -161,7 +161,6 @@ public sealed class FolderCover : MonoBehaviour
             {
                 words[i].font = UiText.PaperFace(_wordFonts[i]); // the culture's own font: a kit face's fallback table would draw its letters in LiberationSans
                 words[i].text = UiText.DocumentWord(_wordEnglish[i]); // the title on the board in the reading language, as the cover page's words
-                words[i].ForceMeshUpdate(); // one frame, one script: font and text drawn together (documents-25: a title half in each script)
             }
         if (back == null)
             return;

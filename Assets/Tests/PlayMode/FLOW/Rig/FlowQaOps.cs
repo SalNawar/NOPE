@@ -73,8 +73,8 @@ public static class FlowQaOps
     /// <summary>The parts qaSnap compares when the step names none (the world in memory is compared only when named).</summary>
     private static readonly string[] DefaultParts = { "scene", "day", "phase", "money", "stability", "ending", "hour", "save", "board", "desk", "papers", "pet", "home" };
 
-    /// <summary>Home's buttons in the evening's order, the bed last (HomeUIController's fields: the tablet's entries open each panel and its Continue returns to the table; a click on the bed is Sleep; the slots entry is a choice, opened once and left with the machine's Continue).</summary>
-    private static readonly string[] HomeButtons = { "_tabletBills", "expensesContinueButton", "_tabletPet", "petContinueButton", "_tabletHouse", "shopContinueButton", "_slotsButton", "slotContinueButton", "_bed" };
+    /// <summary>Home's buttons in the evening's order, the bed last (HomeUIController's fields: a click on the bed is Sleep; the slots plate is the sleep prompt's choice, opened once and left with the machine's Continue).</summary>
+    private static readonly string[] HomeButtons = { "expensesContinueButton", "petContinueButton", "shopContinueButton", "_slotsButton", "slotContinueButton", "_bed" };
 
     /// <summary>This play session's snapshots, by name.</summary>
     private static readonly Dictionary<string, Dictionary<string, string>> Snaps = new Dictionary<string, Dictionary<string, string>>();
@@ -100,8 +100,6 @@ public static class FlowQaOps
             QaRunner.RegisterOp("qaSnap", Snap);
         if (!QaRunner.IsKnownOp("qaTexts"))
             QaRunner.RegisterOp("qaTexts", Texts);
-        if (!QaRunner.IsKnownOp("qaChipNote"))
-            QaRunner.RegisterOp("qaChipNote", ChipNote);
         if (!QaRunner.IsKnownOp("qaHas"))
             QaRunner.RegisterOp("qaHas", Has);
         if (!QaRunner.IsKnownOp("qaMotion"))
@@ -114,12 +112,8 @@ public static class FlowQaOps
             QaRunner.RegisterOp("qaTitle", TitleOp);
         if (!QaRunner.IsKnownOp("qaHome"))
             QaRunner.RegisterOp("qaHome", Home);
-        if (!QaRunner.IsKnownOp("qaHomeTable"))
-            QaRunner.RegisterOp("qaHomeTable", HomeTableRoom);
         if (!QaRunner.IsKnownOp("qaWallet"))
             QaRunner.RegisterOp("qaWallet", Wallet);
-        if (!QaRunner.IsKnownOp("qaSignInk"))
-            QaRunner.RegisterOp("qaSignInk", SignInk);
     }
 
     // -----------------------------------------------------------------
@@ -351,18 +345,6 @@ public static class FlowQaOps
         public readonly List<string> Flags = new List<string>();
     }
 
-    /// <summary>qaSignInk (name, f): asserts <c>signink.&lt;name&gt;</c>, the AVAILABLE caption's drawn ink against the pale sign plate (184, 198, 127) is at least f:1 (WCAG ratio).</summary>
-    private static IEnumerator SignInk(QaRunner runner, QaStep step)
-    {
-        yield return QaGame.Frames(3);
-        AvailableSignLink link = Object.FindFirstObjectByType<AvailableSignLink>();
-        TMP_Text caption = link != null ? QaGame.Field(link, "_caption") as TMP_Text : null;
-        Color c = caption != null ? caption.color : Color.white;
-        double ratio = Contrast.Ratio(new Rgba(c.r, c.g, c.b), new Rgba(184f / 255f, 198f / 255f, 127f / 255f));
-        runner.Assert($"signink.{step.name}", Owner, caption != null && ratio >= step.f, $"{ratio:0.00}:1",
-            $"the AVAILABLE caption reads at {step.f:0.0}:1 or more on the sign plate");
-    }
-
     /// <summary>qaHas (name, text): asserts that a visible text on screen contains <c>text</c> (case blind).</summary>
     private static IEnumerator Has(QaRunner runner, QaStep step)
     {
@@ -388,34 +370,6 @@ public static class FlowQaOps
         }
         runner.Assert($"has.{step.name}", Owner, hit != null, hit != null ? $"'{Short(hit)}'" : "not shown",
             hit != null ? $"'{step.text}' is on screen" : $"no visible text holds '{step.text}'");
-    }
-
-    /// <summary>qaChipNote (name): asserts <c>chipnote.name</c>, the chip reader's note is shown whole inside the frame (8 px margin) and covers no other text.</summary>
-    private static IEnumerator ChipNote(QaRunner runner, QaStep step)
-    {
-        yield return QaGame.Frames(3);
-        var screen = new Rect(0f, 0f, UnityEngine.Screen.width, UnityEngine.Screen.height);
-        DeskHardware hardware = Object.FindFirstObjectByType<DeskHardware>();
-        TMP_Text note = hardware != null && hardware.ChipNote != null ? hardware.ChipNote.GetComponent<TMP_Text>() : null;
-        Shown s = note != null ? Read(note, screen, 0f) : null;
-        string why = s == null ? "the note is not on screen" : null;
-        if (s != null)
-        {
-            Rect r = s.Rect;
-            if (r.xMin < 8f || r.yMin < 8f || r.xMax > screen.width - 8f || r.yMax > screen.height - 8f)
-                why = $"the note box {r} leaves the frame {screen.size}";
-            else
-                foreach (TMP_Text t in Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
-                {
-                    Shown o = t == note ? null : Read(t, screen, 0f);
-                    if (o != null && Shared(r, o.Rect) > 1f)
-                    {
-                        why = $"the note covers '{Short(o.Words)}' ({PathOf(o.Text)})";
-                        break;
-                    }
-                }
-        }
-        runner.Assert($"chipnote.{step.name}", Owner, why == null, why ?? "whole in the frame, covers no text", "the chip note is inside the frame and covers no text");
     }
 
     private static IEnumerator Texts(QaRunner runner, QaStep step)
@@ -852,40 +806,6 @@ public static class FlowQaOps
         runner.Assert($"home.{name}", Owner, slept && blocked.Count == 0 && (!skipSlots || !slotsShown),
             $"pressed {string.Join(" > ", pressed)}; slept {slept}; {blocked.Count} blocked; slot machine shown {slotsShown} (wanted {!skipSlots})",
             "Home's evening played by the virtual mouse, each panel's button where it shows, then the bed, through Sleep" + (blocked.Count > 0 ? ". Blocked: " + string.Join(" | ", blocked) : string.Empty));
-    }
-
-    /// <summary>The panels of Home a kit plate may cover the room with, by HomeUIController field.</summary>
-    private static readonly string[] HomePanels = { "expensesPanel", "petPanel", "shopPanel", "slotPanel", "sleepPanel" };
-
-    /// <summary>qaHomeTable (n: the share of the screen a kit panel may cover, in percent, default 5): asserts <c>home.tablet</c> when Home's room shows the 3D table (its render), the glass tablet with its four entries (Bills, Pet, House, Slots), the pet, and no kit panel covers more than n percent of the screen (home-night-12).</summary>
-    private static IEnumerator HomeTableRoom(QaRunner runner, QaStep step)
-    {
-        Component ui = QaGame.FindComponent("HomeUIController");
-        float limit = step.n > 0 ? step.n : 5f;
-        object table = QaGame.Field(ui, "_table");
-        bool Shown(object holder, string field) => holder != null && QaGame.Field(holder, field) is Component c && c != null && c.gameObject.activeInHierarchy;
-        bool room = table != null && Shown(table, "View");
-        int entries = 0;
-        foreach (string entry in new[] { "Bills", "Pet", "House", "Slots" })
-            if (Shown(table, entry))
-                entries++;
-        bool pet = Shown(table, "PetView");
-        float worst = 0f;
-        string worstName = "none";
-        foreach (string field in HomePanels)
-            if (QaGame.Field(ui, field) is GameObject panel && panel != null && QaGame.ScreenRect(panel) is Rect r)
-            {
-                float share = r.width * r.height / (UnityEngine.Screen.width * (float)UnityEngine.Screen.height) * 100f;
-                if (share > worst)
-                {
-                    worst = share;
-                    worstName = field;
-                }
-            }
-        runner.Assert("home.tablet", Owner, room && entries == 4 && pet && worst <= limit,
-            $"table render {room}; tablet entries {entries} of 4; pet {pet}; widest kit panel {worstName} {worst:0.0} percent (limit {limit:0.#})",
-            "Home's room is a 3D table with a glass tablet and the pet; Bills, Pet, House and Slots are the tablet's entries; no kit panel covers the room");
-        yield return null;
     }
 }
 #endif

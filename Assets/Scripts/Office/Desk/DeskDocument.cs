@@ -633,17 +633,13 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
             ApplySlotTint(i);
     }
 
-    /// <summary>A left-click while the paper takes input: Clicked, with no box (a pick was made by the press: OnPointerDown). Any other button is no click (a right-click backs out).</summary>
+    /// <summary>A left-click while the paper takes input: Clicked with, in inspect mode, the box under the pointer. Any other button is no click (a right-click backs out).</summary>
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (TakesLeft(eventData) && !(Inspecting && SlotUnder(eventData) >= 0))
-            Click(eventData, -1);
-    }
+        if (click == null || !click.Interactable || eventData.button != PointerEventData.InputButton.Left)
+            return;
 
-    private bool TakesLeft(PointerEventData eventData) => click != null && click.Interactable && eventData.button == PointerEventData.InputButton.Left;
-
-    private void Click(PointerEventData eventData, int slot)
-    {
+        int slot = Inspecting ? SlotUnder(eventData) : -1;
         if (slot >= 0)
             ReadTurns.Settle(GetInstanceID()); // a pick puts the paper down: the next target may lie under it
         // D82: in the desk view a plain click lifts the paper to read and the next click puts it back (the office view opens nothing)

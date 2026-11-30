@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "proof-stills (audit items desk-interaction-56, -15, -11): one run on day 12 with every item. Part 1 the office view at rest (the scanner glow idle). Part 2 the passport to the scanner in the desk view and the scan recorded as scan_top. Part 3 the torch lifted and held over the passport (torch_held frames). Part 4 the folder dropped shut and open as near to DETAIN as the game allows, with stills. Measure with PIL against the glass rect; open every still at full size. Part 5 (gameplay-progression-58): in the Lens case screen two papers that disagree log one CROSS proof and a spoken answer against a paper logs a hint with no proof (assert proofflags.cross_vs_hint; still cross_vs_hint_findings shows the findings list)."
+   "text": "proof-stills (audit items desk-interaction-56, -15, -11): one run on day 12 with every item. Part 1 the office view at rest (the scanner glow idle). Part 2 the passport to the scanner in the desk view and the scan recorded as scan_top. Part 3 the torch lifted and held over the passport (torch_held frames). Part 4 the folder dropped shut and open as near to DETAIN as the game allows, with stills. Measure with PIL against the glass rect; open every still at full size."
   },
   {
    "op": "title"
@@ -254,62 +254,6 @@
   {
    "op": "wait",
    "f": 0.5
-  },
-  {
-   "op": "key",
-   "key": "Q"
-  },
-  {
-   "op": "wait",
-   "f": 1.5
-  },
-  {
-   "op": "click",
-   "target": "StartButton"
-  },
-  {
-   "op": "wait",
-   "f": 0.5
-  },
-  {
-   "op": "click",
-   "target": "App_investigation"
-  },
-  {
-   "op": "wait",
-   "f": 1.0
-  },
-  {
-   "op": "lensScan",
-   "n": 1
-  },
-  {
-   "op": "wait",
-   "f": 1.0
-  },
-  {
-   "op": "proofFlags",
-   "name": "cross_vs_hint"
-  },
-  {
-   "op": "click",
-   "target": "FindingsChip"
-  },
-  {
-   "op": "wait",
-   "n": 12
-  },
-  {
-   "op": "still",
-   "name": "cross_vs_hint_findings"
-  },
-  {
-   "op": "key",
-   "key": "Q"
-  },
-  {
-   "op": "wait",
-   "f": 0.8
   }
  ]
 }

@@ -31904,24 +31904,6 @@
         "tier": "Flavour"
       },
       {
-        "key": "home.tablet.bills",
-        "text": "Bills",
-        "gloss": "None",
-        "tier": "Full"
-      },
-      {
-        "key": "home.tablet.pet",
-        "text": "Pet",
-        "gloss": "None",
-        "tier": "Full"
-      },
-      {
-        "key": "home.tablet.house",
-        "text": "House",
-        "gloss": "None",
-        "tier": "Full"
-      },
-      {
         "key": "home.slots",
         "text": "Night Slots",
         "gloss": "None",

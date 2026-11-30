@@ -98,16 +98,13 @@ public sealed class TravellerView : MonoBehaviour
     /// <summary>How far the shadow's centre stands above the sill, as a share of its height: high enough that the dark band shows above the desk beside the legs.</summary>
     private const float ShadowLift = 0.3f;
 
-    /// <summary>The shadow's sorting order on the hall's layers: over every painted hall layer (orders 0 to 57), so the hall's own camera draws it onto the floor.</summary>
-    private const int HallShadowOrder = 100;
+    /// <summary>How far in front of the figure (towards the viewer) the shadow stands, in metres: nearer than the hall, so the depth test keeps it.</summary>
+    private const float ShadowFront = 0.03f;
 
-    /// <summary>The soft ellipse sprite of a contact shadow (white, alpha falling off from the middle), made once.</summary>
-    public static Sprite Ellipse
+    private static SpriteRenderer MakeShadow(Transform parent)
     {
-        get
+        if (_ellipse == null)
         {
-            if (_ellipse != null)
-                return _ellipse;
             const int n = 64;
             var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
             for (int y = 0; y < n; y++)
@@ -120,16 +117,11 @@ public sealed class TravellerView : MonoBehaviour
             tex.Apply();
             _ellipse = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n);
             _ellipse.hideFlags = HideFlags.HideAndDontSave;
-            return _ellipse;
         }
-    }
-
-    private static SpriteRenderer MakeShadow(Transform parent)
-    {
         var go = new GameObject("Contact shadow");
         go.transform.SetParent(parent, false);
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = Ellipse;
+        sr.sprite = _ellipse;
         sr.enabled = false;
         return sr;
     }
@@ -141,17 +133,23 @@ public sealed class TravellerView : MonoBehaviour
         shadow.enabled = whole > 0.001f;
     }
 
-    /// <summary>Stands the shadow at <paramref name="feet"/> (at the sill line when the desk hides the feet: a flat ellipse there would be hidden too, so it stands facing the viewer and shows beside the legs), <paramref name="scale"/> times its size, turned with <paramref name="turn"/>, drawn <paramref name="below"/> steps under the top order. It lives on the hall's own layer: the hall's camera paints it into the hall picture, so the floor beside the legs darkens and the figure, the bars and the desk stay over it.</summary>
+    /// <summary>Stands the shadow at <paramref name="feet"/> (at the sill line when the desk hides the feet: a flat ellipse there would be hidden too, so it stands facing the viewer behind the figure and shows beside the legs), <paramref name="scale"/> times its size, turned with <paramref name="turn"/>, drawn <paramref name="below"/> steps under the figure's group (the leaving copy's shadow lies under the copy, which lies under the live figure).</summary>
     private void PlaceShadow(SpriteRenderer shadow, Vector3 feet, Quaternion turn, float scale, int below = 0)
     {
         MotionKnobs k = UiMotion.Knobs;
-        shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + k.travellerShadowHeight * scale * ShadowLift, feet.z), turn);
+        // Equal sorting order, and a step towards the viewer: the shadow then passes the depth test against the hall.
+        shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + k.travellerShadowHeight * scale * ShadowLift, feet.z) - turn * Vector3.forward * ShadowFront, turn);
         shadow.transform.localScale = new Vector3(k.travellerShadowWidth * scale, k.travellerShadowHeight * scale, 1f);
-        int hall = OfficeLayers.HallBackdropLayer;
-        if (hall >= 0)
-            shadow.gameObject.layer = hall;
-        shadow.sortingLayerID = 0;
-        shadow.sortingOrder = HallShadowOrder - below;
+        SpriteRenderer layer = figure != null ? figure.GetComponentInChildren<SpriteRenderer>(true) : null;
+        if (layer == null)
+            return;
+        SortingGroup group = figure.GetComponent<SortingGroup>();
+        shadow.sortingLayerID = group != null ? group.sortingLayerID : layer.sortingLayerID;
+        shadow.sortingOrder = (group != null ? group.sortingOrder : layer.sortingOrder) - below;
+        shadow.gameObject.layer = layer.gameObject.layer;
+        if (_plain == null)
+            _plain = layer.sharedMaterial;
+        shadow.sharedMaterial = _plain;
     }
 
     /// <summary>Sets the glitch of every renderer under <paramref name="root"/> (<paramref name="amount"/> 0 whole, 1 gone; <paramref name="plain"/>: an even fade).</summary>

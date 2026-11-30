@@ -36,15 +36,12 @@ public sealed partial class DeskDocument : IHoverLift, IPointerDownHandler
             depth.HoverLift(share);
     }
 
-    /// <summary>A left press on the paper: a passport's shut cover swings open on the press frame (GAME_FEEL_BIBLE A1, PaperCover.Press); in inspect mode a press on a box picks it at once, as a press starts every other hold (a paper, a stamp), and a right-click or Esc lets it go (desk-interaction-33); the click to the front is the click's.</summary>
+    /// <summary>A left press on the paper: a passport's shut cover swings open on the press frame (GAME_FEEL_BIBLE A1, PaperCover.Press); nothing else here (the pick-up is the drag's, the click to the front the click's).</summary>
     public void OnPointerDown(PointerEventData eventData)
     {
         if (eventData.button == PointerEventData.InputButton.Left && cover != null)
             cover.Press();
-        if (Inspecting && TakesLeft(eventData) && SlotUnder(eventData) >= 0)
-            Click(eventData, SlotUnder(eventData));
     }
-
     /// <summary>A box's quad colour: the pick's colour, else the hover tint while hovered, else clear.</summary>
     private void ApplySlotTint(int slot)
     {

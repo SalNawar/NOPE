@@ -39,7 +39,6 @@ public static partial class DocLookOps
     {
         QaRunner.RegisterOp("capHeight", CapHeightOp);
         QaRunner.RegisterOp("coverHits", CoverHitsOp);
-        QaRunner.RegisterOp("folderWatch", FolderWatchOp);
         QaRunner.RegisterOp("readRest", ReadRestOp);
         QaRunner.RegisterOp("readLift", ReadLiftOp);
         QaRunner.RegisterOp("readPick", ReadPickOp);

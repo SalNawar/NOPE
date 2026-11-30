@@ -625,9 +625,6 @@ public sealed class OfficeSceneBinder : MonoBehaviour
     // Traveller
     // -----------------------------
 
-    /// <summary>The travellers waiting behind the one at the desk (HallQueue), made at the first bind.</summary>
-    private HallQueue _queue;
-
     private void BindTraveller(Vector3 viewer, float deskTop)
     {
         if (traveller == null || config == null)
@@ -635,9 +632,6 @@ public sealed class OfficeSceneBinder : MonoBehaviour
 
         Vector3 feet = At(OfficeAnchorId.Traveller).Position;
         traveller.Stand(feet, viewer, config.travellerHeight, config.travellerTint, deskTop);
-        if (_queue == null)
-            _queue = new GameObject("Hall queue").AddComponent<HallQueue>();
-        _queue.Bind(traveller, viewer, config);
         if (wheelHint != null)
             PlaceBeforeTheBars(wheelHint, feet + Vector3.up * config.wheelHintHeight, viewer, At(OfficeAnchorId.HandOver).Position);
     }
@@ -1346,9 +1340,6 @@ public sealed class OfficeSceneBinder : MonoBehaviour
         }
         foreach (Clickable click in host.GetComponentsInChildren<Clickable>(true))
             click.SetOutline(look);
-        // The rack's levers are the one part the painted slot has no look for: they stand on the stand-in, drawn (BabelRack.SeatOn).
-        if (standIn != null && host.TryGetComponent(out BabelRack rack))
-            rack.SeatOn(standIn);
         return look;
     }
 

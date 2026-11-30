@@ -56,15 +56,4 @@ public class HomePropsTests
             Assert.LessOrEqual(b[1] + b[3], HomeProps.PlateH, id);
         }
     }
-
-    [Test]
-    public void TheTableShowsInAFiveByFourFrameAndClearsTheBed()
-    {
-        int[] t = HomeProps.TableBox;
-        Assert.GreaterOrEqual(t[0], HomeProps.SafeX[0]);
-        Assert.LessOrEqual(t[0] + t[2], HomeProps.SafeX[1]);
-        Assert.IsFalse(HomeProps.Overlap(t, HomeProps.Bed), "the table covers the bed");
-        foreach (string id in HouseUpgrades)
-            Assert.IsFalse(HomeProps.Overlap(t, HomeProps.Bounds(id)), id + " stands on the table's render");
-    }
 }

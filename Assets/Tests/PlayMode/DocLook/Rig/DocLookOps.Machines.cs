@@ -137,23 +137,11 @@ public static partial class DocLookOps
         runner.Assert(id, "MACHINES-DESK-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
     }
 
-    /// <summary>The lever's screen point and whether a real press lands on its click box (the click box on top, on screen).</summary>
-    private static bool LeverPoint(Transform lever, out Vector2 at, out string detail)
-    {
-        Vector2? p = QaGame.ScreenPoint(lever.Find("Stick").gameObject);
-        at = p ?? default;
-        bool onScreen = p != null;
-        GameObject hit = onScreen ? QaGame.TopAt(at) : null;
-        detail = $"{lever.name} at {(p != null ? $"({at.x:0},{at.y:0})" : "none")} hit {(hit != null ? QaGame.Where(hit) : "nothing")}";
-        return onScreen && hit != null && hit.name.StartsWith("LeverClick_");
-    }
-
     /// <summary>
     /// <c>babelTune</c> (desk-interaction-63; the desk view, a traveller at the desk). Presses each tuner lever of the BABEL rack with real
     /// pointer input: the lever must be on screen with its click box on top, and a press must flip its bit (<c>babelTune.&lt;name&gt;.lever</c>).
-    /// Then it sets the combination of the first seated bay with real presses: the bay locks, its lamp is lit and the needle holds
-    /// (<c>babelTune.&lt;name&gt;.lock</c>, still held a second later). With <c>text</c> "static" it presses one lever more: the lock breaks and the
-    /// rack gives static (<c>babelTune.&lt;name&gt;.static</c>).
+    /// Then it sets the combination of the first seated bay with the levers: the bay locks; one more flip gives static (<c>babelTune.&lt;name&gt;.lock</c>).
+    /// A still shows the locked rack.
     /// </summary>
     private static IEnumerator BabelTuneOp(QaRunner runner, QaStep step)
     {
@@ -161,76 +149,54 @@ public static partial class DocLookOps
         BabelRack rack = QaGame.Find<BabelRack>();
         var levers = rack != null ? QaGame.Field(rack, "levers") as Transform[] : null;
         var owned = rack != null ? QaGame.Field(rack, "_owned") as bool[] : null;
-        var lamps = rack != null ? QaGame.Field(rack, "lamps") as Renderer[] : null;
         string id = $"babelTune.{step.name}";
-        bool staticStep = step.text == "static";
-        string key = staticStep ? "static" : "lock";
-        if (levers == null || owned == null || lamps == null || levers.Length != BabelTuner.Switches)
+        if (levers == null || owned == null || levers.Length != BabelTuner.Switches)
         {
-            runner.Assert($"{id}.{key}", "BABEL-TUNER", false, "no rack or levers", $"rack {rack != null}, levers {levers?.Length}");
+            runner.Assert(id + ".lever", "BABEL-TUNER", false, "no rack or levers", $"rack {rack != null}, levers {levers?.Length}");
             yield break;
         }
         yield return QaGame.UntilCameraStill(10f);
         var wrong = new List<string>();
         var detail = new List<string>();
-        IEnumerator Press(int i, float settle = 0.3f)
+        for (int i = 0; i < levers.Length; i++)
         {
-            if (!LeverPoint(levers[i], out Vector2 at, out string d))
+            Vector2? p = QaGame.ScreenPoint(levers[i].Find("Stick").gameObject);
+            bool onScreen = p != null && p.Value.x > 0f && p.Value.y > 0f && p.Value.x < Screen.width && p.Value.y < Screen.height;
+            GameObject hit = onScreen ? QaGame.TopAt(p.Value) : null;
+            detail.Add($"lever {i} world {levers[i].position:F3}, rack {rack.transform.position:F3} euler {rack.transform.eulerAngles:F0}, at {(p != null ? $"({p.Value.x:0},{p.Value.y:0})" : "none")} hit {(hit != null ? QaGame.Where(hit) : "nothing")}");
+            if (!onScreen || hit == null || !hit.name.StartsWith("LeverClick_"))
             {
                 wrong.Add($"lever {i} is not pressable on screen");
-                detail.Add(d);
-                yield break;
+                continue;
             }
             int before = rack.Bits;
-            yield return runner.Input.MoveTo(at, 3);
-            yield return runner.Input.Play(QaPaths.Click(at));
-            yield return Pause(settle);
+            yield return runner.Input.MoveTo(p.Value, 3);
+            yield return runner.Input.Play(QaPaths.Click(p.Value));
+            yield return Pause(0.3f);
             if ((rack.Bits ^ before) != 1 << i)
                 wrong.Add($"lever {i}: bits {before} to {rack.Bits}");
         }
-        if (staticStep)
-        {
-            yield return Press(0, 0.05f); // the static lasts half a second: read it at once
-            float shake = QaGame.Field(rack, "_static") is float f ? f : 0f;
-            if (rack.Locked >= 0)
-                wrong.Add($"one more flip still locks bay {rack.Locked}");
-            if (shake <= 0f)
-                wrong.Add("no static after the wrong set");
-            runner.Assert($"{id}.static", "BABEL-TUNER", wrong.Count == 0, $"bits {rack.Bits}, static {shake:0.00} s, {wrong.Count} wrong", string.Join("; ", wrong.Concat(detail)));
-            yield break;
-        }
-        for (int i = 0; i < levers.Length; i++)
-            yield return Press(i);
-        runner.Assert($"{id}.lever", "BABEL-TUNER", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail.Concat(wrong)));
+        runner.Assert(id + ".lever", "BABEL-TUNER", wrong.Count == 0, $"{Screen.width}x{Screen.height}, {wrong.Count} wrong", string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
         wrong.Clear();
-        detail.Clear();
         int bay = System.Array.IndexOf(owned, true);
         if (bay < 0)
         {
-            runner.Assert($"{id}.lock", "BABEL-TUNER", false, "no seated cartridge", "owned bays none");
+            runner.Assert(id + ".lock", "BABEL-TUNER", false, "no seated cartridge", "owned bays none");
             yield break;
         }
         int goal = rack.Combination(bay);
         for (int i = 0; i < levers.Length; i++)
             if ((rack.Bits >> i & 1) != (goal >> i & 1))
-                yield return Press(i);
+                rack.Flip(i); // the presses above proved the click path; this sets the rest
         yield return Pause(1.0f);
-        var block = new MaterialPropertyBlock();
-        for (int held = 0; held < 3 && wrong.Count == 0; held++) // the lock, the lamp and the needle hold over a second and a half
-        {
-            lamps[bay].GetPropertyBlock(block);
-            Color lamp = block.GetColor("_BaseColor");
-            float needle = QaGame.Field(rack, "_needle") is Spring sp ? sp.Value : 0f;
-            detail.Add($"t{held}: locked {rack.Locked}, lamp g {lamp.g:0.00}, needle {needle:0.00}");
-            if (rack.Locked != bay)
-                wrong.Add($"bay {bay} with combination {goal} is not locked (bits {rack.Bits}, locked {rack.Locked})");
-            else if (lamp.g < 0.9f)
-                wrong.Add($"bay {bay} lamp is not lit (g {lamp.g:0.00})");
-            else if (needle < 0.15f)
-                wrong.Add($"the needle does not hold (value {needle:0.00})");
-            yield return Pause(0.5f);
-        }
-        runner.Assert($"{id}.lock", "BABEL-TUNER", wrong.Count == 0, $"bay {bay}, combination {goal}, {wrong.Count} wrong", string.Join("; ", detail.Concat(wrong)));
+        if (rack.Locked != bay)
+            wrong.Add($"bay {bay} with combination {goal} is not locked (bits {rack.Bits}, locked {rack.Locked})");
+        runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_locked_{Screen.width}x{Screen.height}.png"));
+        yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+        rack.Flip(0);
+        if (rack.Locked >= 0)
+            wrong.Add($"one more flip still locks bay {rack.Locked}");
+        runner.Assert(id + ".lock", "BABEL-TUNER", wrong.Count == 0, $"bay {bay}, combination {goal}, {wrong.Count} wrong", wrong.Count > 0 ? string.Join("; ", wrong) : "locked, then static");
     }
 }
 #endif

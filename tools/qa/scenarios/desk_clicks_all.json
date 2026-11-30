@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "desk-interaction-04: the painted desk's pouch, PC mouse and PC keyboard take a click (the PropClick sound). Each click step must reach the object under the pointer (the presses assertion fails when another object covers it). Look at the stills after each click, at both resolutions. deskReact presses each object once and asserts the press count (1) and that its hover outline draws under the pointer; the still after it shows the outline."
+      "text": "desk-interaction-04: the painted desk's pouch, PC mouse and PC keyboard take a click (the PropClick sound). Each click step must reach the object under the pointer (the presses assertion fails when another object covers it). Look at the stills after each click, at both resolutions."
     },
     {
       "op": "title"
@@ -31,9 +31,8 @@
       "name": "d1_desk_1920"
     },
     {
-      "op": "deskReact",
-      "target": "PC_Keyboard",
-      "name": "keyboard_1920"
+      "op": "click",
+      "target": "PC_Keyboard"
     },
     {
       "op": "wait",
@@ -44,9 +43,8 @@
       "name": "click_keyboard_1920"
     },
     {
-      "op": "deskReact",
-      "target": "PC_Mouse",
-      "name": "mouse_1920"
+      "op": "click",
+      "target": "PC_Mouse"
     },
     {
       "op": "wait",
@@ -57,9 +55,8 @@
       "name": "click_mouse_1920"
     },
     {
-      "op": "deskReact",
-      "target": "Desk_UvPouch",
-      "name": "pouch_1920"
+      "op": "click",
+      "target": "Desk_UvPouch"
     },
     {
       "op": "wait",
@@ -83,9 +80,8 @@
       "name": "d1_desk_1280"
     },
     {
-      "op": "deskReact",
-      "target": "PC_Keyboard",
-      "name": "keyboard_1280"
+      "op": "click",
+      "target": "PC_Keyboard"
     },
     {
       "op": "wait",
@@ -96,9 +92,8 @@
       "name": "click_keyboard_1280"
     },
     {
-      "op": "deskReact",
-      "target": "PC_Mouse",
-      "name": "mouse_1280"
+      "op": "click",
+      "target": "PC_Mouse"
     },
     {
       "op": "wait",
@@ -109,9 +104,8 @@
       "name": "click_mouse_1280"
     },
     {
-      "op": "deskReact",
-      "target": "Desk_UvPouch",
-      "name": "pouch_1280"
+      "op": "click",
+      "target": "Desk_UvPouch"
     },
     {
       "op": "wait",

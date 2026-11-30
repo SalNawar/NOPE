@@ -51,58 +51,6 @@ public static class HallFxRig
         QaRunner.RegisterOp("hallPortalsOpen", (runner, step) => OpenAll());
         QaRunner.RegisterOp("hallDrawing", Drawing);
         QaRunner.RegisterOp("hallCityCars", CityCars);
-        QaRunner.RegisterOp("hallLampLuma", LampLuma);
-    }
-
-    /// <summary>Each gallery lamp's glass crop luma (0 to 255) at the noon call of <c>hallLampLuma</c>, by lamp name.</summary>
-    private static readonly Dictionary<string, float> LampNoon = new Dictionary<string, float>();
-
-    /// <summary>
-    /// <c>hallLampLuma</c> (hall-art-05; name "noon" or "night"): the mean luma of each gallery lamp's diffuser glass in a
-    /// screenshot taken now (the glass is the housing drawing's inner box, as its shader's glass is). "noon" keeps them; "night"
-    /// asserts <c>lamps.lit</c>: every lamp's glass is at least 20 grey levels brighter than at noon (lit at night, dark at noon).
-    /// </summary>
-    private static IEnumerator LampLuma(QaRunner runner, QaStep step)
-    {
-        yield return new WaitForEndOfFrame();
-        Camera camera = Camera.main;
-        Texture2D shot = ScreenCapture.CaptureScreenshotAsTexture();
-        var report = new StringBuilder();
-        bool ok = true;
-        int count = 0;
-        try
-        {
-            foreach (HallMountedFixture lamp in Object.FindObjectsByType<HallMountedFixture>())
-            {
-                if (lamp.drawing == null)
-                    continue;
-                Bounds b = lamp.drawing.bounds;
-                Vector3 lo = camera.WorldToScreenPoint(new Vector3(Mathf.Lerp(b.min.x, b.max.x, .39f), Mathf.Lerp(b.min.y, b.max.y, .12f), b.center.z));
-                Vector3 hi = camera.WorldToScreenPoint(new Vector3(Mathf.Lerp(b.min.x, b.max.x, .61f), Mathf.Lerp(b.min.y, b.max.y, .64f), b.center.z));
-                int x0 = Mathf.Clamp(Mathf.RoundToInt(Mathf.Min(lo.x, hi.x)), 0, shot.width - 1), x1 = Mathf.Clamp(Mathf.RoundToInt(Mathf.Max(lo.x, hi.x)), 0, shot.width - 1);
-                int y0 = Mathf.Clamp(Mathf.RoundToInt(Mathf.Min(lo.y, hi.y)), 0, shot.height - 1), y1 = Mathf.Clamp(Mathf.RoundToInt(Mathf.Max(lo.y, hi.y)), 0, shot.height - 1);
-                Color[] px = shot.GetPixels(x0, y0, Mathf.Max(1, x1 - x0), Mathf.Max(1, y1 - y0));
-                float sum = 0f;
-                foreach (Color c in px)
-                    sum += (0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b) * 255f;
-                float luma = sum / px.Length;
-                count++;
-                if (step.name == "noon")
-                {
-                    LampNoon[lamp.name] = luma;
-                    continue;
-                }
-                float noon = LampNoon.TryGetValue(lamp.name, out float n) ? n : float.MaxValue;
-                ok &= luma - noon >= 20f;
-                report.Append(string.Format(CultureInfo.InvariantCulture, "{0} noon {1:0.0} night {2:0.0}; ", lamp.name, noon, luma));
-            }
-        }
-        finally
-        {
-            Object.Destroy(shot);
-        }
-        if (step.name != "noon")
-            runner.Assert("lamps.lit", "hall-art-05", ok && count > 0, count + " lamps: " + report, "each gallery lamp's glass is 20 grey levels brighter at 22:00 than at 12:00 at 1920x1080");
     }
 
     /// <summary>

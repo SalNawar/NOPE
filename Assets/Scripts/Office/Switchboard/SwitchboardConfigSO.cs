@@ -154,9 +154,6 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     /// <summary>How far down MASTER must be let go for the pull to count (the portals spec: before 80 % it does nothing).</summary>
     [Range(0.5f, 1f)] public float masterCommitAt = 0.8f;
 
-    /// <summary>How far MASTER's handle rocks about its pivot between open and closed (degrees in all).</summary>
-    [Range(40f, 90f)] public float masterSwingDegrees = 60f;
-
     /// <summary>MASTER's spring stiffness (its weight under the hand).</summary>
     public float leverStiffness = 260f;
 

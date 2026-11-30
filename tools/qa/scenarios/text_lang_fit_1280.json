@@ -1017,10 +1017,6 @@
       "f": 1.0
     },
     {
-      "op": "qaChipNote",
-      "name": "ja_rack"
-    },
-    {
       "op": "qaTexts",
       "name": "ja_rack",
       "n": 1,

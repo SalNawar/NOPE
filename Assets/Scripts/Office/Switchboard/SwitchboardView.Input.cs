@@ -271,8 +271,14 @@ public sealed partial class SwitchboardView
 
     // ------------------------------------------------------------------ MASTER
 
-    /// <summary>MASTER's handle area (its rest box, grown by 12 px): the handle rocks in place, so the area stays.</summary>
-    private BoardRect HandleRect() => _layout.Master.HandleRest.Grown(12f);
+    /// <summary>MASTER's handle area where the handle is now (its rest box moved down its pull, grown by 12 px).</summary>
+    private BoardRect HandleRect()
+    {
+        LayoutMaster master = _layout.Master;
+        BoardPoint now = master.HandleAt(_lever.Value);
+        BoardRect rest = master.HandleRest;
+        return new BoardRect(rest.X + now.X - master.From.X, rest.Y + now.Y - master.From.Y, rest.W, rest.H).Grown(12f);
+    }
 
     private bool OnHandle(BoardPoint p) => HandleRect().Contains(p);
 

@@ -49,7 +49,6 @@ public static class SwitchboardRig
         QaRunner.RegisterOp("boardCells", Cells);
         QaRunner.RegisterOp("boardCellOut", CellOut);
         QaRunner.RegisterOp("boardMaster", Master);
-        QaRunner.RegisterOp("boardHandleMark", (runner, step) => HandleMark(step));
         QaRunner.RegisterOp("boardHold", Hold);
         QaRunner.RegisterOp("boardCheat", Cheat);
         QaRunner.RegisterOp("boardRightClick", (runner, step) => RightClick(runner));
@@ -341,25 +340,6 @@ public static class SwitchboardRig
         yield return QaGame.Frames(step.n > 0 ? step.n : 30);
     }
 
-    private static readonly Dictionary<string, (float tilt, Vector2 at)> _marks = new Dictionary<string, (float, Vector2)>();
-
-    /// <summary>boardHandleMark (name): notes MASTER's handle tilt and screen centre; the condition "handleSwing:a:b" holds when the tilts differ by 40 degrees or more and the centres by under 4 px.</summary>
-    private static IEnumerator HandleMark(QaStep step)
-    {
-        SwitchboardView view = View();
-        _marks[step.name] = (view.HandleTilt, view.HandleScreen);
-        yield return null;
-    }
-
-    private static bool HandleSwing(string names, out string measured)
-    {
-        string[] n = names.Split(':');
-        (float tilt, Vector2 at) a = _marks[n[0]], b = _marks[n[1]];
-        float swing = Mathf.Abs(Mathf.DeltaAngle(a.tilt, b.tilt)), moved = Vector2.Distance(a.at, b.at);
-        measured = $"{n[0]} {a.tilt:0.0} deg, {n[1]} {b.tilt:0.0} deg, swing {swing:0.0} deg (need 40 or more), centre moved {moved:0.00} px (need under 4)";
-        return swing >= 40f && moved < 4f;
-    }
-
     // ------------------------------------------------------------------ Esc and right-click
 
     private static IEnumerator Hold(QaRunner runner, QaStep step)
@@ -469,8 +449,6 @@ public static class SwitchboardRig
         Switchboard board = Board();
         string t = text.Trim();
         int colon = t.IndexOf(':');
-        if (t.StartsWith("handleSwing:", StringComparison.Ordinal))
-            return HandleSwing(t.Substring(colon + 1), out measured);
         if (colon > 0)
         {
             string what = t.Substring(0, colon);

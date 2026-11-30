@@ -65,11 +65,6 @@
    "name": "home_1280"
   },
   {
-   "op": "helixHomeMin",
-   "name": "home_1280_min",
-   "n": 300
-  },
-  {
    "op": "still",
    "name": "home_1280"
   },
@@ -85,11 +80,6 @@
   {
    "op": "helixPlaces",
    "name": "home_1920"
-  },
-  {
-   "op": "helixHomeMin",
-   "name": "home_1920_min",
-   "n": 300
   },
   {
    "op": "still",

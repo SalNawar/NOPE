@@ -198,11 +198,9 @@ public class VerdictRulesTests
     }
 
     [Test]
-    public void AnUnprovenDenial_CostsTheOnePenalty_NoFreeWarning()
+    public void AnUnprovenDenial_CostsTheOnePenalty_AFreeWarningFirst()
     {
-        Assert.AreEqual(0, VerdictRules.WrongDecisionPenalty(1, 1, 20), "any other wrong call: the day's first citation is the free warning");
+        Assert.AreEqual(0, VerdictRules.WrongDecisionPenalty(1, 1, 20), "the day's first citation is the free warning");
         Assert.AreEqual(20, VerdictRules.WrongDecisionPenalty(2, 1, 20), "the second one deducts");
-        Assert.AreEqual(20, VerdictRules.WrongDecisionPenalty(1, 1, 20, true), "an unproven denial deducts at once");
-        Assert.IsFalse(VerdictRules.IsFreeWarning(1, 1, true));
     }
 }
