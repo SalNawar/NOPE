@@ -28,6 +28,8 @@
       "name": "UnlockEverything",
       "n": 1
     },
+    { "op": "wait", "f": 3.0 },
+    { "op": "waitOffice", "n": 1 },
     {
       "op": "startShift"
     },
@@ -39,7 +41,7 @@
       "op": "sign"
     },
     {
-      "op": "waitTraveller"
+      "op": "waitTraveller", "f": 90
     },
     {
       "op": "wait",
