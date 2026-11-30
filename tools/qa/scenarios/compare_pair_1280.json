@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "compare-hud: the compare_pair flow at 1280x1024 from a fresh run: face held, then the pair made, both in inspect mode."
+      "text": "compare-hud: the compare_pair flow at 1280x1024 from a fresh run: face held, then the pair made, both in inspect mode. Then the PC (Q) opens the Lens case screen on the scanned paper (item gameplay-progression-13)."
     },
     {
       "op": "title"
@@ -21,6 +21,11 @@
     },
     {
       "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
       "n": 1
     },
     {
@@ -71,6 +76,55 @@
     {
       "op": "still",
       "name": "d1_pair_desk_line_1280b"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "n": 20
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "click",
+      "target": "StartButton"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "click",
+      "target": "App_investigation"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "lensScan",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "lensExpect",
+      "name": "paper_scanned",
+      "text": "papers>=1"
+    },
+    {
+      "op": "still",
+      "name": "d1_pair_pc_1280b"
     }
   ]
 }

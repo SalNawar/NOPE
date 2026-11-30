@@ -48,6 +48,28 @@ public class CityR17DressingTests
         return yes / (double)frames;
     }
 
+    /// <summary>The longest run of frames (24 a second) with no vehicle of 20 px or more in the slot, in seconds, over 50 s.</summary>
+    private static double LongestEmptyRun(int count)
+    {
+        CityR17Traffic sim = CityR17Fixture.NewSim();
+        CityR17Dressing dress = Dress(sim, count);
+        int run = 0, worst = 0;
+        for (int f = 0; f < 1200; f++)
+        {
+            sim.Update(1.0 / 24, PxPerPlate);
+            dress.Update(sim.SimT, PxPerPlate);
+            run = Present(sim, dress) ? 0 : run + 1;
+            worst = Math.Max(worst, run);
+        }
+        return worst / 24.0;
+    }
+
+    [Test]
+    public void AHallPlayer_NeverWaitsMoreThan5Seconds_ForAVehicleInTheWindow()
+    {
+        Assert.LessOrEqual(LongestEmptyRun(Count), 5.0, "longest stretch in seconds with no vehicle of 20 px or more in the slot");
+    }
+
     private static CityR17Dressing Dress(CityR17Traffic sim, int count) =>
         new CityR17Dressing(sim, CityR17Fixture.Traffic, count, LenPx, Speed, CityR17Fixture.Scene.PlateW);
 
@@ -78,6 +100,22 @@ public class CityR17DressingTests
             Assert.AreEqual(da.Vehicles[i].Px, db.Vehicles[i].Px, 0, "x of car " + i);
             Assert.AreEqual(da.Vehicles[i].Ar, db.Vehicles[i].Ar, 0, "livery of car " + i);
         }
+    }
+
+    [Test]
+    public void TheDressing_HoldsFiveOrMoreBodyColours_AndThreeOrMoreHeavyTypes()
+    {
+        CityR17Dressing dress = Dress(CityR17Fixture.NewSim(), Count);
+        var colours = new System.Collections.Generic.HashSet<string>();
+        var heavy = new System.Collections.Generic.HashSet<int>();
+        foreach (CityR17Traffic.Vehicle q in dress.Vehicles)
+        {
+            colours.Add($"{q.Ar:0.00},{q.Ag:0.00},{q.Ab:0.00}");
+            if (q.Heavy)
+                heavy.Add(q.Type);
+        }
+        Assert.GreaterOrEqual(colours.Count, 5, "distinct body colours of the dressing cars");
+        Assert.GreaterOrEqual(heavy.Count, 3, "distinct heavy vehicle types of the dressing cars");
     }
 
     [Test]

@@ -223,12 +223,13 @@ def window_toggles(lumas, lit=80.0, th=40.0, back=8.0, within=3, size=7):
 
 
 # KNOWN RED classes of the flicker check, each a box of a 1920x1080 frame (scaled to the frame) inside one scenario's sequences.
-# tv_*: the traveller figure box, where the time glitch toggles pixels by design (TravellerGlitch.shader). A toggle outside
-# the box stays red.
+# tv_*: the traveller figure box and the portal ring's box (the upper left of the hall window, where an approved traveller's
+# walk ends and its glitch-out plays, city-37: 15 to 17 px toggled there in tv_leave_ok and tv_leave_no), where the time glitch
+# toggles pixels by design (TravellerGlitch.shader). A toggle outside the boxes stays red.
 # ring_*: dial 01's ring box in the switchboard_dial board view (1920x1080), where the ring turns on purpose and its small glyphs
 # pass each pixel more than twice (a turning dial is not a flicker; a toggle outside the box stays red).
 # master, fuse: the MASTER lever's travel (the pull slides it on purpose) and, for the fuse, the sparks over dial 01's ring.
-KNOWN_FLICKER_BOXES = {'tv_': [(780, 240, 1140, 780)], 'ring_': [(330, 280, 690, 660)],
+KNOWN_FLICKER_BOXES = {'tv_': [(780, 240, 1140, 780), (400, 150, 580, 300)], 'ring_': [(330, 280, 690, 660)],
                        'master': [(1450, 280, 1650, 860)], 'fuse': [(330, 220, 690, 660), (1450, 280, 1650, 860)]}
 
 
@@ -723,3 +724,8 @@ def judge_run(run, patterns):
     if not run.get('ok') and not unexpected and not known:
         unexpected.append('the run stopped before its last step')
     return unexpected, known
+
+
+def mean_abs_diff(a, b):
+    """CITY-02 depth: the mean absolute difference (0 to 255) between two same-size RGB stills. A city whose effects are on differs from the same city with them off."""
+    return float(np.abs(a.astype(np.int16) - b.astype(np.int16)).mean())

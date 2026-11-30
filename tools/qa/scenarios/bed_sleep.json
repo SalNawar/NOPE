@@ -107,6 +107,11 @@
       "f": 1
     },
     {
+      "op": "waitActive",
+      "target": "HomeUIController.sleepPanel",
+      "f": 30
+    },
+    {
       "op": "still",
       "name": "bed_prompt_1920"
     },
@@ -215,6 +220,11 @@
     {
       "op": "wait",
       "f": 1
+    },
+    {
+      "op": "waitActive",
+      "target": "HomeUIController.sleepPanel",
+      "f": 30
     },
     {
       "op": "still",
