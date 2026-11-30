@@ -17,8 +17,8 @@ public class CityR17WindowGradeTests
     [Test]
     public void TheGrade_ReachesTheWindowShader_FromTheConfig()
     {
-        StringAssert.Contains("public Color windowGrade = new Color(0.97f, 0.86f, 0.70f, 1f);", Read("Assets/Scripts/City/R17/CityR17ConfigSO.cs"));
+        StringAssert.Contains("public Color windowGrade = new Color(1f, 0.9f, 0.75f, 0.8f);", Read("Assets/Scripts/City/R17/CityR17ConfigSO.cs"));
         StringAssert.Contains("city.SetColor(GradeId, _config.windowGrade);", Read("Assets/Scripts/City/R17/CityR17Windows.cs"));
-        StringAssert.Contains("rgb *= _Grade.rgb;", Read("Assets/Shaders/City/R17/CityR17Window.shader"));
+        StringAssert.Contains("* _Grade.rgb, _Grade.a);", Read("Assets/Shaders/City/R17/CityR17Window.shader"));
     }
 }

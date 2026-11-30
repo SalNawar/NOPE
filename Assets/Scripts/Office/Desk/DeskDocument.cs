@@ -540,7 +540,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
                     PlacePhoto(item.Rect, item.Size);
                     break;
                 case FormItemKind.Emblem:
-                    PlaceMark("Emblem", item.Rect, EmblemArt.Texture(item.Text), cover, TextLift);
+                    // after the fills, as the watermark: a fill over the page hid the large emblem of an art passport (alpha-blend queue order, not depth)
+                    OverTheFills(PlaceMark("Emblem", item.Rect, EmblemArt.Texture(item.Text), cover, TextLift));
                     break;
                 case FormItemKind.Watermark:
                     bool isSeal = Seals.TryParse(item.Text, out Seal mark);

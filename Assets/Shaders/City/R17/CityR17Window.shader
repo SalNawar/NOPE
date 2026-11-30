@@ -17,7 +17,7 @@ Shader "NOPE/City R17 Window"
         _FrontBox ("Front windows' box (canvas uv, y down)", Vector) = (0.4503, 0.2942, 0.1156, 0.1671)
         _FrontPlate ("Front windows' plate rect (px)", Vector) = (1280, 60, 1000, 480)
         _HourTint ("Hour tint", Range(0, 1)) = 1
-        _Grade ("Window grade", Color) = (1, 1, 1, 1)
+        _Grade ("Window grade", Color) = (1, 1, 1, 0)
     }
     SubShader
     {
@@ -83,7 +83,8 @@ Shader "NOPE/City R17 Window"
                 ? (half3)((float3(0.95, 0.97, 1.0) * w.x + float3(1.0, 1.0, 1.0) * w.y + float3(0.75, 0.55, 0.55) * w.z + float3(0.22, 0.29, 0.43) * w.w) / sum)
                 : half3(1.0h, 1.0h, 1.0h);
             rgb *= lerp(half3(1.0h, 1.0h, 1.0h), hour, (half)_HourTint);
-            rgb *= _Grade.rgb;
+            // _Grade: rgb the warm tone, a how far the city's own hue gives way to it (a product alone leaves deep blue blue).
+            rgb = lerp(rgb, dot(rgb, half3(0.2126h, 0.7152h, 0.0722h)) * _Grade.rgb, _Grade.a);
             return half4(rgb * (half3)v.color.rgb, aperture * (half)v.color.a);
         }
         ENDHLSL

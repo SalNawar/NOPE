@@ -285,6 +285,14 @@ MonoBehaviour:
     text: "\xB7 TIMELINE NEWS \xB7"
     gloss: 0
     tier: 1
+  - key: briefing.byline0
+    text: By Mara Ilves, Staff Writer
+    gloss: 0
+    tier: 0
+  - key: briefing.byline1
+    text: By Tobias Wren, Bureau Correspondent
+    gloss: 0
+    tier: 0
   - key: briefing.moreStories
     text: + {0} more
     gloss: 0

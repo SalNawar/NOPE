@@ -91,7 +91,7 @@
    "name": "a1_sheet",
    "path": "Plain",
    "target": "chip:nochip",
-   "x2": 0.35,
+   "x2": 0.28,
    "y2": 0.3
   },
   {
@@ -111,7 +111,7 @@
    "name": "a1_card",
    "path": "Plain",
    "target": "chip:card",
-   "x2": 0.62,
+   "x2": 0.68,
    "y2": 0.22
   },
   {
@@ -127,6 +127,14 @@
    "name": "a1_card"
   },
   {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
    "op": "readPick",
    "name": "a1"
   },
@@ -137,6 +145,14 @@
   {
    "op": "still",
    "name": "a1_inspect"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
   },
   {
    "op": "call",
@@ -188,7 +204,7 @@
    "name": "a4_sheet",
    "path": "Plain",
    "target": "chip:nochip",
-   "x2": 0.35,
+   "x2": 0.28,
    "y2": 0.3
   },
   {
@@ -208,7 +224,7 @@
    "name": "a4_card",
    "path": "Plain",
    "target": "chip:card",
-   "x2": 0.62,
+   "x2": 0.68,
    "y2": 0.22
   },
   {
@@ -224,6 +240,14 @@
    "name": "a4_card"
   },
   {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
    "op": "readPick",
    "name": "a4"
   },
@@ -234,6 +258,14 @@
   {
    "op": "still",
    "name": "a4_inspect"
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
   },
   {
    "op": "call",

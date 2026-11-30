@@ -10,10 +10,11 @@ usage:
   python seqtools.py sound <seq> [--need-cue] [--max-frames 1] [--cue-window 6]
   python seqtools.py frozen <seq> [--max-seconds 0.25]
   python seqtools.py blackrun <seq> [--max-black 0.35]
+  python seqtools.py blackpatch <seq> [--max-excess 0.02]   (a camera move: dark share of a frame above the first and last frame)
   python seqtools.py cuts <seq> [--cut-th 15]
   python seqtools.py colour <seq> [--max-diff 3] [--colour-roi x0,y0,x1,y1]   (each frame taken with a still against it)
   python seqtools.py hitches <seq> [--budget-ms 33.4]   (a timing sequence: recorded after the op realtime n=1)
-  python seqtools.py all <seq>                 (flicker, flash and cuts; latency and sound when the sequence has
+  python seqtools.py all <seq>                 (flicker, flash and cuts; a camera_moves run is judged by blackpatch, not flicker; latency and sound when the sequence has
                                                 presses; colour when a still was taken while it recorded; cuts
                                                 is skipped on a sequence recorded with motion off (meta.json
                                                 motionStill: its views cut by design); on a timing sequence,
@@ -210,6 +211,17 @@ def cmd_blackrun(args, seq=None):
     return ok
 
 
+def cmd_blackpatch(args, seq=None):
+    seq = seq or args.seq
+    files, _, _ = load(seq)
+    r = seqlib.black_patch([seqlib.load_luma(f) for f in files])
+    limit = getattr(args, 'max_excess', 0.02)
+    ok = r['excess'] <= limit
+    emit(args, seq, 'blackpatch', ok, f'worst dark share {r["worst"] * 100:.2f} % at f{r["frame"]} against {r["base"] * 100:.2f} % at the ends: '
+         f'excess {r["excess"] * 100:.2f} %; max {limit * 100:.1f} %', '')
+    return ok
+
+
 def cmd_cuts(args, seq=None):
     seq = seq or args.seq
     files, _, _ = load(seq)
@@ -305,11 +317,15 @@ def cmd_all(args):
     if seqlib.is_timing(args.seq):
         # A timing sequence has frame times and no frames: the hitch measurement is all it is for.
         return cmd_hitches(args)
-    # A rain_ sequence is falling rain, moving pixels by design: it is recorded for its direction, never judged for flicker.
     name = os.path.basename(os.path.abspath(args.seq))
-    rain = name.startswith('rain_')
+    # A pan_ sequence is the camera's pan across the desk: the whole frame moves by design, so its textures toggle. It keeps its cue, latency and
+    # sound checks; the same scene at rest is judged for flicker in a steady sequence.
+    # A rain_ sequence is falling rain, moving pixels by design: it is recorded for its direction, never judged for flicker.
+    rain = name.startswith(('rain_', 'pan_'))
+    # A camera_moves run pans the whole frame, so pixels toggle past every edge by design: its sequences are judged for black patches.
+    camera = os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(args.seq)))).startswith('camera_moves')
     # A citywin_ sequence is the night city, whose cars and clouds move by design: it is judged by the lit window squares alone.
-    ok = rain or (cmd_windows(args) if name.startswith('citywin_') else cmd_flicker(args))
+    ok = rain or (cmd_blackpatch(args) if camera else cmd_windows(args) if name.startswith('citywin_') else cmd_flicker(args))
     ok = cmd_flash(args) and ok
     if not seqlib.is_timing(args.seq):
         ok = cmd_blackrun(args) and ok
@@ -337,6 +353,22 @@ def cmd_rain(args, seq=None):
     ok = 300 <= r['dy'] <= 1800 and r['angle'] <= 20
     emit(args, seq, 'rain', ok, f'motion dx {r["dx"]:.0f} dy {r["dy"]:.0f} px/s, {r["angle"]:.1f} degrees off the slant',
          'the streak axis pointing down is (%.2f, %.2f)' % (r['axis_dx'], r['axis_dy']))
+    return ok
+
+
+def cmd_depth(args):
+    """CITY-02 depth (city_depth2): at each size the night city with the effects off differs from the city with them on (beams, trails, blur), and the pointer at the left edge shows another city than at the right edge (parallax)."""
+    stills = os.path.join(args.run, 'stills')
+    ok = True
+    for size in ('1920x1080', '1280x1024'):
+        def img(n):
+            return np.asarray(Image.open(os.path.join(stills, f'{n}_{size}.png')).convert('RGB'))
+        fx = seqlib.mean_abs_diff(img('beam_night_on'), img('beam_night_off'))
+        pan = seqlib.mean_abs_diff(img('p_left'), img('p_right'))
+        good = fx >= args.min_fx and pan >= args.min_pan
+        ok = ok and good
+        emit(args, args.run, 'depth_' + size, good, f'effects on vs off {fx:.2f}, pointer left vs right {pan:.2f} (of 255) at {size}',
+             f'needs at least {args.min_fx} and {args.min_pan}')
     return ok
 
 
@@ -489,6 +521,7 @@ def parser():
     p.add_argument('--max-frames', type=int, default=1); sound_opts(p); result_opts(p); p.set_defaults(fn=cmd_sound)
     p = sub.add_parser('frozen'); p.add_argument('seq'); p.add_argument('--max-seconds', type=float, default=0.25); result_opts(p); p.set_defaults(fn=cmd_frozen)
     p = sub.add_parser('blackrun'); p.add_argument('seq'); p.add_argument('--max-black', type=float, default=0.35); result_opts(p); p.set_defaults(fn=cmd_blackrun)
+    p = sub.add_parser('blackpatch'); p.add_argument('seq'); p.add_argument('--max-excess', type=float, default=0.02); result_opts(p); p.set_defaults(fn=cmd_blackpatch)
     p = sub.add_parser('cuts'); p.add_argument('seq'); cuts_opts(p); result_opts(p); p.set_defaults(fn=cmd_cuts)
     p = sub.add_parser('colour'); p.add_argument('seq'); colour_opts(p); result_opts(p); p.set_defaults(fn=cmd_colour)
     p = sub.add_parser('hitches'); p.add_argument('seq'); p.add_argument('--budget-ms', type=float, default=1000.0 / 30 + 0.1); result_opts(p); p.set_defaults(fn=cmd_hitches)
@@ -497,6 +530,8 @@ def parser():
     p.add_argument('--budget-ms', type=float, default=1000.0 / 30 + 0.1); p.set_defaults(fn=cmd_all)
     p = sub.add_parser('windows'); p.add_argument('seq'); flicker_opts(p); windows_opts(p); result_opts(p); p.set_defaults(fn=cmd_windows)
     p = sub.add_parser('rain'); p.add_argument('seq'); result_opts(p); p.set_defaults(fn=cmd_rain)
+    p = sub.add_parser('depth'); p.add_argument('run'); p.add_argument('--min-fx', type=float, default=0.3); p.add_argument('--min-pan', type=float, default=1.0)
+    result_opts(p); p.set_defaults(fn=cmd_depth)
     p = sub.add_parser('gif'); p.add_argument('seq'); p.add_argument('out'); p.add_argument('--scale', type=float, default=0.67)
     p.add_argument('--start', type=int, default=0); p.add_argument('--end', type=int); p.add_argument('--step', type=int, default=1); p.set_defaults(fn=cmd_gif)
     p = sub.add_parser('sheet'); p.add_argument('seq'); p.add_argument('out'); p.add_argument('--start', type=int, default=0)

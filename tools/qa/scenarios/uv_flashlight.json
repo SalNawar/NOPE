@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "desk-interaction-13 (Saleh 2026-10-17: the UV light is a real flashlight that shows hidden watermarks and symbols): day 9, the torch held over the passport in the reading view; the stills show the lit patch with the watermark at 1920x1080 and 1280x1024 (UvTorch, UvTorchHold, HiddenLayers; tested UvTorchHoldTests)."
+      "text": "desk-interaction-13 (Saleh 2026-10-17: the UV light is a real flashlight that shows hidden watermarks and symbols): day 9, the torch held over the passport in the reading view; the stills torch_uv_b1_lit_1280x1024 and torch_uv_a1_lit_1920x1080 show the cone on the passport with the watermark lit (UvTorch, UvTorchHold, HiddenLayers; tested UvTorchHoldTests)."
     },
     {
       "op": "title"
@@ -69,11 +69,6 @@
       "text": "Into the reading view: a click on the mat does not tilt the desk view; a paper landing on the desk full size does (DeskController.Read, DeskView.TiltIn). The first handed-over paper (the passport) is dragged from the counter to the mat; the reading sweeps then cross it."
     },
     {
-      "op": "res",
-      "w": 1920,
-      "h": 1080
-    },
-    {
       "op": "wait",
       "f": 1.0
     },
@@ -90,15 +85,8 @@
       "f": 1.5
     },
     {
-      "op": "toolsTorch",
-      "name": "uv_a1",
-      "path": "P-DIAG",
-      "text": "lit",
-      "target2": "Office/Desk/Papers/PaperTemplate(Clone)"
-    },
-    {
-      "op": "still",
-      "name": "uv_flashlight_1920x1080"
+      "op": "note",
+      "text": "The torch lights the paper it is held over: the pointer follows the cone until its centre lies on the passport (tools.torch.*.onPaper), then the still. The order of the sizes is that of tools_torch: the first torch press of the run in the reading view comes after the passport at the size it was dragged in."
     },
     {
       "op": "res",
@@ -107,11 +95,7 @@
     },
     {
       "op": "wait",
-      "f": 1.5
-    },
-    {
-      "op": "wait",
-      "f": 1.5
+      "f": 1.0
     },
     {
       "op": "toolsTorch",
@@ -121,8 +105,20 @@
       "target2": "Office/Desk/Papers/PaperTemplate(Clone)"
     },
     {
-      "op": "still",
-      "name": "uv_flashlight_1280x1024"
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "toolsTorch",
+      "name": "uv_a1",
+      "path": "P-DIAG",
+      "text": "lit",
+      "target2": "Office/Desk/Papers/PaperTemplate(Clone)"
     }
   ]
 }

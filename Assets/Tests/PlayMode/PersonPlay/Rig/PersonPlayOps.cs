@@ -321,6 +321,16 @@ public static class PersonPlayOps
 
         foreach (CaseInstance c in cases)
             Rep(r, $"== queue case {c.caseIndex} {c.visitorDisplayName}: kind {c.kind}, liar {c.IsLiar}, lie {c.lie}, directive {c.directiveFault}, forger {c.IsForger}, shouldAccept {c.ShouldAccept}");
+
+        // text "has:Labourer;none:Displaced": a kind that must be in today's queue, and a kind that must not (kind order, gameplay-progression-57).
+        foreach (string rule in (s.text ?? string.Empty).Split(new[] { ';' }, System.StringSplitOptions.RemoveEmptyEntries))
+        {
+            bool wantIn = rule.StartsWith("has:");
+            string kind = rule.Substring(rule.IndexOf(':') + 1);
+            bool present = cases.Any(c => c.kind.ToString() == kind);
+            if (present != wantIn)
+                Find(r, "S2", $"the queue {(wantIn ? "lacks" : "holds")} kind {kind} (kind order)", $"rule '{rule}', {cases.Count} cases");
+        }
     }
 
     // ---------------- personStep ----------------

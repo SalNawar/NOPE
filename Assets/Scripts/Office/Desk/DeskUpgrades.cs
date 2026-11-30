@@ -159,6 +159,7 @@ public sealed class DeskUpgrades : MonoBehaviour
                 foreach (Tongue t in translation.rules.tongues)
                     if (t != null && !string.IsNullOrEmpty(t.id))
                         _bayOfTongue[t.id] = packIds.IndexOf(t.pack);
+            babelRack.SetSeed(world.runSeed);
             Show(babelRack, babelRack.SetDay(bays, rackNew), rackNew);
         }
         if (ringPanel != null)

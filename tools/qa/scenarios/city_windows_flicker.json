@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "city-05: 60 full-size frames (2 s at 30 fps) of the city view at 22:00 with the pointer still; seqtools windows counts the lit window squares that change between frames (the sequence name starts with citywin_)."
+      "text": "city-05: night city at 22:00 with the pointer still, as frame sequences (citywin_): the office view hall windows (the distance), the city view, the pointer at the left and right edge (the left screen and the mover to the right) at 1920x1080 and 1280x1024. seqtools windows counts the lit window squares that change between frames (max 40 px a frame); a drifting city and cars do not count."
     },
     {
       "op": "title"
@@ -37,6 +37,12 @@
       "f": 22
     },
     {
+      "op": "record",
+      "name": "citywin_office_h5",
+      "f": 1.5,
+      "w": 1920
+    },
+    {
       "op": "key",
       "key": "A"
     },
@@ -55,6 +61,45 @@
       "name": "citywin_still_1920"
     },
     {
+      "op": "move",
+      "x": 0.02,
+      "y": 0.5
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "record",
+      "name": "citywin_a1_1920_left",
+      "f": 1.5,
+      "w": 1920
+    },
+    {
+      "op": "move",
+      "x": 0.98,
+      "y": 0.5
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "record",
+      "name": "citywin_a1_1920_right",
+      "f": 1.5,
+      "w": 1920
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
       "op": "res",
       "w": 1280,
       "h": 1024
@@ -66,6 +111,51 @@
     {
       "op": "still",
       "name": "citywin_still_1280"
+    },
+    {
+      "op": "record",
+      "name": "citywin_a1_h5_1280",
+      "f": 1.5,
+      "w": 1280
+    },
+    {
+      "op": "move",
+      "x": 0.02,
+      "y": 0.5
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "record",
+      "name": "citywin_a1_1280_left",
+      "f": 1.5,
+      "w": 1280
+    },
+    {
+      "op": "move",
+      "x": 0.98,
+      "y": 0.5
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "record",
+      "name": "citywin_a1_1280_right",
+      "f": 1.5,
+      "w": 1280
+    },
+    {
+      "op": "move",
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "op": "wait",
+      "f": 1
     },
     {
       "op": "key",

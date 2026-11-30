@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "pc-26 (Saleh 2026-10-07: the timeline helix needs to be bigger). Office at day 1 with a traveller, stills at 1920x1080 and 1280x1024. The helix monitor is 2 times its old width (stabilityMonitorScale 4.8)."
+   "text": "pc-26 (Saleh 2026-10-07: the timeline helix needs to be bigger). Office at day 1 with a traveller, stills at 1920x1080 and 1280x1024. The helix monitor is 5.4 times its old width (stabilityMonitorScale 13); the helix strip must read at least 500 px wide in the 1920 still."
   },
   {
    "op": "title"
