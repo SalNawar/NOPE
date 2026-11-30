@@ -152,6 +152,25 @@ public sealed class CityR17ConfigSO : ScriptableObject
         new RainLayer { afterPlane = 10, speed = 1150f, scale = 0.5f, color = new Color(0.90f, 0.95f, 1f), alpha = 0.8f, veil = 0f, parallax = 1f, streaks = 100, length = new Vector2(36f, 70f), width = 1 },
     };
 
+    [Header("Rain splashes")]
+    [Tooltip("Splash flecks on the near roofs and decks, drawn right after this plane (0 sky ... 10 deck) so nearer planes cover them (city-43).")]
+    public int splashAfterPlane = 9;
+
+    [Tooltip("Opacity of the splash flecks (0 to 1). 0: no splashes.")]
+    [Range(0f, 1f)] public float splashAlpha = 0.5f;
+
+    [Tooltip("The splash flecks' colour (a cool white, no neon).")]
+    public Color splashColor = new Color(0.85f, 0.92f, 1f);
+
+    [Tooltip("Flecks in the 512 px splash tile (the density).")]
+    public int splashFlecks = 260;
+
+    [Tooltip("The lower part of the view the splashes cover (0 to 1 of its height, from the bottom): the near roofs.")]
+    [Range(0.05f, 1f)] public float splashBand = 0.4f;
+
+    [Tooltip("Seconds a splash pattern stays before it flashes to a new place.")]
+    public float splashStep = 0.09f;
+
     [Header("Dressing traffic")]
     [Tooltip("Extra cars on two near lanes, outside the r17 sim's golden count (city-22, city-38). 0: none. Read when the city is built.")]
     public int dressingCount = 40;
