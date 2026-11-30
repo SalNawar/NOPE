@@ -5,6 +5,8 @@ Shader "NOPE/Hall White Crowd Fade"
  {
   Tags {"RenderPipeline"="UniversalPipeline" "Queue"="Transparent" "RenderType"="Transparent"}
   Cull Off ZWrite Off Blend SrcAlpha OneMinusSrcAlpha
+  // Stencil bit 16: the first group to draw a pixel claims it, so two overlapping figures never darken to a blot (look-crowds).
+  Stencil {Ref 16 ReadMask 16 WriteMask 16 Comp NotEqual Pass Replace}
   HLSLINCLUDE
   #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
   TEXTURE2D(_BaseMap);SAMPLER(sampler_BaseMap);
@@ -44,7 +46,9 @@ Shader "NOPE/Hall White Crowd Fade"
    half glass=1;
    if(_Canvas.w<.5 && _FootPixelY<416 && v.pixel.y>367 && v.pixel.y<432 &&
       ((v.pixel.x>866&&v.pixel.x<1049)||(v.pixel.x>1135&&v.pixel.x<1305)))glass=.42;
-   return half4(_Tint.rgb,_Tint.a*glass*smoothstep(.48,.54,a));
+   half o=_Tint.a*glass*smoothstep(.3,.7,a);
+   clip(o-.004); // an empty pixel must not claim the stencil bit
+   return half4(_Tint.rgb,o);
   }
   ENDHLSL
   Pass {Tags {"LightMode"="Universal2D"} HLSLPROGRAM
