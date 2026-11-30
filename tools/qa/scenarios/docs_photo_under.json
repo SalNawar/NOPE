@@ -1,0 +1,171 @@
+{
+ "name": "docs_photo_under",
+ "owner": "fb-documents-17",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "documents-17: a paper dropped on the open passport hides its photo. Still of the open passport under another paper at 1920x1080 and 1280x1024; paperPairs writes the px overlap."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 18
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "drag",
+   "name": "a1_passport_open",
+   "path": "Plain",
+   "target": "chip:passport",
+   "x2": 0.5,
+   "y2": 0.25
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "drag",
+   "name": "a1_paper_over",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.5,
+   "y2": 0.25
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "a1_paper_over_passport"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a1_paper_over_passport"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "cheat",
+   "name": "RestartShift"
+  },
+  {
+   "op": "waitOffice",
+   "n": 18
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller"
+  },
+  {
+   "op": "wait",
+   "f": 5
+  },
+  {
+   "op": "call",
+   "target": "DeskView.Toggle"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "drag",
+   "name": "a4_passport_open",
+   "path": "Plain",
+   "target": "chip:passport",
+   "x2": 0.5,
+   "y2": 0.25
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "drag",
+   "name": "a4_paper_over",
+   "path": "Plain",
+   "target": "PaperTemplate(Clone)",
+   "x2": 0.5,
+   "y2": 0.25
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "still",
+   "name": "a4_paper_over_passport"
+  },
+  {
+   "op": "paperPairs",
+   "name": "a4_paper_over_passport"
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}
