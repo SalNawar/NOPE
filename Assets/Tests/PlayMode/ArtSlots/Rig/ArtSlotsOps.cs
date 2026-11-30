@@ -24,6 +24,12 @@ using UnityEngine.UI;
 /// <item><c>artSlotsCoverSeal</c>: asserts <c>coverSeal.&lt;name&gt;</c>: the rulebook folder lies shut and its cover's
 /// seal quad (FolderCover's seal) is drawn with the texture named by text ("agency_seal": the slot's art; "form_seal"
 /// is the code-drawn ring the cover's material held before round 2).</item>
+/// <item><c>hallSlotsView</c>: after the hall's crossfade, measures the culture banners (slots 13, 14) and the board plate (15)
+/// as the office camera draws them: the screen box of each one's drawn pixels must lie inside the booth window (x to x2 across,
+/// y to y2 up, screen fractions) and be at least 30 x 40 px, and the mean colour of each is kept under the name. Asserts
+/// <c>hallview.&lt;name&gt;</c>.</item>
+/// <item><c>hallSlotsDiffer</c>: text "a,b": asserts <c>hallview.differ.&lt;a&gt;.&lt;b&gt;</c>: every one of the three slots draws a
+/// mean colour at least 25 (of 255) apart in the two named views.</item>
 /// </list>
 /// </summary>
 public static class ArtSlotsOps
@@ -39,6 +45,92 @@ public static class ArtSlotsOps
         QaRunner.RegisterOp("artSlotsSeals", Seals);
         QaRunner.RegisterOp("artSlotsPaper", Paper);
         QaRunner.RegisterOp("artSlotsCoverSeal", CoverSeal);
+        QaRunner.RegisterOp("hallSlotsView", HallView);
+        QaRunner.RegisterOp("hallSlotsDiffer", HallDiffer);
+    }
+
+    private static readonly string[] HallIds = { "13-flag-left-cloth", "14-flag-right-cloth", "15-departure-board-frame" };
+    private static readonly Dictionary<string, Vector3[]> HallMeans = new Dictionary<string, Vector3[]>();
+
+    /// <summary>The three hall slots' drawn pixels: screen box and mean colour (0..255), and whether the box lies in the window and is big enough to read.</summary>
+    private static IEnumerator HallView(QaRunner runner, QaStep s)
+    {
+        yield return QaGame.Frames(60); // the crossfade (0.6 s) ends
+        Camera camera = Camera.main;
+        Rect window = Rect.MinMaxRect(s.x * Screen.width, s.y * Screen.height, s.x2 * Screen.width, s.y2 * Screen.height);
+        var means = new Vector3[HallIds.Length];
+        var report = new System.Text.StringBuilder();
+        bool ok = camera != null;
+        for (int i = 0; ok && i < HallIds.Length; i++)
+        {
+            GameObject root = GameObject.Find("Hall slot " + HallIds[i]);
+            SpriteRenderer face = root == null ? null : root.GetComponentsInChildren<SpriteRenderer>().FirstOrDefault(r => r.sprite != null && r.color.a > 0.99f);
+            if (face == null)
+            {
+                report.Append($"{HallIds[i]} draws nothing; ");
+                ok = false;
+                break;
+            }
+            Sprite sprite = face.sprite;
+            var rt = RenderTexture.GetTemporary(sprite.texture.width, sprite.texture.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            Graphics.Blit(sprite.texture, rt);
+            RenderTexture previous = RenderTexture.active;
+            RenderTexture.active = rt;
+            var read = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false);
+            read.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(rt);
+            Color32[] px = read.GetPixels32();
+            UnityEngine.Object.Destroy(read);
+            int x0 = int.MaxValue, y0 = int.MaxValue, x1 = -1, y1 = -1, count = 0;
+            Vector3 sum = Vector3.zero;
+            for (int k = 0; k < px.Length; k++)
+            {
+                if (px[k].a <= 128)
+                    continue;
+                int x = k % sprite.texture.width, y = k / sprite.texture.width;
+                x0 = Mathf.Min(x0, x); x1 = Mathf.Max(x1, x); y0 = Mathf.Min(y0, y); y1 = Mathf.Max(y1, y);
+                sum += new Vector3(px[k].r, px[k].g, px[k].b);
+                count++;
+            }
+            if (count == 0)
+            {
+                report.Append($"{HallIds[i]} has no opaque pixel; ");
+                ok = false;
+                break;
+            }
+            means[i] = sum / count;
+            Vector3 a = ScreenPoint(face, sprite, x0, y0, camera), b = ScreenPoint(face, sprite, x1 + 1, y1 + 1, camera);
+            var box = Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
+            bool slotOk = window.Contains(box.min) && window.Contains(box.max) && box.width >= 30f && box.height >= 40f;
+            ok &= slotOk;
+            report.Append($"{HallIds[i]} {box.xMin:0},{box.yMin:0} to {box.xMax:0},{box.yMax:0} ({count} px, {(slotOk ? "in" : "OUT of")} window {window.xMin:0},{window.yMin:0} to {window.xMax:0},{window.yMax:0}); ");
+        }
+        if (ok)
+            HallMeans[s.name] = means;
+        runner.Assert("hallview." + s.name, Owner, ok, report.ToString(), "the culture banners (13, 14) and the board plate (15) are drawn inside the booth window, big enough to read");
+    }
+
+    private static Vector3 ScreenPoint(SpriteRenderer face, Sprite sprite, int px, int py, Camera camera) =>
+        camera.WorldToScreenPoint(face.transform.TransformPoint(new Vector3((px - sprite.pivot.x) / sprite.pixelsPerUnit, (py - sprite.pivot.y) / sprite.pixelsPerUnit, 0f)));
+
+    /// <summary>Two named views: each slot's mean colour differs by at least 25 (of 255).</summary>
+    private static IEnumerator HallDiffer(QaRunner runner, QaStep s)
+    {
+        string[] names = s.text.Split(',');
+        string id = "hallview.differ." + string.Join(".", names);
+        Vector3[] m1 = null, m2 = null;
+        bool have = names.Length == 2 && HallMeans.TryGetValue(names[0], out m1) && HallMeans.TryGetValue(names[1], out m2);
+        var report = new System.Text.StringBuilder();
+        bool ok = have;
+        for (int i = 0; have && i < HallIds.Length; i++)
+        {
+            float d = Vector3.Distance(m1[i], m2[i]);
+            report.Append($"{HallIds[i]} {d:0.0}; ");
+            ok &= d >= 25f;
+        }
+        runner.Assert(id, Owner, ok, have ? report.ToString() : "a view was not measured", "each hall slot draws a mean colour 25 or more apart in the two views");
+        yield break;
     }
 
     /// <summary>The Investigation app's tab named by text, on the open PC.</summary>
