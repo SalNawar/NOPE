@@ -101,6 +101,16 @@
    "n": 0
   },
   {
+   "op": "qaHas",
+   "name": "wc_waiting_1920_title",
+   "text": "Waiting calls"
+  },
+  {
+   "op": "qaHas",
+   "name": "wc_waiting_1920_row",
+   "text": "waiting,"
+  },
+  {
    "op": "res",
    "w": 1280,
    "h": 1024
@@ -117,6 +127,16 @@
    "op": "qaTexts",
    "name": "wc_waiting_1280",
    "n": 0
+  },
+  {
+   "op": "qaHas",
+   "name": "wc_waiting_1280_title",
+   "text": "Waiting calls"
+  },
+  {
+   "op": "qaHas",
+   "name": "wc_waiting_1280_row",
+   "text": "waiting,"
   },
   {
    "op": "res",
@@ -213,6 +233,11 @@
    "n": 0
   },
   {
+   "op": "qaHas",
+   "name": "wc_calibrating_1920_count",
+   "text": "s left"
+  },
+  {
    "op": "res",
    "w": 1280,
    "h": 1024
@@ -229,6 +254,11 @@
    "op": "qaTexts",
    "name": "wc_calibrating_1280",
    "n": 0
+  },
+  {
+   "op": "qaHas",
+   "name": "wc_calibrating_1280_count",
+   "text": "s left"
   },
   {
    "op": "res",
