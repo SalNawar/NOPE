@@ -530,7 +530,7 @@ public static partial class DocLookOps
                     }
                 peak = string.Join(" | ", parts) + string.Format(CultureInfo.InvariantCulture, " peak cam {0}, lid {1}, scanner {2}", cam.transform.position.ToString("F3"), lid.position.ToString("F3"), scanner.transform.position.ToString("F3"));
             }
-            if (!stillTaken && angle > 30f && !runner.Recorder.StillPending && angle > 55f)
+            if (!stillTaken && !runner.Recorder.StillPending && angle > 0.9f * UiMotion.Knobs.scannerPaintedLidAngle)
             {
                 runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
                 stillTaken = true;
@@ -538,7 +538,22 @@ public static partial class DocLookOps
             yield return null;
         }
         yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+        // scanner-top-view (2026-11-30): the open lid stays inside the brass plate, whose edge lies about 1 percent of the screen's width past the body's footprint (13 px at 1920 x 1080).
+        float foot = Footprint(cam, lid.parent), plate = foot + 0.01f * Screen.width;
+        runner.Assert(id + ".plate", "SCANNER-TOP-VIEW", bestAngle > 20f && widestRect.xMax <= plate, string.Format(CultureInfo.InvariantCulture, "{0}x{1}, widest lid right edge {2:0} px, plate edge {3:0} px (footprint {4:0})", Screen.width, Screen.height, widestRect.xMax, plate, foot), "the lid at its widest opening against the body's footprint grown by 1 percent of the screen's width");
         runner.Assert(id, "SCANNER-LID-FRAME", bestAngle > 20f && worstOut <= 0.5f, $"{Screen.width}x{Screen.height}, lid opened {bestAngle:0.0} deg, {worstOut:0.0} px outside the frame", string.Format(CultureInfo.InvariantCulture, "widest lid rect x {0:0}..{1:0}, y {2:0}..{3:0} of {4}x{5}; px outside by opening: {6}", widestRect.xMin, widestRect.xMax, widestRect.yMin, widestRect.yMax, Screen.width, Screen.height, string.Join(", ", table) + "; " + peak));
+    }
+
+    /// <summary>The right edge on the screen (pixels) of <paramref name="body"/>'s mesh box at its base: the scanner's footprint on its tray.</summary>
+    private static float Footprint(Camera cam, Transform body)
+    {
+        if (body == null || !body.TryGetComponent(out MeshFilter mf) || mf.sharedMesh == null)
+            return 0f;
+        Bounds b = mf.sharedMesh.bounds;
+        float x = float.MinValue;
+        for (int i = 0; i < 4; i++)
+            x = Mathf.Max(x, cam.WorldToScreenPoint(body.TransformPoint(new Vector3((i & 1) == 0 ? b.min.x : b.max.x, b.min.y, (i & 2) == 0 ? b.min.z : b.max.z))).x);
+        return x;
     }
 
     /// <summary>How many pixels of <paramref name="lid"/>'s mesh boxes lie outside the screen (0: whole), and their screen rect.</summary>
