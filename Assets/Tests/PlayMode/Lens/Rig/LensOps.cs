@@ -20,7 +20,7 @@ using UnityEngine.UI;
 /// <item><c>lensDrag</c>: a drag named by text "from>to". From: a dock item as above, "left" or "right" (the middle of that side). To: "left", "right" or "header" (outside both sides).</item>
 /// <item><c>lensRightClick</c>: a right click where the pointer is.</item>
 /// <item><c>lensRegistry</c>: the Registry's lookup of the text, typed in its field and run (as Enter does).</item>
-/// <item><c>lensExpect</c>: asserts <c>lens.&lt;name&gt;</c> over the app's state. The text holds words "key=value", all of which must hold: left, right (none, "Tab" or "Tab:item"), selected (left, right), inspect (on, off), findings (a number), new (findings gained since mark), mark (1: remember the findings now), papers&gt;=N (papers available in the dock), pick (held, none), line (yes, no), plate (hold, match, differ, info, none; "a|b" for either), notice (hint, none).</item>
+/// <item><c>lensExpect</c>: asserts <c>lens.&lt;name&gt;</c> over the app's state. The text holds words "key=value", all of which must hold: left, right (none, "Tab" or "Tab:item"), selected (left, right), inspect (on, off), findings (a number), new (findings gained since mark), mark (1: remember the findings now), papers&gt;=N (papers available in the dock), dockfont&gt;=N (the smallest dock name in canvas units: the glass shows 1440 units over about 925 px at 1280x1024, so 22 reads 14 px), dockcut (1: every dock name shows whole: no ellipsis, no word broken), pick (held, none), line (yes, no), plate (hold, match, differ, info, none; "a|b" for either), notice (hint, none).</item>
 /// </list>
 /// </summary>
 public static class LensOps
@@ -219,7 +219,10 @@ public static class LensOps
         bool notice = toast != null && toast.gameObject.activeSelf && QaGame.Field(toast, "text") is TMP_Text line && line.text == UiText.Pc.Get("lens.inspect.hint");
         LensDock dock = QaGame.Find<LensDock>();
         int papers = dock == null ? 0 : dock.Items.Count(x => x.Action == ShelfAction.Open && x.Available && x.Target.Tab == AppTab.Documents);
-        string measured = $"left {Doc(sides.Left)}, right {Doc(sides.Right)}, selected {sides.Selected}, inspect {(app.Inspecting ? "on" : "off")}, findings {findings}, papers {papers}, pick {(app.Holding ? "held" : "none")}, line {(board != null && board.Line.a != null ? "yes" : "no")}, plate {plate}, notice {(notice ? "hint" : "none")}";
+        TMP_Text[] names = dock == null ? new TMP_Text[0] : dock.GetComponentsInChildren<TMP_Text>().Where(x => x.name == "Label" && x.transform.parent.name.StartsWith("Item_", StringComparison.Ordinal)).ToArray();
+        float dockFont = names.Length == 0 ? 0f : names.Min(x => x.fontSize);
+        int cut = names.Count(x => x.isTextTruncated || x.text.Split(' ').Any(w => x.GetPreferredValues(w, float.PositiveInfinity, float.PositiveInfinity).x > x.rectTransform.rect.width + 0.5f)); // cut: an ellipsis, or a word wider than its box (it breaks mid-word)
+        string measured = $"dockfont {dockFont:0.#}, dockcut {cut}, left {Doc(sides.Left)}, right {Doc(sides.Right)}, selected {sides.Selected}, inspect {(app.Inspecting ? "on" : "off")}, findings {findings}, papers {papers}, pick {(app.Holding ? "held" : "none")}, line {(board != null && board.Line.a != null ? "yes" : "no")}, plate {plate}, notice {(notice ? "hint" : "none")}";
         var bad = new List<string>();
         foreach (string word in (s.text ?? string.Empty).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
         {
@@ -241,6 +244,8 @@ public static class LensOps
                 case "new": ok = findings - _mark == int.Parse(want); break;
                 case "mark": _mark = findings; ok = true; break;
                 case "papers": ok = op == ">=" ? papers >= int.Parse(want) : papers == int.Parse(want); break;
+                case "dockfont": ok = dockFont >= float.Parse(want, System.Globalization.CultureInfo.InvariantCulture); break;
+                case "dockcut": ok = cut == 0; break;
                 case "pick": ok = app.Holding == (want == "held"); break;
                 case "line": ok = (board != null && board.Line.a != null) == (want == "yes"); break;
                 case "plate": ok = want.Split('|').Contains(plate); break;

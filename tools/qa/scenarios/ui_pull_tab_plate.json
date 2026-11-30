@@ -23,9 +23,11 @@
     {"op": "click", "target": "App_investigation"},
     {"op": "wait", "f": 1.0},
     {"op": "still", "name": "pull_tab_plate_1920"},
+    {"op": "lensExpect", "name": "dock_names_1920", "text": "dockfont>=22 dockcut=1"},
     {"op": "res", "w": 1280, "h": 1024},
     {"op": "wait", "f": 1.0},
     {"op": "still", "name": "pull_tab_plate_1280"},
+    {"op": "lensExpect", "name": "dock_names_1280", "text": "dockfont>=22 dockcut=1"},
     {"op": "probe", "name": "end"}
   ]
 }
