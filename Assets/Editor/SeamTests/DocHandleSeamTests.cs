@@ -130,4 +130,22 @@ public class DocHandleSeamTests
             UnityEngine.Object.DestroyImmediate(go);
         }
     }
+
+    [Test, Category("NeedsEditor")]
+    public void TheChipReader_LaysAPassportSquareToItsPad_WhenTheReaderIsTurnedOffTheView()
+    {
+        var go = new GameObject("DocHandle_ReaderTurned");
+        try
+        {
+            ChipReader reader = go.AddComponent<ChipReader>();
+            go.transform.rotation = Quaternion.Euler(0f, 15f, 0f);
+            reader.FaceThePlayer(Vector3.forward);
+            Quaternion onPad = reader.DockFacing(MachineDock.Pad);
+            Assert.Less(Quaternion.Angle(onPad, Quaternion.LookRotation(go.transform.forward, Vector3.up)), 0.01f, "square to the pad, not to the view");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(go);
+        }
+    }
 }

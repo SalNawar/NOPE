@@ -1,7 +1,7 @@
 {
  "name": "scanner_use_1280",
  "owner": "USE-SCANNER",
- "seed": 12345,
+ "seed": 777,
  "steps": [
   {
    "op": "note",
@@ -116,6 +116,38 @@
   },
   {
    "op": "recStop"
+  },
+  {
+   "op": "drag",
+   "name": "square_scanner",
+   "path": "Plain",
+   "target": "frame:Booklet",
+   "target2": "Scanner"
+  },
+  {
+   "op": "paperSquare",
+   "text": "scanner",
+   "f": 2.0
+  },
+  {
+   "op": "wait",
+   "f": 6.0
+  },
+  {
+   "op": "drag",
+   "name": "square_reader",
+   "path": "Plain",
+   "target": "chip:passport",
+   "target2": "Office/DeskHardware/ChipReader"
+  },
+  {
+   "op": "paperSquare",
+   "text": "reader",
+   "f": 4.0
+  },
+  {
+   "op": "still",
+   "name": "paper_square_reader"
   },
   {
    "op": "call",
