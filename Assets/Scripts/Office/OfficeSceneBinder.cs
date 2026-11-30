@@ -586,8 +586,8 @@ public sealed class OfficeSceneBinder : MonoBehaviour
             hardware.Lay(_frame);
             if (hardware.UvNote != null)
                 FaceCamera(hardware.UvNote, _frame.Point(config.uvNoteAt, config.uvNoteLift), viewer);
-            if (hardware.ChipNote != null && hardware.Reader != null)
-                FaceCamera(hardware.ChipNote, hardware.Reader.transform.position + Vector3.up * HintHeight, viewer);
+            if (hardware.ChipNote != null)
+                FaceCamera(hardware.ChipNote, _frame.Point(config.chipNoteAt, config.chipNoteLift), viewer);
         }
         if (_painted && _hasFrame)
             InstallPainted(standIn);
