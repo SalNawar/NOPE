@@ -487,8 +487,8 @@ public sealed class DeskStampTray : MonoBehaviour
         return root;
     }
 
-    /// <summary>The word plate's width over its face's width, its height over its width, its largest height over the face's height, its thickness (metres), its text's share of the plate and the height stretch of its word (a condensed engraving: the word is as wide as the barrel lets it be, so only a taller letter reads larger).</summary>
-    private const float PlateWidthShare = 1.1f, PlateAspect = 0.3f, PlateDepthShare = 0.6f, PlateThickness = 0.002f, PlateTextShare = 0.96f, PlateCondense = 1.25f;
+    /// <summary>The word plate's width over its face's width, its height over its width, its largest height over the face's height, its thickness (metres), its text's share of the plate and the height stretch of its word (a condensed engraving: the word is as wide as the barrel lets it be, so only a taller letter reads larger) and the share of the face's width that the plate's centre sits toward the dater's handle end (the barrel's flat top lies off the bounds' centre, measured in the stamp view).</summary>
+    private const float PlateWidthShare = 1.05f, PlateAspect = 0.3f, PlateDepthShare = 0.6f, PlateThickness = 0.002f, PlateTextShare = 0.96f, PlateCondense = 1.25f, PlateShift = 0.19f;
 
     /// <summary>
     /// Puts the verdict word on the dater <paramref name="kind"/> as a 3D plate
@@ -544,7 +544,7 @@ public sealed class DeskStampTray : MonoBehaviour
         var holder = new GameObject("StandIn_WordPlate").transform;
         holder.SetParent(root, false);
         holder.gameObject.layer = root.gameObject.layer;
-        holder.SetPositionAndRotation(root.TransformPoint(b.center + Vector3.Scale(normal, b.extents)), turn); // it rides the dater, so it tilts with it
+        holder.SetPositionAndRotation(root.TransformPoint(b.center + Vector3.Scale(normal, b.extents)) - turn * Vector3.right * (Span(turn * Vector3.right) * PlateShift), turn); // it rides the dater, so it tilts with it
         holder.localScale = new Vector3(1f / Mathf.Max(1e-6f, scale.x), 1f / Mathf.Max(1e-6f, scale.y), 1f / Mathf.Max(1e-6f, scale.z));
 
         var slab = new GameObject("Slab", typeof(MeshFilter), typeof(MeshRenderer));
