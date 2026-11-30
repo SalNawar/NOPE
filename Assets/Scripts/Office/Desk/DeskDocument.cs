@@ -62,7 +62,7 @@ using UnityEngine.InputSystem;
 /// P0-A carve (docs/pending/CARVE.md): the paper's look is in
 /// DeskDocument.Render.cs. Owner: DOC-HANDLE.
 /// </summary>
-public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, IPointerDownHandler, IPointerMoveHandler, IPointerExitHandler
+public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, IPointerMoveHandler, IPointerExitHandler
 {
     /// <summary>How far above the sheet each layer lies (metres toward the camera, never scaled with the paper: PaperLayers, the one stacking rule): the seal, the fills, the hover and pick quads, the lines, the photo, the texts, the verdict's ink.</summary>
     private const float SealLift = PaperLayers.Seal, FillLift = PaperLayers.Fill, HighlightLift = PaperLayers.Highlight, LineLift = PaperLayers.Line, PhotoLift = PaperLayers.Photo, TextLift = PaperLayers.Text, InkLift = PaperLayers.Ink;
@@ -631,13 +631,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
             SetHovered(-1);
         for (int i = 0; i < _slots.Count; i++)
             ApplySlotTint(i);
-    }
-
-    /// <summary>A left press on a box in inspect mode picks it at once, as a press starts every other hold (a paper, a stamp), and a right-click or Esc lets it go (desk-interaction-33); the release that follows is no click.</summary>
-    public void OnPointerDown(PointerEventData eventData)
-    {
-        if (Inspecting && TakesLeft(eventData) && SlotUnder(eventData) >= 0)
-            Click(eventData, SlotUnder(eventData));
     }
 
     /// <summary>A left-click while the paper takes input: Clicked, with no box (a pick was made by the press: OnPointerDown). Any other button is no click (a right-click backs out).</summary>
