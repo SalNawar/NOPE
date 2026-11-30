@@ -106,14 +106,16 @@ public static partial class DocLookOps
         };
         if (compare != null)
             compare.PairCompared += onPair;
+        DeskDocument last = null; // the paper visited before (picked or passed over): it settles before the next one is entered
         foreach ((DeskDocument paper, Vector2 on) in papers)
         {
             if (chosen.Count == 2)
                 break;
             // off the lifted paper first (it covers the others), through the bottom band where nothing lifts, until it settles
             yield return runner.Input.MoveTo(new Vector2(Screen.width * 0.5f, Screen.height * 0.03f), 1);
-            if (chosen.Count > 0)
-                yield return Settle(chosen[0]);
+            if (last != null)
+                yield return Settle(last);
+            last = paper;
             yield return runner.Input.MoveTo(on, 1);
             for (float end = Time.unscaledTime + 0.4f; Time.unscaledTime < end;)
                 yield return null;
