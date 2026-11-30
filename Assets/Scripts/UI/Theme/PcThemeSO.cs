@@ -84,7 +84,7 @@ public sealed class PcThemeSO : ScriptableObject
     public Color bezelLow = new Color(0.035f, 0.043f, 0.067f, 1f);
 
     /// <summary>The thin lit line along the bezel's outer edge and the rim at the glass.</summary>
-    public Color bezelLit = new Color(0.239f, 0.949f, 1f, 0.85f);
+    public Color bezelLit = new Color(0.8f, 0.6f, 0.25f, 0.85f);
 
     /// <summary>The dark gasket round the glass.</summary>
     public Color gasket = new Color(0.008f, 0.012f, 0.024f, 1f);
