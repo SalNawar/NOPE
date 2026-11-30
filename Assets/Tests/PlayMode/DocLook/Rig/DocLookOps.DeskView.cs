@@ -471,7 +471,7 @@ public static partial class DocLookOps
         var seen = new HashSet<string>();
         foreach (Renderer rd in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude))
         {
-            if (!rd.enabled || !rd.isVisible || rd.GetType().Name.Contains("Text") || rd is ParticleSystemRenderer)
+            if (!rd.enabled || !rd.isVisible || rd.GetType().Name.Contains("Text") || rd.GetComponent<TMPro.TMP_Text>() != null || rd is ParticleSystemRenderer)
                 continue;
             Rect? box = RenderedRect(rd.gameObject);
             if (box == null)
@@ -485,7 +485,7 @@ public static partial class DocLookOps
             Material m = rd.sharedMaterial;
             string mesh = rd is SpriteRenderer ? "sprite" : rd.GetComponent<MeshFilter>() is MeshFilter mf && mf.sharedMesh != null ? mf.sharedMesh.name : rd.GetType().Name;
             string paint = m == null ? "no material" : m.shader.name + (m.HasProperty("_Reading") && m.GetFloat("_Reading") > 0.5f ? " reading paint" : string.Empty)
-                + (m.mainTexture != null ? " tex " + m.mainTexture.name : " no texture");
+                + (TextureOf(m) is Texture t ? " tex " + t.name : " no texture");
             rows.Add(string.Format(CultureInfo.InvariantCulture, "{0} [{1}; {2}] x {3:0}..{4:0} y {5:0}..{6:0}", name, mesh, paint, b.xMin, b.xMax, b.yMin, b.yMax));
             int x = Mathf.FloorToInt(b.xMin * k), y = Mathf.FloorToInt(b.yMin * k);
             int w = Mathf.Min(still.width - x, Mathf.CeilToInt(b.width * k)), h = Mathf.Min(still.height - y, Mathf.CeilToInt(b.height * k));
@@ -502,6 +502,9 @@ public static partial class DocLookOps
         return string.Format(CultureInfo.InvariantCulture, "camera at ({0:0.000}, {1:0.000}, {2:0.000}) euler ({3:0.0}, {4:0.0}, {5:0.0}) vfov {6:0.0}; ", p.x, p.y, p.z, e.x, e.y, e.z, cam.fieldOfView)
             + rows.Count + " | " + string.Join(" | ", rows);
     }
+
+    /// <summary>The main texture of <paramref name="m"/>, read only where the shader has one (Material.mainTexture logs an error on a shader with no _MainTex).</summary>
+    private static Texture TextureOf(Material m) => m.HasTexture("_MainTex") ? m.GetTexture("_MainTex") : m.HasTexture("_BaseMap") ? m.GetTexture("_BaseMap") : null;
 
     /// <summary>The span (x min, x max, y min, y max, desk frame) of the mesh boxes under <paramref name="root"/> (the vertices are not readable at runtime).</summary>
     private static Vector4 FrameSpan(Transform root)
