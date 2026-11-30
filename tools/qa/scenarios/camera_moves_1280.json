@@ -1,0 +1,250 @@
+{
+  "name": "camera_moves_1280",
+  "owner": "VISUAL-GLITCHES",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "camera_moves (audit transitions-camera-04, Saleh 2026-10-28: 'things have these black visual glitches as the camera move'). Full-width (1280x1024) frame sequences of every camera move a player makes. Judge the hall window by eye at full size: no flat dark band behind the bars in any frame of m1, m1b and m3 (task window-band counts it: under 20,000 px of flat luma 8 to 15 per frame)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "capw",
+      "n": 1280
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "cm_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "cm_office"
+    },
+    {
+      "op": "recStart",
+      "name": "m1_office_to_desk",
+      "w": 1280
+    },
+    {
+      "op": "deskViewClick",
+      "text": "mat",
+      "name": "cm_mat"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "cm_desk"
+    },
+    {
+      "op": "recStart",
+      "name": "m4_paper_lift",
+      "w": 1280
+    },
+    {
+      "op": "deskViewLift",
+      "name": "cm_lift"
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "m5_desk_to_office",
+      "w": 1280
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "m1b_office_to_desk_again",
+      "w": 1280
+    },
+    {
+      "op": "deskViewClick",
+      "text": "mat",
+      "name": "cm_mat2"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "m2_mat_to_rack",
+      "w": 1280
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "cm_rack"
+    },
+    {
+      "op": "recStart",
+      "name": "m3_rack_to_mat",
+      "w": 1280
+    },
+    {
+      "op": "stampView",
+      "n": 0,
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "m6_office_to_pc",
+      "w": 1280
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "cm_pc"
+    },
+    {
+      "op": "recStart",
+      "name": "m7_pc_to_office",
+      "w": 1280
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "m8_office_to_city",
+      "w": 1280
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "still",
+      "name": "cm_city"
+    },
+    {
+      "op": "recStart",
+      "name": "m9_city_to_office",
+      "w": 1280
+    },
+    {
+      "op": "key",
+      "key": "D"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "m10_stamp_shakes",
+      "w": 1280
+    },
+    {
+      "op": "camshake",
+      "name": "cm"
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
