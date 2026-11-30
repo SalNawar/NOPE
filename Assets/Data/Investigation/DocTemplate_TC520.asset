@@ -283,8 +283,8 @@ MonoBehaviour:
           text: 
           rect:
             x0: 0.3855
-            y0: 0.87558
-            x1: 0.6855
+            y0: 0.8465
+            x1: 0.7355
             y1: 0.91267
         stamp:
           x0: 0
@@ -324,10 +324,10 @@ MonoBehaviour:
           kind: 0
           rect:
             x0: 0.3778
-            y0: 0.8418
-            x1: 0.5597
-            y1: 0.8608
-          share: 0.997
+            y0: 0.795
+            x1: 0.6
+            y1: 0.822
+          share: 1.15
           ink: '#041529'
           centre: 0
         clean: 1

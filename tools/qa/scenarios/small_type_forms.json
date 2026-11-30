@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "small-type-forms (night run 1130): day 12 with Newton forced first (a displaced traveller: TC-610 and the other TC-6xx papers on the desk). In the reading view at 1920x1080 and at 1280x1024 each lifted paper is measured by readLift: its smallest value and label (cap height in px, with the text that is smallest)."
+      "text": "small-type-forms (night run 1130): day 12 with Newton forced first (a displaced traveller: TC-610 and the other TC-6xx papers on the desk). In the reading view at 1920x1080 and at 1280x1024 each lifted paper is measured by readLift: its smallest value and label (cap height in px, with the text that is smallest). The TC-610 (Folded) is dragged from the counter to the desk first (counterDrag), as read_lift_size does."
     },
     {
       "op": "title"
@@ -64,6 +64,16 @@
     {
       "op": "wait",
       "f": 4
+    },
+    {
+      "op": "counterDrag",
+      "name": "folded",
+      "target": "frame:Folded",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
     },
     {
       "op": "call",
