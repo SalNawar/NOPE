@@ -1237,8 +1237,9 @@ public sealed class OfficeSceneBinder : MonoBehaviour
                 FitSweep(s, sweep, b);
             }
             PaintAddOns(s, b);
+            // The painted lid is never drawn (scanner-lid-paper): from above, a lid hinged on the right covers the docked paper or stands past the brass plate at every angle, and shut it sank under the paper.
             if (body.Find(DeskPaintedMap.PaintedLid) is Transform paintedLid)
-                scanner.BindPaintedLid(paintedLid);
+                paintedLid.gameObject.SetActive(false);
         }
         return look;
     }
