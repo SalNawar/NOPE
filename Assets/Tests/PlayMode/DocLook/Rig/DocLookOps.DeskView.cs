@@ -498,7 +498,9 @@ public static partial class DocLookOps
             Object.Destroy(crop);
         }
         Object.Destroy(still);
-        return rows.Count + " | " + string.Join(" | ", rows);
+        Vector3 p = cam.transform.position, e = cam.transform.eulerAngles;
+        return string.Format(CultureInfo.InvariantCulture, "camera at ({0:0.000}, {1:0.000}, {2:0.000}) euler ({3:0.0}, {4:0.0}, {5:0.0}) vfov {6:0.0}; ", p.x, p.y, p.z, e.x, e.y, e.z, cam.fieldOfView)
+            + rows.Count + " | " + string.Join(" | ", rows);
     }
 
     /// <summary>The span (x min, x max, y min, y max, desk frame) of the mesh boxes under <paramref name="root"/> (the vertices are not readable at runtime).</summary>
