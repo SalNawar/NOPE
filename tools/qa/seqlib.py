@@ -510,6 +510,17 @@ def black_run(lumas, black=2.0, fps=FPS):
     return {'frames': best, 'seconds': best / fps, 'start': best_start}
 
 
+def black_patch(lumas, dark=12.0):
+    """Black patches in a camera move (transitions-camera-04): the dark-pixel share (luma under `dark`) of each frame, less the
+    larger share of the first and the last frame, which are the steady views the move joins. Returns the worst excess (0..1)
+    and its frame. A pan that only shifts dark furniture across the frame adds no dark share; a black band or square
+    that shows in mid-move does."""
+    share = [float((np.asarray(l) < dark).mean()) for l in lumas]
+    base = max(share[0], share[-1])
+    worst = max(range(len(share)), key=lambda i: share[i])
+    return {'excess': max(0.0, share[worst] - base), 'frame': worst, 'base': base, 'worst': share[worst]}
+
+
 def cuts(lumas, th=15.0):
     """Single-frame jumps (BUG-32: nothing pops): the frames whose mean luma changes by more than th (0..255; the knob,
     seqtools --cut-th) from the frame before, in one frame, against steady neighbours. Frame i is a cut when
