@@ -98,8 +98,8 @@ public sealed class TravellerView : MonoBehaviour
     /// <summary>How far the shadow's centre stands above the sill, as a share of its height: high enough that the dark band shows above the desk beside the legs.</summary>
     private const float ShadowLift = 0.3f;
 
-    /// <summary>How far behind the figure the shadow stands, in metres.</summary>
-    private const float ShadowBehind = 0.05f;
+    /// <summary>How far in front of the figure (towards the viewer) the shadow stands, in metres: nearer than the hall, so the depth test keeps it.</summary>
+    private const float ShadowFront = 0.03f;
 
     private static SpriteRenderer MakeShadow(Transform parent)
     {
@@ -137,8 +137,8 @@ public sealed class TravellerView : MonoBehaviour
     private void PlaceShadow(SpriteRenderer shadow, Vector3 feet, Quaternion turn, float scale, int below = 0)
     {
         MotionKnobs k = UiMotion.Knobs;
-        // A step behind the figure (away from the viewer): equal sorting orders then fall to the depth sort.
-        shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + k.travellerShadowHeight * scale * ShadowLift, feet.z) + turn * Vector3.forward * ShadowBehind, turn);
+        // Equal sorting order, and a step towards the viewer: the shadow then passes the depth test against the hall.
+        shadow.transform.SetPositionAndRotation(new Vector3(feet.x, Mathf.Max(feet.y, _sillY) + k.travellerShadowHeight * scale * ShadowLift, feet.z) - turn * Vector3.forward * ShadowFront, turn);
         shadow.transform.localScale = new Vector3(k.travellerShadowWidth * scale, k.travellerShadowHeight * scale, 1f);
         SpriteRenderer layer = figure != null ? figure.GetComponentInChildren<SpriteRenderer>(true) : null;
         if (layer == null)
