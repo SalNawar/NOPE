@@ -31,13 +31,13 @@ public class DebtNewsTests
     }
 
     [Test]
-    public void Line_TheFrontPageNeedsEightDistinctLines_FromAPoolOfTwelve()
+    public void Line_TheFrontPageNeedsTenDistinctLines_FromAPoolOfTwelve()
     {
-        // ui-text-14: the quiet day's page prints eight lines (headline, two articles, three small stories, two spare); none may repeat on one page.
+        // ui-text-14: the quiet day's page prints ten lines (headline, two articles of two lines, three small stories, two deck candidates); none may repeat on one page.
         var big = Enumerable.Range(0, 12).Select(i => "Line " + i + ".").ToArray();
-        List<string> page = Enumerable.Range(1, 8).Select(k => DebtNews.Line(big, 99, 1 + k)).ToList();
+        List<string> page = Enumerable.Range(1, 10).Select(k => DebtNews.Line(big, 99, 1 + k)).ToList();
 
-        Assert.AreEqual(8, page.Distinct().Count());
+        Assert.AreEqual(10, page.Distinct().Count());
     }
 
     [Test]

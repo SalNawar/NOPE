@@ -134,11 +134,11 @@ public sealed class DayFlowUIController : MonoBehaviour
         // (the desk's own stories, days 7-15, Q9, among them); the clerk's bulletin goes on the memo.
         ContentLibrarySO library = RunManager.HasInstance ? RunManager.Instance.Library : null;
         string quiet = library != null ? DebtNews.Line(library.News.debt, world.runSeed, world.day) : null;
-        // The next lines of the debt pool after the quiet headline: the lower main column's two articles, the small story of a quiet day (ui-text-14), and the deck under a headline with none (documents-08; the pool holds twelve lines, so the quiet day's headline, two articles, three small story lines and the deck use eight of them, and the grey side rules have real type to give way to).
-        string[] debt = new string[7];
+        // The next lines of the debt pool after the quiet headline: the lower main column's two articles, the small story of a quiet day (ui-text-14), and the deck under a headline with none (documents-08; the pool holds twelve lines, so the quiet day's headline, two articles of two lines each, three small story lines and the two deck candidates use ten of them, and the grey side rules have real type to give way to).
+        string[] debt = new string[9];
         for (int k = 0; k < debt.Length && library != null; k++)
             debt[k] = DebtNews.Line(library.News.debt, world.runSeed, world.day + 1 + k);
-        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet, new[] { debt[2], debt[5], debt[6] }, new[] { debt[3], debt[4] });
+        MorningPaper page = MorningPaper.Compose(world.tomorrow.briefingLines, world.tomorrow.newsLines, world.tomorrow.deskLines, quiet, new[] { debt[4], debt[5], debt[6] }, new[] { debt[7], debt[8] });
         if (briefingDateText != null)
         {
             string today = library != null ? AgencyCalendar.Today(library.Agency.firstDate, world.day) : null;
@@ -163,7 +163,7 @@ public sealed class DayFlowUIController : MonoBehaviour
         FitPaperToScreen();
         briefingPanel.SetActive(true);
         FitStory(page.StoryLines);
-        FillLead(new[] { debt[0], debt[1] });
+        FillLead(new[] { debt[0] + " " + debt[1], debt[2] + " " + debt[3] }); // two pool lines make one article body, so real type runs where grey rules stood (ui-text-14)
         FitMain();
         ClearMemo();
         UiAppear.Of(briefingPanel, AppearStyle.Drop).Open(); // the morning paper drops in and settles like paper (the game feel)
