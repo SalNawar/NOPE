@@ -56,6 +56,10 @@ MonoBehaviour:
     text: Quit game
     gloss: 0
     tier: 1
+  - key: startmenu.quitTitle
+    text: Quit to title
+    gloss: 0
+    tier: 0
   - key: briefing.masthead
     text: The Temporal Times
     gloss: 0
