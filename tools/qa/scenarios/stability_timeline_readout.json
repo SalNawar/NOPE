@@ -1,0 +1,136 @@
+{
+  "name": "stability_timeline_readout",
+  "owner": "gameplay-progression-47",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "gameplay-progression-47: the grown stability monitor (4.8 times, pc-26) shows the Helix River at stability 100, 80 and 62 at both sizes. Pass: a judge names calm, strained and breaching from each still."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "cheat",
+      "name": "SetStability",
+      "f": 100
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "stab100_1920x1080"
+    },
+    {
+      "op": "cheat",
+      "name": "SetStability",
+      "f": 80
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "stab80_1920x1080"
+    },
+    {
+      "op": "cheat",
+      "name": "SetStability",
+      "f": 62
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "stab62_1920x1080"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "cheat",
+      "name": "SetStability",
+      "f": 100
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "stab100_1280x1024"
+    },
+    {
+      "op": "cheat",
+      "name": "SetStability",
+      "f": 80
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "stab80_1280x1024"
+    },
+    {
+      "op": "cheat",
+      "name": "SetStability",
+      "f": 62
+    },
+    {
+      "op": "wait",
+      "f": 4
+    },
+    {
+      "op": "still",
+      "name": "stab62_1280x1024"
+    },
+    {
+      "op": "hour",
+      "f": -1
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
