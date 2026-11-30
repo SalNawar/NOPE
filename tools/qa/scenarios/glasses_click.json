@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "desk-interaction-61 (Saleh 2026-10-19: translation glasses on the desk; the player clicks to put them on, then hover translates). Real input at 1920x1080. A click on the glasses puts them on (the pair leaves the stand, the lens reads), a click on their stand takes them off (the lens reads nothing). Day 11 is the lens's day. The hover reaches the newspaper and a desk paper with the glasses on and neither with them off. The world's language is forced to Greek (cheat ForceLeader) so the newspaper and the papers carry foreign words: the October scenario tools_lens met none at this seed (0 candidate texts at the base too). The newspaper sweep runs along the masthead (a big label; the small price and edition labels met a hover with no word translated at the first try). The rig's y is from the bottom: the masthead lies at 0.795. glasses-paper: a word held under a still pointer settles in English within 0.6 s and comes back native when the pointer leaves (toolsHold), on the ticket's title (day 11) and on one word of the open passport (day 18, the glasses put on again); the still paper_on is taken 0.6 s after the sweep. gp-glasses-permit: on day 18 (every item and feature given, the shift restarted, as docs_solid) the work permit (frame:BottomBand) is brought to the mat and its title is held from the right end (the sweep runs right to left), so the pointer rests on the last letters of a native word longer than its English (Saleh's play of alpha_1129h: 'WORKΑΣΑ' after 1.2 s)."
+   "text": "desk-interaction-61 (Saleh 2026-10-19: translation glasses on the desk; the player clicks to put them on, then hover translates). Real input at 1920x1080. A click on the glasses puts them on (the pair leaves the stand, the lens reads), a click on their stand takes them off (the lens reads nothing). Day 11 is the lens's day. The hover reaches the newspaper and a desk paper with the glasses on and neither with them off. The world's language is forced to Greek (cheat ForceLeader) so the newspaper and the papers carry foreign words: the October scenario tools_lens met none at this seed (0 candidate texts at the base too). The newspaper sweep runs along the masthead (a big label; the small price and edition labels met a hover with no word translated at the first try). The rig's y is from the bottom: the masthead lies at 0.795. glasses-paper: a word held under a still pointer settles in English within 0.6 s and comes back native when the pointer leaves (toolsHold), on the ticket's title (day 11) and on one word of the open passport (day 18, the glasses put on again); the still paper_on is taken 0.6 s after the sweep. gp-glasses-permit: the ticket's title is held a second time from its right end (the sweep runs right to left): the pointer rests on the last letters of ΕΙΣΟΔΟΥ, whose English is shorter, and the word must still settle (Saleh's play of alpha_1129h: the work permit title stopped at 'WORKΑΣΑ'; the day-18 traveller of this seed carries no work permit, so the same fault class is held on the ticket)."
   },
   {
    "op": "title"
@@ -153,6 +153,16 @@
    "f": 3
   },
   {
+   "op": "toolsHold",
+   "name": "paper_hold_rtl",
+   "target": "Office/Desk/Papers/PaperTemplate(Clone)/Sheet/Title",
+   "x": 0.98,
+   "y": 0.72,
+   "x2": 0.02,
+   "y2": 0.72,
+   "f": 3
+  },
+  {
    "op": "call",
    "target": "DeskView.Return"
   },
@@ -291,79 +301,6 @@
    "y": 0.1,
    "x2": 0.9,
    "y2": 0.9,
-   "f": 4
-  },
-  {
-   "op": "note",
-   "text": "gp-glasses-permit: the day-18 traveller of this seed carries no work permit; with every item and every feature (as docs_solid) the restarted shift's traveller does."
-  },
-  {
-   "op": "cheat",
-   "name": "GiveAllItems"
-  },
-  {
-   "op": "cheat",
-   "name": "UnlockEverything",
-   "n": 1
-  },
-  {
-   "op": "wait",
-   "f": 2
-  },
-  {
-   "op": "waitOffice",
-   "n": 18
-  },
-  {
-   "op": "cheat",
-   "name": "ForceLeader",
-   "text": "greece"
-  },
-  {
-   "op": "startShift"
-  },
-  {
-   "op": "wait",
-   "f": 1.5
-  },
-  {
-   "op": "sign"
-  },
-  {
-   "op": "waitTraveller",
-   "f": 90
-  },
-  {
-   "op": "wait",
-   "n": 45
-  },
-  {
-   "op": "counterDrag",
-   "name": "permit_in",
-   "text": "reading",
-   "x": 0,
-   "y": 0,
-   "path": "Plain",
-   "target2": "m:0.25,0.1",
-   "target": "frame:BottomBand"
-  },
-  {
-   "op": "wait",
-   "f": 1.5
-  },
-  {
-   "op": "still",
-   "name": "permit_mat"
-  },
-  {
-   "op": "toolsHold",
-   "name": "permit_hold",
-   "target": "frame:BottomBand",
-   "target2": "Sheet/Title",
-   "x": 0.98,
-   "y": 0.7,
-   "x2": 0.02,
-   "y2": 0.7,
    "f": 4
   }
  ]
