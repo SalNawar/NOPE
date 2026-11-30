@@ -1510,14 +1510,16 @@ public sealed partial class DeskController : MonoBehaviour
         ApplyLive(paper);
     }
 
-    /// <summary>A scanned paper comes off the bed to <paramref name="rest"/>, upright, over the casing, keeping its docked size until it lands clear of the scanner (Undock). It is handed off (MachineOccupancy.HandOff): still the scanner's until it lands, but the bed is free, so the Auto-Feed's next paper docks the next frame.</summary>
+    /// <summary>A scanned paper comes off the bed to <paramref name="rest"/>, upright, over the casing, eased in and out over the whole way and growing to its rest size in step with it (scanner-eject: the desk's spring threw it across in two frames, and it grew only on the mat), still docked until it lands (Undock). It is handed off (MachineOccupancy.HandOff): still the scanner's until it lands, but the bed is free, so the Auto-Feed's next paper docks the next frame.</summary>
     private void CarryOut(DeskDocument paper, Vector3 rest)
     {
         int index = paper.Index;
         _docks.HandOff(index);
         Vector3 from = paper.CarriedFrom;
         List<Vector3> way = Way(from, rest, Grow(paper));
-        paper.Carry(way, Upright, WaySeconds(from, way), () => Undock(paper), () => _docks.Leave(index));
+        float seconds = WaySeconds(from, way);
+        paper.GrowOutOfDock(seconds);
+        paper.Carry(way, Upright, seconds, () => Undock(paper), () => _docks.Leave(index), true);
         ApplyLive(paper);
     }
 
@@ -2023,13 +2025,14 @@ public sealed partial class DeskController : MonoBehaviour
         paper.SetDocked(true, paper.DockScale);
         ApplyStack();
         scanner.HoldOpen(true);
-        Vector3 from = paper.CarriedFrom;
-        List<Vector3> way = Points(DockPath.OnTo(Tuple(from), Tuple(scanner.DockPoint(MachineDock.Bed)), Casings(), Grow(paper), config.dockClearance));
+        Vector3 from = paper.CarriedFrom, bed = scanner.DockPoint(MachineDock.Bed);
+        // let go over the bed: straight down onto it (scanner-eject: the climb over the casing it already lay in showed as a jump past the bed)
+        List<Vector3> way = scanner.Contains(from) ? new List<Vector3> { bed } : Points(DockPath.OnTo(Tuple(from), Tuple(bed), Casings(), Grow(paper), config.dockClearance));
         paper.Carry(way, scanner.DockFacing(MachineDock.Bed), WaySeconds(from, way), () =>
         {
             scanner.HoldOpen(false);
             ApplyLive(paper);
-        }, () => scanner.HoldOpen(false));
+        }, () => scanner.HoldOpen(false), true);
         ApplyLive(paper);
         Sounds.Play(SoundCues.ScannerStart);
     }
