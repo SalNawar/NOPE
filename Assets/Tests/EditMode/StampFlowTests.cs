@@ -135,4 +135,15 @@ public class StampFlowTests
         flow.BeginCase(false);
         Assert.IsFalse(flow.Commit(DeskStamp.Detained), "the case ended: nobody to detain");
     }
+
+    [Test]
+    public void TheStampDrawer_IsWantedOnlyWhileTheCaseWaitsForItsStamp()
+    {
+        var flow = new StampFlow();
+        Assert.IsFalse(flow.NeedsStamp, "nobody here");
+        flow.BeginCase(true);
+        Assert.IsTrue(flow.NeedsStamp);
+        flow.Press(DeskStamp.Approved, true, true);
+        Assert.IsFalse(flow.NeedsStamp, "stamped: the drawer may shut");
+    }
 }
