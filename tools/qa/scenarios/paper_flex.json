@@ -176,6 +176,23 @@
   {
    "op": "still",
    "name": "pf_passport_after"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "passportFlex",
+   "name": "office_1280"
+  },
+  {
+   "op": "still",
+   "name": "pf_passport_1280"
   }
  ]
 }
