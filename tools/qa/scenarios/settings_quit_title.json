@@ -39,6 +39,14 @@
    "f": 3
   },
   {
+   "op": "waitActive",
+   "target": "SettingsWindowController.quitButton"
+  },
+  {
+   "op": "waitActive",
+   "target": "SettingsWindowController.quitTitleButton"
+  },
+  {
    "op": "still",
    "name": "settings_quit_title_1920"
   },
@@ -73,6 +81,14 @@
   {
    "op": "wait",
    "f": 3
+  },
+  {
+   "op": "waitActive",
+   "target": "SettingsWindowController.quitButton"
+  },
+  {
+   "op": "waitActive",
+   "target": "SettingsWindowController.quitTitleButton"
   },
   {
    "op": "still",

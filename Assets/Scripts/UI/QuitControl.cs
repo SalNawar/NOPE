@@ -25,8 +25,11 @@ public sealed class QuitControl : MonoBehaviour
     /// <summary>True while the control reads its warning.</summary>
     private bool _warned;
 
-    /// <summary>The control on <paramref name="button"/> (added on first use) with a warning held <paramref name="seconds"/> seconds; null for no button.</summary>
-    public static QuitControl On(Button button, float seconds)
+    /// <summary>True for a Quit to title control: its quit loads the title scene, not the desktop.</summary>
+    private bool _toTitle;
+
+    /// <summary>The control on <paramref name="button"/> (added on first use) with a warning held <paramref name="seconds"/> seconds, quitting to the title scene when <paramref name="toTitle"/>; null for no button.</summary>
+    public static QuitControl On(Button button, float seconds, bool toTitle = false)
     {
         if (button == null)
             return null;
@@ -34,6 +37,7 @@ public sealed class QuitControl : MonoBehaviour
             return control;
         control = button.gameObject.AddComponent<QuitControl>();
         control._guard = new QuitGuard(seconds);
+        control._toTitle = toTitle;
         Transform label = button.transform.Find("Label"), warning = button.transform.Find(WarningName);
         control._label = label != null ? label.gameObject : null;
         control._warning = warning != null ? warning.gameObject : null;
@@ -63,7 +67,10 @@ public sealed class QuitControl : MonoBehaviour
     {
         if (_guard.Press(ShiftRunning(), Time.unscaledTime) == QuitStep.Quit)
         {
-            Quit();
+            if (_toTitle && RunManager.HasInstance)
+                RunManager.Instance.LoadTitleScene();
+            else
+                Quit();
             return;
         }
         ShowWarning(true);

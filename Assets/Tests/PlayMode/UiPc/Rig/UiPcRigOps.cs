@@ -888,12 +888,22 @@ public static class UiPcRigOps
                 {
                     Vector3 from = front.transform.position;
                     Vector2 grab = barRect.center;
-                    Vector2 toward = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f) - grab; // toward the glass middle, so the clamp never eats the move
+                    // Move toward the side of the layer with the most free room: a window as tall as its layer cannot move up or down (the clamp, by design).
+                    Rect own = QaGame.ScreenRect(front.gameObject) ?? barRect;
+                    Rect layer = QaGame.ScreenRect(front.transform.parent.gameObject) ?? own;
+                    Vector2 room = new Vector2(layer.xMin - own.xMin, layer.yMin - own.yMin);
+                    Vector2 roomFar = new Vector2(layer.xMax - own.xMax, layer.yMax - own.yMax);
+                    Vector2 toward = Vector2.zero;
+                    if (Mathf.Max(-room.x, roomFar.x, -room.y, roomFar.y) >= 20f)
+                    {
+                        bool horizontal = Mathf.Max(-room.x, roomFar.x) >= Mathf.Max(-room.y, roomFar.y);
+                        toward = horizontal ? new Vector2(roomFar.x > -room.x ? 1f : -1f, 0f) : new Vector2(0f, roomFar.y > -room.y ? 1f : -1f);
+                    }
                     runner.Input.Set(grab, true);
-                    yield return runner.Input.MoveTo(grab + toward.normalized * 60f, 6);
+                    yield return runner.Input.MoveTo(grab + toward * 30f, 6);
                     runner.Input.Set(runner.Input.Position, false);
                     yield return QaGame.Frames(3);
-                    if ((front.transform.position - from).sqrMagnitude < 1f)
+                    if (toward != Vector2.zero && (front.transform.position - from).sqrMagnitude < 1f)
                         misfit.Add($"{id}: the title bar drag did not move the window (pc-25)");
                 }
             }

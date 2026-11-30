@@ -78,8 +78,8 @@ public sealed class CityR17ConfigSO : ScriptableObject
     [Tooltip("How much the hall's hour tints the full-screen city view, with the hall windows' blend (HourColour; D9, CITY-03). 0: the day city at every hour.")]
     [Range(0f, 1f)] public float viewHourTint = 0.8f;
 
-    [Tooltip("A warm grade over the city in the hall's windows only, so its deep day blue sits in the warm hall (city-41: the left window read as night beside the day floor). White: the city view's own colours.")]
-    public Color windowGrade = new Color(0.97f, 0.86f, 0.70f, 1f);
+    [Tooltip("A warm grade over the city in the hall's windows only, so its deep day blue sits in the warm hall (city-41: the left window read as night beside the day floor). Rgb is the warm tone the city's brightness takes, alpha how far it replaces the city's hue (0: the city's own colours).")]
+    public Color windowGrade = new Color(1f, 0.9f, 0.75f, 0.8f);
 
     /// <summary>
     /// The hour's colour on the city for the hall's four state shares (morning, noon, evening, night;

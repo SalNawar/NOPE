@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "documents-22 (Saleh 2026-10-18 playtest: 'weird lighting issue when you move documents'). DocumentCel lights every face from one world-space light, so a held paper keeps its tone while it moves. paperFlex holds a sheet and moves it across the mat; the stills show it moved, in the office view and the desk view at 1920x1080 and in the office view at 1280x1024."
+   "text": "documents-22 (Saleh 2026-10-18 playtest: 'weird lighting issue when you move documents'). DocumentCel lights every face from one world-space light, so a held paper keeps its tone while it moves. paperFlex holds a sheet and moves it across the mat; the stills show it moved, in the office view and the desk view at 1920x1080 and in the office view at 1280x1024. Each paperFlex move is also recorded as a frame sequence (dml_move_*), so seqtools flicker finds a luma jump (A-B-A over 24 grey levels) while the held paper crosses the mat."
   },
   {
    "op": "title"
@@ -58,10 +58,18 @@
    "name": "dml_office_before"
   },
   {
+   "op": "recstart",
+   "name": "dml_move_office_1080",
+   "w": 1920
+  },
+  {
    "op": "paperFlex",
    "name": "office_1080",
    "x2": 0.5,
    "y2": 0.22
+  },
+  {
+   "op": "recstop"
   },
   {
    "op": "wait",
@@ -80,10 +88,18 @@
    "f": 2
   },
   {
+   "op": "recstart",
+   "name": "dml_move_desk_1080",
+   "w": 1920
+  },
+  {
    "op": "paperFlex",
    "name": "desk_1080",
    "x2": 0.5,
    "y2": 0.5
+  },
+  {
+   "op": "recstop"
   },
   {
    "op": "wait",
@@ -111,10 +127,18 @@
    "f": 1
   },
   {
+   "op": "recstart",
+   "name": "dml_move_office_1280",
+   "w": 1280
+  },
+  {
    "op": "paperFlex",
    "name": "office_1280",
    "x2": 0.5,
    "y2": 0.22
+  },
+  {
+   "op": "recstop"
   },
   {
    "op": "wait",

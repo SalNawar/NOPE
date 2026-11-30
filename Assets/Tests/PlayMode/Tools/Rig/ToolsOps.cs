@@ -52,6 +52,9 @@ public static class ToolsOps
     private const string Owner = "TOOLS";
 
     /// <summary>The patch's samples for the occlusion count: its centre and four rings.</summary>
+    /// <summary>The lit drag's aim steps: rounds of (settle frames, then a move of the pointer by the gap of the cone to the paper over move frames).</summary>
+    private const int AimRounds = 3, AimSettleFrames = 12, AimMoveFrames = 20;
+
     private static readonly (float ring, int count)[] PatchRings = { (0.25f, 8), (0.5f, 12), (0.75f, 16), (1f, 24) };
 
     /// <summary>Registers the ops before the first scene loads (editor and QA player alike), and in the editor also on every domain load, so the edit-mode scenario test (QaEditorGateTests) knows them without a play run. Registering twice just replaces the same bodies.</summary>
@@ -102,35 +105,79 @@ public static class ToolsOps
         int restore = Time.captureFramerate;
         Time.captureFramerate = SeqRecorder.Fps;
         runner.Recorder.Column("torchShare", () => torch.Held ? F(Share(torch, radius)) : string.Empty);
+        Camera cam = Camera.main;
+        void Sample()
+        {
+            if (!torch.Held)
+                return;
+            held++;
+            float share = Share(torch, radius);
+            if (float.IsNaN(share))
+            {
+                unmeasured++; // no body outline: the frame proves nothing, so it fails
+                return;
+            }
+            if (share < UvTorchHold.UnoccludedShare)
+                under++;
+            if (share < worst)
+            {
+                worst = share;
+                worstAt = $"frame {Time.frameCount} at {F(runner.Input.Position.x)},{F(runner.Input.Position.y)}";
+            }
+            if (pool != null && pool.gameObject.activeInHierarchy)
+            {
+                poolFrames++;
+                if (!OnDesk(surface, pool.position))
+                    offDesk++;
+            }
+        }
+        bool lit = s.text == "lit";
+        float aimGap = float.NaN, aimRadius = float.NaN;
         try
         {
-            yield return runner.Input.Play(path, i =>
+            // The lit cone leads the grip, so a pointer on the paper lights the desk beside it (desk-interaction-13): before the release the
+            // pointer is moved until the cone's centre lies on target2, and the still is taken there.
+            int stop = lit && !string.IsNullOrEmpty(s.target2) && cam != null ? path.ReleaseIndex : path.Samples.Count;
+            for (int i = 0; i < path.Samples.Count; i++)
             {
-                if (s.text == "lit" && i == path.ReleaseIndex - 1)
-                    runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"torch_{QaRunner.Safe(name)}_lit_{Screen.width}x{Screen.height}.png")); // desk-interaction-13: the lit torch on its last held frame
-                if (!torch.Held)
-                    return;
-                held++;
-                float share = Share(torch, radius);
-                if (float.IsNaN(share))
+                if (i == stop)
                 {
-                    unmeasured++; // no body outline: the frame proves nothing, so it fails
-                    return;
+                    for (int round = 0; round < AimRounds; round++)
+                    {
+                        for (int k = 0; k < AimSettleFrames; k++)
+                        {
+                            Sample();
+                            yield return null;
+                        }
+                        Vector2 want = QaGame.ScreenPoint(QaGame.GameObjectAt(s.target2)) ?? throw new InvalidOperationException($"{s.target2} is not on the screen.");
+                        Vector3 at = cam.WorldToScreenPoint(torch.Aim);
+                        Vector2 gap = want - (Vector2)at;
+                        aimGap = gap.magnitude;
+                        aimRadius = ((Vector2)cam.WorldToScreenPoint(torch.Aim + cam.transform.right * radius) - (Vector2)at).magnitude;
+                        Vector2 from2 = runner.Input.Position;
+                        for (int k = 1; k <= AimMoveFrames; k++)
+                        {
+                            runner.Input.Set(from2 + gap * (k / (float)AimMoveFrames), true);
+                            Sample();
+                            yield return null;
+                        }
+                    }
+                    for (int k = 0; k < AimSettleFrames; k++)
+                    {
+                        Sample();
+                        yield return null;
+                    }
+                    Vector2 end = QaGame.ScreenPoint(QaGame.GameObjectAt(s.target2)) ?? throw new InvalidOperationException($"{s.target2} is not on the screen.");
+                    Vector3 now = cam.WorldToScreenPoint(torch.Aim);
+                    aimGap = (end - (Vector2)now).magnitude;
+                    aimRadius = ((Vector2)cam.WorldToScreenPoint(torch.Aim + cam.transform.right * radius) - (Vector2)now).magnitude;
                 }
-                if (share < UvTorchHold.UnoccludedShare)
-                    under++;
-                if (share < worst)
-                {
-                    worst = share;
-                    worstAt = $"frame {Time.frameCount} at {F(runner.Input.Position.x)},{F(runner.Input.Position.y)}";
-                }
-                if (pool != null && pool.gameObject.activeInHierarchy)
-                {
-                    poolFrames++;
-                    if (!OnDesk(surface, pool.position))
-                        offDesk++;
-                }
-            });
+                if (lit && i == path.ReleaseIndex - (stop == i ? 0 : 1))
+                    runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"torch_{QaRunner.Safe(name)}_lit_{Screen.width}x{Screen.height}.png")); // desk-interaction-13: the lit torch, its cone on the paper, on its last held frame
+                Sample();
+                runner.Input.Set(path.Samples[i].Position, path.Samples[i].Down);
+                yield return null;
+            }
         }
         finally
         {
@@ -149,6 +196,10 @@ public static class ToolsOps
             "BUG-2c: the reveal is ≥95% unoccluded by the torch body on every held frame (its own meshes projected, the patch sampled on 61 points)");
         runner.Assert($"tools.torch.{name}.poolOnDesk", Owner, held > 0 && offDesk == 0, $"pool drawn {poolFrames} frames, {offDesk} off the desk",
             "BUG-2c: 0 frames of the pool drawn off the surface (on the desk plane, inside its corners)");
+        if (lit && !float.IsNaN(aimGap))
+            runner.Assert($"tools.torch.{name}.onPaper", Owner, aimGap <= aimRadius,
+                $"the cone's centre lies {F(aimGap)} px from the paper's centre; the cone's radius is {F(aimRadius)} px",
+                "desk-interaction-13: the held UV torch lights the paper it is held over, so its mark shows inside the cone");
     }
 
     /// <summary>The share of the lit patch round torch.Aim the main camera sees outside the outline of the torch's own meshes (the beam left out); NaN when there is no camera or no outline to measure against (never a lenient 1).</summary>
