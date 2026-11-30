@@ -395,6 +395,7 @@ public sealed class DeskStampTray : MonoBehaviour
         if (handle.Drag != null)
         {
             handle.Drag.Init(surface, config != null ? config.stampHover : 0f, die, Aim);
+            handle.Drag.Bound = at => at + Up * RiseOver(handle, at + Up * (config != null ? config.stampHover : 0f), true); // carried over the rack, it keeps over the rack and the other dater (V4)
             handle.Drag.DragBegan += _ => PickUp(handle);
             handle.Drag.DragEnded += (_, _) => LetGo(handle);
             handle.Drag.DragCancelled += _ => PutBack(handle);
@@ -487,20 +488,22 @@ public sealed class DeskStampTray : MonoBehaviour
         return root;
     }
 
-    /// <summary>The word plate's width over its face's width, its height over its width, its largest height over the face's height, its thickness (metres), its text's share of the plate and the height stretch of its word (a condensed engraving: the word is as wide as the barrel lets it be, so only a taller letter reads larger) and the share of the face's width that the plate's centre sits toward the dater's handle end (the barrel's flat top lies off the bounds' centre, measured in the stamp view).</summary>
-    private const float PlateWidthShare = 1.05f, PlateAspect = 0.3f, PlateDepthShare = 0.6f, PlateThickness = 0.002f, PlateTextShare = 0.96f, PlateCondense = 1.25f, PlateShift = 0.19f;
+    /// <summary>The painted label's width over its face's width, its height over its width, its largest height over the face's height, the word's lift off the face (metres), the word's share of the label and the height stretch of its word (a condensed engraving: the word is as wide as the label lets it be, so only a taller letter reads larger) and the share of the face's width that the label's centre sits toward the dater's handle end (the painted barrel's blank cream label, measured in Saleh's recording of 2026-11-30, frames f_000 and f_030).</summary>
+    private const float PlateWidthShare = 0.7f, PlateAspect = 0.4f, PlateDepthShare = 0.6f, PlateThickness = 0.0002f, PlateTextShare = 0.96f, PlateCondense = 1.25f, PlateShift = 0.12f;
 
     /// <summary>
-    /// Puts the verdict word on the dater <paramref name="kind"/> as a 3D plate
-    /// (D63; Saleh: the stamps carry their words, and a label is part of the
-    /// object, never a UI overlay): a lit cream plate <see cref="PlateThickness"/>
-    /// thick, flush on the face of its painted look <paramref name="look"/>
+    /// Prints the verdict word on the dater <paramref name="kind"/> (D63; Saleh:
+    /// the stamps carry their words, and a label is part of the object, never a
+    /// UI overlay; 2026-11-30: "terrible ui", so no plate of its own): the word
+    /// in the verdict's ink and the daters' own font, on the painted barrel's
+    /// blank label, on the face of its painted look <paramref name="look"/>
     /// that looks most toward the chair's eye (<paramref name="facing"/>: the
-    /// readouts' lean), the word on it in the verdict's ink and the
-    /// daters' own font. It rides the dater's root (a lift, a stroke and the way
-    /// back), so it moves, tilts and lights with the dater; it has no click box
-    /// and is no old part of the painted desk (its name's "StandIn_" prefix).
-    /// Does nothing without the dater, its look or the font.
+    /// readouts' lean). It rides the painted look itself (MachineSlideIn moves
+    /// that look, not the dater's root: its hover lift, tip and squash), so the
+    /// word moves, tilts and lights with the dater at rest, in the hand and
+    /// on the way back; it has no click box and is no old part of the painted
+    /// desk (its name's "StandIn_" prefix). Does nothing without the dater,
+    /// its look or the font.
     /// </summary>
     public void WearWord(DeskStamp kind, Renderer[] look, Quaternion facing)
     {
@@ -544,22 +547,8 @@ public sealed class DeskStampTray : MonoBehaviour
         var holder = new GameObject("StandIn_WordPlate").transform;
         holder.SetParent(root, false);
         holder.gameObject.layer = root.gameObject.layer;
-        holder.SetPositionAndRotation(root.TransformPoint(b.center + Vector3.Scale(normal, b.extents)) - turn * Vector3.right * (Span(turn * Vector3.right) * PlateShift), turn); // it rides the dater, so it tilts with it
+        holder.SetPositionAndRotation(root.TransformPoint(b.center + Vector3.Scale(normal, b.extents)) - turn * Vector3.right * (Span(turn * Vector3.right) * PlateShift), turn);
         holder.localScale = new Vector3(1f / Mathf.Max(1e-6f, scale.x), 1f / Mathf.Max(1e-6f, scale.y), 1f / Mathf.Max(1e-6f, scale.z));
-
-        var slab = new GameObject("Slab", typeof(MeshFilter), typeof(MeshRenderer));
-        slab.transform.SetParent(holder, false);
-        slab.layer = holder.gameObject.layer;
-        slab.GetComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
-        slab.transform.localScale = new Vector3(width, height, PlateThickness);
-        slab.transform.localPosition = new Vector3(0f, 0f, -PlateThickness / 2f); // on the face, toward the chair
-        var material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Dater word plate (runtime)" }; // lit: it shades and takes shadows as the dater does
-        material.SetColor("_BaseColor", new Color(0.8f, 0.76f, 0.66f, 1f));
-        material.SetFloat("_Smoothness", 0.35f);
-        var slabRenderer = slab.GetComponent<MeshRenderer>();
-        slabRenderer.sharedMaterial = material;
-        slabRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        Destroy(slab.GetComponent<Collider>());
 
         var word = new GameObject("Word").AddComponent<TextMeshPro>();
         word.transform.SetParent(holder, false);
@@ -576,8 +565,43 @@ public sealed class DeskStampTray : MonoBehaviour
         word.fontSizeMax = height * PlateTextShare / PlateCondense / 0.1f; // PaintedReadout.EmPerFontSize: a font size of 1 is an em of 0.1 m
         word.rectTransform.sizeDelta = new Vector2(width * PlateTextShare, height * PlateTextShare / PlateCondense);
         word.transform.localScale = new Vector3(1f, PlateCondense, 1f); // taller than wide, within the same plate
-        word.rectTransform.localPosition = new Vector3(0f, 0f, -PlateThickness - 0.0002f); // printed on the plate's front
+        word.rectTransform.localPosition = new Vector3(0f, 0f, -PlateThickness); // printed on the painted label
         word.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        holder.SetParent(look[0].transform, true); // one object with the painted look: its lift, tip and squash (V4)
+    }
+
+    /// <summary>
+    /// The daters' words keep off a lifted paper's print (documents-27), and
+    /// only where its screen box lies over them (gp-stamp-faces fault 6: a word
+    /// beside the lifted paper stays; lost by a merge, V4). The carried
+    /// dater's word stays with its dater. Each word eases over the lift's own
+    /// seconds, so it never pops (USE-PAPERS).
+    /// </summary>
+    private void KeepWordsOffLiftedPaper(float dt)
+    {
+        bool lifted = DeskDocument.TryReadBox(out Rect box);
+        Camera cam = Camera.main;
+        float seconds = UiMotion.Amount.Still || config == null ? 0f : config.readClose.seconds;
+        foreach ((TextMeshPro word, bool _) in _plateWords)
+        {
+            if (word == null)
+                continue;
+            bool covered = lifted && (_carried == null || !word.transform.IsChildOf(_carried.Click.transform));
+            if (covered && cam != null)
+            {
+                Bounds wb = word.GetComponent<MeshRenderer>().bounds;
+                Rect on = Rect.MinMaxRect(float.MaxValue, float.MaxValue, float.MinValue, float.MinValue);
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 p = cam.WorldToScreenPoint(wb.center + Vector3.Scale(wb.extents, new Vector3((i & 1) * 2 - 1, (i >> 1 & 1) * 2 - 1, (i >> 2 & 1) * 2 - 1)));
+                    on = Rect.MinMaxRect(Mathf.Min(on.xMin, p.x), Mathf.Min(on.yMin, p.y), Mathf.Max(on.xMax, p.x), Mathf.Max(on.yMax, p.y));
+                }
+                covered = box.Overlaps(on);
+            }
+            float goal = covered ? 0f : 1f;
+            if (word.alpha != goal)
+                word.alpha = seconds > 0f ? Mathf.MoveTowards(word.alpha, goal, dt / seconds) : goal;
+        }
     }
 
     /// <summary>The meshes of the rack's box: the drawer's Tray part or, for the built rack, every part (<paramref name="withoutDaters"/>: none of a dater's, wherever it is).</summary>
@@ -1196,6 +1220,72 @@ public sealed class DeskStampTray : MonoBehaviour
         return true;
     }
 
+    /// <summary>How far a dater's foot keeps over the rack and the other dater it passes (metres), and the last share of its way back over which it comes down onto its own place (V4).</summary>
+    private const float RackClear = 0.005f, HomeSettle = 0.3f;
+
+    /// <summary>How far <paramref name="handle"/>, its origin at <paramref name="origin"/>, rises to keep its foot over the other daters at home and, with <paramref name="rackToo"/>, over the rack's box (StampTarget.Rise; V4: its path never crosses them).</summary>
+    private float RiseOver(Handle handle, Vector3 origin, bool rackToo)
+    {
+        if (rack == null || handle.Box == null)
+            return 0f;
+        Transform root = handle.Click.transform;
+        Footing(new Bounds(handle.Box.center, handle.Box.size), handle.Box.transform, out Rect mine, out float low, out _);
+        mine.position += Plan(origin) - Plan(root.position); // its footprint where the origin goes
+        float foot = low + Height(origin) - Height(root.position), blend = FootprintHalf(handle), rise = 0f;
+        if (rackToo && BoxBounds(out Bounds box, true))
+            rise = Over(box, rack, mine, blend, foot);
+        foreach (Handle other in _handles)
+            if (other != handle && other != _carried && other.Box != null && other.Stroke == Stroke.None && !other.Returning)
+                rise = Mathf.Max(rise, Over(new Bounds(other.Box.center, other.Box.size), other.Box.transform, mine, blend, foot));
+        return rise;
+    }
+
+    /// <summary>The rise of a returning <paramref name="handle"/> at <paramref name="position"/>: over the rack's top until it settles onto its own place (StampTarget.HomeFloor), and over the other dater wherever it passes it.</summary>
+    private float ReturnRise(Handle handle, Vector3 position)
+    {
+        float rise = RiseOver(handle, position, false);
+        Transform root = handle.Click.transform;
+        if (handle.Box == null || root.parent == null || !BoxBounds(out Bounds box, true))
+            return rise;
+        Footing(box, rack, out _, out _, out float top);
+        Footing(new Bounds(handle.Box.center, handle.Box.size), handle.Box.transform, out _, out float low, out _);
+        float below = Height(root.position) - low, home = Height(root.parent.TransformPoint(handle.Home)) - below;
+        float floor = StampTarget.HomeFloor(handle.Back.Value, HomeSettle, Mathf.Max(top + RackClear, home), home);
+        return Mathf.Max(rise, floor - (Height(position) - below));
+    }
+
+    /// <summary>The rise (StampTarget.Rise, eased over <paramref name="blend"/>) a footprint <paramref name="mine"/> (the desk's plan), its foot at <paramref name="foot"/>, takes to keep over the box <paramref name="b"/> of <paramref name="space"/>.</summary>
+    private float Over(Bounds b, Transform space, Rect mine, float blend, float foot)
+    {
+        Footing(b, space, out Rect plan, out _, out float top);
+        float dx = Mathf.Max(0f, Mathf.Max(plan.xMin - mine.xMax, mine.xMin - plan.xMax)), dz = Mathf.Max(0f, Mathf.Max(plan.yMin - mine.yMax, mine.yMin - plan.yMax));
+        return StampTarget.Rise(Mathf.Sqrt(dx * dx + dz * dz), blend, top + RackClear - foot);
+    }
+
+    /// <summary>The box <paramref name="b"/> of <paramref name="space"/> on the desk: its footprint in the desk's plan, and its lowest and highest point over the desk (metres).</summary>
+    private void Footing(Bounds b, Transform space, out Rect plan, out float low, out float top)
+    {
+        plan = Rect.MinMaxRect(float.MaxValue, float.MaxValue, float.MinValue, float.MinValue);
+        low = float.MaxValue;
+        top = float.MinValue;
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 corner = space.TransformPoint(new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z));
+            Vector2 p = Plan(corner);
+            plan = Rect.MinMaxRect(Mathf.Min(plan.xMin, p.x), Mathf.Min(plan.yMin, p.y), Mathf.Max(plan.xMax, p.x), Mathf.Max(plan.yMax, p.y));
+            low = Mathf.Min(low, Height(corner));
+            top = Mathf.Max(top, Height(corner));
+        }
+    }
+
+    /// <summary>Where <paramref name="world"/> lies in the desk's plan (metres along the desk's right and forward).</summary>
+    private Vector2 Plan(Vector3 world)
+    {
+        Transform t = surface != null ? surface.transform : null;
+        Vector3 d = t != null ? world - t.position : world;
+        return t != null ? new Vector2(Vector3.Dot(d, t.right), Vector3.Dot(d, t.forward)) : new Vector2(d.x, d.z);
+    }
+
     /// <summary>The desk's machines standing on it now (the chip reader and the scanner, as IPaperDock), looked up at a let-go: a rare moment, and the day's upgrades bring machines and take them away, so no list is kept.</summary>
     private static IEnumerable<IPaperDock> Machines()
     {
@@ -1301,9 +1391,6 @@ public sealed class DeskStampTray : MonoBehaviour
     /// <summary>True while the hint was last laid for a lifted paper (it hides then).</summary>
     private bool _hintLifted;
 
-    /// <summary>The plate words' alpha now (1 shown, 0 hidden while a paper is lifted to read).</summary>
-    private float _wordAlpha = 1f;
-
     /// <summary>Moves the cradles, each dater (the stroke, the bounce, the way back, its answer to the hand, the wheels) and lets a note go once its time is up.</summary>
     private void Update()
     {
@@ -1319,16 +1406,7 @@ public sealed class DeskStampTray : MonoBehaviour
             _hintLifted = DeskDocument.ReadLifted;
             Show();
         }
-        // The plate words keep off a lifted paper's print (documents-27), eased over the lift's own seconds so they never pop (USE-PAPERS: they cut to 0 and 1 in one frame).
-        float wordGoal = _hintLifted ? 0f : 1f;
-        if (_wordAlpha != wordGoal)
-        {
-            float seconds = UiMotion.Amount.Still || config == null ? 0f : config.readClose.seconds;
-            _wordAlpha = seconds > 0f ? Mathf.MoveTowards(_wordAlpha, wordGoal, dt / seconds) : wordGoal;
-            foreach ((TextMeshPro word, bool _) in _plateWords)
-                if (word != null)
-                    word.alpha = _wordAlpha;
-        }
+        KeepWordsOffLiftedPaper(dt);
         Vector3? hand = Hand(out Ray pointer);
         foreach (Handle handle in _handles)
             Move(handle, dt, hand, pointer);
@@ -1404,6 +1482,7 @@ public sealed class DeskStampTray : MonoBehaviour
                 moving = false;
             }
             root.localPosition = Vector3.LerpUnclamped(handle.ReturnFrom, handle.Home, handle.Back.Value);
+            root.position += Up * ReturnRise(handle, root.position);
             if (!moving)
             {
                 root.localPosition = handle.Home;

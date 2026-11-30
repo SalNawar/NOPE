@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 /// <summary>What a dater's aim meets (StampTarget.Pick): a document on the desk, or the rulebook folder.</summary>
@@ -87,6 +88,38 @@ public static class StampTarget
     /// </summary>
     public static bool Overlaps(float x, float z, float half, float minX, float maxX, float minZ, float maxZ) =>
         x + half > minX && x - half < maxX && z + half > minZ && z - half < maxZ;
+
+    /// <summary>
+    /// How far (metres) a dater, carried or on its way back, rises to keep its
+    /// foot over a thing of the rack (the rack's box or the other dater; V4,
+    /// Saleh: "the stamps go into each other"): <paramref name="need"/>, the
+    /// rise that puts its foot over that thing's top, in full while its
+    /// footprint overlaps the thing (<paramref name="gap"/> 0: metres between
+    /// them on the desk), easing to none at <paramref name="blend"/> away, so
+    /// the rise never pops; 0 when the foot is already over it.
+    /// </summary>
+    public static float Rise(float gap, float blend, float need)
+    {
+        if (need <= 0f)
+            return 0f;
+        if (gap <= 0f)
+            return need;
+        return blend <= 0f ? 0f : need * Math.Max(0f, 1f - gap / blend);
+    }
+
+    /// <summary>
+    /// The lowest a dater's foot goes (metres over the desk) on its way back
+    /// to the rack at <paramref name="back"/> (0 to 1 of the way; its spring
+    /// may pass 1): over the rack's top <paramref name="over"/> until the last
+    /// <paramref name="settle"/> share of the way, then down onto its own
+    /// place <paramref name="home"/> on a smoothstep, so it never cuts through
+    /// the rack's front or the other dater (V4).
+    /// </summary>
+    public static float HomeFloor(float back, float settle, float over, float home)
+    {
+        float s = settle <= 0f ? (back >= 1f ? 1f : 0f) : Math.Min(1f, Math.Max(0f, (back - (1f - settle)) / settle));
+        return over + (home - over) * s * s * (3f - 2f * s);
+    }
 
     /// <summary>True when <paramref name="a"/> lies after <paramref name="b"/> along the ray (farther, or as far and listed later).</summary>
     private static bool After(IReadOnlyList<StampCandidate> under, int a, int b) =>

@@ -1,0 +1,95 @@
+{
+  "name": "stamp_plate",
+  "owner": "STAMP",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "V4 (Saleh's recording 2026-11-30 21:32 and his words at 22:55: \"the stamps go into each other and they have this terrible ui on them\"; a repeat issue). StampRig's stampPlateWatch, every frame: the word rides the painted dater at rest, in the hover lift, in the hand and on the way back (stampPlate.rides), it shows in front of the dater (stampPlate.seen), the carried and returning dater keeps over the other dater and the rack (stampDaters.apart), and a word beside a paper lifted to read keeps showing (stampPlate.besideLift). Runs at 1920x1080 and 1280x1024."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "stampPaper",
+      "n": -1,
+      "x2": 0.5,
+      "y2": 0.12,
+      "name": "read"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampPlateWatch",
+      "text": "Approved",
+      "name": "A_1920x1080"
+    },
+    {
+      "op": "stampPlateWatch",
+      "text": "Denied",
+      "name": "D_1920x1080"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "n": 30
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "stampPlateWatch",
+      "text": "Approved",
+      "name": "A_1280x1024"
+    },
+    {
+      "op": "stampPlateWatch",
+      "text": "Denied",
+      "name": "D_1280x1024"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 1,
+      "name": "plate"
+    }
+  ]
+}

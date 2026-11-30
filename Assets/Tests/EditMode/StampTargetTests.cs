@@ -93,4 +93,24 @@ public sealed class StampTargetTests
         Assert.IsTrue(ink.Land(), "a stroke cut before it bottoms out still prints: the ink matches the recorded verdict");
         Assert.IsFalse(ink.Owed);
     }
+
+    [Test]
+    public void Rise_KeepsACarriedDaterOverTheRack_AndEasesOffBesideIt()
+    {
+        Assert.AreEqual(0.02f, StampTarget.Rise(0f, 0.015f, 0.02f), 1e-6f, "over the other dater: the foot rises the whole way over its top");
+        Assert.AreEqual(0.01f, StampTarget.Rise(0.0075f, 0.015f, 0.02f), 1e-6f, "half a blend beside it: half the rise, so it never pops");
+        Assert.AreEqual(0f, StampTarget.Rise(0.015f, 0.015f, 0.02f), 1e-6f, "a blend away: no rise");
+        Assert.AreEqual(0f, StampTarget.Rise(0f, 0.015f, -0.01f), 1e-6f, "a foot already over the top does not rise");
+    }
+
+    [Test]
+    public void HomeFloor_HoldsTheWayBackOverTheRack_ThenSettlesOntoItsOwnPlace()
+    {
+        const float over = 0.05f, home = 0.02f;
+        Assert.AreEqual(over, StampTarget.HomeFloor(0f, 0.3f, over, home), 1e-6f, "it leaves over the rack's top");
+        Assert.AreEqual(over, StampTarget.HomeFloor(0.7f, 0.3f, over, home), 1e-6f, "it stays over the rack until the last share of the way");
+        Assert.AreEqual(0.035f, StampTarget.HomeFloor(0.85f, 0.3f, over, home), 1e-6f, "then it comes down on a smoothstep");
+        Assert.AreEqual(home, StampTarget.HomeFloor(1f, 0.3f, over, home), 1e-6f, "it ends on its own place");
+        Assert.AreEqual(home, StampTarget.HomeFloor(1.04f, 0.3f, over, home), 1e-6f, "a spring past the end stays on its place");
+    }
 }

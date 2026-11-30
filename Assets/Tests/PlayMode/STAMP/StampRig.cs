@@ -60,7 +60,7 @@ using Object = UnityEngine.Object;
 /// <item><c>stampDump</c>: the desk's state (rack, papers, folder, daters, machines, view) into stamp_report.txt.</item>
 /// </list>
 /// </summary>
-public static class StampRig
+public static partial class StampRig
 {
     private const string Owner = "STAMP";
 
