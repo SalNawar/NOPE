@@ -1,0 +1,662 @@
+{
+  "name": "day_play_01a",
+  "owner": "qa-all-days",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "day_play_01a (qa-all-days): day 1 of 21, travellers 1 to 4 of 8 by real input; End Shift after traveller 4 (RIG HELP) closes the day early. Then the shift report, Home through Sleep and the next briefing. Day 1 keeps the tutorial on and reads each case as person_d1 does."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "dayGate",
+      "text": "briefing",
+      "n": 1,
+      "f": 120,
+      "name": "d01_briefing_shown"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1,
+      "f": 30
+    },
+    {
+      "op": "still",
+      "name": "d01_briefing"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "still",
+      "name": "d01_briefing"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "dayGate",
+      "text": "shift",
+      "f": 30,
+      "name": "d01_briefing_closed"
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "recStart",
+      "name": "d01_t1_arrive"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d01_traveller_1_arrived"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "counterDrag",
+      "name": "d01_t1_passport",
+      "text": "office"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "d01_t1_dest"
+    },
+    {
+      "op": "personRulebook",
+      "name": "d01_t1_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "d01_t1_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "d01_t1_exp"
+    },
+    {
+      "op": "personCalendar",
+      "name": "d01_t1_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "d01_t1_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "d01_t1_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "d01_t1_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "d01_t1_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "still",
+      "name": "d01_t1_desk"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "still",
+      "name": "d01_t1_desk"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "d01_t1_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "still",
+      "name": "d01_t1_office"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d01_t1"
+    },
+    {
+      "op": "personVerdict",
+      "name": "d01_t1"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 1,
+      "f": 30,
+      "name": "d01_traveller_1_done"
+    },
+    {
+      "op": "boardServe",
+      "name": "d01_t1"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d01_traveller_2_arrived"
+    },
+    {
+      "op": "counterDrag",
+      "name": "d01_t2_passport",
+      "text": "office"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "d01_t2_dest"
+    },
+    {
+      "op": "personRulebook",
+      "name": "d01_t2_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "d01_t2_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "d01_t2_exp"
+    },
+    {
+      "op": "personCalendar",
+      "name": "d01_t2_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "d01_t2_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "d01_t2_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "d01_t2_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "d01_t2_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "still",
+      "name": "d01_t2_desk"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "d01_t2_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "still",
+      "name": "d01_t2_office"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d01_t2"
+    },
+    {
+      "op": "personVerdict",
+      "name": "d01_t2"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 2,
+      "f": 30,
+      "name": "d01_traveller_2_done"
+    },
+    {
+      "op": "boardServe",
+      "name": "d01_t2"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d01_traveller_3_arrived"
+    },
+    {
+      "op": "counterDrag",
+      "name": "d01_t3_passport",
+      "text": "office"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "d01_t3_dest"
+    },
+    {
+      "op": "personRulebook",
+      "name": "d01_t3_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "d01_t3_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "d01_t3_exp"
+    },
+    {
+      "op": "personCalendar",
+      "name": "d01_t3_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "d01_t3_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "d01_t3_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "d01_t3_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "d01_t3_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "still",
+      "name": "d01_t3_desk"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "d01_t3_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "still",
+      "name": "d01_t3_office"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d01_t3"
+    },
+    {
+      "op": "personVerdict",
+      "name": "d01_t3"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 3,
+      "f": 30,
+      "name": "d01_traveller_3_done"
+    },
+    {
+      "op": "boardServe",
+      "name": "d01_t3"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d01_traveller_4_arrived"
+    },
+    {
+      "op": "counterDrag",
+      "name": "d01_t4_passport",
+      "text": "office"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "d01_t4_dest"
+    },
+    {
+      "op": "personRulebook",
+      "name": "d01_t4_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "d01_t4_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "d01_t4_exp"
+    },
+    {
+      "op": "personCalendar",
+      "name": "d01_t4_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "d01_t4_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "d01_t4_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "d01_t4_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "d01_t4_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "still",
+      "name": "d01_t4_desk"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "d01_t4_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "still",
+      "name": "d01_t4_office"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d01_t4"
+    },
+    {
+      "op": "personVerdict",
+      "name": "d01_t4"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 4,
+      "f": 30,
+      "name": "d01_traveller_4_done"
+    },
+    {
+      "op": "boardServe",
+      "name": "d01_t4"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d01_traveller_5_arrived"
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 1,
+      "name": "d01_t5_close"
+    },
+    {
+      "op": "dayGate",
+      "text": "results",
+      "f": 120,
+      "name": "d01_shift_ended"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "d01_results"
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "dayGate",
+      "text": "home",
+      "f": 120,
+      "name": "d01_home_reached"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "still",
+      "name": "d01_home_first"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "qaHome",
+      "name": "d01",
+      "f": 120
+    },
+    {
+      "op": "flowSettled",
+      "f": 120
+    },
+    {
+      "op": "dayGate",
+      "text": "briefing",
+      "n": 2,
+      "f": 120,
+      "name": "d01_next_day_reached"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "d01_next_briefing"
+    }
+  ]
+}
