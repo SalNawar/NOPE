@@ -1,0 +1,72 @@
+{
+  "name": "ux_mouse_compare",
+  "owner": "UX-HIDDEN-KEYS",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "ux_mouse_compare (2026-12-01, ux-hidden-keys; Saleh: 'no way for me to know that i need to press space to compare'): day 1 with the tutorial on, one full compare of the passport's Valid Until against the calendar by the mouse alone, no key event. The INSPECT plate (bottom right, over a SPACE keycap) shows in the office view; a click on it turns inspect mode and the desk view on and it still shows there (stills uxkeys_office_plate, uxkeys_desk_plate_lit); a click on the value, the Back control and the calendar make the result, which the workbench logs. uxMouseCompare asserts the plate in both views, one more finding in the log, the line advanced and zero key presses. Red on the old code: no InspectPlate exists."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "c1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "uxMouseCompare"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "uxkeys_end"
+    }
+  ]
+}
