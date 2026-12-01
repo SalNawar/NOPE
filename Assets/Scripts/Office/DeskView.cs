@@ -467,8 +467,11 @@ public sealed class DeskView : MonoBehaviour
         MoveClock(); // the move's clock steps every frame, read or not
         if (_matPose != null)
         {
+            bool pocketWas = _pocketFrame;
             _pocketFrame = IsOn && _pocket != null && _pocket.isActiveAndEnabled && _pocket.HasPocket
                 && DeskViewRules.PocketInView(_pocketFrame, _pocket.Pocketed, _pocket.PocketBusy, PointerShare(), config.deskView.pocketEdge, config.deskView.pocketHold);
+            if (_pocketFrame != pocketWas && !_rackFrame)
+                QaSignals.TagCamera(CameraMoveCause.ViewKey, DeskViewPose.Seconds(config.deskView, UiMotion.Amount.Still)); // the pocket's pan is a view move for the QA camera logger, as the rack's is (ShowRack)
             float goal = Wide ? 1f : 0f;
             if (_frameBlend != goal)
             {
