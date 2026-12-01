@@ -186,6 +186,7 @@ public sealed class InvestigationUIController : MonoBehaviour
             return;
         }
 
+        HideIdleOnGlass();
         _evidence.Attach();
         WarnAboutWiring(wiring);
         _documents.Attach();
@@ -377,6 +378,22 @@ public sealed class InvestigationUIController : MonoBehaviour
         if (Steps != null)
             Steps.EndCase();
         _caseBoard.EndCase();
+    }
+
+    /// <summary>
+    /// The idle line stays on between travellers (the desk's painted CRT reads it:
+    /// PaintedCrtReadout) but the PC glass never draws it: its wide cream strip,
+    /// half under a window, read as a stray card with a cut word (G3). The Lens
+    /// header already says "Waiting for the next traveller".
+    /// </summary>
+    private void HideIdleOnGlass()
+    {
+        if (idleScreen == null)
+            return;
+        if (!idleScreen.TryGetComponent(out CanvasGroup quiet))
+            quiet = idleScreen.AddComponent<CanvasGroup>();
+        quiet.alpha = 0f;
+        quiet.blocksRaycasts = false;
     }
 
     /// <summary>The desktop's idle line off (a traveller is at the desk) or on.</summary>

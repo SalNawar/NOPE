@@ -185,4 +185,28 @@ public class DeskGeometryTests
         Assert.AreEqual(-1, stack.IndexOf(4));
         Assert.AreEqual(-1, stack.IndexOf(1));
     }
+
+    // -----------------------------
+    // WindowPlace (G3: windows open clear of each other and of the icons)
+    // -----------------------------
+
+    [Test]
+    public void Covers_IsTrueWhenTheShownWindowHidesAQuarterOfTheSmallerOne()
+    {
+        var shown = new DeskRect(0f, 0f, 1000f, 800f);
+        Assert.IsTrue(WindowPlace.Covers(shown, new DeskRect(0f, 0f, 1000f, 800f), 0.25f), "the same place");
+        Assert.IsTrue(WindowPlace.Covers(shown, new DeskRect(40f, -40f, 1340f, 900f), 0.25f), "a larger window peeking out round it");
+        Assert.IsFalse(WindowPlace.Covers(shown, new DeskRect(1100f, 0f, 400f, 400f), 0.25f), "side by side");
+        Assert.IsFalse(WindowPlace.Covers(shown, new DeskRect(580f, 0f, 200f, 800f), 0.25f), "a thin edge: 20 of 200 wide");
+    }
+
+    [Test]
+    public void FirstShift_CentresAWindowRightOfTheIconBand_OrGoesFlushRight()
+    {
+        // The desktop: 1440 wide, the icon band 428 wide.
+        Assert.AreEqual(214f, WindowPlace.FirstShift(880f, 1440f, 428f), 1e-3f, "Portals (880) fits: centred in the free 1012, left edge 494");
+        Assert.AreEqual(190f, WindowPlace.FirstShift(1060f, 1440f, 428f), 1e-3f, "Mail (1060) does not fit: flush right, left edge 380");
+        Assert.AreEqual(0f, WindowPlace.FirstShift(1440f, 1440f, 428f), 1e-3f, "a window as wide as the layer stays");
+        Assert.AreEqual(0f, WindowPlace.FirstShift(1600f, 1440f, 428f), 1e-3f, "a wider window never shifts left");
+    }
 }
