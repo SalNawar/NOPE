@@ -20,7 +20,7 @@ using UnityEngine.InputSystem.LowLevel;
 /// <item><c>boardCells</c> (n = the dial; f = how many cells, 0 to its mark; name): carries rack cells into its cradle one by one; asserts <c>cells.&lt;name&gt;</c>.</item>
 /// <item><c>boardCellOut</c> (n = the dial; name): carries one of its cells back to the rack; asserts <c>cellOut.&lt;name&gt;</c> (the dial falls short of its mark at once).</item>
 /// <item><c>boardMaster</c> (f = how far the hand goes through MASTER's pull, default 1, its end; n = frames to wait after, default 30; text "through" or "short" with a name: the asserts): presses on MASTER's handle, drags it down the slot frame by frame and lets go. With text, every frame is measured: <c>lever.&lt;name&gt;.follow</c> (while the arm is free, the first half of the pull, the drawn handle is within FollowPx of the pointer), <c>lever.&lt;name&gt;.slot</c> (the drawn handle stays on the slot's centre line, rest to pivot, within SlotPx), <c>lever.&lt;name&gt;.panel</c> (the handle's box and the rods stay in the MASTER panel), <c>lever.&lt;name&gt;.rods</c> (pulled toward the viewer, the rods are shorter at mid pull than at rest), then for "through" <c>lever.&lt;name&gt;.swing</c> (the arm's angle never goes back from the press to home) and <c>lever.&lt;name&gt;.fires</c> (MASTER closed once), for "short" <c>lever.&lt;name&gt;.back</c> (MASTER never closed and the arm is back at rest).</item>
-/// <item><c>boardCue</c> (n = the dial; key = the part asked for: "ring", "era", "cells", "master" or "none"; text = the display's words, empty for no check; target "wrong" for a wrong pull's cue, else the first call's guidance; name): reads 60 frames (2 s); asserts <c>cue.&lt;name&gt;</c>: the view's cue on every frame, the words on every frame, and only the asked part pulsing (chevron 1's lens for the ring, chevron 2's for the era, the cradle's bars for the cells: a range of 0.15 or more; every other part within 0.05).</item>
+/// <item><c>boardCue</c> (n = the dial; key = the part asked for: "ring", "era", "cells", "master" or "none"; text = the display's words, empty for no check; target "wrong" for a wrong pull's cue, else the first call's guidance; name): reads 2.05 s of game time (one full pulse period at 0.5 Hz, so the frame rate cannot cut the pulse short); asserts <c>cue.&lt;name&gt;</c>: the view's cue on every frame, the words on every frame, and only the asked part pulsing (chevron 1's lens for the ring, chevron 2's for the era, the cradle's bars for the cells: a range of 0.15 or more; every other part within 0.05).</item>
 /// <item><c>boardHold</c> (n = the dial; key = Escape or RightClick; name): turns its ring half a turn of a slot, holding, then the key: asserts <c>hold.&lt;name&gt;</c> (the ring goes back, the locks unchanged, the board still turned to).</item>
 /// <item><c>boardCheat</c>: the cheat "Switchboard: 3 test calls". <c>boardRightClick</c>: a right-click where the pointer is.</item>
 /// <item><c>boardWait</c> (text = a condition; f = timeout, default 30 s) and <c>boardAssert</c> (name; text = a condition): conditions "paperNoEra" (no Destination field of the case at the desk prints an era), "open:N", "committed:N", "blown:N", "place:N", "period:N", "powered:N", "secret:N" (the dial holds an opened secret route and its memo flag is set), "unpowered:N", "sent&gt;=K", "calls&gt;=K", "calls==K", "inService==K", "cells==K", "rack==K", "turned", "closed", "hidden" (turned away and the turn done).</item>
@@ -470,14 +470,18 @@ public static class SwitchboardRig
         };
         bool wantWrong = step.target == "wrong";
         string want = step.text ?? string.Empty;
-        const int frames = 60;
+        const float window = 2.05f; // the guidance pulses at blinkHz 0.5 (2 s a period): a window in time sees a whole period at any frame rate
+        const int maxFrames = 1200;
+        int frames = 0;
+        float t0 = Time.unscaledTime;
         var min = new[] { 9f, 9f, 9f };
         var max = new[] { -9f, -9f, -9f };
         int textOk = 0, cueOk = 0;
         var seen = new HashSet<string>();
-        for (int i = 0; i < frames; i++)
+        while (Time.unscaledTime - t0 < window && frames < maxFrames)
         {
             yield return null;
+            frames++;
             float[] lenses = view.DialLenses(m);
             float bars = 0f;
             foreach (float a in view.DialBars(m))
