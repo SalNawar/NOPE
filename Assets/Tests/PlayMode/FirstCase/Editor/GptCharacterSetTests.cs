@@ -121,4 +121,63 @@ public class GptCharacterSetTests
             Assert.AreEqual(0, egyptParts.TryGetValue(nation, out int left) ? left : 0, $"{nation} is a complete set: no part of its travellers is drawn from another nation's files");
         Assert.IsEmpty(holes, "a required layer (body, head, outfit, hair) with no GPT drawing:\n" + string.Join("\n", holes.Distinct().Take(40)));
     }
+
+    private static string KeyOn(TravellerLook look, LookLayer layer) => look.PartOn(layer)?.Key.Name;
+
+    /// <summary>
+    /// The repeat issue of 2026-12-01 ("the traveller is not the person in the passport"): for every generated
+    /// traveller of every nation and sex, an honest photo draws the same head, hair and hair back as the traveller
+    /// at the window (the civil 2150 hair only when headwear hides the hair), and a forged photo (Looks.Stranger)
+    /// draws another head and another hair.
+    /// </summary>
+    [Test]
+    public void AnHonestPhoto_IsThePersonAtTheWindow_AForgedPhotoIsNot_EveryNationAndSex()
+    {
+        var lib = AssetDatabase.LoadAssetAtPath<ContentLibrarySO>("Assets/Data/Content Library/ContentLibrary_Main.asset");
+        var run = Resources.Load<RunConfigSO>("RunConfig");
+        Assert.IsNotNull(lib);
+        Assert.IsNotNull(run);
+
+        var seen = new SortedDictionary<string, int>();
+        var faults = new List<string>();
+        var rng = new SeededRandom(7);
+        foreach (int seed in Seeds3)
+        {
+            WorldState world = DayCycle.NewWorld(run, lib, seed);
+            for (int day = 1; day <= Days; day++)
+            {
+                world.day = day;
+                DayPlanSO plan = lib.GetDayPlan(day);
+                if (plan == null)
+                    continue;
+                InterviewDay interview = TimelineService.BuildInterviewDay(lib, world, new ShiftLedger());
+                TodaysWorld today = lib.BuildToday(plan, world);
+                foreach (CaseInstance inst in new CaseFactory(lib, today, true).GenerateDayCases(plan, world, Seeds.Day(world.runSeed, world.day), interview, true))
+                {
+                    TravellerLook look = inst.look;
+                    if (look == null || look.Parts.Count == 0 || look.PremadeId != null)
+                        continue;
+                    string row = $"{KeyOn(look, LookLayer.Outfit)?.Split('_').ElementAtOrDefault(2) ?? "none"}/{look.Gender}";
+                    seen[row] = (seen.TryGetValue(row, out int n) ? n : 0) + 1;
+                    string at = $"seed {seed} day {day} {row}";
+
+                    TravellerLook own = Looks.PhotoLook(look, Looks.CivilVariant(inst.kind));
+                    if (KeyOn(own, LookLayer.Head) != KeyOn(look, LookLayer.Head)) faults.Add($"{at}: honest photo head {KeyOn(own, LookLayer.Head)} vs {KeyOn(look, LookLayer.Head)}");
+                    if (KeyOn(look, LookLayer.Hair) != null && KeyOn(own, LookLayer.Hair) != KeyOn(look, LookLayer.Hair)) faults.Add($"{at}: honest photo hair {KeyOn(own, LookLayer.Hair)} vs {KeyOn(look, LookLayer.Hair)}");
+                    if (KeyOn(own, LookLayer.HairBack) != KeyOn(look, LookLayer.HairBack)) faults.Add($"{at}: honest photo hair back {KeyOn(own, LookLayer.HairBack)} vs {KeyOn(look, LookLayer.HairBack)}");
+                    if (Looks.IdentityKey(own) != Looks.IdentityKey(look)) faults.Add($"{at}: honest photo identity differs");
+
+                    TravellerLook forged = Looks.PhotoLook(inst.strangerPhoto ?? Looks.Stranger(look, rng), Looks.CivilVariant(inst.kind));
+                    if (KeyOn(forged, LookLayer.Head) == KeyOn(look, LookLayer.Head)) faults.Add($"{at}: forged photo has the traveller's head {KeyOn(look, LookLayer.Head)}");
+                    if (KeyOn(forged, LookLayer.Hair) == KeyOn(own, LookLayer.Hair)) faults.Add($"{at}: forged photo has the traveller's hair {KeyOn(own, LookLayer.Hair)}");
+                    if (Looks.IdentityKey(forged) == Looks.IdentityKey(look)) faults.Add($"{at}: forged photo identity is the traveller's");
+                }
+            }
+        }
+
+        Debug.Log("[PHOTO-PERSON] " + string.Join("; ", seen.Select(kv => $"{kv.Key} {kv.Value}")) + $"; faults {faults.Count}");
+        Assert.IsEmpty(faults, string.Join("\n", faults.Distinct().Take(40)));
+        foreach (string nation in LookArtSets.GptNations)
+            Assert.IsTrue(seen.Keys.Any(k => k.StartsWith(nation + "/")), $"no generated traveller of {nation}: the sweep proves nothing for it");
+    }
 }
