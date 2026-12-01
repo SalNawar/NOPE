@@ -60,6 +60,12 @@ public sealed class DeskViewTuning
     /// <summary>How high above the desk the papers' stack is framed (metres).</summary>
     public float paperLift = 0.03f;
 
+    /// <summary>The share of the screen's width at its left edge where the pointer, with the folder in its pocket, brings the wide framing that shows the pocket (U4; DeskViewRules.PocketInView).</summary>
+    public float pocketEdge = 0.06f;
+
+    /// <summary>The share of the screen's width the pointer may go to while the wide framing stays, so it can travel from the edge to the book in the pocket (U4).</summary>
+    public float pocketHold = 0.4f;
+
     /// <summary>The homes the reading view frames (DeskHomeMap ids): the rail's machines and the left column, by their inner strips beside the mat unless framed whole, and the deal tray by its strip nearest the mat (the plan's tray, 6 cm deep, whole).</summary>
     public string[] homes =
     {
