@@ -31754,6 +31754,30 @@
         "tier": "Flavour"
       },
       {
+        "key": "switchboard.display.needRing",
+        "text": "SET RING",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "switchboard.display.needEra",
+        "text": "SET ERA",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "switchboard.display.needCells",
+        "text": "SEAT CELLS",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "switchboard.display.needMaster",
+        "text": "PULL MASTER",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
         "key": "switchboard.sent",
         "text": "+{0} SENT",
         "gloss": "None",
@@ -36452,6 +36476,22 @@
           {
             "key": "switchboard.display.closed",
             "text": "مغلق"
+          },
+          {
+            "key": "switchboard.display.needRing",
+            "text": "أدر الحلقة"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "اضبط العصر"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "ضع الخلايا"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "اسحب الذراع"
           },
           {
             "key": "switchboard.sent",
@@ -45594,6 +45634,22 @@
             "text": "ΚΛΕΙΣΤΟ"
           },
           {
+            "key": "switchboard.display.needRing",
+            "text": "ΓΥΡΝΑ ΔΑΚΤΥΛΙΟ"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "ΟΡΙΣΕ ΕΠΟΧΗ"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "ΒΑΛΕ ΚΥΨΕΛΕΣ"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "ΤΡΑΒΗΞΕ MASTER"
+          },
+          {
             "key": "switchboard.sent",
             "text": "+{0} ΕΣΤΑΛΗΣΑΝ"
           },
@@ -54100,6 +54156,22 @@
           {
             "key": "switchboard.display.closed",
             "text": "CHIUSO"
+          },
+          {
+            "key": "switchboard.display.needRing",
+            "text": "GIRA ANELLO"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "SCEGLI ERA"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "INSERISCI CELLE"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "TIRA MASTER"
           },
           {
             "key": "switchboard.sent",
@@ -62716,6 +62788,22 @@
           {
             "key": "switchboard.display.closed",
             "text": "GESCHLOSSEN"
+          },
+          {
+            "key": "switchboard.display.needRing",
+            "text": "RING DREHEN"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "ÄRA WÄHLEN"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "ZELLEN EINSETZEN"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "MASTER ZIEHEN"
           },
           {
             "key": "switchboard.sent",
@@ -71550,6 +71638,22 @@
             "text": "关闭"
           },
           {
+            "key": "switchboard.display.needRing",
+            "text": "转动圆环"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "设定时代"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "插入电池"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "拉下MASTER"
+          },
+          {
             "key": "switchboard.sent",
             "text": "+{0} 已送出"
           },
@@ -79694,6 +79798,22 @@
             "text": "閉鎖"
           },
           {
+            "key": "switchboard.display.needRing",
+            "text": "リングを回す"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "時代を合わせる"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "セルを差す"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "MASTERを引く"
+          },
+          {
             "key": "switchboard.sent",
             "text": "+{0} 送出"
           },
@@ -86052,6 +86172,14 @@
         "form": "",
         "target": "counter",
         "text": "Now hand back the papers. Drag the stamped Passport onto the counter."
+      },
+      {
+        "id": "switchboard",
+        "action": "Switchboard",
+        "categories": [],
+        "form": "",
+        "target": "switchboard",
+        "text": "An approved traveller leaves by the switchboard. Press D to turn to it. Its dial shows each step."
       }
     ],
     "ftueDone": "That is the job. The rulebook's GUIDE tab explains every rule. New rules add new pages. F1 lists the keys."

@@ -457,6 +457,10 @@ public sealed class GuideDirector : MonoBehaviour
     {
         if (_showing == Showing.Reminder && Time.unscaledTime >= _remindUntil)
             Hide();
+        // Recorded only while it is the step: a look at the board earlier must not skip the steps before it.
+        if (_showing == Showing.Step && SwitchboardView.Current != null && SwitchboardView.Current.IsOpen
+            && _guide?.CurrentStep(_state)?.action == GuideAction.Switchboard)
+            Record(new GuideEvent(GuideAction.Switchboard));
         if (prompt == null || _showing == Showing.None)
         {
             ShowRim(null);
@@ -567,6 +571,12 @@ public sealed class GuideDirector : MonoBehaviour
         {
             world = t.position;
             return true;
+        }
+        if (target.Name == "switchboard")
+        {
+            Renderer wall = SwitchboardView.Current != null ? SwitchboardView.Current.WallBoard : null;
+            world = wall != null ? wall.bounds.center : default;
+            return wall != null;
         }
         if (target.Name == "rulebook" || target.Name == "seals")
         {
