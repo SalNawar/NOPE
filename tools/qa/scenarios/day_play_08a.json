@@ -1,0 +1,505 @@
+{
+  "name": "day_play_08a",
+  "owner": "qa-all-days",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "day_play_08a (qa-all-days): day 8 of 21, travellers 1 to 5 of 14 by real input; End Shift after traveller 5 (RIG HELP) closes the day early. Then the shift report, Home through Sleep and the next briefing. The tutorial is off; each case: every paper to the mat, the correct verdict stamped (stampAim correct), the papers handed back; a liar denied with no logged evidence is scored unproven (a known limit)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "jumpday",
+      "n": 8
+    },
+    {
+      "op": "flowSettled",
+      "f": 120
+    },
+    {
+      "op": "dayGate",
+      "text": "briefing",
+      "n": 8,
+      "f": 120,
+      "name": "d08_briefing_shown"
+    },
+    {
+      "op": "waitOffice",
+      "n": 8,
+      "f": 30
+    },
+    {
+      "op": "still",
+      "name": "d08_briefing"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "still",
+      "name": "d08_briefing"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "dayGate",
+      "text": "shift",
+      "f": 30,
+      "name": "d08_briefing_closed"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "cheat",
+      "name": "SetStability",
+      "f": 100
+    },
+    {
+      "op": "recStart",
+      "name": "d08_t1_arrive"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d08_traveller_1_arrived"
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "stampStack",
+      "x2": 0.6,
+      "y2": 0.1,
+      "name": "d08_t1"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "d08_t1_desk"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "still",
+      "name": "d08_t1_desk"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "machinePress",
+      "text": "scanner",
+      "n": 1,
+      "name": "d08_t1"
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "d08_t1_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "still",
+      "name": "d08_t1_office"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "d08_t1_pc"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "call",
+      "target": "OfficeViewController.FocusOffice"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d08_t1"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 1,
+      "f": 30,
+      "name": "d08_traveller_1_done"
+    },
+    {
+      "op": "boardServe",
+      "name": "d08_t1"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d08_traveller_2_arrived"
+    },
+    {
+      "op": "stampStack",
+      "x2": 0.6,
+      "y2": 0.1,
+      "name": "d08_t2"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "d08_t2_desk"
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "d08_t2_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "still",
+      "name": "d08_t2_office"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d08_t2"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 2,
+      "f": 30,
+      "name": "d08_traveller_2_done"
+    },
+    {
+      "op": "boardServe",
+      "name": "d08_t2"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d08_traveller_3_arrived"
+    },
+    {
+      "op": "stampStack",
+      "x2": 0.6,
+      "y2": 0.1,
+      "name": "d08_t3"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "d08_t3_desk"
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "d08_t3_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "still",
+      "name": "d08_t3_office"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d08_t3"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 3,
+      "f": 30,
+      "name": "d08_traveller_3_done"
+    },
+    {
+      "op": "boardServe",
+      "name": "d08_t3"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d08_traveller_4_arrived"
+    },
+    {
+      "op": "stampStack",
+      "x2": 0.6,
+      "y2": 0.1,
+      "name": "d08_t4"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "d08_t4_desk"
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "d08_t4_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "still",
+      "name": "d08_t4_office"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d08_t4"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 4,
+      "f": 30,
+      "name": "d08_traveller_4_done"
+    },
+    {
+      "op": "boardServe",
+      "name": "d08_t4"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d08_traveller_5_arrived"
+    },
+    {
+      "op": "stampStack",
+      "x2": 0.6,
+      "y2": 0.1,
+      "name": "d08_t5"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "d08_t5_desk"
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "d08_t5_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "still",
+      "name": "d08_t5_office"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d08_t5"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 5,
+      "f": 30,
+      "name": "d08_traveller_5_done"
+    },
+    {
+      "op": "boardServe",
+      "name": "d08_t5"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d08_traveller_6_arrived"
+    },
+    {
+      "op": "cheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 1,
+      "name": "d08_t6_close"
+    },
+    {
+      "op": "dayGate",
+      "text": "results",
+      "f": 120,
+      "name": "d08_shift_ended"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "d08_results"
+    },
+    {
+      "op": "button",
+      "target": "DayFlowUIController.goHomeButton"
+    },
+    {
+      "op": "dayGate",
+      "text": "home",
+      "f": 120,
+      "name": "d08_home_reached"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "still",
+      "name": "d08_home_first"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "qaHome",
+      "name": "d08",
+      "f": 120
+    },
+    {
+      "op": "flowSettled",
+      "f": 120
+    },
+    {
+      "op": "dayGate",
+      "text": "briefing",
+      "n": 9,
+      "f": 120,
+      "name": "d08_next_day_reached"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "d08_next_briefing"
+    }
+  ]
+}
