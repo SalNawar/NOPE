@@ -124,9 +124,9 @@ public static class FolderTopViewOps
         Vector2 aimed = Vector2.zero;
         yield return Drag(input, new Vector2(fs.x, fs.y), () =>
         {
-            // The pocket lies where the book was shown (the book hides while the folder is out, and the wide framing is held while it is carried).
-            Vector2? p = QaGame.ScreenPoint(pocket);
-            return aimed = p ?? at.Value;
+            // The pocket lies where the book was shown in the wide framing, which is held while the folder is carried.
+            // The pocket's own screen point is not used: read before the pan ends, it lies at the screen edge (seen in the built player).
+            return aimed = at.Value;
         });
         yield return Settle(rb);
         runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", "folderTopView_in.png"));
