@@ -47,6 +47,23 @@ public class ChromeLayoutTests
         Assert.IsFalse(stamps.Overlaps(city), $"STAMPS {stamps} and CITY {city}");
     }
 
+    [TestCase(1920f, 1080f)]
+    [TestCase(1280f, 1024f)]
+    [TestCase(2560f, 1080f)]
+    public void TheInspectPlate_LiesInTheBottomCorner_ClearOfEveryPlateAndTheCompareReadout(float screenWidth, float screenHeight)
+    {
+        (float width, float height) = ChromeLayout.Canvas(screenWidth, screenHeight);
+        ChromeLayout.Box plate = ChromeLayout.InspectPlate(width, height);
+        Assert.IsTrue(plate.Inside(width, height), $"INSPECT {plate}");
+        Assert.IsFalse(plate.Overlaps(ChromeLayout.StampTab(width)), "INSPECT over STAMPS");
+        Assert.IsFalse(plate.Overlaps(ChromeLayout.CityTab(height)), "INSPECT over CITY");
+        Assert.IsFalse(plate.Overlaps(ChromeLayout.PcTab(height)), "INSPECT over PC");
+        Assert.IsFalse(plate.Overlaps(ChromeLayout.QuietPlate()), "INSPECT over the guide's plate");
+        var readout = new ChromeLayout.Box(width / 2f - 700f, height - 84f, width / 2f + 700f, height - 12f); // the compare readout: 1400 x 72 centred, 12 up (OfficeSceneUIBuilder.CompareReadoutSize)
+        Assert.IsFalse(plate.Overlaps(readout), $"INSPECT {plate} over the compare readout {readout}");
+        Assert.Less(height - plate.Top, 0.09f * height + ChromeLayout.InspectPlateInset, "the plate lies in the bottom band a lifted paper keeps clear (bottomMargin 0.09)");
+    }
+
     [Test]
     public void ATopRightDock_WouldCoverTheStampsTab()
     {

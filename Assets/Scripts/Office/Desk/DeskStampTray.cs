@@ -789,6 +789,9 @@ public sealed class DeskStampTray : MonoBehaviour
         tab.interactable = _live;
     }
 
+    /// <summary>The STAMPS tab's rectangle (OfficeControls clones its plate for the INSPECT plate), or null without a tab.</summary>
+    public RectTransform TabRect => tab != null ? (RectTransform)tab.transform : null;
+
     /// <summary>The paper that takes the verdict (-1: none, nobody here).</summary>
     public int Passport => _passport;
 

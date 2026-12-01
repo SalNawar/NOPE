@@ -15,7 +15,9 @@ using UnityEngine.UI;
 /// city, the reading view), after the PC's own chain had its
 /// turn (DesktopKeyboard runs first and stamps the frame it took the press:
 /// a menu, the card, the search, a field, a held value on the PC). SPACE
-/// toggles inspect mode, TAB the reading view over the stamp rack, Q the PC (its grey tab on the
+/// toggles inspect mode (so does the INSPECT plate in the bottom right corner,
+/// over a SPACE keycap: a click needs no key, Saleh 2026-12-01: "no way for me to
+/// know that i need to press space to compare"), TAB the reading view over the stamp rack, Q the PC (its grey tab on the
 /// overlay's left edge does the same: TogglePc), A and D (or the arrows) look
 /// at the city and back, D (or S) turns to the switchboard on the right wall
 /// and A (or S) back (SwitchboardView binds itself here at load: BindSwitchboard),
@@ -73,6 +75,12 @@ public sealed class OfficeControls : MonoBehaviour
     private bool _pcLive;
     private bool _pcShownOpen;
     private SwitchboardView _switchboard;
+    private Button _inspectPlate;
+    private CanvasGroup _inspectGroup;
+    private Image _inspectFace;
+
+    /// <summary>The INSPECT plate's face while inspect mode is on (warm bone: a lit key, no neon).</summary>
+    private static readonly Color InspectLit = new Color(1f, 0.88f, 0.6f);
 
     /// <summary>The switchboard bound to these controls (null until it installs itself).</summary>
     public SwitchboardView Switchboard => _switchboard;
@@ -85,6 +93,76 @@ public sealed class OfficeControls : MonoBehaviour
         if (pcTab != null)
             pcTab.onClick.AddListener(TogglePc);
         LabelPcTab(false);
+    }
+
+    private void Start() => BuildInspectPlate();
+
+    /// <summary>
+    /// The INSPECT plate: a copy of the STAMPS tab's plate (the same kit skin and
+    /// keycap) in the bottom right corner (ChromeLayout.InspectPlate), its word
+    /// INSPECT over a SPACE keycap, under the overlay beside the PC's tab. A click
+    /// does what SPACE does (Press). It lies in the bottom band a lifted paper
+    /// keeps clear, so it never covers a paper being read.
+    /// </summary>
+    private void BuildInspectPlate()
+    {
+        RectTransform source = stamps != null ? stamps.TabRect : null;
+        if (source == null)
+            return;
+        Transform overlay = pcTab != null ? pcTab.transform.parent : source.parent;
+        GameObject copy = Instantiate(source.gameObject, overlay);
+        copy.name = "InspectPlate";
+        var rect = (RectTransform)copy.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(1f, 0f);
+        rect.pivot = new Vector2(1f, 0f);
+        rect.anchoredPosition = new Vector2(-ChromeLayout.InspectPlateInset, ChromeLayout.InspectPlateInset);
+        rect.sizeDelta = new Vector2(ChromeLayout.InspectPlateWidth, ChromeLayout.InspectPlateTall);
+
+        Transform label = copy.transform.Find("Label");
+        if (label != null)
+        {
+            ((RectTransform)label).anchorMax = new Vector2(0.5f, 1f);
+            TMP_Text text = label.GetComponent<TMP_Text>();
+            ThemeTag tag = text.GetComponent<ThemeTag>();
+            if (tag != null)
+                tag.Configure(tag.Role, tag.Part, "controls.inspectTab", tag.BaseStyle, tag.TextKind, tag.ShrinkToFit);
+            text.text = UiText.Get("controls.inspectTab");
+        }
+        Transform cap = copy.transform.Find("Keycap");
+        if (cap != null)
+        {
+            var capRect = (RectTransform)cap;
+            capRect.anchorMin = capRect.anchorMax = new Vector2(0.76f, 0.5f);
+            capRect.sizeDelta = new Vector2(100f, capRect.sizeDelta.y); // SPACE is wider than TAB
+            TMP_Text key = cap.GetComponentInChildren<TMP_Text>();
+            key.text = ControlRules.InspectKey;
+            key.fontSizeMax = key.fontSize;
+            key.fontSizeMin = 10f;
+            key.enableAutoSizing = true;
+            key.textWrappingMode = TextWrappingModes.NoWrap;
+        }
+
+        _inspectGroup = copy.TryGetComponent(out CanvasGroup group) ? group : copy.AddComponent<CanvasGroup>();
+        _inspectGroup.alpha = 0f;
+        _inspectGroup.blocksRaycasts = false;
+        _inspectPlate = copy.GetComponent<Button>();
+        _inspectPlate.interactable = true;
+        _inspectPlate.onClick.AddListener(() => Press(ControlKey.Inspect));
+        _inspectFace = copy.GetComponent<Image>();
+        copy.SetActive(true);
+    }
+
+    /// <summary>The INSPECT plate shows while a traveller is at the desk, in the office view and the desk view (not on the PC, the city or the switchboard); lit while inspect mode is on.</summary>
+    private void LateUpdate()
+    {
+        if (_inspectPlate == null)
+            return;
+        ControlState s = State();
+        bool shown = s.TravellerAtDesk && !s.PcOpen && !s.CityView && !s.Switchboard && !s.Newsletter;
+        _inspectGroup.alpha = shown ? 1f : 0f;
+        _inspectGroup.blocksRaycasts = _inspectGroup.interactable = shown;
+        if (_inspectFace != null)
+            _inspectFace.color = inspect != null && inspect.IsOn ? InspectLit : Color.white;
     }
 
     /// <summary>The office as the rules read it now.</summary>
