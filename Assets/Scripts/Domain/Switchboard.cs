@@ -646,7 +646,7 @@ public sealed class Switchboard
     public bool BreakerClosed { get; private set; }
 
     /// <summary>
-    /// Where MASTER goes when the hand lets go of it (its handle at
+    /// Where MASTER goes from the hand (its handle at
     /// <paramref name="pull"/>, 0 up to 1 down, or where the hand last pulled
     /// it, <paramref name="hand"/>): from open it throws closed once either is
     /// past <paramref name="throwAt"/> (the portals spec: before 80 % nothing
@@ -658,6 +658,20 @@ public sealed class Switchboard
         if (!closed)
             return Math.Max(pull, hand) >= throwAt ? MasterThrow.Closed : MasterThrow.None;
         return Math.Min(pull, hand) <= 1f - throwAt ? MasterThrow.Open : MasterThrow.None;
+    }
+
+    /// <summary>
+    /// How far MASTER's arm goes from where it rests when the hand has gone
+    /// <paramref name="hand"/> of its swing (both 0 to 1 of the arc): with
+    /// the hand up to <paramref name="resistFrom"/>, past that only
+    /// <paramref name="resistGain"/> of the hand's further way (the arm
+    /// grows heavy near the end, so the last of the pull is felt).
+    /// </summary>
+    public static float LeverTravel(float hand, float resistFrom, float resistGain)
+    {
+        if (hand <= 0f)
+            return 0f;
+        return hand <= resistFrom ? hand : resistFrom + (hand - resistFrom) * resistGain;
     }
 
     /// <summary>The player throws MASTER's breaker open (up): nothing else changes; false when it was open already.</summary>

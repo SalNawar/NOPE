@@ -55,6 +55,9 @@ public static class ToolsOps
     /// <summary>The lit drag's aim steps: rounds of (settle frames, then a move of the pointer by the gap of the cone to the paper over move frames).</summary>
     private const int AimRounds = 3, AimSettleFrames = 12, AimMoveFrames = 20;
 
+    /// <summary>The least height of the held torch's lens end over the desk (metres): about the body's radius, so the tube does not sink into the desk.</summary>
+    private const float MinLensHeight = 0.024f;
+
     private static readonly (float ring, int count)[] PatchRings = { (0.25f, 8), (0.5f, 12), (0.75f, 16), (1f, 24) };
 
     /// <summary>Registers the ops before the first scene loads (editor and QA player alike), and in the editor also on every domain load, so the edit-mode scenario test (QaEditorGateTests) knows them without a play run. Registering twice just replaces the same bodies.</summary>
@@ -132,7 +135,7 @@ public static class ToolsOps
             }
         }
         bool lit = s.text == "lit";
-        float aimGap = float.NaN, aimRadius = float.NaN;
+        float aimGap = float.NaN, aimRadius = float.NaN, pitch = float.NaN, lensHeight = float.NaN;
         try
         {
             // The lit cone leads the grip, so a pointer on the paper lights the desk beside it (desk-interaction-13): before the release the
@@ -173,7 +176,13 @@ public static class ToolsOps
                     aimRadius = ((Vector2)cam.WorldToScreenPoint(torch.Aim + cam.transform.right * radius) - (Vector2)now).magnitude;
                 }
                 if (lit && i == path.ReleaseIndex - (stop == i ? 0 : 1))
+                {
+                    // G4-torch-top-view: the held torch lies along the desk plane, its lens end over the desk (the body's own transform, not the code's numbers).
+                    Vector3 axis = bodyT != null ? torch.LensPoint - bodyT.position : Vector3.zero;
+                    pitch = axis.sqrMagnitude > 1e-8f ? Mathf.Asin(Mathf.Clamp(-axis.y / axis.magnitude, -1f, 1f)) * Mathf.Rad2Deg : float.NaN;
+                    lensHeight = surface != null ? torch.LensPoint.y - surface.transform.position.y : float.NaN;
                     runner.Recorder.Still(Path.Combine(runner.OutDir, "stills", $"torch_{QaRunner.Safe(name)}_lit_{Screen.width}x{Screen.height}.png")); // desk-interaction-13: the lit torch, its cone on the paper, on its last held frame
+                }
                 Sample();
                 runner.Input.Set(path.Samples[i].Position, path.Samples[i].Down);
                 yield return null;
@@ -196,6 +205,10 @@ public static class ToolsOps
             "BUG-2c: the reveal is ≥95% unoccluded by the torch body on every held frame (its own meshes projected, the patch sampled on 61 points)");
         runner.Assert($"tools.torch.{name}.poolOnDesk", Owner, held > 0 && offDesk == 0, $"pool drawn {poolFrames} frames, {offDesk} off the desk",
             "BUG-2c: 0 frames of the pool drawn off the surface (on the desk plane, inside its corners)");
+        if (lit)
+            runner.Assert($"tools.torch.{name}.flat", Owner, pitch <= UvTorchHold.MaxHeldPitch && lensHeight >= MinLensHeight,
+                $"the held torch's axis points {F(pitch)} degrees below the desk plane (at most {F(UvTorchHold.MaxHeldPitch)}); its lens end lies {F(lensHeight * 1000f)} mm over the desk (at least {F(MinLensHeight * 1000f)})",
+                "G4-torch-top-view: the held torch lies along the desk, a tube pointing away from the player, and never sinks into the desk");
         if (lit && !float.IsNaN(aimGap))
             runner.Assert($"tools.torch.{name}.onPaper", Owner, aimGap <= aimRadius,
                 $"the cone's centre lies {F(aimGap)} px from the paper's centre; the cone's radius is {F(aimRadius)} px",

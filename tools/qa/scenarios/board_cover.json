@@ -1,0 +1,137 @@
+{
+  "name": "board_cover",
+  "owner": "SWITCHBOARD",
+  "seed": 12345,
+  "steps": [
+    {
+      "text": "G2-board-box (night/fg-board-box). The switchboard view fills the screen with wood to every edge. Day 5 board turned to at 1920x1080, 1280x1024 and 2520x1080 (21:9): the plate and its drawn pads leave a gap of 0 px at each screen edge, and any band beside the plate is wood, not a flat matte (board.aspect.wood, red on the old code at 21:9 where two black bars of 300 px stood at the sides). Then Esc turns back, and mid-turn the matte is opaque so no strip of the desk shows beside the plate (board.aspect.turning, red on the old code where the matte rose with the ease).",
+      "op": "note"
+    },
+    {
+      "op": "title"
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "op": "res"
+    },
+    {
+      "text": "Biscuit",
+      "op": "newRun"
+    },
+    {
+      "n": 1,
+      "op": "waitOffice"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "name": "Tutorial",
+      "n": 0,
+      "op": "cheat"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "n": 5,
+      "op": "jumpDay"
+    },
+    {
+      "n": 5,
+      "op": "waitOffice"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "boardOpen"
+    },
+    {
+      "name": "d5",
+      "op": "boardCheat"
+    },
+    {
+      "n": 10,
+      "op": "wait"
+    },
+    {
+      "name": "aspect.wood16x9",
+      "op": "boardCover"
+    },
+    {
+      "name": "cover_board",
+      "op": "still"
+    },
+    {
+      "w": 1280,
+      "h": 1024,
+      "op": "res"
+    },
+    {
+      "n": 20,
+      "op": "wait"
+    },
+    {
+      "name": "aspect.wood5x4",
+      "op": "boardCover"
+    },
+    {
+      "name": "cover_board_5x4",
+      "op": "still"
+    },
+    {
+      "w": 2520,
+      "h": 1080,
+      "op": "res"
+    },
+    {
+      "n": 20,
+      "op": "wait"
+    },
+    {
+      "name": "aspect.wood21x9",
+      "op": "boardCover"
+    },
+    {
+      "name": "aspect.hudHidden21x9",
+      "op": "boardHud"
+    },
+    {
+      "name": "cover_board_21x9",
+      "op": "still"
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "op": "res"
+    },
+    {
+      "n": 10,
+      "op": "wait"
+    },
+    {
+      "key": "Escape",
+      "op": "key"
+    },
+    {
+      "text": "turning",
+      "name": "aspect.turning",
+      "op": "boardCover"
+    },
+    {
+      "name": "cover_turning",
+      "op": "still"
+    },
+    {
+      "n": 30,
+      "op": "wait"
+    },
+    {
+      "name": "closed",
+      "text": "closed",
+      "op": "boardAssert"
+    }
+  ]
+}

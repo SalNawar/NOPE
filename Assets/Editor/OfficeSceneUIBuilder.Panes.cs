@@ -137,9 +137,11 @@ public static partial class OfficeSceneUIBuilder
     /// the control's <paramref name="anchor"/>, by its <paramref name="pivot"/>
     /// (a 4 u gap), sized to its words (one line at Caption size), reading the
     /// keyed <paramref name="labelKey"/>, else <paramref name="text"/> (a hint
-    /// the runtime writes); hidden, never a raycast target. Returns its text.
+    /// the runtime writes); hidden, never a raycast target. A <paramref name="steady"/>
+    /// hint is built shown and stays shown (a plate on its object that only grows
+    /// on hover). Returns its text.
     /// </summary>
-    private static TMP_Text BuildHoverHint(Component control, string labelKey, string text, Vector2 anchor, Vector2 pivot)
+    private static TMP_Text BuildHoverHint(Component control, string labelKey, string text, Vector2 anchor, Vector2 pivot, bool steady = false)
     {
         Transform hint = Panel(control.transform, "Hint", anchor, anchor, new Vector2(0f, pivot.y < 0.5f ? 4f : -4f), new Vector2(200f, 40f), Tooltip, ThemeRoleId.Tooltip);
         ((RectTransform)hint).pivot = pivot;
@@ -158,11 +160,12 @@ public static partial class OfficeSceneUIBuilder
                              ThemeRoleId.Tooltip, labelKey, FontStyles.Normal, ThemeTextKind.Body);
         Chrome(line, PcType.Caption);
         line.raycastTarget = false;
-        hint.gameObject.SetActive(false);
+        hint.gameObject.SetActive(steady);
 
         HoverHint hover = GetOrAdd<HoverHint>(control.gameObject);
         var so = new SerializedObject(hover);
         Wire(so, "hint", hint.gameObject);
+        so.FindProperty("steady").boolValue = steady;
         so.ApplyModifiedProperties();
         return line;
     }

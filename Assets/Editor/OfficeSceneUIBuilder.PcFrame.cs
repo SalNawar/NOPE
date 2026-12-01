@@ -139,7 +139,7 @@ public static partial class OfficeSceneUIBuilder
     /// or click the bezel", which overrides the 2026-09-30 click-outside
     /// pass-through), the bezel centred on the screen (UI-17; placeholder art
     /// the PC's look redraws, PcSkin; a click on it leaves the PC, with a
-    /// "Back to desk" hint on its chin: BUG-50a), the Glass the frame camera
+    /// steady "Back to desk" plate on its chin: BUG-50a, W7), the Glass the frame camera
     /// draws into (4:3; the catcher and the bezel let clicks through there),
     /// the power switch and LED, and the brand plate, in the neutral theme's
     /// DiegeticDevice ink. The red close X is gone (UI-09, D14: no UI button
@@ -165,7 +165,7 @@ public static partial class OfficeSceneUIBuilder
         bezel.type = Image.Type.Simple;
         ClickCatcher leave = frame.gameObject.AddComponent<ClickCatcher>();
         WirePersistentVoid(leave, "onClick", view, nameof(OfficeViewController.FocusOffice));
-        BuildHoverHint(leave, "taskbar.desk", null, new Vector2(FrameHintAt.x / FrameSize.x, FrameHintAt.y / FrameSize.y), Center);
+        BuildHoverHint(leave, "taskbar.desk", null, new Vector2(FrameHintAt.x / FrameSize.x, FrameHintAt.y / FrameSize.y), Center, steady: true);
 
         Transform glass = Panel(frame, "Glass", Vector2.zero, Vector2.zero, Vector2.zero, FrameGlass.size, null);
         var glassRect = (RectTransform)glass;

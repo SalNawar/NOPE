@@ -1,0 +1,28 @@
+{
+ "name": "pc_back_to_desk",
+ "owner": "ux-pc-back-button",
+ "seed": 12345,
+ "steps": [
+  { "op": "note", "text": "ux-pc-back-button (W7): the PC's Back to desk plate on the bezel's chin. The pointer goes from the glass to the plate over 30 frames at 1920x1080 and 1280x1024: the plate is shown on every frame, keeps its place, grows under the pointer, and a click on it returns to the office view. Look at the sequences back_plate_1920 and back_plate_1280: the plate never hides." },
+  { "op": "title" },
+  { "op": "res", "w": 1920, "h": 1080 },
+  { "op": "newRun", "text": "Biscuit" },
+  { "op": "waitOffice", "n": 1 },
+  { "op": "startShift" },
+  { "op": "key", "key": "Q" },
+  { "op": "wait", "f": 1.5 },
+  { "op": "still", "name": "back_plate_rest" },
+  { "op": "recStart", "name": "back_plate_1920" },
+  { "op": "uipcBackPlate", "name": "1920x1080" },
+  { "op": "recStop" },
+  { "op": "still", "name": "back_plate_after_click" },
+  { "op": "res", "w": 1280, "h": 1024 },
+  { "op": "wait", "f": 0.8 },
+  { "op": "key", "key": "Q" },
+  { "op": "wait", "f": 1.5 },
+  { "op": "recStart", "name": "back_plate_1280" },
+  { "op": "uipcBackPlate", "name": "1280x1024" },
+  { "op": "recStop" },
+  { "op": "res", "w": 1920, "h": 1080 }
+ ]
+}

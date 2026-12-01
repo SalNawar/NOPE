@@ -494,6 +494,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _slots.Clear();
         _form = null;
         _readNow = 0f;
+        ShowAlone(false);
         _pointerOn = false;
         _frame = FormFrame.Plain;
         RepaintFace();
@@ -1012,6 +1013,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         sheet.localRotation = turn;
         // The depth stays 1 at rest: the parts' heights over the sheet are metres (PaperLayers), so a paper read large never lifts its photo through the paper over it.
         sheet.localScale = new Vector3(_sizeNow * s, _sizeNow * s, s);
+        ShowAlone(_config != null && cover != null && ReadClose.PageAlone(_readNow, _frame == FormFrame.Booklet, _config.readClose.bookletPage, cover.IsShut));
         if (_readNow <= 0f || _readEye == null || !ReadPose(_readEye, out Vector3 at, out float ratio, out float magnify))
             return;
         _restLocal = local;
@@ -1023,6 +1025,25 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         // lifted, the sheet faces the eye upright (a paper lying flat in the office view shows edge-on, so its print never reads)
         sheet.localRotation = Quaternion.SlerpUnclamped(turn, Quaternion.Inverse(transform.rotation) * Quaternion.LookRotation(_readEye.transform.forward, _readEye.transform.up), e);
         sheet.localScale = new Vector3(_sizeNow * grow, _sizeNow * grow, Mathf.LerpUnclamped(s, ratio, e));
+    }
+
+    /// <summary>True while the settled lift of an open passport shows its framed page alone (ShowAlone).</summary>
+    private bool _alone;
+
+    /// <summary>
+    /// G7-lift-cut: a settled page lift shows the framed page alone (<paramref name="alone"/>): the other half is cut away
+    /// (the front half, or the data page when the visa page is framed), so no sliver of it shows in the margin round the page
+    /// and the page reads as whole. The halves show again as the lift leaves its end.
+    /// </summary>
+    private void ShowAlone(bool alone)
+    {
+        if (alone == _alone)
+            return;
+        _alone = alone;
+        if (cover != null)
+            cover.ShowFront(!alone || _upperPage);
+        if (depth != null)
+            depth.ClipBelow(alone && _upperPage ? SpineY() / Mathf.Max(Size.y, 1e-4f) : -10f);
     }
 
     /// <summary>The one paper on the desk lifted to read (ReadTurn, by instance id).</summary>

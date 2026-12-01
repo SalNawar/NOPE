@@ -207,7 +207,7 @@ public sealed partial class SwitchboardView
         // The board: the matte, then the plate and its live parts in drawing order.
         _boardLayer = Stretch("Board", transform);
         _boardGroup = _boardLayer.gameObject.AddComponent<CanvasGroup>();
-        _matte = Picture("Matte", _boardLayer, null, MatteColor, Vector2.zero, Vector2.zero, true);
+        _matte = Picture("Matte", _boardLayer, null, MatteColor, Vector2.zero, Vector2.zero, true); // opaque: the board group's alpha is the fade, so once the plate is up (a third of the turn) no strip of the desk shows beside it, in the turn or at rest
         Fill(_matte.rectTransform);
         _plate = Layer("Plate", _boardLayer);
         Sprite plate = SlotArt.Sprite(ArtSlots.SwitchboardPlate);
@@ -246,13 +246,16 @@ public sealed partial class SwitchboardView
     private const float PadRows = 20f;
 
     private readonly Image[] _pads = new Image[2], _padShades = new Image[2];
-    private Sprite _padShade;
+    private readonly RawImage[] _sides = new RawImage[2];
+    private readonly Image[] _sideShades = new Image[2];
+    private Sprite _padShade, _sideShade, _padPlate;
 
-    /// <summary>The 5:4 pads (the sweep 2 black bars, 2026-11-28): the plate's top and bottom rows stretched over the bars above and below the plate, shaded to the matte at their far edge, so the wood runs to the screen's edge. Sized per frame in StepTurn.</summary>
+    /// <summary>The pads: on a taller screen (5:4, the sweep 2 black bars, 2026-11-28) the plate's top and bottom rows stretched over the bars above and below the plate; on a wider one (21:9) the plate's side columns mirrored over the bars at its sides (the grain runs on); each shaded to the matte at its far edge, so the wood runs to the screen's edge. Sized per frame in StepTurn.</summary>
     private void BuildPads(Sprite plate)
     {
         if (plate == null)
             return;
+        _padPlate = plate;
         Rect tr = plate.textureRect;
         float rows = PadRows * tr.height / _layout.Height;
         if (_padShade == null)
@@ -272,12 +275,34 @@ public sealed partial class SwitchboardView
             Fill(_padShades[k].rectTransform);
             _padShades[k].rectTransform.localScale = new Vector3(1f, k == 0 ? 1f : -1f, 1f);
         }
+        var across = new Texture2D(32, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        for (int i = 0; i < 32; i++)
+            across.SetPixel(i, 0, new Color(1f, 1f, 1f, 0.8f * Mathf.Pow(i / 31f, 0.7f)));
+        across.Apply(false, true);
+        _sideShade = UnityEngine.Sprite.Create(across, new Rect(0f, 0f, 32f, 1f), new Vector2(0.5f, 0.5f), 100f);
+        for (int k = 0; k < 2; k++) // 0 left of the plate, 1 right
+        {
+            var go = new GameObject(k == 0 ? "Pad left" : "Pad right", typeof(RectTransform), typeof(RawImage));
+            go.layer = _plate.gameObject.layer;
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(_plate, false);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.SetAsFirstSibling();
+            _sides[k] = go.GetComponent<RawImage>();
+            _sides[k].texture = plate.texture;
+            _sides[k].color = Color.clear;
+            _sides[k].raycastTarget = false;
+            _sideShades[k] = Picture("Shade", rect, _sideShade, Color.clear, Vector2.zero, Vector2.zero);
+            Fill(_sideShades[k].rectTransform);
+            _sideShades[k].rectTransform.localScale = new Vector3(k == 0 ? -1f : 1f, 1f, 1f); // darkest at the screen's edge
+        }
     }
 
     /// <summary>Sizes the pads to the bars a taller screen leaves (none at 16:9) and fades them in with the turn.</summary>
     private void StepPads(Vector2 canvas, float fit, float e)
     {
-        float bar = Mathf.Max(0f, (canvas.y / fit - _layout.Height) / 2f);
+        float bar = SwitchboardTurn.Bar(canvas.y, fit, _layout.Height), side = SwitchboardTurn.Bar(canvas.x, fit, _layout.Width);
+        float a = e * e * e * e; // hidden while the plate is still small on the wall
         for (int k = 0; k < 2; k++)
         {
             if (_pads[k] == null)
@@ -285,10 +310,26 @@ public sealed partial class SwitchboardView
             _pads[k].gameObject.SetActive(bar > 0.5f);
             _pads[k].rectTransform.sizeDelta = new Vector2(_layout.Width, bar);
             _pads[k].rectTransform.anchoredPosition = new Vector2(0f, (k == 0 ? 1f : -1f) * (_layout.Height + bar) / 2f);
-            float a = e * e * e * e; // hidden while the plate is still small on the wall
             _pads[k].color = new Color(1f, 1f, 1f, a);
             _padShades[k].color = new Color(MatteColor.r, MatteColor.g, MatteColor.b, a);
+            if (_sides[k] == null)
+                continue;
+            _sides[k].gameObject.SetActive(side > 0.5f);
+            _sides[k].rectTransform.sizeDelta = new Vector2(side, _layout.Height);
+            _sides[k].rectTransform.anchoredPosition = new Vector2((k == 0 ? -1f : 1f) * (_layout.Width + side) / 2f, 0f);
+            _sides[k].uvRect = SideCrop(k, side);
+            _sides[k].color = new Color(1f, 1f, 1f, a);
+            _sideShades[k].color = new Color(MatteColor.r, MatteColor.g, MatteColor.b, a);
         }
+    }
+
+    /// <summary>The texture rectangle a side pad shows: the plate's outermost <paramref name="width"/> columns on its side (at most the whole plate), mirrored, so the wood at the plate's edge runs on past it without a seam.</summary>
+    private Rect SideCrop(int k, float width)
+    {
+        Rect tr = _padPlate.textureRect;
+        float columns = Mathf.Min(width, _layout.Width) * tr.width / _layout.Width;
+        float seam = k == 0 ? tr.x + columns : tr.xMax; // the uv at the pad's left edge: the far column for the left pad, the seam for the right one
+        return new Rect(seam / _sides[k].texture.width, tr.y / _sides[k].texture.height, -columns / _sides[k].texture.width, tr.height / _sides[k].texture.height);
     }
 
     /// <summary>The dialer's plate: the plate's paint only around <paramref name="cover"/> (four pieces of its sprite), so none of the Classic jacks shows through the dialer's face while the board fades in.</summary>
@@ -547,7 +588,6 @@ public sealed partial class SwitchboardView
         _plate.anchoredPosition = Vector2.Lerp(start, Vector2.zero, e) + jitter;
         _boardGroup.alpha = Mathf.Clamp01(_openT / 0.3f);
         _boardGroup.blocksRaycasts = _open;
-        _matte.color = new Color(MatteColor.r, MatteColor.g, MatteColor.b, e); // opaque once turned: the letterbox is the board's own frame, never a window onto the desk (at 0.97 the linear blend let the desk HUD read through at 5:4 and 21:9)
     }
 
     /// <summary>Where the turn to the board starts (the canvas's units, its centre at the origin): the board on the wall where it stands on the screen, else the painting's board (WallRect).</summary>
@@ -808,18 +848,14 @@ public sealed partial class SwitchboardView
         _lastLeft[m] = left;
     }
 
-    /// <summary>How much bigger MASTER's handle draws when thrown fully down: the breaker swings out of the board toward the clerk on its pivots (the rods foreshorten as it comes), so its handle comes nearer.</summary>
-    private const float HandleThrownScale = 1.12f;
-
-    /// <summary>MASTER at its spring's place on its throw: the handle down its path (nearer the further it swings), the rods stretched from their pivots to it.</summary>
+    /// <summary>MASTER at its spring's place on its swing: the handle carried round its arc (level), the rods from their pivots to it.</summary>
     private void DrawLever(float dt)
     {
         StepLever(dt);
         LayoutMaster master = _layout.Master;
         float t = Mathf.Clamp(_lever.Value, -0.06f, 1f);
-        BoardPoint hc = master.From.Lerp(master.To, t);
+        BoardPoint hc = master.HandleAt(t, _config.masterArcDegrees);
         _handle.anchoredPosition = Local(hc);
-        _handle.localScale = Vector3.one * Mathf.LerpUnclamped(1f, HandleThrownScale, t);
         for (int i = 0; i < _rods.Length; i++)
         {
             BoardPoint top = hc.Plus(master.RodTops[i].X, master.RodTops[i].Y);

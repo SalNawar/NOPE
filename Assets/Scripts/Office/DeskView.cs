@@ -292,7 +292,7 @@ public sealed class DeskView : MonoBehaviour
         }
         if (_matPose != null)
         {
-            _frameBlend = _rackFrame ? 1f : 0f;
+            _frameBlend = Wide ? 1f : 0f;
             ApplyFraming();
         }
         else
@@ -331,6 +331,17 @@ public sealed class DeskView : MonoBehaviour
 
     private bool _rackFrame;
 
+    /// <summary>True while the wide framing is held to show the rulebook's pocket (U4: the pocket lies left of the mat, off the mat framing's screen; DeskViewRules.PocketInView).</summary>
+    private bool _pocketFrame;
+
+    private DeskRulebook _pocket;
+
+    /// <summary>The wide framing (the rack framing's pose) is wanted: for the stamps' rack or for the folder's pocket.</summary>
+    private bool Wide => _rackFrame || _pocketFrame;
+
+    /// <summary>Lets the desk view show the pocket of <paramref name="book"/> by the wide framing when the player reaches for it (BoothCoordinator).</summary>
+    public void WatchPocket(DeskRulebook book) => _pocket = book;
+
     /// <summary>How far the desk camera has panned from the mat framing (0) to the rack framing (1).</summary>
     private float _frameBlend;
 
@@ -359,6 +370,9 @@ public sealed class DeskView : MonoBehaviour
     }
 
     private bool _rackAsked;
+
+    /// <summary>The pointer's place across the screen (0 left edge, 1 right edge; 1 without a mouse).</summary>
+    private static float PointerShare() => Mouse.current != null && Screen.width > 0 ? Mouse.current.position.ReadValue().x / Screen.width : 1f;
 
     /// <summary>The desk's front edge (the side by the chair) in the desk's frame.</summary>
     private static float FrontEdge(DeskRect deskTop) => deskTop.CentreY - deskTop.Height / 2f;
@@ -453,7 +467,9 @@ public sealed class DeskView : MonoBehaviour
         MoveClock(); // the move's clock steps every frame, read or not
         if (_matPose != null)
         {
-            float goal = _rackFrame ? 1f : 0f;
+            _pocketFrame = IsOn && _pocket != null && _pocket.isActiveAndEnabled && _pocket.HasPocket
+                && DeskViewRules.PocketInView(_pocketFrame, _pocket.Pocketed, _pocket.PocketBusy, PointerShare(), config.deskView.pocketEdge, config.deskView.pocketHold);
+            float goal = Wide ? 1f : 0f;
             if (_frameBlend != goal)
             {
                 float seconds = DeskViewPose.Seconds(config.deskView, UiMotion.Amount.Still);
@@ -552,6 +568,7 @@ public sealed class DeskView : MonoBehaviour
         if (on)
         {
             _rackFrame = _rackAsked; // an entry other than the stamps' shows the mat framing
+            _pocketFrame = false;
             _frameBlend = _rackFrame ? 1f : 0f;
             ApplyFraming();
         }

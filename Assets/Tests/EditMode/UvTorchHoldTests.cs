@@ -1,3 +1,7 @@
+using System.Globalization;
+using System.IO;
+using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 
 /// <summary>
@@ -9,7 +13,21 @@ using NUnit.Framework;
 public class UvTorchHoldTests
 {
     /// <summary>The torch as built (uv_torch_model.py, metres): the hold's height and tilt (DeskConfigSO), the lens and the tail cap along the body from the grip, the head's radius, the cone's radius.</summary>
-    private const float Height = 0.14f, Tilt = 40f, LensLength = 0.1285f, TailLength = 0.066f, BodyRadius = 0.0245f, ConeRadius = 0.075f;
+    private const float Height = 0.07f, Tilt = 15f, LensLength = 0.1285f, TailLength = 0.066f, BodyRadius = 0.0245f, ConeRadius = 0.075f;
+
+    private static string Here([CallerFilePath] string here = "") => here;
+
+    /// <summary>A default of DeskConfigSO (read from its source, as the knob the player gets).</summary>
+    private static float Knob(string field)
+    {
+        string src = File.ReadAllText(Path.Combine(Path.GetDirectoryName(Here()), "..", "..", "Scripts", "Office", "DeskConfigSO.cs"));
+        Match m = Regex.Match(src, field + @" = ([\d.]+)f;");
+        Assert.IsTrue(m.Success, field);
+        return float.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>A steep pose a swing or a lift passes through (degrees below the level): the lens end lies over the patch from above.</summary>
+    private const float SteepTilt = 40f;
 
     /// <summary>The farthest the hold may put the patch from the grip (metres): it stays by the hand.</summary>
     private const float MaxReach = 0.35f;
@@ -17,11 +35,10 @@ public class UvTorchHoldTests
     /// <summary>The reading view's eye over a grip near the mat's middle (DeskViewTuning: 0.8 m from the aim at an 80-degree pitch).</summary>
     private static readonly TorchPoint ReadingEye = new TorchPoint(0f, 0.79f, -0.14f);
 
-    /// <summary>Eyes from both views, the grip at the origin and the beam pointing away along +z: the reading view over the grip, behind it, ahead of it and to its side; the low office view (about 9 to 17 degrees down) straight on and from the side.</summary>
+    /// <summary>Eyes of the reading view (the desk view; the tools act nowhere else, BoothRules.ToolsLive), the grip at the origin and the beam pointing away along +z: over the grip, behind it, ahead of it and to its side.</summary>
     private static readonly TorchPoint[] Eyes =
     {
         ReadingEye, new TorchPoint(0f, 0.79f, -0.4f), new TorchPoint(0f, 0.79f, 0.2f), new TorchPoint(0.3f, 0.79f, 0f),
-        new TorchPoint(0f, 0.42f, -1.2f), new TorchPoint(0.3f, 0.42f, -1f), new TorchPoint(0f, 0.35f, -0.8f), new TorchPoint(-0.4f, 0.4f, -0.9f),
     };
 
     /// <summary>The share of the patch <paramref name="eye"/> sees with the torch held at <paramref name="tilt"/> and <paramref name="yaw"/>, and the patch's distance from the grip.</summary>
@@ -51,9 +68,17 @@ public class UvTorchHoldTests
     }
 
     [Test]
-    public void TheBuiltHold_CoversThePatch_FromTheReadingView()
+    public void TheBuiltHold_LiesAlongTheDesk_ItsLensClearsTheDesk_AndItsPatchLiesPastTheLens_FromTheReadingView()
     {
-        Assert.Less(ShareAt(ReadingEye, Tilt, 0f, out _), UvTorchHold.UnoccludedShare, "the 1019a hold (40 degrees, straight away): from above, the lens end lies over the patch (BUG-2c)");
+        Assert.AreEqual(Height, Knob("uvHoldHeight"), 1e-6f, "the test's hold is the config's");
+        Assert.AreEqual(Tilt, Knob("uvHoldTilt"), 1e-6f, "the test's hold is the config's");
+        Assert.LessOrEqual(Tilt, UvTorchHold.MaxHeldPitch, "the built hold: a tube along the desk, not standing up on the paper (G4-torch-top-view)");
+        Assert.GreaterOrEqual(Height - LensLength * (float)System.Math.Sin(Tilt * System.Math.PI / 180.0), BodyRadius, "the lens end's axis stays a body radius over the desk: the tube never sinks into it");
+        Assert.GreaterOrEqual(ShareAt(ReadingEye, Tilt, 0f, out float reach), UvTorchHold.UnoccludedShare, "from above, the built hold lights a patch the body does not cover");
+        Assert.Greater(reach - ConeRadius, LensLength * (float)System.Math.Cos(Tilt * System.Math.PI / 180.0), "the lit patch begins past the lens end: the light falls ahead of the torch");
+        TorchAim aim = HoldFor(ReadingEye);
+        Assert.AreEqual(Tilt, aim.Tilt, 1e-4f, "the reading view keeps the built tilt");
+        Assert.AreEqual(0f, aim.Yaw, 1e-4f, "and points straight away");
     }
 
     [Test]
@@ -78,10 +103,10 @@ public class UvTorchHoldTests
     {
         TorchAim solved = HoldFor(ReadingEye);
         var grip = new TorchPoint(0f, Height, 0f);
-        (float x, float z) = UvCone.Ahead(0f, 0f, 0f, 1f, Height, Tilt);
+        (float x, float z) = UvCone.Ahead(0f, 0f, 0f, 1f, Height, SteepTilt);
         float midSwing = UvTorchHold.Shown(ReadingEye, grip, new TorchPoint(x, 0f, z), TailLength, LensLength, BodyRadius, ConeRadius);
-        Assert.AreEqual(ShareAt(ReadingEye, Tilt, 0f, out _), midSwing, 1e-5f, "Shown is the drawn pose's share: the body held from the grip toward the lit spot");
-        Assert.IsTrue(UvTorchHold.SwingCovers(midSwing, solved.Unoccluded), "a pose on the way through straight ahead shows the lens end over the patch: no swing through it");
+        Assert.AreEqual(ShareAt(ReadingEye, SteepTilt, 0f, out _), midSwing, 1e-5f, "Shown is the drawn pose's share: the body held from the grip toward the lit spot");
+        Assert.IsTrue(UvTorchHold.SwingCovers(midSwing, solved.Unoccluded), "a pose on the way through a steep tilt straight ahead shows the lens end over the patch: no swing through it");
         float atSolve = ShareAt(ReadingEye, solved.Tilt, solved.Yaw, out _);
         Assert.IsFalse(UvTorchHold.SwingCovers(atSolve, solved.Unoccluded), "the solved aim itself is kept");
         Assert.IsFalse(UvTorchHold.SwingCovers(0.9f, 0.9f), "an eye no aim clears (the best shows 90%): the drawn pose at that share is not forced to jump");

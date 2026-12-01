@@ -1,0 +1,95 @@
+{
+  "name": "speech_cut",
+  "owner": "G1-speech-cut",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "speech_cut (G1-speech-cut): the traveller's speech bubble types a line a word at a time (no frame stops inside a word, as 'Periclean Athens (Anc' did), shows its whole line inside its box, and keeps its tail at the traveller's face with the wheel open. Day 1, seed 12345, tutorial off, 1920x1080 then 1280x1024. Asserts speech.cut.arrive.words, speech.cut.ring.whole and .tail, speech.cut.ring1280.whole and .tail. Stills ring_1920x1080 and ring_1280x1024. The wheel opens inside the bubble's hold (4 s after the line is typed): a bubble that has gone fails the wait with its own message."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "speechCutWatch",
+      "n": 1,
+      "name": "arrive"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 0.8
+    },
+    {
+      "op": "click",
+      "target": "Intercom"
+    },
+    {
+      "op": "wait",
+      "f": 0.3
+    },
+    {
+      "op": "speechCutWatch",
+      "n": 2,
+      "name": "ring"
+    },
+    {
+      "op": "still",
+      "name": "ring"
+    },
+    {
+      "op": "speechCutWatch",
+      "n": 0,
+      "name": "arrive"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 0.3
+    },
+    {
+      "op": "speechCutWatch",
+      "n": 2,
+      "name": "ring1280"
+    },
+    {
+      "op": "still",
+      "name": "ring"
+    }
+  ]
+}

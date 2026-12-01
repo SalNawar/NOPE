@@ -1,0 +1,104 @@
+{
+  "name": "fg_lift_cut",
+  "owner": "G7-lift-cut",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "G7-lift-cut (2026-12-01): day 1, case 1, no tutorial. The passport is dragged onto the desk and the desk view is taken. A click on each page of the open passport lifts that page whole: 16 px gap at the left, right and top, clear of the bottom band, the other half cut away (no sliver in the margin), the halves back after the second click. At 1920x1080 and 1280x1024. Red on the old code: the front half stays drawn."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "d1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "deskViewAssert",
+      "n": 0,
+      "name": "d1_after_drop"
+    },
+    {
+      "op": "still",
+      "name": "d1_office_after_drop"
+    },
+    {
+      "op": "deskViewClick",
+      "text": "mat",
+      "name": "d1_mat"
+    },
+    {
+      "op": "deskViewAssert",
+      "n": 1,
+      "name": "d1_1920_mat"
+    },
+    {
+      "op": "still",
+      "name": "d1_1920_desk_texture"
+    },
+    {
+      "op": "liftPageAlone",
+      "name": "d1_1920"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "liftPageAlone",
+      "name": "d1_1280"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}

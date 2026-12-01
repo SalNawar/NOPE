@@ -84,7 +84,7 @@ public sealed class GuideDirector : MonoBehaviour
     /// <summary>The PC's grey tab ("pc").</summary>
     [SerializeField] private RectTransform pcTab;
 
-    /// <summary>How long the one-line check reminder stays (seconds); it never blocks input.</summary>
+    /// <summary>How long the one-line check reminder, and the tutorial's last line, stay (seconds); they never block input.</summary>
     [SerializeField, Min(1f)] private float reminderSeconds = 8f;
 
     private enum Showing { None, Step, Done, Moment, Practice, Reminder }
@@ -373,7 +373,10 @@ public sealed class GuideDirector : MonoBehaviour
             if (_guide.Record(_state, e))
             {
                 if (_state.ftueDone)
+                {
+                    _remindUntil = Time.unscaledTime + reminderSeconds; // the last line goes by itself: nothing of the tutorial stays on screen
                     Show(Showing.Done, UiText.Get("guide.done"), GuideText.Keys(_guide.Content.ftueDone), false, (null, null));
+                }
                 else
                     ShowStep();
             }
@@ -452,10 +455,13 @@ public sealed class GuideDirector : MonoBehaviour
 
     // ---- The arrow ----
 
-    /// <summary>Places the arrow at the target this frame; on the PC only a prompt pointing at the PC shows; while the player looks at the city the arrow hides.</summary>
+    /// <summary>
+    /// Places the arrow at the target this frame. The plate shows at the desk only (GuidePlateView): it hides on the PC (but for a prompt pointing at it), while the PC
+    /// frame powers, while the view turns to the city or back (the black fade between), on the city and on the switchboard; an expired "done" or reminder goes.
+    /// </summary>
     private void LateUpdate()
     {
-        if (_showing == Showing.Reminder && Time.unscaledTime >= _remindUntil)
+        if ((_showing == Showing.Reminder || _showing == Showing.Done) && Time.unscaledTime >= _remindUntil)
             Hide();
         // Recorded only while it is the step: a look at the board earlier must not skip the steps before it.
         if (_showing == Showing.Step && SwitchboardView.Current != null && SwitchboardView.Current.IsOpen
@@ -467,13 +473,17 @@ public sealed class GuideDirector : MonoBehaviour
             return;
         }
         bool pc = view != null && view.Current == OfficeView.MonitorFocus;
+        SwitchboardView board = SwitchboardView.Current;
+        if (!GuidePlateView.Shows(pc, PcFrame.PictureMoving, _pick.Name == "pc", city != null && city.IsOn, city == null || city.Landed, board != null && board.IsOpen))
+        {
+            ShowRim(null);
+            prompt.Hide();
+            return;
+        }
         if (pc)
         {
             ShowRim(null);
-            if (_pick.Name == "pc")
-                prompt.HideArrow();
-            else
-                prompt.Hide();
+            prompt.HideArrow();
             return;
         }
         // A paper lifted to read keeps the plate off its print (it moves beside it, or hides); the arrow and the rim stay on it.
@@ -481,19 +491,22 @@ public sealed class GuideDirector : MonoBehaviour
         prompt.KeepClearOfPaper(lifted, paper);
         if (!prompt.IsShown && !prompt.Dodged)
             prompt.Show(prompt.Header, prompt.Line, _showing == Showing.Step, _showing != Showing.Reminder);
-        if (sign != null && sign.TryGetComponent(out Collider signBox))
-            prompt.KeepClear(_camera, signBox); // the plate never lies over the AVAILABLE sign's press point
         Target target = inspect != null && inspect.ValueHeld ? _against : _pick;
         DeskDocument onCounter = CounterPaper(target);
         ShowRim(onCounter);
-        if (string.IsNullOrEmpty(target.Name) || (city != null && city.IsOn))
+        bool isUi = TryUi(target.Name, out RectTransform ui);
+        Vector3 world = default;
+        bool known = !isUi && !string.IsNullOrEmpty(target.Name) && _camera != null && TryWorld(target, out world);
+        // The plate never lies over the AVAILABLE sign's press point, nor over the thing the arrow points at.
+        prompt.KeepClear(_camera, sign != null && sign.TryGetComponent(out Collider signBox) ? signBox : null, known ? world : (Vector3?)null);
+        if (string.IsNullOrEmpty(target.Name))
         {
             prompt.HideArrow();
             return;
         }
-        if (TryUi(target.Name, out RectTransform ui))
+        if (isUi)
             prompt.PointAt(ui);
-        else if (TryWorld(target, out Vector3 world) && _camera != null)
+        else if (known)
         {
             // A thing the reading view does not show (the calendar, the board, the scanner): the way back to the office, where it is.
             Vector3 v = _camera.WorldToViewportPoint(world);

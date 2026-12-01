@@ -46,4 +46,21 @@ public class TextRevealTests
         Assert.AreEqual(0f, TextReveal.Seconds(0f, 40));
         Assert.AreEqual(0f, TextReveal.Seconds(40f, 0));
     }
+
+    [Test]
+    public void WholeWords_NeverStopsInsideAWord()
+    {
+        const string line = "Periclean Athens (Ancient)";
+        for (int n = 0; n <= line.Length; n++)
+        {
+            int shown = TextReveal.WholeWords(line, n);
+            Assert.GreaterOrEqual(shown, n, "the count only moves on");
+            Assert.IsTrue(shown == 0 || shown == line.Length || char.IsWhiteSpace(line[shown - 1]) || char.IsWhiteSpace(line[shown]), $"{n} characters show '{line.Substring(0, shown)}'");
+        }
+        Assert.AreEqual(9, TextReveal.WholeWords(line, 4), "'Peri' shows as 'Periclean'");
+        Assert.AreEqual(10, TextReveal.WholeWords(line, 10), "a count at a space stays");
+        Assert.AreEqual(26, TextReveal.WholeWords(line, 21), "'(Anc' shows as '(Ancient)'");
+        Assert.AreEqual(0, TextReveal.WholeWords(line, 0));
+        Assert.AreEqual(0, TextReveal.WholeWords(null, 5));
+    }
 }

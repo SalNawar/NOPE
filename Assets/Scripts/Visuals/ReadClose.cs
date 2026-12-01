@@ -117,6 +117,9 @@ public static class ReadClose
         return (magnify, screenW / 2f, upperPage ? pageCentre - offset : pageCentre + offset);
     }
 
+    /// <summary>True when a lifted booklet shows its framed page alone (G7-lift-cut): the lift has settled (<paramref name="readNow"/> is 1), the booklet is open, and the page frame is on (<paramref name="pageFrame"/>, PaperRealSizes.bookletPage). The other half then is cut away, so no sliver of it shows in the margin round the page.</summary>
+    public static bool PageAlone(float readNow, bool booklet, bool pageFrame, bool shut) => readNow >= 1f && booklet && pageFrame && !shut;
+
     /// <summary>
     /// The lift's ratio toward the eye kept so the sheet lies nearer than the
     /// desk front's top edge: <paramref name="frontDepth"/> is that edge's

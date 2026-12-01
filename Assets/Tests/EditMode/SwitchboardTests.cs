@@ -310,6 +310,19 @@ public class SwitchboardTests
     }
 
     [Test]
+    public void TheLever_FollowsTheHand_ThenResistsNearTheEnd()
+    {
+        Assert.AreEqual(0f, Switchboard.LeverTravel(-0.2f, 0.6f, 0.5f), "pushed the wrong way it stays at rest");
+        Assert.AreEqual(0.3f, Switchboard.LeverTravel(0.3f, 0.6f, 0.5f), 1e-5f, "before the resistance the arm is where the hand is");
+        Assert.AreEqual(0.6f, Switchboard.LeverTravel(0.6f, 0.6f, 0.5f), 1e-5f);
+        Assert.AreEqual(0.7f, Switchboard.LeverTravel(0.8f, 0.6f, 0.5f), 1e-5f, "past it the arm goes half the hand's way");
+        Assert.AreEqual(MasterThrow.None, Switchboard.Throw(false, Switchboard.LeverTravel(0.95f, 0.6f, 0.5f), Switchboard.LeverTravel(0.95f, 0.6f, 0.5f), 0.8f), "the hand at 95 % of the arc: not yet thrown");
+        Assert.AreEqual(MasterThrow.Closed, Switchboard.Throw(false, Switchboard.LeverTravel(1f, 0.6f, 0.5f), Switchboard.LeverTravel(1f, 0.6f, 0.5f), 0.8f), "the hand at the arc's end: the arm is past 80 % and falls home");
+        Assert.AreEqual(0.5f, Switchboard.LeverTravel(0.5f, 0.6f, 1f), 1e-5f);
+        Assert.AreEqual(0.9f, Switchboard.LeverTravel(0.9f, 0.6f, 1f), 1e-5f, "gain 1: no resistance");
+    }
+
+    [Test]
     public void TheBreaker_ThrownOpenByHand_ChangesNoRoute()
     {
         Switchboard board = Board();

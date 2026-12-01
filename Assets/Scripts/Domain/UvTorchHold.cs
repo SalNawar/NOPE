@@ -62,6 +62,9 @@ public static class UvTorchHold
     /// <summary>The plan's pass line: at least this share of the revealed area is not covered by the torch's body (FIX_PLAN TOOLS, torch).</summary>
     public const float UnoccludedShare = 0.95f;
 
+    /// <summary>The steepest the held torch's body may pitch below the desk plane (degrees): it lies along the desk, a tube pointing away from the player (G4-torch-top-view; Saleh 2026-12-01: the torch looked stuck upright on the paper).</summary>
+    public const float MaxHeldPitch = 20f;
+
     /// <summary>What the hold aims for: one sample of the patch above the pass line, so a camera blend or the grip's lag never dips under it.</summary>
     public const float TargetShare = 0.97f;
 

@@ -284,6 +284,18 @@ public class DeskViewPoseTests
     }
 
     [Test]
+    public void PocketInView_AtTheLeftEdgeOrWhileTheFolderIsBusy()
+    {
+        Assert.IsFalse(DeskViewRules.PocketInView(false, true, false, 0.5f, 0.06f, 0.4f), "U4: the pointer mid-screen keeps the mat framing");
+        Assert.IsTrue(DeskViewRules.PocketInView(false, true, false, 0.03f, 0.06f, 0.4f), "the pointer at the left edge brings the pocket");
+        Assert.IsFalse(DeskViewRules.PocketInView(false, true, false, 0.2f, 0.06f, 0.4f), "past the edge it does not bring it");
+        Assert.IsTrue(DeskViewRules.PocketInView(true, true, false, 0.2f, 0.06f, 0.4f), "once shown it stays while the pointer goes to the book");
+        Assert.IsFalse(DeskViewRules.PocketInView(true, true, false, 0.6f, 0.06f, 0.4f), "it goes when the pointer leaves the left part");
+        Assert.IsFalse(DeskViewRules.PocketInView(false, false, false, 0.01f, 0.06f, 0.4f), "no folder in the pocket: the edge brings nothing");
+        Assert.IsTrue(DeskViewRules.PocketInView(false, false, true, 0.9f, 0.06f, 0.4f), "a held or moving folder shows the pocket wherever the pointer is");
+    }
+
+    [Test]
     public void SpeechWaits_OnlyForANewBubbleWhileTheCameraMoves()
     {
         Assert.AreEqual(0.5f, DeskViewRules.MoveSecondsLeft(0f, 0.5f), 1e-6f, "V7: the hand-back frame, the whole blend is left");

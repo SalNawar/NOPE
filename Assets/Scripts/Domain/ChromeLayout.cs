@@ -25,6 +25,9 @@ public static class ChromeLayout
     /// <summary>The STAMPS tab on the top edge: its left side at this share of the canvas's width, its width and height.</summary>
     public const float StampTabX = 0.66f, StampTabWidth = 236f, StampTabTall = 64f;
 
+    /// <summary>The INSPECT plate in the bottom right corner (the mouse's way into inspect mode, over a SPACE keycap; it lies in the bottom band a lifted paper keeps clear): its width and height and its inset from the right and bottom edges.</summary>
+    public const float InspectPlateWidth = 240f, InspectPlateTall = 64f, InspectPlateInset = 12f;
+
     /// <summary>The guide's plate as the builder lays it: its width and height, and its margin from the top-left corner.</summary>
     public const float GuidePlateWidth = 720f, GuidePlateTall = 168f, GuidePlateMargin = 16f;
 
@@ -71,6 +74,11 @@ public static class ChromeLayout
 
     /// <summary>The STAMPS tab on a canvas <paramref name="canvasWidth"/> wide.</summary>
     public static Box StampTab(float canvasWidth) => new Box(StampTabX * canvasWidth, 0f, StampTabX * canvasWidth + StampTabWidth, StampTabTall);
+
+    /// <summary>The INSPECT plate on a canvas <paramref name="canvasWidth"/> wide and <paramref name="canvasHeight"/> tall.</summary>
+    public static Box InspectPlate(float canvasWidth, float canvasHeight) =>
+        new Box(canvasWidth - InspectPlateInset - InspectPlateWidth, canvasHeight - InspectPlateInset - InspectPlateTall,
+                canvasWidth - InspectPlateInset, canvasHeight - InspectPlateInset);
 
     /// <summary>The guide's quiet plate: docked in the top-left corner at <see cref="QuietMargin"/>, <see cref="QuietPlateScale"/> of the builder's plate.</summary>
     public static Box QuietPlate() =>

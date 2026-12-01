@@ -59,6 +59,39 @@ public readonly struct DeskRect
          _centreY - _halfHeight + 2f * _halfHeight * Math.Min(Math.Max(v, 0f), 1f));
 }
 
+/// <summary>Where a desktop window first opens, and which open windows it covers (G3: no pile of windows with cut text).</summary>
+public static class WindowPlace
+{
+    /// <summary>
+    /// True when <paramref name="shown"/> covers at least <paramref name="share"/>
+    /// of the smaller of the two windows: the other window would show only a
+    /// cut strip, so it goes to the taskbar. A window that does not overlap, or
+    /// only by a thin edge, stays.
+    /// </summary>
+    public static bool Covers(DeskRect shown, DeskRect other, float share)
+    {
+        float w = Math.Min(shown.CentreX + shown.Width / 2f, other.CentreX + other.Width / 2f) - Math.Max(shown.CentreX - shown.Width / 2f, other.CentreX - other.Width / 2f);
+        float h = Math.Min(shown.CentreY + shown.Height / 2f, other.CentreY + other.Height / 2f) - Math.Max(shown.CentreY - shown.Height / 2f, other.CentreY - other.Height / 2f);
+        float smaller = Math.Min(shown.Width * shown.Height, other.Width * other.Height);
+        return w > 0f && h > 0f && smaller > 0f && w * h >= share * smaller;
+    }
+
+    /// <summary>
+    /// The shift right of a window's first place (it starts centred in its
+    /// layer, <paramref name="layer"/> wide): the free room right of the icon
+    /// band (<paramref name="band"/> wide) takes a window that fits there
+    /// centred; a wider window goes flush right, so it covers as few desktop
+    /// icons as it can. Never shifts left.
+    /// </summary>
+    public static float FirstShift(float window, float layer, float band)
+    {
+        float room = layer - band - window;
+        float left = band + (room >= 0f ? room / 2f : room); // the window's left edge
+        float centred = (layer - window) / 2f;
+        return Math.Max(0f, left - centred);
+    }
+}
+
 /// <summary>Keeps a span inside a range, one axis at a time (desktop windows, overlay callouts).</summary>
 public static class RectClamp
 {

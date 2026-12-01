@@ -32,6 +32,9 @@ public sealed class DesktopConfigSO : ScriptableObject
     /// <summary>A window's title size (26 u: 13.5 px at 720p).</summary>
     [Min(1f)] public float titleFontSize = 26f;
 
+    /// <summary>The share of the smaller window a newly shown window must cover to send the other to the taskbar (WindowPlace.Covers; G3: no pile of windows with cut words).</summary>
+    [Range(0.05f, 1f)] public float windowCoverShare = 0.25f;
+
     [Header("Taskbar buttons (one per open window: the app's glyph beside its name; BUG-21a)")]
     /// <summary>A window button's width when the strip has room (the glyph, the name and the focus bar).</summary>
     [Min(1f)] public float taskbarButtonWidth = 220f;

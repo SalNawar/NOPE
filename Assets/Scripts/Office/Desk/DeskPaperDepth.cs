@@ -278,6 +278,9 @@ public sealed class DeskPaperDepth : MonoBehaviour
     /// <summary>Hides the face and the body left of <paramref name="x"/> (the face's unit space, across): the folder's left board while it is shut over the right sheet (FolderCover); a value past the face's left edge shows it whole.</summary>
     public void ClipLeftOf(float x) => Clip(new Vector4(-1f, 0f, -x, 0f));
 
+    /// <summary>Hides the face and the body below <paramref name="y"/> (the face's unit space, up): an open passport's data page while its visa page is lifted alone (DeskDocument.ShowAlone); a value under the face's foot shows it whole.</summary>
+    public void ClipBelow(float y) => Clip(new Vector4(0f, -1f, -y, 0f));
+
     /// <summary>DocumentCel's _Clip on the face and the body (never the shadow): cut where a x + b y > c.</summary>
     private void Clip(Vector4 line)
     {
