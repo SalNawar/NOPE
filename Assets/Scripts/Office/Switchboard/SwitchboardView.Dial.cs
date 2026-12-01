@@ -1115,6 +1115,14 @@ public sealed partial class SwitchboardView
     /// <summary>MASTER's arm now: 0 rest (open) to 1 home (closed), as drawn.</summary>
     internal float MasterSwing => _lever.Value;
 
+    // TEMP fix-second-master: the lever's hidden state for the rig's log
+    internal string LeverDebug(Vector2 screen)
+    {
+        BoardPoint p = PlatePoint(screen);
+        BoardRect r = HandleRect();
+        return $"held {_leverHeld} throw {_leverThrow} target {_lever.Target:0.00} value {_lever.Value:0.00} grab {_leverGrab:0.00} turning {_turning != null} carried {_carried != null} open {_open} openT {_openT:0.00} shown {Shown} gate {InputGate.Blocked} focus {Application.isFocused} press ({p.X:0},{p.Y:0}) rect ({r.X:0},{r.Y:0},{r.W:0},{r.H:0}) on {OnHandle(p)} mouseDown {(UnityEngine.InputSystem.Mouse.current != null && UnityEngine.InputSystem.Mouse.current.leftButton.isPressed)}";
+    }
+
     /// <summary>MASTER's handle centre on the screen as drawn this frame (pixels, origin bottom left).</summary>
     internal Vector2 MasterOnScreen => RectTransformUtility.WorldToScreenPoint(null, _handle.position);
 

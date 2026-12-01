@@ -163,7 +163,9 @@ public static class DayPlayOps
                 yield return QaGame.Frames(5);
             yield return QaGame.Frames(10);
             _pulls = pull;
+            Debug.Log($"[QA-2NDMASTER] {name} dial {dial} pull {pull}: state {m.State} need {board.Need(dial)} patched {m.Patched} powered {m.Powered} cells {m.Cells}/{m.Need} pending {board.MasterPending} breaker {board.BreakerClosed} swing {view.MasterSwing:0.00} t {Time.realtimeSinceStartup:0.00}"); // TEMP
             yield return Op(r, new QaStep { op = "boardMaster", f = 1f });
+            Debug.Log($"[QA-2NDMASTER] {name} dial {dial} after pull {pull}: state {m.State} breaker {board.BreakerClosed}"); // TEMP
             if (m.State == SwitchModuleState.Committed || m.State == SwitchModuleState.Open)
                 break;
         }
