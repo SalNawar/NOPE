@@ -801,18 +801,14 @@ public sealed partial class SwitchboardView
         _lastLeft[m] = left;
     }
 
-    /// <summary>How much bigger MASTER's handle draws when thrown fully down: the breaker swings out of the board toward the clerk on its pivots (the rods foreshorten as it comes), so its handle comes nearer.</summary>
-    private const float HandleThrownScale = 1.12f;
-
-    /// <summary>MASTER at its spring's place on its throw: the handle down its path (nearer the further it swings), the rods stretched from their pivots to it.</summary>
+    /// <summary>MASTER at its spring's place on its swing: the handle carried round its arc (level), the rods from their pivots to it.</summary>
     private void DrawLever(float dt)
     {
         StepLever(dt);
         LayoutMaster master = _layout.Master;
         float t = Mathf.Clamp(_lever.Value, -0.06f, 1f);
-        BoardPoint hc = master.From.Lerp(master.To, t);
+        BoardPoint hc = master.HandleAt(t, _config.masterArcDegrees);
         _handle.anchoredPosition = Local(hc);
-        _handle.localScale = Vector3.one * Mathf.LerpUnclamped(1f, HandleThrownScale, t);
         for (int i = 0; i < _rods.Length; i++)
         {
             BoardPoint top = hc.Plus(master.RodTops[i].X, master.RodTops[i].Y);

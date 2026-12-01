@@ -51,6 +51,9 @@ MonoBehaviour:
   fuseFlickerHz: 1
   horizonColour: {r: 0.62, g: 0.86, b: 1, a: 1}
   masterCommitAt: 0.8
+  masterArcDegrees: 35
+  masterResistFrom: 0.6
+  masterResistGain: 0.6
   leverStiffness: 260
   leverDamping: 0.55
   leverMass: 1.6

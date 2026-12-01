@@ -6,14 +6,16 @@ using UnityEngine.InputSystem;
 /// (Saleh 2026-10-06): a left-press on a plug picks it up and the cord comes
 /// with it; let go over a jack it may seat in (SwitchCords.Snap, the jacks'
 /// hit radii widened by the magnet) and it snaps in with a click; let go
-/// anywhere else and it flies home. MASTER is a breaker (Saleh: "one
-/// breaker to the side"; "Master break is pulled down instead of being a
-/// break"): a left-press on its handle grabs it; it follows the hand along
-/// its throw with weight (a spring) and ticks past its ratchet notches. From
-/// open (up, the ready position), let go past 80 % it throws home with a
-/// clunk, locks every patched route in (Switchboard.PullMaster) and stays
-/// down; from closed, let go past 80 % up it throws open with a clack and
-/// changes no route. Let go sooner it goes back where it was. A closed
+/// anywhere else and it flies home. MASTER is a breaker on a machine lever
+/// (Saleh: "one breaker to the side"; "it shoul be like a machine lever that
+/// you pull"): a left-press on its handle grabs it; its arm swings on its
+/// pivots with the hand along its arc (clamped to the arc), ticks past its
+/// ratchet notches and grows heavy near the end (Switchboard.LeverTravel).
+/// From open (up, the ready position), once the arm is past 80 % it leaves
+/// the hand and falls home on its spring with a clunk, locks every patched
+/// route in (Switchboard.PullMaster) and stays there; from closed, pushed
+/// past 80 % back it falls open with a clack and changes no route. Let go
+/// sooner it springs back where it was and nothing changes. A closed
 /// breaker trips open by itself (eased, with a clack) when a patch waits for
 /// it (the rules' BreakerTripped). A right-click or Esc while holding lets
 /// go with nothing changed (OfficeControls, CancelDrag). The rules change
@@ -40,18 +42,14 @@ public sealed partial class SwitchboardView
         BoardPoint p = PlatePoint(mouse.position.ReadValue());
         if (_leverHeld)
         {
-            _lever.Target = Mathf.Clamp01(_layout.Master.PullOf(p) + _leverGrab);
-            if (!mouse.leftButton.isPressed)
-                ReleaseLever();
+            HoldLever(p);
+            if (_leverHeld && !mouse.leftButton.isPressed)
+                _leverHeld = false; // short of the throw: StepLever springs it back where it rests
         }
         else if (Dialer)
         {
             if (!DialHolding && mouse.leftButton.wasPressedThisFrame && OnHandle(p))
-            {
-                _leverHeld = true;
-                _leverThrow = MasterThrow.None;
-                _leverGrab = _lever.Value - _layout.Master.PullOf(p);
-            }
+                GrabLever(p);
             else
                 DialHand(mouse, p);
         }
@@ -64,11 +62,7 @@ public sealed partial class SwitchboardView
         else if (mouse.leftButton.wasPressedThisFrame)
         {
             if (OnHandle(p))
-            {
-                _leverHeld = true;
-                _leverThrow = MasterThrow.None;
-                _leverGrab = _lever.Value - _layout.Master.PullOf(p);
-            }
+                GrabLever(p);
             else
             {
                 Cord c = Grabbable(p);
@@ -271,11 +265,11 @@ public sealed partial class SwitchboardView
 
     // ------------------------------------------------------------------ MASTER
 
-    /// <summary>MASTER's handle area where the handle is now (its rest box moved down its pull, grown by 12 px).</summary>
+    /// <summary>MASTER's handle area where the handle is now (its rest box carried round its arc, grown by 12 px).</summary>
     private BoardRect HandleRect()
     {
         LayoutMaster master = _layout.Master;
-        BoardPoint now = master.HandleAt(_lever.Value);
+        BoardPoint now = master.HandleAt(_lever.Value, _config.masterArcDegrees);
         BoardRect rest = master.HandleRest;
         return new BoardRect(rest.X + now.X - master.From.X, rest.Y + now.Y - master.From.Y, rest.W, rest.H).Grown(12f);
     }
@@ -285,22 +279,36 @@ public sealed partial class SwitchboardView
     /// <summary>Where MASTER's breaker rests by the rules: 0 open (up, ready to pull), 1 closed (down, thrown).</summary>
     private float LeverRest => _board != null && _board.BreakerClosed ? 1f : 0f;
 
-    /// <summary>MASTER let go: thrown past masterCommitAt from where it rests, it throws to its other end (the clunk or the clack come as it lands); else it goes back where it rests and nothing changes.</summary>
-    private void ReleaseLever()
+    /// <summary>The hand takes MASTER's handle where it pressed (no jump: the press's place on the arc counts from where the arm is now).</summary>
+    private void GrabLever(BoardPoint p)
     {
-        _leverHeld = false;
-        _leverThrow = Switchboard.Throw(LeverRest >= 1f, _lever.Value, _lever.Target, _config.masterCommitAt);
-        _lever.Target = _leverThrow == MasterThrow.Closed ? 1f : _leverThrow == MasterThrow.Open ? 0f : LeverRest;
+        _leverHeld = true;
+        _leverThrow = MasterThrow.None;
+        _leverGrab = _lever.Value - _layout.Master.PullOf(p, _config.masterArcDegrees);
     }
 
-    /// <summary>MASTER's spring this frame (cut under Reduced Motion): it follows the hand, a throw, or where the breaker rests by the rules (a trip lifts it, eased); the notches' ticks on the way down, the clunk as a throw closes it, the clack as a throw opens it.</summary>
+    /// <summary>MASTER in the hand: the arm goes where the hand is on its arc (heavy near the end, clamped to the arc); once it is past masterCommitAt from where it rests, it leaves the hand and falls to its other end (the clunk or the clack come as it lands).</summary>
+    private void HoldLever(BoardPoint p)
+    {
+        float rest = LeverRest;
+        float hand = _layout.Master.PullOf(p, _config.masterArcDegrees) + _leverGrab;
+        float travel = Switchboard.LeverTravel(rest >= 1f ? 1f - hand : hand, _config.masterResistFrom, _config.masterResistGain);
+        _lever.Target = Mathf.Clamp01(rest >= 1f ? 1f - travel : travel);
+        _leverThrow = Switchboard.Throw(rest >= 1f, _lever.Target, _lever.Target, _config.masterCommitAt);
+        if (_leverThrow == MasterThrow.None)
+            return;
+        _leverHeld = false;
+        _lever.Target = _leverThrow == MasterThrow.Closed ? 1f : 0f;
+    }
+
+    /// <summary>MASTER's spring this frame (cut under Reduced Motion): in the hand it is where the hand put it; else it falls to a throw's end or springs back where the breaker rests by the rules (a trip lifts it, eased); the notches' ticks on the way down, the clunk as a throw closes it, the clack as a throw opens it.</summary>
     private void StepLever(float dt)
     {
         if (!_leverHeld && _leverThrow == MasterThrow.None)
             _lever.Target = LeverRest;
         float before = _lever.Value;
-        if (MotionPreference.Reduced || !Shown)
-            _lever.Snap(_lever.Target); // unseen, it is simply where it rests: the next turn to the board shows no swing
+        if (MotionPreference.Reduced || !Shown || _leverHeld)
+            _lever.Snap(_lever.Target); // in the hand it is where the hand put it; unseen, simply where it rests (the next turn to the board shows no swing)
         else
             _lever.Step(dt, SpringTuning.WithRatio(_config.leverStiffness, _config.leverDamping, _config.leverMass));
         foreach (float notch in Notches)
