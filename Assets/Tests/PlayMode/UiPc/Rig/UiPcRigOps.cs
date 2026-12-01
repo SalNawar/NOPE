@@ -24,6 +24,7 @@ using UnityEngine.UI;
 /// <item><c>uipcRoom</c>: a click on the room beside the frame does not leave the PC (R3/R4: only Q and the bezel).</item>
 /// <item><c>uipcOnGlass</c>: Settings closed, then opened by Esc: on every frame of its open motion every shown window, and its close button, stays inside the glass (the desktop canvas; pc-settings-clip: the spring's overshoot carried the window past the glass's right edge).</item>
 /// <item><c>uipcBezel</c>: a click on the bezel leaves the PC (R3/R4: "press Q or click the bezel").</item>
+/// <item><c>uipcBackPlate</c>: the pointer goes from the glass to the bezel's "Back to desk" plate over 30 frames: the plate is shown, whole and on screen on every frame, stays where it is, grows once the pointer is on the bezel, and a click on it leaves the PC (W7).</item>
 /// <item><c>uipcPowerOn</c>: a right-click and Esc a few frames after Q, while the picture still powers on (the desktop's clicks wait for it): each is taken by the desktop, the PC stays open and Esc brings Settings forward, with full motion and with Reduced Motion, and the player's motion choice is put back whatever the passes did (R3/R4: "Esc = Settings everywhere").</item>
 /// <item><c>uipcFullMotion</c>: before the session records the PC's moves (pc_open, pc_close, pc_reverse_open, pc_reverse_close), Reduced Motion is off, so the recordings show the CRT line.</item>
 /// <item><c>uipcReverseOpen</c>: Q, then Q again 2 frames later, during the power-on: the frame fades out from where it is (BUG-32c, F1; CrtPower.Resume as PcFrame draws it).</item>
@@ -61,6 +62,7 @@ public static class UiPcRigOps
         QaRunner.RegisterOp("uipcRoom", Room);
         QaRunner.RegisterOp("uipcOnGlass", OnGlass);
         QaRunner.RegisterOp("uipcBezel", Bezel);
+        QaRunner.RegisterOp("uipcBackPlate", BackPlate);
         QaRunner.RegisterOp("uipcPowerOn", PowerOn);
         QaRunner.RegisterOp("uipcFullMotion", FullMotion);
         QaRunner.RegisterOp("uipcReverseOpen", ReverseOpen);
@@ -826,6 +828,87 @@ public static class UiPcRigOps
         yield return QaGame.Frames(3);
         bool left = view != null && view.Current == OfficeView.OfficeFocus;
         runner.Assert("bezel", Owner, left, $"pc {(left ? "closed" : "still open")} after a click at {point}", "a click on the bezel leaves the PC");
+    }
+
+    /// <summary>
+    /// The bezel's "Back to desk" plate (W7; Saleh, 2026-11-30: "back to desk
+    /// button disapears and appears as you go to it in the pc"). The pointer
+    /// goes from the middle of the glass to the plate over 30 frames, across
+    /// the glass's edge and the bezel. On every frame the plate must be shown
+    /// whole (every group above it opaque) and on the screen, and keep its
+    /// centre; once the pointer is on it the plate has grown; a click on it
+    /// leaves the PC. The step's name tells the screen size in the ids.
+    /// </summary>
+    private static IEnumerator BackPlate(QaRunner runner, QaStep step)
+    {
+        OfficeViewController view = QaGame.Find<OfficeViewController>();
+        PcFrame frame = QaGame.Find<PcFrame>();
+        Transform plate = frame != null ? frame.transform.Find("Root/Frame/Hint") : null;
+        Transform glass = frame != null ? frame.transform.Find("Root/Frame/Glass") : null;
+        Vector2? from = glass != null ? QaGame.ScreenPoint(glass.gameObject) : null;
+        if (plate == null || !from.HasValue || !PcOpen(view))
+        {
+            runner.Assert($"backplate.{step.name}", Owner, false, "no open PC frame with a Back to desk plate", "the PC must be open in the office");
+            yield break;
+        }
+        yield return runner.Input.MoveTo(from.Value, 8);
+        yield return QaGame.Frames(10);
+        Rect rest = QaGame.ScreenRect(plate.gameObject) ?? Rect.zero;
+        Vector2 to = QaGame.ScreenPoint(plate.gameObject) ?? from.Value;
+
+        int frames = 0, hidden = 0;
+        float shift = 0f;
+        string firstFault = null;
+        IEnumerator move = runner.Input.MoveTo(to, 30);
+        while (move.MoveNext())
+        {
+            yield return move.Current;
+            frames++;
+            Rect now = QaGame.ScreenRect(plate.gameObject) ?? Rect.zero;
+            string fault = PlateFault(plate, now);
+            if (fault != null)
+            {
+                hidden++;
+                firstFault = firstFault ?? $"frame {frames}: {fault}";
+            }
+            shift = Mathf.Max(shift, Vector2.Distance(now.center, rest.center));
+        }
+        runner.Assert($"backplate.shown.{step.name}", Owner, frames == 30 && hidden == 0 && rest.width > 2f,
+            $"shown on {frames - hidden} of {frames} frames{(firstFault != null ? ", " + firstFault : string.Empty)}",
+            "the Back to desk plate is shown, whole and on the screen on every frame as the pointer goes from the glass to it");
+        runner.Assert($"backplate.still.{step.name}", Owner, shift <= 1.5f, $"the plate's centre moved {shift:0.0} px",
+            "the plate does not jump as the pointer goes to it");
+
+        yield return QaGame.Frames(15);
+        Rect hovered = QaGame.ScreenRect(plate.gameObject) ?? Rect.zero;
+        float grown = rest.width > 0f ? hovered.width / rest.width : 0f;
+        runner.Assert($"backplate.hover.{step.name}", Owner, grown >= 1.05f, $"the plate is {grown:0.00} times its rest width under the pointer",
+            "the plate answers the pointer: it grows while the pointer is on the bezel");
+
+        yield return runner.Input.Play(QaPaths.Click(to));
+        yield return QaGame.Frames(3);
+        bool left = view != null && view.Current == OfficeView.OfficeFocus;
+        runner.Assert($"backplate.click.{step.name}", Owner, left, $"pc {(left ? "closed" : "still open")} after a click on the plate at {to}",
+            "a click on the Back to desk plate leaves the PC");
+    }
+
+    /// <summary>Why <paramref name="plate"/> (drawn in <paramref name="rect"/> on the screen) cannot be read now, or null: hidden, a group above it not opaque, not on the screen.</summary>
+    private static string PlateFault(Transform plate, Rect rect)
+    {
+        if (!plate.gameObject.activeInHierarchy)
+            return "the plate is hidden";
+        float alpha = 1f;
+        foreach (CanvasGroup group in plate.GetComponentsInParent<CanvasGroup>())
+        {
+            alpha *= group.alpha;
+            if (group.ignoreParentGroups)
+                break;
+        }
+        if (alpha < 0.99f)
+            return $"a group above the plate is at alpha {alpha:0.00}";
+        if (rect.width <= 2f || rect.height <= 2f || !new Rect(0f, 0f, Screen.width, Screen.height).Contains(rect.center))
+            return $"the plate is not on the screen ({rect})";
+        return null;
     }
 
     // -----------------------------
