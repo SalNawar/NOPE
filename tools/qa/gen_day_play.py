@@ -39,18 +39,24 @@ def traveller_day1(d, k, first):
     """Day 1 with the tutorial on: the case read by real input as person_d1 reads it (destination, valid until, photo)."""
     t = f'd{d:02d}_t{k}'
     steps = [
+        s('wait', f=2),
         s('counterDrag', name=f'{t}_passport', text='office'),
+        s('wait', f=2),
         s('key', key='Space'),
+        s('wait', f=1),
         s('personPick', text='Destination', name=f'{t}_dest'),
+        s('wait', f=1.2),
         s('personRulebook', name=f'{t}_rule'),
         s('personReadout', text='destination vs rule', name=f'{t}_readout_destination'),
         s('personPick', text='Valid Until', name=f'{t}_exp'),
+        s('wait', f=1.2),
         s('personCalendar', name=f'{t}_cal'),
         s('personReadout', text='valid until vs calendar', name=f'{t}_readout_expiry'),
         s('personFace', name=f'{t}_face'),
         s('personPick', text='Photo', name=f'{t}_photo'),
         s('personReadout', text='face vs photo', name=f'{t}_readout_photo'),
         s('key', key='Space'),
+        s('wait', f=1),
         s('personDecide'),
         s('stampView', n=1),
         s('personSettle'),
@@ -113,6 +119,7 @@ def scenario(d, last_day, queue, part, parts, lo, hi):
     ] + still_both(f'{D}_briefing') + [
         s('startShift'),
         s('dayGate', text='shift', f=30, name=f'{D}_briefing_closed'),
+        s('wait', f=1),
     ]
     if d == 1:
         steps += [s('personWatch')]

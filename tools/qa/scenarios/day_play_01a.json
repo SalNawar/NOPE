@@ -75,6 +75,10 @@
       "name": "d01_briefing_closed"
     },
     {
+      "op": "wait",
+      "f": 1
+    },
+    {
       "op": "personWatch"
     },
     {
@@ -98,18 +102,34 @@
       "op": "recStop"
     },
     {
+      "op": "wait",
+      "f": 2
+    },
+    {
       "op": "counterDrag",
       "name": "d01_t1_passport",
       "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
     },
     {
       "op": "key",
       "key": "Space"
     },
     {
+      "op": "wait",
+      "f": 1
+    },
+    {
       "op": "personPick",
       "text": "Destination",
       "name": "d01_t1_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
     },
     {
       "op": "personRulebook",
@@ -124,6 +144,10 @@
       "op": "personPick",
       "text": "Valid Until",
       "name": "d01_t1_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
     },
     {
       "op": "personCalendar",
@@ -151,6 +175,10 @@
     {
       "op": "key",
       "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
     },
     {
       "op": "personDecide"
@@ -234,18 +262,34 @@
       "name": "d01_traveller_2_arrived"
     },
     {
+      "op": "wait",
+      "f": 2
+    },
+    {
       "op": "counterDrag",
       "name": "d01_t2_passport",
       "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
     },
     {
       "op": "key",
       "key": "Space"
     },
     {
+      "op": "wait",
+      "f": 1
+    },
+    {
       "op": "personPick",
       "text": "Destination",
       "name": "d01_t2_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
     },
     {
       "op": "personRulebook",
@@ -260,6 +304,10 @@
       "op": "personPick",
       "text": "Valid Until",
       "name": "d01_t2_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
     },
     {
       "op": "personCalendar",
@@ -287,6 +335,10 @@
     {
       "op": "key",
       "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
     },
     {
       "op": "personDecide"
@@ -348,18 +400,34 @@
       "name": "d01_traveller_3_arrived"
     },
     {
+      "op": "wait",
+      "f": 2
+    },
+    {
       "op": "counterDrag",
       "name": "d01_t3_passport",
       "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
     },
     {
       "op": "key",
       "key": "Space"
     },
     {
+      "op": "wait",
+      "f": 1
+    },
+    {
       "op": "personPick",
       "text": "Destination",
       "name": "d01_t3_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
     },
     {
       "op": "personRulebook",
@@ -374,6 +442,10 @@
       "op": "personPick",
       "text": "Valid Until",
       "name": "d01_t3_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
     },
     {
       "op": "personCalendar",
@@ -401,6 +473,10 @@
     {
       "op": "key",
       "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
     },
     {
       "op": "personDecide"
@@ -462,18 +538,34 @@
       "name": "d01_traveller_4_arrived"
     },
     {
+      "op": "wait",
+      "f": 2
+    },
+    {
       "op": "counterDrag",
       "name": "d01_t4_passport",
       "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
     },
     {
       "op": "key",
       "key": "Space"
     },
     {
+      "op": "wait",
+      "f": 1
+    },
+    {
       "op": "personPick",
       "text": "Destination",
       "name": "d01_t4_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
     },
     {
       "op": "personRulebook",
@@ -488,6 +580,10 @@
       "op": "personPick",
       "text": "Valid Until",
       "name": "d01_t4_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
     },
     {
       "op": "personCalendar",
@@ -515,6 +611,10 @@
     {
       "op": "key",
       "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
     },
     {
       "op": "personDecide"

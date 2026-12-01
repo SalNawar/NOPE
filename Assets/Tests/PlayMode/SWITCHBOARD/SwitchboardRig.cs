@@ -236,6 +236,20 @@ public static class SwitchboardRig
             expect);
     }
 
+    /// <summary>The first (lowest nation, then lowest era) waiting route that no dial's PERIOD cord holds: a held route is sent by its dial once it opens, and a period jack takes one dial.</summary>
+    internal static bool NextCall(Switchboard board, out SwitchRoute route)
+    {
+        for (int d = 0; d < board.Destinations; d++)
+            for (int e = 0; e < board.Periods; e++)
+            {
+                route = new SwitchRoute(d, e);
+                if (board.Waiting(route) > 0 && board.PeriodJackHolder(route) < 0)
+                    return true;
+            }
+        route = default;
+        return false;
+    }
+
     /// <summary>What <paramref name="what"/> brings under which chevron of dial <paramref name="m"/>.</summary>
     private static GateGlyph Target(SwitchboardView view, Switchboard board, int m, string what, out int chevron)
     {
@@ -245,17 +259,16 @@ public static class SwitchboardRig
         {
             case "call":
                 chevron = GateDial.PlaceChevron;
-                for (int d = 0; d < board.Destinations; d++)
-                    if (board.WaitingAt(d) > 0)
-                        return new GateGlyph(GateGlyphKind.Nation, d);
-                throw new InvalidOperationException("boardDial call: no call waits.");
+                if (NextCall(board, out SwitchRoute next))
+                    return new GateGlyph(GateGlyphKind.Nation, next.Destination);
+                throw new InvalidOperationException("boardDial call: no call waits that no dial holds.");
             case "callEra":
             case "wrongEra":
                 int at = module.PlaceJack;
                 if (at < 0)
                     throw new InvalidOperationException($"boardDial {what}: dial {m} has no PLACE lock.");
                 for (int e = 0; e < board.Periods; e++)
-                    if (board.Waiting(new SwitchRoute(at, e)) > 0 == (what == "callEra"))
+                    if (board.Waiting(new SwitchRoute(at, e)) > 0 == (what == "callEra") && (what == "wrongEra" || board.PeriodJackHolder(new SwitchRoute(at, e)) < 0))
                         return new GateGlyph(GateGlyphKind.Era, e);
                 throw new InvalidOperationException($"boardDial {what}: no such era at nation {at}.");
             case "reset":
