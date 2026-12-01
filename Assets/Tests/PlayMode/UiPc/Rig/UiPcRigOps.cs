@@ -24,12 +24,15 @@ using UnityEngine.UI;
 /// <item><c>uipcRoom</c>: a click on the room beside the frame does not leave the PC (R3/R4: only Q and the bezel).</item>
 /// <item><c>uipcOnGlass</c>: Settings closed, then opened by Esc: on every frame of its open motion every shown window, and its close button, stays inside the glass (the desktop canvas; pc-settings-clip: the spring's overshoot carried the window past the glass's right edge).</item>
 /// <item><c>uipcBezel</c>: a click on the bezel leaves the PC (R3/R4: "press Q or click the bezel").</item>
+/// <item><c>uipcBackPlate</c>: the pointer goes from the glass to the bezel's "Back to desk" plate over 30 frames: the plate is shown, whole and on screen on every frame, stays where it is, grows once the pointer is on the bezel, and a click on it leaves the PC (W7).</item>
 /// <item><c>uipcPowerOn</c>: a right-click and Esc a few frames after Q, while the picture still powers on (the desktop's clicks wait for it): each is taken by the desktop, the PC stays open and Esc brings Settings forward, with full motion and with Reduced Motion, and the player's motion choice is put back whatever the passes did (R3/R4: "Esc = Settings everywhere").</item>
 /// <item><c>uipcFullMotion</c>: before the session records the PC's moves (pc_open, pc_close, pc_reverse_open, pc_reverse_close), Reduced Motion is off, so the recordings show the CRT line.</item>
 /// <item><c>uipcReverseOpen</c>: Q, then Q again 2 frames later, during the power-on: the frame fades out from where it is (BUG-32c, F1; CrtPower.Resume as PcFrame draws it).</item>
 /// <item><c>uipcReverseClose</c>: Q, then a click on the office's PC 2 frames later, during the collapse: the closing frame takes no click, so the PC opens again, and the picture powers on from the same line (BUG-32c, F1).</item>
 /// <item><c>uipcTray</c>: the tray clock reads the shift clock's time over today's date, the CRT clock plate is gone, no credits in the tray (BUG-20a, 21a).</item>
 /// <item><c>uipcWindows</c>: every app opened from the Start menu, and the F1 card (at least 8 windows); the taskbar names each open window by a button or counts it behind the chevron, nothing over the tray, and the chevron brings each waiting window forward in turn (BUG-21a).</item>
+/// <item><c>uipcClear</c>: Mail, Notes, Portals and Settings opened one after the other from Start (G3): each opens clear of the others (no other visible window under it by a quarter of the smaller), right of the desktop's icon band or flush right when it is wider than the room there (no icon label under it), and the idle strip is on for the painted CRT but not drawn on the glass (the stray cream card).</item>
+/// <item><c>uipcDock</c>: the Lens dock's names (G3): no name breaks inside a word, and every item lies inside the glass (TRANSCRI-PT, STRANDIN-G, GAZETTEE-R at 1280x1024).</item>
 /// <item><c>uipcOrder</c>: a double-click on an orderable Orders card places exactly one order, charged once (BUG-58a, UI-25).</item>
 /// <item><c>uipcEnter</c>: Enter on the chosen card acts once per press, and two quick presses act once (BUG-58a, CODE-117).</item>
 /// <item><c>uipcZoom</c>: Ctrl+= twice zooms the Orders tree to 150 %.</item>
@@ -61,12 +64,15 @@ public static class UiPcRigOps
         QaRunner.RegisterOp("uipcRoom", Room);
         QaRunner.RegisterOp("uipcOnGlass", OnGlass);
         QaRunner.RegisterOp("uipcBezel", Bezel);
+        QaRunner.RegisterOp("uipcBackPlate", BackPlate);
         QaRunner.RegisterOp("uipcPowerOn", PowerOn);
         QaRunner.RegisterOp("uipcFullMotion", FullMotion);
         QaRunner.RegisterOp("uipcReverseOpen", ReverseOpen);
         QaRunner.RegisterOp("uipcReverseClose", ReverseClose);
         QaRunner.RegisterOp("uipcWindows", Windows);
         QaRunner.RegisterOp("uipcSweep", Sweep);
+        QaRunner.RegisterOp("uipcClear", Clear);
+        QaRunner.RegisterOp("uipcDock", Dock);
         QaRunner.RegisterOp("uipcOrder", Order);
         QaRunner.RegisterOp("uipcEnter", Enter);
         QaRunner.RegisterOp("uipcZoom", Zoom);
@@ -828,6 +834,87 @@ public static class UiPcRigOps
         runner.Assert("bezel", Owner, left, $"pc {(left ? "closed" : "still open")} after a click at {point}", "a click on the bezel leaves the PC");
     }
 
+    /// <summary>
+    /// The bezel's "Back to desk" plate (W7; Saleh, 2026-11-30: "back to desk
+    /// button disapears and appears as you go to it in the pc"). The pointer
+    /// goes from the middle of the glass to the plate over 30 frames, across
+    /// the glass's edge and the bezel. On every frame the plate must be shown
+    /// whole (every group above it opaque) and on the screen, and keep its
+    /// centre; once the pointer is on it the plate has grown; a click on it
+    /// leaves the PC. The step's name tells the screen size in the ids.
+    /// </summary>
+    private static IEnumerator BackPlate(QaRunner runner, QaStep step)
+    {
+        OfficeViewController view = QaGame.Find<OfficeViewController>();
+        PcFrame frame = QaGame.Find<PcFrame>();
+        Transform plate = frame != null ? frame.transform.Find("Root/Frame/Hint") : null;
+        Transform glass = frame != null ? frame.transform.Find("Root/Frame/Glass") : null;
+        Vector2? from = glass != null ? QaGame.ScreenPoint(glass.gameObject) : null;
+        if (plate == null || !from.HasValue || !PcOpen(view))
+        {
+            runner.Assert($"backplate.{step.name}", Owner, false, "no open PC frame with a Back to desk plate", "the PC must be open in the office");
+            yield break;
+        }
+        yield return runner.Input.MoveTo(from.Value, 8);
+        yield return QaGame.Frames(10);
+        Rect rest = QaGame.ScreenRect(plate.gameObject) ?? Rect.zero;
+        Vector2 to = QaGame.ScreenPoint(plate.gameObject) ?? from.Value;
+
+        int frames = 0, hidden = 0;
+        float shift = 0f;
+        string firstFault = null;
+        IEnumerator move = runner.Input.MoveTo(to, 30);
+        while (move.MoveNext())
+        {
+            yield return move.Current;
+            frames++;
+            Rect now = QaGame.ScreenRect(plate.gameObject) ?? Rect.zero;
+            string fault = PlateFault(plate, now);
+            if (fault != null)
+            {
+                hidden++;
+                firstFault = firstFault ?? $"frame {frames}: {fault}";
+            }
+            shift = Mathf.Max(shift, Vector2.Distance(now.center, rest.center));
+        }
+        runner.Assert($"backplate.shown.{step.name}", Owner, frames == 30 && hidden == 0 && rest.width > 2f,
+            $"shown on {frames - hidden} of {frames} frames{(firstFault != null ? ", " + firstFault : string.Empty)}",
+            "the Back to desk plate is shown, whole and on the screen on every frame as the pointer goes from the glass to it");
+        runner.Assert($"backplate.still.{step.name}", Owner, shift <= 1.5f, $"the plate's centre moved {shift:0.0} px",
+            "the plate does not jump as the pointer goes to it");
+
+        yield return QaGame.Frames(15);
+        Rect hovered = QaGame.ScreenRect(plate.gameObject) ?? Rect.zero;
+        float grown = rest.width > 0f ? hovered.width / rest.width : 0f;
+        runner.Assert($"backplate.hover.{step.name}", Owner, grown >= 1.05f, $"the plate is {grown:0.00} times its rest width under the pointer",
+            "the plate answers the pointer: it grows while the pointer is on the bezel");
+
+        yield return runner.Input.Play(QaPaths.Click(to));
+        yield return QaGame.Frames(3);
+        bool left = view != null && view.Current == OfficeView.OfficeFocus;
+        runner.Assert($"backplate.click.{step.name}", Owner, left, $"pc {(left ? "closed" : "still open")} after a click on the plate at {to}",
+            "a click on the Back to desk plate leaves the PC");
+    }
+
+    /// <summary>Why <paramref name="plate"/> (drawn in <paramref name="rect"/> on the screen) cannot be read now, or null: hidden, a group above it not opaque, not on the screen.</summary>
+    private static string PlateFault(Transform plate, Rect rect)
+    {
+        if (!plate.gameObject.activeInHierarchy)
+            return "the plate is hidden";
+        float alpha = 1f;
+        foreach (CanvasGroup group in plate.GetComponentsInParent<CanvasGroup>())
+        {
+            alpha *= group.alpha;
+            if (group.ignoreParentGroups)
+                break;
+        }
+        if (alpha < 0.99f)
+            return $"a group above the plate is at alpha {alpha:0.00}";
+        if (rect.width <= 2f || rect.height <= 2f || !new Rect(0f, 0f, Screen.width, Screen.height).Contains(rect.center))
+            return $"the plate is not on the screen ({rect})";
+        return null;
+    }
+
     // -----------------------------
     // The taskbar (BUG-20a, 21a)
     // -----------------------------
@@ -951,6 +1038,120 @@ public static class UiPcRigOps
         runner.Assert("windows", Owner, counted && walked == waiting,
             $"{opened} apps opened from Start and the F1 card, {open} windows open; {shown} buttons + {waiting} behind the chevron; {overTray} over the tray; the chevron brought {walked}/{waiting} forward",
             "8 windows: labelled buttons plus \"» N\", nothing over the tray, the chevron brings each waiting window forward (BUG-21a)");
+    }
+
+    /// <summary>How much of the smaller rect the two share (0 to 1).</summary>
+    private static float Shared(Rect a, Rect b)
+    {
+        float w = Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin), h = Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin);
+        float smaller = Mathf.Min(a.width * a.height, b.width * b.height);
+        return w > 0f && h > 0f && smaller > 0f ? w * h / smaller : 0f;
+    }
+
+    /// <summary>Opens Mail, Notes, Portals and Settings one after the other and measures each against the others and the icon band; then the idle strip (asserts <c>clear</c> and <c>idle</c>).</summary>
+    private static IEnumerator Clear(QaRunner runner, QaStep step)
+    {
+        DesktopShell shell = QaGame.Find<DesktopShell>();
+        DesktopWindowManager manager = QaGame.Find<DesktopWindowManager>();
+        var config = manager != null ? (DesktopConfigSO)typeof(DesktopWindowManager).GetField("config", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(manager) : null;
+        Transform start = shell != null ? FindDeep(shell.transform, "StartButton") : null;
+        Transform menu = shell != null ? FindDeep(shell.transform, "StartMenu") : null;
+        if (start == null || menu == null || config == null)
+        {
+            runner.Assert("clear", Owner, false, "no Start button, menu or window manager", "the PC must be open in the office");
+            yield break;
+        }
+        string name = QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "pc" : step.name);
+        var faults = new List<string>();
+        int opened = 0;
+        foreach (string id in new[] { DesktopAppIds.Mail, DesktopAppIds.Notes, DesktopAppIds.Portals, DesktopAppIds.Settings })
+        {
+            yield return LensHome(runner);
+            yield return ClickObject(runner, start);
+            yield return QaGame.Frames(3);
+            Transform entry = menu.Find("App_" + id);
+            if (entry == null || !entry.gameObject.activeInHierarchy)
+            {
+                yield return runner.Input.Tap(Key.Escape);
+                continue;
+            }
+            yield return ClickObject(runner, entry);
+            yield return QaGame.Frames(120); // the open motion ends
+            opened++;
+            DesktopWindow front = manager.FocusedWindow;
+            Rect? own = front != null ? QaGame.ScreenRect(front.gameObject) : null;
+            Rect? layer = front != null ? QaGame.ScreenRect(front.transform.parent.gameObject) : null;
+            if (!own.HasValue || !layer.HasValue)
+            {
+                faults.Add(id + ": no window in front");
+                continue;
+            }
+            foreach (DesktopWindow other in OpenWindows())
+                if (other != front && !other.IsMinimised && !other.TryGetComponent(out InvestigationApp _)
+                    && QaGame.ScreenRect(other.gameObject) is Rect seen && Shared(own.Value, seen) >= config.windowCoverShare)
+                    faults.Add($"{id} piles on {other.Title}");
+            Rect units = ((RectTransform)front.transform.parent).rect, size = ((RectTransform)front.transform).rect;
+            float band = config.IconBand(units.width, units.height).AreaWidth;
+            float wantLeft = Mathf.Min(band, units.width - size.width) / units.width; // right of the icon band, or flush right when wider than the room there
+            float left = (own.Value.xMin - layer.Value.xMin) / layer.Value.width;
+            if (left < wantLeft - 0.003f)
+                faults.Add($"{id} opens {left * units.width:0} u from the left, over the icons (the band ends at {band:0}, a window of {size.width:0} u at {wantLeft * units.width:0} at the least)");
+            runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"clear_{id}_{name}_{Screen.width}x{Screen.height}.png"));
+            yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the window still");
+        }
+        runner.Assert("clear." + name, Owner, faults.Count == 0 && opened >= 3,
+            faults.Count == 0 ? $"{opened} windows opened one after the other: each clear of the others and of the icon band" : string.Join("; ", faults),
+            "a window opens clear of the windows and the icons (G3: no pile with cut words)");
+
+        Canvas canvas = manager.GetComponentInParent<Canvas>().rootCanvas;
+        Transform idle = FindDeep(canvas.transform, "IdleScreen");
+        float alpha = 1f;
+        if (idle != null)
+            foreach (CanvasGroup group in idle.GetComponentsInParent<CanvasGroup>())
+                alpha *= group.alpha;
+        bool on = idle != null && idle.gameObject.activeInHierarchy;
+        runner.Assert("idle." + name, Owner, on && alpha < 0.001f,
+            idle == null ? "no idle strip" : $"idle strip {(on ? "on" : "off")} for the painted CRT, drawn at alpha {alpha:0.##} on the glass",
+            "between travellers the idle strip stays on for the desk's painted CRT but is not drawn on the PC glass (G3: the stray cream card)");
+        foreach (DesktopWindow w in OpenWindows())
+            w.Close();
+        yield return QaGame.Frames(30);
+    }
+
+    /// <summary>The Lens dock's names: no name breaks inside a word and no item lies outside the glass (asserts <c>dock</c>).</summary>
+    private static IEnumerator Dock(QaRunner runner, QaStep step)
+    {
+        LensDock dock = QaGame.Find<LensDock>();
+        Rect? glass = dock != null ? QaGame.ScreenRect(dock.GetComponentInParent<Canvas>().rootCanvas.gameObject) : null;
+        Transform row = dock != null ? FindDeep(dock.transform, "Row") : null;
+        if (row == null || !glass.HasValue)
+        {
+            runner.Assert("dock." + QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "pc" : step.name), Owner, false, "no Lens dock", "the Lens screen must show with a case");
+            yield break;
+        }
+        yield return QaGame.Frames(10);
+        var faults = new List<string>();
+        int items = 0;
+        foreach (Transform item in row)
+        {
+            if (!item.gameObject.activeInHierarchy || !item.name.StartsWith("Item_"))
+                continue;
+            items++;
+            TMP_Text label = item.Find("Label").GetComponent<TMP_Text>();
+            label.ForceMeshUpdate();
+            TMP_TextInfo info = label.textInfo;
+            for (int line = 0; line + 1 < info.lineCount; line++)
+            {
+                char before = info.characterInfo[info.lineInfo[line + 1].firstCharacterIndex - 1].character;
+                if (!char.IsWhiteSpace(before) && before != '-')
+                    faults.Add($"'{label.text}' breaks inside a word at {label.fontSize:0.#} u");
+            }
+            if (QaGame.ScreenRect(item.gameObject) is Rect at && (at.xMin < glass.Value.xMin - 1f || at.xMax > glass.Value.xMax + 1f))
+                faults.Add($"'{label.text}' lies outside the glass");
+        }
+        runner.Assert("dock." + QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "pc" : step.name), Owner, items >= 8 && faults.Count == 0,
+            faults.Count == 0 ? $"{items} dock names, none broken inside a word, all on the glass" : string.Join("; ", faults),
+            "a dock name shrinks to fit before it breaks (G3: TRANSCRI-PT, STRANDIN-G, GAZETTEE-R)");
     }
 
     /// <summary>The Lens case screen covers the taskbar: while it shows, it goes Home (InvestigationApp.Home, what its Home key does), so that the taskbar takes the next click; the window stays open behind the desktop. Rig housekeeping, not a press: two objects are named HomeButton, and the window can show some frames after its click.</summary>

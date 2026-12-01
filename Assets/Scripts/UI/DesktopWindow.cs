@@ -118,6 +118,24 @@ public sealed class DesktopWindow : MonoBehaviour
         manager.Focus(this);
     }
 
+    private bool _placed;
+
+    /// <summary>
+    /// The window's first place (once, on its first show; a centred window
+    /// shifts right of the desktop's icon band by WindowPlace.FirstShift, so a
+    /// window that fits there covers no icon and a wider one covers the fewest).
+    /// A maximised or stretched window stays.
+    /// </summary>
+    public void PlaceFirst(float band)
+    {
+        if (_placed || window == null || _maximised || !(window.parent is RectTransform layer) || window.anchorMin != window.anchorMax)
+            return;
+        _placed = true;
+        float shift = WindowPlace.FirstShift(window.rect.width, layer.rect.width, band);
+        if (shift > 0f)
+            UiAppear.Place(gameObject, () => window.anchoredPosition += new Vector2(shift, 0f));
+    }
+
     /// <summary>
     /// Moves the window inside the window layer (RectClamp.Window): a window
     /// past an edge comes back just inside, one wider than the layer shrinks

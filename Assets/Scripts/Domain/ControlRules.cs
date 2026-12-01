@@ -182,7 +182,7 @@ public static class ControlRules
     /// <summary>The default of GameConfigSO.escBacksOutFirst (D13, UI-23): true, the first Esc backs out of an open mode and Esc opens Settings only from the plain desk; false, the rule of 2026-10-20 (Esc keeps every mode and opens Settings).</summary>
     public const bool EscBacksOutFirst = true;
 
-    /// <summary>The inspect key as printed on the red button and the card.</summary>
+    /// <summary>The inspect key as printed on the INSPECT plate's keycap and the card.</summary>
     public const string InspectKey = "SPACE";
 
     /// <summary>The stamp rack's key as printed on its grey tab and the card.</summary>

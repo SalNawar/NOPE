@@ -14,17 +14,19 @@ using UnityEngine.UI;
 /// anywhere on the document"). The rack stands on its own home off the paper
 /// mat (Saleh's D4, the desk plan v2 of 2026-10-18, after his 1018a playtest:
 /// "we need a better location for the stamp drawer it is in the way";
-/// DeskLayoutSettings.stampRack, laid by the office binder: Lay); it rests
-/// closed toward the chair, out of frame, and slides to that home when the desk view
-/// is on (MoveDrawer; 2026-11-28: "the stamp drawer is always visible??"); laid, it gets a drawn contact shadow in the cel kit's ink
+/// DeskLayoutSettings.stampRack, laid by the office binder: Lay); it stands
+/// there in every view, a case or none (2026-11-30, Saleh: "why is it not
+/// visible by default"; it no longer slides in or out); laid, it gets a drawn contact shadow in the cel kit's ink
 /// under its footprint (PaperDepth.Shadow, as the papers have). Its brass
 /// mechanism (BrassDrawer: a lever, a rack and pinion, a cradle per dater)
 /// stands the daters up the moment a case begins, DENIED then APPROVED, each
 /// locking upright with a click, and folds them down as it ends
 /// (DrawerSequence's cradles; the drawer's old invisible slide, which held
-/// them back about 0.34 s a case, is gone: BUG-73b). The tab on the screen's
+/// them back about 0.34 s a case, is gone: BUG-73b). The daters act in the
+/// desk view only: a press on one in the office view takes the player to the
+/// stamps' view (PressDead). The tab on the screen's
 /// top edge ("STAMPS" beside "TAB") and the TAB key (OfficeControls) take the
-/// player to the reading view, and the daters lift in their cradles to
+/// player to the reading view too, and the daters lift in their cradles to
 /// answer (ToggleRack; TAB again goes back; the tab shows in the office view
 /// only; whether the reading view frames the rack is CAM's LensFit, asked
 /// for in docs/pending/STAMP.md). A dater takes input once its
@@ -88,7 +90,7 @@ public sealed class DeskStampTray : MonoBehaviour
     /// <summary>The desk plane (the daters are dragged over it).</summary>
     [SerializeField] private DeskSurface surface;
 
-    /// <summary>The rack in the office (the brass drawer or the built lip, the two daters): shown when the desk view is on (MoveDrawer), else closed out of frame toward the chair.</summary>
+    /// <summary>The rack in the office (the brass drawer or the built lip, the two daters): always shown on its home (Lay).</summary>
     [SerializeField] private Transform rack;
 
     /// <summary>The brass drawer's mechanism on the rack (optional: the built rack has none; its daters stand all the time).</summary>
@@ -452,9 +454,6 @@ public sealed class DeskStampTray : MonoBehaviour
             return;
         rack.localScale = Vector3.one * config.stampDrawerScale;
         rack.position -= Vector3.up * Underside();
-        _laidAt = rack.position;
-        _laidNear = -frame.Forward; // the desk's way toward the chair (the rack itself is turned by its bay's yaw)
-        _laid = true;
         rack.gameObject.SetActive(true);
         LayShadow();
     }
@@ -728,7 +727,7 @@ public sealed class DeskStampTray : MonoBehaviour
             deskView.Return();
         else
         {
-            deskView.ShowRack(); // D81: from the office view it tilts in on the rack; from the mat framing it pans to the rack (the drawer opens with the view: MoveDrawer)
+            deskView.ShowRack(); // D81: from the office view it tilts in on the rack; from the mat framing it pans to the rack
             Present();
         }
     }
@@ -789,6 +788,9 @@ public sealed class DeskStampTray : MonoBehaviour
             tab.gameObject.SetActive(shown);
         tab.interactable = _live;
     }
+
+    /// <summary>The STAMPS tab's rectangle (OfficeControls clones its plate for the INSPECT plate), or null without a tab.</summary>
+    public RectTransform TabRect => tab != null ? (RectTransform)tab.transform : null;
 
     /// <summary>The paper that takes the verdict (-1: none, nobody here).</summary>
     public int Passport => _passport;
@@ -1555,7 +1557,7 @@ public sealed class DeskStampTray : MonoBehaviour
     {
         MotionKnobs knobs = UiMotion.Knobs;
         Transform root = handle.Click.transform;
-        bool usable = Usable(handle) && !UiMotion.Amount.Still;
+        bool usable = Standing(handle) && !UiMotion.Amount.Still;
         bool over = usable && hand.HasValue && handle.Box != null && handle.Box.enabled && handle.Box.Raycast(pointer, out _, AimLength);
         handle.Lift.Target = over ? 1f : 0f;
         float near = float.MaxValue;
@@ -1623,92 +1625,6 @@ public sealed class DeskStampTray : MonoBehaviour
         handle.Returning = true;
     }
 
-    /// <summary>The drawer's slide: 0 closed (under the desk's near edge, out of frame), 1 out.</summary>
-    private Spring _slide = Spring.At(0f);
-
-    /// <summary>Where the rack was laid (its place when out), the way toward the chair, and whether it was laid.</summary>
-    private Vector3 _laidAt, _laidNear;
-    private bool _laid, _wasOpen, _out, _hidden;
-
-    /// <summary>How far toward the chair the closed drawer rests (metres): DeskConfigSO.stampDrawerReach at least, more where a view sees further (OutOfFrameReach).</summary>
-    private float _reach;
-
-    /// <summary>The rack's renderers (gathered when the drawer opens or closes; the painted look is worn after Lay).</summary>
-    private Renderer[] _rackRenderers = System.Array.Empty<Renderer>();
-
-    /// <summary>
-    /// The stamp drawer (Saleh: "the stamp drawer is always visible??", "a heavy
-    /// brass drawer ... as the drawer opens when you summon the stamps"): it
-    /// rests closed toward the chair, past the near edge of every view's frame, until the desk view
-    /// is on with a case open (<paramref name="open"/>; <paramref name="away"/>:
-    /// a dater is out, so it stays out). It slides up on a heavy spring and one
-    /// drawer_open cue plays as it starts; the daters take input once it is out.
-    /// </summary>
-    private void MoveDrawer(float dt, bool open, bool away)
-    {
-        if (!_laid || config == null)
-            return;
-        bool want = open || away;
-        if (want != _wasOpen || _rackRenderers.Length == 0)
-        {
-            bool opening = want && !_wasOpen, closing = !want && _wasOpen;
-            _wasOpen = want;
-            _rackRenderers = rack.GetComponentsInChildren<Renderer>(true);
-            if (opening)
-            {
-                _reach = Mathf.Max(_reach, OutOfFrameReach());
-                Sounds.Play(SoundCues.DrawerOpen);
-            }
-            else if (closing)
-                Sounds.Play(SoundCues.DrawerClose); // the shut drawer was silent (stamp_drawer sound red)
-        }
-        _slide.Target = want ? 1f : 0f;
-        if (UiMotion.Amount.Still)
-            _slide.Snap(_slide.Target);
-        else
-            _slide.Step(dt, config.stampDrawerSlide);
-        float out01 = Mathf.Clamp01(_slide.Value);
-        rack.position = _laidAt + _laidNear * (Mathf.Max(_reach, config.stampDrawerReach) * (1f - out01));
-        bool hide = !want && out01 < 0.002f;
-        if (hide != _hidden)
-        {
-            _hidden = hide;
-            foreach (Renderer r in _rackRenderers)
-                if (r != null)
-                    r.enabled = !hide;
-        }
-        bool isOut = want && out01 >= 0.97f;
-        if (isOut != _out)
-        {
-            _out = isOut;
-            Show();
-        }
-    }
-
-    /// <summary>
-    /// The least rest distance toward the chair (from DeskConfigSO.stampDrawerReach up, in 0.1 m steps)
-    /// at which the whole rack is outside the main camera's frame, measured as the drawer starts to
-    /// open (the camera is still in the view it closes back to). Run 5 measured it: 1.6 m hides it at
-    /// 16:9 but the 5:4 office view sees the rack there.
-    /// </summary>
-    private float OutOfFrameReach()
-    {
-        Camera cam = Camera.main;
-        if (cam == null || !BoxBounds(out Bounds box))
-            return config.stampDrawerReach;
-        Plane[] planes = GeometryUtility.CalculateFrustumPlanes(cam);
-        for (float d = config.stampDrawerReach; d < 8f; d += 0.1f)
-        {
-            Vector3 shift = _laidAt + _laidNear * d - rack.position;
-            var seen = new Bounds(rack.TransformPoint(box.center) + shift, Vector3.zero);
-            for (int i = 0; i < 8; i++)
-                seen.Encapsulate(rack.TransformPoint(new Vector3((i & 1) == 0 ? box.min.x : box.max.x, (i & 2) == 0 ? box.min.y : box.max.y, (i & 4) == 0 ? box.min.z : box.max.z)) + shift);
-            if (!GeometryUtility.TestPlanesAABB(planes, seen))
-                return d;
-        }
-        return 8f;
-    }
-
     /// <summary>
     /// The cradles this frame (DrawerSequence on MotionKnobs' cradle tunings;
     /// a snap under Reduced Motion): up while a case is open (the passport
@@ -1721,8 +1637,7 @@ public sealed class DeskStampTray : MonoBehaviour
         bool away = false;
         foreach (Handle h in _handles)
             away |= h == _carried || h.Stroke != Stroke.None || h.Returning;
-        bool open = _passport >= 0; // the cradles stand on the case's first frame (R6, BUG-73b), the drawer out or not
-        MoveDrawer(dt, open && (deskView == null || deskView.IsOn), away); // the drawer stays out for the whole case in the desk view: shut, it leaves the shell's bare bay, a dark torn box (G5; Saleh: "why is it not visible by default")
+        bool open = _passport >= 0; // the cradles stand on the case's first frame (R6, BUG-73b)
         if (drawer == null || (_drawer.Closed && !open))
             return;
         DrawerEvents events = _drawer.Step(dt, open, UiMotion.Knobs, UiMotion.Amount.Still, away);
@@ -1763,18 +1678,15 @@ public sealed class DeskStampTray : MonoBehaviour
         Changed?.Invoke();
     }
 
-    /// <summary>True while <paramref name="handle"/> takes input: the daters are live, its cradle is locked upright (the built rack's daters stand all the time) and it is not mid-stroke (a re-grab can never cut a stroke: BUG-40a).</summary>
-    private bool Usable(Handle handle) => Standing(handle) && (_out || !_laid);
-
-    /// <summary>True while <paramref name="handle"/> stands for the player: Usable, but the drawer may still be on its way out (Present kicks it then).</summary>
+    /// <summary>True while <paramref name="handle"/> takes input: the daters act, its cradle is locked upright (the built rack's daters stand all the time) and it is not mid-stroke (a re-grab can never cut a stroke: BUG-40a).</summary>
     private bool Standing(Handle handle) => _acts && !_deadHold && (drawer == null || _drawer.Locked(handle.Lane)) && handle.Stroke == Stroke.None;
 
-    /// <summary>The daters' input (Usable) and the hint: a note while it lasts; else, a dater carried, to let it go on the passport, or (stamped) to hand the papers back on the counter.</summary>
+    /// <summary>The daters' input (Standing) and the hint: a note while it lasts; else, a dater carried, to let it go on the passport, or (stamped) to hand the papers back on the counter.</summary>
     private void Show()
     {
         foreach (Handle handle in _handles)
         {
-            bool usable = Usable(handle);
+            bool usable = Standing(handle);
             if (handle.Click != null)
                 handle.Click.Interactable = usable;
             if (handle.Drag != null && handle.Drag.enabled != usable)

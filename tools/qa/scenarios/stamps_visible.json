@@ -1,0 +1,117 @@
+{
+  "name": "stamps_visible",
+  "owner": "stamps-visible",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "stamps-visible (U3-stamps-visible; Saleh 2026-11-30: 'why is it not visible by default'). Day 1, case 1, no key pressed. The APPROVED and DENIED daters each have a renderer on and a screen box inside the screen in the office view and in the desk view, before and after the stamp. The office view's press on the rack (a real click) takes the player to the stamps' view; the dater stamps the passport there."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "d1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "stampSeen",
+      "name": "office_before",
+      "n": 0
+    },
+    {
+      "op": "still",
+      "name": "stamps_office_before"
+    },
+    {
+      "op": "stampPressRack",
+      "text": "Approved"
+    },
+    {
+      "op": "stampSeen",
+      "name": "desk_before",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "stamps_desk_before"
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "stamped"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "stampSeen",
+      "name": "desk_after",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "stamps_desk_after"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "stampSeen",
+      "name": "office_after",
+      "n": 0
+    },
+    {
+      "op": "still",
+      "name": "stamps_office_after"
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}

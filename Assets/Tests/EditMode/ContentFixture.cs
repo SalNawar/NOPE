@@ -55,6 +55,16 @@ public static class ContentFixture
         return lines;
     }
 
+    /// <summary>The longest origin label a traveller can name ("Place (Era)", OriginLabels.Format of every published place and its era's name): the {place} of a claim line.</summary>
+    public static string LongestOriginLabel()
+    {
+        ContentNode root = Root();
+        Dictionary<string, string> eras = root.Get("eras").Items.ToDictionary(e => Text(e, "id"), e => Text(e, "displayName"));
+        return root.Get("places").Items
+            .Select(p => OriginLabels.Format(Text(p, "displayName"), eras.TryGetValue(Text(p, "era"), out string era) ? era : null))
+            .OrderByDescending(l => l.Length).First();
+    }
+
     /// <summary>The most characters a traveller line may hold in the transcript (interview.maxLineChars).</summary>
     public static int MaxLineChars() => int.Parse(Text(Root().Get("interview"), "maxLineChars"));
 

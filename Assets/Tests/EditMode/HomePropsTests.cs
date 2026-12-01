@@ -56,4 +56,57 @@ public class HomePropsTests
             Assert.LessOrEqual(b[1] + b[3], HomeProps.PlateH, id);
         }
     }
+
+    [Test]
+    public void EveryWallPropStandsOnTheShelfLine()
+    {
+        int walls = 0;
+        foreach (string id in HouseUpgrades)
+        {
+            if (!HomeProps.OnShelf(id))
+                continue;
+            walls++;
+            int[] b = HomeProps.Bounds(id);
+            int[] ledge = HomeProps.Ledge(id);
+            Assert.AreEqual(HomeProps.ShelfY, b[1] + b[3], $"{id} does not stand on the shelf line");
+            Assert.AreEqual(b[1] + b[3], ledge[1], $"{id}: gap between base and ledge");
+            Assert.LessOrEqual(ledge[0], b[0], id);
+            Assert.GreaterOrEqual(ledge[0] + ledge[2], b[0] + b[2], id);
+        }
+        Assert.AreEqual(9, walls);
+    }
+
+    [Test]
+    public void NoLedgeTouchesAnotherPropTheBedThePanelOrTheHudAndAllShowInAFiveByFourFrame()
+    {
+        foreach (string id in HouseUpgrades)
+        {
+            if (!HomeProps.OnShelf(id))
+                continue;
+            int[] ledge = HomeProps.Ledge(id);
+            foreach (int[] box in HomeProps.KeepOut)
+                Assert.IsFalse(HomeProps.Overlap(ledge, box), $"ledge of {id} overlaps keep-out {string.Join(",", box)}");
+            foreach (string other in HouseUpgrades)
+                Assert.IsFalse(HomeProps.Overlap(ledge, HomeProps.Bounds(other)), $"ledge of {id} overlaps {other}");
+            Assert.GreaterOrEqual(ledge[0], HomeProps.SafeX[0], id);
+            Assert.LessOrEqual(ledge[0] + ledge[2], HomeProps.SafeX[1], id);
+        }
+    }
+
+    [Test]
+    public void EveryPropHasAContactShadowCentredOnItsBase()
+    {
+        foreach (string id in HouseUpgrades)
+        {
+            int[] b = HomeProps.Bounds(id);
+            int[] s = HomeProps.Shadow(id);
+            Assert.Greater(s[2], 0, id);
+            int centre = s[1] + s[3] / 2;
+            Assert.LessOrEqual(System.Math.Abs(centre - (b[1] + b[3])), 4, $"{id}: shadow is not on the base");
+            Assert.GreaterOrEqual(s[0], b[0] - b[2] / 10, id);
+            Assert.LessOrEqual(s[0] + s[2], b[0] + b[2] + b[2] / 10, id);
+        }
+        Assert.AreEqual(0, HomeProps.Shadow("none")[2]);
+        Assert.AreEqual(0, HomeProps.Ledge("house_veg_box")[2]);
+    }
 }

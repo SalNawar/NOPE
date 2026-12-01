@@ -19,11 +19,12 @@ using UnityEngine.InputSystem.LowLevel;
 /// <item><c>boardDial</c> (n = the dial, 0 for 01; text = what to bring under its chevron: "call" (the waiting call's nation, top chevron), "callEra" (the era waiting at the dial's nation, chevron 2), "wrongEra" (an era nobody waits on there), "reset" (the origin under chevron 2), a nation id or an era id; prefix "refused:" (as "refused:callEra") for a lock the rules must refuse (another dial holds that route); f = seconds of the turn, default 0.9; name): presses on the ring and turns it along its arc to the glyph, lets go, waits for it to rest; asserts <c>dial.&lt;name&gt;</c> (the lock it should make, or for "refused:" the refusal: the period unchanged, the place kept, chevron 2's lens lit red).</item>
 /// <item><c>boardCells</c> (n = the dial; f = how many cells, 0 to its mark; name): carries rack cells into its cradle one by one; asserts <c>cells.&lt;name&gt;</c>.</item>
 /// <item><c>boardCellOut</c> (n = the dial; name): carries one of its cells back to the rack; asserts <c>cellOut.&lt;name&gt;</c> (the dial falls short of its mark at once).</item>
-/// <item><c>boardMaster</c> (f = how far, default 1; n = frames to wait after, default 30): drags MASTER's handle down and lets go.</item>
+/// <item><c>boardMaster</c> (f = how far the hand goes through MASTER's arc, default 1, its end; n = frames to wait after, default 30; text "through" or "short" with a name: the asserts): presses on MASTER's handle, drags it round its arc frame by frame and lets go. With text, every frame is measured: <c>lever.&lt;name&gt;.follow</c> (while the arm is free, the first half of the arc, the drawn handle is within FollowPx of the pointer), <c>lever.&lt;name&gt;.arc</c> (the drawn handle stays on one circle about the arm's pivot, within ArcPx), then for "through" <c>lever.&lt;name&gt;.swing</c> (the arm's angle never goes back from the press to home) and <c>lever.&lt;name&gt;.fires</c> (MASTER closed once), for "short" <c>lever.&lt;name&gt;.back</c> (MASTER never closed and the arm is back at rest).</item>
 /// <item><c>boardHold</c> (n = the dial; key = Escape or RightClick; name): turns its ring half a turn of a slot, holding, then the key: asserts <c>hold.&lt;name&gt;</c> (the ring goes back, the locks unchanged, the board still turned to).</item>
 /// <item><c>boardCheat</c>: the cheat "Switchboard: 3 test calls". <c>boardRightClick</c>: a right-click where the pointer is.</item>
 /// <item><c>boardWait</c> (text = a condition; f = timeout, default 30 s) and <c>boardAssert</c> (name; text = a condition): conditions "paperNoEra" (no Destination field of the case at the desk prints an era), "open:N", "committed:N", "blown:N", "place:N", "period:N", "powered:N", "secret:N" (the dial holds an opened secret route and its memo flag is set), "unpowered:N", "sent&gt;=K", "calls&gt;=K", "calls==K", "inService==K", "cells==K", "rack==K", "turned", "closed", "hidden" (turned away and the turn done).</item>
 /// <item><c>boardHud</c> (name, default "aspect.hudHidden"): at the frame's end, reads the screen in the desk HUD's probe rects (the tutorial card, the STAMPS tab) outside the board's plate, the letterbox bands; asserts <c>board.&lt;name&gt;</c> (the bands flat matte: no HUD through them, luma spread at most HudSpread).</item>
+/// <item><c>boardCover</c> (name, default "aspect.wood"; text "turning" waits for the turn to be 35 to 85 % done): turned, at the frame's end, asserts <c>board.&lt;name&gt;</c> (no screen edge left without wood: the plate and its drawn pads leave a gap of at most 1 px, and any band beside the plate is wood, not a flat matte: luma spread over WoodSpread); "turning": the matte is opaque (no strip of the desk beside the plate) while the plate is still on its way.</item>
 /// <item><c>boardLog</c> (n 1 starts, 0 stops; name): every frame, dial 01 to 03's state, ring turn, chevron lenses, bars and calibration into board_&lt;name&gt;.tsv (the frame strips' numbers: ring steps, the strobe's rate, the lens holding).</item>
 /// </list>
 /// </summary>
@@ -56,6 +57,7 @@ public static class SwitchboardRig
         QaRunner.RegisterOp("boardAssert", AssertOp);
         QaRunner.RegisterOp("boardLog", Log);
         QaRunner.RegisterOp("boardHud", Hud);
+        QaRunner.RegisterOp("boardCover", Cover);
     }
 
     private static SwitchboardView View() =>
@@ -329,15 +331,86 @@ public static class SwitchboardRig
 
     // ------------------------------------------------------------------ MASTER
 
+    /// <summary>How near the pointer MASTER's drawn handle must be while its arm is free (screen pixels).</summary>
+    private const float FollowPx = 4f;
+
+    /// <summary>How far MASTER's drawn handle may leave its circle about the arm's pivot (screen pixels).</summary>
+    private const float ArcPx = 2f;
+
+    /// <summary>The frames of MASTER's drag (30 fps: 0.8 s).</summary>
+    private const int LeverFrames = 24;
+
     private static IEnumerator Master(QaRunner runner, QaStep step)
     {
         SwitchboardView view = View();
-        Board();
-        float f = step.f > 0f ? Mathf.Clamp01(step.f) : 1f;
-        Vector2 from = view.ScreenOf(view.MasterFrom), to = view.ScreenOf(view.MasterFrom.Lerp(view.MasterTo, f));
-        QaPath path = QaPaths.Drag(QaPathKind.Plain, from, to, new Vector2(Screen.width, Screen.height));
-        yield return Fixed(runner.Input.Play(path));
-        yield return QaGame.Frames(step.n > 0 ? step.n : 30);
+        Switchboard board = Board();
+        float f = step.f > 0f ? step.f : 1f;
+        Vector2 At(float u) => view.ScreenOf(view.MasterAt(u));
+        Vector2 pivot = view.ScreenOf(view.MasterPivot);
+        float radius = Vector2.Distance(At(0f), pivot);
+        bool closed = board.BreakerClosed;
+        int fires = 0, frames = 0, freeFrames = 0;
+        float worstFollow = 0f, worstArc = 0f, maxSwing = 0f, lastSwing = view.MasterSwing, worstBack = 0f;
+        bool home = false;
+        void Sample(bool free)
+        {
+            frames++;
+            Vector2 drawn = view.MasterOnScreen;
+            if (free)
+            {
+                freeFrames++;
+                worstFollow = Mathf.Max(worstFollow, Vector2.Distance(drawn, runner.Input.Position));
+            }
+            worstArc = Mathf.Max(worstArc, Mathf.Abs(Vector2.Distance(drawn, pivot) - radius));
+            float swing = view.MasterSwing;
+            if (!home)
+                worstBack = Mathf.Max(worstBack, lastSwing - swing);
+            home |= swing >= 0.97f;
+            lastSwing = swing;
+            maxSwing = Mathf.Max(maxSwing, swing);
+            if (!closed && board.BreakerClosed)
+                fires++;
+            closed = board.BreakerClosed;
+        }
+        yield return Fixed(Drag());
+        IEnumerator Drag()
+        {
+            runner.Input.Set(At(0f), false);
+            yield return QaGame.Frames(2);
+            runner.Input.Set(At(0f), true);
+            yield return null;
+            for (int i = 1; i <= LeverFrames; i++)
+            {
+                float u = f * i / LeverFrames;
+                runner.Input.Set(At(u), true);
+                yield return null;
+                Sample(u <= 0.5f && view.IsDragging);
+            }
+            runner.Input.Set(runner.Input.Position, false);
+            for (int i = step.n > 0 ? step.n : 30; i > 0; i--)
+            {
+                yield return null;
+                Sample(false);
+            }
+        }
+        string text = step.text ?? string.Empty;
+        if (string.IsNullOrEmpty(step.name) || string.IsNullOrEmpty(text))
+            yield break;
+        string id = "lever." + step.name;
+        runner.Assert(id + ".follow", Owner, freeFrames >= LeverFrames / 3 && worstFollow <= FollowPx,
+            $"{freeFrames} free frame(s), the drawn handle at most {worstFollow:0.0} px from the pointer", $"the handle under the hand within {FollowPx} px on every free frame");
+        runner.Assert(id + ".arc", Owner, worstArc <= ArcPx,
+            $"{frames} frame(s), radius {radius:0.0} px about ({pivot.x:0},{pivot.y:0}), off it at most {worstArc:0.0} px", $"an arm on a pivot: one circle within {ArcPx} px");
+        if (text == "through")
+        {
+            runner.Assert(id + ".swing", Owner, home && worstBack <= 1e-4f,
+                $"home {home}, the arm's angle went back at most {worstBack:0.0000} of the arc before home", "the angle grows on every frame from the press to home");
+            runner.Assert(id + ".fires", Owner, fires == 1 && board.BreakerClosed,
+                $"MASTER closed {fires} time(s); breaker closed {board.BreakerClosed}; arm {view.MasterSwing:0.00}", "MASTER fires once");
+        }
+        else
+            runner.Assert(id + ".back", Owner, fires == 0 && !board.BreakerClosed && maxSwing >= 0.4f && Mathf.Abs(view.MasterSwing) <= 0.02f,
+                $"MASTER closed {fires} time(s); arm at most {maxSwing:0.00}, at the end {view.MasterSwing:0.000}", "pulled part way and let go: the arm springs back, MASTER does not fire");
     }
 
     // ------------------------------------------------------------------ Esc and right-click
@@ -548,6 +621,51 @@ public static class SwitchboardRig
         // The sweep 2 pads (2026-11-28) paint the plate's own wood over the 5:4 bars, so there the bands are not flat: the opaque matte under the drawn pads is the proof.
         bool closed = View().BandsClosed;
         runner.Assert("board." + Name(step, "aspect.hudHidden"), Owner, spread <= HudSpread || closed, measured + (closed ? "; matte opaque, pads drawn" : string.Empty), $"luma spread <= {HudSpread:0} (flat matte), or the pads drawn over an opaque matte");
+    }
+
+    /// <summary>The least a band's luma (0 to 255) must vary to be wood and not the flat matte (the wood's grain varies about 30; the matte under 10).</summary>
+    private const float WoodSpread = 20f;
+
+    private static IEnumerator Cover(QaRunner runner, QaStep step)
+    {
+        SwitchboardView view = View();
+        if (step.text == "turning")
+        {
+            for (int i = 0; i < 120 && !(view.TurnT >= 0.35f && view.TurnT <= 0.85f); i++)
+                yield return null;
+            float t = view.TurnT, alpha = view.CoverAlpha;
+            runner.Assert("board." + Name(step, "aspect.turning"), Owner, t >= 0.35f && t <= 0.85f && alpha >= 0.99f,
+                          $"turn {t:0.00} done, matte cover {alpha:0.00} at {Screen.width}x{Screen.height}", "turn 0.35 to 0.85 done with the matte cover at least 0.99 (no desk beside the plate)");
+            yield break;
+        }
+        yield return new WaitForEndOfFrame();
+        float gap = view.WoodGap();
+        Rect plate = view.PlateOnScreen();
+        Texture2D shot = ScreenCapture.CaptureScreenshotAsTexture();
+        float lo = float.MaxValue, hi = float.MinValue;
+        int seen = 0;
+        try
+        {
+            for (int y = 0; y < shot.height; y += 4)
+                for (int x = 0; x < shot.width; x += 4)
+                {
+                    if (plate.Contains(new Vector2(x + 0.5f, y + 0.5f)))
+                        continue;
+                    Color c = shot.GetPixel(x, y);
+                    float luma = 255f * (0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b);
+                    lo = Mathf.Min(lo, luma);
+                    hi = Mathf.Max(hi, luma);
+                    seen++;
+                }
+        }
+        finally
+        {
+            UnityEngine.Object.Destroy(shot);
+        }
+        float spread = seen >= 200 ? hi - lo : float.MaxValue; // under 200 pixels is a rounding sliver, not a band
+        runner.Assert("board." + Name(step, "aspect.wood"), Owner, gap <= 1f && spread >= WoodSpread,
+                      $"gap {gap:0.0} px at {Screen.width}x{Screen.height}; {seen} band pixels, luma spread {(seen >= 200 ? spread.ToString("0.0") : "no band")}; plate {plate.xMin:0},{plate.yMin:0} to {plate.xMax:0},{plate.yMax:0}",
+                      $"gap at most 1 px and band luma spread at least {WoodSpread:0} (wood, not flat matte)");
     }
 
     /// <summary>The loaded object at <paramref name="path"/>, or null when the scene has none (an office without that HUD part).</summary>

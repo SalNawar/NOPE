@@ -195,10 +195,10 @@ public sealed class UvTorch : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     }
 
     /// <summary>How high over the desk the pointer holds the grip (DeskConfigSO.uvHoldHeight).</summary>
-    private float HoldHeight => _hardware != null && _hardware.Config != null ? _hardware.Config.uvHoldHeight : 0.14f;
+    private float HoldHeight => _hardware != null && _hardware.Config != null ? _hardware.Config.uvHoldHeight : 0.07f;
 
     /// <summary>The built tilt of the held lens below the level (DeskConfigSO.uvHoldTilt, degrees); the hold leaves it only when the camera would see the body over the patch.</summary>
-    private float HoldTilt => _hardware != null && _hardware.Config != null ? _hardware.Config.uvHoldTilt : 40f;
+    private float HoldTilt => _hardware != null && _hardware.Config != null ? _hardware.Config.uvHoldTilt : 15f;
 
     /// <summary>The desk's top, where the cone lands (the DeskSurface plane; the cradle's own height without one).</summary>
     private float DeskY => Surface != null ? Surface.transform.position.y : transform.position.y;

@@ -1,0 +1,151 @@
+{
+ "name": "pc_windows_clear",
+ "owner": "G3-pc-windows",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "G3-pc-windows: PC windows open clear of each other and of the desktop icons, the idle strip is not drawn on the glass, and the Lens dock names do not break inside a word. Day 12 with everything unlocked (13 dock names). Between travellers: Mail, Notes, Portals and Settings open one after the other (uipcClear: no window under another by a quarter, right of the icon band or flush right, the idle strip on but at alpha 0); then a traveller at the desk and the Lens dock (uipcDock: no name broken, every item on the glass). At 1920x1080 and 1280x1024."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "GiveAllItems"
+  },
+  {
+   "op": "cheat",
+   "name": "UnlockEverything",
+   "n": 1
+  },
+  {
+   "op": "jumpDay",
+   "n": 12
+  },
+  {
+   "op": "waitOffice",
+   "n": 12,
+   "f": 240
+  },
+  {
+   "op": "briefingMemoClear"
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "uipcClear",
+   "name": "1920x1080"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "uipcClear",
+   "name": "1280x1024"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2.0
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "click",
+   "target": "StartButton"
+  },
+  {
+   "op": "wait",
+   "f": 0.5
+  },
+  {
+   "op": "click",
+   "target": "App_investigation"
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "uipcDock",
+   "name": "1280x1024"
+  },
+  {
+   "op": "still",
+   "name": "dock_1280"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "uipcDock",
+   "name": "1920x1080"
+  },
+  {
+   "op": "still",
+   "name": "dock_1920"
+  }
+ ]
+}

@@ -114,6 +114,8 @@ public static class FlowQaOps
             QaRunner.RegisterOp("qaHome", Home);
         if (!QaRunner.IsKnownOp("qaWallet"))
             QaRunner.RegisterOp("qaWallet", Wallet);
+        if (!QaRunner.IsKnownOp("qaHomeProps"))
+            QaRunner.RegisterOp("qaHomeProps", HomePropsOp);
     }
 
     // -----------------------------------------------------------------
@@ -806,6 +808,70 @@ public static class FlowQaOps
         runner.Assert($"home.{name}", Owner, slept && blocked.Count == 0 && (!skipSlots || !slotsShown),
             $"pressed {string.Join(" > ", pressed)}; slept {slept}; {blocked.Count} blocked; slot machine shown {slotsShown} (wanted {!skipSlots})",
             "Home's evening played by the virtual mouse, each panel's button where it shows, then the bed, through Sleep" + (blocked.Count > 0 ? ". Blocked: " + string.Join(" | ", blocked) : string.Empty));
+    }
+
+    // -----------------------------------------------------------------
+    // qaHomeProps
+    // -----------------------------------------------------------------
+
+    /// <summary>
+    /// <c>qaHomeProps</c> (name; G6-home-floating): measures that every house
+    /// object in the Home room stands on something. Each wall prop's ledge
+    /// face lies at its base (gap at most 1 px) and spans it; each prop's
+    /// contact shadow is centred on its base and inside the screen; every part
+    /// is inside the screen. Asserts <c>home.props.&lt;name&gt;</c>.
+    /// </summary>
+    private static IEnumerator HomePropsOp(QaRunner runner, QaStep step)
+    {
+        yield return QaGame.Frames(5);
+        string name = string.IsNullOrEmpty(step.name) ? "props" : step.name;
+        var screen = new Rect(-1f, -1f, Screen.width + 2f, Screen.height + 2f);
+        float slack = Screen.height * 0.01f;
+        int props = 0, walls = 0, ledges = 0, shadows = 0;
+        float worstGap = 0f;
+        var problems = new List<string>();
+        foreach (string id in global::HomeProps.Ids)
+        {
+            GameObject art = GameObject.Find("Prop_" + id);
+            if (art == null)
+                continue;
+            Rect? a = QaGame.ScreenRect(art);
+            if (!a.HasValue || !screen.Contains(a.Value.min) || !screen.Contains(a.Value.max))
+            {
+                problems.Add($"{id} is off screen");
+                continue;
+            }
+            props++;
+            GameObject shadow = GameObject.Find("Shadow_" + id);
+            Rect? sh = shadow != null ? QaGame.ScreenRect(shadow) : null;
+            if (!sh.HasValue)
+                problems.Add($"{id} has no shadow");
+            else
+            {
+                shadows++;
+                float baseGap = Mathf.Abs(sh.Value.center.y - a.Value.yMin);
+                if (baseGap > slack + sh.Value.height / 2f || sh.Value.center.x < a.Value.xMin || sh.Value.center.x > a.Value.xMax || !screen.Contains(sh.Value.min) || !screen.Contains(sh.Value.max))
+                    problems.Add($"{id}: the shadow is not on the base ({baseGap:0.0} px off)");
+            }
+            if (!global::HomeProps.OnShelf(id))
+                continue;
+            walls++;
+            Transform face = art.transform.parent.Find("LedgeFace");
+            Rect? f = face != null ? QaGame.ScreenRect(face.gameObject) : null;
+            if (!f.HasValue)
+            {
+                problems.Add($"{id} has no ledge");
+                continue;
+            }
+            ledges++;
+            float gap = Mathf.Abs(a.Value.yMin - f.Value.yMax);
+            worstGap = Mathf.Max(worstGap, gap);
+            if (gap > 1f || f.Value.xMin > a.Value.xMin || f.Value.xMax < a.Value.xMax || !screen.Contains(f.Value.min) || !screen.Contains(f.Value.max))
+                problems.Add($"{id}: the ledge is {gap:0.0} px from the base or does not span it");
+        }
+        runner.Assert($"home.props.{name}", Owner, props > 0 && problems.Count == 0 && ledges == walls && shadows == props,
+            $"{props} props, {walls} on the wall with {ledges} ledges (worst gap {worstGap:0.0} px), {shadows} shadows; {problems.Count} problems",
+            "each house object stands on a ledge (wall) or has a contact shadow on its base (table), all inside the screen" + (problems.Count > 0 ? ". " + string.Join(" | ", problems) : string.Empty));
     }
 }
 #endif

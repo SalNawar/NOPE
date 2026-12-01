@@ -66,6 +66,39 @@ public class BubbleLayoutTests
             }
     }
 
+    /// <summary>
+    /// The sweep 1130 still (intercom_inform, day 12, 1920 x 1080): the wheel's top pill holds the room above the head, so the bubble sat
+    /// 130 px to the right with its tail pointing at the air. Now the tail's tip reaches the face for a wheel of 3 or 4 choices (a fuller ring leaves no room by the face; the tail then keeps its best reach), at
+    /// the office view and the 1280 x 720 canvas; the box still clears every pill.
+    /// </summary>
+    [Test]
+    public void OpenWheel_TheTailReachesTheFace()
+    {
+        foreach (var v in new[] { ("1080p", 110f, 1920f, 1080f), ("1280x720 canvas", 73f, 1280f, 720f) })
+            foreach (int n in new[] { 3, 4 })
+            {
+                List<FaceRect> wheel = Wheel(n, 0f, v.Item2);
+                float headTop = v.Item2 + 130f, mouthY = v.Item2 + 80f;
+                BubblePlacement p = BubbleLayout.Place(0f, headTop, 0f, mouthY, BubbleW, BubbleH, Tail, Screen(v.Item3, v.Item4), wheel, Gap);
+                FaceRect face = BubbleLayout.Face(0f, headTop, mouthY);
+                float reach = BubbleLayout.Reach(face, p.TailTipX, p.TailTipY);
+                Assert.IsTrue(p.Clear, $"{v.Item1}, {n} choices");
+                Assert.LessOrEqual(reach, 1f, $"{v.Item1}, {n} choices: the tail's tip lies {reach:0} px off the face (box x {p.Box.XMin:0} to {p.Box.XMax:0})");
+                foreach (FaceRect pill in wheel)
+                    Assert.IsFalse(BubbleLayout.Overlap(p.Box, pill, 0f), $"{v.Item1}, {n} choices: the box covers a pill");
+            }
+    }
+
+    [Test]
+    public void Reach_IsTheGapToTheRectangle()
+    {
+        var r = new FaceRect(0f, 0f, 10f, 10f);
+        Assert.AreEqual(0f, BubbleLayout.Reach(r, 5f, 5f));
+        Assert.AreEqual(0f, BubbleLayout.Reach(r, 10f, 3f));
+        Assert.AreEqual(5f, BubbleLayout.Reach(r, 15f, 4f));
+        Assert.AreEqual(5f, BubbleLayout.Reach(r, 13f, 14f), 1e-4f);
+    }
+
     [Test]
     public void ClosedWheel_TheBubbleSitsBesideAndAboveTheHead_TailAtTheMouth()
     {
@@ -84,7 +117,8 @@ public class BubbleLayoutTests
             }
             if (p.Box.YMin > mouthY)
                 Assert.Greater(p.TailBaseY, p.TailTipY, $"{v.name}: above the mouth, the tail points down");
-            Assert.LessOrEqual(System.Math.Abs(p.TailDegrees), BubbleLayout.MaxTailDegrees + 1e-3f, $"{v.name}: the tail never lies flat along the edge");
+            if (mouthY < p.Box.YMin || mouthY > p.Box.YMax) // a tail off the top or the bottom; one off the side lies across by design
+                Assert.LessOrEqual(System.Math.Abs(p.TailDegrees), BubbleLayout.MaxTailDegrees + 1e-3f, $"{v.name}: the tail never lies flat along the edge");
             float before = Dist(p.TailBaseX, p.TailBaseY, v.sx, mouthY), after = Dist(p.TailTipX, p.TailTipY, v.sx, mouthY);
             Assert.Less(after, before, $"{v.name}: the tail points at the mouth");
         }
