@@ -20,6 +20,7 @@ using UnityEngine.InputSystem.LowLevel;
 /// <item><c>boardCells</c> (n = the dial; f = how many cells, 0 to its mark; name): carries rack cells into its cradle one by one; asserts <c>cells.&lt;name&gt;</c>.</item>
 /// <item><c>boardCellOut</c> (n = the dial; name): carries one of its cells back to the rack; asserts <c>cellOut.&lt;name&gt;</c> (the dial falls short of its mark at once).</item>
 /// <item><c>boardMaster</c> (f = how far, default 1; n = frames to wait after, default 30): drags MASTER's handle down and lets go.</item>
+/// <item><c>boardCue</c> (n = the dial; key = the part asked for: "ring", "era", "cells", "master" or "none"; text = the display's words, empty for no check; target "wrong" for a wrong pull's cue, else the first call's guidance; name): reads 60 frames (2 s); asserts <c>cue.&lt;name&gt;</c>: the view's cue on every frame, the words on every frame, and only the asked part pulsing (chevron 1's lens for the ring, chevron 2's for the era, the cradle's bars for the cells: a range of 0.15 or more; every other part within 0.05).</item>
 /// <item><c>boardHold</c> (n = the dial; key = Escape or RightClick; name): turns its ring half a turn of a slot, holding, then the key: asserts <c>hold.&lt;name&gt;</c> (the ring goes back, the locks unchanged, the board still turned to).</item>
 /// <item><c>boardCheat</c>: the cheat "Switchboard: 3 test calls". <c>boardRightClick</c>: a right-click where the pointer is.</item>
 /// <item><c>boardWait</c> (text = a condition; f = timeout, default 30 s) and <c>boardAssert</c> (name; text = a condition): conditions "paperNoEra" (no Destination field of the case at the desk prints an era), "open:N", "committed:N", "blown:N", "place:N", "period:N", "powered:N", "secret:N" (the dial holds an opened secret route and its memo flag is set), "unpowered:N", "sent&gt;=K", "calls&gt;=K", "calls==K", "inService==K", "cells==K", "rack==K", "turned", "closed", "hidden" (turned away and the turn done).</item>
@@ -49,6 +50,7 @@ public static class SwitchboardRig
         QaRunner.RegisterOp("boardCells", Cells);
         QaRunner.RegisterOp("boardCellOut", CellOut);
         QaRunner.RegisterOp("boardMaster", Master);
+        QaRunner.RegisterOp("boardCue", Cue);
         QaRunner.RegisterOp("boardHold", Hold);
         QaRunner.RegisterOp("boardCheat", Cheat);
         QaRunner.RegisterOp("boardRightClick", (runner, step) => RightClick(runner));
@@ -338,6 +340,59 @@ public static class SwitchboardRig
         QaPath path = QaPaths.Drag(QaPathKind.Plain, from, to, new Vector2(Screen.width, Screen.height));
         yield return Fixed(runner.Input.Play(path));
         yield return QaGame.Frames(step.n > 0 ? step.n : 30);
+    }
+
+    // ------------------------------------------------------------------ the guidance and a wrong pull
+
+    private static IEnumerator Cue(QaRunner runner, QaStep step)
+    {
+        SwitchboardView view = View();
+        Board();
+        int m = step.n;
+        string part = (step.key ?? string.Empty).ToLowerInvariant();
+        SwitchNeed expect = part switch
+        {
+            "ring" => SwitchNeed.Place,
+            "era" => SwitchNeed.Period,
+            "cells" => SwitchNeed.Cells,
+            "master" => SwitchNeed.Master,
+            "none" => SwitchNeed.None,
+            _ => throw new ArgumentException($"boardCue: unknown part '{step.key}'."),
+        };
+        bool wantWrong = step.target == "wrong";
+        string want = step.text ?? string.Empty;
+        const int frames = 60;
+        var min = new[] { 9f, 9f, 9f };
+        var max = new[] { -9f, -9f, -9f };
+        int textOk = 0, cueOk = 0;
+        var seen = new HashSet<string>();
+        for (int i = 0; i < frames; i++)
+        {
+            yield return null;
+            float[] lenses = view.DialLenses(m);
+            float bars = 0f;
+            foreach (float a in view.DialBars(m))
+                bars += a;
+            float[] now = { lenses[GateDial.PlaceChevron], lenses[GateDial.PeriodChevron], bars };
+            for (int p = 0; p < 3; p++)
+            {
+                min[p] = Mathf.Min(min[p], now[p]);
+                max[p] = Mathf.Max(max[p], now[p]);
+            }
+            string text = view.DisplayText(m);
+            seen.Add(text);
+            if (want.Length == 0 || text == want)
+                textOk++;
+            if (view.Cue(m, out bool wrong) == expect && (expect == SwitchNeed.None || wrong == wantWrong))
+                cueOk++;
+        }
+        int asked = expect == SwitchNeed.Place ? 0 : expect == SwitchNeed.Period ? 1 : expect == SwitchNeed.Cells ? 2 : -1;
+        bool parts = true;
+        for (int p = 0; p < 3; p++)
+            parts &= p == asked ? max[p] - min[p] >= 0.15f : max[p] - min[p] <= 0.05f;
+        runner.Assert("cue." + Name(step, part), Owner, textOk == frames && cueOk == frames && parts,
+            $"words {textOk}/{frames} ({string.Join(" | ", seen)}); cue {cueOk}/{frames}; ranges ring {max[0] - min[0]:0.00}, era {max[1] - min[1]:0.00}, cells {max[2] - min[2]:0.00}",
+            $"the display reads '{want}', the cue is {expect}{(wantWrong ? " (wrong pull)" : string.Empty)} and only the {part} part pulses");
     }
 
     // ------------------------------------------------------------------ Esc and right-click

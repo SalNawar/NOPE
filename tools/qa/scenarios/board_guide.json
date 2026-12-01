@@ -1,0 +1,232 @@
+{
+  "name": "board_guide",
+  "owner": "SWITCHBOARD",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "board_guide (W5-W6-W8-board-guide): day 1 with the tutorial on. After the first decision the tutorial's step 8 leads to the switchboard (person.ftue.leadsToBoard) and ends when the board is turned to (person.ftue.boardReached). On the board the first call is guided step by step: the dial's display reads SET RING, SET ERA, SEAT CELLS, PULL MASTER, steady, and only the part to touch pulses (chevron 1, chevron 2, the empty bars under the mark). MASTER pulled with nothing set, with the ring set only, and with the era set but no cells: the display names what is missing in red and that part blinks (cue.wrong*); MASTER springs back up each time. Then all set: the pull locks the route in and the group leaves; after that the board is quiet (cue.quiet). Seq strips: wrong_ring, wrong_era, wrong_cells."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "cheat",
+      "name": "DecideCorrectly"
+    },
+    {
+      "op": "wait",
+      "f": 5
+    },
+    {
+      "op": "personGuideTrace",
+      "text": "step:switchboard",
+      "f": 1,
+      "name": "leadsToBoard"
+    },
+    {
+      "op": "still",
+      "name": "office_lead"
+    },
+    {
+      "op": "boardOpen"
+    },
+    {
+      "op": "personGuideTrace",
+      "text": "showing:done",
+      "f": 0.5,
+      "name": "boardReached"
+    },
+    {
+      "op": "boardCall",
+      "text": "ifNone",
+      "name": "d1"
+    },
+    {
+      "op": "wait",
+      "n": 10
+    },
+    {
+      "op": "boardCue",
+      "n": 0,
+      "key": "ring",
+      "text": "SET RING",
+      "name": "guideRing"
+    },
+    {
+      "op": "still",
+      "name": "guide_ring"
+    },
+    {
+      "op": "recstart",
+      "name": "wrong_ring"
+    },
+    {
+      "op": "boardMaster",
+      "n": 12
+    },
+    {
+      "op": "boardCue",
+      "n": 0,
+      "key": "ring",
+      "text": "SET RING",
+      "target": "wrong",
+      "name": "wrongRing"
+    },
+    {
+      "op": "recstop"
+    },
+    {
+      "op": "boardAssert",
+      "name": "ringPullIdle",
+      "text": "calls>=1"
+    },
+    {
+      "op": "boardDial",
+      "n": 0,
+      "text": "call",
+      "f": 0.9,
+      "name": "place"
+    },
+    {
+      "op": "boardCue",
+      "n": 0,
+      "key": "era",
+      "text": "SET ERA",
+      "name": "guideEra"
+    },
+    {
+      "op": "recstart",
+      "name": "wrong_era"
+    },
+    {
+      "op": "boardMaster",
+      "n": 12
+    },
+    {
+      "op": "boardCue",
+      "n": 0,
+      "key": "era",
+      "text": "SET ERA",
+      "target": "wrong",
+      "name": "wrongEra"
+    },
+    {
+      "op": "recstop"
+    },
+    {
+      "op": "boardDial",
+      "n": 0,
+      "text": "callEra",
+      "f": 0.9,
+      "name": "era"
+    },
+    {
+      "op": "boardCue",
+      "n": 0,
+      "key": "cells",
+      "text": "SEAT CELLS",
+      "name": "guideCells"
+    },
+    {
+      "op": "still",
+      "name": "guide_cells"
+    },
+    {
+      "op": "recstart",
+      "name": "wrong_cells"
+    },
+    {
+      "op": "boardMaster",
+      "n": 12
+    },
+    {
+      "op": "boardCue",
+      "n": 0,
+      "key": "cells",
+      "text": "SEAT CELLS",
+      "target": "wrong",
+      "name": "wrongCells"
+    },
+    {
+      "op": "recstop"
+    },
+    {
+      "op": "boardCells",
+      "n": 0,
+      "name": "d1"
+    },
+    {
+      "op": "boardCue",
+      "n": 0,
+      "key": "master",
+      "text": "PULL MASTER",
+      "name": "guideMaster"
+    },
+    {
+      "op": "still",
+      "name": "guide_master"
+    },
+    {
+      "op": "boardMaster"
+    },
+    {
+      "op": "boardWait",
+      "text": "committed:0",
+      "f": 3
+    },
+    {
+      "op": "boardAssert",
+      "name": "sentOnPull",
+      "text": "committed:0"
+    },
+    {
+      "op": "boardWait",
+      "text": "sent>=1",
+      "f": 40
+    },
+    {
+      "op": "boardAssert",
+      "name": "sent",
+      "text": "sent>=1"
+    },
+    {
+      "op": "boardCue",
+      "n": 0,
+      "key": "none",
+      "text": "",
+      "name": "quiet"
+    },
+    {
+      "op": "still",
+      "name": "after_sent"
+    }
+  ]
+}
