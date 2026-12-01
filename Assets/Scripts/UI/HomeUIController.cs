@@ -289,8 +289,8 @@ public sealed class HomeUIController : MonoBehaviour
             return;
         backdrop.color = Color.Lerp(Color.white, deepNight, Mathf.Clamp01(lateness));
         _propTint = backdrop.color;
-        foreach (Image part in _propParts)
-            part.color = _propTint;
+        foreach ((Image image, Color baseColour) in _propParts)
+            image.color = baseColour * _propTint;
         SetLamplight(lateness);
     }
 
@@ -345,8 +345,8 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>The props standing in the room, by upgrade id.</summary>
     private readonly Dictionary<string, RectTransform> _props = new();
 
-    /// <summary>Each prop's image (it takes the backdrop's late-shift tint).</summary>
-    private readonly List<Image> _propParts = new();
+    /// <summary>Each prop image with its own colour (it takes the backdrop's late-shift tint on top).</summary>
+    private readonly List<(Image image, Color baseColour)> _propParts = new();
 
     /// <summary>
     /// Puts the object of each owned house upgrade in the room (final_1111
@@ -372,23 +372,59 @@ public sealed class HomeUIController : MonoBehaviour
                 Debug.LogWarning($"[HomeUI] No prop art for the house upgrade '{upgrade.id}'.");
                 continue;
             }
-            var root = new GameObject("Prop_" + upgrade.id, typeof(RectTransform), typeof(CanvasGroup), typeof(Image)).GetComponent<RectTransform>();
-            root.SetParent(backdrop.rectTransform, false);
-            root.anchorMin = new Vector2((float)box[0] / HomeProps.PlateW, 1f - (float)(box[1] + box[3]) / HomeProps.PlateH);
-            root.anchorMax = new Vector2((float)(box[0] + box[2]) / HomeProps.PlateW, 1f - (float)box[1] / HomeProps.PlateH);
-            root.offsetMin = root.offsetMax = Vector2.zero;
-            Image image = root.GetComponent<Image>();
-            image.sprite = art;
-            image.raycastTarget = false;
-            image.color = _propTint;
-            _propParts.Add(image);
+            // One group per object: its ledge, shadow and art fade in together, in that draw order.
+            var set = new GameObject("PropSet_" + upgrade.id, typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
+            set.SetParent(backdrop.rectTransform, false);
+            set.anchorMin = Vector2.zero;
+            set.anchorMax = Vector2.one;
+            set.offsetMin = set.offsetMax = Vector2.zero;
+            if (HomeProps.OnShelf(upgrade.id))
+                MakeLedge(set, HomeProps.Ledge(upgrade.id));
+            MakePropPart(set, "Shadow_" + upgrade.id, HomeProps.Shadow(upgrade.id), SoftOval(), PropShadowColour, false);
+            RectTransform root = MakePropPart(set, "Prop_" + upgrade.id, box, art, Color.white, true);
             _props[upgrade.id] = root;
-            CanvasGroup group = root.GetComponent<CanvasGroup>();
+            CanvasGroup group = set.GetComponent<CanvasGroup>();
             group.blocksRaycasts = false;
             if (fade)
                 StartCoroutine(FadeIn(group));
         }
         Debug.Log($"[HomeUI] props: {_props.Count} objects in the room.");
+    }
+
+    /// <summary>The contact shadow under a prop (a dark oval, soft at its edge).</summary>
+    private static readonly Color PropShadowColour = new Color(0f, 0f, 0f, 0.6f);
+
+    /// <summary>The wall shelf's front face and its lit top edge: cold, dark steel, in the plate's evening light.</summary>
+    private static readonly Color ShelfFaceColour = new Color(0.09f, 0.1f, 0.15f, 1f), ShelfLipColour = new Color(0.34f, 0.38f, 0.56f, 1f);
+
+    /// <summary>The thickness of the shelf's lit top edge in plate px.</summary>
+    private const int ShelfLipH = 4;
+
+    /// <summary>One image of a prop group, placed on <paramref name="box"/> of the plate. The art takes the backdrop's late-shift tint; shadows keep their own colour.</summary>
+    private RectTransform MakePropPart(RectTransform set, string name, int[] box, Sprite sprite, Color colour, bool tinted)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+        var rect = (RectTransform)go.transform;
+        Place(rect, box, set);
+        Image image = go.GetComponent<Image>();
+        image.sprite = sprite;
+        image.raycastTarget = false;
+        image.color = tinted ? colour * _propTint : colour;
+        if (tinted)
+            _propParts.Add((image, colour));
+        return rect;
+    }
+
+    /// <summary>
+    /// The ledge a wall prop stands on (the picture, the radio and the others
+    /// no longer hang in the air): a dark face with a lit top edge, and a soft
+    /// shadow it throws on the wall below.
+    /// </summary>
+    private void MakeLedge(RectTransform set, int[] ledge)
+    {
+        MakePropPart(set, "LedgeShadow", new[] { ledge[0], ledge[1] + ledge[3] - 4, ledge[2], 18 }, SoftOval(), PropShadowColour, false);
+        MakePropPart(set, "LedgeFace", ledge, null, ShelfFaceColour, true);
+        MakePropPart(set, "LedgeLip", new[] { ledge[0], ledge[1], ledge[2], ShelfLipH }, null, ShelfLipColour, true);
     }
 
     /// <summary>Fades a new prop in over 0.4 s of unscaled time.</summary>
@@ -1116,10 +1152,10 @@ public sealed class HomeUIController : MonoBehaviour
         go.SetActive(false);
     }
 
-    /// <summary>Puts <paramref name="rect"/> on a box of the evening plate (x, y, w, h in plate px) as a child of the backdrop.</summary>
-    private void Place(RectTransform rect, int[] box)
+    /// <summary>Puts <paramref name="rect"/> on a box of the evening plate (x, y, w, h in plate px) as a child of <paramref name="parent"/> (the backdrop when null).</summary>
+    private void Place(RectTransform rect, int[] box, Transform parent = null)
     {
-        rect.SetParent(backdrop.rectTransform, false);
+        rect.SetParent(parent != null ? parent : backdrop.rectTransform, false);
         rect.anchorMin = new Vector2((float)box[0] / HomeProps.PlateW, 1f - (float)(box[1] + box[3]) / HomeProps.PlateH);
         rect.anchorMax = new Vector2((float)(box[0] + box[2]) / HomeProps.PlateW, 1f - (float)box[1] / HomeProps.PlateH);
         rect.offsetMin = rect.offsetMax = Vector2.zero;
@@ -1128,6 +1164,8 @@ public sealed class HomeUIController : MonoBehaviour
     /// <summary>A white oval that fades to clear at its edge (the bed's hover glow).</summary>
     private static Sprite SoftOval()
     {
+        if (_softOval != null)
+            return _softOval;
         const int w = 64, h = 32;
         var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
         for (int y = 0; y < h; y++)
@@ -1137,8 +1175,11 @@ public sealed class HomeUIController : MonoBehaviour
                 tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(1f - (dx * dx + dy * dy))));
             }
         tex.Apply();
-        return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f));
+        return _softOval = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f));
     }
+
+    /// <summary>The oval sprite, made once and shared by the bed's glow and the contact shadows.</summary>
+    private static Sprite _softOval;
 
     /// <summary>The bed clicked: close the prompt and advance to the next day.</summary>
     private void HandleBedClicked()
