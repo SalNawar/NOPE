@@ -28941,7 +28941,7 @@
       },
       {
         "key": "keys.desk.inspect",
-        "text": "Inspect mode (the red button): click two things to compare them",
+        "text": "Inspect mode (the INSPECT plate): click two things to compare them",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -30762,6 +30762,12 @@
         "text": "DESK VIEW",
         "gloss": "None",
         "tier": "Flavour"
+      },
+      {
+        "key": "controls.inspectTab",
+        "text": "INSPECT",
+        "gloss": "None",
+        "tier": "Full"
       },
       {
         "key": "stamp.zone.handBack",
@@ -85574,7 +85580,7 @@
     "basicsTitle": "BASICS",
     "basics": [
       "Left-drag moves a paper: small on the counter, full size on the desk. Click the desk for the desk view. Click a paper there to lift it and read it.",
-      "{inspect}: inspect. Click one value, then another, to compare them.",
+      "{inspect}: inspect. Click the INSPECT plate, then one value, then another, to compare them.",
       "{stamps} or the grey DESK VIEW tab: the stamps. Drag one onto the Passport and let go: one verdict per Passport.",
       "Once the Passport is stamped, drop a paper on the counter: the papers go back and the case is decided.",
       "{pc} or the grey PC tab: your PC (from day 2 mail, notes, settings and the internet; from day 5 the Investigation app, the records and the books).",
@@ -86015,7 +86021,7 @@
         "categories": [],
         "form": "",
         "target": "paper:TC-101",
-        "text": "Click the Passport to lift it and read it. Press {inspect} to inspect."
+        "text": "Click the Passport to lift it and read it. Click the INSPECT plate (key {inspect}) to compare."
       },
       {
         "id": "destination",
@@ -86035,7 +86041,7 @@
         ],
         "form": "",
         "target": "calendar",
-        "text": "Click the Passport's Valid Until. Press {stamps} for the office view. Click the calendar. Is the Passport valid?"
+        "text": "Click the INSPECT plate. Click the Passport's Valid Until. Press {stamps} for the office view. Click the calendar. Is the Passport valid?"
       },
       {
         "id": "stamp",

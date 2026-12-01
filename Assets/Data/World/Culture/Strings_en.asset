@@ -1613,7 +1613,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: keys.desk.inspect
-    text: 'Inspect mode (the red button): click two things to compare them'
+    text: 'Inspect mode (the INSPECT plate): click two things to compare them'
     gloss: 0
     tier: 1
   - key: keys.desk.stamps
@@ -2847,6 +2847,10 @@ MonoBehaviour:
     text: DESK VIEW
     gloss: 0
     tier: 1
+  - key: controls.inspectTab
+    text: INSPECT
+    gloss: 0
+    tier: 0
   - key: stamp.zone.handBack
     text: "\u25B2  HAND BACK  \u25B2"
     gloss: 0
