@@ -57,6 +57,7 @@ using Object = UnityEngine.Object;
 /// <item><c>stampCarry</c> (text = the dater; path; inspect mode on in the reading view): the dater is carried to the passport and held there
 /// 20 frames, then let go; asserted as <c>carry.noLift.&lt;name&gt;</c>, <c>.targetStill</c>, <c>.dieOnPointer</c> and <c>aim.&lt;name&gt;</c>
 /// (no read lift while a desk object is held: the target stays at rest under the held tool, and the stamp lands where the player let go).</item>
+/// <item><c>stampSeen</c> and <c>stampPressRack</c> (StampRig.Seen.cs): the rack is on the screen in every view, and a press on it in the office view takes the player to the stamps' view.</item>
 /// <item><c>stampDump</c>: the desk's state (rack, papers, folder, daters, machines, view) into stamp_report.txt.</item>
 /// </list>
 /// </summary>
@@ -87,6 +88,8 @@ public static partial class StampRig
         QaRunner.RegisterOp("stampHold", Hold);
         QaRunner.RegisterOp("stampCarry", Carry);
         QaRunner.RegisterOp("stampInkCulture", InkCulture);
+        QaRunner.RegisterOp("stampSeen", Seen);
+        QaRunner.RegisterOp("stampPressRack", PressRack);
     }
 
     // ---------------- The game's parts ----------------
