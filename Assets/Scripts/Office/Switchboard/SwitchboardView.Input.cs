@@ -281,7 +281,7 @@ public sealed partial class SwitchboardView
     {
         _leverHeld = true;
         _leverThrow = MasterThrow.None;
-        _leverGrab = _lever.Value - _layout.Master.PullOf(p, _config.masterPullDegrees);
+        _leverGrab = Switchboard.LeverGrab(_lever.Value, _layout.Master.PullOf(p, _config.masterPullDegrees));
     }
 
     /// <summary>MASTER in the hand: the handle goes where the hand is down the slot (heavy near the end, clamped to the pull); once it is past masterCommitAt from where it rests, it leaves the hand and falls to its other end (the clunk or the clack come as it lands).</summary>

@@ -323,6 +323,18 @@ public class SwitchboardTests
     }
 
     [Test]
+    public void TheLever_TakenWhileItBouncesPastRest_StillThrowsAtTheSlotsEnd()
+    {
+        // day_play_05a, the second patch of the day: the trip eased the arm up and it overshot to -0.12; the press at rest kept that lag and the hand at the slot's end left the arm at 0.77 (no throw, 3 pulls)
+        float grab = Switchboard.LeverGrab(-0.12f, 0f);
+        Assert.AreEqual(0f, grab, 1e-5f, "the grab counts from the arm on its arc, not from the spring's overshoot");
+        float arm = Switchboard.LeverTravel(1f + grab, 0.6f, 0.6f);
+        Assert.AreEqual(MasterThrow.Closed, Switchboard.Throw(false, arm, arm, 0.8f), "the hand at the slot's end throws MASTER");
+        Assert.AreEqual(1f, Switchboard.LeverGrab(1.03f, 0f), 1e-5f, "past home the same: from the arc's end");
+        Assert.AreEqual(0.1f, Switchboard.LeverGrab(0.3f, 0.2f), 1e-5f, "on the arc the grab is unchanged (no jump)");
+    }
+
+    [Test]
     public void TheBreaker_ThrownOpenByHand_ChangesNoRoute()
     {
         Switchboard board = Board();

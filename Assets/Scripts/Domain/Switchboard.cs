@@ -674,6 +674,15 @@ public sealed class Switchboard
         return hand <= resistFrom ? hand : resistFrom + (hand - resistFrom) * resistGain;
     }
 
+    /// <summary>
+    /// The hand's offset on MASTER's pull when it takes the handle at
+    /// <paramref name="press"/> (0 to 1 of the pull) while the arm is drawn at
+    /// <paramref name="arm"/>: counted from the arm clamped to its arc, so a
+    /// spring's overshoot past rest or home (a trip or a spring back) leaves
+    /// no lag in the hand and a pull to the slot's end still throws it.
+    /// </summary>
+    public static float LeverGrab(float arm, float press) => Math.Clamp(arm, 0f, 1f) - press;
+
     /// <summary>The player throws MASTER's breaker open (up): nothing else changes; false when it was open already.</summary>
     public bool OpenBreaker()
     {
