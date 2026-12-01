@@ -430,6 +430,25 @@ public class SwitchboardTests
     }
 
     [Test]
+    public void Dialer_Need_NamesTheRingThenTheEraThenTheCellsThenMaster_AndTheGuidedDialIsTheFurthestAlong()
+    {
+        Switchboard board = DialBoard();
+        Assert.AreEqual(SwitchNeed.Place, board.Need(0), "nothing set: the ring");
+        Assert.AreEqual(SwitchNeed.None, board.Need(3), "a closed dial needs nothing");
+        Assert.AreEqual(0, board.GuidedModule(), "a tie: the lowest dial");
+        Assert.IsTrue(board.PlugPlace(1, 0));
+        Assert.AreEqual(SwitchNeed.Period, board.Need(1), "the nation locked: the era");
+        Assert.AreEqual(1, board.GuidedModule(), "the dial furthest along");
+        Assert.IsTrue(board.PlugPeriod(1, new SwitchRoute(0, 3)));
+        Assert.AreEqual(SwitchNeed.Cells, board.Need(1), "the era locked, no cell: the cells");
+        Assert.IsTrue(board.PlugPower(0, 1));
+        Assert.AreEqual(SwitchNeed.Master, board.Need(1), "Industrial's one bar reached: the pull");
+        Assert.AreEqual(1, board.PullMaster().Committed);
+        Assert.AreEqual(SwitchNeed.None, board.Need(1), "locked in: nothing more");
+        Assert.AreEqual(0, board.GuidedModule(), "the next free dial");
+    }
+
+    [Test]
     public void Dialer_ARouteNeedsItsErasBars_OneCellLightsOneBar_AndTheCradleTakesThree()
     {
         Switchboard board = DialBoard();

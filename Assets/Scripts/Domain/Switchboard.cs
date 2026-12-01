@@ -145,6 +145,25 @@ public enum MasterThrow
     Closed
 }
 
+/// <summary>What a dial still needs before MASTER can lock its route in, in the order the player does it (Switchboard.Need). Not serialized.</summary>
+public enum SwitchNeed
+{
+    /// <summary>Nothing: the dial is closed, locked in, open or fused.</summary>
+    None,
+
+    /// <summary>The ring: a nation under the top chevron (the PLACE lock).</summary>
+    Place,
+
+    /// <summary>The era under the second chevron (the PERIOD lock).</summary>
+    Period,
+
+    /// <summary>Cells seated in the cradle up to the era's mark.</summary>
+    Cells,
+
+    /// <summary>All set: MASTER's pull.</summary>
+    Master
+}
+
 /// <summary>What one pull of MASTER did (Switchboard.PullMaster). Not serialized.</summary>
 public readonly struct MasterPull
 {
@@ -698,6 +717,41 @@ public sealed class Switchboard
             committed++;
         }
         return new MasterPull(committed, fused);
+    }
+
+    /// <summary>The world flag set when the run's first group leaves through the board: the board's step guidance speaks until then.</summary>
+    public const string FirstSentFlag = "switchboard.firstSent";
+
+    /// <summary>The next thing dial <paramref name="module"/> needs before MASTER locks it in (the ring, the era, the cells, then the pull); None when it is closed, locked in, open or fused.</summary>
+    public SwitchNeed Need(int module)
+    {
+        if (!ValidModule(module))
+            return SwitchNeed.None;
+        SwitchModule m = _modules[module];
+        if (m.State != SwitchModuleState.Free && m.State != SwitchModuleState.Patching)
+            return SwitchNeed.None;
+        if (m.PlaceJack < 0)
+            return SwitchNeed.Place;
+        if (!m.HasPeriod)
+            return SwitchNeed.Period;
+        return _rules.MasterNeedsPower && !m.Powered ? SwitchNeed.Cells : SwitchNeed.Master;
+    }
+
+    /// <summary>The dial the board's guidance speaks for: the in-service dial not locked in that is furthest along (the lowest on a tie), or -1.</summary>
+    public int GuidedModule()
+    {
+        int best = -1;
+        SwitchNeed bestNeed = SwitchNeed.None;
+        for (int i = 0; i < _modules.Count; i++)
+        {
+            SwitchNeed need = Need(i);
+            if (need > bestNeed)
+            {
+                best = i;
+                bestNeed = need;
+            }
+        }
+        return best;
     }
 
     /// <summary>True when <paramref name="m"/> waits for MASTER: patched, not locked in, and (with MasterNeedsPower) powered to its bars.</summary>
