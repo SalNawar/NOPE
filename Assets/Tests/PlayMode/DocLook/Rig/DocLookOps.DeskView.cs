@@ -30,6 +30,7 @@ public static partial class DocLookOps
         QaRunner.RegisterOp("deskViewClick", DeskViewClickOp);
         QaRunner.RegisterOp("deskViewOffice", DeskViewOfficeOp);
         QaRunner.RegisterOp("deskViewLift", DeskViewLiftOp);
+        QaRunner.RegisterOp("liftPageAlone", LiftPageAloneOp);
         QaRunner.RegisterOp("deskViewRack", DeskViewRackOp);
         QaRunner.RegisterOp("deskViewObjects", DeskViewObjectsOp);
         QaRunner.RegisterOp("deskViewStill", DeskViewStillOp);
@@ -349,6 +350,74 @@ public static partial class DocLookOps
         if (lifted == 0)
             wrong.Add("no paper lifted");
         runner.Assert(id, "DESK-TOP-VIEW", wrong.Count == 0, $"{Screen.width}x{Screen.height}: {lifted} of {papers.Count} papers lifted at a click, {wrong.Count} wrong",
+                      string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
+    }
+
+    /// <summary>
+    /// G7-lift-cut: a click on each page of the open passport lifts that page whole: its box lies inside the screen with 16 px at the left, right and top
+    /// and clear of the bottom band, the other half is cut away (the front half's renderer is off, or the data page is clipped), and the halves
+    /// show again once the second click puts the passport back. Asserts <c>liftPageAlone.&lt;name&gt;</c>; a still of each lifted page.
+    /// </summary>
+    private static IEnumerator LiftPageAloneOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        string id = "liftPageAlone." + (string.IsNullOrEmpty(step.name) ? "page" : step.name);
+        Camera camera = QaGame.PointerCamera();
+        var wrong = new List<string>();
+        var detail = new List<string>();
+        yield return QaGame.UntilCameraStill(10f);
+        Vector2 away = new Vector2(Screen.width * 0.5f, Screen.height * 0.03f);
+        int lifted = 0;
+        foreach (DeskDocument paper in DeskPapers())
+        {
+            if ((FormFrame)QaGame.Field(paper, "_frame") != FormFrame.Booklet)
+                continue;
+            PaperCover cover = (PaperCover)QaGame.Field(paper, "cover");
+            foreach (bool upper in new[] { false, true })
+            {
+                yield return runner.Input.MoveTo(away, 1);
+                yield return Settle(paper, camera);
+                Rect rest = SheetRect(paper, camera);
+                Vector2 on = new Vector2(rest.center.x, rest.yMin + (upper ? 0.75f : 0.25f) * rest.height);
+                GameObject hit = QaGame.TopAt(on);
+                if (hit == null || !hit.transform.IsChildOf(paper.transform))
+                {
+                    detail.Add($"{(upper ? "upper" : "lower")} page: the passport is not on top at ({on.x:0},{on.y:0})");
+                    continue;
+                }
+                yield return runner.Input.MoveTo(on, 2);
+                yield return runner.Input.Play(QaPaths.Click(on));
+                yield return Pause(0.7f);
+                string page = upper ? "upper" : "lower";
+                if ((float)QaGame.Field(paper, "_readNow") < 1f || !DeskDocument.TryReadBox(out Rect box))
+                {
+                    wrong.Add($"{page} page did not lift");
+                    continue;
+                }
+                lifted++;
+                float half = box.height / 2f, pageMin = upper ? box.center.y : box.yMin;
+                float band = (float)QaGame.Field(QaGame.Field(QaGame.Field(paper, "_config"), "readClose"), "bottomMargin") * Screen.height;
+                float left = box.xMin, right = Screen.width - box.xMax, top = Screen.height - (pageMin + half), bottom = pageMin - band;
+                bool alone = (bool)QaGame.Field(paper, "_alone");
+                detail.Add(string.Format(CultureInfo.InvariantCulture, "{0} {1}x{2}: gaps left {3:0.0}, right {4:0.0}, top {5:0.0}, above the band {6:0.0} px; other half cut {7}, front half drawn {8}",
+                                         page, Screen.width, Screen.height, left, right, top, bottom, alone, cover != null && cover.FrontShown));
+                if (left < 15.5f || right < 15.5f || top < 15.5f || bottom < -0.5f)
+                    wrong.Add($"{page} page is not whole inside the screen with a margin (left {left:0.0}, right {right:0.0}, top {top:0.0}, band {bottom:0.0})");
+                if (!alone)
+                    wrong.Add($"{page} page lifted with the other half still drawn");
+                if (!upper && cover != null && cover.FrontShown)
+                    wrong.Add("the front half (visa page) is still drawn over the lifted data page");
+                runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id + "_" + page)}_{Screen.width}x{Screen.height}.png"));
+                yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+                yield return runner.Input.Play(QaPaths.Click(box.center));
+                yield return Pause(0.7f);
+                if ((bool)QaGame.Field(paper, "_alone") || (cover != null && !cover.FrontShown))
+                    wrong.Add($"{page} page: the halves did not come back once the passport was put back");
+            }
+        }
+        if (lifted == 0)
+            wrong.Add("no passport page lifted");
+        runner.Assert(id, "G7-LIFT-CUT", wrong.Count == 0, $"{Screen.width}x{Screen.height}: {lifted} pages lifted, {wrong.Count} wrong",
                       string.Join("; ", detail) + (wrong.Count > 0 ? " | WRONG: " + string.Join("; ", wrong) : string.Empty));
     }
 
