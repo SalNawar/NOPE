@@ -1066,11 +1066,17 @@ public sealed partial class SwitchboardView
     /// <summary>A plate point on the screen (pixels, origin bottom left).</summary>
     internal Vector2 ScreenOf(BoardPoint p) => RectTransformUtility.WorldToScreenPoint(null, _plate.TransformPoint(Local(p)));
 
-    /// <summary>MASTER's handle centre on the plate (at rest) and its fully thrown place.</summary>
-    internal BoardPoint MasterFrom => _layout.Master.From;
+    /// <summary>MASTER's handle centre on the plate <paramref name="t"/> of the way through its swing (0 rest, 1 home).</summary>
+    internal BoardPoint MasterAt(float t) => _layout.Master.HandleAt(t, _config.masterArcDegrees);
 
-    /// <summary>MASTER's handle centre when thrown home.</summary>
-    internal BoardPoint MasterTo => _layout.Master.To;
+    /// <summary>The point MASTER's arm swings about, on the plate.</summary>
+    internal BoardPoint MasterPivot => _layout.Master.ArmPivot;
+
+    /// <summary>MASTER's arm now: 0 rest (open) to 1 home (closed), as drawn.</summary>
+    internal float MasterSwing => _lever.Value;
+
+    /// <summary>MASTER's handle centre on the screen as drawn this frame (pixels, origin bottom left).</summary>
+    internal Vector2 MasterOnScreen => RectTransformUtility.WorldToScreenPoint(null, _handle.position);
 
     /// <summary>True when the view is fully turned to the board.</summary>
     internal bool Turned => _open && _openT >= 1f;
