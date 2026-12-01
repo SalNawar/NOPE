@@ -1,0 +1,195 @@
+{
+  "name": "fg_rack_rest",
+  "owner": "fg-rack-and-sign",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "G5-stamp-recess-sign: after the stamp lands the rack stays out in the desk view, so the shell's bay is never bare (a dark torn box at the brass panel's top). deskViewRack asserts both daters whole on the screen at 1280x1024 and 1920x1080; red on the old code (the drawer shut 2 m toward the chair once the passport was stamped)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "d1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "drawer_closed_1920"
+    },
+    {
+      "op": "recStart",
+      "name": "pan_drawer_open"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "deskViewRack",
+      "name": "drawer_open_1920"
+    },
+    {
+      "op": "still",
+      "name": "drawer_open_1920"
+    },
+    {
+      "op": "recStart",
+      "name": "drawer_rest_1920"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "recStart",
+      "name": "pan_drawer_close"
+    },
+    {
+      "op": "stampView",
+      "n": 0,
+      "f": 1.5
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "call",
+      "target": "DeskView.Return"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "drawer_closed_1280"
+    },
+    {
+      "op": "recStart",
+      "name": "pan_drawer_open_1280"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "deskViewRack",
+      "name": "drawer_open_1280"
+    },
+    {
+      "op": "still",
+      "name": "drawer_open_1280"
+    },
+    {
+      "op": "recStart",
+      "name": "drawer_rest_1280"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "recStop"
+    },
+    {
+      "op": "stampAim",
+      "text": "correct",
+      "n": -1,
+      "name": "drawer_stamped"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "deskViewRack",
+      "name": "after_stamp_1280"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "deskViewRack",
+      "name": "after_stamp_1920"
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}
