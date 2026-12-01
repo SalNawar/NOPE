@@ -121,15 +121,17 @@ public static class FolderTopViewOps
 
         // One drag from the folder to the pocket.
         Vector3 fs = QaGame.PointerCamera().WorldToScreenPoint(c);
+        Vector2 aimed = Vector2.zero;
         yield return Drag(input, new Vector2(fs.x, fs.y), () =>
         {
+            // The pocket lies where the book was shown (the book hides while the folder is out, and the wide framing is held while it is carried).
             Vector2? p = QaGame.ScreenPoint(pocket);
-            return p ?? new Vector2(0.1f * w, 0.4f * h);
+            return aimed = p ?? at.Value;
         });
         yield return Settle(rb);
         runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", "folderTopView_in.png"));
         runner.Assert("folderTopView.in", Owner, rb.Pocketed && !rb.PocketBusy,
-            $"in the pocket {rb.Pocketed}, moving {rb.PocketBusy}",
+            $"in the pocket {rb.Pocketed}, moving {rb.PocketBusy}, let go at {P(aimed.x)},{P(aimed.y)} (the book was at {P(at.Value.x)},{P(at.Value.y)})",
             "one drag from the folder to its pocket in the desk view puts it back in");
 
         watching = false;
