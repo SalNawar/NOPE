@@ -757,7 +757,7 @@ public static class ContentSheetMap
                 Text("practice.text").Note("the practice prompt's line: {inspect}, {stamps}, {pc}, {back} print the keys")).Note("one page per introduced paper, rule or tool, added the day its feature is introduced (Introductions)"),
             Rows("guideFtue", "ftue", Key("id"),
                 Text("id").Required().Note("the step's id (saved as done)"),
-                Text("action").Required().OneOf("Call", "OnDesk", "Inspect", "Compare", "Stamp", "HandBack", "Scan").Note("what the player does to complete it"),
+                Text("action").Required().OneOf("Call", "OnDesk", "Inspect", "Compare", "Stamp", "HandBack", "Scan", "Switchboard").Note("what the player does to complete it"),
                 List("categories").Note("for Compare: the details the comparison must be about, any of them (blank: any)"),
                 Text("form").Note("for OnDesk: the paper's form (blank: any)"),
                 Text("target").Note("where the arrow points (as guidePages.point)"),

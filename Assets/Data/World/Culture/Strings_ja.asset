@@ -3224,7 +3224,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.display.needMaster
-    text: "MASTER\u3092\u5F15\u304F"
+    text: "\u30DE\u30B9\u30BF\u30FC\u3092\u5F15\u304F"
     gloss: 0
     tier: 0
   - key: switchboard.sent
@@ -6254,3 +6254,11 @@ MonoBehaviour:
     english: s
   - native: "\u8ABF\u6574"
     english: calibration
+  - native: "\u30EA\u30F3\u30B0\u3092\u56DE\u3059"
+    english: turn the ring
+  - native: "\u6642\u4EE3\u3092\u5408\u308F\u305B\u308B"
+    english: set the era
+  - native: "\u30BB\u30EB\u3092\u5DEE\u3059"
+    english: seat the cells
+  - native: "\u30DE\u30B9\u30BF\u30FC\u3092\u5F15\u304F"
+    english: pull master

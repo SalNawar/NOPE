@@ -7192,3 +7192,9 @@ MonoBehaviour:
     english: calibration
   - native: "\u03B1\u03C0\u03BF\u03BC\u03AD\u03BD\u03BF\u03C5\u03BD"
     english: remain
+  - native: "\u0393\u03A5\u03A1\u039D\u0391"
+    english: turn
+  - native: "\u039F\u03A1\u0399\u03A3\u0395"
+    english: set
+  - native: "\u039A\u03A5\u03A8\u0395\u039B\u0395\u03A3"
+    english: cells

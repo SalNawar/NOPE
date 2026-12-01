@@ -42462,6 +42462,14 @@
           {
             "native": "رسوم",
             "english": "fees"
+          },
+          {
+            "native": "اضبط",
+            "english": "set"
+          },
+          {
+            "native": "العصر",
+            "english": "era"
           }
         ]
       },
@@ -50986,6 +50994,18 @@
           {
             "native": "απομένουν",
             "english": "remain"
+          },
+          {
+            "native": "ΓΥΡΝΑ",
+            "english": "turn"
+          },
+          {
+            "native": "ΟΡΙΣΕ",
+            "english": "set"
+          },
+          {
+            "native": "ΚΥΨΕΛΕΣ",
+            "english": "cells"
           }
         ]
       },
@@ -68466,6 +68486,10 @@
           {
             "native": "Kalibrierung",
             "english": "calibration"
+          },
+          {
+            "native": "ÄRA",
+            "english": "era"
           }
         ]
       },
@@ -71651,7 +71675,7 @@
           },
           {
             "key": "switchboard.display.needMaster",
-            "text": "拉下MASTER"
+            "text": "拉下主闸"
           },
           {
             "key": "switchboard.sent",
@@ -76626,6 +76650,22 @@
           {
             "native": "剩余",
             "english": "remaining"
+          },
+          {
+            "native": "转动圆环",
+            "english": "turn the ring"
+          },
+          {
+            "native": "设定时代",
+            "english": "set the era"
+          },
+          {
+            "native": "插入电池",
+            "english": "seat the cells"
+          },
+          {
+            "native": "拉下主闸",
+            "english": "pull master"
           }
         ]
       },
@@ -79811,7 +79851,7 @@
           },
           {
             "key": "switchboard.display.needMaster",
-            "text": "MASTERを引く"
+            "text": "マスターを引く"
           },
           {
             "key": "switchboard.sent",
@@ -84842,6 +84882,22 @@
           {
             "native": "調整",
             "english": "calibration"
+          },
+          {
+            "native": "リングを回す",
+            "english": "turn the ring"
+          },
+          {
+            "native": "時代を合わせる",
+            "english": "set the era"
+          },
+          {
+            "native": "セルを差す",
+            "english": "seat the cells"
+          },
+          {
+            "native": "マスターを引く",
+            "english": "pull master"
           }
         ]
       }
