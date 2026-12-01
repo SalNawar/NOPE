@@ -40,7 +40,8 @@ public readonly struct BubblePlacement
 /// side, in steps of <see cref="Step"/>; down past the mouth only when the
 /// screen has no room above, as in the desk view, which raises the head to
 /// the top) until the box and its tail lie on the screen, the box clear of
-/// the face, and both clear of every obstacle (the open wheel's pills) by the gap; the tail leaves the edge
+/// the face, and both clear of every obstacle (the open wheel's pills) by the gap, and the tail's tip near the face (a miss costs
+/// <see cref="ReachWeight"/> a pixel); the tail leaves the edge
 /// that faces the mouth. Canvas units, y up; resolution independent
 /// (the overlay scales from 1920 x 1080). Pure, so the rule is tested.
 /// </summary>
@@ -51,6 +52,23 @@ public static class BubbleLayout
 
     /// <summary>The most a tail leaving the box's top or bottom turns from straight, in degrees: toward the mouth, never flatter.</summary>
     public const float MaxTailDegrees = 40f;
+
+    /// <summary>What each pixel the tail's tip falls short of the face costs, in pixels of travel: a bubble far to the side (the open wheel's pills hold the room above the head) comes down beside the mouth so its tail reaches the traveller instead of pointing at the air.</summary>
+    public const float ReachWeight = 3f;
+
+    /// <summary>The face's box for a head centred on <paramref name="headX"/> whose top is at <paramref name="headTopY"/> and whose mouth is at <paramref name="mouthY"/>: the box never covers it, the tail points at it.</summary>
+    public static FaceRect Face(float headX, float headTopY, float mouthY)
+    {
+        float headHeight = Math.Max(1f, headTopY - mouthY);
+        return new FaceRect(headX - headHeight * 0.9f, mouthY - headHeight * 0.7f, headX + headHeight * 0.9f, headTopY);
+    }
+
+    /// <summary>How far the point (<paramref name="x"/>, <paramref name="y"/>) lies from <paramref name="r"/> (0 inside or on it): the gap between a tail's tip and the face.</summary>
+    public static float Reach(FaceRect r, float x, float y)
+    {
+        float dx = Math.Max(Math.Max(r.XMin - x, x - r.XMax), 0f), dy = Math.Max(Math.Max(r.YMin - y, y - r.YMax), 0f);
+        return (float)Math.Sqrt(dx * dx + dy * dy);
+    }
 
     /// <summary>
     /// Places a <paramref name="width"/> x <paramref name="height"/> bubble
@@ -72,8 +90,7 @@ public static class BubbleLayout
         int across = (int)Math.Ceiling(screen.Width / Step);
 
         // The face itself: the box never covers it (its tail may point at it).
-        float headHeight = Math.Max(1f, headTopY - mouthY);
-        var face = new FaceRect(headX - headHeight * 0.9f, mouthY - headHeight * 0.7f, headX + headHeight * 0.9f, headTopY);
+        FaceRect face = Face(headX, headTopY, mouthY);
 
         float bestCost = float.MaxValue;
         BubblePlacement best = default;
@@ -98,6 +115,9 @@ public static class BubbleLayout
                         break; // further out stays off the screen
                     BubblePlacement candidate = WithTail(box, mouthX, mouthY, inset, tailLength, true);
                     if (box.YMax > screen.YMax || !OnScreen(candidate, tailLength, screen) || Overlap(box, face, gap) || Hits(candidate, tailLength, obstacles, gap))
+                        continue;
+                    cost += Reach(face, candidate.TailTipX, candidate.TailTipY) * ReachWeight; // sideways and up cost travel; a tail that misses the face costs more
+                    if (cost >= bestCost)
                         continue;
                     bestCost = cost;
                     best = candidate;
