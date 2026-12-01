@@ -114,7 +114,7 @@ public static class DayPlayOps
         if (view.IsOpen)
             yield return r.Input.Tap(Key.Escape);
         yield return QaGame.Frames(10);
-        r.Assert("dayplay.board." + name, Owner, fault == null, $"{served} patched, {board.WaitingTotal} still waiting (routes held by a dial wait for it)", fault ?? "every waiting call not held by a dial patched on a free dial");
+        r.Assert("dayplay.board." + name, Owner, fault == null, $"{served} patched ({_pulls} MASTER pull(s) for the last), {board.WaitingTotal} still waiting (routes held by a dial wait for it)", fault ?? "every waiting call not held by a dial patched on a free dial");
     }
 
     /// <summary>Every spent dial (open, its route sent everyone): its cells go home to the rack and its ring is reset.</summary>
@@ -156,12 +156,21 @@ public static class DayPlayOps
             yield return QaGame.Frames(30);
         }
         yield return Op(r, new QaStep { op = "boardCells", n = dial, name = name });
-        // MASTER's breaker trips open when a new patch waits and its lever swings back: a player pulls it once it rests
-        for (float end = Time.realtimeSinceStartup + 10f; (board.BreakerClosed || view.MasterSwing > 0.05f) && Time.realtimeSinceStartup < end;)
-            yield return QaGame.Frames(5);
-        yield return QaGame.Frames(10);
-        yield return Op(r, new QaStep { op = "boardMaster", f = 1f });
+        // MASTER's breaker trips open when a new patch waits and its lever swings back: a player pulls it once it rests, and pulls again when it did not take
+        for (int pull = 1; pull <= 3; pull++)
+        {
+            for (float end = Time.realtimeSinceStartup + 10f; (board.BreakerClosed || view.MasterSwing > 0.05f) && Time.realtimeSinceStartup < end;)
+                yield return QaGame.Frames(5);
+            yield return QaGame.Frames(10);
+            _pulls = pull;
+            yield return Op(r, new QaStep { op = "boardMaster", f = 1f });
+            if (m.State == SwitchModuleState.Committed || m.State == SwitchModuleState.Open)
+                break;
+        }
     }
+
+    /// <summary>The pulls of MASTER the last patch took (1 when the first pull locked the route in).</summary>
+    private static int _pulls;
 
     private static IEnumerator Op(QaRunner r, QaStep s) =>
         (QaRunner.TrackOp(s.op) ?? throw new InvalidOperationException($"boardServe: the op {s.op} is not registered."))(r, s);
