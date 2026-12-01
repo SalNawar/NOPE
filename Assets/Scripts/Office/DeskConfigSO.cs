@@ -351,11 +351,11 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>The UV torch's cone on the desk: its radius in metres.</summary>
     [Min(0.01f)] public float uvConeRadius = 0.075f;
 
-    /// <summary>How the held torch is held (Saleh 2026-10-18: "the mouse should be on the base not the light"): the pointer holds its grip this high over the desk (metres), its lens pointing away from the chair this many degrees below the level, so its cone lands ahead of the pointer (UvCone.Ahead: height / tan(tilt) ahead).</summary>
-    [Min(0f)] public float uvHoldHeight = 0.14f;
+    /// <summary>How the held torch is held (Saleh 2026-10-18: "the mouse should be on the base not the light"): the pointer holds its grip this high over the desk (metres), its lens pointing away from the chair this many degrees below the level, so its cone lands ahead of the pointer (UvCone.Ahead: height / tan(tilt) ahead). Low and shallow (G4, 2026-12-01: "stuck on the paper"): the torch lies along the desk, a tube pointing away from the player, and its lens end stays over the desk (height minus 0.1285 m times sin(tilt) is at least the body's 0.0245 m radius).</summary>
+    [Min(0f)] public float uvHoldHeight = 0.07f;
 
     /// <inheritdoc cref="uvHoldHeight"/>
-    [Range(10f, 80f)] public float uvHoldTilt = 40f;
+    [Range(10f, 80f)] public float uvHoldTilt = 15f;
 
     /// <summary>The desk notes by each machine on its first day: UI string keys (world_source.json ui.strings).</summary>
     public string uvHintKey = "desk.uvHint", chipHintKey = "desk.chipHint";
