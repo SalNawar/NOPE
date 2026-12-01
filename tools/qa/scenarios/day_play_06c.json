@@ -543,10 +543,6 @@
       "name": "d06_traveller_14_done"
     },
     {
-      "op": "boardServe",
-      "name": "d06_t14"
-    },
-    {
       "op": "dayGate",
       "text": "results",
       "f": 120,

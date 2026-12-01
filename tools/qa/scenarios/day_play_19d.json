@@ -627,10 +627,6 @@
       "name": "d19_traveller_18_done"
     },
     {
-      "op": "boardServe",
-      "name": "d19_t18"
-    },
-    {
       "op": "dayGate",
       "text": "results",
       "f": 120,

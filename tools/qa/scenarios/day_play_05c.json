@@ -525,10 +525,6 @@
       "name": "d05_traveller_13_done"
     },
     {
-      "op": "boardServe",
-      "name": "d05_t13"
-    },
-    {
       "op": "dayGate",
       "text": "results",
       "f": 120,

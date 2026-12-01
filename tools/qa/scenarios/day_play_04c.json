@@ -501,10 +501,6 @@
       "name": "d04_traveller_12_done"
     },
     {
-      "op": "boardServe",
-      "name": "d04_t12"
-    },
-    {
       "op": "dayGate",
       "text": "results",
       "f": 120,

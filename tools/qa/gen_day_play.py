@@ -141,7 +141,8 @@ def scenario(d, last_day, queue, part, parts, lo, hi):
         else:
             steps += [s('stampHandBack', n=1, name=f'{D}_t{k}_skip')]
         steps += [s('dayGate', text='caseDone', n=k, f=30, name=f'{D}_traveller_{k}_done')]
-        if real or k == lo - 1:
+        # the last verdict of the day closes the shift: the report covers the board after the payoff, so a player cannot serve that last call (the day ends with it)
+        if (real or k == lo - 1) and not (final and k == hi):
             steps += [s('boardServe', name=f'{D}_t{k}')]
     if not final:
         steps += [

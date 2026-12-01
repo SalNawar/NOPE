@@ -603,10 +603,6 @@
       "name": "d16_traveller_17_done"
     },
     {
-      "op": "boardServe",
-      "name": "d16_t17"
-    },
-    {
       "op": "dayGate",
       "text": "results",
       "f": 120,
