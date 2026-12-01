@@ -27,6 +27,9 @@ public sealed partial class SwitchboardView
     private Cord _held;
     private bool _leverHeld;
     private MasterThrow _leverThrow = MasterThrow.None;
+    private int _wrongModule = -1;
+    private SwitchNeed _wrongNeed;
+    private float _wrongUntil;
     private float _leverGrab;
     private Spring _lever = Spring.At(0f);
     private System.Func<int, bool> _heldAllows;
@@ -330,9 +333,63 @@ public sealed partial class SwitchboardView
         if (_board == null)
             return;
         MasterPull pull = _board.PullMaster();
+        if (pull.Idle)
+            WrongPull();
         Debug.Log(pull.Idle ? "[Switchboard] MASTER pulled: no patched module waited for it."
                             : $"[Switchboard] MASTER pulled: {pull.Committed} route(s) locked in, {pull.Fused} fuse(s) popped.");
     }
+
+    /// <summary>MASTER pulled with no dial ready (the dialer): the dial furthest along names what it lacks for wrongPullSeconds (Cue), with the refusal's dull pop, and MASTER springs back up so the next pull counts.</summary>
+    private void WrongPull()
+    {
+        int m = Dialer ? _board.GuidedModule() : -1;
+        if (m < 0)
+            return;
+        _wrongModule = m;
+        _wrongNeed = _board.Need(m);
+        _wrongUntil = Time.unscaledTime + _config.wrongPullSeconds;
+        _board.OpenBreaker();
+        Play(SwitchSound.PlugOut, 0.5f);
+    }
+
+    /// <summary>
+    /// What dial <paramref name="m"/>'s display and parts ask for now (the
+    /// dialer only): for wrongPullSeconds after a pull with nothing ready,
+    /// what it lacked (<paramref name="wrong"/> true) until that is done; while
+    /// the run has sent nobody yet and a call waits, its next step when it is
+    /// the dial furthest along; else None.
+    /// </summary>
+    internal SwitchNeed Cue(int m, out bool wrong)
+    {
+        wrong = false;
+        if (!Dialer || _board == null)
+            return SwitchNeed.None;
+        SwitchNeed need = _board.Need(m);
+        if (m == _wrongModule && Time.unscaledTime < _wrongUntil && need == _wrongNeed)
+        {
+            wrong = true;
+            return need;
+        }
+        bool firstCall = _game != null && _game.World != null && !_game.World.HasFlag(Switchboard.FirstSentFlag) && _board.WaitingTotal > 0;
+        return firstCall && m == _board.GuidedModule() ? need : SwitchNeed.None;
+    }
+
+    /// <summary>How lit a cued part is this frame: a wrong pull's 1 Hz blink, the guidance's soft pulse at blinkHz (steady under Reduced Motion).</summary>
+    private float CueLevel(bool wrong)
+    {
+        if (MotionPreference.Reduced)
+            return 0.8f;
+        return wrong ? Blink(Time.unscaledTime) : 0.25f + 0.5f * (0.5f + 0.5f * Mathf.Cos(Time.unscaledTime * _config.blinkHz * 2f * Mathf.PI));
+    }
+
+    /// <summary>The display's words for <paramref name="need"/>.</summary>
+    private static string NeedKey(SwitchNeed need) => need switch
+    {
+        SwitchNeed.Place => SwitchboardWords.NeedRing,
+        SwitchNeed.Period => SwitchboardWords.NeedEra,
+        SwitchNeed.Cells => SwitchboardWords.NeedCells,
+        _ => SwitchboardWords.NeedMaster
+    };
 
     // ------------------------------------------------------------------ the hand cursor
 

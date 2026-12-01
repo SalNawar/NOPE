@@ -35,6 +35,18 @@ public static class SwitchboardWords
     /// <summary>A module's display while it is not in service today.</summary>
     public const string Closed = "switchboard.display.closed";
 
+    /// <summary>A dial's display when it needs the ring turned to a calling nation (the step guidance, a wrong pull).</summary>
+    public const string NeedRing = "switchboard.display.needRing";
+
+    /// <summary>A dial's display when it needs the era under the second chevron.</summary>
+    public const string NeedEra = "switchboard.display.needEra";
+
+    /// <summary>A dial's display when it needs cells seated to the mark.</summary>
+    public const string NeedCells = "switchboard.display.needCells";
+
+    /// <summary>A dial's display when all is set and MASTER waits (the step guidance).</summary>
+    public const string NeedMaster = "switchboard.display.needMaster";
+
     /// <summary>The tally rising from a module as its group leaves ({0}: how many).</summary>
     public const string Sent = "switchboard.sent";
 
@@ -42,5 +54,5 @@ public static class SwitchboardWords
     public const string Bonus = "switchboard.bonus";
 
     /// <summary>Every key above (the tests check each is in ui.strings).</summary>
-    public static readonly string[] All = { Hint, HintDial, LegendOrigin, Pull, Power, Open, Done, Fuse, Closed, Sent, Bonus };
+    public static readonly string[] All = { Hint, HintDial, LegendOrigin, Pull, Power, Open, Done, Fuse, Closed, NeedRing, NeedEra, NeedCells, NeedMaster, Sent, Bonus };
 }

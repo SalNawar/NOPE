@@ -3232,6 +3232,22 @@ MonoBehaviour:
     text: CHIUSO
     gloss: 0
     tier: 0
+  - key: switchboard.display.needRing
+    text: GIRA ANELLO
+    gloss: 0
+    tier: 0
+  - key: switchboard.display.needEra
+    text: SCEGLI ERA
+    gloss: 0
+    tier: 0
+  - key: switchboard.display.needCells
+    text: INSERISCI CELLE
+    gloss: 0
+    tier: 0
+  - key: switchboard.display.needMaster
+    text: TIRA MASTER
+    gloss: 0
+    tier: 0
   - key: switchboard.sent
     text: +{0} PARTITI
     gloss: 0

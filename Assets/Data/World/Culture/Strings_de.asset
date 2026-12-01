@@ -3226,6 +3226,22 @@ MonoBehaviour:
     text: GESCHLOSSEN
     gloss: 0
     tier: 0
+  - key: switchboard.display.needRing
+    text: RING DREHEN
+    gloss: 0
+    tier: 0
+  - key: switchboard.display.needEra
+    text: "\u00C4RA W\u00C4HLEN"
+    gloss: 0
+    tier: 0
+  - key: switchboard.display.needCells
+    text: ZELLEN EINSETZEN
+    gloss: 0
+    tier: 0
+  - key: switchboard.display.needMaster
+    text: MASTER ZIEHEN
+    gloss: 0
+    tier: 0
   - key: switchboard.sent
     text: +{0} GESENDET
     gloss: 0

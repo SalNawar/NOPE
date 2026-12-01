@@ -166,6 +166,9 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     /// <summary>The board's shake when MASTER clunks home (plate pixels; none under Reduced Motion).</summary>
     public float clunkShake = 4f;
 
+    /// <summary>Seconds a pull with nothing ready shows what the dial lacks (its display's two words in red, that part blinking; MASTER springs back up).</summary>
+    [Min(0.5f)] public float wrongPullSeconds = 3f;
+
     /// <summary>The board's shake when a fuse pops (plate pixels).</summary>
     public float fuseShake = 7f;
 
