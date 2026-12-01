@@ -155,7 +155,7 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     [Range(0.5f, 1f)] public float masterCommitAt = 0.8f;
 
     /// <summary>MASTER's pull: the degrees its arm turns toward the viewer from rest (up) to pulled home (90: the handle ends on the pivot; above about 92 it leaves the MASTER panel at the bottom).</summary>
-    [Range(60f, 92f)] public float masterPullDegrees = 90f;
+    [Range(60f, 92f)] public float masterPullDegrees = 70f;
 
     /// <summary>Where through its swing MASTER starts to resist the hand (0 to 1 of the pull).</summary>
     [Range(0f, 1f)] public float masterResistFrom = 0.6f;
