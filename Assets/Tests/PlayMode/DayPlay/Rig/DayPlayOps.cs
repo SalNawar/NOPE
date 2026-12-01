@@ -163,22 +163,7 @@ public static class DayPlayOps
                 yield return QaGame.Frames(5);
             yield return QaGame.Frames(10);
             _pulls = pull;
-            Debug.Log($"[QA-2NDMASTER] {name} dial {dial} pull {pull}: state {m.State} need {board.Need(dial)} patched {m.Patched} powered {m.Powered} cells {m.Cells}/{m.Need} pending {board.MasterPending} breaker {board.BreakerClosed} swing {view.MasterSwing:0.00} t {Time.realtimeSinceStartup:0.00}"); // TEMP
-            if (name.Contains("_t2_")) // TEMP stills of the second patch
-            {
-                r.Recorder.Still(System.IO.Path.Combine(r.OutDir, "stills", $"{name}_p{pull}_a_before_{Screen.width}x{Screen.height}.png"));
-                yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
-            }
             yield return Op(r, new QaStep { op = "boardMaster", f = 1f });
-            if (name.Contains("_t2_")) // TEMP
-            {
-                r.Recorder.Still(System.IO.Path.Combine(r.OutDir, "stills", $"{name}_p{pull}_b_after_{Screen.width}x{Screen.height}.png"));
-                yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
-                yield return QaGame.Frames(60);
-                r.Recorder.Still(System.IO.Path.Combine(r.OutDir, "stills", $"{name}_p{pull}_c_later_{Screen.width}x{Screen.height}.png"));
-                yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
-            }
-            Debug.Log($"[QA-2NDMASTER] {name} dial {dial} after pull {pull}: state {m.State} breaker {board.BreakerClosed}"); // TEMP
             if (m.State == SwitchModuleState.Committed || m.State == SwitchModuleState.Open)
                 break;
         }

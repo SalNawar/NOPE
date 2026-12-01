@@ -413,22 +413,18 @@ public static class SwitchboardRig
             yield return QaGame.Frames(2);
             runner.Input.Set(At(0f), true);
             yield return null;
-            Debug.Log($"[QA-2NDMASTER] press breaker {board.BreakerClosed} pending {board.MasterPending} guided {board.GuidedModule()} {view.LeverDebug(runner.Input.Position)}"); // TEMP
             for (int i = 1; i <= LeverFrames; i++)
             {
                 float u = f * i / LeverFrames;
                 runner.Input.Set(At(u), true);
                 yield return null;
                 Sample(u <= 0.5f && view.IsDragging);
-                Debug.Log($"[QA-2NDMASTER] frame {i} u {u:0.00} breaker {board.BreakerClosed} pending {board.MasterPending} {view.LeverDebug(runner.Input.Position)}"); // TEMP
             }
             runner.Input.Set(runner.Input.Position, false);
             for (int i = step.n > 0 ? step.n : 30; i > 0; i--)
             {
                 yield return null;
                 Sample(false);
-                if (i % 5 == 0)
-                    Debug.Log($"[QA-2NDMASTER] after {i} breaker {board.BreakerClosed} {view.LeverDebug(runner.Input.Position)}"); // TEMP
             }
         }
         string text = step.text ?? string.Empty;
