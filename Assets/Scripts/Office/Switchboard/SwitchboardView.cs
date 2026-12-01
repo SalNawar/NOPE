@@ -166,7 +166,9 @@ public sealed partial class SwitchboardView : MonoBehaviour
         StepLampPhases(dt);
         StepTurn(dt);
         DrawWall();
-        SwitchHandStep step = SwitchHand.Step(_open && _openT >= 1f, Application.isFocused, InputGate.Blocked, IsDragging);
+        // Input that ignores the focus (the QA rig's virtual hand, QaInput) gets no release on a focus loss, so the BUG-55 guard does not apply to it.
+        bool focused = Application.isFocused || UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior == UnityEngine.InputSystem.InputSettings.BackgroundBehavior.IgnoreFocus;
+        SwitchHandStep step = SwitchHand.Step(_open && _openT >= 1f, focused, InputGate.Blocked, IsDragging);
         if (step == SwitchHandStep.Cancel)
             CancelDrag();
         if (step == SwitchHandStep.Hand)
