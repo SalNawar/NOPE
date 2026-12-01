@@ -1,0 +1,40 @@
+{
+  "name": "master_lever",
+  "owner": "SWITCHBOARD",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "W9-lever (Saleh 2026-11-30: 'it shoul be like a machine lever that you pull'). Day 1, the opening of switchboard_dial: a call, D to the board, the ring to the call's nation and era, cells to the mark. Then MASTER is a machine lever: the hand presses on its handle and drags it round its arc. Pulled half way and let go, it springs back and MASTER does not fire (lever.short.*). Pulled through, the handle stays under the hand while the arm is free, on one circle about its pivot, the angle only grows, it falls home and MASTER fires once (lever.through.*), and dial 01 is locked in. Frame strips: seq lever_short and lever_through."
+    },
+    { "op": "title" },
+    { "op": "res", "w": 1920, "h": 1080 },
+    { "op": "newRun", "text": "Biscuit" },
+    { "op": "waitOffice", "n": 1 },
+    { "op": "startShift" },
+    { "op": "cheat", "name": "Tutorial", "n": 0 },
+    { "op": "sign" },
+    { "op": "waitTraveller", "f": 90 },
+    { "op": "wait", "n": 45 },
+    { "op": "cheat", "name": "DecideCorrectly" },
+    { "op": "wait", "f": 5 },
+    { "op": "boardOpen" },
+    { "op": "boardCall", "text": "ifNone", "name": "d1" },
+    { "op": "wait", "n": 10 },
+    { "op": "boardDial", "n": 0, "text": "call", "f": 0.9, "name": "place" },
+    { "op": "boardDial", "n": 0, "text": "callEra", "f": 0.9, "name": "era" },
+    { "op": "boardCells", "n": 0, "name": "d1" },
+    { "op": "boardAssert", "name": "ready", "text": "powered:0" },
+    { "op": "still", "name": "lever_rest" },
+    { "op": "recstart", "name": "lever_short" },
+    { "op": "boardMaster", "f": 0.5, "n": 40, "text": "short", "name": "short" },
+    { "op": "recstop" },
+    { "op": "still", "name": "lever_back" },
+    { "op": "wait", "f": 0.6 },
+    { "op": "recstart", "name": "lever_through" },
+    { "op": "boardMaster", "f": 1, "n": 30, "text": "through", "name": "through" },
+    { "op": "recstop" },
+    { "op": "still", "name": "lever_home" },
+    { "op": "boardAssert", "name": "committed", "text": "committed:0" }
+  ]
+}
