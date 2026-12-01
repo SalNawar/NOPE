@@ -55,8 +55,8 @@ public sealed class SpeechQueue
     /// <summary>The line being shown (all of it), or null.</summary>
     public string Text { get; private set; }
 
-    /// <summary>How many of the shown line's characters are typed out so far (0 when nothing shows).</summary>
-    public int VisibleCharacters => Text != null ? TextReveal.Count(_charsPerSecond, _elapsed, Text.Length, ShowsAtOnce) : 0;
+    /// <summary>How many of the shown line's characters are typed out so far, a whole word at a time (0 when nothing shows).</summary>
+    public int VisibleCharacters => Text != null ? TextReveal.WholeWords(Text, TextReveal.Count(_charsPerSecond, _elapsed, Text.Length, ShowsAtOnce)) : 0;
 
     /// <summary>How many lines have started so far (never counts back): a change means a new line is up.</summary>
     public int LineNumber { get; private set; }

@@ -27,6 +27,18 @@ public class TravellerLineFitTests
     }
 
     [Test]
+    public void EveryLineStillFitsWhenItsPlaceIsTheLongestNameWithItsEraInBrackets()
+    {
+        int limit = System.Math.Min(ContentFixture.MaxLineChars(), BubbleCapacityChars);
+        string place = ContentFixture.LongestOriginLabel();
+        StringAssert.EndsWith(")", place, "the longest label carries its era");
+        var long_ = ContentFixture.TravellerLines().Where(l => l.text.Contains("{place}"))
+            .Select(l => (l.where, length: Interview.WorstCaseLength(l.text, Interview.PlaceToken, place.Length)))
+            .Where(l => l.length > limit).Select(l => $"{l.where}: {l.length} characters with '{place}'").ToList();
+        Assert.IsEmpty(long_, $"lines longer than {limit} characters once {{place}} is '{place}':\n" + string.Join("\n", long_));
+    }
+
+    [Test]
     public void TheScanFindsTheLinesItShouldIncludingTheDenialAnswer()
     {
         var lines = ContentFixture.TravellerLines();

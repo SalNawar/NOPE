@@ -28,7 +28,7 @@ public class SpeechQueueTests
         q.Tick(0.5f);
         Assert.AreEqual(5, q.VisibleCharacters);
         q.Tick(0.55f);
-        Assert.AreEqual(10, q.VisibleCharacters);
+        Assert.AreEqual(11, q.VisibleCharacters, "10 characters in: 'Hello ther' shows as the whole word 'there'");
         q.Tick(0.1f);
         Assert.AreEqual(11, q.VisibleCharacters, "complete at 1.1 s");
     }
@@ -109,7 +109,7 @@ public class SpeechQueueTests
         q.Tick(2.55f);
         Assert.AreEqual("Ok", q.Text, "Hi ends at 1.2 s, Hm at 2.4 s");
         Assert.AreEqual(3, q.LineNumber);
-        Assert.AreEqual(1, q.VisibleCharacters, "0.15 s into the last line");
+        Assert.AreEqual(2, q.VisibleCharacters, "0.15 s into the last line: its one word shows whole");
         Assert.AreEqual("worried", q.Expression, "the latest started line that carries one");
 
         q.Tick(100f);
@@ -281,7 +281,7 @@ public class SpeechQueueTests
         q.Tick(0f);
         q.Tick(-3f);
         q.Tick(float.NaN);
-        Assert.AreEqual(2, q.VisibleCharacters);
+        Assert.AreEqual(5, q.VisibleCharacters, "2 characters in: the one word shows whole");
         Assert.AreEqual("Hello", q.Text);
     }
 
