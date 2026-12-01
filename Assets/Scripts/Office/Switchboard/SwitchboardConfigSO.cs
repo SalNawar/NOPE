@@ -154,13 +154,13 @@ public sealed class SwitchboardConfigSO : ScriptableObject
     /// <summary>How far down MASTER must be let go for the pull to count (the portals spec: before 80 % it does nothing).</summary>
     [Range(0.5f, 1f)] public float masterCommitAt = 0.8f;
 
-    /// <summary>MASTER's swing: the degrees its arm turns clockwise on its pivots from rest (up) to pulled home (above about 38 the handle leaves the plate at its right edge).</summary>
-    [Range(15f, 38f)] public float masterArcDegrees = 35f;
+    /// <summary>MASTER's pull: the degrees its arm turns toward the viewer from rest (up) to pulled home (90: the handle ends on the pivot; above about 92 it leaves the MASTER panel at the bottom).</summary>
+    [Range(60f, 92f)] public float masterPullDegrees = 90f;
 
-    /// <summary>Where through its swing MASTER starts to resist the hand (0 to 1 of the arc).</summary>
+    /// <summary>Where through its swing MASTER starts to resist the hand (0 to 1 of the pull).</summary>
     [Range(0f, 1f)] public float masterResistFrom = 0.6f;
 
-    /// <summary>How much of the hand's way MASTER's arm follows once it resists (1: no resistance; the hand must go masterResistFrom + (masterCommitAt - masterResistFrom) / this of the arc to throw it).</summary>
+    /// <summary>How much of the hand's way MASTER's arm follows once it resists (1: no resistance; the hand must go masterResistFrom + (masterCommitAt - masterResistFrom) / this of the pull to throw it).</summary>
     [Range(0.2f, 1f)] public float masterResistGain = 0.6f;
 
     /// <summary>MASTER's spring stiffness (its weight under the hand).</summary>

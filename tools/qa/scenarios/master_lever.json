@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "W9-lever (Saleh 2026-11-30: 'it shoul be like a machine lever that you pull'). Day 1, the opening of switchboard_dial: a call, D to the board, the ring to the call's nation and era, cells to the mark. Then MASTER is a machine lever: the hand presses on its handle and drags it round its arc. Pulled half way and let go, it springs back and MASTER does not fire (lever.short.*). Pulled through, the handle stays under the hand while the arm is free, on one circle about its pivot, the angle only grows, it falls home and MASTER fires once (lever.through.*), and dial 01 is locked in. Frame strips: seq lever_short and lever_through."
+      "text": "W9-lever (Saleh 2026-11-30: 'it shoul be like a machine lever that you pull'). Day 1, the opening of switchboard_dial: a call, D to the board, the ring to the call's nation and era, cells to the mark. Then MASTER is a machine lever pulled toward the viewer: the hand presses on its handle and drags it down the slot; the handle comes down the slot's centre line and grows a little, the rods shorten, every part stays in the MASTER panel. Pulled half way and let go, it springs back and MASTER does not fire (lever.short.*). Pulled through, the handle stays under the hand while the arm is free, on the slot's line, the pull only grows, it falls home and MASTER fires once (lever.through.*), and dial 01 is locked in. Frame strips: seq lever_short and lever_through."
     },
     { "op": "title" },
     { "op": "res", "w": 1920, "h": 1080 },

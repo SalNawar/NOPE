@@ -268,33 +268,27 @@ public sealed partial class SwitchboardView
 
     // ------------------------------------------------------------------ MASTER
 
-    /// <summary>MASTER's handle area where the handle is now (its rest box carried round its arc, grown by 12 px).</summary>
-    private BoardRect HandleRect()
-    {
-        LayoutMaster master = _layout.Master;
-        BoardPoint now = master.HandleAt(_lever.Value, _config.masterArcDegrees);
-        BoardRect rest = master.HandleRest;
-        return new BoardRect(rest.X + now.X - master.From.X, rest.Y + now.Y - master.From.Y, rest.W, rest.H).Grown(12f);
-    }
+    /// <summary>MASTER's handle area where the handle is now (its box as drawn, grown by 12 px).</summary>
+    private BoardRect HandleRect() => _layout.Master.HandleBoxAt(_lever.Value, _config.masterPullDegrees).Grown(12f);
 
     private bool OnHandle(BoardPoint p) => HandleRect().Contains(p);
 
     /// <summary>Where MASTER's breaker rests by the rules: 0 open (up, ready to pull), 1 closed (down, thrown).</summary>
     private float LeverRest => _board != null && _board.BreakerClosed ? 1f : 0f;
 
-    /// <summary>The hand takes MASTER's handle where it pressed (no jump: the press's place on the arc counts from where the arm is now).</summary>
+    /// <summary>The hand takes MASTER's handle where it pressed (no jump: the press's place on the pull counts from where the arm is now).</summary>
     private void GrabLever(BoardPoint p)
     {
         _leverHeld = true;
         _leverThrow = MasterThrow.None;
-        _leverGrab = _lever.Value - _layout.Master.PullOf(p, _config.masterArcDegrees);
+        _leverGrab = _lever.Value - _layout.Master.PullOf(p, _config.masterPullDegrees);
     }
 
-    /// <summary>MASTER in the hand: the arm goes where the hand is on its arc (heavy near the end, clamped to the arc); once it is past masterCommitAt from where it rests, it leaves the hand and falls to its other end (the clunk or the clack come as it lands).</summary>
+    /// <summary>MASTER in the hand: the handle goes where the hand is down the slot (heavy near the end, clamped to the pull); once it is past masterCommitAt from where it rests, it leaves the hand and falls to its other end (the clunk or the clack come as it lands).</summary>
     private void HoldLever(BoardPoint p)
     {
         float rest = LeverRest;
-        float hand = _layout.Master.PullOf(p, _config.masterArcDegrees) + _leverGrab;
+        float hand = _layout.Master.PullOf(p, _config.masterPullDegrees) + _leverGrab;
         float travel = Switchboard.LeverTravel(rest >= 1f ? 1f - hand : hand, _config.masterResistFrom, _config.masterResistGain);
         _lever.Target = Mathf.Clamp01(rest >= 1f ? 1f - travel : travel);
         _leverThrow = Switchboard.Throw(rest >= 1f, _lever.Target, _lever.Target, _config.masterCommitAt);

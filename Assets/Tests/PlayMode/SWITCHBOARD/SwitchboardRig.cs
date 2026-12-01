@@ -19,7 +19,7 @@ using UnityEngine.InputSystem.LowLevel;
 /// <item><c>boardDial</c> (n = the dial, 0 for 01; text = what to bring under its chevron: "call" (the waiting call's nation, top chevron), "callEra" (the era waiting at the dial's nation, chevron 2), "wrongEra" (an era nobody waits on there), "reset" (the origin under chevron 2), a nation id or an era id; prefix "refused:" (as "refused:callEra") for a lock the rules must refuse (another dial holds that route); f = seconds of the turn, default 0.9; name): presses on the ring and turns it along its arc to the glyph, lets go, waits for it to rest; asserts <c>dial.&lt;name&gt;</c> (the lock it should make, or for "refused:" the refusal: the period unchanged, the place kept, chevron 2's lens lit red).</item>
 /// <item><c>boardCells</c> (n = the dial; f = how many cells, 0 to its mark; name): carries rack cells into its cradle one by one; asserts <c>cells.&lt;name&gt;</c>.</item>
 /// <item><c>boardCellOut</c> (n = the dial; name): carries one of its cells back to the rack; asserts <c>cellOut.&lt;name&gt;</c> (the dial falls short of its mark at once).</item>
-/// <item><c>boardMaster</c> (f = how far the hand goes through MASTER's arc, default 1, its end; n = frames to wait after, default 30; text "through" or "short" with a name: the asserts): presses on MASTER's handle, drags it round its arc frame by frame and lets go. With text, every frame is measured: <c>lever.&lt;name&gt;.follow</c> (while the arm is free, the first half of the arc, the drawn handle is within FollowPx of the pointer), <c>lever.&lt;name&gt;.arc</c> (the drawn handle stays on one circle about the arm's pivot, within ArcPx), then for "through" <c>lever.&lt;name&gt;.swing</c> (the arm's angle never goes back from the press to home) and <c>lever.&lt;name&gt;.fires</c> (MASTER closed once), for "short" <c>lever.&lt;name&gt;.back</c> (MASTER never closed and the arm is back at rest).</item>
+/// <item><c>boardMaster</c> (f = how far the hand goes through MASTER's pull, default 1, its end; n = frames to wait after, default 30; text "through" or "short" with a name: the asserts): presses on MASTER's handle, drags it down the slot frame by frame and lets go. With text, every frame is measured: <c>lever.&lt;name&gt;.follow</c> (while the arm is free, the first half of the pull, the drawn handle is within FollowPx of the pointer), <c>lever.&lt;name&gt;.slot</c> (the drawn handle stays on the slot's centre line, rest to pivot, within SlotPx), <c>lever.&lt;name&gt;.panel</c> (the handle's box and the rods stay in the MASTER panel), <c>lever.&lt;name&gt;.rods</c> (pulled toward the viewer, the rods are shorter at mid pull than at rest), then for "through" <c>lever.&lt;name&gt;.swing</c> (the arm's angle never goes back from the press to home) and <c>lever.&lt;name&gt;.fires</c> (MASTER closed once), for "short" <c>lever.&lt;name&gt;.back</c> (MASTER never closed and the arm is back at rest).</item>
 /// <item><c>boardCue</c> (n = the dial; key = the part asked for: "ring", "era", "cells", "master" or "none"; text = the display's words, empty for no check; target "wrong" for a wrong pull's cue, else the first call's guidance; name): reads 60 frames (2 s); asserts <c>cue.&lt;name&gt;</c>: the view's cue on every frame, the words on every frame, and only the asked part pulsing (chevron 1's lens for the ring, chevron 2's for the era, the cradle's bars for the cells: a range of 0.15 or more; every other part within 0.05).</item>
 /// <item><c>boardHold</c> (n = the dial; key = Escape or RightClick; name): turns its ring half a turn of a slot, holding, then the key: asserts <c>hold.&lt;name&gt;</c> (the ring goes back, the locks unchanged, the board still turned to).</item>
 /// <item><c>boardCheat</c>: the cheat "Switchboard: 3 test calls". <c>boardRightClick</c>: a right-click where the pointer is.</item>
@@ -336,8 +336,11 @@ public static class SwitchboardRig
     /// <summary>How near the pointer MASTER's drawn handle must be while its arm is free (screen pixels).</summary>
     private const float FollowPx = 4f;
 
-    /// <summary>How far MASTER's drawn handle may leave its circle about the arm's pivot (screen pixels).</summary>
-    private const float ArcPx = 2f;
+    /// <summary>How far MASTER's drawn handle may leave the slot's centre line (screen pixels).</summary>
+    private const float SlotPx = 2f;
+
+    /// <summary>A rod's half width on the plate (the sprite is 34 px wide, its axis 22 px from its left edge).</summary>
+    private const float RodHalfPx = 22f;
 
     /// <summary>The frames of MASTER's drag (30 fps: 0.8 s).</summary>
     private const int LeverFrames = 24;
@@ -349,10 +352,13 @@ public static class SwitchboardRig
         float f = step.f > 0f ? step.f : 1f;
         Vector2 At(float u) => view.ScreenOf(view.MasterAt(u));
         Vector2 pivot = view.ScreenOf(view.MasterPivot);
-        float radius = Vector2.Distance(At(0f), pivot);
-        bool closed = board.BreakerClosed;
+        Vector2 rest = At(0f), slot = (pivot - rest).normalized;
+        float restLen = Vector2.Distance(rest, pivot), midLen = restLen, midGap = float.MaxValue;
+        BoardRect panel = view.MasterPanel;
+        bool closed = board.BreakerClosed, inPanel = true;
+        string outWhere = string.Empty;
         int fires = 0, frames = 0, freeFrames = 0;
-        float worstFollow = 0f, worstArc = 0f, maxSwing = 0f, lastSwing = view.MasterSwing, worstBack = 0f;
+        float worstFollow = 0f, worstSlot = 0f, maxSwing = 0f, lastSwing = view.MasterSwing, worstBack = 0f;
         bool home = false;
         void Sample(bool free)
         {
@@ -363,8 +369,21 @@ public static class SwitchboardRig
                 freeFrames++;
                 worstFollow = Mathf.Max(worstFollow, Vector2.Distance(drawn, runner.Input.Position));
             }
-            worstArc = Mathf.Max(worstArc, Mathf.Abs(Vector2.Distance(drawn, pivot) - radius));
+            Vector2 off = drawn - rest;
+            worstSlot = Mathf.Max(worstSlot, Mathf.Abs(off.x * slot.y - off.y * slot.x));
+            var (box, tops) = view.MasterParts();
+            bool ok = panel.Contains(new BoardPoint(box.X, box.Y)) && panel.Contains(new BoardPoint(box.X + box.W, box.Y + box.H));
+            foreach (BoardPoint top in tops)
+                ok &= panel.Contains(top.Plus(-RodHalfPx, 0f)) && panel.Contains(top.Plus(RodHalfPx, 0f));
+            if (!ok && inPanel)
+                outWhere = $"frame {frames}: handle box ({box.X:0},{box.Y:0},{box.W:0},{box.H:0})";
+            inPanel &= ok;
             float swing = view.MasterSwing;
+            if (Mathf.Abs(swing - 0.5f) < midGap)
+            {
+                midGap = Mathf.Abs(swing - 0.5f);
+                midLen = Vector2.Distance(drawn, pivot);
+            }
             if (!home)
                 worstBack = Mathf.Max(worstBack, lastSwing - swing);
             home |= swing >= 0.97f;
@@ -401,8 +420,12 @@ public static class SwitchboardRig
         string id = "lever." + step.name;
         runner.Assert(id + ".follow", Owner, freeFrames >= LeverFrames / 3 && worstFollow <= FollowPx,
             $"{freeFrames} free frame(s), the drawn handle at most {worstFollow:0.0} px from the pointer", $"the handle under the hand within {FollowPx} px on every free frame");
-        runner.Assert(id + ".arc", Owner, worstArc <= ArcPx,
-            $"{frames} frame(s), radius {radius:0.0} px about ({pivot.x:0},{pivot.y:0}), off it at most {worstArc:0.0} px", $"an arm on a pivot: one circle within {ArcPx} px");
+        runner.Assert(id + ".slot", Owner, worstSlot <= SlotPx,
+            $"{frames} frame(s), off the line ({rest.x:0},{rest.y:0}) to ({pivot.x:0},{pivot.y:0}) at most {worstSlot:0.0} px", $"the handle comes down the slot's centre line within {SlotPx} px");
+        runner.Assert(id + ".panel", Owner, inPanel,
+            inPanel ? $"{frames} frame(s) in ({panel.X:0},{panel.Y:0},{panel.W:0},{panel.H:0})" : outWhere + $" leaves ({panel.X:0},{panel.Y:0},{panel.W:0},{panel.H:0})", "the handle and the rods stay in the MASTER panel on every frame");
+        runner.Assert(id + ".rods", Owner, midGap <= 0.1f && midLen < 0.85f * restLen,
+            $"handle to pivot {restLen:0.0} px at rest, {midLen:0.0} px at mid pull (arm {0.5f - midGap:0.00} or {0.5f + midGap:0.00})", "pulled toward the viewer: the rods are shorter at mid pull than at rest");
         if (text == "through")
         {
             runner.Assert(id + ".swing", Owner, home && worstBack <= 1e-4f,
