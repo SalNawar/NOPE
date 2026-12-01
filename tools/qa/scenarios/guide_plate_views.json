@@ -1,0 +1,325 @@
+{
+ "name": "guide_plate_views",
+ "owner": "G8-tutorial-plate",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "guide_plate_views (2026-12-01, G8-tutorial-plate; Saleh's second recording, 4 to 24 s): day 1 as ftue_skip_ahead. At the tutorial's step after the call, at 1920x1080 and 1280x1024, the player turns to the city (A) and back (D), then opens the PC (Q) and closes it. The tutorial plate must show on no frame while the city's veil is up or turning, the PC frame is open or moving, and must show at the desk, inside the screen and clear of its arrow (guideplate.view.*). After the hand-back the tutorial's last line goes by itself (guideplate.gone.after_handback). Red on the old plate, which stayed over all of it."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personWatch"
+  },
+  {
+   "op": "personStep",
+   "name": "s1_call",
+   "n": 1
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personStep",
+   "name": "s2_call_done",
+   "n": 2
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "guidePlateWatch",
+   "f": 0.5,
+   "n": 10,
+   "name": "desk_1920x1080"
+  },
+  {
+   "op": "still",
+   "name": "g8_desk_1920x1080"
+  },
+  {
+   "op": "key",
+   "key": "A"
+  },
+  {
+   "op": "wait",
+   "f": 0.9
+  },
+  {
+   "op": "still",
+   "name": "g8_city_turn_1920x1080"
+  },
+  {
+   "op": "guidePlateWatch",
+   "f": 3.0,
+   "name": "city_1920x1080"
+  },
+  {
+   "op": "still",
+   "name": "g8_city_1920x1080"
+  },
+  {
+   "op": "key",
+   "key": "D"
+  },
+  {
+   "op": "guidePlateWatch",
+   "f": 4.0,
+   "n": 10,
+   "name": "city_back_1920x1080"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "guidePlateWatch",
+   "f": 3.0,
+   "name": "pc_1920x1080"
+  },
+  {
+   "op": "still",
+   "name": "g8_pc_1920x1080"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "guidePlateWatch",
+   "f": 3.0,
+   "n": 10,
+   "name": "pc_back_1920x1080"
+  },
+  {
+   "op": "res",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "guidePlateWatch",
+   "f": 0.5,
+   "n": 10,
+   "name": "desk_1280x1024"
+  },
+  {
+   "op": "still",
+   "name": "g8_desk_1280x1024"
+  },
+  {
+   "op": "key",
+   "key": "A"
+  },
+  {
+   "op": "wait",
+   "f": 0.9
+  },
+  {
+   "op": "still",
+   "name": "g8_city_turn_1280x1024"
+  },
+  {
+   "op": "guidePlateWatch",
+   "f": 3.0,
+   "name": "city_1280x1024"
+  },
+  {
+   "op": "still",
+   "name": "g8_city_1280x1024"
+  },
+  {
+   "op": "key",
+   "key": "D"
+  },
+  {
+   "op": "guidePlateWatch",
+   "f": 4.0,
+   "n": 10,
+   "name": "city_back_1280x1024"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "guidePlateWatch",
+   "f": 3.0,
+   "name": "pc_1280x1024"
+  },
+  {
+   "op": "still",
+   "name": "g8_pc_1280x1024"
+  },
+  {
+   "op": "key",
+   "key": "Q"
+  },
+  {
+   "op": "guidePlateWatch",
+   "f": 3.0,
+   "n": 10,
+   "name": "pc_back_1280x1024"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "f": 1.5
+  },
+  {
+   "op": "counterDrag",
+   "name": "c1_passport",
+   "text": "office"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "personStep",
+   "name": "s3_passport_on_desk",
+   "n": 3
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personStep",
+   "name": "s4_inspect_on",
+   "n": 4
+  },
+  {
+   "op": "personPick",
+   "text": "Destination",
+   "name": "c1_dest"
+  },
+  {
+   "op": "personStep",
+   "name": "c1_s5_after_dest_pick",
+   "n": 4
+  },
+  {
+   "op": "wait",
+   "f": 1.2
+  },
+  {
+   "op": "personRulebook",
+   "name": "c1_rule"
+  },
+  {
+   "op": "personReadout",
+   "text": "destination vs rule",
+   "name": "c1_readout_destination"
+  },
+  {
+   "op": "personStep",
+   "name": "c1_s5_expiry_step",
+   "n": 5
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personDecide"
+  },
+  {
+   "op": "stampView",
+   "n": 1
+  },
+  {
+   "op": "personSettle"
+  },
+  {
+   "op": "stampAim",
+   "text": "readout",
+   "n": -1,
+   "name": "c1_stamp"
+  },
+  {
+   "op": "wait",
+   "f": 1
+  },
+  {
+   "op": "personGuideTrace",
+   "text": "step:handback",
+   "f": 1.5,
+   "name": "afterStamp"
+  },
+  {
+   "op": "personSettle"
+  },
+  {
+   "op": "stampHandBack",
+   "n": 0,
+   "name": "c1"
+  },
+  {
+   "op": "personGuideTrace",
+   "text": "showing:done",
+   "f": 1.5,
+   "name": "afterHandBack"
+  },
+  {
+   "op": "guidePlateGone",
+   "f": 14,
+   "name": "after_handback"
+  }
+ ]
+}

@@ -195,30 +195,51 @@ public sealed class GuidePrompt : MonoBehaviour
     }
 
     /// <summary>
-    /// Keeps the plate off <paramref name="thing"/> (the AVAILABLE sign's click box): its top sits under the thing's footprint on the canvas when the quiet dock
-    /// would cover it (ChromeLayout.PlateTop), else at the quiet margin. Called by the guide director every frame the plate shows.
+    /// Keeps the plate off <paramref name="thing"/> (the AVAILABLE sign's click box) and off <paramref name="point"/> (the world point the arrow points at): its top sits
+    /// under the lower of the two footprints on the canvas when the quiet dock would cover one (ChromeLayout.PlateTop), else at the quiet margin. Either may be null.
+    /// Called by the guide director every frame the plate shows.
     /// </summary>
-    public void KeepClear(Camera office, Collider thing)
+    public void KeepClear(Camera office, Collider thing, Vector3? point = null)
     {
-        if (plate == null || _canvasRect == null || office == null || thing == null || !thing.enabled || !thing.gameObject.activeInHierarchy)
+        if (plate == null || _canvasRect == null || office == null)
             return;
         if (plate.anchorMin != new Vector2(0f, 1f) || plate.anchorMax != new Vector2(0f, 1f))
             return; // only the quiet dock (top left) is moved
-        Bounds b = thing.bounds;
+        float top = ChromeLayout.QuietMargin, height = _canvasRect.rect.height;
+        if (thing != null && thing.enabled && thing.gameObject.activeInHierarchy)
+        {
+            if (!TryFootprint(office, thing.bounds, out ChromeLayout.Box box))
+                return;
+            top = Mathf.Max(top, ChromeLayout.PlateTop(box, height));
+        }
+        if (point is Vector3 spot && TryFootprint(office, new Bounds(spot, Vector3.one * PointSize), out ChromeLayout.Box at))
+            top = Mathf.Max(top, ChromeLayout.PlateTop(at, height));
+        plate.anchoredPosition = new Vector2(plate.anchoredPosition.x, -top);
+    }
+
+    /// <summary>The edge (world units) of the box a pointed-at point stands for in <see cref="KeepClear"/>.</summary>
+    private const float PointSize = 0.02f;
+
+    /// <summary>The canvas box (units from the top-left corner) that <paramref name="b"/> covers through <paramref name="office"/>; false when a corner is behind the camera.</summary>
+    private bool TryFootprint(Camera office, Bounds b, out ChromeLayout.Box box)
+    {
         Rect canvas = _canvasRect.rect;
         float left = float.MaxValue, right = float.MinValue, top = float.MaxValue, bottom = float.MinValue;
         for (int i = 0; i < 8; i++)
         {
             Vector3 corner = new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z);
             if (!OverlayProjection.TryToCanvas(_canvasRect, office, corner, true, out Vector2 local))
-                return;
+            {
+                box = default;
+                return false;
+            }
             left = Mathf.Min(left, local.x - canvas.xMin);
             right = Mathf.Max(right, local.x - canvas.xMin);
             top = Mathf.Min(top, canvas.yMax - local.y);
             bottom = Mathf.Max(bottom, canvas.yMax - local.y);
         }
-        float at = ChromeLayout.PlateTop(new ChromeLayout.Box(left, top, right, bottom), canvas.height);
-        plate.anchoredPosition = new Vector2(plate.anchoredPosition.x, -at);
+        box = new ChromeLayout.Box(left, top, right, bottom);
+        return true;
     }
 
     /// <summary>True while the plate hides because a lifted paper leaves it no room (the arrow still shows).</summary>
