@@ -291,6 +291,16 @@ public sealed class PaperCover : MonoBehaviour
         Show(false);
     }
 
+    /// <summary>True while the front half is drawn (ShowFront).</summary>
+    public bool FrontShown => front != null && front.enabled;
+
+    /// <summary>Draws the front half or cuts it away: an open passport's data page lifted alone shows no sliver of the visa page in its margin (DeskDocument.ShowAlone).</summary>
+    public void ShowFront(bool shown)
+    {
+        if (front != null)
+            front.enabled = shown;
+    }
+
     /// <summary>No cover (a paper that is no booklet).</summary>
     public void Hide()
     {

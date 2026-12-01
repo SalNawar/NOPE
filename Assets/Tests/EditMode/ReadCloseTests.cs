@@ -196,4 +196,28 @@ public class ReadCloseTests
         (magnify, _, _) = ReadClose.PageFrame(0f, 0f, false, 1280f, 1024f, 92f, 16f);
         Assert.AreEqual(1f, magnify, 1e-3f);
     }
+    [Test]
+    public void PageFrame_PageLiesWholeInsideTheScreenWithAMargin_AtEverySize()
+    {
+        foreach (bool upper in new[] { false, true })
+        foreach ((float w, float h, float band) in new[] { (1920f, 1080f, 97f), (2560f, 1440f, 130f), (1280f, 1024f, 92f) })
+        {
+            (float magnify, float x, float y) = ReadClose.PageFrame(267f, 404f, upper, w, h, band, 16f);
+            float pageW = 267f * magnify, pageH = 404f * magnify / 2f, pageY = upper ? y + 404f * magnify / 4f : y - 404f * magnify / 4f;
+            Assert.GreaterOrEqual(x - pageW / 2f, 16f - 1e-2f, $"{w}x{h}: left margin");
+            Assert.LessOrEqual(x + pageW / 2f, w - 16f + 1e-2f, $"{w}x{h}: right margin");
+            Assert.LessOrEqual(pageY + pageH / 2f, h - 16f + 1e-2f, $"{w}x{h}: top margin");
+            Assert.GreaterOrEqual(pageY - pageH / 2f, band - 1e-2f, $"{w}x{h}: clear of the bottom band");
+        }
+    }
+
+    [Test]
+    public void PageAlone_OnlyWhenSettled_OpenAndPageFramed()
+    {
+        Assert.IsTrue(ReadClose.PageAlone(1f, true, true, false));
+        Assert.IsFalse(ReadClose.PageAlone(0.99f, true, true, false), "the other half stays while the lift rises or settles back");
+        Assert.IsFalse(ReadClose.PageAlone(1f, false, true, false), "no booklet");
+        Assert.IsFalse(ReadClose.PageAlone(1f, true, false, false), "the whole booklet lift keeps both halves");
+        Assert.IsFalse(ReadClose.PageAlone(1f, true, true, true), "a shut booklet shows its cover");
+    }
 }
