@@ -128,7 +128,7 @@ public class GptCharacterSetTests
     /// The repeat issue of 2026-12-01 ("the traveller is not the person in the passport"): for every generated
     /// traveller of every nation and sex, an honest photo draws the same head, hair and hair back as the traveller
     /// at the window (the civil 2150 hair only when headwear hides the hair), and a forged photo (Looks.Stranger)
-    /// draws another head and another hair.
+    /// draws another head and, for a hair that takes a colour, another hair.
     /// </summary>
     [Test]
     public void AnHonestPhoto_IsThePersonAtTheWindow_AForgedPhotoIsNot_EveryNationAndSex()
@@ -169,7 +169,8 @@ public class GptCharacterSetTests
 
                     TravellerLook forged = Looks.PhotoLook(inst.strangerPhoto ?? Looks.Stranger(look, rng), Looks.CivilVariant(inst.kind));
                     if (KeyOn(forged, LookLayer.Head) == KeyOn(look, LookLayer.Head)) faults.Add($"{at}: forged photo has the traveller's head {KeyOn(look, LookLayer.Head)}");
-                    if (KeyOn(forged, LookLayer.Hair) == KeyOn(own, LookLayer.Hair)) faults.Add($"{at}: forged photo has the traveller's hair {KeyOn(own, LookLayer.Hair)}");
+                    // A colourless hair (an Egyptian wig) is a garment: the stranger wears the same one (Looks.Stranger); the head differs.
+                    if (own.PartOn(LookLayer.Hair)?.Key.HairColour != null && KeyOn(forged, LookLayer.Hair) == KeyOn(own, LookLayer.Hair)) faults.Add($"{at}: forged photo has the traveller's hair {KeyOn(own, LookLayer.Hair)}");
                     if (Looks.IdentityKey(forged) == Looks.IdentityKey(look)) faults.Add($"{at}: forged photo identity is the traveller's");
                 }
             }
