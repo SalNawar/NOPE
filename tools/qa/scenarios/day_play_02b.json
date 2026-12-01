@@ -497,10 +497,6 @@
       "name": "d02_traveller_10_done"
     },
     {
-      "op": "boardServe",
-      "name": "d02_t10"
-    },
-    {
       "op": "dayGate",
       "text": "results",
       "f": 120,

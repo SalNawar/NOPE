@@ -585,10 +585,6 @@
       "name": "d12_traveller_16_done"
     },
     {
-      "op": "boardServe",
-      "name": "d12_t16"
-    },
-    {
       "op": "dayGate",
       "text": "results",
       "f": 120,

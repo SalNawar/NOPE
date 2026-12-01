@@ -742,10 +742,6 @@
       "name": "d01_traveller_8_done"
     },
     {
-      "op": "boardServe",
-      "name": "d01_t8"
-    },
-    {
       "op": "dayGate",
       "text": "results",
       "f": 120,
