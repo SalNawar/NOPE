@@ -57,9 +57,13 @@ public static class UxKeysOps
         Rect r = rect.Value;
         bool inside = r.xMin >= 0f && r.yMin >= 0f && r.xMax <= Screen.width && r.yMax <= Screen.height;
         bool big = r.width >= 0.1f * Screen.width && r.height >= 40f;
-        detail = string.Format(CultureInfo.InvariantCulture, "plate {0:0}x{1:0} px at ({2:0},{3:0}) of {4}x{5}, shown {6}, inside {7}, big enough {8}",
-                               r.width, r.height, r.center.x, r.center.y, Screen.width, Screen.height, PlateShown(), inside, big);
-        return PlateShown() && inside && big;
+        // The word: the old code left the copied STAMPS tab's KeyedText on the label, so it read DESK VIEW.
+        Transform label = go.transform.Find("Label");
+        string word = label != null && label.TryGetComponent(out TMPro.TMP_Text t) ? t.text : "(no label)";
+        bool wordOk = word == UiText.Get("controls.inspectTab");
+        detail = string.Format(CultureInfo.InvariantCulture, "plate {0:0}x{1:0} px at ({2:0},{3:0}) of {4}x{5}, shown {6}, inside {7}, big enough {8}, word '{9}'",
+                               r.width, r.height, r.center.x, r.center.y, Screen.width, Screen.height, PlateShown(), inside, big, word);
+        return PlateShown() && inside && big && wordOk;
     }
 
     private static IEnumerator StillOf(QaRunner r, string name)

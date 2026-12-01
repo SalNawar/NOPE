@@ -126,6 +126,9 @@ public sealed class OfficeControls : MonoBehaviour
             ThemeTag tag = text.GetComponent<ThemeTag>();
             if (tag != null)
                 tag.Configure(tag.Role, tag.Part, "controls.inspectTab", tag.BaseStyle, tag.TextKind, tag.ShrinkToFit);
+            // The copy keeps the source's KeyedText, which rewrites DESK VIEW on every enable and language change: re-key it too.
+            if (text.TryGetComponent(out KeyedText keyed))
+                keyed.Configure("controls.inspectTab", "{0}");
             text.text = UiText.Get("controls.inspectTab");
         }
         Transform cap = copy.transform.Find("Keycap");
