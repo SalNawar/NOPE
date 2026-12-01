@@ -3524,6 +3524,22 @@ MonoBehaviour:
     text: CLOSED
     gloss: 0
     tier: 1
+  - key: switchboard.display.needRing
+    text: SET RING
+    gloss: 0
+    tier: 1
+  - key: switchboard.display.needEra
+    text: SET ERA
+    gloss: 0
+    tier: 1
+  - key: switchboard.display.needCells
+    text: SEAT CELLS
+    gloss: 0
+    tier: 1
+  - key: switchboard.display.needMaster
+    text: PULL MASTER
+    gloss: 0
+    tier: 1
   - key: switchboard.sent
     text: +{0} SENT
     gloss: 0

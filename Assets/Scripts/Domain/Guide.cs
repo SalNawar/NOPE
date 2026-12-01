@@ -34,7 +34,10 @@ public enum GuideAction
     HandBack = 7,
 
     /// <summary>A scan finishes (the paper's copy reaches the PC).</summary>
-    Scan = 8
+    Scan = 8,
+
+    /// <summary>The view turns to the switchboard (only while it is the FTUE's step: GuideDirector).</summary>
+    Switchboard = 9
 }
 
 /// <summary>When the guide speaks on a day (the FTUE on day 1, the new rule's moment on the guided days, then only the badge).</summary>
@@ -300,7 +303,7 @@ public sealed class GuideContent
 public static class GuideTargets
 {
     /// <summary>The named targets.</summary>
-    public static readonly IReadOnlyList<string> Named = new[] { "sign", "stamps", "pc", "rulebook", "seals", "calendar", "board", "scanner", "counter", "traveller", "uv_torch", "chip_reader", "stamp_rack", "intercom" };
+    public static readonly IReadOnlyList<string> Named = new[] { "sign", "stamps", "pc", "rulebook", "seals", "calendar", "board", "switchboard", "scanner", "counter", "traveller", "uv_torch", "chip_reader", "stamp_rack", "intercom" };
 
     /// <summary>The targets in words, for a problem's message.</summary>
     public static string Describe => string.Join(", ", Named) + ", paper:<form>, field:<form>/<ClueCategory>";

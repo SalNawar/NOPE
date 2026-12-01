@@ -3194,6 +3194,22 @@ MonoBehaviour:
     text: "\u5173\u95ED"
     gloss: 0
     tier: 0
+  - key: switchboard.display.needRing
+    text: "\u8F6C\u52A8\u5706\u73AF"
+    gloss: 0
+    tier: 0
+  - key: switchboard.display.needEra
+    text: "\u8BBE\u5B9A\u65F6\u4EE3"
+    gloss: 0
+    tier: 0
+  - key: switchboard.display.needCells
+    text: "\u63D2\u5165\u7535\u6C60"
+    gloss: 0
+    tier: 0
+  - key: switchboard.display.needMaster
+    text: "\u62C9\u4E0B\u4E3B\u95F8"
+    gloss: 0
+    tier: 0
   - key: switchboard.sent
     text: "+{0} \u5DF2\u9001\u51FA"
     gloss: 0
@@ -6190,3 +6206,11 @@ MonoBehaviour:
     english: calibration
   - native: "\u5269\u4F59"
     english: remaining
+  - native: "\u8F6C\u52A8\u5706\u73AF"
+    english: turn the ring
+  - native: "\u8BBE\u5B9A\u65F6\u4EE3"
+    english: set the era
+  - native: "\u63D2\u5165\u7535\u6C60"
+    english: seat the cells
+  - native: "\u62C9\u4E0B\u4E3B\u95F8"
+    english: pull master

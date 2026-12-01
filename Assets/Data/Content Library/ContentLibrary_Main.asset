@@ -20092,6 +20092,13 @@ MonoBehaviour:
       form: 
       target: counter
       text: Now hand back the papers. Drag the stamped Passport onto the counter.
+    - id: switchboard
+      action: 9
+      categories: 
+      form: 
+      target: switchboard
+      text: An approved traveller leaves by the switchboard. Press D to turn to it.
+        Its dial shows each step.
     ftueDone: That is the job. The rulebook's GUIDE tab explains every rule. New
       rules add new pages. F1 lists the keys.
   lore:

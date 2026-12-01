@@ -51,6 +51,9 @@ public sealed partial class SwitchboardView : MonoBehaviour
     internal bool IsSecret(int module) => _dials != null && module >= 0 && module < _dials.Length && _dials[module].Secret
         && _game != null && _game.World != null && _game.World.HasFlag(SecretRoutes.Flag(module + 1));
 
+    /// <summary>The board's picture on the office wall (null until it is laid there): the guide's "switchboard" target.</summary>
+    public Renderer WallBoard => _wallBoard;
+
     /// <summary>True while a plug, the dialer's ring or cell, or MASTER is in the hand.</summary>
     public bool IsDragging => _held != null || _leverHeld || DialHolding;
 
@@ -382,6 +385,8 @@ public sealed partial class SwitchboardView : MonoBehaviour
     private void Departed(SwitchEvent e)
     {
         Play(SwitchSound.Departed, 0.8f);
+        if (_game != null && _game.World != null)
+            _game.World.SetFlag(Switchboard.FirstSentFlag); // the board's step guidance is quiet from now on
         LayoutModule module = _layout.Modules[e.Module];
         Flare(CallLampOf(e.Route.Destination).Centre, LampWarm, 5f);
         Flare(ModuleLampOf(e.Module).Centre, LampGreen, Dialer ? 5f : 3f);

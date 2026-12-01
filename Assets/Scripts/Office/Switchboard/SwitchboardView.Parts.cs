@@ -773,7 +773,7 @@ public sealed partial class SwitchboardView
         SetLamp(_masterLamp, MasterLook(running), dt);
     }
 
-    /// <summary>Each module's veil (not in service, but for 04's and 05's painted placards) and display: PULL while MASTER waits for it (the dialer: POWER while its bars are short of the mark), the calibration's countdown (alternating with POWER while it lacks a cord), OPEN, DONE, FUSE, CLOSED.</summary>
+    /// <summary>Each module's veil (not in service, but for 04's and 05's painted placards) and display: a dial's cue first (Cue: its next step's words, red after a wrong pull); else PULL while MASTER waits for it (the dialer: POWER while its bars are short of the mark), the calibration's countdown (alternating with POWER while it lacks a cord), OPEN, DONE, FUSE, CLOSED.</summary>
     private void DrawModules()
     {
         float now = Time.unscaledTime;
@@ -796,8 +796,10 @@ public sealed partial class SwitchboardView
                 Tick(m, module);
             else
                 _lastLeft[m] = 0f;
+            SwitchNeed cue = Cue(m, out bool wrong);
             int shows = ((((((int)state * 2 + (flash ? 1 : 0)) * 2 + (alternate ? 1 : 0)) * 2 + (module != null && module.Sent > 0 ? 1 : 0)) * 2
-                          + (module != null && module.Patched ? 1 : 0)) * 2 + (module != null && module.Powered ? 1 : 0)) * 10000 + Mathf.Clamp(left, 0, 9999);
+                          + (module != null && module.Patched ? 1 : 0)) * 2 + (module != null && module.Powered ? 1 : 0)) * 10000 + Mathf.Clamp(left, 0, 9999)
+                        + ((int)cue * 2 + (wrong ? 1 : 0)) * 2000000;
             if (shows == _displays[m].Shows)
                 continue;
             _displays[m].Shows = shows;
@@ -826,6 +828,11 @@ public sealed partial class SwitchboardView
                     text = flash ? Words(SwitchboardWords.Fuse) : string.Empty;
                     ink = LampRed;
                     break;
+            }
+            if (cue != SwitchNeed.None)
+            {
+                text = Words(NeedKey(cue)); // the next step, steady: red after a wrong pull
+                ink = wrong ? LampRed : LampAmber;
             }
             _displays[m].Text.text = text;
             _displays[m].Text.color = ink;

@@ -31760,6 +31760,30 @@
         "tier": "Flavour"
       },
       {
+        "key": "switchboard.display.needRing",
+        "text": "SET RING",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "switchboard.display.needEra",
+        "text": "SET ERA",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "switchboard.display.needCells",
+        "text": "SEAT CELLS",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "switchboard.display.needMaster",
+        "text": "PULL MASTER",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
         "key": "switchboard.sent",
         "text": "+{0} SENT",
         "gloss": "None",
@@ -36458,6 +36482,22 @@
           {
             "key": "switchboard.display.closed",
             "text": "مغلق"
+          },
+          {
+            "key": "switchboard.display.needRing",
+            "text": "أدر الحلقة"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "اضبط العصر"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "ضع الخلايا"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "اسحب الذراع"
           },
           {
             "key": "switchboard.sent",
@@ -42428,6 +42468,14 @@
           {
             "native": "رسوم",
             "english": "fees"
+          },
+          {
+            "native": "اضبط",
+            "english": "set"
+          },
+          {
+            "native": "العصر",
+            "english": "era"
           }
         ]
       },
@@ -45598,6 +45646,22 @@
           {
             "key": "switchboard.display.closed",
             "text": "ΚΛΕΙΣΤΟ"
+          },
+          {
+            "key": "switchboard.display.needRing",
+            "text": "ΓΥΡΝΑ ΔΑΚΤΥΛΙΟ"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "ΟΡΙΣΕ ΕΠΟΧΗ"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "ΒΑΛΕ ΚΥΨΕΛΕΣ"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "ΤΡΑΒΗΞΕ MASTER"
           },
           {
             "key": "switchboard.sent",
@@ -50936,6 +51000,18 @@
           {
             "native": "απομένουν",
             "english": "remain"
+          },
+          {
+            "native": "ΓΥΡΝΑ",
+            "english": "turn"
+          },
+          {
+            "native": "ΟΡΙΣΕ",
+            "english": "set"
+          },
+          {
+            "native": "ΚΥΨΕΛΕΣ",
+            "english": "cells"
           }
         ]
       },
@@ -54106,6 +54182,22 @@
           {
             "key": "switchboard.display.closed",
             "text": "CHIUSO"
+          },
+          {
+            "key": "switchboard.display.needRing",
+            "text": "GIRA ANELLO"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "SCEGLI ERA"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "INSERISCI CELLE"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "TIRA MASTER"
           },
           {
             "key": "switchboard.sent",
@@ -62724,6 +62816,22 @@
             "text": "GESCHLOSSEN"
           },
           {
+            "key": "switchboard.display.needRing",
+            "text": "RING DREHEN"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "ÄRA WÄHLEN"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "ZELLEN EINSETZEN"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "MASTER ZIEHEN"
+          },
+          {
             "key": "switchboard.sent",
             "text": "+{0} GESENDET"
           },
@@ -68384,6 +68492,10 @@
           {
             "native": "Kalibrierung",
             "english": "calibration"
+          },
+          {
+            "native": "ÄRA",
+            "english": "era"
           }
         ]
       },
@@ -71554,6 +71666,22 @@
           {
             "key": "switchboard.display.closed",
             "text": "关闭"
+          },
+          {
+            "key": "switchboard.display.needRing",
+            "text": "转动圆环"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "设定时代"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "插入电池"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "拉下主闸"
           },
           {
             "key": "switchboard.sent",
@@ -76528,6 +76656,22 @@
           {
             "native": "剩余",
             "english": "remaining"
+          },
+          {
+            "native": "转动圆环",
+            "english": "turn the ring"
+          },
+          {
+            "native": "设定时代",
+            "english": "set the era"
+          },
+          {
+            "native": "插入电池",
+            "english": "seat the cells"
+          },
+          {
+            "native": "拉下主闸",
+            "english": "pull master"
           }
         ]
       },
@@ -79698,6 +79842,22 @@
           {
             "key": "switchboard.display.closed",
             "text": "閉鎖"
+          },
+          {
+            "key": "switchboard.display.needRing",
+            "text": "リングを回す"
+          },
+          {
+            "key": "switchboard.display.needEra",
+            "text": "時代を合わせる"
+          },
+          {
+            "key": "switchboard.display.needCells",
+            "text": "セルを差す"
+          },
+          {
+            "key": "switchboard.display.needMaster",
+            "text": "マスターを引く"
           },
           {
             "key": "switchboard.sent",
@@ -84728,6 +84888,22 @@
           {
             "native": "調整",
             "english": "calibration"
+          },
+          {
+            "native": "リングを回す",
+            "english": "turn the ring"
+          },
+          {
+            "native": "時代を合わせる",
+            "english": "set the era"
+          },
+          {
+            "native": "セルを差す",
+            "english": "seat the cells"
+          },
+          {
+            "native": "マスターを引く",
+            "english": "pull master"
           }
         ]
       }
@@ -86058,6 +86234,14 @@
         "form": "",
         "target": "counter",
         "text": "Now hand back the papers. Drag the stamped Passport onto the counter."
+      },
+      {
+        "id": "switchboard",
+        "action": "Switchboard",
+        "categories": [],
+        "form": "",
+        "target": "switchboard",
+        "text": "An approved traveller leaves by the switchboard. Press D to turn to it. Its dial shows each step."
       }
     ],
     "ftueDone": "That is the job. The rulebook's GUIDE tab explains every rule. New rules add new pages. F1 lists the keys."

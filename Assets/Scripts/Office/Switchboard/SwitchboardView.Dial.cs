@@ -143,6 +143,7 @@ public sealed partial class SwitchboardView
     private RectTransform _cellLayer;
     private Dial _turning;
     private CellPart _carried;
+    private float _cellsCue;
 
     /// <summary>True when the board is the Stargate dialer (SwitchboardConfigSO.look).</summary>
     internal bool Dialer => _config != null && _config.Dialer;
@@ -762,6 +763,7 @@ public sealed partial class SwitchboardView
         if (_dials == null || _board == null)
             return;
         DrawCalls();
+        _cellsCue = 0f;
         foreach (Dial d in _dials)
             if (d.Ring != null)
                 DrawDial(d, dt);
@@ -842,6 +844,11 @@ public sealed partial class SwitchboardView
 
         bool placeLit = m.PlaceJack >= 0, periodLit = m.HasPeriod;
         bool rehearsing = _turning == d || d.Settling;
+        SwitchNeed cue = Cue(d.Index, out bool wrong);
+        float cueLevel = cue != SwitchNeed.None ? CueLevel(wrong) : 0f;
+        int cueChevron = cue == SwitchNeed.Place ? GateDial.PlaceChevron : cue == SwitchNeed.Period ? GateDial.PeriodChevron : -1;
+        if (cue == SwitchNeed.Cells)
+            _cellsCue = Mathf.Max(_cellsCue, cueLevel);
         for (int k = 0; k < GateDial.Chevrons; k++)
         {
             Color colour = LampAmber;
@@ -869,6 +876,11 @@ public sealed partial class SwitchboardView
                         level = 1f;
                     if (k == GateDial.PeriodChevron && periodLit)
                         level = rehearsing ? 0.5f : 1f;
+                    if (k == cueChevron)
+                    {
+                        colour = wrong ? LampRed : LampAmber; // the chevron to bring a glyph under: the ring for the nation, the era mark
+                        level = cueLevel;
+                    }
                     break;
             }
             if (d.Refused > 0f && k == d.RefusedChevron)
@@ -910,8 +922,9 @@ public sealed partial class SwitchboardView
             foreach (CellPart c in _cellParts)
                 if (c.Module == d.Index && c.Slot == s && !c.Flying)
                     lit = true;
-            Color bar = atMark ? LampGreen : LampAmber;
-            d.Bars[s].color = new Color(bar.r, bar.g, bar.b, lit ? 0.55f : 0f);
+            bool asks = !lit && cue == SwitchNeed.Cells && s < m.Need; // an empty slot below the mark asks for a cell
+            Color bar = asks && wrong ? LampRed : atMark ? LampGreen : LampAmber;
+            d.Bars[s].color = new Color(bar.r, bar.g, bar.b, lit ? 0.55f : asks ? 0.55f * cueLevel : 0f);
         }
         bool showMark = periodLit && !closed;
         if (d.Mark.gameObject.activeSelf != showMark)
@@ -976,7 +989,7 @@ public sealed partial class SwitchboardView
         PlaceImage(c.Body, drawn, scale);
         PlaceImage(c.Glow, drawn, scale);
         bool glowing = c.Held || c.Module >= 0;
-        c.Glow.color = new Color(LampAmber.r, LampAmber.g, LampAmber.b, glowing ? 0.45f : 0.12f);
+        c.Glow.color = new Color(LampAmber.r, LampAmber.g, LampAmber.b, glowing ? 0.45f : Mathf.Max(0.12f, 0.45f * _cellsCue)); // a dial asking for cells: the rack's cells pulse with it
     }
 
     // ------------------------------------------------------------------ for the rig and the hall
@@ -1043,6 +1056,19 @@ public sealed partial class SwitchboardView
             a[k] = d.Lenses[k].color.a;
         return a;
     }
+
+    /// <summary>Dial <paramref name="m"/>'s cradle bars this frame: the alpha of each (QA boardCue).</summary>
+    internal float[] DialBars(int m)
+    {
+        Dial d = _dials != null && m >= 0 && m < _dials.Length ? _dials[m] : null;
+        var a = new float[d != null && d.Bars != null ? d.Bars.Length : 0];
+        for (int s = 0; s < a.Length; s++)
+            a[s] = d.Bars[s].color.a;
+        return a;
+    }
+
+    /// <summary>The words on dial <paramref name="m"/>'s display now (QA boardCue).</summary>
+    internal string DisplayText(int m) => _displays != null && m >= 0 && m < _displays.Length ? _displays[m].Text.text : string.Empty;
 
     /// <summary>Cell <paramref name="c"/>'s drawn place on the plate and the dial it sits in (-1: the rack or the hand).</summary>
     internal BoardPoint CellPoint(int c, out int module)
