@@ -4,20 +4,21 @@ using NUnit.Framework;
 /// <summary>
 /// The papers' photo (Saleh 2026-10-07: "if someone is in disguise, their
 /// passport pic shouldn't have them in old costumes"): the same person in the
-/// 2150 civilian outfit of their kind and the civilian hair in their colour,
+/// 2150 civilian outfit of their kind, their own hair (the civilian hair in
+/// their colour when headwear hides it),
 /// no era headwear or accessory, the identity kept; a premade's photo image.
 /// </summary>
 public partial class LooksTests
 {
     [Test]
-    public void ThePhoto_KeepsBodyHeadAndFacialHair_SwapsInTheCivilOutfitAndHair_DropsHeadwearAndAccessory()
+    public void ThePhoto_KeepsBodyHeadFacialHairAndHair_SwapsInTheCivilOutfit_DropsHeadwearAndAccessory()
     {
         TravellerLook look = Compose(TravellerGender.Male);
         TravellerLook photo = Looks.PhotoLook(look, "v2");
 
         CollectionAssert.AreEqual(new[] { LookLayer.Body, LookLayer.Outfit, LookLayer.Head, LookLayer.FacialHair, LookLayer.Hair }, photo.Parts.Select(p => p.Layer).ToArray(), "drawn bottom first");
         Assert.AreEqual("outfit_m_civil_2150_v2", photo.PartOn(LookLayer.Outfit).Value.Key.Name);
-        Assert.AreEqual($"hair_m_civil_2150_{look.HairColour}", photo.PartOn(LookLayer.Hair).Value.Key.Name, "the civilian hair in their own colour");
+        Assert.AreEqual(look.PartOn(LookLayer.Hair).Value.Key.Name, photo.PartOn(LookLayer.Hair).Value.Key.Name, "their own hair: the same person");
         Assert.AreEqual(look.PartOn(LookLayer.Body).Value.Key.Name, photo.PartOn(LookLayer.Body).Value.Key.Name);
         Assert.AreEqual(look.PartOn(LookLayer.Head).Value.Key.Name, photo.PartOn(LookLayer.Head).Value.Key.Name);
         Assert.AreEqual(look.PartOn(LookLayer.FacialHair).Value.Key.Name, photo.PartOn(LookLayer.FacialHair).Value.Key.Name);
