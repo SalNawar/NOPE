@@ -156,6 +156,10 @@ public static class DayPlayOps
             yield return QaGame.Frames(30);
         }
         yield return Op(r, new QaStep { op = "boardCells", n = dial, name = name });
+        // MASTER's breaker trips open when a new patch waits and its lever swings back: a player pulls it once it rests
+        for (float end = Time.realtimeSinceStartup + 10f; (board.BreakerClosed || view.MasterSwing > 0.05f) && Time.realtimeSinceStartup < end;)
+            yield return QaGame.Frames(5);
+        yield return QaGame.Frames(10);
         yield return Op(r, new QaStep { op = "boardMaster", f = 1f });
     }
 

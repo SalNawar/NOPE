@@ -119,10 +119,9 @@ def scenario(d, last_day, queue, part, parts, lo, hi):
     ] + still_both(f'{D}_briefing') + [
         s('startShift'),
         s('dayGate', text='shift', f=30, name=f'{D}_briefing_closed'),
-        s('wait', f=1),
     ]
     if d == 1:
-        steps += [s('personWatch')]
+        steps += [s('wait', f=1), s('personWatch')]
     else:
         # RIG HELP: the tutorial off, and the stability held up so an unproven denial never fires the clerk mid-day
         steps += [s('cheat', name='Tutorial', n=0), s('cheat', name='SetStability', f=100)]

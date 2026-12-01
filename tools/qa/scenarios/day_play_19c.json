@@ -83,10 +83,6 @@
       "name": "d19_briefing_closed"
     },
     {
-      "op": "wait",
-      "f": 1
-    },
-    {
       "op": "cheat",
       "name": "Tutorial",
       "n": 0
