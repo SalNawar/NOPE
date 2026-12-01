@@ -31,6 +31,8 @@ using UnityEngine.UI;
 /// <item><c>uipcReverseClose</c>: Q, then a click on the office's PC 2 frames later, during the collapse: the closing frame takes no click, so the PC opens again, and the picture powers on from the same line (BUG-32c, F1).</item>
 /// <item><c>uipcTray</c>: the tray clock reads the shift clock's time over today's date, the CRT clock plate is gone, no credits in the tray (BUG-20a, 21a).</item>
 /// <item><c>uipcWindows</c>: every app opened from the Start menu, and the F1 card (at least 8 windows); the taskbar names each open window by a button or counts it behind the chevron, nothing over the tray, and the chevron brings each waiting window forward in turn (BUG-21a).</item>
+/// <item><c>uipcClear</c>: Mail, Notes, Portals and Settings opened one after the other from Start (G3): each opens clear of the others (no other visible window under it by a quarter of the smaller), right of the desktop's icon band or flush right when it is wider than the room there (no icon label under it), and the idle strip is on for the painted CRT but not drawn on the glass (the stray cream card).</item>
+/// <item><c>uipcDock</c>: the Lens dock's names (G3): no name breaks inside a word, and every item lies inside the glass (TRANSCRI-PT, STRANDIN-G, GAZETTEE-R at 1280x1024).</item>
 /// <item><c>uipcOrder</c>: a double-click on an orderable Orders card places exactly one order, charged once (BUG-58a, UI-25).</item>
 /// <item><c>uipcEnter</c>: Enter on the chosen card acts once per press, and two quick presses act once (BUG-58a, CODE-117).</item>
 /// <item><c>uipcZoom</c>: Ctrl+= twice zooms the Orders tree to 150 %.</item>
@@ -69,6 +71,8 @@ public static class UiPcRigOps
         QaRunner.RegisterOp("uipcReverseClose", ReverseClose);
         QaRunner.RegisterOp("uipcWindows", Windows);
         QaRunner.RegisterOp("uipcSweep", Sweep);
+        QaRunner.RegisterOp("uipcClear", Clear);
+        QaRunner.RegisterOp("uipcDock", Dock);
         QaRunner.RegisterOp("uipcOrder", Order);
         QaRunner.RegisterOp("uipcEnter", Enter);
         QaRunner.RegisterOp("uipcZoom", Zoom);
@@ -1034,6 +1038,120 @@ public static class UiPcRigOps
         runner.Assert("windows", Owner, counted && walked == waiting,
             $"{opened} apps opened from Start and the F1 card, {open} windows open; {shown} buttons + {waiting} behind the chevron; {overTray} over the tray; the chevron brought {walked}/{waiting} forward",
             "8 windows: labelled buttons plus \"» N\", nothing over the tray, the chevron brings each waiting window forward (BUG-21a)");
+    }
+
+    /// <summary>How much of the smaller rect the two share (0 to 1).</summary>
+    private static float Shared(Rect a, Rect b)
+    {
+        float w = Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin), h = Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin);
+        float smaller = Mathf.Min(a.width * a.height, b.width * b.height);
+        return w > 0f && h > 0f && smaller > 0f ? w * h / smaller : 0f;
+    }
+
+    /// <summary>Opens Mail, Notes, Portals and Settings one after the other and measures each against the others and the icon band; then the idle strip (asserts <c>clear</c> and <c>idle</c>).</summary>
+    private static IEnumerator Clear(QaRunner runner, QaStep step)
+    {
+        DesktopShell shell = QaGame.Find<DesktopShell>();
+        DesktopWindowManager manager = QaGame.Find<DesktopWindowManager>();
+        var config = manager != null ? (DesktopConfigSO)typeof(DesktopWindowManager).GetField("config", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(manager) : null;
+        Transform start = shell != null ? FindDeep(shell.transform, "StartButton") : null;
+        Transform menu = shell != null ? FindDeep(shell.transform, "StartMenu") : null;
+        if (start == null || menu == null || config == null)
+        {
+            runner.Assert("clear", Owner, false, "no Start button, menu or window manager", "the PC must be open in the office");
+            yield break;
+        }
+        string name = QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "pc" : step.name);
+        var faults = new List<string>();
+        int opened = 0;
+        foreach (string id in new[] { DesktopAppIds.Mail, DesktopAppIds.Notes, DesktopAppIds.Portals, DesktopAppIds.Settings })
+        {
+            yield return LensHome(runner);
+            yield return ClickObject(runner, start);
+            yield return QaGame.Frames(3);
+            Transform entry = menu.Find("App_" + id);
+            if (entry == null || !entry.gameObject.activeInHierarchy)
+            {
+                yield return runner.Input.Tap(Key.Escape);
+                continue;
+            }
+            yield return ClickObject(runner, entry);
+            yield return QaGame.Frames(120); // the open motion ends
+            opened++;
+            DesktopWindow front = manager.FocusedWindow;
+            Rect? own = front != null ? QaGame.ScreenRect(front.gameObject) : null;
+            Rect? layer = front != null ? QaGame.ScreenRect(front.transform.parent.gameObject) : null;
+            if (!own.HasValue || !layer.HasValue)
+            {
+                faults.Add(id + ": no window in front");
+                continue;
+            }
+            foreach (DesktopWindow other in OpenWindows())
+                if (other != front && !other.IsMinimised && !other.TryGetComponent(out InvestigationApp _)
+                    && QaGame.ScreenRect(other.gameObject) is Rect seen && Shared(own.Value, seen) >= config.windowCoverShare)
+                    faults.Add($"{id} piles on {other.Title}");
+            Rect units = ((RectTransform)front.transform.parent).rect, size = ((RectTransform)front.transform).rect;
+            float band = config.IconBand(units.width, units.height).AreaWidth;
+            float wantLeft = Mathf.Min(band, units.width - size.width) / units.width; // right of the icon band, or flush right when wider than the room there
+            float left = (own.Value.xMin - layer.Value.xMin) / layer.Value.width;
+            if (left < wantLeft - 0.003f)
+                faults.Add($"{id} opens {left * units.width:0} u from the left, over the icons (the band ends at {band:0}, a window of {size.width:0} u at {wantLeft * units.width:0} at the least)");
+            runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"clear_{id}_{name}_{Screen.width}x{Screen.height}.png"));
+            yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the window still");
+        }
+        runner.Assert("clear." + name, Owner, faults.Count == 0 && opened >= 3,
+            faults.Count == 0 ? $"{opened} windows opened one after the other: each clear of the others and of the icon band" : string.Join("; ", faults),
+            "a window opens clear of the windows and the icons (G3: no pile with cut words)");
+
+        Canvas canvas = manager.GetComponentInParent<Canvas>().rootCanvas;
+        Transform idle = FindDeep(canvas.transform, "IdleScreen");
+        float alpha = 1f;
+        if (idle != null)
+            foreach (CanvasGroup group in idle.GetComponentsInParent<CanvasGroup>())
+                alpha *= group.alpha;
+        bool on = idle != null && idle.gameObject.activeInHierarchy;
+        runner.Assert("idle." + name, Owner, on && alpha < 0.001f,
+            idle == null ? "no idle strip" : $"idle strip {(on ? "on" : "off")} for the painted CRT, drawn at alpha {alpha:0.##} on the glass",
+            "between travellers the idle strip stays on for the desk's painted CRT but is not drawn on the PC glass (G3: the stray cream card)");
+        foreach (DesktopWindow w in OpenWindows())
+            w.Close();
+        yield return QaGame.Frames(30);
+    }
+
+    /// <summary>The Lens dock's names: no name breaks inside a word and no item lies outside the glass (asserts <c>dock</c>).</summary>
+    private static IEnumerator Dock(QaRunner runner, QaStep step)
+    {
+        LensDock dock = QaGame.Find<LensDock>();
+        Rect? glass = dock != null ? QaGame.ScreenRect(dock.GetComponentInParent<Canvas>().rootCanvas.gameObject) : null;
+        Transform row = dock != null ? FindDeep(dock.transform, "Row") : null;
+        if (row == null || !glass.HasValue)
+        {
+            runner.Assert("dock." + QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "pc" : step.name), Owner, false, "no Lens dock", "the Lens screen must show with a case");
+            yield break;
+        }
+        yield return QaGame.Frames(10);
+        var faults = new List<string>();
+        int items = 0;
+        foreach (Transform item in row)
+        {
+            if (!item.gameObject.activeInHierarchy || !item.name.StartsWith("Item_"))
+                continue;
+            items++;
+            TMP_Text label = item.Find("Label").GetComponent<TMP_Text>();
+            label.ForceMeshUpdate();
+            TMP_TextInfo info = label.textInfo;
+            for (int line = 0; line + 1 < info.lineCount; line++)
+            {
+                char before = info.characterInfo[info.lineInfo[line + 1].firstCharacterIndex - 1].character;
+                if (!char.IsWhiteSpace(before) && before != '-')
+                    faults.Add($"'{label.text}' breaks inside a word at {label.fontSize:0.#} u");
+            }
+            if (QaGame.ScreenRect(item.gameObject) is Rect at && (at.xMin < glass.Value.xMin - 1f || at.xMax > glass.Value.xMax + 1f))
+                faults.Add($"'{label.text}' lies outside the glass");
+        }
+        runner.Assert("dock." + QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "pc" : step.name), Owner, items >= 8 && faults.Count == 0,
+            faults.Count == 0 ? $"{items} dock names, none broken inside a word, all on the glass" : string.Join("; ", faults),
+            "a dock name shrinks to fit before it breaks (G3: TRANSCRI-PT, STRANDIN-G, GAZETTEE-R)");
     }
 
     /// <summary>The Lens case screen covers the taskbar: while it shows, it goes Home (InvestigationApp.Home, what its Home key does), so that the taskbar takes the next click; the window stays open behind the desktop. Rig housekeeping, not a press: two objects are named HomeButton, and the window can show some frames after its click.</summary>

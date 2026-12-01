@@ -114,6 +114,16 @@ public sealed class LensDock : MonoBehaviour
     /// <summary>The item's side padding in all (the builder sets 3 units each side).</summary>
     private const float ItemPadding = 6f;
 
+    /// <summary>The least a dock name shrinks to (desktop units; 16 u is the project's text floor, as in the Orders tree): a long word shrinks to fit its item before it breaks (G3: TRANSCRI-PT, STRANDIN-G, GAZETTEE-R at 1280x1024, a culture font's capitals drawing wider than the measure).</summary>
+    public const float TextFloor = 16f;
+
+    /// <summary>The widest word of <paramref name="label"/> as <paramref name="text"/> draws it (in capitals when its style says so), in desktop units.</summary>
+    private static float LongestWord(TMP_Text text, string label)
+    {
+        bool capitals = (text.fontStyle & FontStyles.UpperCase) != 0;
+        return label.Split(' ').Max(word => text.GetPreferredValues(capitals ? word.ToUpperInvariant() : word, float.PositiveInfinity, float.PositiveInfinity).x);
+    }
+
     private void Make(int index, ShelfItem item)
     {
         Button button = Instantiate(itemTemplate, row);
@@ -122,8 +132,9 @@ public sealed class LensDock : MonoBehaviour
         _made.Add(button.gameObject);
         TMP_Text nameText = button.transform.Find("Label").GetComponent<TMP_Text>();
         nameText.text = item.Label;
+        nameText.fontSizeMin = Mathf.Min(nameText.fontSizeMin, TextFloor);
         if (button.TryGetComponent(out LayoutElement fit))
-            fit.minWidth = Mathf.Max(fit.minWidth, item.Label.Split(' ').Max(word => nameText.GetPreferredValues(word, float.PositiveInfinity, float.PositiveInfinity).x) + ItemPadding); // the name never shrinks: the item is at least as wide as its longest word
+            fit.minWidth = Mathf.Max(fit.minWidth, LongestWord(nameText, item.Label) + ItemPadding); // the name never shrinks: the item is at least as wide as its longest word
         Band(button.transform.Find("Icon"), item.Group);
         bool missing = item.Action == ShelfAction.FlagMissing;
         Transform frame = button.transform.Find("Missing");

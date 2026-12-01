@@ -260,6 +260,7 @@ public sealed class DesktopWindowManager : MonoBehaviour
             if (visible)
             {
                 go.SetActive(true);
+                pair.Value.PlaceFirst(IconBandWidth(pair.Value));
                 pair.Value.KeepInside();
                 _opened.Add(pair.Key);
             }
@@ -272,9 +273,60 @@ public sealed class DesktopWindowManager : MonoBehaviour
             if (_windows.TryGetValue(z[i], out DesktopWindow w) && w != null)
                 w.transform.SetAsLastSibling();
 
+        string[] covered = CoveredBy(_opened); // read before the open motion starts: every rect is at rest
         ApplyTaskbar();
         if (_opened.Count + _closed.Count > 0)
             AnimateWindows();
+        if (covered != null)
+            foreach (string id in covered)
+                _stack.Minimise(id); // each change applies again; the windows it hides animate there
+    }
+
+    /// <summary>The icon band's width on the layer <paramref name="window"/> sits on (the desktop's icons keep to it: a window first opens right of it).</summary>
+    private float IconBandWidth(DesktopWindow window)
+    {
+        if (config == null || !(window.transform.parent is RectTransform layer))
+            return 0f;
+        Rect rect = layer.rect;
+        return config.IconBand(rect.width, rect.height).AreaWidth;
+    }
+
+    /// <summary>
+    /// The visible windows that a window of <paramref name="shown"/> covers by the
+    /// config's share (WindowPlace.Covers), or null: a window half under another
+    /// shows only a strip of cut words, so it waits on the taskbar. The Lens
+    /// screen takes no part (it is the case's own screen, over the windows).
+    /// </summary>
+    private string[] CoveredBy(List<string> shown)
+    {
+        _covered.Clear();
+        foreach (string id in shown)
+        {
+            DesktopWindow top = _windows[id];
+            if (top.TryGetComponent(out InvestigationApp _))
+                continue;
+            DeskRect topRect = Placed(top);
+            foreach (KeyValuePair<string, DesktopWindow> pair in _windows)
+                if (pair.Value != null && pair.Key != id && !shown.Contains(pair.Key) && !_covered.Contains(pair.Key)
+                    && _stack.IsOpen(pair.Key) && !_stack.IsMinimised(pair.Key) && !UiAppear.IsClosing(pair.Value.gameObject)
+                    && !pair.Value.TryGetComponent(out InvestigationApp _)
+                    && WindowPlace.Covers(topRect, Placed(pair.Value), config != null ? config.windowCoverShare : 0.25f))
+                    _covered.Add(pair.Key);
+        }
+        return _covered.Count > 0 ? _covered.ToArray() : null;
+    }
+
+    private readonly List<string> _covered = new List<string>();
+
+    /// <summary>A window's rect on the glass, in desktop units (the windows sit on different layers).</summary>
+    private DeskRect Placed(DesktopWindow window)
+    {
+        var rect = (RectTransform)window.transform;
+        RectTransform glass = Glass;
+        Rect own = rect.rect;
+        Vector3 centre = glass.InverseTransformPoint(rect.TransformPoint(own.center));
+        Vector3 scale = new Vector3(rect.lossyScale.x / glass.lossyScale.x, rect.lossyScale.y / glass.lossyScale.y, 1f);
+        return new DeskRect(centre.x, centre.y, own.width * scale.x, own.height * scale.y);
     }
 
     /// <summary>The windows that showed grow out of the taskbar, those that went shrink into it (the taskbar laid out first, so a new button is where it will be).</summary>
