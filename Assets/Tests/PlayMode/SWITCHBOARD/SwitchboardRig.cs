@@ -24,6 +24,7 @@ using UnityEngine.InputSystem.LowLevel;
 /// <item><c>boardCheat</c>: the cheat "Switchboard: 3 test calls". <c>boardRightClick</c>: a right-click where the pointer is.</item>
 /// <item><c>boardWait</c> (text = a condition; f = timeout, default 30 s) and <c>boardAssert</c> (name; text = a condition): conditions "paperNoEra" (no Destination field of the case at the desk prints an era), "open:N", "committed:N", "blown:N", "place:N", "period:N", "powered:N", "secret:N" (the dial holds an opened secret route and its memo flag is set), "unpowered:N", "sent&gt;=K", "calls&gt;=K", "calls==K", "inService==K", "cells==K", "rack==K", "turned", "closed", "hidden" (turned away and the turn done).</item>
 /// <item><c>boardHud</c> (name, default "aspect.hudHidden"): at the frame's end, reads the screen in the desk HUD's probe rects (the tutorial card, the STAMPS tab) outside the board's plate, the letterbox bands; asserts <c>board.&lt;name&gt;</c> (the bands flat matte: no HUD through them, luma spread at most HudSpread).</item>
+/// <item><c>boardCover</c> (name, default "aspect.wood"; text "turning" waits for the turn to be 35 to 85 % done): turned, at the frame's end, asserts <c>board.&lt;name&gt;</c> (no screen edge left without wood: the plate and its drawn pads leave a gap of at most 1 px, and any band beside the plate is wood, not a flat matte: luma spread over WoodSpread); "turning": the matte is opaque (no strip of the desk beside the plate) while the plate is still on its way.</item>
 /// <item><c>boardLog</c> (n 1 starts, 0 stops; name): every frame, dial 01 to 03's state, ring turn, chevron lenses, bars and calibration into board_&lt;name&gt;.tsv (the frame strips' numbers: ring steps, the strobe's rate, the lens holding).</item>
 /// </list>
 /// </summary>
@@ -56,6 +57,7 @@ public static class SwitchboardRig
         QaRunner.RegisterOp("boardAssert", AssertOp);
         QaRunner.RegisterOp("boardLog", Log);
         QaRunner.RegisterOp("boardHud", Hud);
+        QaRunner.RegisterOp("boardCover", Cover);
     }
 
     private static SwitchboardView View() =>
@@ -548,6 +550,51 @@ public static class SwitchboardRig
         // The sweep 2 pads (2026-11-28) paint the plate's own wood over the 5:4 bars, so there the bands are not flat: the opaque matte under the drawn pads is the proof.
         bool closed = View().BandsClosed;
         runner.Assert("board." + Name(step, "aspect.hudHidden"), Owner, spread <= HudSpread || closed, measured + (closed ? "; matte opaque, pads drawn" : string.Empty), $"luma spread <= {HudSpread:0} (flat matte), or the pads drawn over an opaque matte");
+    }
+
+    /// <summary>The least a band's luma (0 to 255) must vary to be wood and not the flat matte (the wood's grain varies about 30; the matte under 10).</summary>
+    private const float WoodSpread = 20f;
+
+    private static IEnumerator Cover(QaRunner runner, QaStep step)
+    {
+        SwitchboardView view = View();
+        if (step.text == "turning")
+        {
+            for (int i = 0; i < 120 && !(view.TurnT >= 0.35f && view.TurnT <= 0.85f); i++)
+                yield return null;
+            float t = view.TurnT, alpha = view.CoverAlpha;
+            runner.Assert("board." + Name(step, "aspect.turning"), Owner, t >= 0.35f && t <= 0.85f && alpha >= 0.99f,
+                          $"turn {t:0.00} done, matte cover {alpha:0.00} at {Screen.width}x{Screen.height}", "turn 0.35 to 0.85 done with the matte cover at least 0.99 (no desk beside the plate)");
+            yield break;
+        }
+        yield return new WaitForEndOfFrame();
+        float gap = view.WoodGap();
+        Rect plate = view.PlateOnScreen();
+        Texture2D shot = ScreenCapture.CaptureScreenshotAsTexture();
+        float lo = float.MaxValue, hi = float.MinValue;
+        int seen = 0;
+        try
+        {
+            for (int y = 0; y < shot.height; y += 4)
+                for (int x = 0; x < shot.width; x += 4)
+                {
+                    if (plate.Contains(new Vector2(x + 0.5f, y + 0.5f)))
+                        continue;
+                    Color c = shot.GetPixel(x, y);
+                    float luma = 255f * (0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b);
+                    lo = Mathf.Min(lo, luma);
+                    hi = Mathf.Max(hi, luma);
+                    seen++;
+                }
+        }
+        finally
+        {
+            UnityEngine.Object.Destroy(shot);
+        }
+        float spread = seen >= 200 ? hi - lo : float.MaxValue; // under 200 pixels is a rounding sliver, not a band
+        runner.Assert("board." + Name(step, "aspect.wood"), Owner, gap <= 1f && spread >= WoodSpread,
+                      $"gap {gap:0.0} px at {Screen.width}x{Screen.height}; {seen} band pixels, luma spread {(seen >= 200 ? spread.ToString("0.0") : "no band")}; plate {plate.xMin:0},{plate.yMin:0} to {plate.xMax:0},{plate.yMax:0}",
+                      $"gap at most 1 px and band luma spread at least {WoodSpread:0} (wood, not flat matte)");
     }
 
     /// <summary>The loaded object at <paramref name="path"/>, or null when the scene has none (an office without that HUD part).</summary>
