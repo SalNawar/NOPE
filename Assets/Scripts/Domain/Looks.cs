@@ -560,10 +560,11 @@ public static class Looks
     /// The papers' photo of <paramref name="look"/> (Saleh 2026-10-07: "if
     /// someone is in disguise, their passport pic shouldn't have them in old
     /// costumes"): an ID photo is taken in 2150, so it keeps the body, the head
-    /// (skin and face) and the facial hair, swaps in the 2150 civilian outfit
-    /// in <paramref name="variant"/> (LookKeys.CivilOutfit; CivilVariant) and
-    /// the civilian hair in the look's own colour (CivilHair), and drops the
-    /// headwear, the accessory and the hair's back. A premade's whole picture
+    /// (skin and face), the facial hair and the traveller's own hair and hair
+    /// back (the same person, Saleh 2026-12-01), swaps in the 2150 civilian
+    /// outfit in <paramref name="variant"/> (LookKeys.CivilOutfit; CivilVariant),
+    /// and drops the headwear and the accessory. A look whose headwear hides
+    /// its hair takes the civilian hair in its own colour (CivilHair). A premade's whole picture
     /// becomes their photo (LookKeys.PremadePhoto). The identity (IdentityKey)
     /// is the look's, so the photo-against-face check is unchanged and a
     /// stranger's photo is still a stranger, in 2150 dress too. Until the
@@ -591,14 +592,20 @@ public static class Looks
                     parts.Add(new LookPart(part.Layer, part.Key, -1));
                     parts.Add(new LookPart(LookLayer.Outfit, LookKeys.CivilOutfit(g, variant), -1));
                     break;
+                // The traveller's own hair: the civil cut made an old woman read as a young man (repeat issue 2026-12-01).
+                case LookLayer.HairBack:
                 case LookLayer.Head:
                 case LookLayer.FacialHair:
+                case LookLayer.Hair:
                     parts.Add(new LookPart(part.Layer, part.Key, -1));
                     break;
             }
         }
-        int after = parts.FindLastIndex(p => p.Layer == LookLayer.Head || p.Layer == LookLayer.FacialHair);
-        parts.Insert(after + 1, new LookPart(LookLayer.Hair, LookKeys.CivilHair(g, look.HairColour ?? LookKeys.Brown), -1));
+        if (look.PartOn(LookLayer.Hair) == null)
+        {
+            int after = parts.FindLastIndex(p => p.Layer == LookLayer.Head || p.Layer == LookLayer.FacialHair);
+            parts.Insert(after + 1, new LookPart(LookLayer.Hair, LookKeys.CivilHair(g, look.HairColour ?? LookKeys.Brown), -1));
+        }
         return new TravellerLook(parts, new Garment[0], null, look.Gender, look.SkinTone, look.Face, look.HairColour);
     }
 
