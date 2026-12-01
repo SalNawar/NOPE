@@ -848,17 +848,18 @@ public sealed partial class SwitchboardView
         _lastLeft[m] = left;
     }
 
-    /// <summary>MASTER at its spring's place on its swing: the handle carried round its arc (level), the rods from their pivots to it.</summary>
+    /// <summary>MASTER at its spring's place on its pull toward the viewer: the handle down the slot, a little bigger as it comes near, the rods from their pivots to it (foreshortened).</summary>
     private void DrawLever(float dt)
     {
         StepLever(dt);
         LayoutMaster master = _layout.Master;
-        float t = Mathf.Clamp(_lever.Value, -0.06f, 1f);
-        BoardPoint hc = master.HandleAt(t, _config.masterArcDegrees);
+        float t = Mathf.Clamp01(_lever.Value);
+        BoardPoint hc = master.HandleAt(t, _config.masterPullDegrees);
         _handle.anchoredPosition = Local(hc);
+        _handle.localScale = Vector3.one * master.HandleScaleAt(t, _config.masterPullDegrees);
         for (int i = 0; i < _rods.Length; i++)
         {
-            BoardPoint top = hc.Plus(master.RodTops[i].X, master.RodTops[i].Y);
+            BoardPoint top = master.RodTopAt(i, t, _config.masterPullDegrees);
             Vector2 pivot = Local(master.RodPivots[i]), dir = Local(top) - pivot;
             float k = dir.magnitude / Mathf.Max(1f, master.RodPivotY - master.RodTopY);
             _rods[i].anchoredPosition = pivot;

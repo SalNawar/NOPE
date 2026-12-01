@@ -1092,11 +1092,25 @@ public sealed partial class SwitchboardView
     /// <summary>A plate point on the screen (pixels, origin bottom left).</summary>
     internal Vector2 ScreenOf(BoardPoint p) => RectTransformUtility.WorldToScreenPoint(null, _plate.TransformPoint(Local(p)));
 
-    /// <summary>MASTER's handle centre on the plate <paramref name="t"/> of the way through its swing (0 rest, 1 home).</summary>
-    internal BoardPoint MasterAt(float t) => _layout.Master.HandleAt(t, _config.masterArcDegrees);
+    /// <summary>MASTER's handle centre on the plate <paramref name="t"/> of the way through its pull (0 rest, 1 home).</summary>
+    internal BoardPoint MasterAt(float t) => _layout.Master.HandleAt(t, _config.masterPullDegrees);
 
-    /// <summary>The point MASTER's arm swings about, on the plate.</summary>
+    /// <summary>The point MASTER's arm turns about, on the plate.</summary>
     internal BoardPoint MasterPivot => _layout.Master.ArmPivot;
+
+    /// <summary>MASTER's lever parts as drawn now, on the plate: the handle's box and each rod's top (QA: they stay in the MASTER panel).</summary>
+    internal (BoardRect handle, BoardPoint[] rodTops) MasterParts()
+    {
+        LayoutMaster m = _layout.Master;
+        float t = Mathf.Clamp01(_lever.Value);
+        var tops = new BoardPoint[m.RodTops.Count];
+        for (int i = 0; i < tops.Length; i++)
+            tops[i] = m.RodTopAt(i, t, _config.masterPullDegrees);
+        return (m.HandleBoxAt(t, _config.masterPullDegrees), tops);
+    }
+
+    /// <summary>The MASTER panel of the plate.</summary>
+    internal BoardRect MasterPanel => _layout.Master.Panel;
 
     /// <summary>MASTER's arm now: 0 rest (open) to 1 home (closed), as drawn.</summary>
     internal float MasterSwing => _lever.Value;

@@ -201,16 +201,22 @@ public sealed class LayoutModule
 /// The MASTER lever of the plate: its lamp, its two rods standing on their
 /// pivots and the red handle across their tops. It is a machine lever (Saleh
 /// 2026-11-30: "it shoul be like a machine lever that you pull"): the arm
-/// swings on its pivots through an arc to the right, the handle carried round
-/// level (the rods are a parallelogram). Not serialized.
+/// turns on its pivots toward the viewer and down. The plate is a front view,
+/// so the pull shows by foreshortening: the handle comes down the slot's
+/// centre line (rest to pivot) by the cosine of the angle and grows a little
+/// as it comes near; the rods shorten with it. Not serialized.
 /// </summary>
 public sealed class LayoutMaster
 {
+    /// <summary>How much bigger the handle is drawn when it points straight at the viewer (it is nearer).</summary>
+    public const float NearGrowth = 0.15f;
+
     /// <summary>The lever.</summary>
-    public LayoutMaster(BoardLamp lamp, BoardRect handleRest, BoardPoint from, BoardPoint handlePivot,
+    public LayoutMaster(BoardLamp lamp, BoardRect panel, BoardRect handleRest, BoardPoint from, BoardPoint handlePivot,
                         IReadOnlyList<BoardPoint> rodPivots, IReadOnlyList<BoardPoint> rodTops, float rodAxisX, float rodTopY, float rodPivotY)
     {
         Lamp = lamp;
+        Panel = panel;
         HandleRest = handleRest;
         From = from;
         HandlePivot = handlePivot;
@@ -224,6 +230,9 @@ public sealed class LayoutMaster
     /// <summary>Its green lamp.</summary>
     public BoardLamp Lamp { get; }
 
+    /// <summary>The MASTER panel of the plate: every part of the lever stays in it.</summary>
+    public BoardRect Panel { get; }
+
     /// <summary>The handle's box at rest (its grab area, grown).</summary>
     public BoardRect HandleRest { get; }
 
@@ -236,7 +245,7 @@ public sealed class LayoutMaster
     /// <summary>The rods' pivots (where they stay).</summary>
     public IReadOnlyList<BoardPoint> RodPivots { get; }
 
-    /// <summary>Each rod's top as an offset from the handle's centre.</summary>
+    /// <summary>Each rod's top as an offset from the handle's centre (at rest size).</summary>
     public IReadOnlyList<BoardPoint> RodTops { get; }
 
     /// <summary>The rod sprite's axis column.</summary>
@@ -248,27 +257,40 @@ public sealed class LayoutMaster
     /// <summary>The rod sprite's row that lands on the pivot.</summary>
     public float RodPivotY { get; }
 
-    /// <summary>The point the arm swings about: midway between the rods' pivots.</summary>
+    /// <summary>The point the arm turns about: midway between the rods' pivots, at the bottom of the slot.</summary>
     public BoardPoint ArmPivot => RodPivots[0].Lerp(RodPivots[RodPivots.Count - 1], 0.5f);
 
-    /// <summary>The handle's centre <paramref name="t"/> of the way through its swing (0 rest, up; 1 pulled, <paramref name="arcDegrees"/> clockwise about ArmPivot). Not clamped: a spring's bounce past either end draws past it.</summary>
-    public BoardPoint HandleAt(float t, float arcDegrees)
+    /// <summary>The handle's centre <paramref name="t"/> of the way through its pull (0 rest, up; 1 pulled <paramref name="pullDegrees"/> toward the viewer): on the line from ArmPivot to From, at the cosine of the angle. Not clamped.</summary>
+    public BoardPoint HandleAt(float t, float pullDegrees) => ArmPivot.Lerp(From, MathF.Cos(t * pullDegrees * MathF.PI / 180f));
+
+    /// <summary>The handle's drawn size <paramref name="t"/> of the way through its pull (1 at rest, up to 1 + NearGrowth as it points at the viewer).</summary>
+    public float HandleScaleAt(float t, float pullDegrees) => 1f + NearGrowth * MathF.Max(0f, MathF.Sin(Math.Clamp(t, 0f, 1f) * pullDegrees * MathF.PI / 180f));
+
+    /// <summary>The handle's box <paramref name="t"/> of the way through its pull (the rest box, carried and grown).</summary>
+    public BoardRect HandleBoxAt(float t, float pullDegrees)
     {
-        BoardPoint c = ArmPivot;
-        float a = t * arcDegrees * MathF.PI / 180f, cos = MathF.Cos(a), sin = MathF.Sin(a);
-        float x = From.X - c.X, y = From.Y - c.Y; // y down: this turn is clockwise on the plate
-        return new BoardPoint(c.X + x * cos - y * sin, c.Y + x * sin + y * cos);
+        BoardPoint c = HandleAt(t, pullDegrees);
+        float s = HandleScaleAt(t, pullDegrees), w = HandleRest.W * s, h = HandleRest.H * s;
+        float ox = (HandleRest.X - From.X) * s, oy = (HandleRest.Y - From.Y) * s;
+        return new BoardRect(c.X + ox, c.Y + oy, w, h);
     }
 
-    /// <summary>How far through its swing the point <paramref name="p"/> lies: its angle about ArmPivot, clockwise from the handle at rest, over <paramref name="arcDegrees"/>. 0 at rest and anything counter-clockwise of it; past 1 beyond the arc's end (the hand may go further than the arm).</summary>
-    public float PullOf(BoardPoint p, float arcDegrees)
+    /// <summary>Rod <paramref name="i"/>'s top <paramref name="t"/> of the way through the pull (it stays on the handle as the handle grows).</summary>
+    public BoardPoint RodTopAt(int i, float t, float pullDegrees)
     {
-        if (arcDegrees <= 0f)
+        float s = HandleScaleAt(t, pullDegrees);
+        return HandleAt(t, pullDegrees).Plus(RodTops[i].X * s, RodTops[i].Y * s);
+    }
+
+    /// <summary>How far through its pull the point <paramref name="p"/> lies: the angle whose cosine puts the handle at p's place along the slot (HandleAt's inverse), over <paramref name="pullDegrees"/>. 0 at rest and above; past 1 below the pull's end (the hand may go further than the arm).</summary>
+    public float PullOf(BoardPoint p, float pullDegrees)
+    {
+        if (pullDegrees <= 0f)
             return 0f;
         BoardPoint c = ArmPivot;
         float vx = From.X - c.X, vy = From.Y - c.Y, wx = p.X - c.X, wy = p.Y - c.Y;
-        float degrees = MathF.Atan2(vx * wy - vy * wx, vx * wx + vy * wy) * 180f / MathF.PI;
-        return degrees <= 0f ? 0f : degrees / arcDegrees;
+        float along = (vx * wx + vy * wy) / (vx * vx + vy * vy);
+        return MathF.Acos(Math.Clamp(along, -1f, 1f)) * 180f / MathF.PI / pullDegrees;
     }
 }
 
@@ -366,7 +388,7 @@ public sealed class SwitchboardLayout
         var tops = new List<BoardPoint>();
         foreach (ContentNode p in Need(master, "rod_top_offsets_from_handle_c").Items)
             tops.Add(Point(p));
-        layout.Master = new LayoutMaster(Lamp(Need(master, "lamp")), Rect(Need(master, "handle_rest_rect")), Point(Need(path, "from")),
+        layout.Master = new LayoutMaster(Lamp(Need(master, "lamp")), Rect(Need(master, "panel_rect")), Rect(Need(master, "handle_rest_rect")), Point(Need(path, "from")),
                                          Point(Need(master, "handle_sprite_pivot_px")), pivots, tops,
                                          Num(Need(axis, "x")), Num(Need(axis, "top_y")), Num(Need(axis, "pivot_y")));
 

@@ -64,29 +64,43 @@ public class SwitchboardLayoutTests
     }
 
     [Test]
-    public void Master_SwingsOnAnArc_AboutItsPivots_ToTheRight()
+    public void Master_PullsTowardTheViewer_DownTheSlot_InsideItsPanel()
     {
-        const float arc = 35f;
+        const float pull = 90f;
         LayoutMaster master = Layout().Master;
         Assert.IsTrue(master.HandleRest.Contains(master.From));
         Assert.AreEqual(2, master.RodPivots.Count);
         Assert.AreEqual(2, master.RodTops.Count);
         Assert.Greater(master.RodPivotY, master.RodTopY);
-        BoardPoint c = master.ArmPivot, home = master.HandleAt(1f, arc);
-        float radius = master.From.DistanceTo(c);
-        Assert.AreEqual(master.From.X, master.HandleAt(0f, arc).X, 1e-3f, "at rest the handle is where the art has it");
-        Assert.AreEqual(master.From.Y, master.HandleAt(0f, arc).Y, 1e-3f);
-        for (int i = 1; i <= 10; i++)
-            Assert.AreEqual(radius, master.HandleAt(i / 10f, arc).DistanceTo(c), 1e-2f, "every point of the swing is on one circle about the pivots: an arm, not a slot");
-        Assert.Greater(home.X, master.From.X + 200f, "pulled home it swings well to the right");
-        Assert.Greater(home.Y, master.From.Y + 50f, "and down");
-        Assert.Less(home.X + master.HandleRest.W / 2f, 1920f, "the handle stays on the plate");
-        Assert.AreEqual(0f, master.PullOf(master.From, arc), 1e-4f);
-        Assert.AreEqual(1f, master.PullOf(home, arc), 1e-4f);
-        Assert.AreEqual(0.5f, master.PullOf(master.HandleAt(0.5f, arc), arc), 1e-4f);
-        Assert.AreEqual(0.5f, master.PullOf(c.Lerp(master.HandleAt(0.5f, arc), 0.3f), arc), 1e-4f, "the hand counts by its angle, near the pivot or far");
-        Assert.AreEqual(0f, master.PullOf(master.From.Plus(-300f, 0f), arc), 1e-4f, "left of rest (counter-clockwise): clamped at rest");
-        Assert.Greater(master.PullOf(master.HandleAt(1.3f, arc), arc), 1.29f, "the hand may go past the arc's end (the arm stops there)");
+        BoardPoint c = master.ArmPivot, home = master.HandleAt(1f, pull);
+        Assert.AreEqual(master.From.X, master.HandleAt(0f, pull).X, 1e-3f, "at rest the handle is where the art has it");
+        Assert.AreEqual(master.From.Y, master.HandleAt(0f, pull).Y, 1e-3f);
+        float dx = master.From.X - c.X, dy = master.From.Y - c.Y, len = MathF.Sqrt(dx * dx + dy * dy);
+        float lastY = master.From.Y, lastScale = 1f;
+        for (int i = 0; i <= 20; i++)
+        {
+            float t = i / 20f;
+            BoardPoint h = master.HandleAt(t, pull);
+            Assert.AreEqual(0f, ((h.X - c.X) * dy - (h.Y - c.Y) * dx) / len, 0.5f, "the handle stays on the slot's centre line (rest to pivot)");
+            Assert.GreaterOrEqual(h.Y, lastY - 1e-3f, "it only comes down the slot");
+            float s = master.HandleScaleAt(t, pull);
+            Assert.GreaterOrEqual(s, lastScale - 1e-5f, "it only grows as it comes near");
+            BoardRect box = master.HandleBoxAt(t, pull);
+            Assert.IsTrue(master.Panel.Contains(new BoardPoint(box.X, box.Y)) && master.Panel.Contains(new BoardPoint(box.X + box.W, box.Y + box.H)), $"t {t}: the handle stays in the MASTER panel");
+            for (int r = 0; r < 2; r++)
+                Assert.IsTrue(master.Panel.Contains(master.RodTopAt(r, t, pull)), $"t {t}: rod {r} stays in the MASTER panel");
+            lastY = h.Y;
+            lastScale = s;
+        }
+        Assert.AreEqual(c.Y, home.Y, 2f, "pulled home the handle is at the pivot");
+        Assert.Greater(master.HandleScaleAt(1f, pull), 1.1f, "and bigger: it is nearer");
+        Assert.Less(master.RodTopAt(0, 0.5f, pull).DistanceTo(master.RodPivots[0]), 0.8f * master.RodTopAt(0, 0f, pull).DistanceTo(master.RodPivots[0]), "the rods are shorter at mid pull");
+        Assert.AreEqual(0f, master.PullOf(master.From, pull), 1e-3f);
+        Assert.AreEqual(1f, master.PullOf(home, pull), 1e-3f);
+        Assert.AreEqual(0.5f, master.PullOf(master.HandleAt(0.5f, pull), pull), 1e-3f);
+        Assert.AreEqual(0.3f, master.PullOf(master.HandleAt(0.3f, pull).Plus(40f, 0f), pull), 0.02f, "the hand counts by its height in the slot, a little to the side or not");
+        Assert.AreEqual(0f, master.PullOf(master.From.Plus(0f, -100f), pull), 1e-4f, "above rest: clamped at rest");
+        Assert.Greater(master.PullOf(master.HandleAt(1.3f, pull), pull), 1.29f, "the hand may go past the pull's end (the arm stops there)");
     }
 
     /// <summary>The office camera at 16:9 (the art office's; DeskHomeMap.OfficeEye, BoothUnderlay.OfficeEye): a frame point (x right, y away from the chair, z over the floor) to 1920x1080 pixels, top left origin.</summary>
