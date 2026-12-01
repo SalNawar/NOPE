@@ -226,4 +226,18 @@ public class SwitchboardLayoutTests
         Assert.AreEqual(Enum.GetValues(typeof(SwitchSound)).Length,
                         Enum.GetValues(typeof(SwitchSound)).Cast<SwitchSound>().Select(SwitchboardSounds.CueId).Distinct().Count(), "one cue id each");
     }
+
+    [Test]
+    public void TheWallBeside_ThePlate_FollowsTheScreensShape()
+    {
+        const float w = 1920f, h = 1080f;
+        float Fit(float cw, float ch) => Math.Min(cw / w, ch / h);
+        Assert.AreEqual(0f, SwitchboardTurn.Bar(1920f, Fit(1920f, 1080f), w), 0.01f, "16:9: the plate fills the width");
+        Assert.AreEqual(0f, SwitchboardTurn.Bar(1080f, Fit(1920f, 1080f), h), 0.01f, "16:9: the plate fills the height");
+        Assert.AreEqual(300f, SwitchboardTurn.Bar(2520f, Fit(2520f, 1080f), w), 0.01f, "21:9: 300 units of wall on each side");
+        Assert.AreEqual(0f, SwitchboardTurn.Bar(1080f, Fit(2520f, 1080f), h), 0.01f, "21:9: the plate fills the height");
+        Assert.AreEqual(0f, SwitchboardTurn.Bar(1920f, Fit(1920f, 1536f), w), 0.01f, "5:4 canvas (1920x1536): the plate fills the width");
+        Assert.AreEqual(228f, SwitchboardTurn.Bar(1536f, Fit(1920f, 1536f), h), 0.01f, "5:4 canvas: 228 units of wall above and below");
+        Assert.AreEqual(0f, SwitchboardTurn.Bar(100f, 0f, w), "no scale, no bar");
+    }
 }

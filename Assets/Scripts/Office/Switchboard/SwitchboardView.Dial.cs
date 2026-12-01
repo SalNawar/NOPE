@@ -1081,8 +1081,32 @@ public sealed partial class SwitchboardView
     /// <summary>True when the view is fully turned to the board.</summary>
     internal bool Turned => _open && _openT >= 1f;
 
-    /// <summary>True when the matte behind the plate is opaque and the 5:4 pads (the plate's own wood over the bars) are drawn: a screen where no desk HUD can read through (QA boardHud).</summary>
-    internal bool BandsClosed => _matte != null && _matte.color.a >= 0.99f && _pads[0] != null && _pads[0].gameObject.activeSelf && _pads[0].color.a >= 0.99f;
+    /// <summary>True when the board is fully up (its group opaque over the opaque matte) and a pad (the plate's own wood over the bars above and below, or beside it) is drawn: a screen where no desk HUD can read through (QA boardHud).</summary>
+    internal bool BandsClosed => _matte != null && _matte.color.a >= 0.99f && _boardGroup.alpha >= 0.99f
+                                 && (PadDrawn(_pads[0]) || PadDrawn(_sides[0]));
+
+    private static bool PadDrawn(Graphic pad) => pad != null && pad.gameObject.activeSelf && pad.color.a >= 0.99f;
+
+    /// <summary>How opaque the board's matte is on the screen now (the group's alpha over the matte's): 1 means no strip of the desk shows beside the plate (QA boardCover).</summary>
+    internal float CoverAlpha => _matte != null && _boardGroup != null ? _matte.color.a * _boardGroup.alpha : 0f;
+
+    /// <summary>How far through the turn the view is (0 away, 1 turned).</summary>
+    internal float TurnT => _openT;
+
+    /// <summary>Screen pixels (y up) not covered by the plate and its drawn pads: the sum of the four edges' gaps, 0 when the wood runs to every edge (QA boardCover).</summary>
+    internal float WoodGap()
+    {
+        Rect wood = PlateOnScreen();
+        foreach (Graphic pad in new Graphic[] { _pads[0], _pads[1], _sides[0], _sides[1] })
+        {
+            if (!PadDrawn(pad))
+                continue;
+            var corners = new Vector3[4];
+            pad.rectTransform.GetWorldCorners(corners);
+            wood = Rect.MinMaxRect(Mathf.Min(wood.xMin, corners[0].x), Mathf.Min(wood.yMin, corners[0].y), Mathf.Max(wood.xMax, corners[2].x), Mathf.Max(wood.yMax, corners[2].y));
+        }
+        return Mathf.Max(0f, wood.xMin) + Mathf.Max(0f, Screen.width - wood.xMax) + Mathf.Max(0f, wood.yMin) + Mathf.Max(0f, Screen.height - wood.yMax);
+    }
 
     /// <summary>The board's plate on the screen (pixels, y up), the shapes' letterbox lying outside it (QA: no desk HUD in the bands).</summary>
     internal Rect PlateOnScreen()
