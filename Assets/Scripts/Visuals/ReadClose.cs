@@ -133,6 +133,19 @@ public static class ReadClose
         frontDepth > 0f && restDepth > 0f ? Math.Min(ratio, frontDepth * share / restDepth) : ratio;
 
     /// <summary>
+    /// The lift's ratio toward the eye kept so the sheet lies at least
+    /// <paramref name="margin"/> times the camera's near clip plane
+    /// <paramref name="near"/> ahead of the eye (its rest depth
+    /// <paramref name="restDepth"/>): in the desk view the booth bars' top
+    /// lies a few centimetres under the camera, KeepFront pulled the lifted
+    /// sheet inside the near plane and the settled lift drew nothing (the
+    /// owner's video of 2026-12-02: the passport gone). The screen size does
+    /// not change with the ratio (the sheet grows with it). At most 1.
+    /// </summary>
+    public static float KeepPastNear(float ratio, float near, float restDepth, float margin) =>
+        restDepth > 0f && near > 0f ? Math.Min(1f, Math.Max(ratio, near * margin / restDepth)) : ratio;
+
+    /// <summary>
     /// Where the lifted paper's centre goes on the screen (pixels, y up from
     /// the bottom): the point (<paramref name="x"/>, <paramref name="y"/>)
     /// moved just enough that a paper <paramref name="halfW"/> by

@@ -220,4 +220,14 @@ public class ReadCloseTests
         Assert.IsFalse(ReadClose.PageAlone(1f, true, false, false), "the whole booklet lift keeps both halves");
         Assert.IsFalse(ReadClose.PageAlone(1f, true, true, true), "a shut booklet shows its cover");
     }
+
+    [Test]
+    public void KeepPastNear_NeverPutsTheLiftInsideTheNearPlane()
+    {
+        // the desk view: the bars' limit asked for a ratio of 0.02 on a sheet 3 m deep, 6 cm from the eye, inside a 0.3 m near plane
+        Assert.AreEqual(0.15f, ReadClose.KeepPastNear(0.02f, 0.3f, 3f, 1.5f), 1e-5f, "pushed out to 1.5 near planes");
+        Assert.AreEqual(0.6f, ReadClose.KeepPastNear(0.6f, 0.3f, 3f, 1.5f), 1e-6f, "a ratio already past it stays");
+        Assert.AreEqual(1f, ReadClose.KeepPastNear(0.5f, 0.3f, 0.2f, 1.5f), 1e-6f, "never past the sheet's own rest");
+        Assert.AreEqual(0.02f, ReadClose.KeepPastNear(0.02f, 0.3f, 0f, 1.5f), 1e-6f, "no rest depth: unchanged");
+    }
 }
