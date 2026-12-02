@@ -454,8 +454,9 @@
       "name": "d19_results"
     },
     {
-      "op": "button",
-      "target": "DayFlowUIController.goHomeButton"
+      "op": "goHomeClick",
+      "name": "d19",
+      "f": 30
     },
     {
       "op": "dayGate",

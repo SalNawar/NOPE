@@ -102,7 +102,7 @@ public static class GoHomeOps
             $"current {GameManager.Current == gm}, travellerAtDesk {QaGame.Field(gm, "_travellerAtDesk")}, shiftRunning {QaGame.Field(gm, "_shiftRunning")}, closingHandled {QaGame.Field(gm, "_closingHandled")}";
         return $"cheat menu open {(panel != null ? QaGame.Field(panel, "_open") : "none")}, InputGate.Blocked {InputGate.Blocked}, SceneTransit.Changing {SceneTransit.Changing}, timeScale {Time.timeScale}, " +
                $"EventSystem {(EventSystem.current != null ? EventSystem.current.name + (EventSystem.current.isActiveAndEnabled ? "" : " (off)") : "none")}, " +
-               $"report shown {QaGame.IsShown(QaGame.Member("DayFlowUIController.resultsPanel"))}, onGoHome set {(flow != null ? QaGame.Field(flow, "_onGoHome") != null : false)}, {desk}";
+               (flow == null ? "the office is gone" : $"report shown {QaGame.IsShown(QaGame.Field(flow, "resultsPanel"))}, onGoHome set {QaGame.Field(flow, "_onGoHome") != null}") + $", {desk}";
     }
 
     private static IEnumerator PanelShut(QaRunner r, QaStep s)

@@ -154,7 +154,7 @@ def scenario(d, last_day, queue, part, parts, lo, hi):
         s('dayGate', text='results', f=120, name=f'{D}_shift_ended'),
         s('wait', f=1),
         s('still', name=f'{D}_results'),
-        s('button', target='DayFlowUIController.goHomeButton'),
+        s('goHomeClick', name=D, f=30),
         s('dayGate', text='home', f=120, name=f'{D}_home_reached'),
         s('wait', f=2),
     ] + res(1280, 1024) + [s('still', name=f'{D}_home_first')] + res(1920, 1080) + [
