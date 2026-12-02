@@ -16,7 +16,7 @@ using UnityEngine.InputSystem.LowLevel;
 /// <list type="bullet">
 /// <item><c>boardOpen</c>: D, then waits for the board to be fully turned to.</item>
 /// <item><c>boardCall</c> (text "ifNone": a call on today's first place only when none waits; "next": a call on today's next place at another nation; else "nation:era", the nation's id and the era's order): a call as an approval makes it (for a day whose decided traveller was denied).</item>
-/// <item><c>boardDial</c> (n = the dial, 0 for 01; text = what to bring under its top mark, the one selector (Saleh 2026-12-02: "the top mark should be the one that selects"): "call" (the waiting call's nation), "callEra" (the era waiting at the dial's nation), "wrongEra" (an era nobody waits on there), "reset" (the origin), a nation id or an era id; prefix "refused:" (as "refused:callEra") for a lock the rules must refuse (another dial holds that route); prefix "other:" (as "other:call") brings the glyph under one of the other marks of the ring scale instead, one where the top shows a glyph of another kind, and asserts it locks nothing; f = seconds of the turn, default 0.9; name): presses on the ring and turns it along its arc to the glyph, lets go, waits for it to rest; asserts <c>dial.&lt;name&gt;</c> (the lock it should make, or for "refused:" the refusal: the period unchanged, the place kept, the top mark's lens lit red).</item>
+/// <item><c>boardDial</c> (n = the dial, 0 for 01; text = what to bring under its top mark, the one selector (Saleh 2026-12-02: "the top mark should be the one that selects"): "call" (the waiting call's nation), "callEra" (the era waiting at the dial's nation), "wrongEra" (an era nobody waits on there), "reset" (the origin), a nation id or an era id; prefix "refused:" (as "refused:callEra") for a lock the rules must refuse (another dial holds that route); prefix "other:" (as "other:call") brings the glyph under one of the other marks of the ring scale instead (one where the top shows a glyph of another kind when there is one) and asserts that glyph is not locked; f = seconds of the turn, default 0.9; name): presses on the ring and turns it along its arc to the glyph, lets go, waits for it to rest; asserts <c>dial.&lt;name&gt;</c> (the lock it should make, or for "refused:" the refusal: the period unchanged, the place kept, the top mark's lens lit red).</item>
 /// <item><c>boardMarks</c> (n = the dial; name): asserts <c>marks.&lt;name&gt;.one</c> (exactly one mark of the ring is a selector, its colour at least MarkColourDistance from the ring's brass, and it is the top one) and <c>marks.&lt;name&gt;.size</c> (its area is at least MarkAreaRatio times every other mark's).</item>
 /// <item><c>boardSelection</c> (n = the dial; name): holds the ring and steps it one glyph at a time through a full turn, then Esc (nothing changes); asserts <c>selection.&lt;name&gt;</c>: at every detent the dial's words name the glyph under the top mark.</item>
 /// <item><c>boardHowTo</c> (name): asserts <c>howto.&lt;name&gt;</c>: the how-to card is up with its four numbered steps, exactly the step the guided dial needs next is marked ("&gt; N."), and while a call waits the card names its nation.</item>
@@ -164,13 +164,11 @@ public static class SwitchboardRig
         int chevron = GateDial.PlaceChevron;
         if (other)
         {
-            // Another mark of the scale, one where the top shows a glyph of another kind (so a lock there could only come from that mark).
-            chevron = -1;
-            for (int k = 1; k < GateDial.Chevrons && chevron < 0; k++)
+            // Another mark of the scale, one where the top shows a glyph of another kind when the ring has one (a nation never has: the nations sit a mark apart), else the next mark.
+            chevron = 1;
+            for (int k = GateDial.Chevrons - 1; k >= 1; k--)
                 if (ring[GateDial.SlotUnderChevron(GateDial.RotationFor(slot, k, slots), GateDial.PlaceChevron, slots)].Kind != glyph.Kind)
                     chevron = k;
-            if (chevron < 0)
-                throw new InvalidOperationException($"boardDial other: no other mark leaves a glyph of another kind than {glyph} at the top.");
         }
         float now = view.DialTurn(m, out _);
         float delta = GateDial.Delta(GateDial.Wrap360(now), GateDial.RotationFor(slot, chevron, slots));
@@ -232,7 +230,7 @@ public static class SwitchboardRig
         {
             case OtherPrefix:
                 pass = glyph.Kind == GateGlyphKind.Nation ? module.PlaceJack != glyph.Index : !(module.HasPeriod && module.PeriodJack.Period == glyph.Index);
-                expect = $"{glyph} under mark {chevron + 1}, not the top: it locks nothing";
+                expect = $"{glyph} under mark {chevron + 1}, not the top: it is not locked";
                 break;
             case RefusedPrefix:
                 pass = module.PlaceJack == placeJackBefore && module.HasPeriod == periodBefore && (!periodBefore || module.PeriodJack == periodJackBefore) && lensPeak >= 0.5f;
