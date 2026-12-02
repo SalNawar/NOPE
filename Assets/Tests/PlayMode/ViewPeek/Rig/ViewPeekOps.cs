@@ -51,6 +51,8 @@ public static class ViewPeekOps
     private static IEnumerator Run(QaRunner r, string op, string text, string name) =>
         QaRunner.TrackOp(op)(r, new QaStep { op = op, text = text, name = name });
 
+    private static string Under(GameObject go) => go != null ? QaGame.Where(go) : "nothing";
+
     private static string F(float v) => v.ToString("0.000", CultureInfo.InvariantCulture);
 
     private static IEnumerator Op(QaRunner r, QaStep s)
@@ -196,7 +198,7 @@ public static class ViewPeekOps
             Vector2 low = new Vector2(Screen.width * 0.5f, Screen.height * 0.2f);
             yield return Move(low, 6, false);
             yield return Watch(2);
-            string under = QaGame.Where(QaGame.TopAt(low));
+            string under = Under(QaGame.TopAt(low));
             yield return ClickAt(low);
             yield return Watch(40);
             r.Assert($"{id}.commit_desk", Owner, view.IsOn, $"desk view {view.IsOn}; clicked at ({low.x:0},{low.y:0}) on {under}", "a click in the peek in normal mode takes the desk view");
@@ -253,7 +255,7 @@ public static class ViewPeekOps
             }
             r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"vp_{label}_up_full.png"));
             yield return Watch(2);
-            string faceUnder = faceShown ? QaGame.Where(QaGame.TopAt(onFace)) : "-";
+            string faceUnder = faceShown ? Under(QaGame.TopAt(onFace)) : "-";
             r.Assert($"{id}.inspect_face_shown", Owner, faceShown && faceUnder.Contains(face.name),
                      $"traveller {(zone is Rect zz ? $"({zz.xMin:0},{zz.yMin:0})-({zz.xMax:0},{zz.yMax:0})" : "off the screen")}, point ({onFace.x:0},{onFace.y:0}) on {faceUnder}",
                      "the peek shows the traveller above the hold line, and the pointer can point at it");
@@ -287,7 +289,7 @@ public static class ViewPeekOps
             yield return Watch(14);
             Vector2 high = new Vector2(Screen.width * 0.5f, Screen.height * 0.8f);
             yield return Move(high, 6, false);
-            string highUnder = QaGame.Where(QaGame.TopAt(high));
+            string highUnder = Under(QaGame.TopAt(high));
             yield return ClickAt(high);
             yield return Watch(40);
             r.Assert($"{id}.commit_office", Owner, !view.IsOn, $"desk view {view.IsOn}; clicked at ({high.x:0},{high.y:0}) on {highUnder}", "a click in the peek up in normal mode takes the office view");
