@@ -124,8 +124,8 @@ public class ControlRulesTests
                                  cityView: true, deskView: true, switchboard: true);
         BackOutStep[] order =
         {
-            BackOutStep.CancelDrag, BackOutStep.CloseWheel, BackOutStep.ClosePc, BackOutStep.DropValue, BackOutStep.LeaveInspect,
-            BackOutStep.LeaveSwitchboard, BackOutStep.LeaveCity, BackOutStep.LeaveDeskView, BackOutStep.None
+            BackOutStep.CancelDrag, BackOutStep.CloseWheel, BackOutStep.ClosePc, BackOutStep.DropValue,
+            BackOutStep.LeaveSwitchboard, BackOutStep.LeaveCity, BackOutStep.LeaveDeskView, BackOutStep.LeaveInspect, BackOutStep.None
         };
         foreach (BackOutStep expected in order)
         {
@@ -141,6 +141,8 @@ public class ControlRulesTests
         Assert.AreEqual(BackOutStep.DropValue, ControlRules.BackOut(new ControlState(travellerAtDesk: true, inspecting: true, valueHeld: true)));
         Assert.AreEqual(BackOutStep.LeaveInspect, ControlRules.BackOut(new ControlState(travellerAtDesk: true, inspecting: true)));
         Assert.AreEqual(BackOutStep.None, ControlRules.BackOut(Desk));
+        // a toggle (Saleh 2026-12-02): in the desk view the back-out turns to the office view and inspect mode stays on
+        Assert.AreEqual(BackOutStep.LeaveDeskView, ControlRules.BackOut(new ControlState(travellerAtDesk: true, inspecting: true, deskView: true)));
     }
 
     [Test]

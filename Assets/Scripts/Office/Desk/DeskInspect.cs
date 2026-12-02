@@ -181,11 +181,31 @@ public sealed class DeskInspect : MonoBehaviour
         return _deskView.IsOn;
     }
 
-    /// <summary>Lets inspect mode be used (<paramref name="live"/>: BoothRules.InspectLive; false leaves it).</summary>
-    public void SetLive(bool live)
+    /// <summary>Lets inspect mode be turned on (<paramref name="live"/>: BoothRules.InspectLive). It is a toggle (Saleh 2026-12-02: "inspect mode should be a toggle I shouldnt have to keep pressing it"): while the case is open (<paramref name="caseOpen"/>: a traveller at the desk) it stays on with its held pick through the PC and the wheel; only the case's end turns it off.</summary>
+    public void SetLive(bool live, bool caseOpen)
     {
         _live = live;
-        if (!live)
+        if (!live && !caseOpen)
+            SetOn(false);
+    }
+
+    private bool _onPc;
+    private InvestigationApp _app;
+
+    /// <summary>One inspect mode for the desk and the PC: the PC opens with its inspect on when the desk's is on (its Inspect key lit, a click on a value picks, the held pick kept), and the PC's inspect turned off there turns the desk's off too.</summary>
+    private void FollowPc()
+    {
+        bool pc = view != null && view.Current == OfficeView.MonitorFocus;
+        if (pc == _onPc)
+            return;
+        _onPc = pc;
+        if (_app == null)
+            _app = FindAnyObjectByType<InvestigationApp>(FindObjectsInactive.Include);
+        if (_app == null)
+            return;
+        if (pc && IsOn)
+            _app.SetInspect(true);
+        else if (!pc && IsOn && _app.IsShowing && !_app.Inspecting)
             SetOn(false);
     }
 
@@ -333,6 +353,7 @@ public sealed class DeskInspect : MonoBehaviour
     /// <summary>The workbench's line over the office, each frame, in inspect mode: from the held value to the pointer, or between the two values compared, while the frame is closed and the values lie on the desk; a left-press this frame that made no new result moves on (the result's line goes).</summary>
     private void LateUpdate()
     {
+        FollowPc();
         if (board == null || lines == null)
             return;
         MoveOn();
