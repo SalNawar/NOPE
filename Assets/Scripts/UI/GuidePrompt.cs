@@ -121,6 +121,17 @@ public sealed class GuidePrompt : MonoBehaviour
             arrow.gameObject.SetActive(false);
     }
 
+    /// <summary>Hides the arrow while it lies over <paramref name="cover"/> (screen px, y up: a paper lifted to read, drawn in the world under this overlay). The arrow shows again the frame the cover is gone.</summary>
+    public void HideArrowOver(Rect cover)
+    {
+        if (!ArrowShown)
+            return;
+        arrow.GetWorldCorners(_corners);
+        var box = Rect.MinMaxRect(Mathf.Min(_corners[0].x, _corners[2].x), Mathf.Min(_corners[0].y, _corners[2].y), Mathf.Max(_corners[0].x, _corners[2].x), Mathf.Max(_corners[0].y, _corners[2].y));
+        if (cover.Overlaps(box))
+            HideArrow();
+    }
+
     /// <summary>The share of the lift an arrow keeps when it points at a small thing (<c>near</c>: a paper on the counter).</summary>
     private const float NearShare = 0.45f;
 
@@ -188,10 +199,15 @@ public sealed class GuidePrompt : MonoBehaviour
                     part.color = QuietArrowInk;
             }
             foreach (TMP_Text glyph in arrow.GetComponentsInChildren<TMP_Text>(true))
+            {
                 glyph.color = QuietArrowInk;
+                glyph.outlineColor = QuietArrowRim;
+                glyph.outlineWidth = 0.3f;
+            }
             arrow.localScale = Vector3.one * QuietArrowScale;
         }
         arrowBob = Mathf.Min(arrowBob, QuietBob);
+        arrowLift = QuietArrowLift;
     }
 
     /// <summary>
@@ -270,10 +286,13 @@ public sealed class GuidePrompt : MonoBehaviour
     private const float QuietLineLeast = 16f, QuietLineMost = 26f;
 
     /// <summary>The quiet look's arrow scale, ink (the painting's lamp amber) and bob (the plate's scale and margin: ChromeLayout).</summary>
-    private const float QuietArrowScale = 0.7f, QuietBob = 3f;
+    private const float QuietArrowScale = 2f, QuietBob = 8f, QuietArrowLift = 80f;
 
     /// <inheritdoc cref="QuietArrowScale"/>
-    private static readonly Color QuietArrowInk = new Color(0.95f, 0.64f, 0.24f, 0.9f);
+    private static readonly Color QuietArrowInk = new Color(0.88f, 0.14f, 0.1f, 1f);
+
+    /// <summary>The arrow's outline: cream, so the red stands out from the brown desk and the dark switchboard.</summary>
+    private static readonly Color32 QuietArrowRim = new Color32(250, 238, 205, 255);
 
     /// <summary>Points the arrow down at the top of the overlay control <paramref name="target"/> (up at it from under it when it lies on the screen's top edge or the arrow would cover the plate); hidden while it is hidden, or while it draws nothing.</summary>
     public void PointAt(RectTransform target)
@@ -338,5 +357,5 @@ public sealed class GuidePrompt : MonoBehaviour
     }
 
     /// <summary>The arrow's bob this frame (unscaled time: it bobs while the clock is held).</summary>
-    private float Bob() => Mathf.Sin(Time.unscaledTime * 5f) * arrowBob;
+    private float Bob() => Mathf.Sin(Time.unscaledTime * 3f) * arrowBob;
 }

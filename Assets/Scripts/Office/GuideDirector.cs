@@ -518,6 +518,9 @@ public sealed class GuideDirector : MonoBehaviour
         }
         else
             prompt.HideArrow();
+        // The arrow is an overlay: it never shows over a paper lifted to read, unless it points at that paper or the lifted rulebook.
+        if (lifted && target.Form == null && target.Name != "rulebook" && target.Name != "seals")
+            prompt.HideArrowOver(paper);
     }
 
     /// <summary>The paper the "paper:" target names when it lies on the counter (it shows tiny there: the arrow sits close and the paper wears the guide's rim); else null.</summary>
