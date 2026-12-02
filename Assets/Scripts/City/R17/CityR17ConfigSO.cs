@@ -120,7 +120,7 @@ public sealed class CityR17ConfigSO : ScriptableObject
     public Color rainGradeTint = new Color(0.93f, 0.97f, 1f);
 
     [Tooltip("The overcast veil over the sky and the clouds while it rains (rgb the colour, alpha its cover at the top of the view; it falls to 60 % of that at the bottom). The planes in front cover it.")]
-    public Color rainSkyVeil = new Color(0.62f, 0.67f, 0.74f, 0.55f);
+    public Color rainSkyVeil = new Color(0.62f, 0.67f, 0.74f, 0.65f);
 
     /// <summary>One depth layer of the rain (CITY-RAIN-LOOK): a streak tile drawn after a plane, so nearer planes hide it.</summary>
     [System.Serializable]
@@ -160,9 +160,9 @@ public sealed class CityR17ConfigSO : ScriptableObject
     [Tooltip("The rain's depth layers, far to near: many fine faint slow streaks behind the far planes, more in the middle, a few long fast soft ones over all. All share one slant.")]
     public RainLayer[] rainLayers =
     {
-        new RainLayer { afterPlane = 3, speed = 520f, scale = 1f, color = new Color(0.66f, 0.72f, 0.80f), alpha = 0.34f, veil = 0.10f, parallax = 0.18f, streaks = 2400, length = new Vector2(10f, 24f), width = 1f },
-        new RainLayer { afterPlane = 7, speed = 900f, scale = 1f, color = new Color(0.72f, 0.78f, 0.86f), alpha = 0.42f, veil = 0.04f, parallax = 0.42f, streaks = 900, length = new Vector2(22f, 46f), width = 1.1f },
-        new RainLayer { afterPlane = 10, speed = 1500f, scale = 1f, color = new Color(0.76f, 0.82f, 0.90f), alpha = 0.40f, veil = 0f, parallax = 1f, streaks = 90, length = new Vector2(55f, 100f), width = 1.5f },
+        new RainLayer { afterPlane = 3, speed = 520f, scale = 1f, color = new Color(0.66f, 0.72f, 0.80f), alpha = 0.5f, veil = 0.10f, parallax = 0.18f, streaks = 2800, length = new Vector2(10f, 24f), width = 1f },
+        new RainLayer { afterPlane = 7, speed = 900f, scale = 1f, color = new Color(0.72f, 0.78f, 0.86f), alpha = 0.6f, veil = 0.04f, parallax = 0.42f, streaks = 1300, length = new Vector2(22f, 46f), width = 1.1f },
+        new RainLayer { afterPlane = 10, speed = 1500f, scale = 1f, color = new Color(0.76f, 0.82f, 0.90f), alpha = 0.5f, veil = 0f, parallax = 1f, streaks = 110, length = new Vector2(55f, 100f), width = 1.5f },
     };
 
     [Header("Rain splashes")]
