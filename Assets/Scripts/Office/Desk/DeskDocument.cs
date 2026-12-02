@@ -1146,12 +1146,14 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
                 _upperPage = Mouse.current.position.ReadValue().y > centre.y;
                 _pageLatched = true;
             }
-            (magnify, x, y) = ReadClose.PageFrame(w, h, _upperPage, Screen.width, Screen.height, bottom, margin, side);
+            (magnify, x, y) = ReadClose.PageFrame(w, h, _upperPage, Screen.width, Screen.height, bottom, margin, side, knobs.CapOf(_frame));
         }
         else
         {
             magnify = ReadClose.Fill(w, h, Screen.width - 2f * side, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
-            (x, y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f + side, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
+            magnify = ReadClose.Cap(magnify, w, h, Screen.width, Screen.height, knobs.CapOf(_frame));
+            // lift-fit 2: centred in the room above the bottom band (the clamp only acts on a paper larger than the room)
+            (x, y) = ReadClose.Clamp(Screen.width / 2f, (bottom + Screen.height - margin) / 2f, w * magnify / 2f + side, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
         }
         return ReadPlace(GetInstanceID(), eye, centre.z, Rect.MinMaxRect(x - w * magnify / 2f, y - h * magnify / 2f, x + w * magnify / 2f, y + h * magnify / 2f), OnTopRatio(eye), out at, out ratio);
     }

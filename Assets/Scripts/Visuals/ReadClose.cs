@@ -58,6 +58,25 @@ public sealed class PaperRealSizes
     /// <summary>lift-fit: the margin a lifted paper keeps at each side, a share of the screen's width (40 px at 1920, 32 px at 1280). Narrower than the top margin: a card held by the width at 5:4 then keeps its smallest value at 13 px.</summary>
     public float sideShare = 0.025f;
 
+    /// <summary>lift-fit 2 (the owner: "too zoomed in"): the largest share of the screen a lifted paper or the folder fills, its height of the screen's height and its width of the screen's width, so the desk stays in view. A kind whose smallest print needs more takes its own cap below, raised only as far as its bar needs.</summary>
+    public LiftCap cap = new LiftCap(0.72f, 0.72f);
+
+    /// <summary>The open passport's page: 0.77 of the height keeps its smallest value at the 20 px bar at 1080 lines (19.1 px at 0.72).</summary>
+    public LiftCap passportCap = new LiftCap(0.77f, 0.72f);
+
+    /// <summary>The card: 0.81 of the height keeps its smallest value at 16 px at 1080 lines, 0.945 of the width at 13 px at 1280x1024 (10 px at 0.72).</summary>
+    public LiftCap cardCap = new LiftCap(0.81f, 0.945f);
+
+    /// <summary>The ticket: 0.82 of the height keeps its smallest value at 16 px at 1080 lines, 0.73 of the width at 13 px at 1280x1024.</summary>
+    public LiftCap ticketCap = new LiftCap(0.82f, 0.73f);
+
+    /// <summary>The rulebook folder: 0.84 of the width keeps its body text at the 11 px x-height bar at 1280x1024 (9.6 px at 0.72).</summary>
+    public LiftCap folderCap = new LiftCap(0.72f, 0.84f);
+
+    /// <summary>The cap of a paper drawn with <paramref name="frame"/>.</summary>
+    public LiftCap CapOf(FormFrame frame) =>
+        frame == FormFrame.Booklet ? passportCap : frame == FormFrame.Card ? cardCap : frame == FormFrame.Ticket ? ticketCap : cap;
+
     /// <summary>D81 part D (director's call, reversible): a lifted open passport grows until the page under the click fills the screen's height (ReadClose.PageFrame), not the whole booklet (D74). False gives the whole-booklet lift back.</summary>
     public bool bookletPage = true;
 
@@ -72,9 +91,31 @@ public sealed class PaperRealSizes
     public float RestWidth(FormFrame frame, float aspect) => ReadClose.RestWidth(aspect, Of(frame), realScale);
 }
 
+/// <summary>The largest share of the screen a lifted thing fills (PaperRealSizes.cap): its height of the screen's height, its width of the screen's width.</summary>
+[Serializable]
+public struct LiftCap
+{
+    /// <summary>The share of the screen's height.</summary>
+    public float height;
+
+    /// <summary>The share of the screen's width.</summary>
+    public float width;
+
+    /// <summary>A cap of <paramref name="height"/> of the screen's height and <paramref name="width"/> of its width.</summary>
+    public LiftCap(float height, float width)
+    {
+        this.height = height;
+        this.width = width;
+    }
+}
+
 /// <summary>The read-close lift in numbers (PaperRealSizes; DeskDocument applies it). Pure, so it is tested headless.</summary>
 public static class ReadClose
 {
+    /// <summary>The growth <paramref name="magnify"/> of a thing <paramref name="widthPx"/> by <paramref name="heightPx"/> at rest, held so it fills at most <paramref name="cap"/> of a screen <paramref name="screenW"/> by <paramref name="screenH"/> (lift-fit 2); never under 1.</summary>
+    public static float Cap(float magnify, float widthPx, float heightPx, float screenW, float screenH, LiftCap cap) =>
+        widthPx > 0f && heightPx > 0f ? Math.Max(1f, Math.Min(magnify, Math.Min(cap.height * screenH / heightPx, cap.width * screenW / widthPx))) : magnify;
+
     /// <summary>
     /// A paper's world width at rest (metres): the side of <paramref name="real"/>
     /// that lies across its art, times <paramref name="realScale"/>. A portrait
@@ -110,11 +151,12 @@ public static class ReadClose
     /// the screen (pixels, y up): so the page under the click, the upper one (<paramref name="upperPage"/>) or the lower, is centred in the
     /// room; the other page lies beyond the page's edge (cut away: PageCut).
     /// </summary>
-    public static (float magnify, float x, float y) PageFrame(float widthPx, float heightPx, bool upperPage, float screenW, float screenH, float bottomPx, float marginPx, float sidePx)
+    public static (float magnify, float x, float y) PageFrame(float widthPx, float heightPx, bool upperPage, float screenW, float screenH, float bottomPx, float marginPx, float sidePx, LiftCap cap)
     {
         float room = screenH - bottomPx - marginPx;
         float pageH = heightPx / 2f;
         float magnify = widthPx > 0f && pageH > 0f ? Math.Max(1f, Math.Min(room / pageH, (screenW - 2f * sidePx) / widthPx)) : 1f;
+        magnify = Cap(magnify, widthPx, pageH, screenW, screenH, cap); // lift-fit 2: the page fills at most the cap, centred in the room
         float offset = heightPx * magnify / 4f;
         float pageCentre = bottomPx + room / 2f;
         return (magnify, screenW / 2f, upperPage ? pageCentre - offset : pageCentre + offset);
