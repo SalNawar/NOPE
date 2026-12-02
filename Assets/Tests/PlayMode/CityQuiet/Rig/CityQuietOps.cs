@@ -33,7 +33,7 @@ public static class CityQuietOps
         bool unfixed = step.f == 1f; // red proof: the desk takes the pointer in the view as it did before the fix
         OfficeControls.QaDeskAlwaysLive = unfixed;
         yield return runner.Input.Tap(key);
-        yield return QaGame.Frames(90); // the view lands (the camera move is about 1 s)
+        yield return QaGame.Frames(180); // the view lands (the camera move is about 1 s) and a machine the pointer pulled out before it has slid home
 
         OfficeControls controls = QaGame.Find<OfficeControls>();
         string state = controls != null ? $"city {controls.State().CityView} pc {controls.State().PcOpen} board {controls.State().Switchboard} deskView {controls.State().DeskView}" : "no controls";
@@ -63,7 +63,7 @@ public static class CityQuietOps
             bool shifted = (t.position - pos).magnitude > MovedMetres;
             bool grew = Mathf.Abs(t.lossyScale.x - scale.x) > Mathf.Max(scale.x, 0.01f) * ScaledShare;
             if (shifted || grew)
-                moved.Append(t.name).Append(' ').Append(((t.position - pos).magnitude * 1000f).ToString("0.0", CultureInfo.InvariantCulture)).Append("mm; ");
+                moved.Append(t.parent != null ? t.parent.name + "/" + t.name : t.name).Append(' ').Append(((t.position - pos).magnitude * 1000f).ToString("0.0", CultureInfo.InvariantCulture)).Append("mm; ");
         }
         var desk = new StringBuilder();
         foreach (KeyValuePair<string, int> cue in cues)
