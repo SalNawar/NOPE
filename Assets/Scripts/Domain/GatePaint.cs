@@ -354,6 +354,32 @@ public static class GatePaint
         return canvas;
     }
 
+    /// <summary>The top mark, the dial's one selector (56 x 50; Saleh 2026-12-02: "the top mark should be the one that selects and it should be a difrenet color"): a wedge pointing at the dial's centre round its lens's socket, painted white to light grey with a dark rim, so the view tints it (the board's red).</summary>
+    public static GateCanvas Pointer()
+    {
+        var canvas = new GateCanvas(56, 50);
+        canvas.Fill(0f, 0f, 56f, 50f, (x, y) => InPolygon(new[] { 1f, 2f, 55f, 2f, 28f, 49f }, x, y) ? -1f : 1f, t => Ink);
+        canvas.Fill(0f, 0f, 56f, 50f, (x, y) => InPolygon(new[] { 5f, 5f, 51f, 5f, 28f, 44f }, x, y) ? -1f : 1f, t => new GateColour(255, 255, 255).Lerp(new GateColour(170, 170, 170), t));
+        canvas.Fill(0f, 0f, 56f, 50f, (x, y) => InPolygon(new[] { 17f, 11f, 39f, 11f, 28f, 29f }, x, y) ? -1f : 1f, t => Ink);
+        return canvas;
+    }
+
+    /// <summary>A scale tick of the ring (8 x 18): a short bar, painted white so the view tints it brass; it never selects.</summary>
+    public static GateCanvas Tick()
+    {
+        var canvas = new GateCanvas(8, 18);
+        canvas.RoundRect(new BoardRect(1f, 1f, 6f, 16f), 2f, new GateColour(255, 255, 255), new GateColour(190, 190, 190));
+        return canvas;
+    }
+
+    /// <summary>The selection window (48 x 48): a ring round the glyph under the top mark, white so the view tints it the top mark's colour.</summary>
+    public static GateCanvas Window()
+    {
+        var canvas = new GateCanvas(48, 48);
+        canvas.Annulus(24f, 24f, 20.5f, 23.5f, new GateColour(255, 255, 255), new GateColour(255, 255, 255));
+        return canvas;
+    }
+
     /// <summary>A chevron's lens (18 x 14), white so the view tints it by its state.</summary>
     public static GateCanvas Lens()
     {

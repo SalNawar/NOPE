@@ -1,0 +1,138 @@
+{
+  "name": "city_rain",
+  "owner": "CITY",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "city-rain (2026-12-02): the city view (A) at 12:00, dry, then the rain fading in, held, at 1920x1080 and 1280x1024, then fading out. cityRain on asserts the streaks (soft, width, colour, count, lengths) and the mild weather grade; cityRain off asserts the grade is off. Sequences: rainfade_city (the fade in), rainfall_city (3 s of rain, full size)."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "capw",
+      "n": 1920
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "hour",
+      "f": 12
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "key",
+      "key": "A"
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "cityRain",
+      "text": "off"
+    },
+    {
+      "op": "still",
+      "name": "city_dry"
+    },
+    {
+      "op": "weather",
+      "f": 1
+    },
+    {
+      "op": "record",
+      "name": "rainfade_city",
+      "f": 3.5,
+      "w": 960
+    },
+    {
+      "op": "cityRain",
+      "text": "on"
+    },
+    {
+      "op": "still",
+      "name": "city_rain"
+    },
+    {
+      "op": "record",
+      "name": "rainfall_city",
+      "f": 3,
+      "w": 1920
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "still",
+      "name": "city_rain"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "weather",
+      "f": 0
+    },
+    {
+      "op": "cityRain",
+      "text": "off"
+    },
+    {
+      "op": "still",
+      "name": "city_dry_after"
+    },
+    {
+      "op": "weather",
+      "f": -1
+    },
+    {
+      "op": "hour",
+      "f": -1
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}

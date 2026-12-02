@@ -16,11 +16,14 @@ using UnityEngine.InputSystem.LowLevel;
 /// <list type="bullet">
 /// <item><c>boardOpen</c>: D, then waits for the board to be fully turned to.</item>
 /// <item><c>boardCall</c> (text "ifNone": a call on today's first place only when none waits; "next": a call on today's next place at another nation; else "nation:era", the nation's id and the era's order): a call as an approval makes it (for a day whose decided traveller was denied).</item>
-/// <item><c>boardDial</c> (n = the dial, 0 for 01; text = what to bring under its chevron: "call" (the waiting call's nation, top chevron), "callEra" (the era waiting at the dial's nation, chevron 2), "wrongEra" (an era nobody waits on there), "reset" (the origin under chevron 2), a nation id or an era id; prefix "refused:" (as "refused:callEra") for a lock the rules must refuse (another dial holds that route); f = seconds of the turn, default 0.9; name): presses on the ring and turns it along its arc to the glyph, lets go, waits for it to rest; asserts <c>dial.&lt;name&gt;</c> (the lock it should make, or for "refused:" the refusal: the period unchanged, the place kept, chevron 2's lens lit red).</item>
+/// <item><c>boardDial</c> (n = the dial, 0 for 01; text = what to bring under its top mark, the one selector (Saleh 2026-12-02: "the top mark should be the one that selects"): "call" (the waiting call's nation), "callEra" (the era waiting at the dial's nation), "wrongEra" (an era nobody waits on there), "reset" (the origin), a nation id or an era id; prefix "refused:" (as "refused:callEra") for a lock the rules must refuse (another dial holds that route); prefix "other:" (as "other:call") brings the glyph under one of the other marks of the ring scale instead (one where the top shows a glyph of another kind when there is one) and asserts that glyph is not locked; f = seconds of the turn, default 0.9; name): presses on the ring and turns it along its arc to the glyph, lets go, waits for it to rest; asserts <c>dial.&lt;name&gt;</c> (the lock it should make, or for "refused:" the refusal: the period unchanged, the place kept, the top mark's lens lit red).</item>
+/// <item><c>boardMarks</c> (n = the dial; name): asserts <c>marks.&lt;name&gt;.one</c> (exactly one mark of the ring is a selector, its colour at least MarkColourDistance from the ring's brass, and it is the top one) and <c>marks.&lt;name&gt;.size</c> (its area is at least MarkAreaRatio times every other mark's).</item>
+/// <item><c>boardSelection</c> (n = the dial; name): holds the ring and steps it one glyph at a time through a full turn, then Esc (nothing changes); asserts <c>selection.&lt;name&gt;</c>: at every detent the dial's words name the glyph under the top mark.</item>
+/// <item><c>boardHowTo</c> (name): asserts <c>howto.&lt;name&gt;</c>: the how-to card is up with its four numbered steps, exactly the step the guided dial needs next is marked ("&gt; N."), and while a call waits the card names its nation.</item>
 /// <item><c>boardCells</c> (n = the dial; f = how many cells, 0 to its mark; name): carries rack cells into its cradle one by one; asserts <c>cells.&lt;name&gt;</c>.</item>
 /// <item><c>boardCellOut</c> (n = the dial; name): carries one of its cells back to the rack; asserts <c>cellOut.&lt;name&gt;</c> (the dial falls short of its mark at once).</item>
 /// <item><c>boardMaster</c> (f = how far the hand goes through MASTER's pull, default 1, its end; n = frames to wait after, default 30; text "through" or "short" with a name: the asserts): presses on MASTER's handle, drags it down the slot frame by frame and lets go. With text, every frame is measured: <c>lever.&lt;name&gt;.follow</c> (while the arm is free, the first half of the pull, the drawn handle is within FollowPx of the pointer), <c>lever.&lt;name&gt;.slot</c> (the drawn handle stays on the slot's centre line, rest to pivot, within SlotPx), <c>lever.&lt;name&gt;.panel</c> (the handle's box and the rods stay in the MASTER panel), <c>lever.&lt;name&gt;.rods</c> (pulled toward the viewer, the rods are shorter at mid pull than at rest), then for "through" <c>lever.&lt;name&gt;.swing</c> (the arm's angle never goes back from the press to home) and <c>lever.&lt;name&gt;.fires</c> (MASTER closed once), for "short" <c>lever.&lt;name&gt;.back</c> (MASTER never closed and the arm is back at rest).</item>
-/// <item><c>boardCue</c> (n = the dial; key = the part asked for: "ring", "era", "cells", "master" or "none"; text = the display's words, empty for no check; target "wrong" for a wrong pull's cue, else the first call's guidance; name): reads 2.05 s of game time (one full pulse period at 0.5 Hz, so the frame rate cannot cut the pulse short); asserts <c>cue.&lt;name&gt;</c>: the view's cue on every frame, the words on every frame, and only the asked part pulsing (chevron 1's lens for the ring, chevron 2's for the era, the cradle's bars for the cells: a range of 0.15 or more; every other part within 0.05).</item>
+/// <item><c>boardCue</c> (n = the dial; key = the part asked for: "ring", "era", "cells", "master" or "none"; text = the display's words, empty for no check; target "wrong" for a wrong pull's cue, else the first call's guidance; name): reads 2.05 s of game time (one full pulse period at 0.5 Hz, so the frame rate cannot cut the pulse short); asserts <c>cue.&lt;name&gt;</c>: the view's cue on every frame, the words on every frame, and only the asked part pulsing (the top mark's lens for the ring and for the era, both read there since 2026-12-02; the cradle's bars for the cells: a range of 0.15 or more; every other part within 0.05).</item>
 /// <item><c>boardHold</c> (n = the dial; key = Escape or RightClick; name): turns its ring half a turn of a slot, holding, then the key: asserts <c>hold.&lt;name&gt;</c> (the ring goes back, the locks unchanged, the board still turned to).</item>
 /// <item><c>boardCheat</c>: the cheat "Switchboard: 3 test calls". <c>boardRightClick</c>: a right-click where the pointer is.</item>
 /// <item><c>boardWait</c> (text = a condition; f = timeout, default 30 s) and <c>boardAssert</c> (name; text = a condition): conditions "paperNoEra" (no Destination field of the case at the desk prints an era), "open:N", "committed:N", "blown:N", "place:N", "period:N", "powered:N", "secret:N" (the dial holds an opened secret route and its memo flag is set), "unpowered:N", "sent&gt;=K", "calls&gt;=K", "calls==K", "inService==K", "cells==K", "rack==K", "turned", "closed", "hidden" (turned away and the turn done).</item>
@@ -60,6 +63,9 @@ public static class SwitchboardRig
         QaRunner.RegisterOp("boardLog", Log);
         QaRunner.RegisterOp("boardHud", Hud);
         QaRunner.RegisterOp("boardCover", Cover);
+        QaRunner.RegisterOp("boardMarks", Marks);
+        QaRunner.RegisterOp("boardSelection", Selection);
+        QaRunner.RegisterOp("boardHowTo", HowTo);
     }
 
     private static SwitchboardView View() =>
@@ -144,14 +150,26 @@ public static class SwitchboardRig
         int slots = ring.Length;
         SwitchModule module = board.Modules[m];
         string what = (step.text ?? string.Empty).Trim();
-        const string RefusedPrefix = "refused:";
+        const string RefusedPrefix = "refused:", OtherPrefix = "other:";
         bool refusal = what.StartsWith(RefusedPrefix, StringComparison.OrdinalIgnoreCase);
         if (refusal)
             what = what.Substring(RefusedPrefix.Length).Trim();
-        GateGlyph glyph = Target(view, board, m, what, out int chevron);
+        bool other = what.StartsWith(OtherPrefix, StringComparison.OrdinalIgnoreCase);
+        if (other)
+            what = what.Substring(OtherPrefix.Length).Trim();
+        GateGlyph glyph = Target(view, board, m, what);
         int slot = GateDial.SlotOf(ring, glyph.Kind, glyph.Index);
         if (slot < 0)
             throw new InvalidOperationException($"boardDial: no slot carries {glyph}.");
+        int chevron = GateDial.PlaceChevron;
+        if (other)
+        {
+            // Another mark of the scale, one where the top shows a glyph of another kind when the ring has one (a nation never has: the nations sit a mark apart), else the next mark.
+            chevron = 1;
+            for (int k = GateDial.Chevrons - 1; k >= 1; k--)
+                if (ring[GateDial.SlotUnderChevron(GateDial.RotationFor(slot, k, slots), GateDial.PlaceChevron, slots)].Kind != glyph.Kind)
+                    chevron = k;
+        }
         float now = view.DialTurn(m, out _);
         float delta = GateDial.Delta(GateDial.Wrap360(now), GateDial.RotationFor(slot, chevron, slots));
         if (Mathf.Abs(delta) < 1f && what == "reset")
@@ -205,21 +223,25 @@ public static class SwitchboardRig
         }
 
         float rest = view.DialTurn(m, out _);
-        int top = GateDial.SlotUnderChevron(rest, GateDial.PlaceChevron, slots), second = GateDial.SlotUnderChevron(rest, GateDial.PeriodChevron, slots);
+        int top = GateDial.SlotUnderChevron(rest, GateDial.PlaceChevron, slots), under = GateDial.SlotUnderChevron(rest, chevron, slots);
         bool pass;
         string expect;
-        switch (refusal ? RefusedPrefix : what)
+        switch (refusal ? RefusedPrefix : other ? OtherPrefix : what)
         {
+            case OtherPrefix:
+                pass = glyph.Kind == GateGlyphKind.Nation ? module.PlaceJack != glyph.Index : !(module.HasPeriod && module.PeriodJack.Period == glyph.Index);
+                expect = $"{glyph} under mark {chevron + 1}, not the top: it is not locked";
+                break;
             case RefusedPrefix:
                 pass = module.PlaceJack == placeJackBefore && module.HasPeriod == periodBefore && (!periodBefore || module.PeriodJack == periodJackBefore) && lensPeak >= 0.5f;
-                expect = $"the lock refused on chevron {chevron + 1}: place kept, period unchanged, lens {chevron + 1} lit (peak {lensPeak:0.00})";
+                expect = $"the lock refused at the top mark: place kept, period unchanged, its lens lit (peak {lensPeak:0.00})";
                 break;
             case "reset":
                 pass = module.PlaceJack < 0 && !module.HasPeriod;
                 expect = "both locks open";
                 break;
             default:
-                if (chevron == GateDial.PlaceChevron)
+                if (glyph.Kind == GateGlyphKind.Nation)
                 {
                     pass = module.PlaceJack == glyph.Index;
                     expect = "PLACE locked on nation " + glyph.Index;
@@ -231,8 +253,8 @@ public static class SwitchboardRig
                 }
                 break;
         }
-        runner.Assert("dial." + Name(step, (refusal ? "refused_" : string.Empty) + what), Owner, pass,
-            $"turned {delta:0.#} deg in {frames} frames; rests at {rest:0.##} ({ring[top]} under chevron 1, {ring[second]} under chevron 2); place {module.PlaceJack}, period {(module.HasPeriod ? module.PeriodJack.ToString() : "-")}, state {module.State}",
+        runner.Assert("dial." + Name(step, (refusal ? "refused_" : other ? "other_" : string.Empty) + what), Owner, pass,
+            $"turned {delta:0.#} deg in {frames} frames; rests at {rest:0.##} ({ring[top]} under the top mark{(chevron != GateDial.PlaceChevron ? $", {ring[under]} under mark {chevron + 1}" : string.Empty)}); place {module.PlaceJack}, period {(module.HasPeriod ? module.PeriodJack.ToString() : "-")}, state {module.State}",
             expect);
     }
 
@@ -250,15 +272,13 @@ public static class SwitchboardRig
         return false;
     }
 
-    /// <summary>What <paramref name="what"/> brings under which chevron of dial <paramref name="m"/>.</summary>
-    private static GateGlyph Target(SwitchboardView view, Switchboard board, int m, string what, out int chevron)
+    /// <summary>The glyph <paramref name="what"/> brings under dial <paramref name="m"/>'s top mark.</summary>
+    private static GateGlyph Target(SwitchboardView view, Switchboard board, int m, string what)
     {
         SwitchModule module = board.Modules[m];
-        chevron = GateDial.PeriodChevron;
         switch (what)
         {
             case "call":
-                chevron = GateDial.PlaceChevron;
                 if (NextCall(board, out SwitchRoute next))
                     return new GateGlyph(GateGlyphKind.Nation, next.Destination);
                 throw new InvalidOperationException("boardDial call: no call waits that no dial holds.");
@@ -276,10 +296,7 @@ public static class SwitchboardRig
         }
         int nation = view.NationSlot(what);
         if (nation >= 0)
-        {
-            chevron = GateDial.PlaceChevron;
             return new GateGlyph(GateGlyphKind.Nation, nation);
-        }
         string[] eras = { "ancient", "medieval", "earlymodern", "industrial", "modern" };
         int era = Array.IndexOf(eras, what.ToLowerInvariant());
         if (era < 0)
@@ -474,8 +491,8 @@ public static class SwitchboardRig
         const int maxFrames = 1200;
         int frames = 0;
         float t0 = Time.unscaledTime;
-        var min = new[] { 9f, 9f, 9f };
-        var max = new[] { -9f, -9f, -9f };
+        var min = new[] { 9f, 9f };
+        var max = new[] { -9f, -9f };
         int textOk = 0, cueOk = 0;
         var seen = new HashSet<string>();
         while (Time.unscaledTime - t0 < window && frames < maxFrames)
@@ -486,8 +503,8 @@ public static class SwitchboardRig
             float bars = 0f;
             foreach (float a in view.DialBars(m))
                 bars += a;
-            float[] now = { lenses[GateDial.PlaceChevron], lenses[GateDial.PeriodChevron], bars };
-            for (int p = 0; p < 3; p++)
+            float[] now = { lenses[GateDial.PlaceChevron], bars };
+            for (int p = 0; p < 2; p++)
             {
                 min[p] = Mathf.Min(min[p], now[p]);
                 max[p] = Mathf.Max(max[p], now[p]);
@@ -499,13 +516,141 @@ public static class SwitchboardRig
             if (view.Cue(m, out bool wrong) == expect && (expect == SwitchNeed.None || wrong == wantWrong))
                 cueOk++;
         }
-        int asked = expect == SwitchNeed.Place ? 0 : expect == SwitchNeed.Period ? 1 : expect == SwitchNeed.Cells ? 2 : -1;
+        // The ring and the era are both asked at the top mark (one selector, 2026-12-02); the display's words tell them apart.
+        int asked = expect == SwitchNeed.Place || expect == SwitchNeed.Period ? 0 : expect == SwitchNeed.Cells ? 1 : -1;
         bool parts = true;
-        for (int p = 0; p < 3; p++)
+        for (int p = 0; p < 2; p++)
             parts &= p == asked ? max[p] - min[p] >= 0.15f : max[p] - min[p] <= 0.05f;
         runner.Assert("cue." + Name(step, part), Owner, textOk == frames && cueOk == frames && parts,
-            $"words {textOk}/{frames} ({string.Join(" | ", seen)}); cue {cueOk}/{frames}; ranges ring {max[0] - min[0]:0.00}, era {max[1] - min[1]:0.00}, cells {max[2] - min[2]:0.00}",
+            $"words {textOk}/{frames} ({string.Join(" | ", seen)}); cue {cueOk}/{frames}; ranges top mark {max[0] - min[0]:0.00}, cells {max[1] - min[1]:0.00}",
             $"the display reads '{want}', the cue is {expect}{(wantWrong ? " (wrong pull)" : string.Empty)} and only the {part} part pulses");
+    }
+
+    // ------------------------------------------------------------------ the safe dial (Saleh 2026-12-02: "like a safe")
+
+    /// <summary>The least colour distance (RGB, 0 to 1 a channel) of the selector from the ring's brass.</summary>
+    private const float MarkColourDistance = 0.3f;
+
+    /// <summary>How many times the area of every other mark the selector has at least.</summary>
+    private const float MarkAreaRatio = 2f;
+
+    private static IEnumerator Marks(QaRunner runner, QaStep step)
+    {
+        SwitchboardView view = View();
+        Board();
+        var brass = new Color(GatePaint.Brass.R, GatePaint.Brass.G, GatePaint.Brass.B);
+        (float angle, float area, Color colour)[] marks = view.DialMarks(step.n);
+        var selectors = new List<int>();
+        var seen = new List<string>();
+        for (int k = 0; k < marks.Length; k++)
+        {
+            Color c = marks[k].colour;
+            float d = Mathf.Sqrt((c.r - brass.r) * (c.r - brass.r) + (c.g - brass.g) * (c.g - brass.g) + (c.b - brass.b) * (c.b - brass.b));
+            if (d >= MarkColourDistance)
+                selectors.Add(k);
+            seen.Add($"{marks[k].angle:0}deg {marks[k].area:0}px2 d{d:0.00}");
+        }
+        bool one = selectors.Count == 1 && Mathf.Abs(GateDial.Delta(0f, marks[selectors[0]].angle)) < 0.5f;
+        float ratio = float.MaxValue;
+        if (selectors.Count == 1)
+            for (int k = 0; k < marks.Length; k++)
+                if (k != selectors[0])
+                    ratio = Mathf.Min(ratio, marks[selectors[0]].area / Mathf.Max(1f, marks[k].area));
+        string id = "marks." + Name(step, "dial" + step.n);
+        runner.Assert(id + ".one", Owner, one, $"{selectors.Count} selector(s) of {marks.Length} marks: {string.Join("; ", seen)}",
+            $"exactly one mark at least {MarkColourDistance} from the brass, at the top");
+        runner.Assert(id + ".size", Owner, selectors.Count == 1 && ratio >= MarkAreaRatio, selectors.Count == 1 ? $"the selector is {ratio:0.0} times the next mark's area" : "no single selector",
+            $"the selector at least {MarkAreaRatio} times every other mark's area");
+        yield return null;
+    }
+
+    private static IEnumerator Selection(QaRunner runner, QaStep step)
+    {
+        SwitchboardView view = View();
+        Switchboard board = Board();
+        int m = step.n;
+        SwitchModule module = board.Modules[m];
+        GateGlyph[] ring = view.GateRing;
+        int slots = ring.Length, place = module.PlaceJack;
+        bool period = module.HasPeriod;
+        float step0 = GateDial.SlotDegrees(slots), a0 = 250f;
+        BoardPoint c = view.GateLayout.DialCentre(m);
+        Vector2 At(float a)
+        {
+            float r = a * Mathf.Deg2Rad;
+            return view.ScreenOf(new BoardPoint(c.X + GateBoardLayout.GlyphRadius * Mathf.Sin(r), c.Y - GateBoardLayout.GlyphRadius * Mathf.Cos(r)));
+        }
+        int good = 0;
+        var wrong = new List<string>();
+        IEnumerator Sweep()
+        {
+            runner.Input.Set(At(a0), false);
+            yield return QaGame.Frames(2);
+            runner.Input.Set(At(a0), true);
+            yield return QaGame.Frames(3);
+            for (int i = 1; i <= slots; i++)
+            {
+                for (int f = 1; f <= 6; f++)
+                {
+                    runner.Input.Set(At(a0 + (i - 1 + f / 6f) * step0), true);
+                    yield return null;
+                }
+                yield return QaGame.Frames(8);
+                int top = GateDial.SlotUnderChevron(view.DialTurn(m, out _), GateDial.PlaceChevron, slots);
+                string want = view.GlyphName(ring[top]), shown = view.DialSelection(m);
+                if (shown == want)
+                    good++;
+                else
+                    wrong.Add($"{ring[top]}: '{shown}' for '{want}'");
+            }
+        }
+        yield return Fixed(Sweep());
+        yield return runner.Input.Tap(Key.Escape);
+        yield return QaGame.Frames(3);
+        runner.Input.Set(runner.Input.Position, false);
+        yield return QaGame.Until(() =>
+        {
+            view.DialTurn(m, out bool rest);
+            return rest;
+        }, 3f, "the ring to rest after the sweep");
+        runner.Assert("selection." + Name(step, "dial" + m), Owner, good == slots && module.PlaceJack == place && module.HasPeriod == period,
+            $"{good}/{slots} detents named right{(wrong.Count > 0 ? ": " + string.Join("; ", wrong.GetRange(0, Mathf.Min(4, wrong.Count))) : string.Empty)}; place {place} -> {module.PlaceJack}, period {period} -> {module.HasPeriod}",
+            "at every detent the dial names the glyph under the top mark; Esc lets go with nothing changed");
+    }
+
+    private static IEnumerator HowTo(QaRunner runner, QaStep step)
+    {
+        SwitchboardView view = View();
+        Switchboard board = Board();
+        yield return QaGame.Frames(3);
+        string text = System.Text.RegularExpressions.Regex.Replace(view.HowToText, "<[^>]+>", string.Empty);
+        int guided = board.GuidedModule();
+        SwitchNeed need = guided >= 0 ? board.Need(guided) : SwitchNeed.None;
+        int want = need == SwitchNeed.Place ? 1 : need == SwitchNeed.Period ? 2 : need == SwitchNeed.Cells ? 3 : need == SwitchNeed.Master ? 4 : 0;
+        var steps = new List<int>();
+        int marked = 0, markedCount = 0;
+        foreach (string raw in text.Split('\n'))
+        {
+            string line = raw.Trim();
+            bool mark = line.StartsWith(">", StringComparison.Ordinal);
+            if (mark)
+                line = line.Substring(1).Trim();
+            if (line.Length >= 2 && char.IsDigit(line[0]) && line[1] == '.')
+            {
+                steps.Add(line[0] - '0');
+                if (mark)
+                {
+                    marked = line[0] - '0';
+                    markedCount++;
+                }
+            }
+        }
+        string calling = NextCall(board, out SwitchRoute call) ? view.GlyphName(new GateGlyph(GateGlyphKind.Nation, call.Destination)) : string.Empty;
+        bool pass = steps.Count == 4 && steps.TrueForAll(n => n >= 1 && n <= 4) && markedCount == (want > 0 ? 1 : 0) && marked == want
+                    && (calling.Length == 0 || text.Contains(calling));
+        runner.Assert("howto." + Name(step, "card"), Owner, pass,
+            $"steps [{string.Join(",", steps)}], marked {marked} ({markedCount} mark(s)); calling '{calling}'; card: '{text.Replace("\n", " / ")}'",
+            $"the card up with steps 1 to 4, step {want} marked (the guided dial needs {need}), the calling nation named");
     }
 
     // ------------------------------------------------------------------ Esc and right-click

@@ -117,19 +117,19 @@ Saleh: "a switchboard that is intresting ( my friends suggested something based 
 ### What the player does
 1. A traveller is approved: their nation's call lamp blinks in the call row and the pip of their era lights amber.
 2. D (or a click on the board on the wall) turns to the board.
-3. Drag the ring of a dial: let go with the nation's emblem under the top chevron. It eases into its detent and chevron 1 lights with a click (PLACE).
-4. Drag again: let go with the era's glyph under chevron 2. Chevron 2 lights (PERIOD). The brass mark over the cradle shows the bars the era needs.
+3. Drag the ring of a dial: let go with the nation's emblem under the top mark (the red pointer, the only mark that selects: Saleh 2026-12-02, "like a safe"). It eases into its detent and the top mark lights green with a click (PLACE).
+4. Drag again: let go with the era's glyph under the same top mark. It lights green again (PERIOD). The brass mark over the cradle shows the bars the era needs.
 5. Carry cells from the rack into the cradle up to the mark. Each seats with a click and lights a bar. The display flashes PULL.
 6. Pull MASTER past 80 %: clunk. The 7 chevrons engage one every 2.86 s while the bars reach the mark.
 7. At 20 s the hub fills with the horizon, the chime, "+N SENT", the group bonus.
 
-A wrong era: at the pull the fuse pops for 2 s and the two lock chevrons flicker red. Drag the ring once to the right era and pull again. Moving the ring past the eras to any other glyph under chevron 2 opens both locks (the dial starts over). Esc or a right-click while holding the ring or a cell lets go with nothing changed; the next right-click backs out, the next Esc follows the game's Esc rule (Settings on the PC today, D20 and R3; the night's D13 makes it back out first).
+A wrong era: at the pull the fuse pops for 2 s and the top mark flickers red. Drag the ring once to the right era and pull again. Moving the ring to another nation under the top mark locks PLACE there; to any other glyph, it opens both locks (the dial starts over). Esc or a right-click while holding the ring or a cell lets go with nothing changed; the next right-click backs out, the next Esc follows the game's Esc rule (Settings on the PC today, D20 and R3; the night's D13 makes it back out first).
 
 ### Decisions (ORCHESTRATOR unless marked)
 - D-S1. **SALEH (via D1):** the dial, the chevrons, the cells, MASTER as the final lock, the 20 s calibration, the eras' bars 3, 2, 2, 1, 1.
 - D-S2. 4 cells (`powerCells`), not D1's "the cell count equals today's power cord count (2)": with 2 cells an Ancient route (3 bars) could never open. 4 is the "Move the units" count Saleh picked on 2026-10-25. Power is still short: from day 3 two dials share 4 cells (Ancient + Medieval = 5), from day 5 three dials do.
 - D-S3. 14 glyph slots: the point of origin (the Bureau's hourglass, it locks nothing), the 8 nations and the 5 eras, nations and eras in turn. With 7 chevrons one stands every 2 slots, so every detent puts a glyph exactly under every chevron.
-- D-S4. The ring's rule (`GateDial.Resolve`): nothing locked, the nation under chevron 1 locks PLACE; PLACE locked, the era under chevron 2 locks PERIOD (a different era replaces the old one, so a wrong era costs one drag), anything else there opens both locks; a ring let go where it was taken changes nothing. The rules change when the ring lands in its detent, never while it is in the hand.
+- D-S4. The ring's rule (`GateDial.Resolve`; amended 2026-12-02, Saleh: "the top mark should be the one that selects": everything is read at the top mark, the other six marks are scale ticks): nothing locked, the nation under the top mark locks PLACE; PLACE locked, the era under the top mark locks PERIOD, another nation there locks PLACE on it (a different era replaces the old one, so a wrong era costs one drag), anything else there opens both locks; a ring let go where it was taken changes nothing. The rules change when the ring lands in its detent, never while it is in the hand.
 - D-S5. A cell lifted out of a cradle leaves the rules at once (D1: "a cell taken out darkens the dial at once"); Esc or a right-click puts it back. Plugs on the Classic board still change the rules only when they land.
 - D-S6. MASTER engages only dials whose bars reach the mark (D1). A dial patched but short shows POWER and does not wait for MASTER; reaching the mark trips a closed breaker open, so the next pull engages it.
 - D-S7. Two dials may serve one nation on two eras; one route per dial (`PlaceTakesOnePlug` false).

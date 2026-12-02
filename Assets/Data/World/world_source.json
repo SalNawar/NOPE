@@ -10135,6 +10135,9 @@
         "TC-101"
       ],
       "introduces": [
+        "app:mail",
+        "app:notes",
+        "app:settings",
         "tool:calendar",
         "tool:rulebook",
         "field:Name",
@@ -10209,15 +10212,12 @@
       "asset": "DayPlan_Inv_Day2",
       "day": 2,
       "queue": 10,
-      "bulletin": "ORDER: the Entry Ticket. Most travellers hand the ticket over with their Passport; ask for it when one forgets. Its Citizen ID must match the Passport's, and its departure date must be today. The Bureau also connects Mail, Notes, Settings and the Internet to your PC. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk.",
+      "bulletin": "ORDER: the Entry Ticket. Most travellers hand the ticket over with their Passport; ask for it when one forgets. Its Citizen ID must match the Passport's, and its departure date must be today. The Bureau also connects the Internet to your PC. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk.",
       "papers": [
         "TC-101",
         "TC-230"
       ],
       "introduces": [
-        "app:mail",
-        "app:notes",
-        "app:settings",
         "app:internet",
         "field:CitizenId",
         "field:DepartureDate"
@@ -28941,7 +28941,7 @@
       },
       {
         "key": "keys.desk.inspect",
-        "text": "Inspect mode (the INSPECT plate): click two things to compare them",
+        "text": "Inspect mode on or off (the INSPECT plate). It stays on: click two things to compare them",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -28959,7 +28959,7 @@
       },
       {
         "key": "keys.desk.back",
-        "text": "Back out: a drag, the wheel, a held value, inspect mode, the stamp bar, the switchboard, the city, the desk view. From the plain desk Esc opens Settings",
+        "text": "Back out: a drag, the wheel, a held value, the stamp bar, the switchboard, the city, the desk view, then inspect mode. From the plain desk Esc opens Settings",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -31713,7 +31713,7 @@
       },
       {
         "key": "switchboard.hint.dial",
-        "text": "A lamp blinks: turn the ring to its emblem, then to the era you found. Seat cells to the mark. Pull MASTER",
+        "text": "When a lamp comes on, a traveller calls. Do these steps:",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -31761,7 +31761,7 @@
       },
       {
         "key": "switchboard.display.needRing",
-        "text": "SET RING",
+        "text": "SET NATION",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -31780,6 +31780,36 @@
       {
         "key": "switchboard.display.needMaster",
         "text": "PULL MASTER",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "switchboard.howto.calls",
+        "text": "A lamp is on: {0} calls.",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "switchboard.howto.place",
+        "text": "1. Turn the ring. Put the NATION under the red mark.",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "switchboard.howto.era",
+        "text": "2. Turn the ring. Put the ERA under the red mark.",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "switchboard.howto.cells",
+        "text": "3. Seat the cells.",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
+        "key": "switchboard.howto.master",
+        "text": "4. Pull MASTER.",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -36453,7 +36483,7 @@
           },
           {
             "key": "switchboard.hint.dial",
-            "text": "مصباح يومض: أدر الحلقة إلى شعاره, ثم إلى عصره. ضع الخلايا حتى العلامة. اسحب الذراع الرئيسية"
+            "text": "عندما يضيء مصباح, يتصل مسافر. نفذ هذه الخطوات:"
           },
           {
             "key": "switchboard.legend.origin",
@@ -36485,7 +36515,7 @@
           },
           {
             "key": "switchboard.display.needRing",
-            "text": "أدر الحلقة"
+            "text": "اضبط الأمة"
           },
           {
             "key": "switchboard.display.needEra",
@@ -36498,6 +36528,26 @@
           {
             "key": "switchboard.display.needMaster",
             "text": "اسحب الذراع"
+          },
+          {
+            "key": "switchboard.howto.calls",
+            "text": "مصباح مضاء: {0} تتصل."
+          },
+          {
+            "key": "switchboard.howto.place",
+            "text": "1. أدر الحلقة. ضع الأمة تحت العلامة الحمراء."
+          },
+          {
+            "key": "switchboard.howto.era",
+            "text": "2. أدر الحلقة. ضع العصر تحت العلامة الحمراء."
+          },
+          {
+            "key": "switchboard.howto.cells",
+            "text": "3. ضع الخلايا."
+          },
+          {
+            "key": "switchboard.howto.master",
+            "text": "4. اسحب الذراع الرئيسية."
           },
           {
             "key": "switchboard.sent",
@@ -42476,6 +42526,38 @@
           {
             "native": "العصر",
             "english": "era"
+          },
+          {
+            "native": "عندما",
+            "english": "when"
+          },
+          {
+            "native": "يضيء",
+            "english": "lights"
+          },
+          {
+            "native": "نفذ",
+            "english": "do"
+          },
+          {
+            "native": "يتصل",
+            "english": "calls"
+          },
+          {
+            "native": "تتصل",
+            "english": "calls"
+          },
+          {
+            "native": "مضاء",
+            "english": "on"
+          },
+          {
+            "native": "الأمة",
+            "english": "the nation"
+          },
+          {
+            "native": "الحمراء",
+            "english": "red"
           }
         ]
       },
@@ -45617,7 +45699,7 @@
           },
           {
             "key": "switchboard.hint.dial",
-            "text": "Μια λάμπα αναβοσβήνει: γύρισε τον δακτύλιο στο έμβλημά της, μετά στην εποχή της. Βάλε στοιχεία ως το σημάδι. Τράβηξε το MASTER"
+            "text": "Όταν ανάβει μια λάμπα, ένας ταξιδιώτης καλεί. Κάνε αυτά τα βήματα:"
           },
           {
             "key": "switchboard.legend.origin",
@@ -45649,7 +45731,7 @@
           },
           {
             "key": "switchboard.display.needRing",
-            "text": "ΓΥΡΝΑ ΔΑΚΤΥΛΙΟ"
+            "text": "ΟΡΙΣΕ ΕΘΝΟΣ"
           },
           {
             "key": "switchboard.display.needEra",
@@ -45662,6 +45744,26 @@
           {
             "key": "switchboard.display.needMaster",
             "text": "ΤΡΑΒΗΞΕ MASTER"
+          },
+          {
+            "key": "switchboard.howto.calls",
+            "text": "Μια λάμπα ανάβει: καλεί {0}."
+          },
+          {
+            "key": "switchboard.howto.place",
+            "text": "1. Γύρνα τον δακτύλιο. Βάλε το ΕΘΝΟΣ κάτω από το κόκκινο σημάδι."
+          },
+          {
+            "key": "switchboard.howto.era",
+            "text": "2. Γύρνα τον δακτύλιο. Βάλε την ΕΠΟΧΗ κάτω από το κόκκινο σημάδι."
+          },
+          {
+            "key": "switchboard.howto.cells",
+            "text": "3. Βάλε τις κυψέλες."
+          },
+          {
+            "key": "switchboard.howto.master",
+            "text": "4. Τράβηξε το MASTER."
           },
           {
             "key": "switchboard.sent",
@@ -51012,6 +51114,22 @@
           {
             "native": "ΚΥΨΕΛΕΣ",
             "english": "cells"
+          },
+          {
+            "native": "ανάβει",
+            "english": "lights"
+          },
+          {
+            "native": "καλεί",
+            "english": "calls"
+          },
+          {
+            "native": "βήματα",
+            "english": "steps"
+          },
+          {
+            "native": "έθνος",
+            "english": "nation"
           }
         ]
       },
@@ -54153,7 +54271,7 @@
           },
           {
             "key": "switchboard.hint.dial",
-            "text": "Una spia lampeggia: gira l'anello sul suo emblema, poi sulla sua epoca. Inserisci le celle fino al segno. Tira il MASTER"
+            "text": "Quando una spia si accende, un viaggiatore chiama. Fai questi passi:"
           },
           {
             "key": "switchboard.legend.origin",
@@ -54185,7 +54303,7 @@
           },
           {
             "key": "switchboard.display.needRing",
-            "text": "GIRA ANELLO"
+            "text": "SCEGLI NAZIONE"
           },
           {
             "key": "switchboard.display.needEra",
@@ -54198,6 +54316,26 @@
           {
             "key": "switchboard.display.needMaster",
             "text": "TIRA MASTER"
+          },
+          {
+            "key": "switchboard.howto.calls",
+            "text": "Una spia è accesa: chiama {0}."
+          },
+          {
+            "key": "switchboard.howto.place",
+            "text": "1. Gira l'anello. Metti la NAZIONE sotto il segno rosso."
+          },
+          {
+            "key": "switchboard.howto.era",
+            "text": "2. Gira l'anello. Metti l'ERA sotto il segno rosso."
+          },
+          {
+            "key": "switchboard.howto.cells",
+            "text": "3. Inserisci le celle."
+          },
+          {
+            "key": "switchboard.howto.master",
+            "text": "4. Tira il MASTER."
           },
           {
             "key": "switchboard.sent",
@@ -59644,6 +59782,30 @@
           {
             "native": "mancano",
             "english": "remain"
+          },
+          {
+            "native": "accende",
+            "english": "lights"
+          },
+          {
+            "native": "chiama",
+            "english": "calls"
+          },
+          {
+            "native": "accesa",
+            "english": "lit"
+          },
+          {
+            "native": "metti",
+            "english": "put"
+          },
+          {
+            "native": "nazione",
+            "english": "nation"
+          },
+          {
+            "native": "l'era",
+            "english": "the era"
           }
         ]
       },
@@ -62785,7 +62947,7 @@
           },
           {
             "key": "switchboard.hint.dial",
-            "text": "Eine Lampe blinkt: Ring auf ihr Wappen drehen, dann auf ihre Epoche. Zellen bis zur Marke einsetzen. MASTER ziehen"
+            "text": "Wenn eine Lampe angeht, ruft ein Reisender. Mach diese Schritte:"
           },
           {
             "key": "switchboard.legend.origin",
@@ -62817,7 +62979,7 @@
           },
           {
             "key": "switchboard.display.needRing",
-            "text": "RING DREHEN"
+            "text": "NATION WÄHLEN"
           },
           {
             "key": "switchboard.display.needEra",
@@ -62830,6 +62992,26 @@
           {
             "key": "switchboard.display.needMaster",
             "text": "MASTER ZIEHEN"
+          },
+          {
+            "key": "switchboard.howto.calls",
+            "text": "Eine Lampe leuchtet: {0} ruft."
+          },
+          {
+            "key": "switchboard.howto.place",
+            "text": "1. Dreh den Ring. Stell die NATION unter die rote Marke."
+          },
+          {
+            "key": "switchboard.howto.era",
+            "text": "2. Dreh den Ring. Stell die ÄRA unter die rote Marke."
+          },
+          {
+            "key": "switchboard.howto.cells",
+            "text": "3. Setz die Zellen ein."
+          },
+          {
+            "key": "switchboard.howto.master",
+            "text": "4. Zieh MASTER."
           },
           {
             "key": "switchboard.sent",
@@ -68496,6 +68678,42 @@
           {
             "native": "ÄRA",
             "english": "era"
+          },
+          {
+            "native": "angeht",
+            "english": "comes on"
+          },
+          {
+            "native": "ruft",
+            "english": "calls"
+          },
+          {
+            "native": "mach",
+            "english": "do"
+          },
+          {
+            "native": "Schritte",
+            "english": "steps"
+          },
+          {
+            "native": "Nation",
+            "english": "nation"
+          },
+          {
+            "native": "leuchtet",
+            "english": "is on"
+          },
+          {
+            "native": "dreh",
+            "english": "turn"
+          },
+          {
+            "native": "stell",
+            "english": "put"
+          },
+          {
+            "native": "setz",
+            "english": "seat"
           }
         ]
       },
@@ -71637,7 +71855,7 @@
           },
           {
             "key": "switchboard.hint.dial",
-            "text": "指示灯闪烁：把环转到它的徽章，再转到它的时代。装入电池直到刻度。拉下 MASTER"
+            "text": "指示灯亮起时，有旅客呼叫。按这些步骤做："
           },
           {
             "key": "switchboard.legend.origin",
@@ -71669,7 +71887,7 @@
           },
           {
             "key": "switchboard.display.needRing",
-            "text": "转动圆环"
+            "text": "设定国家"
           },
           {
             "key": "switchboard.display.needEra",
@@ -71682,6 +71900,26 @@
           {
             "key": "switchboard.display.needMaster",
             "text": "拉下主闸"
+          },
+          {
+            "key": "switchboard.howto.calls",
+            "text": "指示灯亮了：{0} 在呼叫。"
+          },
+          {
+            "key": "switchboard.howto.place",
+            "text": "1. 转动圆环。把国家对准红色标记。"
+          },
+          {
+            "key": "switchboard.howto.era",
+            "text": "2. 转动圆环。把时代对准红色标记。"
+          },
+          {
+            "key": "switchboard.howto.cells",
+            "text": "3. 插入电池。"
+          },
+          {
+            "key": "switchboard.howto.master",
+            "text": "4. 拉下主闸。"
           },
           {
             "key": "switchboard.sent",
@@ -76672,6 +76910,30 @@
           {
             "native": "拉下主闸",
             "english": "pull master"
+          },
+          {
+            "native": "亮起",
+            "english": "lights up"
+          },
+          {
+            "native": "亮了",
+            "english": "is on"
+          },
+          {
+            "native": "这些",
+            "english": "these"
+          },
+          {
+            "native": "步骤",
+            "english": "steps"
+          },
+          {
+            "native": "做",
+            "english": "do"
+          },
+          {
+            "native": "对准",
+            "english": "line up with"
           }
         ]
       },
@@ -79813,7 +80075,7 @@
           },
           {
             "key": "switchboard.hint.dial",
-            "text": "ランプが点滅したら：リングをその紋章へ、次にその時代へ回す。印までセルを入れ、MASTERを引く"
+            "text": "ランプが点いたら、旅行者が呼んでいる。次の手順を行う："
           },
           {
             "key": "switchboard.legend.origin",
@@ -79845,7 +80107,7 @@
           },
           {
             "key": "switchboard.display.needRing",
-            "text": "リングを回す"
+            "text": "国を合わせる"
           },
           {
             "key": "switchboard.display.needEra",
@@ -79858,6 +80120,26 @@
           {
             "key": "switchboard.display.needMaster",
             "text": "マスターを引く"
+          },
+          {
+            "key": "switchboard.howto.calls",
+            "text": "ランプが点灯：{0} からの呼び出し。"
+          },
+          {
+            "key": "switchboard.howto.place",
+            "text": "1. リングを回す。国を赤い印の下に合わせる。"
+          },
+          {
+            "key": "switchboard.howto.era",
+            "text": "2. リングを回す。時代を赤い印の下に合わせる。"
+          },
+          {
+            "key": "switchboard.howto.cells",
+            "text": "3. セルを差す。"
+          },
+          {
+            "key": "switchboard.howto.master",
+            "text": "4. マスターを引く。"
           },
           {
             "key": "switchboard.sent",
@@ -84904,6 +85186,22 @@
           {
             "native": "マスターを引く",
             "english": "pull master"
+          },
+          {
+            "native": "点いたら",
+            "english": "when lit"
+          },
+          {
+            "native": "呼んでいる",
+            "english": "is calling"
+          },
+          {
+            "native": "行う",
+            "english": "do"
+          },
+          {
+            "native": "点灯",
+            "english": "lit"
           }
         ]
       }
@@ -85756,7 +86054,7 @@
     "basicsTitle": "BASICS",
     "basics": [
       "Left-drag moves a paper: small on the counter, full size on the desk. Click the desk for the desk view. Click a paper there to lift it and read it.",
-      "{inspect}: inspect. Click the INSPECT plate, then one value, then another, to compare them.",
+      "{inspect}: inspect on or off. Click the INSPECT plate once: it stays on. Click one value, then another, to compare them.",
       "{stamps} or the grey DESK VIEW tab: the stamps. Drag one onto the Passport and let go: one verdict per Passport.",
       "Once the Passport is stamped, drop a paper on the counter: the papers go back and the case is decided.",
       "{pc} or the grey PC tab: your PC (from day 2 mail, notes, settings and the internet; from day 5 the Investigation app, the records and the books).",
@@ -85821,10 +86119,10 @@
       },
       {
         "id": "pcapps",
-        "feature": "app:mail",
+        "feature": "app:internet",
         "title": "THE PC APPS",
-        "named": "Mail",
-        "check": "The PC's Mail, Notes, Settings and Internet, new today: press {pc} and open an icon. Esc opens Settings at any time.",
+        "named": "Internet",
+        "check": "The PC's Internet, new today: press {pc} and open its icon. Esc opens Settings at any time.",
         "against": "The Mail holds the Bureau's notices; the Notes keep your own lines.",
         "fault": "A new notice in the Mail that you never read.",
         "point": "pc",
@@ -86197,7 +86495,7 @@
         "categories": [],
         "form": "",
         "target": "paper:TC-101",
-        "text": "Click the Passport to lift it and read it. Click the INSPECT plate (key {inspect}) to compare."
+        "text": "Click the Passport to lift it and read it. Click the INSPECT plate (key {inspect}) once to compare. It stays on."
       },
       {
         "id": "destination",
@@ -86217,7 +86515,7 @@
         ],
         "form": "",
         "target": "calendar",
-        "text": "Click the INSPECT plate. Click the Passport's Valid Until. Press {stamps} for the office view. Click the calendar. Is the Passport valid?"
+        "text": "Click the Passport's Valid Until. Press {stamps} for the office view. Click the calendar. Is the Passport valid?"
       },
       {
         "id": "stamp",

@@ -7,10 +7,10 @@ public enum GateGlyphKind
     /// <summary>The point of origin (the Bureau's hourglass): it locks nothing.</summary>
     Origin,
 
-    /// <summary>A nation's emblem: under the top chevron it locks the PLACE connection.</summary>
+    /// <summary>A nation's emblem: under the top mark it locks the PLACE connection.</summary>
     Nation,
 
-    /// <summary>An era's glyph: under the second chevron it locks the PERIOD connection.</summary>
+    /// <summary>An era's glyph: under the top mark, once PLACE is locked, it locks the PERIOD connection.</summary>
     Era,
 
     /// <summary>An empty slot (a ring padded to the chevrons' spacing).</summary>
@@ -43,13 +43,13 @@ public enum DialAction
     /// <summary>Nothing changes.</summary>
     None,
 
-    /// <summary>The nation under the top chevron locks the PLACE connection (chevron 1 lights).</summary>
+    /// <summary>The nation under the top mark locks the PLACE connection (the top mark lights; a PLACE locked before, and its PERIOD, open first).</summary>
     LockPlace,
 
-    /// <summary>The era under the second chevron locks the PERIOD connection (chevron 2 lights; a different era replaces the old one).</summary>
+    /// <summary>The era under the top mark locks the PERIOD connection (the top mark lights; a different era replaces the old one).</summary>
     LockPeriod,
 
-    /// <summary>The ring moved on with no era under the second chevron: both locks open (the dial starts over).</summary>
+    /// <summary>The ring moved on with no era under the top mark: both locks open (the dial starts over).</summary>
     Reset
 }
 
@@ -60,9 +60,11 @@ public enum DialAction
 /// glyph slots the hand turns: the point of origin, the nations' emblems and
 /// the eras' glyphs, interleaved, padded so a chevron stands every
 /// <see cref="Spacing"/> slots (8 nations and 5 eras: 14 slots, a chevron every
-/// 2), so every detent puts a glyph exactly under every chevron. Chevron 1
-/// (the top) reads the PLACE connection, chevron 2 (the next clockwise) the
-/// PERIOD; during the 20 s calibration the chevrons engage one by one. Angles
+/// 2), so every detent puts a glyph exactly under every chevron. Only the
+/// top one selects, as on a safe's dial (Saleh 2026-12-02: "like a safe",
+/// "the top mark should be the one that selects"): the nation under it locks
+/// PLACE, then the era under it locks PERIOD; the other six are the ring's
+/// scale ticks, which engage one by one during the 20 s calibration. Angles
 /// are degrees clockwise from the top of the plate (y down). Pure.
 /// </summary>
 public static class GateDial
@@ -70,11 +72,8 @@ public static class GateDial
     /// <summary>The chevrons round a dial (the strobe engages one every calibration / 7).</summary>
     public const int Chevrons = 7;
 
-    /// <summary>The chevron that reads the PLACE connection (the top).</summary>
+    /// <summary>The one mark that selects (the top): it reads the PLACE connection, then the PERIOD.</summary>
     public const int PlaceChevron = 0;
-
-    /// <summary>The chevron that reads the PERIOD connection (the next clockwise).</summary>
-    public const int PeriodChevron = 1;
 
     /// <summary>The ring's glyph slots for <paramref name="nations"/> nations and <paramref name="eras"/> eras, clockwise from slot 0: the origin, then a nation and an era in turn while both last, then the rest, then blanks up to a multiple of <see cref="Chevrons"/> (at least two slots a chevron).</summary>
     public static GateGlyph[] Ring(int nations, int eras)
@@ -165,21 +164,26 @@ public static class GateDial
     }
 
     /// <summary>
-    /// What a let-go ring does (the dialer's rule): with nothing locked, a
-    /// nation under the top chevron (<paramref name="top"/>) locks PLACE; with
-    /// PLACE locked, an era under the second chevron (<paramref name="second"/>)
-    /// locks PERIOD (a different era replaces the old one, so a wrong era costs
-    /// one drag), and a ring <paramref name="moved"/> to another detent with
-    /// anything else there opens both locks (the dial starts over); a ring let
-    /// go where it was picked up changes nothing it has not already locked.
+    /// What a let-go ring does (the dialer's rule, a safe's combination: one
+    /// mark, two numbers): with nothing locked, a nation under the top mark
+    /// (<paramref name="top"/>) locks PLACE; with PLACE locked, an era under
+    /// the same top mark locks PERIOD (a different era replaces the old one,
+    /// so a wrong era costs one drag); a ring <paramref name="moved"/> to
+    /// another nation locks PLACE on it instead (both locks start over there:
+    /// what is under the top mark is the choice), and one moved to anything
+    /// else opens both locks (the dial starts over); a ring let go where it
+    /// was picked up changes nothing it has not already locked. Nothing is
+    /// read at any other mark.
     /// </summary>
-    public static DialAction Resolve(bool placeLocked, bool moved, GateGlyph top, GateGlyph second)
+    public static DialAction Resolve(bool placeLocked, bool moved, GateGlyph top)
     {
         if (!placeLocked)
             return top.Kind == GateGlyphKind.Nation ? DialAction.LockPlace : DialAction.None;
-        if (second.Kind == GateGlyphKind.Era)
+        if (top.Kind == GateGlyphKind.Era)
             return DialAction.LockPeriod;
-        return moved ? DialAction.Reset : DialAction.None;
+        if (!moved)
+            return DialAction.None;
+        return top.Kind == GateGlyphKind.Nation ? DialAction.LockPlace : DialAction.Reset;
     }
 
     /// <summary>How many chevrons have engaged <paramref name="seconds"/> into a calibration of <paramref name="calibration"/> seconds: one every calibration / 7 (Saleh's 20 s: one every 2.86 s), all seven as it opens.</summary>

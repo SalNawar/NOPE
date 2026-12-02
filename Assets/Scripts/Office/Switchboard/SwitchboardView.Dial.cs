@@ -17,9 +17,14 @@ using UnityEngine.UI;
 /// eras that wait there. Each module in service is a dial (GateDial): the
 /// left hand turns its inner ring (it follows the hand on a spring and ticks
 /// past each glyph); let go, it eases into its detent (ringSettleSeconds) and
-/// there the ring's rule lands (GateDial.Resolve): a nation under the top
-/// chevron locks the PLACE connection, then an era under the second locks the
-/// PERIOD, each with a click, its chevron lit in one frame and held. Power is
+/// there the ring's rule lands (GateDial.Resolve), as on a safe's dial (Saleh
+/// 2026-12-02: "like a safe"): the top mark, red and the only pointer, is the
+/// one that selects; a nation under it locks the PLACE connection, then an
+/// era under it locks the PERIOD, each with a click and the top mark lit
+/// green; the hub names the glyph under the top mark at every detent, and a
+/// calling nation (then any era) holds the ring a little as it passes. The
+/// other six marks are small scale ticks that only count the calibration.
+/// The how-to card on the wood says the steps and marks the next. Power is
 /// "Move the units": cells in the rack, carried into a dial's cradle (one
 /// cell a bar; a route needs its era's bars, the mark over the cradle); a
 /// cell lifted out darkens its dial at once; a let-go cell seats with a click
@@ -27,7 +32,7 @@ using UnityEngine.UI;
 /// engages every dial whose chevrons are locked and whose bars reach the
 /// mark; the seven chevrons engage one every calibration / 7 while powered;
 /// then the hub fills with the horizon and the group leaves. A wrong era: the
-/// two lock chevrons flicker red while the fuse is out. Reduced Motion: the
+/// top mark flickers red while the fuse is out. Reduced Motion: the
 /// ring goes to its detent at once, the chevrons light with no flash, the
 /// horizon stands still. Esc or a right-click lets go of what the hand holds
 /// with nothing changed (CancelDrag), then backs out.
@@ -42,6 +47,18 @@ public sealed partial class SwitchboardView
 
     /// <summary>Seconds a refused lock's chevron shows red (the route is another dial's).</summary>
     private const float RefuseSeconds = 0.45f;
+
+    /// <summary>Seconds a fresh lock shows on the top mark in green before the next step's cue takes it.</summary>
+    private const float LockShowSeconds = 0.6f;
+
+    /// <summary>How far a held stop pulls the ring to its detent while the hand is within half a glyph of it (0 none, 1 stuck).</summary>
+    private const float StopPull = 0.7f;
+
+    /// <summary>The top mark's colour: the board's red (GatePaint.Danger, the red placard's; MASTER's handle is the same red), far from the ring's brass.</summary>
+    private static readonly Color PointerRed = new Color(GatePaint.Danger.R, GatePaint.Danger.G, GatePaint.Danger.B, 1f);
+
+    /// <summary>The scale ticks' brass.</summary>
+    private static readonly Color TickBrass = new Color(GatePaint.Brass.R, GatePaint.Brass.G, GatePaint.Brass.B, 1f);
 
     private static readonly Color GlyphInk = new Color(0.16f, 0.11f, 0.07f, 1f);
     private static readonly Color EraInk = new Color(0.47f, 0.13f, 0.1f, 1f);
@@ -63,6 +80,15 @@ public sealed partial class SwitchboardView
         public RectTransform Root;
         public Image[] Lenses;
         public Image[] LensGlows;
+        /// <summary>The marks round the ring (QA boardMarks reads them) and each one's painted colour (the tint multiplies it).</summary>
+        public Image[] Marks;
+        public Color[] MarkPaint;
+        /// <summary>The name of the glyph under the top mark, in the hub (null on a board without it).</summary>
+        public TextMeshProUGUI Selection;
+        /// <summary>The window round the glyph under the top mark.</summary>
+        public Image Window;
+        /// <summary>Where the hand has turned the ring to (the ring's target before a held stop pulls it).</summary>
+        public float HandTarget;
         public Image Horizon;
         public bool Secret;
         public Image Mark;
@@ -81,7 +107,6 @@ public sealed partial class SwitchboardView
         public float SettleAge;
         public DialAction Pending;
         public GateGlyph PendingTop;
-        public GateGlyph PendingSecond;
         public readonly float[] Flash = { 99f, 99f, 99f, 99f, 99f, 99f, 99f };
         public int Engaged;
         public float Refused;
@@ -196,7 +221,9 @@ public sealed partial class SwitchboardView
         _eraSprites = new Sprite[GateEras + 1];
         for (int e = -1; e < GateEras; e++)
             _eraSprites[e + 1] = SpriteOf(Art(GatePaint.Glyph(e, 64), "Switchboard glyph " + e));
-        Sprite chevron = SpriteOf(Art(GatePaint.Chevron(), "Switchboard chevron"));
+        Sprite pointer = SpriteOf(Art(GatePaint.Pointer(), "Switchboard top mark"));
+        Sprite tick = SpriteOf(Art(GatePaint.Tick(), "Switchboard scale tick"));
+        Sprite window = SpriteOf(Art(GatePaint.Window(), "Switchboard window"));
         Sprite lens = SpriteOf(Art(GatePaint.Lens(), "Switchboard lens"));
         Sprite lockDisc = SpriteOf(Art(GatePaint.LockDisc(), "Switchboard lock disc"));
         Sprite horizon = SpriteOf(Art(GatePaint.Horizon((int)GateBoardLayout.HubRadius), "Switchboard horizon"));
@@ -262,17 +289,27 @@ public sealed partial class SwitchboardView
             }
             dial.Lenses = new Image[GateDial.Chevrons];
             dial.LensGlows = new Image[GateDial.Chevrons];
+            dial.Marks = new Image[GateDial.Chevrons];
+            dial.MarkPaint = new Color[GateDial.Chevrons];
+            // The marks: the top one, red and big, is the only pointer; the other six are small brass ticks of the scale (they light as the calibration counts).
+            dial.Window = Picture("Window", root, window, PointerRed, Local(c.Plus(0f, -GateBoardLayout.GlyphRadius)), Vector2.one * 48f);
             for (int k = 0; k < GateDial.Chevrons; k++)
             {
+                bool top = k == GateDial.PlaceChevron;
                 BoardPoint at = _gate.ChevronAt(m, k);
                 Quaternion turn = Quaternion.Euler(0f, 0f, -GateDial.ChevronAngle(k));
-                dial.LensGlows[k] = Picture("Chevron glow " + (k + 1), root, Sprite("lamp_glow"), Color.clear, Local(at), Vector2.one * 70f);
-                Image wedge = Picture("Chevron " + (k + 1), root, chevron, Color.white, Local(at), new Vector2(40f, 36f));
-                wedge.rectTransform.localRotation = turn;
-                dial.Lenses[k] = Picture("Lens " + (k + 1), root, lens, Color.clear, Local(at), new Vector2(18f, 14f));
+                Vector2 at2 = Local(at) + (Vector2)(turn * new Vector2(0f, top ? 8f : 0f));
+                dial.LensGlows[k] = Picture("Mark glow " + (k + 1), root, Sprite("lamp_glow"), Color.clear, at2, Vector2.one * (top ? 84f : 34f));
+                Image dialMark = Picture(top ? "Top mark" : "Tick " + (k + 1), root, top ? pointer : tick, top ? PointerRed : TickBrass, at2, top ? new Vector2(56f, 50f) : new Vector2(8f, 18f));
+                dialMark.rectTransform.localRotation = turn;
+                dial.Marks[k] = dialMark;
+                dial.MarkPaint[k] = Color.white; // painted white: the tint is the colour
+                dial.Lenses[k] = Picture("Lens " + (k + 1), root, lens, Color.clear, at2, top ? new Vector2(18f, 14f) : new Vector2(8f, 8f));
                 dial.Lenses[k].rectTransform.localRotation = turn;
-                dial.Lenses[k].rectTransform.anchoredPosition += (Vector2)(turn * new Vector2(0f, 3f));
+                dial.Lenses[k].rectTransform.anchoredPosition += (Vector2)(turn * new Vector2(0f, top ? 8f : 0f));
             }
+            dial.Selection = Label("Selection " + _layout.Modules[m].Id, root, Local(c.Plus(0f, -8f)), new Vector2(150f, 34f), EmblemCream, 12f, 24f, _font);
+            dial.Selection.textWrappingMode = TextWrappingModes.NoWrap;
             TextMeshProUGUI number = Label("Number " + _layout.Modules[m].Id, root, Local(c.Plus(0f, 54f)), new Vector2(60f, 26f), EmblemCream, 12f, 20f, _mono);
             number.text = _layout.Modules[m].Id;
             dial.Bars = new Image[_gate.CradleSlots];
@@ -479,8 +516,11 @@ public sealed partial class SwitchboardView
         {
             Dial d = _turning;
             float hand = GateDial.AngleOf(_gate.DialCentre(d.Index), p);
-            d.Turn.Target += GateDial.Delta(d.HandLast, hand);
+            d.HandTarget += GateDial.Delta(d.HandLast, hand);
             d.HandLast = hand;
+            int under = GateDial.SlotUnderChevron(d.HandTarget, GateDial.PlaceChevron, _ring.Length);
+            // A held stop, as on a safe: within half a glyph of a stop the ring leans into its detent and breaks away past it.
+            d.Turn.Target = Stops(d.Index, _ring[under]) ? Mathf.Lerp(d.HandTarget, GateDial.Detent(d.HandTarget, _ring.Length), StopPull) : d.HandTarget;
             if (!mouse.leftButton.isPressed)
                 ReleaseRing();
             return;
@@ -538,6 +578,7 @@ public sealed partial class SwitchboardView
         d.Pending = DialAction.None;
         d.GrabDetent = GateDial.Detent(d.Turn.Value, _ring.Length);
         d.Turn.Target = d.Turn.Value;
+        d.HandTarget = d.Turn.Value;
         Play(SwitchSound.PlugOut, 0.25f);
     }
 
@@ -551,8 +592,7 @@ public sealed partial class SwitchboardView
         d.Turn.Target = detent;
         SwitchModule m = _board.Modules[d.Index];
         d.PendingTop = _ring[GateDial.SlotUnderChevron(detent, GateDial.PlaceChevron, slots)];
-        d.PendingSecond = _ring[GateDial.SlotUnderChevron(detent, GateDial.PeriodChevron, slots)];
-        d.Pending = GateDial.Resolve(m.PlaceJack >= 0, Mathf.Abs(detent - d.GrabDetent) > 0.5f, d.PendingTop, d.PendingSecond);
+        d.Pending = GateDial.Resolve(m.PlaceJack >= 0, Mathf.Abs(detent - d.GrabDetent) > 0.5f, d.PendingTop);
         d.Settling = true;
         d.SettleAge = 0f;
         if (MotionPreference.Reduced)
@@ -569,6 +609,11 @@ public sealed partial class SwitchboardView
         switch (d.Pending)
         {
             case DialAction.LockPlace:
+                if (m.PlaceJack >= 0)
+                {
+                    _board.UnplugPeriod(i);
+                    _board.UnplugPlace(i);
+                }
                 if (_board.CanPlugPlace(i, d.PendingTop.Index) && _board.PlugPlace(i, d.PendingTop.Index))
                 {
                     Locked(d, GateDial.PlaceChevron);
@@ -579,23 +624,23 @@ public sealed partial class SwitchboardView
                 break;
             case DialAction.LockPeriod:
             {
-                var jack = new SwitchRoute(m.PlaceJack, d.PendingSecond.Index);
+                var jack = new SwitchRoute(m.PlaceJack, d.PendingTop.Index);
                 if (m.HasPeriod && m.PeriodJack == jack)
                     break;
                 if (_board.CanPlugPeriod(i, jack) && _board.PlugPeriod(i, jack))
                 {
-                    Locked(d, GateDial.PeriodChevron);
+                    Locked(d, GateDial.PlaceChevron);
                     Debug.Log($"[Switchboard] Dial {id}: PERIOD locked on {RouteName(jack)}; it needs {m.Need} bar(s), {m.Cells} in.");
                 }
                 else
-                    Refuse(d, GateDial.PeriodChevron);
+                    Refuse(d, GateDial.PlaceChevron);
                 break;
             }
             case DialAction.Reset:
                 _board.UnplugPeriod(i);
                 _board.UnplugPlace(i);
                 Play(SwitchSound.PlugOut, 0.6f);
-                Debug.Log($"[Switchboard] Dial {id}: reset (no era under chevron 2).");
+                Debug.Log($"[Switchboard] Dial {id}: reset (no era under the top mark).");
                 break;
             default:
                 Play(SwitchSound.Ratchet, 0.2f);
@@ -614,6 +659,19 @@ public sealed partial class SwitchboardView
     /// <summary>The ink glyph <paramref name="g"/> is drawn in.</summary>
     private static Color GlyphInkOf(GateGlyph g) => g.Kind == GateGlyphKind.Nation ? GlyphInk : g.Kind == GateGlyphKind.Era ? EraInk : OriginInk;
 
+    /// <summary>
+    /// True when glyph <paramref name="g"/> is a held stop on dial
+    /// <paramref name="m"/> now: while it needs its PLACE, a nation that calls
+    /// (its lamp already says so); while it needs its era, every era alike
+    /// (the player finds the era on the ticket: no stop gives it away).
+    /// </summary>
+    private bool Stops(int m, GateGlyph g)
+    {
+        SwitchNeed need = _board.Need(m);
+        return need == SwitchNeed.Place ? g.Kind == GateGlyphKind.Nation && _board.WaitingAt(g.Index) > 0
+            : need == SwitchNeed.Period && g.Kind == GateGlyphKind.Era;
+    }
+
     /// <summary>A lock landed on chevron <paramref name="chevron"/>: the click, and the chevron's flash starts (it lights this frame).</summary>
     private void Locked(Dial d, int chevron)
     {
@@ -627,7 +685,7 @@ public sealed partial class SwitchboardView
         Play(SwitchSound.PlugOut, 0.5f);
         d.Refused = RefuseSeconds;
         d.RefusedChevron = chevron;
-        Debug.Log($"[Switchboard] Dial {_layout.Modules[d.Index].Id}: lock refused on chevron {chevron + 1} (another dial holds that route).");
+        Debug.Log($"[Switchboard] Dial {_layout.Modules[d.Index].Id}: lock refused at the top mark (another dial holds that route).");
     }
 
     /// <summary>A cell is taken: out of the rack or out of its cradle (that dial darkens at once: the rules lose the cell now).</summary>
@@ -763,6 +821,7 @@ public sealed partial class SwitchboardView
         if (_dials == null || _board == null)
             return;
         DrawCalls();
+        DrawHowTo();
         _cellsCue = 0f;
         foreach (Dial d in _dials)
             if (d.Ring != null)
@@ -806,7 +865,10 @@ public sealed partial class SwitchboardView
         {
             if (_turning == d && Time.unscaledTime - d.LastTick > 0.04f)
             {
-                Play(SwitchSound.Ratchet, 0.22f);
+                if (Stops(d.Index, _ring[top]))
+                    Play(SwitchSound.PlugIn, 0.3f); // a held stop: a deeper click
+                else
+                    Play(SwitchSound.Ratchet, 0.22f); // a detent click at every glyph
                 d.LastTick = Time.unscaledTime;
             }
             d.LastSlot = top;
@@ -846,7 +908,8 @@ public sealed partial class SwitchboardView
         bool rehearsing = _turning == d || d.Settling;
         SwitchNeed cue = Cue(d.Index, out bool wrong);
         float cueLevel = cue != SwitchNeed.None ? CueLevel(wrong) : 0f;
-        int cueChevron = cue == SwitchNeed.Place ? GateDial.PlaceChevron : cue == SwitchNeed.Period ? GateDial.PeriodChevron : -1;
+        int cueChevron = cue == SwitchNeed.Place || cue == SwitchNeed.Period ? GateDial.PlaceChevron : -1;
+        bool lockShowing = placeLit && d.Flash[GateDial.PlaceChevron] < LockShowSeconds;
         if (cue == SwitchNeed.Cells)
             _cellsCue = Mathf.Max(_cellsCue, cueLevel);
         for (int k = 0; k < GateDial.Chevrons; k++)
@@ -856,14 +919,14 @@ public sealed partial class SwitchboardView
             switch (m.State)
             {
                 case SwitchModuleState.Blown:
-                    if (k <= GateDial.PeriodChevron)
+                    if (k == GateDial.PlaceChevron)
                     {
                         colour = LampRed;
                         level = Blink(d.FusePhase);
                     }
                     break;
                 case SwitchModuleState.Committed:
-                    level = k <= GateDial.PeriodChevron || k < engaged ? (m.Powered ? 1f : 0.4f) : 0f;
+                    level = k == GateDial.PlaceChevron || k < engaged ? (m.Powered ? 1f : 0.4f) : 0f;
                     break;
                 case SwitchModuleState.Open:
                     colour = LampGreen;
@@ -873,10 +936,11 @@ public sealed partial class SwitchboardView
                     break;
                 default:
                     if (k == GateDial.PlaceChevron && placeLit)
-                        level = 1f;
-                    if (k == GateDial.PeriodChevron && periodLit)
-                        level = rehearsing ? 0.5f : 1f;
-                    if (k == cueChevron)
+                    {
+                        colour = LampGreen; // a lock: the top mark in its lock colour
+                        level = periodLit || !rehearsing ? 1f : 0.6f;
+                    }
+                    if (k == cueChevron && !lockShowing)
                     {
                         colour = wrong ? LampRed : LampAmber; // the chevron to bring a glyph under: the ring for the nation, the era mark
                         level = cueLevel;
@@ -895,13 +959,16 @@ public sealed partial class SwitchboardView
             d.Lenses[k].color = lit;
             d.LensGlows[k].color = new Color(colour.r, colour.g, colour.b, level * (0.55f + 0.45f * flash));
             d.LensGlows[k].rectTransform.localScale = Vector3.one * (1f + 0.35f * flash);
-            if (k <= GateDial.PeriodChevron)
-            {
-                d.LockColour[k] = colour;
-                d.LockLevel[k] = level;
-            }
+        }
+        // The locked glyphs' glows: green while locked, red while the fuse is out.
+        bool blown = m.State == SwitchModuleState.Blown;
+        for (int l = 0; l < d.LockColour.Length; l++)
+        {
+            d.LockColour[l] = blown ? LampRed : LampGreen;
+            d.LockLevel[l] = blown ? Blink(d.FusePhase) : l == 1 && rehearsing && !closed ? 0.5f : 1f;
         }
         DrawLocks(d, m, closed);
+        DrawSelection(d, m, top, closed);
 
         // The horizon: the hub fills as the route goes live (eased; at once under Reduced Motion), and breathes slowly.
         bool live = m.State == SwitchModuleState.Open;
@@ -1009,7 +1076,7 @@ public sealed partial class SwitchboardView
     {
         for (int l = 0; l < d.LockDiscs.Length; l++)
         {
-            int slot = l == GateDial.PlaceChevron
+            int slot = l == 0
                 ? (m.PlaceJack >= 0 ? GateDial.SlotOf(_ring, GateGlyphKind.Nation, m.PlaceJack) : -1)
                 : (m.HasPeriod ? GateDial.SlotOf(_ring, GateGlyphKind.Era, m.PeriodJack.Period) : -1);
             bool on = slot >= 0 && !closed;
@@ -1028,6 +1095,80 @@ public sealed partial class SwitchboardView
             d.LockGlyphs[l].sprite = glyph != null ? glyph.sprite : null;
             d.LockGlyphs[l].color = glyph != null && glyph.sprite != null ? glyph.color : Color.clear;
         }
+    }
+
+    /// <summary>The hub names the glyph under the top mark (green when it is a locked one) and the window round it shows (Saleh 2026-12-02: the player sees what turning does).</summary>
+    private void DrawSelection(Dial d, SwitchModule m, int top, bool closed)
+    {
+        GateGlyph g = _ring[top];
+        string name = closed || m.State == SwitchModuleState.Open ? string.Empty : GlyphName(g); // an open route's hub shows the horizon and "+N SENT", not a name
+        bool locked = g.Kind == GateGlyphKind.Nation && m.PlaceJack == g.Index || g.Kind == GateGlyphKind.Era && m.HasPeriod && m.PeriodJack.Period == g.Index;
+        Color ink = locked ? LampGreen : EmblemCream;
+        if (d.Selection.text != name)
+            d.Selection.text = name;
+        if (d.Selection.color != ink)
+            d.Selection.color = ink;
+        d.Window.color = new Color(PointerRed.r, PointerRed.g, PointerRed.b, g.Kind == GateGlyphKind.Blank ? 0.4f : 1f);
+    }
+
+    /// <summary>
+    /// The how-to card (Saleh: "nothing instructs you to go to switch board or
+    /// how to use it", "its not clear how to use the switchboard"): on the
+    /// wood left of the plate while a call waits (and all day 1), it names the
+    /// calling nation and says the four steps, the next one marked ("&gt; ")
+    /// for the dial the guidance speaks for. Down when no call waits after
+    /// day 1, or before Generate World put its words in the tables.
+    /// </summary>
+    private void DrawHowTo()
+    {
+        if (_hint == null)
+            return;
+        bool waiting = _board.WaitingTotal > 0;
+        string words = string.Empty;
+        if (waiting || _day <= _config.hintUntilDay)
+        {
+            int guided = _board.GuidedModule();
+            SwitchNeed need = guided >= 0 ? _board.Need(guided) : SwitchNeed.None;
+            int calling = CallingNation();
+            string head = calling >= 0 ? Words(SwitchboardWords.HowToCalls, Nation(calling)) : Words(SwitchboardWords.HintDial);
+            string[] keys = { SwitchboardWords.HowToPlace, SwitchboardWords.HowToEra, SwitchboardWords.HowToCells, SwitchboardWords.HowToMaster };
+            int current = need == SwitchNeed.Place ? 0 : need == SwitchNeed.Period ? 1 : need == SwitchNeed.Cells ? 2 : need == SwitchNeed.Master ? 3 : -1;
+            var lines = new List<string> { "<b>" + head + "</b>" };
+            foreach (string key in keys)
+            {
+                string line = Words(key);
+                if (line.Length == 0 || head.Length == 0)
+                {
+                    lines.Clear();
+                    break;
+                }
+                int i = lines.Count - 1;
+                lines.Add(i == current ? "<color=#8C1A12><b>> " + line + "</b></color>" : "<color=#28190F99>" + line + "</color>");
+            }
+            words = lines.Count > 0 ? string.Join("\n", lines) : string.Empty;
+        }
+        if (_hintText.text != words)
+            _hintText.text = words;
+        if (_hint.gameObject.activeSelf != words.Length > 0)
+            _hint.gameObject.SetActive(words.Length > 0);
+    }
+
+    /// <summary>The nation of the first call no dial's PERIOD lock holds yet (else of any call), or -1.</summary>
+    private int CallingNation()
+    {
+        int any = -1;
+        for (int n = 0; n < _board.Destinations; n++)
+            for (int e = 0; e < _board.Periods; e++)
+            {
+                var route = new SwitchRoute(n, e);
+                if (_board.Waiting(route) <= 0)
+                    continue;
+                if (_board.PeriodJackHolder(route) < 0)
+                    return n;
+                if (any < 0)
+                    any = n;
+            }
+        return any;
     }
 
     /// <summary>The dial's ring glyphs (null before the day).</summary>
@@ -1056,6 +1197,34 @@ public sealed partial class SwitchboardView
             a[k] = d.Lenses[k].color.a;
         return a;
     }
+
+    /// <summary>Dial <paramref name="m"/>'s marks round its ring as drawn (QA boardMarks): each one's angle (degrees clockwise, 0 the top), its area (plate pixels squared) and its colour (the paint times the tint).</summary>
+    internal (float angle, float area, Color colour)[] DialMarks(int m)
+    {
+        Dial d = _dials != null && m >= 0 && m < _dials.Length ? _dials[m] : null;
+        var marks = new (float, float, Color)[d != null && d.Marks != null ? d.Marks.Length : 0];
+        for (int k = 0; k < marks.Length; k++)
+        {
+            RectTransform r = d.Marks[k].rectTransform;
+            Vector2 size = r.sizeDelta * r.localScale.x;
+            marks[k] = (GateDial.ChevronAngle(k), size.x * size.y, d.MarkPaint[k] * d.Marks[k].color);
+        }
+        return marks;
+    }
+
+    /// <summary>The words dial <paramref name="m"/> shows for the glyph under its top mark (QA boardSelection; empty when it shows none).</summary>
+    internal string DialSelection(int m)
+    {
+        Dial d = _dials != null && m >= 0 && m < _dials.Length ? _dials[m] : null;
+        return d != null && d.Selection != null && d.Selection.gameObject.activeInHierarchy ? d.Selection.text : string.Empty;
+    }
+
+    /// <summary>The name the board gives glyph <paramref name="g"/> (a nation's, an era's, the origin's; empty for a blank).</summary>
+    internal string GlyphName(GateGlyph g) => g.Kind == GateGlyphKind.Nation ? Nation(g.Index) : g.Kind == GateGlyphKind.Era ? Era(g.Index)
+        : g.Kind == GateGlyphKind.Origin ? Words(SwitchboardWords.LegendOrigin) : string.Empty;
+
+    /// <summary>The how-to card's words as shown (QA boardHowTo; empty while the card is down).</summary>
+    internal string HowToText => _hint != null && _hint.gameObject.activeInHierarchy && _hintText != null ? _hintText.text : string.Empty;
 
     /// <summary>Dial <paramref name="m"/>'s cradle bars this frame: the alpha of each (QA boardCue).</summary>
     internal float[] DialBars(int m)

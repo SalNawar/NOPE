@@ -11,8 +11,8 @@ using UnityEngine.UI;
 /// cancel but not all actions like matching"): the one poller of the
 /// office's keys and of the right mouse button, applying ControlRules. A
 /// right-click or Esc backs out of the innermost mode, one per press
-/// (BackOut: a drag, the wheel, the PC, the value held, inspect mode, the
-/// city, the reading view), after the PC's own chain had its
+/// (BackOut: a drag, the wheel, the PC, the value held, the city, the
+/// reading view, then inspect mode), after the PC's own chain had its
 /// turn (DesktopKeyboard runs first and stamps the frame it took the press:
 /// a menu, the card, the search, a field, a held value on the PC). SPACE
 /// toggles inspect mode (so does the INSPECT plate in the bottom right corner,
@@ -345,8 +345,6 @@ public sealed class OfficeControls : MonoBehaviour
                 if (_switchboard == null)
                     break;
                 ClearTheDesk();
-                if (inspect != null && inspect.IsOn)
-                    inspect.SetOn(false);
                 if (deskView != null)
                     deskView.Return();
                 _switchboard.Open();

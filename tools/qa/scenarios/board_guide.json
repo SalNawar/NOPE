@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "board_guide (W5-W6-W8-board-guide): day 1 with the tutorial on. After the first decision the tutorial's step 8 leads to the switchboard (person.ftue.leadsToBoard) and ends when the board is turned to (person.ftue.boardReached). On the board the first call is guided step by step: the dial's display reads SET RING, SET ERA, SEAT CELLS, PULL MASTER, steady, and only the part to touch pulses (chevron 1, chevron 2, the empty bars under the mark). MASTER pulled with nothing set, with the ring set only, and with the era set but no cells: the display names what is missing in red and that part blinks (cue.wrong*); MASTER springs back up each time. Then all set: the pull locks the route in and the group leaves; after that the board is quiet (cue.quiet). Seq strips: wrong_ring, wrong_era, wrong_cells."
+      "text": "board_guide (W5-W6-W8-board-guide): day 1 with the tutorial on. After the first decision the tutorial's step 8 leads to the switchboard (person.ftue.leadsToBoard) and ends when the board is turned to (person.ftue.boardReached). On the board the first call is guided step by step: the dial's display reads SET NATION, SET ERA, SEAT CELLS, PULL MASTER, steady, and only the part to touch pulses (the top mark for the nation and for the era, since 2026-12-02 the only mark that selects; the empty bars under the mark). MASTER pulled with nothing set, with the ring set only, and with the era set but no cells: the display names what is missing in red and that part blinks (cue.wrong*); MASTER springs back up each time. Then all set: the pull locks the route in and the group leaves; after that the board is quiet (cue.quiet). Seq strips: wrong_ring, wrong_era, wrong_cells."
     },
     {
       "op": "title"
@@ -77,7 +77,7 @@
       "op": "boardCue",
       "n": 0,
       "key": "ring",
-      "text": "SET RING",
+      "text": "SET NATION",
       "name": "guideRing"
     },
     {
@@ -96,7 +96,7 @@
       "op": "boardCue",
       "n": 0,
       "key": "ring",
-      "text": "SET RING",
+      "text": "SET NATION",
       "target": "wrong",
       "name": "wrongRing"
     },

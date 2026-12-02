@@ -1,0 +1,76 @@
+{
+  "name": "inspect_toggle",
+  "owner": "INSPECT-TOGGLE",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "inspect_toggle (2026-12-02, inspect-toggle; Saleh: 'inspect mode should be a toggle I shouldnt have to keep pressing it, it should be smooth for me to go to the pc or glance at the face or pull the folder'). Day 1, tutorial on, a traveller at the desk, the passport on the desk. inspectToggle presses SPACE once, then with no further SPACE: the photo in the desk view, TAB to the office view, the face (a result); the destination, the folder pulled, a rule row (a result); a right-click back to the office view; Valid Until held across the PC opened and closed (Q), the calendar (a result); the destination held across a lift and drop of the passport; Esc drops the pick and inspect stays on. After every step: inspect on, the INSPECT plate lit, the held pick held where expected; one SPACE press in all."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "c1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "inspectToggle"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "it_end"
+    }
+  ]
+}

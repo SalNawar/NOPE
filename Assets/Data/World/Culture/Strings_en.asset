@@ -1613,7 +1613,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: keys.desk.inspect
-    text: 'Inspect mode (the INSPECT plate): click two things to compare them'
+    text: 'Inspect mode on or off (the INSPECT plate). It stays on: click two things to compare them'
     gloss: 0
     tier: 1
   - key: keys.desk.stamps
@@ -1626,9 +1626,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: keys.desk.back
-    text: 'Back out: a drag, the wheel, a held value, inspect mode, the stamp bar,
-      the switchboard, the city, the desk view. From the plain desk Esc opens
-      Settings'
+    text: 'Back out: a drag, the wheel, a held value, the stamp bar, the switchboard, the city, the desk view, then inspect mode. From the plain desk Esc opens Settings'
     gloss: 0
     tier: 1
   - key: keys.desk.city
@@ -3492,8 +3490,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: switchboard.hint.dial
-    text: 'A lamp blinks: turn the ring to its emblem, then to the era you found.
-      Seat cells to the mark. Pull MASTER'
+    text: "When a lamp comes on, a traveller calls. Do these steps:"
     gloss: 0
     tier: 1
   - key: switchboard.legend.origin
@@ -3525,7 +3522,7 @@ MonoBehaviour:
     gloss: 0
     tier: 1
   - key: switchboard.display.needRing
-    text: SET RING
+    text: "SET NATION"
     gloss: 0
     tier: 1
   - key: switchboard.display.needEra
@@ -3538,6 +3535,26 @@ MonoBehaviour:
     tier: 1
   - key: switchboard.display.needMaster
     text: PULL MASTER
+    gloss: 0
+    tier: 1
+  - key: switchboard.howto.calls
+    text: "A lamp is on: {0} calls."
+    gloss: 0
+    tier: 1
+  - key: switchboard.howto.place
+    text: "1. Turn the ring. Put the NATION under the red mark."
+    gloss: 0
+    tier: 1
+  - key: switchboard.howto.era
+    text: "2. Turn the ring. Put the ERA under the red mark."
+    gloss: 0
+    tier: 1
+  - key: switchboard.howto.cells
+    text: "3. Seat the cells."
+    gloss: 0
+    tier: 1
+  - key: switchboard.howto.master
+    text: "4. Pull MASTER."
     gloss: 0
     tier: 1
   - key: switchboard.sent

@@ -5,6 +5,7 @@
 //   pass 1 Add        'lighter': adds colour x alpha x _Tint.a (the furnace spill, the train's window glow)
 //   pass 2 DepthMask  writes the nearest depth where the texture is opaque (the far towers cut the far traffic)
 //   pass 3 Morph      a cloud: two drawings cross-dissolved in premultiplied colour by _Morph, then source-over
+//   pass 4 Grade      the rain's weather grade as the frame's resolve: copies _MainTex, saturation lerped to _Tint.a, multiplied by _Tint.rgb (exposure and tint)
 // _Blur: the depth of field of a far plane: the uv size of its blur radius (xy; 0 is sharp). 12 taps in two rings, weighted by alpha so clear texels never darken an edge.
 // _UV / _UV2: the region (offset xy, scale zw; a negative x scale mirrors). _ClipX: a world-x window (the train's mattes).
 Shader "NOPE/City R17 Sprite"
@@ -143,6 +144,22 @@ Shader "NOPE/City R17 Sprite"
                 b.rgb *= b.a;
                 half4 c = min(lerp(a, b, (half)_Morph), 1.0h);
                 return c * (half)_Tint.a;
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "Grade"
+            Blend Off
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            half4 frag(Varyings i) : SV_Target
+            {
+                half3 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).rgb;
+                half l = dot(c, half3(0.299h, 0.587h, 0.114h));
+                return half4(lerp(l.xxx, c, (half)_Tint.a) * (half3)_Tint.rgb, 1.0h);
             }
             ENDHLSL
         }

@@ -3194,8 +3194,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.hint.dial
-    text: 'Eine Lampe blinkt: Ring auf ihr Wappen drehen, dann auf ihre Epoche. Zellen
-      bis zur Marke einsetzen. MASTER ziehen'
+    text: "Wenn eine Lampe angeht, ruft ein Reisender. Mach diese Schritte:"
     gloss: 0
     tier: 0
   - key: switchboard.legend.origin
@@ -3227,7 +3226,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.display.needRing
-    text: RING DREHEN
+    text: "NATION W\u00c4HLEN"
     gloss: 0
     tier: 0
   - key: switchboard.display.needEra
@@ -3240,6 +3239,26 @@ MonoBehaviour:
     tier: 0
   - key: switchboard.display.needMaster
     text: MASTER ZIEHEN
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.calls
+    text: "Eine Lampe leuchtet: {0} ruft."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.place
+    text: "1. Dreh den Ring. Stell die NATION unter die rote Marke."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.era
+    text: "2. Dreh den Ring. Stell die \u00c4RA unter die rote Marke."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.cells
+    text: "3. Setz die Zellen ein."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.master
+    text: "4. Zieh MASTER."
     gloss: 0
     tier: 0
   - key: switchboard.sent
@@ -6601,3 +6620,21 @@ MonoBehaviour:
     english: calibration
   - native: "\u00C4RA"
     english: era
+  - native: "angeht"
+    english: comes on
+  - native: "ruft"
+    english: calls
+  - native: "mach"
+    english: do
+  - native: "Schritte"
+    english: steps
+  - native: "Nation"
+    english: nation
+  - native: "leuchtet"
+    english: is on
+  - native: "dreh"
+    english: turn
+  - native: "stell"
+    english: put
+  - native: "setz"
+    english: seat

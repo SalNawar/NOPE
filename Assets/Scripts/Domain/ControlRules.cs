@@ -156,8 +156,8 @@ public enum BackOutStep
 /// a button, a value in inspect mode); right-click and Esc always back out of
 /// the innermost mode, one per press, in one order everywhere (BackOut): a
 /// drag, the wheel, the PC (after its own chain: a menu, the card, the
-/// search, a held value...), the value held, inspect mode, the city view,
-/// the reading view. The keys (Resolve): SPACE toggles inspect mode and TAB
+/// search, a held value...), the value held, the switchboard, the city view,
+/// the reading view, then inspect mode (a toggle: a view change keeps it on). The keys (Resolve): SPACE toggles inspect mode and TAB
 /// the reading view over the stamp rack from every desk state (the PC keeps them for
 /// its own rows and regions), Q switches to the PC and back (not while a PC
 /// text field types it), A/D look at the city and back, and D (or S, both
@@ -236,7 +236,7 @@ public static class ControlRules
     /// <summary>True for a key that changes the view (TAB, Q, A, D, S, F1): pressed while holding, it lets go first (BUG-55).</summary>
     public static bool ChangesView(ControlKey key) => key != ControlKey.Inspect;
 
-    /// <summary>The one thing a right-click or Esc backs out of in <paramref name="s"/>: the innermost mode first (a drag, the wheel, the PC, the held value, inspect mode, the switchboard, the city, the reading view); nothing under a newsletter.</summary>
+    /// <summary>The one thing a right-click or Esc backs out of in <paramref name="s"/>: the innermost mode first (a drag, the wheel, the PC, the held value, the switchboard, the city, the reading view, then inspect mode, which a view change keeps); nothing under a newsletter.</summary>
     public static BackOutStep BackOut(ControlState s)
     {
         if (s.Newsletter)
@@ -249,14 +249,15 @@ public static class ControlRules
             return BackOutStep.ClosePc;
         if (s.ValueHeld)
             return BackOutStep.DropValue;
-        if (s.Inspecting)
-            return BackOutStep.LeaveInspect;
         if (s.Switchboard)
             return BackOutStep.LeaveSwitchboard;
         if (s.CityView)
             return BackOutStep.LeaveCity;
         if (s.DeskView)
             return BackOutStep.LeaveDeskView;
+        // inspect mode is a toggle (Saleh 2026-12-02): a back-out changes the view first and keeps it on; it goes last
+        if (s.Inspecting)
+            return BackOutStep.LeaveInspect;
         return BackOutStep.None;
     }
 

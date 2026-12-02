@@ -1,0 +1,181 @@
+{
+  "name": "go_home_after_cheats_menu_open",
+  "owner": "fix-go-home",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "go_home_after_cheats_menu_open (fix-go-home): the owner's cheat path through the cheat menu itself (F9, its buttons): jump to day 18, money, unlock everything (the shift starts over), force strandings, two travellers decided by the menu, End Shift while the second walks off; then GO HOME by a real click with the menu still open, as End Shift leaves it."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "dayGate",
+      "text": "briefing",
+      "n": 1,
+      "f": 120,
+      "name": "d01_briefing_shown"
+    },
+    {
+      "op": "panelCheat",
+      "name": "JumpToDay",
+      "n": 18
+    },
+    {
+      "op": "flowSettled",
+      "f": 120
+    },
+    {
+      "op": "dayGate",
+      "text": "briefing",
+      "n": 18,
+      "f": 120,
+      "name": "d18_briefing_shown"
+    },
+    {
+      "op": "waitOffice",
+      "n": 18,
+      "f": 30
+    },
+    {
+      "op": "panelCheat",
+      "name": "AddMoney",
+      "n": 10000
+    },
+    {
+      "op": "panelCheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "flowSettled",
+      "f": 120
+    },
+    {
+      "op": "dayGate",
+      "text": "briefing",
+      "n": 18,
+      "f": 120,
+      "name": "d18_restarted"
+    },
+    {
+      "op": "waitOffice",
+      "n": 18,
+      "f": 30
+    },
+    {
+      "op": "panelShut"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "dayGate",
+      "text": "shift",
+      "f": 30,
+      "name": "d18_briefing_closed"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "panelCheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "panelShut"
+    },
+    {
+      "op": "forceStrandings",
+      "n": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d18_t1_arrived"
+    },
+    {
+      "op": "panelCheat",
+      "name": "DecideCorrectly"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 1,
+      "f": 30,
+      "name": "d18_t1_done"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d18_t2_arrived"
+    },
+    {
+      "op": "panelCheat",
+      "name": "DecideCorrectly"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 2,
+      "f": 30,
+      "name": "d18_t2_done"
+    },
+    {
+      "op": "panelCheat",
+      "name": "EndShift"
+    },
+    {
+      "op": "dayGate",
+      "text": "results",
+      "f": 120,
+      "name": "go_home_after_cheats_menu_open_shift_ended"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "go_home_after_cheats_menu_open_report"
+    },
+    {
+      "op": "goHomeClick",
+      "name": "go_home_after_cheats_menu_open",
+      "f": 10
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "go_home_after_cheats_menu_open_home"
+    }
+  ]
+}

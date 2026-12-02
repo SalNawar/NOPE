@@ -3200,8 +3200,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.hint.dial
-    text: 'Una spia lampeggia: gira l''anello sul suo emblema, poi sulla sua epoca.
-      Inserisci le celle fino al segno. Tira il MASTER'
+    text: "Quando una spia si accende, un viaggiatore chiama. Fai questi passi:"
     gloss: 0
     tier: 0
   - key: switchboard.legend.origin
@@ -3233,7 +3232,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.display.needRing
-    text: GIRA ANELLO
+    text: "SCEGLI NAZIONE"
     gloss: 0
     tier: 0
   - key: switchboard.display.needEra
@@ -3246,6 +3245,26 @@ MonoBehaviour:
     tier: 0
   - key: switchboard.display.needMaster
     text: TIRA MASTER
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.calls
+    text: "Una spia \u00e8 accesa: chiama {0}."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.place
+    text: "1. Gira l'anello. Metti la NAZIONE sotto il segno rosso."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.era
+    text: "2. Gira l'anello. Metti l'ERA sotto il segno rosso."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.cells
+    text: "3. Inserisci le celle."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.master
+    text: "4. Tira il MASTER."
     gloss: 0
     tier: 0
   - key: switchboard.sent
@@ -6499,3 +6518,15 @@ MonoBehaviour:
     english: calibration
   - native: "mancano"
     english: remain
+  - native: "accende"
+    english: lights
+  - native: "chiama"
+    english: calls
+  - native: "accesa"
+    english: lit
+  - native: "metti"
+    english: put
+  - native: "nazione"
+    english: nation
+  - native: "l'era"
+    english: the era
