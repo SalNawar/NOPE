@@ -116,7 +116,7 @@ public sealed class ViewPeek : MonoBehaviour
         ViewPeekLean other = home == _deskLean ? _officeLean : _deskLean;
         if (other.Weight > 0f && !CinemachineCore.IsLive(other == _deskLean ? _desk : _office))
             other.Weight = 0f;
-        float to = _state.Target != PeekTo.None ? ViewPeekRules.Depth : 0f;
+        float to = ViewPeekRules.Depth(_state.Target);
         if (home != _home || _state.Target != was || !Mathf.Approximately(to, _to))
         {
             _home = home;
@@ -124,7 +124,7 @@ public sealed class ViewPeek : MonoBehaviour
             _to = to;
             _t = 0f;
             if (!Mathf.Approximately(_from, _to))
-                QaSignals.TagCamera(CameraMoveCause.ViewKey, ViewPeekRules.EaseSeconds);
+                QaSignals.TagCamera(CameraMoveCause.ViewKey, ViewPeekRules.EaseSeconds + 0.1f); // the tag covers the last eased frame too
         }
         _t += dt;
         home.Weight = ViewPeekRules.Ease(_from, _to, _t, UiMotion.Amount.Still ? 0f : ViewPeekRules.EaseSeconds);

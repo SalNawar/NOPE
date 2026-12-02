@@ -143,10 +143,11 @@ public static class ViewPeekOps
                 end = samples.Count;
             List<Sample> held = samples.GetRange(start, end - start);
             float top = held.Max(x => x.Weight);
-            int settleAt = held.FindIndex(x => Mathf.Abs(x.Weight - ViewPeekRules.Depth) < 0.005f);
+            float depth = ViewPeekRules.Depth(want);
+            int settleAt = held.FindIndex(x => Mathf.Abs(x.Weight - depth) < 0.005f);
             bool monotonic = held.Zip(held.Skip(1), (a, b) => b.Weight >= a.Weight - 1e-4f).All(x => x);
-            r.Assert($"{id}.{leg2}.settle", Owner, settleAt >= 0 && settleAt <= Mathf.CeilToInt(ViewPeekRules.EaseSeconds * SeqRecorder.Fps) + 2 && top <= ViewPeekRules.Depth + 1e-3f && monotonic,
-                     $"at depth after {settleAt} frames, top {F(top)}, rises with no reversal {monotonic}", $"depth {ViewPeekRules.Depth} within the ease ({ViewPeekRules.EaseSeconds} s), no overshoot, no oscillation");
+            r.Assert($"{id}.{leg2}.settle", Owner, settleAt >= 0 && settleAt <= Mathf.CeilToInt(ViewPeekRules.EaseSeconds * SeqRecorder.Fps) + 2 && top <= depth + 1e-3f && monotonic,
+                     $"at depth after {settleAt} frames, top {F(top)}, rises with no reversal {monotonic}", $"depth {depth} within the ease ({ViewPeekRules.EaseSeconds} s), no overshoot, no oscillation");
             // the largest one-frame camera turn and move against the whole lean
             Sample rest = samples[Mathf.Max(0, start - 1)], full = held[held.Count - 1];
             float whole = Quaternion.Angle(rest.Rotation, full.Rotation), wholeMove = (full.Position - rest.Position).magnitude;
@@ -247,24 +248,22 @@ public static class ViewPeekOps
             bool faceShown = false;
             if (zone is Rect z)
             {
-                // the part of the traveller on the screen and above the hold line
-                float y0 = Mathf.Max(z.yMin, Screen.height * (1f - ViewPeekRules.HoldLine) + 20f), y1 = Mathf.Min(z.yMax, Screen.height - 4f);
-                float x0 = Mathf.Max(z.xMin, 4f), x1 = Mathf.Min(z.xMax, Screen.width - 4f);
-                faceShown = y1 > y0 && x1 > x0;
-                onFace = new Vector2((x0 + x1) * 0.5f, (y0 + y1) * 0.5f);
+                // the head: the top eighth of the traveller's zone, on the screen and above the hold line
+                onFace = new Vector2(z.center.x, z.yMax - z.height * 0.12f);
+                faceShown = onFace.y < Screen.height - 4f && onFace.y > Screen.height * (1f - ViewPeekRules.HoldLine) && onFace.x > 4f && onFace.x < Screen.width - 4f;
             }
             r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"vp_{label}_up_full.png"));
             yield return Watch(2);
             string faceUnder = faceShown ? Under(QaGame.TopAt(onFace)) : "-";
             r.Assert($"{id}.inspect_face_shown", Owner, faceShown && faceUnder.Contains(face.name),
                      $"traveller {(zone is Rect zz ? $"({zz.xMin:0},{zz.yMin:0})-({zz.xMax:0},{zz.yMax:0})" : "off the screen")}, point ({onFace.x:0},{onFace.y:0}) on {faceUnder}",
-                     "the peek shows the traveller above the hold line, and the pointer can point at it");
+                     "the peek shows the traveller's head above the hold line, and the pointer can point at it");
             if (faceShown)
             {
                 yield return Move(onFace, 8, false);
                 yield return Watch(6);
                 Sample there = leg[leg.Count - 1];
-                r.Assert($"{id}.inspect_hold", Owner, there.Target == PeekTo.Office && there.Weight > ViewPeekRules.Depth - 0.01f,
+                r.Assert($"{id}.inspect_hold", Owner, there.Target == PeekTo.Office && there.Weight > ViewPeekRules.Depth(PeekTo.Office) - 0.01f,
                          $"pointer on the face ({onFace.x:0},{onFace.y:0}): peek {there.Target}, lean {F(there.Weight)}", "the peek holds while the pointer goes onto what it shows");
                 yield return ClickAt(onFace);
                 yield return Watch(10);

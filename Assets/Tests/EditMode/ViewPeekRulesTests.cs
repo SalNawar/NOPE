@@ -116,16 +116,18 @@ public class ViewPeekRulesTests
     [Test]
     public void Ease_StartsAndEndsAtRest_NeverOvershoots()
     {
-        float last = 0f;
+        float depth = ViewPeekRules.Depth(PeekTo.Office), last = 0f;
+        Assert.AreEqual(0f, ViewPeekRules.Depth(PeekTo.None));
+        Assert.Greater(depth, ViewPeekRules.Depth(PeekTo.Desk), "up leans further: the face shows only near the office pose");
         for (float t = 0f; t <= ViewPeekRules.EaseSeconds + 0.1f; t += 1f / 120f)
         {
-            float w = ViewPeekRules.Ease(0f, ViewPeekRules.Depth, t, ViewPeekRules.EaseSeconds);
+            float w = ViewPeekRules.Ease(0f, depth, t, ViewPeekRules.EaseSeconds);
             Assert.GreaterOrEqual(w, last - 1e-6f, "monotonic");
-            Assert.LessOrEqual(w, ViewPeekRules.Depth + 1e-6f, "no overshoot");
+            Assert.LessOrEqual(w, depth + 1e-6f, "no overshoot");
             last = w;
         }
-        Assert.AreEqual(ViewPeekRules.Depth, last, 1e-6f);
-        Assert.AreEqual(0f, ViewPeekRules.Ease(0f, 1f, 0.001f, 0.25f), 0.001f, "starts at rest: no jump");
+        Assert.AreEqual(depth, last, 1e-6f);
+        Assert.AreEqual(0f, ViewPeekRules.Ease(0f, 1f, 0.001f, ViewPeekRules.EaseSeconds), 0.001f, "starts at rest: no jump");
         Assert.AreEqual(0.3f, ViewPeekRules.Ease(0.5f, 0.3f, 1f, 0f), 1e-6f, "a cut when motion is still");
     }
 }
