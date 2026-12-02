@@ -297,11 +297,13 @@ public class DeskViewPoseTests
     }
 
     [Test]
-    public void HoverLifts_NeverWhileADeskObjectIsHeld()
+    public void FolderLiftedAfterClick_StaysThroughClicksOnIt_AndPicksKeepTheLift()
     {
-        Assert.IsTrue(DeskViewRules.HoverLifts(true, false, true), "inspect mode, nothing held, above the band: the paper lifts to read");
-        Assert.IsFalse(DeskViewRules.HoverLifts(true, true, true), "V1: a held stamp aims at the paper at rest, so no lift under it");
-        Assert.IsFalse(DeskViewRules.HoverLifts(false, false, true), "no inspect mode, no lift");
-        Assert.IsFalse(DeskViewRules.HoverLifts(true, false, false), "the bottom band keeps the lift clear");
+        Assert.IsTrue(DeskViewRules.FolderLiftedAfterClick(false, true, true, false), "a click on the open folder lifts it");
+        Assert.IsTrue(DeskViewRules.FolderLiftedAfterClick(true, true, true, false), "a click on it (a tab, NEXT) keeps the lift");
+        Assert.IsTrue(DeskViewRules.FolderLiftedAfterClick(true, true, true, true), "a pick while lifted keeps the lift");
+        Assert.IsFalse(DeskViewRules.FolderLiftedAfterClick(false, true, true, true), "a pick at rest lifts nothing");
+        Assert.IsFalse(DeskViewRules.FolderLiftedAfterClick(false, true, false, false), "a shut folder only opens");
+        Assert.IsFalse(DeskViewRules.FolderLiftedAfterClick(false, false, true, false), "the office view lifts nothing");
     }
 }

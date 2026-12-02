@@ -45,10 +45,10 @@ using UnityEngine.InputSystem;
 /// between the two only as a held paper's pointer crosses the counter's edge
 /// (the held point stays under the cursor: DeskDraggable.GrabScale), and its
 /// docked size in a machine until it is clear of it (SetDocked); the reading
-/// view's tilt, a click and a drop never change it. In inspect mode the
-/// paper under the pointer lifts toward the camera until its print reads
-/// (ReadClose: the read-close lift, one paper at a time) and settles back
-/// when the pointer leaves it. Held, it is drawn above
+/// view's tilt, a click and a drop never change it. A click lifts the
+/// paper toward the camera until its print reads (ReadClose: the read-close
+/// lift, one paper at a time) and the next click settles it back; hover
+/// alone never lifts it (the owner, 2026-12-02). Held, it is drawn above
 /// everything on the desk (HeldOnTop: moved toward the camera along its rays,
 /// its picture unchanged), its swing pivoted on the held point; let go, it
 /// rests exactly where it was released, settling as much as it was moving
@@ -495,7 +495,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _form = null;
         _readNow = 0f;
         ShowAlone(false);
-        _pointerOn = false;
         _frame = FormFrame.Plain;
         RepaintFace();
         if (config != null)
@@ -647,26 +646,19 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         bool pin = DeskViewRules.LiftedAfterClick(_pinned, DeskView.PapersOpen, slot >= 0);
         if (pin && eventData.enterEventCamera != null)
             _readEye = eventData.enterEventCamera;
+        if (pin)
+            ReadTurns.Leave(GetInstanceID()); // a click lifts even the paper a pick settled a moment ago
         _pinned = pin && _readEye != null && ReadTurns.Want(GetInstanceID(), true);
         if (!_pinned && slot < 0)
             ReadTurns.Want(GetInstanceID(), false);
         Clicked?.Invoke(this, slot);
     }
 
-    /// <summary>In inspect mode, the box under the pointer tints, and the paper asks for the read-close lift (not from the bottom band the lift keeps clear: there the lifted paper would leave the pointer and drop back under it again). Not while a desk object is held: the lift would move the target under the held tool.</summary>
+    /// <summary>In inspect mode, the box under the pointer tints. Hover alone never lifts or sizes a paper (the owner, 2026-12-02: "its hovering that makes it big"): the lift to read is a click's (OnPointerClick).</summary>
     public void OnPointerMove(PointerEventData eventData)
     {
         _over = true;
         SetHovered(Inspecting && click != null && click.Interactable ? SlotUnder(eventData) : -1);
-        _pointerOn = _config != null && DeskViewRules.HoverLifts(Inspecting, HoldRegistry.Desk.IsHolding, eventData.position.y >= _config.readClose.bottomMargin * Screen.height);
-        if (!_pointerOn)
-        {
-            ReadTurns.Leave(GetInstanceID());
-            return;
-        }
-        if (eventData.enterEventCamera != null)
-            _readEye = eventData.enterEventCamera;
-        ReadTurns.Want(GetInstanceID(), true);
     }
 
     /// <summary>The box showing the document's row <paramref name="rowIndex"/> (DocumentRow.Index), or -1.</summary>
@@ -730,7 +722,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     {
         _over = false;
         SetHovered(-1);
-        _pointerOn = false;
         ReadTurns.Leave(GetInstanceID());
     }
 
@@ -1020,7 +1011,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _restTurn = turn;
         _restScale = sheet.localScale;
         float e = DeskZones.Ease(_readNow);
-        float grow = Mathf.LerpUnclamped(s, ratio * magnify, e);
+        float grow = ReadClose.LiftScale(s, ratio, magnify, e); // the screen size grows evenly, no pop in the last frame
         sheet.localPosition = Vector3.LerpUnclamped(local, transform.InverseTransformPoint(at), e);
         // lifted, the sheet faces the eye upright (a paper lying flat in the office view shows edge-on, so its print never reads)
         sheet.localRotation = Quaternion.SlerpUnclamped(turn, Quaternion.Inverse(transform.rotation) * Quaternion.LookRotation(_readEye.transform.forward, _readEye.transform.up), e);
@@ -1047,7 +1038,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     }
 
     /// <summary>The one paper on the desk lifted to read (ReadTurn, by instance id).</summary>
-    private static readonly ReadTurn ReadTurns = new ReadTurn();
+    private static readonly ReadTurn ReadTurns = ReadTurn.Desk;
 
     /// <summary>True while a paper is lifted to read: the office's edge tabs hide, so the top tab never covers its print (CityView.ShowControls).</summary>
     public static bool ReadLifted => ReadTurns.Lifted != -1; // instance ids of runtime objects are negative: only -1 is none (ReadTurn)
@@ -1066,11 +1057,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>How far in front of the apron plane the desk's front face lies (m), and the share of the depth to it a lifted paper keeps (never touching it).</summary>
     private const float DeskFrontMargin = 0.05f, DeskFrontShare = 0.95f;
 
-    /// <summary>How far past the camera's near clip plane a lifted paper stays at least (a share of that plane's distance).</summary>
-    private const float NearClipMargin = 1.5f;
-
-    /// <summary>True while the pointer is over the paper above the lift's bottom band in inspect mode (OnPointerMove, OnPointerExit).</summary>
-    private bool _pointerOn;
+    /// <summary>How many near clip planes ahead of the eye a lifted paper lies at the least (ReadClose.KeepPastNear).</summary>
+    private const float NearMargin = 1.5f;
 
     /// <summary>True while the pointer is over the paper (OnPointerMove, OnPointerExit), and while a click has lifted it to read and holds it there until the next click (D82; StepReadClose).</summary>
     private bool _over, _pinned;
@@ -1088,8 +1076,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     private Vector3 _restLocal, _restScale = Vector3.one;
     private Quaternion _restTurn = Quaternion.identity;
 
-    /// <summary>True when the paper takes the read-close lift now: it holds the turn, inspect mode is on, the pointer is over it, it lies on the desk, takes input, is not dragged, carried or docked, and nothing else on the desk is held (a held stamp aims at the paper at rest).</summary>
-    private bool ReadWanted => _config != null && _readEye != null && ReadTurns.Lifted == GetInstanceID() && DeskView.PapersOpen && ((Inspecting && _pointerOn) || _pinned)
+    /// <summary>True when the paper takes the read-close lift now: it holds the turn, a click lifted it (_pinned; hover never does), it lies on the desk, takes input, is not dragged, carried or docked, and nothing else on the desk is held (a held stamp aims at the paper at rest).</summary>
+    private bool ReadWanted => _config != null && _readEye != null && ReadTurns.Lifted == GetInstanceID() && DeskView.PapersOpen && _pinned
         && click != null && click.Interactable && (drag == null || !drag.IsDragging) && !HoldRegistry.Desk.IsHolding && !_carry.Running && !_docked && Zone == DeskZone.Desk;
 
     /// <summary>Each frame: the lift's clock moves toward lifted or rest over readClose.seconds (at once under Reduced Motion); a paper that no longer takes the lift gives up its turn.</summary>
@@ -1153,22 +1141,36 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
             magnify = ReadClose.Fill(w, h, Screen.width - 2f * margin, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
             (x, y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f + margin, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
         }
-        _readBox = Rect.MinMaxRect(x - w * magnify / 2f, y - h * magnify / 2f, x + w * magnify / 2f, y + h * magnify / 2f);
-        _readBoxOwner = GetInstanceID();
-        ratio = OnTopRatio(eye);
+        return ReadPlace(GetInstanceID(), eye, centre.z, Rect.MinMaxRect(x - w * magnify / 2f, y - h * magnify / 2f, x + w * magnify / 2f, y + h * magnify / 2f), OnTopRatio(eye), out at, out ratio);
+    }
+
+    /// <summary>
+    /// Where a thing lifted to read goes (a paper's ReadPose, the rulebook folder's: DeskRulebook.Read.cs): its screen
+    /// <paramref name="box"/> (pixels, y up) becomes the read box of <paramref name="owner"/> (TryReadBox), and its centre
+    /// <paramref name="at"/> lies on the eye's ray through the box's centre, nearer the eye by <paramref name="ratio"/> of its rest
+    /// depth <paramref name="restDepth"/>: <paramref name="onTop"/> (in front of every prop), kept in front of the desk front and the
+    /// booth's bars, never through the near clip plane. False when the box's centre is not ahead of the eye.
+    /// </summary>
+    public static bool ReadPlace(int owner, Camera eye, float restDepth, Rect box, float onTop, out Vector3 at, out float ratio)
+    {
+        at = default;
+        _readBox = box;
+        _readBoxOwner = owner;
+        float x = box.center.x, y = box.center.y;
+        ratio = onTop;
         // the sheet faces the eye: it must lie nearer than the desk front's top edge, or at 5:4 the front's face and its edge line cover the sheet's foot
         float lip = Vector3.Dot(new Vector3(eye.transform.position.x, BoothUnderlay.ApronTop, BoothUnderlay.ApronZ - DeskFrontMargin) - eye.transform.position, eye.transform.forward);
-        ratio = ReadClose.KeepFront(ratio, lip, centre.z, DeskFrontShare);
+        ratio = ReadClose.KeepFront(ratio, lip, restDepth, DeskFrontShare);
         // and nearer than the booth's bars, or at 5:4 their upper part draws over the passport's header (sweep fault 5)
         if (BoothUnderlay.BarsDepth(eye, out float barsDepth))
-            ratio = ReadClose.KeepFront(ratio, barsDepth, centre.z, DeskFrontShare);
-        // never through the near clip plane: in the wide desk view at 16:9 the bars' tops lie just under the camera, off the screen
-        ratio = Mathf.Max(ratio, eye.nearClipPlane * NearClipMargin / centre.z);
+            ratio = ReadClose.KeepFront(ratio, barsDepth, restDepth, DeskFrontShare);
+        // never nearer than the near clip plane: one rule for the paper and the folder lift, in the wide desk view and the office view (the bars' limit put the lift inside it and the paper vanished)
+        ratio = ReadClose.KeepPastNear(ratio, eye.nearClipPlane, restDepth, NearMargin);
         Vector3 direction = eye.ScreenPointToRay(new Vector3(x, y, 0f)).direction;
         float along = Vector3.Dot(direction, eye.transform.forward);
         if (along <= 1e-4f)
             return false;
-        at = eye.transform.position + direction * (centre.z * ratio / along);
+        at = eye.transform.position + direction * (restDepth * ratio / along);
         return true;
     }
 
@@ -1185,12 +1187,15 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     private float HeldRatio() => OnTopRatio(drag != null ? drag.DragCamera : null);
 
     /// <summary>The ratio toward <paramref name="eye"/> that draws the paper in front of every prop (as HeldRatio; the read-close lift's too); 1 without the eye or the config.</summary>
-    private float OnTopRatio(Camera eye)
+    private float OnTopRatio(Camera eye) => OnTopRatio(eye, transform.position.y, _config);
+
+    /// <summary>The ratio toward <paramref name="eye"/> that draws a thing lying at height <paramref name="y"/> in front of every prop (OnTopRatio; the folder's lift too); 1 without the eye or the config.</summary>
+    public static float OnTopRatio(Camera eye, float y, DeskConfigSO config)
     {
-        if (eye == null || _config == null)
+        if (eye == null || config == null)
             return 1f;
-        float clear = Mathf.Max(Mathf.Max(DeskObstacles.Desk.MaxHeight, DeskLayout.SweptPeak()), _config.heldClearance);
-        return HeldOnTop.Ratio(eye.transform.position.y - transform.position.y, clear, _config.heldLeastRatio);
+        float clear = Mathf.Max(Mathf.Max(DeskObstacles.Desk.MaxHeight, DeskLayout.SweptPeak()), config.heldClearance);
+        return HeldOnTop.Ratio(eye.transform.position.y - y, clear, config.heldLeastRatio);
     }
 
     /// <summary>

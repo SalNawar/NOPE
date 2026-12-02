@@ -30,6 +30,22 @@ public class DropResolverTests
     }
 
     [Test]
+    public void AMove_NeverHidesAnotherThingWholly_WhereAFreePlaceExists()
+    {
+        var folder = new DeskRect(0.5f, 0f, 0.5f, 0.4f); // its right edge at 0.75: past the area's 0.6, so it moves 0.15 left
+        var passport = new DeskRect(0.4f, 0f, 0.1f, 0.14f); // wholly under where the least move puts the folder
+        var others = new List<DeskRect> { passport };
+        Assert.AreEqual(0.35f, DropResolver.Rest(folder, Area, null).x, Eps, "without others: the least move inward");
+        (float x, float y) = DropResolver.Rest(folder, Area, null, others);
+        var at = new DeskRect(x, y, folder.Width, folder.Height);
+        Assert.IsFalse(DropResolver.Hides(at, others), "the passport shows");
+        Assert.AreEqual(0.35f, x, Eps, "still the least move along x");
+        Assert.AreEqual(-0.2f, y, Eps, "the nearest place that leaves a strip of the passport showing, inside the area");
+        var dropped = new DeskRect(0.3f, 0f, 0.5f, 0.4f); // let go wholly inside, over the passport (D67): it stays
+        Assert.AreEqual((0.3f, 0f), DropResolver.Rest(dropped, Area, null, others), "a let-go that needs no move is never moved");
+    }
+
+    [Test]
     public void ADropPartlyOutOfView_RestsWhollyInside_TheLeastMove()
     {
         var paper = new DeskRect(0.55f, -0.3f, 0.26f, 0.34f); // its right edge at 0.68 and its bottom at -0.47: past the area's 0.6 and -0.4
@@ -396,5 +412,23 @@ public class DropResolverTests
         Assert.AreEqual((0.5f, 0.1f), DropResolver.Slide(0.2f, 0.1f, 0.5f, 0.1f, 0.2f, 0.3f, rail));
         Assert.AreEqual((1.5f, 0f), DropResolver.Slide(1f, 0f, 1.5f, 0f, 0.2f, 0.3f, rail));
         Assert.AreEqual((0.4f, 0.4f), DropResolver.Slide(0.1f, 0.1f, 0.4f, 0.4f, 0.2f, 0.3f, null));
+    }
+    [Test]
+    public void WithTheMat_TheAreaIsWhollyOnTheMat_AndALetGoOffItGoesBackOnto()
+    {
+        // desk-drag-feel R4 (Saleh 2026-12-02: "invisible walls an snapping"): a thing let go off the mat (on the rack, a counter
+        // object, the bare wood) rests on the mat, the least move; one let go on the mat stays where it was let go.
+        var desk = new DeskRect(0f, 0f, 2f, 1.2f);
+        var mat = new DeskRect(-0.1f, -0.05f, 0.9f, 0.6f);
+        DeskRect area = DropResolver.Area(desk, float.PositiveInfinity, null, mat);
+        Assert.AreEqual(mat.Width, area.Width, Eps, "the area is the mat's width");
+        Assert.AreEqual(mat.Height, area.Height, Eps, "and the mat's depth");
+        Assert.AreEqual((0.1f, 0f), DropResolver.Rest(new DeskRect(0.1f, 0f, 0.2f, 0.3f), area, null), "on the mat: not a millimetre of move");
+        (float x, float y) = DropResolver.Rest(new DeskRect(0.6f, 0.4f, 0.2f, 0.3f), area, null);
+        Assert.AreEqual(0.35f - 0.1f, x, Eps, "off the right edge: its right edge on the mat's");
+        Assert.AreEqual(0.25f - 0.15f, y, Eps, "off the far edge: its far edge on the mat's");
+        Assert.AreEqual(desk.Width, DropResolver.Area(desk, float.PositiveInfinity, null, new DeskRect(5f, 5f, 0.1f, 0.1f)).Width, Eps,
+                        "a mat off the area leaves the area without it");
+        Assert.AreEqual(desk.Width, DropResolver.Area(desk, float.PositiveInfinity, null).Width, Eps, "no mat: the area as before");
     }
 }

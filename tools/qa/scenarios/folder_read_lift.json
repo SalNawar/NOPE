@@ -1,0 +1,177 @@
+{
+ "name": "folder_read_lift",
+ "owner": "folder-read-lift",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "folder_read_lift (folder-read-lift, the director's call of 2026-12-02: in the wide desk view the folder's print is 5.7 px x-height at 1920x1080). By real clicks: a click on the open folder's blank page lifts it to read; at 1920x1080 and 1280x1024 on day 1 and day 21 it asserts the lift within 0.5 s, the body x-height (14 px at 1080 lines, 11 under), the whole folder on the screen and clear of the INSPECT plate, tabs, NEXT and a rule row act while it stays lifted, an inspect pick while lifted, Esc puts it down and the view stays, hover does nothing, and a drag from the lifted folder is a normal carry. Stills of each lifted page kind."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "Tutorial",
+   "n": 0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "deskViewClick",
+   "text": "mat",
+   "name": "folder"
+  },
+  {
+   "op": "wait",
+   "f": 30
+  },
+  {
+   "op": "wait",
+   "f": 20
+  },
+  {
+   "op": "folderReadLift",
+   "name": "d1"
+  },
+  {
+   "op": "camres",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 10
+  },
+  {
+   "op": "folderReadLift",
+   "name": "d1_1280"
+  },
+  {
+   "op": "call",
+   "target": "RunManager.LoadTitleScene"
+  },
+  {
+   "op": "wait",
+   "n": 2
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "jumpday",
+   "n": 21
+  },
+  {
+   "op": "flowSettled",
+   "f": 120
+  },
+  {
+   "op": "dayGate",
+   "text": "briefing",
+   "n": 21,
+   "f": 120,
+   "name": "d21_briefing_shown"
+  },
+  {
+   "op": "waitOffice",
+   "n": 21,
+   "f": 30
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "dayGate",
+   "text": "shift",
+   "f": 30,
+   "name": "d21_briefing_closed"
+  },
+  {
+   "op": "cheat",
+   "name": "Tutorial",
+   "n": 0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "dayGate",
+   "text": "traveller",
+   "f": 90,
+   "name": "d21_traveller_1_arrived"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "deskViewClick",
+   "text": "mat",
+   "name": "folder21"
+  },
+  {
+   "op": "wait",
+   "f": 30
+  },
+  {
+   "op": "wait",
+   "f": 20
+  },
+  {
+   "op": "folderReadLift",
+   "name": "d21"
+  },
+  {
+   "op": "camres",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 10
+  },
+  {
+   "op": "folderReadLift",
+   "name": "d21_1280"
+  }
+ ]
+}

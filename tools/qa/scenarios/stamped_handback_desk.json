@@ -1,0 +1,697 @@
+{
+  "name": "stamped_handback_desk",
+  "owner": "DOC-HANDLE",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "stamped_handback_desk (fix-stamped-passport-flash, 2026-12-02): the owner's videos of 01:49 and 01:52 (alpha_1201f). Day 1 with the tutorial ON as a new player has it (person_d1's steps of case 1, by real input), the rulebook open on the mat, the passport stamped in the desk view. Then plain mouse input only on the stamped passport (handbackDesk): hover with inspect off and on (the drawn size never changes on hover, no frame without the paper), a click and a 0.3 s press (lifts to read and stays, no flash), a drag onto the brass tray of the counter strip (hands back in one drag). Case 2 is stamped the same way and dragged to the counter strip's point (hands back); case 3 onto the stamp rack (hands back or returns to the mat). Red on alpha_1201f: the hover flash with a gone frame, no hand-back on the counter strip. desk-papers-land (2026-12-02): case 3 drops the stamped passport on the stamp rack, at the mat's top edge and on the BABEL tuner (each glides back wholly onto the mat, no hand-back), then on the dark box (hands back); case 4 beside the bell and case 5 on the counter strip between objects (each hands back), all in the wide desk view. A click lift is also taken at 1280x1024 (c1_click_5x4): drawn on every frame."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "c1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "c1_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "c1_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "c1_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "c1_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "c1_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "c1_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "c1_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "c1_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "c1_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "c1_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "c1_stamped"
+    },
+    {
+      "op": "handbackDesk",
+      "text": "hover",
+      "name": "c1_hover"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "handbackDesk",
+      "text": "hover",
+      "name": "c1_hover_inspect"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "handbackDesk",
+      "text": "click",
+      "name": "c1_click"
+    },
+    {
+      "op": "handbackDesk",
+      "text": "hold",
+      "name": "c1_hold"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "handbackDesk",
+      "text": "click",
+      "name": "c1_click_5x4"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "handbackDesk",
+      "text": "drag",
+      "name": "c1_tray",
+      "x2": 0.464,
+      "y2": 0.806,
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "c2_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "c2_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "c2_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "c2_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "c2_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "c2_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "c2_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "c2_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "c2_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "c2_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "c2_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "c2_stamped"
+    },
+    {
+      "op": "handbackDesk",
+      "text": "drag",
+      "name": "c2_counter",
+      "target": "counter",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "c3_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "c3_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "c3_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "c3_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "c3_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "c3_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "c3_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "c3_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "c3_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "c3_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "c3_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "c3_stamped"
+    },
+    {
+      "op": "handbackDesk",
+      "text": "drops",
+      "name": "c3_drops",
+      "target": "rack@0.833,0.648=mat;mattop@0.521,0.625=mat;tuner@0.146,0.426=mat;darkbox@0.339,0.824=hand"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "c4_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "c4_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "c4_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "c4_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "c4_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "c4_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "c4_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "c4_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "c4_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "c4_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "c4_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "c4_stamped"
+    },
+    {
+      "op": "handbackDesk",
+      "text": "drops",
+      "name": "c4_drops",
+      "target": "bellside@0.641,0.787=hand"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "c5_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "c5_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "c5_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "c5_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "c5_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "c5_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "c5_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "c5_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "c5_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "c5_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "c5_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "c5_stamped"
+    },
+    {
+      "op": "handbackDesk",
+      "text": "drops",
+      "name": "c5_drops",
+      "target": "between@0.388,0.713=hand"
+    },
+    {
+      "op": "probe",
+      "name": "end"
+    }
+  ]
+}

@@ -520,18 +520,10 @@ public static class PersonPlayOps
             yield break;
         }
         yield return r.Input.MoveTo(on, 8);
-        float lift = 0f;
-        for (float end = Time.unscaledTime + 3f; Time.unscaledTime < end;)
-        {
-            lift = (float)QaGame.Field(paper, "_readNow");
-            if (lift >= 1f)
-                break;
-            yield return null;
-        }
+        float lift = (float)QaGame.Field(paper, "_readNow");
         yield return Secs(0.3f);
         Rep(r, $"   pointer at ({r.Input.Position.x:0},{r.Input.Position.y:0}) on the passport; lift clock {lift:0.00}; lifted sheet {Px(QaGame.ScreenRect(paper.Sheet.gameObject))}");
-        if (lift < 1f)
-            Find(r, "S1", "the passport does not lift under the pointer in inspect mode", $"clock {lift:0.00} after 3 s, inspect {(inspect != null && inspect.IsOn)}");
+        // hover never lifts since 2026-12-02 (the owner: "its hovering that makes it big"): the value is picked on the paper at rest
         yield return Still(r, name + "_lifted");
 
         Transform box = paper.Sheet.GetComponentsInChildren<Transform>(false).FirstOrDefault(t => t.name == $"Slot_{slot}");
@@ -648,6 +640,13 @@ public static class PersonPlayOps
         yield return QaGame.Frames(3);
         Peek(); // the result's strip leaves 1.25 s after it shows (ResultFade): read it first
         yield return Still(r, name + "_row"); // taken in the hold: the strip and the line read
+        if ((float)QaGame.Field(rb, "_readNow") > 0f)
+        {
+            // a click on the folder lifted it to read (folder-read-lift): a player puts it down to see the paper under it; Esc keeps the rule held
+            Rep(r, "   the folder is lifted to read: Esc puts it down, the rule stays held");
+            yield return r.Input.Tap(UnityEngine.InputSystem.Key.Escape);
+            yield return Secs(0.4f);
+        }
         r.Assert(id, Owner, reached, reached ? "the rule row pressed" : "the rule row was covered", $"row {Array.IndexOf(rows, row)}");
     }
 

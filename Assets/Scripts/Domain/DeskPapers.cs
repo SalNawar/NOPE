@@ -626,8 +626,8 @@ public static class DeskViewRules
     /// <summary>The click-lift after a left-click on a paper (D82): a paper that lies lifted goes back; a paper at rest lifts when papers may open and the click picked no value. True: lifted after the click.</summary>
     public static bool LiftedAfterClick(bool lifted, bool papersOpen, bool pickedValue) => papersOpen && !pickedValue && !lifted;
 
-    /// <summary>True when the pointer over a paper asks for the read-close hover lift: inspect mode is on, nothing on the desk is held (a held stamp aims at the paper at rest: the lift would move the target under it) and the pointer is above the lift's bottom band.</summary>
-    public static bool HoverLifts(bool inspecting, bool holding, bool aboveBand) => inspecting && !holding && aboveBand;
+    /// <summary>The rulebook folder's click-lift (folder-read-lift, 2026-12-02): a click on the open folder lifts it to read, and it stays lifted through every click on it (a tab, PREV, NEXT, a row); a click that picks a value lifts nothing at rest but keeps a lift. True: lifted after the click.</summary>
+    public static bool FolderLiftedAfterClick(bool lifted, bool papersOpen, bool open, bool pickedValue) => papersOpen && open && (lifted || !pickedValue);
 }
 
 // <summary>When the day-1 desk notes show (their text and last day are DeskConfigSO knobs).</summary>
