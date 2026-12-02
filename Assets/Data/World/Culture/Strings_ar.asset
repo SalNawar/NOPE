@@ -3535,11 +3535,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.hint.dial
-    text: "\u0645\u0635\u0628\u0627\u062D \u064A\u0648\u0645\u0636: \u0623\u062F\u0631
-      \u0627\u0644\u062D\u0644\u0642\u0629 \u0625\u0644\u0649 \u0634\u0639\u0627\u0631\u0647,
-      \u062B\u0645 \u0625\u0644\u0649 \u0639\u0635\u0631\u0647. \u0636\u0639 \u0627\u0644\u062E\u0644\u0627\u064A\u0627
-      \u062D\u062A\u0649 \u0627\u0644\u0639\u0644\u0627\u0645\u0629. \u0627\u0633\u062D\u0628
-      \u0627\u0644\u0630\u0631\u0627\u0639 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629"
+    text: "\u0639\u0646\u062f\u0645\u0627 \u064a\u0636\u064a\u0621 \u0645\u0635\u0628\u0627\u062d, \u064a\u062a\u0635\u0644 \u0645\u0633\u0627\u0641\u0631. \u0646\u0641\u0630 \u0647\u0630\u0647 \u0627\u0644\u062e\u0637\u0648\u0627\u062a:"
     gloss: 0
     tier: 0
   - key: switchboard.legend.origin
@@ -3571,7 +3567,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.display.needRing
-    text: "\u0623\u062F\u0631 \u0627\u0644\u062D\u0644\u0642\u0629"
+    text: "\u0627\u0636\u0628\u0637 \u0627\u0644\u0623\u0645\u0629"
     gloss: 0
     tier: 0
   - key: switchboard.display.needEra
@@ -3584,6 +3580,26 @@ MonoBehaviour:
     tier: 0
   - key: switchboard.display.needMaster
     text: "\u0627\u0633\u062D\u0628 \u0627\u0644\u0630\u0631\u0627\u0639"
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.calls
+    text: "\u0645\u0635\u0628\u0627\u062d \u0645\u0636\u0627\u0621: {0} \u062a\u062a\u0635\u0644."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.place
+    text: "1. \u0623\u062f\u0631 \u0627\u0644\u062d\u0644\u0642\u0629. \u0636\u0639 \u0627\u0644\u0623\u0645\u0629 \u062a\u062d\u062a \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062d\u0645\u0631\u0627\u0621."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.era
+    text: "2. \u0623\u062f\u0631 \u0627\u0644\u062d\u0644\u0642\u0629. \u0636\u0639 \u0627\u0644\u0639\u0635\u0631 \u062a\u062d\u062a \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062d\u0645\u0631\u0627\u0621."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.cells
+    text: "3. \u0636\u0639 \u0627\u0644\u062e\u0644\u0627\u064a\u0627."
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.master
+    text: "4. \u0627\u0633\u062d\u0628 \u0627\u0644\u0630\u0631\u0627\u0639 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629."
     gloss: 0
     tier: 0
   - key: switchboard.sent
@@ -7182,3 +7198,19 @@ MonoBehaviour:
     english: set
   - native: "\u0627\u0644\u0639\u0635\u0631"
     english: era
+  - native: "\u0639\u0646\u062f\u0645\u0627"
+    english: when
+  - native: "\u064a\u0636\u064a\u0621"
+    english: lights
+  - native: "\u0646\u0641\u0630"
+    english: do
+  - native: "\u064a\u062a\u0635\u0644"
+    english: calls
+  - native: "\u062a\u062a\u0635\u0644"
+    english: calls
+  - native: "\u0645\u0636\u0627\u0621"
+    english: on
+  - native: "\u0627\u0644\u0623\u0645\u0629"
+    english: the nation
+  - native: "\u0627\u0644\u062d\u0645\u0631\u0627\u0621"
+    english: red
