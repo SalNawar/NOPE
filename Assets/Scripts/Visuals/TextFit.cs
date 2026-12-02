@@ -182,4 +182,11 @@ public static class RuledLines
             return Math.Max(0f, extra);
         return pitch * (float)Math.Ceiling(extra / pitch - 0.05f);
     }
+
+    /// <summary>
+    /// The height of a text box that holds exactly <paramref name="lines"/> lines on rules <paramref name="pitch"/> apart
+    /// when its own line box is <paramref name="lineBox"/> tall: the first line's box, the steps of the other lines and
+    /// half a pitch of slack, so a line more does not fit (TextMeshPro's page overflow breaks the page there).
+    /// </summary>
+    public static float PageHeight(float lineBox, float pitch, int lines) => lineBox + (Math.Max(1, lines) - 0.5f) * pitch;
 }
