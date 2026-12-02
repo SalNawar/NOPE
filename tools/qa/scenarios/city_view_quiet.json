@@ -1,0 +1,100 @@
+{
+  "name": "city_view_quiet",
+  "owner": "CITY-QUIET",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "city_view_quiet (owner 2026-12-02: moving the mouse in the city view triggers the desk stuff's sfx): day 1, tutorial off, a traveller's papers on the desk, office view. quietSweep sweeps the pointer by real input over the whole screen for 3 s in the city view (A), the PC view (Q) and the switchboard view (S). unfixed.* (f 1) is the red proof: the same sweep with the desk kept reachable as before the fix; it passes when the view opened and names the cues that leak. quiet.* must pass: the view opened, no desk cue asked of the sound bank (ui_ cues are the view's own) and no desk click box moved or resized."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "Tutorial",
+      "n": 0
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 60
+    },
+    {
+      "op": "quietSweep",
+      "text": "city",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "unfixed_city"
+    },
+    {
+      "op": "quietSweep",
+      "text": "pc",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "unfixed_pc"
+    },
+    {
+      "op": "quietSweep",
+      "text": "board",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "unfixed_board"
+    },
+    {
+      "op": "quietSweep",
+      "text": "city",
+      "f": 0
+    },
+    {
+      "op": "still",
+      "name": "quiet_city"
+    },
+    {
+      "op": "quietSweep",
+      "text": "pc",
+      "f": 0
+    },
+    {
+      "op": "still",
+      "name": "quiet_pc"
+    },
+    {
+      "op": "quietSweep",
+      "text": "board",
+      "f": 0
+    },
+    {
+      "op": "still",
+      "name": "quiet_board"
+    }
+  ]
+}

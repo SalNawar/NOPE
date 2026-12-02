@@ -271,6 +271,13 @@ public static class ControlRules
     public static bool BoardOnTheWall(ControlState s) =>
         !s.Newsletter && !s.PcOpen && !s.WheelOpen && !s.Inspecting && !s.CityView && !s.DeskView && !s.Dragging && !s.Switchboard;
 
+    /// <summary>
+    /// True when the desk's objects take the pointer (hover, lift, outline, slide-in, press): not while a view that is not the desk
+    /// fills the screen (the briefing or the shift report, the PC, the city, the switchboard). Owner, 2026-12-02: "if you move your
+    /// mouse you actually trigger the sfx from the desk stuff moving" in the city view.
+    /// </summary>
+    public static bool DeskReachable(ControlState s) => !s.Newsletter && !s.PcOpen && !s.CityView && !s.Switchboard;
+
     /// <summary>The way to the switchboard from the desk: open, unless a paper or a stamp is in the hand.</summary>
     private static ControlAction ToTheBoard(ControlState s) => s.Dragging ? ControlAction.None : ControlAction.OpenSwitchboard;
 }

@@ -158,6 +158,7 @@ public sealed class OfficeControls : MonoBehaviour
     /// <summary>The INSPECT plate shows while a traveller is at the desk, in the office view and the desk view (not on the PC, the city or the switchboard); lit while inspect mode is on.</summary>
     private void LateUpdate()
     {
+        KeepDeskQuiet();
         if (_inspectPlate == null)
             return;
         ControlState s = State();
@@ -166,6 +167,31 @@ public sealed class OfficeControls : MonoBehaviour
         _inspectGroup.blocksRaycasts = _inspectGroup.interactable = shown;
         if (_inspectFace != null)
             _inspectFace.color = inspect != null && inspect.IsOn ? InspectLit : Color.white;
+    }
+
+    /// <summary>False while a full-screen view that is not the desk is up (ControlRules.DeskReachable): the slide-in reads it, and the office camera's raycaster is off, so no desk object hovers, lifts, rustles or takes a press under the pointer.</summary>
+    public static bool DeskReachable { get; private set; } = true;
+
+    /// <summary>QA only (city_view_quiet's red proof): keeps the desk reachable in every view, as the game did before ControlRules.DeskReachable.</summary>
+    public static bool QaDeskAlwaysLive { get; set; }
+
+    private PhysicsRaycaster _deskRaycaster;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() { DeskReachable = true; QaDeskAlwaysLive = false; }
+
+    private void KeepDeskQuiet()
+    {
+        DeskReachable = QaDeskAlwaysLive || ControlRules.DeskReachable(State());
+        if (_deskRaycaster == null)
+        {
+            int mask = LayerMask.GetMask(OfficeLayers.Interactable);
+            foreach (PhysicsRaycaster found in FindObjectsByType<PhysicsRaycaster>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (!(found is Physics2DRaycaster) && found.eventMask == mask)
+                    _deskRaycaster = found;
+        }
+        if (_deskRaycaster != null)
+            _deskRaycaster.enabled = DeskReachable;
     }
 
     /// <summary>The office as the rules read it now.</summary>

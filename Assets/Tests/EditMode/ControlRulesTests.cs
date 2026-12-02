@@ -118,6 +118,20 @@ public class ControlRulesTests
     }
 
     [Test]
+    public void TheDeskObjects_TakeThePointer_OnlyWhileTheDeskIsTheView()
+    {
+        Assert.IsTrue(ControlRules.DeskReachable(new ControlState()));
+        Assert.IsTrue(ControlRules.DeskReachable(Desk));
+        Assert.IsTrue(ControlRules.DeskReachable(new ControlState(deskView: true, inspecting: true, dragging: true)));
+        ControlState[] away =
+        {
+            new ControlState(newsletter: true), new ControlState(pcOpen: true), new ControlState(cityView: true), new ControlState(switchboard: true),
+        };
+        foreach (ControlState s in away)
+            Assert.IsFalse(ControlRules.DeskReachable(s));
+    }
+
+    [Test]
     public void BackOut_PeelsOneModeAtATime_InnermostFirst()
     {
         var s = new ControlState(travellerAtDesk: true, dragging: true, wheelOpen: true, pcOpen: true, valueHeld: true, inspecting: true,
