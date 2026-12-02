@@ -26,7 +26,11 @@ public static class InspectToggleOps
 #if UNITY_EDITOR
     [UnityEditor.InitializeOnLoadMethod]
 #endif
-    private static void Register() => QaRunner.RegisterOp("inspectToggle", ToggleOp);
+    private static void Register()
+    {
+        QaRunner.RegisterOp("inspectToggle", ToggleOp);
+        QaRunner.RegisterOp("inspectSigns", SignsOp);
+    }
 
     private static IEnumerator Secs(float seconds)
     {
@@ -48,6 +52,31 @@ public static class InspectToggleOps
             return false;
         return face.color != Color.white;
     }
+
+    private static string PlateWord()
+    {
+        Button b = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude).FirstOrDefault(x => x.name == "InspectPlate");
+        Transform label = b != null ? b.transform.Find("Label") : null;
+        return label != null && label.TryGetComponent(out TMPro.TMP_Text t) ? t.text : "(no label)";
+    }
+
+    private static bool FrameShown()
+    {
+        CanvasGroup g = UnityEngine.Object.FindObjectsByType<CanvasGroup>(FindObjectsInactive.Exclude).FirstOrDefault(x => x.name == "InspectFrame");
+        return g != null && g.alpha > 0.99f && !g.blocksRaycasts;
+    }
+
+    /// <summary>The three signs of inspect mode on or off: the plate word, the magnifier pointer, the frame.</summary>
+    private static IEnumerator Signs(QaRunner r, string step, bool on)
+    {
+        yield return QaGame.Frames(3);
+        string word = PlateWord();
+        bool ok = word == UiText.Get(on ? "controls.inspectTabOn" : "controls.inspectTab") && HoverHighlighter.MagnifierShown == on && FrameShown() == on;
+        r.Assert("inspect.toggle.signs_" + step, Owner, ok,
+                 $"{Screen.width}x{Screen.height}: plate word '{word}', magnifier {HoverHighlighter.MagnifierShown}, frame {FrameShown()}", on ? "word INSPECT ON, magnifier, frame" : "word INSPECT, arrow, no frame");
+    }
+
+    private static IEnumerator SignsOp(QaRunner r, QaStep s) => Signs(r, s.name, s.text != "off");
 
     private static IEnumerator Run(QaRunner r, string op, string text, string name) =>
         QaRunner.TrackOp(op)(r, new QaStep { op = op, text = text, name = name });
@@ -80,6 +109,8 @@ public static class InspectToggleOps
             r.Assert("inspect.toggle." + step, Owner, ok,
                      $"inspect {(inspect.IsOn ? "on" : "OFF")}, plate {(pc ? "(PC view)" : lit ? "lit" : "NOT lit")}, pick {(inspect.ValueHeld ? "held " + board.HoldKey : "none")}, desk view {view.IsOn}, SPACE presses {spaces}",
                      held ? "inspect on, plate lit, the first pick still held" : "inspect on, plate lit");
+            if (!pc)
+                yield return Signs(r, step, true);
             if (stillToo)
                 yield return StillOf(r, "it_" + step);
         }
@@ -102,11 +133,16 @@ public static class InspectToggleOps
         try
         {
             yield return QaGame.UntilCameraStill(10f);
+            r.Assert("inspect.toggle.word_off", Owner, !inspect.IsOn && PlateWord() == UiText.Get("controls.inspectTab"),
+                     $"inspect {(inspect.IsOn ? "on" : "off")}, plate word '{PlateWord()}'", "the plate says INSPECT while inspect is off");
+            yield return Signs(r, "off", false);
             yield return r.Input.Tap(Key.Space);
             yield return QaGame.Until(() => inspect.IsOn, 5f, "inspect mode after SPACE");
             yield return Secs(1.2f);
             yield return QaGame.UntilCameraStill(8f);
             yield return Check("on", false);
+            r.Assert("inspect.toggle.word_on", Owner, PlateWord() == UiText.Get("controls.inspectTabOn"),
+                     $"plate word '{PlateWord()}'", "the plate says INSPECT ON while inspect is on");
 
             // 1. the photo in the desk view, TAB to the office view, the face
             Mark();

@@ -1,0 +1,63 @@
+{
+  "name": "ftue_arrow_board",
+  "owner": "G8-TUTORIAL-PLATE",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "ftue_arrow_board: the arrow at the switchboard step (step 8 leads to the board): size and contrast."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 45
+    },
+    {
+      "op": "cheat",
+      "name": "DecideCorrectly"
+    },
+    {
+      "op": "wait",
+      "f": 5
+    },
+    {
+      "op": "personGuideTrace",
+      "text": "step:switchboard",
+      "f": 1,
+      "name": "leadsToBoard"
+    },
+    {
+      "op": "guideArrowMeasure",
+      "name": "switchboard"
+    },
+    {
+      "op": "still",
+      "name": "arrow_switchboard"
+    }
+  ]
+}

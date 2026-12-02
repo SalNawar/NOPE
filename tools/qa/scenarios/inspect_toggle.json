@@ -69,8 +69,31 @@
       "f": 1
     },
     {
+      "op": "inspectSigns",
+      "name": "on_1920",
+      "text": "on"
+    },
+    {
       "op": "still",
-      "name": "it_end"
+      "name": "it_signs_1920"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 3
+    },
+    {
+      "op": "inspectSigns",
+      "name": "on_1280",
+      "text": "on"
+    },
+    {
+      "op": "still",
+      "name": "it_signs_1280"
     }
   ]
 }

@@ -30776,6 +30776,12 @@
         "tier": "Full"
       },
       {
+        "key": "controls.inspectTabOn",
+        "text": "INSPECT ON",
+        "gloss": "None",
+        "tier": "Full"
+      },
+      {
         "key": "stamp.zone.handBack",
         "text": "▲  HAND BACK  ▲",
         "gloss": "None",

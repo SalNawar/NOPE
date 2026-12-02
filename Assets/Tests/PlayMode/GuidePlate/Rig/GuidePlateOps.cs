@@ -25,7 +25,125 @@ public static class GuidePlateOps
     {
         QaRunner.RegisterOp("guidePlateWatch", WatchOp);
         QaRunner.RegisterOp("guidePlateGone", GoneOp);
+        QaRunner.RegisterOp("guideArrowMeasure", ArrowMeasureOp);
+        QaRunner.RegisterOp("guideArrowCover", ArrowCoverOp);
+        QaRunner.RegisterOp("guideArrowBack", ArrowBackOp);
     }
+
+    // ---- The tutorial arrow (night 2026-12-03, ftue-arrow): size, colour and "never over a cover" ----
+
+    /// <summary>The arrow's fill and rim colours (GuidePrompt.QuietArrowInk, QuietArrowRim): a pixel within 40 of either is an arrow pixel.</summary>
+    private static readonly Color32 Fill = new Color32(224, 36, 26, 255), Rim = new Color32(250, 238, 205, 255);
+
+    private static Rect _arrowBefore, _paperCover;
+
+    private static bool Near(Color32 c, Color32 k) => Mathf.Abs(c.r - k.r) < 40 && Mathf.Abs(c.g - k.g) < 40 && Mathf.Abs(c.b - k.b) < 40;
+
+    private static float Luma(Color32 c) => 0.2126f * Mathf.Pow(c.r / 255f, 2.2f) + 0.7152f * Mathf.Pow(c.g / 255f, 2.2f) + 0.0722f * Mathf.Pow(c.b / 255f, 2.2f);
+
+    /// <summary>Takes the screen; the caller destroys it.</summary>
+    private static IEnumerator Shot(System.Action<Texture2D> done)
+    {
+        yield return new WaitForEndOfFrame();
+        done(ScreenCapture.CaptureScreenshotAsTexture());
+    }
+
+    private static Rect? ArrowRect(GuidePrompt prompt)
+    {
+        Component arrow = prompt != null ? QaGame.Field(prompt, "arrow") as Component : null;
+        return prompt != null && prompt.ArrowShown && arrow != null ? QaGame.ScreenRect(arrow.gameObject) : null;
+    }
+
+    /// <summary>Counts the arrow's pixels (fill and rim) in <paramref name="area"/>, and the rows they span.</summary>
+    private static int ArrowPixels(Texture2D shot, Rect area, out int rows)
+    {
+        int x0 = Mathf.Max(0, (int)area.xMin), x1 = Mathf.Min(shot.width, (int)area.xMax), y0 = Mathf.Max(0, (int)area.yMin), y1 = Mathf.Min(shot.height, (int)area.yMax), n = 0, lo = int.MaxValue, hi = -1;
+        for (int y = y0; y < y1; y++)
+            for (int x = x0; x < x1; x++)
+            {
+                Color32 c = shot.GetPixel(x, y);
+                if (!Near(c, Fill) && !Near(c, Rim))
+                    continue;
+                n++;
+                lo = Mathf.Min(lo, y);
+                hi = Mathf.Max(hi, y);
+            }
+        rows = hi < lo ? 0 : hi - lo + 1;
+        return n;
+    }
+
+    /// <summary>guideArrowMeasure (name): the arrow shows, is at least 48 px tall at 1080 lines (scaled with the screen) and its rim stands out (contrast 2.5 or more) from the pixels round it. Keeps its box for guideArrowCover.</summary>
+    private static IEnumerator ArrowMeasureOp(QaRunner r, QaStep s)
+    {
+        GuidePrompt prompt = QaGame.Find<GuidePrompt>();
+        yield return QaGame.Frames(10);
+        Rect? box = ArrowRect(prompt);
+        Texture2D shot = null;
+        yield return Shot(t => shot = t);
+        string id = "guidearrow.measure." + Name(s);
+        if (box == null || shot == null)
+        {
+            r.Assert(id, Owner, false, "the arrow is not shown", "the tutorial's arrow shows at this step");
+            yield break;
+        }
+        _arrowBefore = box.Value;
+        int count = ArrowPixels(shot, box.Value, out int rows);
+        // the ring: 12 px round the box
+        Rect big = Rect.MinMaxRect(box.Value.xMin - 12f, box.Value.yMin - 12f, box.Value.xMax + 12f, box.Value.yMax + 12f);
+        float sum = 0f;
+        int ring = 0;
+        for (int y = Mathf.Max(0, (int)big.yMin); y < Mathf.Min(shot.height, (int)big.yMax); y++)
+            for (int x = Mathf.Max(0, (int)big.xMin); x < Mathf.Min(shot.width, (int)big.xMax); x++)
+            {
+                if (box.Value.Contains(new Vector2(x, y)))
+                    continue;
+                sum += Luma(shot.GetPixel(x, y));
+                ring++;
+            }
+        Object.Destroy(shot);
+        float round = ring > 0 ? sum / ring : 0f, rim = Luma(Rim), fill = Luma(Fill);
+        float contrast = Mathf.Max((Mathf.Max(rim, round) + 0.05f) / (Mathf.Min(rim, round) + 0.05f), (Mathf.Max(fill, round) + 0.05f) / (Mathf.Min(fill, round) + 0.05f));
+        float need = 48f * Mathf.Min(Screen.width / 1920f, Screen.height / 1080f); // the overlay scales with the smaller side
+        string measured = $"{Screen.width}x{Screen.height}: arrow {rows} px tall ({count} px drawn), need {need:0}; contrast to the pixels round it {contrast:0.0} (need 2.5)";
+        Rep(r, $"== guide arrow measure {Name(s)}: {measured}");
+        r.Assert(id, Owner, rows >= need && contrast >= 2.5f, measured, "the arrow is clear at a glance: 48 px at 1080 lines, a colour that stands out");
+    }
+
+    /// <summary>guideArrowCover (name): a paper is lifted to read; no arrow pixel is drawn over it. Keeps the paper's box for guideArrowBack.</summary>
+    private static IEnumerator ArrowCoverOp(QaRunner r, QaStep s)
+    {
+        GuidePrompt prompt = QaGame.Find<GuidePrompt>();
+        yield return QaGame.Frames(10);
+        string id = "guidearrow.cover." + Name(s);
+        bool lifted = DeskDocument.TryReadBox(out Rect paper);
+        Texture2D shot = null;
+        yield return Shot(t => shot = t);
+        if (!lifted || shot == null)
+        {
+            r.Assert(id, Owner, false, "no paper is lifted", "a paper is lifted to read");
+            yield break;
+        }
+        _paperCover = paper;
+        int over = ArrowPixels(shot, paper, out _);
+        Object.Destroy(shot);
+        string measured = $"paper box {Px(paper)}, arrow {(prompt != null && prompt.ArrowShown ? "shown" : "hidden")}, {over} arrow pixels over the paper";
+        Rep(r, $"== guide arrow cover {Name(s)}: {measured}");
+        r.Assert(id, Owner, over == 0, measured, "no arrow pixel over a lifted paper");
+    }
+
+    /// <summary>guideArrowBack (name): the paper is down again; the arrow shows, and its box lies where the paper was (so the cover check was a real one).</summary>
+    private static IEnumerator ArrowBackOp(QaRunner r, QaStep s)
+    {
+        GuidePrompt prompt = QaGame.Find<GuidePrompt>();
+        yield return QaGame.Frames(10);
+        Rect? box = ArrowRect(prompt);
+        bool under = box != null && _paperCover.Overlaps(box.Value);
+        string measured = $"arrow {(box == null ? "hidden" : "at " + Px(box.Value))}, the lifted paper was at {Px(_paperCover)}, overlap {under}";
+        Rep(r, $"== guide arrow back {Name(s)}: {measured}");
+        r.Assert("guidearrow.back." + Name(s), Owner, under, measured, "the arrow shows again once the cover is gone, and it lay under the cover before");
+    }
+
+    private static string Px(Rect b) => $"({b.xMin:0},{b.yMin:0},{b.xMax:0},{b.yMax:0})";
 
     private static string Name(QaStep s) => QaRunner.Safe(string.IsNullOrEmpty(s.name) ? "plate" : s.name);
 
