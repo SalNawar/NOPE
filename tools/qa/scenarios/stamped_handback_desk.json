@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "stamped_handback_desk (fix-stamped-passport-flash, 2026-12-02): the owner's videos of 01:49 and 01:52 (alpha_1201f). Day 1 with the tutorial ON as a new player has it (person_d1's steps of case 1, by real input), the rulebook open on the mat, the passport stamped in the desk view. Then plain mouse input only on the stamped passport (handbackDesk): hover with inspect off and on (the drawn size never changes on hover, no frame without the paper), a click and a 0.3 s press (lifts to read and stays, no flash), a drag onto the brass tray of the counter strip (hands back in one drag). Case 2 is stamped the same way and dragged to the counter strip's point (hands back); case 3 onto the stamp rack (hands back or returns to the mat). Red on alpha_1201f: the hover flash with a gone frame, no hand-back on the counter strip. desk-papers-land (2026-12-02): case 3 drops the stamped passport on the stamp rack, at the mat's top edge and on the BABEL tuner (each glides back wholly onto the mat, no hand-back), then on the dark box (hands back); case 4 beside the bell and case 5 on the counter strip between objects (each hands back), all in the wide desk view."
+      "text": "stamped_handback_desk (fix-stamped-passport-flash, 2026-12-02): the owner's videos of 01:49 and 01:52 (alpha_1201f). Day 1 with the tutorial ON as a new player has it (person_d1's steps of case 1, by real input), the rulebook open on the mat, the passport stamped in the desk view. Then plain mouse input only on the stamped passport (handbackDesk): hover with inspect off and on (the drawn size never changes on hover, no frame without the paper), a click and a 0.3 s press (lifts to read and stays, no flash), a drag onto the brass tray of the counter strip (hands back in one drag). Case 2 is stamped the same way and dragged to the counter strip's point (hands back); case 3 onto the stamp rack (hands back or returns to the mat). Red on alpha_1201f: the hover flash with a gone frame, no hand-back on the counter strip. desk-papers-land (2026-12-02): case 3 drops the stamped passport on the stamp rack, at the mat's top edge and on the BABEL tuner (each glides back wholly onto the mat, no hand-back), then on the dark box (hands back); case 4 beside the bell and case 5 on the counter strip between objects (each hands back), all in the wide desk view. A click lift is also taken at 1280x1024 (c1_click_5x4): drawn on every frame."
     },
     {
       "op": "title"
@@ -184,6 +184,21 @@
       "op": "handbackDesk",
       "text": "hold",
       "name": "c1_hold"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "handbackDesk",
+      "text": "click",
+      "name": "c1_click_5x4"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
     },
     {
       "op": "handbackDesk",
