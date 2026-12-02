@@ -163,7 +163,7 @@ public enum BackOutStep
 /// a button, a value in inspect mode); right-click and Esc always back out of
 /// the innermost mode, one per press, in one order everywhere (BackOut): a
 /// drag, the wheel, the PC (after its own chain: a menu, the card, the
-/// search, a held value...), the value held, a paper or the folder lifted to read, the switchboard, the city view,
+/// search, a held value...), a paper or the folder lifted to read, the value held, the switchboard, the city view,
 /// the reading view, then inspect mode (a toggle: a view change keeps it on). The keys (Resolve): SPACE toggles inspect mode and TAB
 /// the reading view over the stamp rack from every desk state (the PC keeps them for
 /// its own rows and regions), Q switches to the PC and back (not while a PC
@@ -254,10 +254,10 @@ public static class ControlRules
             return BackOutStep.CloseWheel;
         if (s.PcOpen)
             return BackOutStep.ClosePc;
+        if (s.ReadLifted)
+            return BackOutStep.DropRead; // a lifted read goes down before the view changes, and keeps a value picked on it for the paper under it (folder-read-lift)
         if (s.ValueHeld)
             return BackOutStep.DropValue;
-        if (s.ReadLifted)
-            return BackOutStep.DropRead; // a lifted read goes down before the view changes (folder-read-lift)
         if (s.Switchboard)
             return BackOutStep.LeaveSwitchboard;
         if (s.CityView)
