@@ -773,6 +773,8 @@ public static class PersonPlayOps
             yield break;
         }
         yield return r.Input.MoveTo(on, 8);
+        if (s.n == 1) // n 1 (guideArrowCover): a real click lifts the paper and the pointer stays
+            yield return r.Input.Play(QaPaths.Click(on));
         for (float end = Time.unscaledTime + 3f; Time.unscaledTime < end && (float)QaGame.Field(paper, "_readNow") < 1f;)
             yield return null;
         yield return Secs(0.4f);
