@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "stamped_handback_desk (fix-stamped-passport-flash, 2026-12-02): the owner's videos of 01:49 and 01:52 (alpha_1201f). Day 1 with the tutorial ON as a new player has it (person_d1's steps of case 1, by real input), the rulebook open on the mat, the passport stamped in the desk view. Then plain mouse input only on the stamped passport (handbackDesk): hover with inspect off and on (the drawn size never changes on hover, no frame without the paper), a click and a 0.3 s press (lifts to read and stays, no flash), a drag onto the stamp rack (hands back or returns to the mat) and a drag onto the brass tray of the counter strip (hands back in one drag). Case 2 is stamped the same way and dragged to the counter strip's point (hands back). Red on alpha_1201f: the hover flash with a gone frame, no hand-back on the counter strip."
+      "text": "stamped_handback_desk (fix-stamped-passport-flash, 2026-12-02): the owner's videos of 01:49 and 01:52 (alpha_1201f). Day 1 with the tutorial ON as a new player has it (person_d1's steps of case 1, by real input), the rulebook open on the mat, the passport stamped in the desk view. Then plain mouse input only on the stamped passport (handbackDesk): hover with inspect off and on (the drawn size never changes on hover, no frame without the paper), a click and a 0.3 s press (lifts to read and stays, no flash), a drag onto the brass tray of the counter strip (hands back in one drag). Case 2 is stamped the same way and dragged to the counter strip's point (hands back); case 3 onto the stamp rack (hands back or returns to the mat). Red on alpha_1201f: the hover flash with a gone frame, no hand-back on the counter strip."
     },
     {
       "op": "title"
@@ -188,18 +188,6 @@
     {
       "op": "handbackDesk",
       "text": "drag",
-      "name": "c1_rack",
-      "x2": 0.833,
-      "y2": 0.648,
-      "n": 0
-    },
-    {
-      "op": "wait",
-      "f": 1
-    },
-    {
-      "op": "handbackDesk",
-      "text": "drag",
       "name": "c1_tray",
       "x2": 0.464,
       "y2": 0.806,
@@ -324,6 +312,127 @@
       "name": "c2_counter",
       "target": "counter",
       "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "c3_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "c3_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "c3_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "c3_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "c3_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "c3_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "c3_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "c3_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "c3_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "c3_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "c3_stamp"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "c3_stamped"
+    },
+    {
+      "op": "handbackDesk",
+      "text": "drag",
+      "name": "c3_rack",
+      "x2": 0.833,
+      "y2": 0.648,
+      "n": 0
     },
     {
       "op": "wait",
