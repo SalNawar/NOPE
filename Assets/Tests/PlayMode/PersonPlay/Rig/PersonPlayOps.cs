@@ -778,7 +778,8 @@ public static class PersonPlayOps
         yield return Secs(0.4f);
         Rep(r, $"== look {name}: pointer at ({r.Input.Position.x:0},{r.Input.Position.y:0}), lift clock {(float)QaGame.Field(paper, "_readNow"):0.00}, ink {(QaGame.Field(paper, "_stamps"))} print(s)");
         yield return Still(r, name);
-        yield return Away(r);
+        if (s.n != 1) // n 1: the pointer stays, the paper stays lifted (guideArrowCover)
+            yield return Away(r);
     }
 
     private static IEnumerator SettleOp(QaRunner r, QaStep s)

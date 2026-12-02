@@ -132,6 +132,11 @@
       "n": 6
     },
     {
+      "op": "personLook",
+      "name": "arrow_cover",
+      "n": 1
+    },
+    {
       "op": "guideArrowCover",
       "name": "stamp_step_lifted"
     },
@@ -140,8 +145,10 @@
       "name": "arrow_lifted_cover"
     },
     {
-      "op": "key",
-      "key": "Space"
+      "op": "move",
+      "x": 0.5,
+      "y": 0.03,
+      "n": 8
     },
     {
       "op": "wait",
@@ -293,6 +300,11 @@
       "n": 6
     },
     {
+      "op": "personLook",
+      "name": "arrow_cover",
+      "n": 1
+    },
+    {
       "op": "guideArrowCover",
       "name": "stamp_step_lifted"
     },
@@ -301,8 +313,10 @@
       "name": "arrow_lifted_cover"
     },
     {
-      "op": "key",
-      "key": "Space"
+      "op": "move",
+      "x": 0.5,
+      "y": 0.03,
+      "n": 8
     },
     {
       "op": "wait",
