@@ -77,9 +77,9 @@ public static class ViewBackOps
         r.Assert(id + ".reach", Owner, reached, $"under the pointer: {(top != null ? QaGame.Where(top) : "nothing")}", "the plate takes the pointer at its centre");
 
         yield return r.Input.Play(QaPaths.Click(b.center));
-        bool left = true;
-        try { yield return QaGame.Until(() => !isIn(), 6f, "the office view after a click on the BACK plate"); }
-        catch (TimeoutException) { left = false; }
+        for (float end = Time.realtimeSinceStartup + 6f; isIn() && Time.realtimeSinceStartup < end;)
+            yield return null;
+        bool left = !isIn();
         yield return QaGame.UntilCameraStill(8f);
         yield return QaGame.Frames(10);
         r.Assert(id + ".click", Owner, left && !isIn(), left ? "left the view" : "still in the view after the click", "a click on the plate leaves the view");
