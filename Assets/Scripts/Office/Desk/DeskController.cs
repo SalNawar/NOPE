@@ -509,8 +509,12 @@ public sealed partial class DeskController : MonoBehaviour
         IPaperDock over = DockAt(PaperFootprint(paper, settled), settled.y);
         bool overMachine = over != null && MachineIntake.Accepts(over.Machine, feed);
         // A desk paper with no verdict yet is not taken at the counter (DropOutcome.NotStamped): it is held clear of the counter, so the release does not push it off (Saleh item 14).
-        bool offCounter = _state.ZoneOf(paper.Index) == DeskZone.Desk && !(stamps != null && stamps.HasVerdict);
-        return Inward(footprint, at, grow, paper.Zone == DeskZone.Desk, where, overMachine, null, offCounter, feed);
+        bool verdict = stamps != null && stamps.HasVerdict;
+        bool offCounter = _state.ZoneOf(paper.Index) == DeskZone.Desk && !verdict;
+        // Once the passport carries its verdict the counter takes any paper: it is not held back on its way there, so in the desk view
+        // the passport follows the pointer up onto the counter strip instead of stopping at the mat's top and jumping 150 px once the
+        // pointer crosses the counter's edge (the owner's video of 2026-12-02). A drop short of the counter still comes to rest by Rest.
+        return Inward(footprint, at, grow, paper.Zone == DeskZone.Desk, where, overMachine || verdict, null, offCounter, feed);
     }
 
     /// <summary>PaperBound's buffer (a paper's four corners).</summary>
