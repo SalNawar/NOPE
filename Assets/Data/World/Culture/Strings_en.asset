@@ -2849,6 +2849,10 @@ MonoBehaviour:
     text: INSPECT
     gloss: 0
     tier: 0
+  - key: controls.inspectTabOn
+    text: INSPECT ON
+    gloss: 0
+    tier: 0
   - key: stamp.zone.handBack
     text: "\u25B2  HAND BACK  \u25B2"
     gloss: 0
