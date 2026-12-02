@@ -1,0 +1,65 @@
+{
+  "name": "city_view_quiet",
+  "owner": "CITY-QUIET",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "city_view_quiet (owner 2026-12-02: moving the mouse in the city view triggers the desk stuff's sfx): day 1 with the traveller's papers on the desk, quietSweep sweeps the pointer by real input over the whole screen for 3 s in the city view (A), the PC view (Q) and the switchboard view (S). Pass: quiet.city, quiet.pc, quiet.board: no desk cue asked of the sound bank and no desk click box moved or resized. The measured text names the cues."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "n": 60
+    },
+    {
+      "op": "quietSweep",
+      "text": "city"
+    },
+    {
+      "op": "still",
+      "name": "after_city"
+    },
+    {
+      "op": "quietSweep",
+      "text": "pc"
+    },
+    {
+      "op": "still",
+      "name": "after_pc"
+    },
+    {
+      "op": "quietSweep",
+      "text": "board"
+    },
+    {
+      "op": "still",
+      "name": "after_board"
+    }
+  ]
+}
