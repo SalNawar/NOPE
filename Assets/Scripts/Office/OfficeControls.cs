@@ -78,6 +78,9 @@ public sealed class OfficeControls : MonoBehaviour
     private Button _inspectPlate;
     private CanvasGroup _inspectGroup;
     private Image _inspectFace;
+    private Button _backPlate;
+    private CanvasGroup _backGroup;
+    private TMP_Text _backKey;
 
     /// <summary>The INSPECT plate's face while inspect mode is on (warm bone: a lit key, no neon).</summary>
     private static readonly Color InspectLit = new Color(1f, 0.88f, 0.6f);
@@ -95,7 +98,85 @@ public sealed class OfficeControls : MonoBehaviour
         LabelPcTab(false);
     }
 
-    private void Start() => BuildInspectPlate();
+    private void Start()
+    {
+        BuildInspectPlate();
+        BuildBackPlates();
+    }
+
+    /// <summary>
+    /// The BACK plate (the same word, look and place in every view that is not the office view): a copy of the STAMPS tab's plate in the top right
+    /// corner (ChromeLayout.BackPlate). The desk view and the city view each adopt one and fade it as they faded their own back control; this class owns
+    /// the one for the PC and the switchboard. A click does what Esc does (BackOut).
+    /// </summary>
+    private void BuildBackPlates()
+    {
+        if (stamps == null || stamps.TabRect == null)
+            return;
+        if (deskView != null)
+            deskView.AdoptBack(MakeBackPlate("DeskViewBack", ControlRules.BackKey, out _));
+        if (cityView != null)
+            cityView.AdoptBack(MakeBackPlate("CityBack", ControlRules.BackKey, out _));
+        _backPlate = MakeBackPlate("BackPlate", ControlRules.BackKey, out _backKey);
+        _backGroup = _backPlate.GetComponent<CanvasGroup>();
+        _backGroup.alpha = 0f;
+        _backGroup.blocksRaycasts = _backGroup.interactable = false;
+        _backPlate.gameObject.SetActive(true);
+    }
+
+    private Button MakeBackPlate(string plateName, string keyText, out TMP_Text keyLabel)
+    {
+        RectTransform source = stamps.TabRect;
+        Transform overlay = pcTab != null ? pcTab.transform.parent : source.parent;
+        GameObject copy = Instantiate(source.gameObject, overlay);
+        copy.name = plateName;
+        var rect = (RectTransform)copy.transform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 1f);
+        rect.anchoredPosition = new Vector2(-ChromeLayout.BackPlateInsetRight, -ChromeLayout.BackPlateInsetTop);
+        rect.sizeDelta = new Vector2(ChromeLayout.BackPlateWidth, ChromeLayout.BackPlateTall);
+        rect.SetAsLastSibling(); // on top of the open PC frame, as the PC tab is
+
+        Transform label = copy.transform.Find("Label");
+        if (label != null)
+        {
+            TMP_Text text = label.GetComponent<TMP_Text>();
+            ThemeTag tag = text.GetComponent<ThemeTag>();
+            if (tag != null)
+                tag.Configure(tag.Role, tag.Part, "controls.backTab", tag.BaseStyle, tag.TextKind, tag.ShrinkToFit);
+            if (text.TryGetComponent(out KeyedText keyed))
+                keyed.Configure("controls.backTab", "{0}"); // the copy keeps the STAMPS tab's KeyedText: re-key it
+            text.text = UiText.Get("controls.backTab");
+        }
+        keyLabel = null;
+        Transform cap = copy.transform.Find("Keycap");
+        if (cap != null)
+        {
+            keyLabel = cap.GetComponentInChildren<TMP_Text>();
+            keyLabel.text = keyText;
+        }
+        CanvasGroup group = copy.TryGetComponent(out CanvasGroup found) ? found : copy.AddComponent<CanvasGroup>();
+        group.alpha = 0f; // the copy keeps the STAMPS tab's fade: each view sets its own
+        group.blocksRaycasts = group.interactable = false;
+        Button button = copy.GetComponent<Button>();
+        button.interactable = true;
+        button.onClick.RemoveAllListeners();
+        button.onClick.AddListener(() => BackOut());
+        copy.SetActive(false);
+        return button;
+    }
+
+    /// <summary>The PC and the switchboard have no view of their own to show a plate: it shows while either is up, printed with Q on the PC (Esc never leaves it) and Esc on the board.</summary>
+    private void ShowBackPlate()
+    {
+        if (_backPlate == null)
+            return;
+        ControlState s = State();
+        bool shown = !s.Newsletter && (s.PcOpen || s.Switchboard);
+        _backGroup.alpha = shown ? 1f : 0f;
+        _backGroup.blocksRaycasts = _backGroup.interactable = shown;
+        if (_backKey != null)
+            _backKey.text = s.PcOpen ? ControlRules.PcKey : ControlRules.BackKey;
+    }
 
     /// <summary>
     /// The INSPECT plate: a copy of the STAMPS tab's plate (the same kit skin and
@@ -212,6 +293,7 @@ public sealed class OfficeControls : MonoBehaviour
     /// <summary>Polls the back-out (Esc, the right mouse button) and the office's keys, once per press.</summary>
     private void Update()
     {
+        ShowBackPlate();
         if (InputGate.Blocked)
             return;
         Keyboard kb = Keyboard.current;
@@ -313,8 +395,9 @@ public sealed class OfficeControls : MonoBehaviour
         _pcLive = live;
         if (pcTab != null)
         {
-            if (pcTab.gameObject.activeSelf != live)
-                pcTab.gameObject.SetActive(live);
+            bool shown = live && !pcOpen; // on the PC the BACK plate is the one way out
+            if (pcTab.gameObject.activeSelf != shown)
+                pcTab.gameObject.SetActive(shown);
             pcTab.interactable = live;
         }
         if (pcOpen != _pcShownOpen)

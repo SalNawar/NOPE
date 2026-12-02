@@ -2841,6 +2841,10 @@ MonoBehaviour:
     text: OFFICE VIEW
     gloss: 0
     tier: 1
+  - key: controls.backTab
+    text: BACK
+    gloss: 0
+    tier: 1
   - key: controls.stampsTab
     text: DESK VIEW
     gloss: 0

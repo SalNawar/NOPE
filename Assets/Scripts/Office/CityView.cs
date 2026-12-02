@@ -203,6 +203,21 @@ public sealed class CityView : MonoBehaviour
     }
 
     /// <summary>The CanvasGroup on <paramref name="go"/> (added when it has none).</summary>
+    /// <summary>Replaces the "Desk" back button with <paramref name="plate"/>, the BACK plate of every view (OfficeControls): this view keeps showing and fading it as before.</summary>
+    public void AdoptBack(Button plate)
+    {
+        if (plate == null)
+            return;
+        if (backButton != null)
+        {
+            backButton.gameObject.SetActive(false);
+            Destroy(backButton.gameObject);
+        }
+        backButton = plate;
+        _backGroup = GroupOf(plate.gameObject);
+        plate.gameObject.SetActive(false);
+    }
+
     private static CanvasGroup GroupOf(GameObject go) => go.TryGetComponent(out CanvasGroup group) ? group : go.AddComponent<CanvasGroup>();
 
     /// <summary>Takes <paramref name="group"/> into the faded controls (once; a pull tab when <paramref name="isChrome"/>).</summary>

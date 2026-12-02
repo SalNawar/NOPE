@@ -2593,6 +2593,10 @@ MonoBehaviour:
     text: "B\xDCRO"
     gloss: 0
     tier: 0
+  - key: controls.backTab
+    text: "ZUR\xDCCK"
+    gloss: 0
+    tier: 0
   - key: controls.stampsTab
     text: STEMPEL
     gloss: 0

@@ -204,6 +204,9 @@ public static class ControlRules
     /// <summary>The way back from the city view as printed on its pull tab's keycap.</summary>
     public const string CityBackKey = "D";
 
+    /// <summary>The key printed on the BACK plate in every view except the PC (Esc backs out; on the PC only Q leaves, so the plate prints <see cref="PcKey"/> there).</summary>
+    public const string BackKey = "ESC";
+
     /// <summary>The back-out as printed on the card and the hints.</summary>
     public const string BackKeys = "Right-click, Esc";
 

@@ -28,6 +28,9 @@ public static class ChromeLayout
     /// <summary>The INSPECT plate in the bottom right corner (the mouse's way into inspect mode, over a SPACE keycap; it lies in the bottom band a lifted paper keeps clear): its width and height and its inset from the right and bottom edges.</summary>
     public const float InspectPlateWidth = 240f, InspectPlateTall = 64f, InspectPlateInset = 12f;
 
+    /// <summary>The BACK plate in the top right corner, the same in every view that is not the office view (the desk view, the PC, the switchboard, the city view): its width, height and inset from the right and top edges.</summary>
+    public const float BackPlateWidth = 236f, BackPlateTall = 64f, BackPlateInsetRight = 24f, BackPlateInsetTop = 16f;
+
     /// <summary>The guide's plate as the builder lays it: its width and height, and its margin from the top-left corner.</summary>
     public const float GuidePlateWidth = 720f, GuidePlateTall = 168f, GuidePlateMargin = 16f;
 
@@ -79,6 +82,10 @@ public static class ChromeLayout
     public static Box InspectPlate(float canvasWidth, float canvasHeight) =>
         new Box(canvasWidth - InspectPlateInset - InspectPlateWidth, canvasHeight - InspectPlateInset - InspectPlateTall,
                 canvasWidth - InspectPlateInset, canvasHeight - InspectPlateInset);
+
+    /// <summary>The BACK plate on a canvas <paramref name="canvasWidth"/> wide.</summary>
+    public static Box BackPlate(float canvasWidth) =>
+        new Box(canvasWidth - BackPlateInsetRight - BackPlateWidth, BackPlateInsetTop, canvasWidth - BackPlateInsetRight, BackPlateInsetTop + BackPlateTall);
 
     /// <summary>The guide's quiet plate: docked in the top-left corner at <see cref="QuietMargin"/>, <see cref="QuietPlateScale"/> of the builder's plate.</summary>
     public static Box QuietPlate() =>
