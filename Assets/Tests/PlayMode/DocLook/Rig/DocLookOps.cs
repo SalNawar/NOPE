@@ -202,8 +202,9 @@ public static partial class DocLookOps
 
     /// <summary>
     /// doc-read-close (D65) in inspect mode: the pointer jumps onto each desk
-    /// paper in turn (a point where that paper is on top), stays <c>f</c>
-    /// seconds (0.5 by default), then jumps into the bottom band and stays as
+    /// paper in turn (a point where that paper is on top) and clicks it (hover
+    /// never lifts since 2026-12-02), stays <c>f</c> seconds (0.5 by default),
+    /// clicks again to put it back, then jumps into the bottom band and stays as
     /// long. Asserts <c>readLift.&lt;name&gt;</c>: a lifted paper other than the
     /// open passport fills the frame (read-lift-size: the room above the band on
     /// the axis that limits first); its smallest value is marked in the detail
@@ -240,6 +241,8 @@ public static partial class DocLookOps
             }
             Rect rest = SheetRect(paper, camera);
             yield return runner.Input.MoveTo(on, 1);
+            // hover never lifts (the owner, 2026-12-02: "its hovering that makes it big"): a click lifts the paper to read
+            yield return runner.Input.Play(QaPaths.Click(on));
             var up = new List<Rect>();
             int most = 0;
             for (float end = Time.unscaledTime + hold; Time.unscaledTime < end;)
@@ -275,8 +278,9 @@ public static partial class DocLookOps
             // text "key": inspect mode ends with the paper lifted (SPACE), then starts again for the next paper
             if (step.text == "key")
                 yield return runner.Input.Tap(UnityEngine.InputSystem.Key.Space);
-            else
-                yield return runner.Input.MoveTo(away, 1);
+            // the click-lift stays until the next click: a click where the pointer pressed puts it back (on the lifted paper, or a press elsewhere)
+            yield return runner.Input.Play(QaPaths.Click(on));
+            yield return runner.Input.MoveTo(away, 1);
             var down = new List<Rect>();
             for (float end = Time.unscaledTime + hold; Time.unscaledTime < end;)
             {

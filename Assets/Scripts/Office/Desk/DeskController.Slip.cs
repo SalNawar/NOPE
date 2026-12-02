@@ -57,7 +57,6 @@ public sealed partial class DeskController
         drag.DragBegan += SlipDragBegan;
         drag.DragEnded += SlipDragEnded;
         drag.DragCancelled += SlipDragCancelled;
-        drag.Bound = at => PaperBound(paper, at);
         paper.Clicked += SlipClicked;
 
         _slip = paper;
@@ -107,7 +106,6 @@ public sealed partial class DeskController
     private void SlipDragBegan(DeskDraggable drag)
     {
         _slipHeld = true;
-        _held.PickUp();
         _stack.BringToFront(SlipId);
         ApplyStack();
     }

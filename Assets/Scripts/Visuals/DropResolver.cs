@@ -161,9 +161,13 @@ public static class DropResolver
     /// The corners must be taken in the frame the view is posed on: in a frame
     /// turned against it (the office camera's line to the scanner, 27 degrees
     /// off) the rectangle inside them shrank to a band 10 cm deep, and every
-    /// rest's depth was put at its middle.
+    /// rest's depth was put at its middle. With <paramref name="mat"/> (the
+    /// mat in the same frame) the area is also wholly on the mat (desk-drag-feel
+    /// R4, Saleh 2026-12-02: a thing let go off the mat goes back onto it, never
+    /// onto the rack or a counter object); where the mat leaves nothing, the
+    /// area without it.
     /// </summary>
-    public static DeskRect Area(DeskRect desk, float far, IReadOnlyList<(float x, float y)> view)
+    public static DeskRect Area(DeskRect desk, float far, IReadOnlyList<(float x, float y)> view, DeskRect? mat = null)
     {
         float left = desk.CentreX - desk.Width / 2f, right = desk.CentreX + desk.Width / 2f;
         float near = desk.CentreY - desk.Height / 2f;
@@ -177,6 +181,13 @@ public static class DropResolver
         }
         if (right <= left || far <= near)
             return desk;
+        if (mat is DeskRect m)
+        {
+            float l = Math.Max(left, m.CentreX - m.Width / 2f), r = Math.Min(right, m.CentreX + m.Width / 2f);
+            float n = Math.Max(near, m.CentreY - m.Height / 2f), f = Math.Min(far, m.CentreY + m.Height / 2f);
+            if (r > l && f > n)
+                return new DeskRect((l + r) / 2f, (n + f) / 2f, r - l, f - n);
+        }
         return new DeskRect((left + right) / 2f, (near + far) / 2f, right - left, far - near);
     }
 
