@@ -73,6 +73,8 @@ public static class HandbackDeskOps
         CaseInstance inst = game != null ? game.ActiveCase : null;
         Log(runner, $"== handbackDesk {name} ({mode}) at {Screen.width}x{Screen.height}: passport {paper.Index}, rest height {h0 * scale:0.0} px@1080, press point ({on.x:0},{on.y:0}) meets {Where(QaGame.TopAt(on))}, inspect {paper.Inspecting}");
 
+        if (mode == "drag")
+            Log(runner, "   counter zone by screen height at x 0.5 and 0.83: " + ZoneRow(cam));
         runner.Recorder.CaptureWidth = SeqRecorder.DefaultWidth;
         runner.Recorder.Begin(Path.Combine(runner.OutDir, "seq", name));
         int old = Time.captureFramerate;
@@ -265,7 +267,7 @@ public static class HandbackDeskOps
             Vector3 hp = cam.WorldToScreenPoint(heldPoint);
             s.HeldPx = hp.z > 0f ? Vector2.Distance(new Vector2(hp.x, hp.y), s.Pointer) : 9999f;
         }
-        s.State = string.Format(CultureInfo.InvariantCulture, "over {0} on {1} pinned {2} alone {3} insp {4} hold {5} drag {6} zone {7} top {8}",
+        s.State = string.Format(CultureInfo.InvariantCulture, "over {0} pointerOn {1} pinned {2} alone {3} insp {4} hold {5} drag {6} zone {7} top {8}",
             Flag(paper, "_over"), Flag(paper, "_pointerOn"), Flag(paper, "_pinned"), Flag(paper, "_alone"), paper.Inspecting ? 1 : 0,
             HoldRegistry.Desk.IsHolding ? 1 : 0, drag != null && drag.IsDragging ? 1 : 0, paper.Zone, Where(QaGame.TopAt(input.Position)));
         return s;
@@ -284,7 +286,33 @@ public static class HandbackDeskOps
                 Log(runner, string.Format(CultureInfo.InvariantCulture, "   frame {0} {1}: {2} active {3} enabled {4} visible {5} layer {6} bounds {7}", n, leg, r.name, r.gameObject.activeInHierarchy, r.enabled, r.isVisible, r.gameObject.layer, r.bounds));
     }
 
-    private static int Flag(object o, string field) => QaGame.Field(o, field) is bool b && b ? 1 : 0;
+    /// <summary>Which screen heights (shares, y up) the desk counts as the counter (DeskCounter.Contains of the pointer's point on the desk plane), at two columns.</summary>
+    private static string ZoneRow(Camera cam)
+    {
+        var desk = QaGame.Find<DeskController>();
+        var counter = desk != null ? QaGame.Field(desk, "counter") as DeskCounter : null;
+        var surface = desk != null ? QaGame.Field(desk, "surface") as DeskSurface : null;
+        if (counter == null || surface == null)
+            return "no counter or surface";
+        var parts = new List<string>();
+        foreach (float x in new[] { 0.5f, 0.83f })
+            for (float y = 0.5f; y <= 0.96f; y += 0.05f)
+                parts.Add(surface.TryProject(cam, new Vector2(x * Screen.width, y * Screen.height), out Vector3 w)
+                    ? string.Format(CultureInfo.InvariantCulture, "({0:0.00},{1:0.00}){2}", x, y, counter.Contains(w) ? "C" : "d") : "(no)");
+        return string.Join(" ", parts);
+    }
+
+    private static int Flag(object o, string field)
+    {
+        try
+        {
+            return QaGame.Field(o, field) is bool b && b ? 1 : 0;
+        }
+        catch (MissingFieldException)
+        {
+            return -1; // a field the code under test no longer has
+        }
+    }
 
     private static bool Overlaps(Rect? a, Rect? b) => a is Rect x && b is Rect y && x.Overlaps(y);
 
