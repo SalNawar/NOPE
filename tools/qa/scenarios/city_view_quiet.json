@@ -39,6 +39,33 @@
     },
     {
       "op": "quietSweep",
+      "text": "city",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "after_city_reading"
+    },
+    {
+      "op": "quietSweep",
+      "text": "pc",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "after_pc_reading"
+    },
+    {
+      "op": "quietSweep",
+      "text": "board",
+      "n": 1
+    },
+    {
+      "op": "still",
+      "name": "after_board_reading"
+    },
+    {
+      "op": "quietSweep",
       "text": "city"
     },
     {
