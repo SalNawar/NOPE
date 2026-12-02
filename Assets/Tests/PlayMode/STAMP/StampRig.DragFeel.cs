@@ -497,6 +497,13 @@ public static partial class StampRig
                 var hits = new List<UnityEngine.EventSystems.RaycastResult>();
                 UnityEngine.EventSystems.EventSystem.current.RaycastAll(new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) { position = press }, hits);
                 string under = string.Join(", ", hits.Take(4).Select(h => string.Format(CultureInfo.InvariantCulture, "{0}/{1} d{2:0.0000}", h.gameObject.transform.parent != null ? h.gameObject.transform.parent.name : "-", h.gameObject.name, h.distance)));
+                // TEMP diag: every enabled box the rig counts on the ray (name, layer, distance), and a still of the press
+                Ray probeRay = cam.ScreenPointToRay(press);
+                string boxes = string.Join(", ", all.SelectMany(o => o.T.GetComponentsInChildren<BoxCollider>(true).Where(b => b.enabled && b.gameObject.activeInHierarchy && RayBox(probeRay, b.transform, b.center, b.size, out _))
+                    .Select(b => { RayBox(probeRay, b.transform, b.center, b.size, out float bd); return string.Format(CultureInfo.InvariantCulture, "{0}:{1}/L{2} d{3:0.0000}", o.Label, b.name, b.gameObject.layer, bd); })));
+                runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"probe_{(desk ? "desk" : "office")}_{t.Label}_{how}.png"));
+                yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
+                under += " || rig boxes: " + boxes;
                 var before = all.ToDictionary(o => o, o => o.T.position);
                 bool began = false;
                 FeelThing moved = null;
