@@ -251,7 +251,7 @@ public sealed class BoothCoordinator : MonoBehaviour
         if (stampTray != null)
             stampTray.SetLive(first.StampsLive, first.PropsLive, first.ToolsLive);
         if (inspect != null)
-            inspect.SetLive(first.InspectLive);
+            inspect.SetLive(first.InspectLive, _phase == BoothPhase.TravellerAtDesk);
         if (deskView != null && !first.DeskViewAllowed)
             deskView.Return();
 
