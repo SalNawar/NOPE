@@ -53,8 +53,8 @@ public static class ViewPeekRules
     /// <summary>Seconds of the lean's ease, there and back: the 68 degree lean up turns at most about 7.6 degrees a frame at 30 fps (0.25 s gave 8.8 for a 44 degree lean).</summary>
     public const float EaseSeconds = 0.45f;
 
-    /// <summary>How far the camera leans toward the peeked view (0 home, 1 the whole way): up far enough that the traveller's face shows (the painted hall reads only near the office pose), down far enough that the papers read.</summary>
-    public static float Depth(PeekTo target) => target == PeekTo.Office ? 0.85f : target == PeekTo.Desk ? 0.55f : 0f;
+    /// <summary>How far the camera leans toward the peeked view (0 home, 1 the whole way): up far enough that the traveller's face shows (the painted hall reads only near the office pose); down far enough that the flat back of the painted hall leaves the frame and the papers read.</summary>
+    public static float Depth(PeekTo target) => target == PeekTo.Office ? 0.85f : target == PeekTo.Desk ? 0.7f : 0f;
 
     /// <summary>The view the edge under the pointer leads to: <paramref name="y"/> is the pointer's height as a share of the screen (0 at the bottom); <paramref name="band"/> the share that counts as the edge.</summary>
     public static PeekTo EdgeAt(bool deskView, float y, float band)

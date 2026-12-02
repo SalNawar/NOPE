@@ -22,6 +22,9 @@ public sealed class ViewPeek : MonoBehaviour
     /// <summary>A press that moves farther than this (px) before its release is a drag, not a click.</summary>
     private const float ClickSlop = 10f;
 
+    /// <summary>How long each tag of a moving lean covers (real seconds); it is renewed each frame the lean moves.</summary>
+    private const float TagSeconds = 0.25f;
+
     private DeskView _view;
     private CinemachineCamera _office, _desk;
     private ViewPeekLean _officeLean, _deskLean;
@@ -123,11 +126,12 @@ public sealed class ViewPeek : MonoBehaviour
             _from = home.Weight;
             _to = to;
             _t = 0f;
-            if (!Mathf.Approximately(_from, _to))
-                QaSignals.TagCamera(CameraMoveCause.ViewKey, ViewPeekRules.EaseSeconds + 0.1f); // the tag covers the last eased frame too
         }
         _t += dt;
-        home.Weight = ViewPeekRules.Ease(_from, _to, _t, UiMotion.Amount.Still ? 0f : ViewPeekRules.EaseSeconds);
+        float weight = ViewPeekRules.Ease(_from, _to, _t, UiMotion.Amount.Still ? 0f : ViewPeekRules.EaseSeconds);
+        if (weight != home.Weight)
+            QaSignals.TagCamera(CameraMoveCause.ViewKey, TagSeconds); // renewed each moving frame: the logger counts real seconds, the ease the game's
+        home.Weight = weight;
     }
 
     /// <summary>Opens the papers for a pick while a peek down in inspect mode shows them, and tells the desk (its tint and its pick follow DeskView.PapersOpen).</summary>
