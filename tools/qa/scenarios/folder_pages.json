@@ -1,0 +1,185 @@
+{
+ "name": "folder_pages",
+ "owner": "folder-one-font",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "folder_pages (folder-one-font, Saleh 2026-12-02: 'fonts are different sizes'). Opens every GUIDE page, every RULES page and the PAPERS page of the rulebook folder on day 1 and on day 21 (jump by cheat), at 1920x1080 and 1280x1024, takes a still of each and asserts: one title size and one body size per kind in every state, no text leaves the sheet, no painted rule crosses a text line. RIG HELP: the folder is turned by game calls (ShowPage, OpenGuide)."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "Tutorial",
+   "n": 0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "deskViewClick",
+   "text": "mat",
+   "name": "folder"
+  },
+  {
+   "op": "wait",
+   "f": 30
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 20
+  },
+  {
+   "op": "folderPages",
+   "name": "d1"
+  },
+  {
+   "op": "camres",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 10
+  },
+  {
+   "op": "folderPages",
+   "name": "d1_1280"
+  },
+  {
+   "op": "call",
+   "target": "RunManager.LoadTitleScene"
+  },
+  {
+   "op": "wait",
+   "n": 2
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "jumpday",
+   "n": 21
+  },
+  {
+   "op": "flowSettled",
+   "f": 120
+  },
+  {
+   "op": "dayGate",
+   "text": "briefing",
+   "n": 21,
+   "f": 120,
+   "name": "d21_briefing_shown"
+  },
+  {
+   "op": "waitOffice",
+   "n": 21,
+   "f": 30
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "dayGate",
+   "text": "shift",
+   "f": 30,
+   "name": "d21_briefing_closed"
+  },
+  {
+   "op": "cheat",
+   "name": "Tutorial",
+   "n": 0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "dayGate",
+   "text": "traveller",
+   "f": 90,
+   "name": "d21_traveller_1_arrived"
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "deskViewClick",
+   "text": "mat",
+   "name": "folder21"
+  },
+  {
+   "op": "wait",
+   "f": 30
+  },
+  {
+   "op": "key",
+   "key": "Space"
+  },
+  {
+   "op": "wait",
+   "f": 20
+  },
+  {
+   "op": "folderPages",
+   "name": "d21"
+  },
+  {
+   "op": "camres",
+   "w": 1280,
+   "h": 1024
+  },
+  {
+   "op": "wait",
+   "f": 10
+  },
+  {
+   "op": "folderPages",
+   "name": "d21_1280"
+  }
+ ]
+}

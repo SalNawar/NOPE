@@ -210,7 +210,8 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
     private MaterialPropertyBlock _block;
     private bool _inspecting;
     private IReadOnlyList<GuideSheet> _sheets = Array.Empty<GuideSheet>();
-    private int _sheet;
+    private int _sheet, _laidSheet = -1;
+    private string _laidBody;
 
     /// <summary>The GUIDE page's number.</summary>
     public const int GuidePageIndex = 2;
@@ -328,6 +329,7 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             folderCover.ShutChanged += ShowShut;
         if (card != null)
             card.onClick.AddListener(() => Open());
+        ApplyType();
         PrintLabels();
         CultureThemeService.LabelsChanged += PrintLabels;
         for (int i = 0; i < rows.Length; i++)
@@ -360,9 +362,9 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
         }
         SetSealsIntroduced(false);
         if (guidePrev != null)
-            guidePrev.onClick.AddListener(() => OpenGuide(_sheet - 1));
+            guidePrev.onClick.AddListener(() => GuideStep(-1));
         if (guideNext != null)
-            guideNext.onClick.AddListener(() => OpenGuide(_sheet + 1));
+            guideNext.onClick.AddListener(() => GuideStep(1));
         if (drag != null)
         {
             drag.Init(surface);
@@ -377,6 +379,8 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
     {
         if (_laidHidden)
             Paginate(_ruleSheet);
+        if (Page == GuidePageIndex && _sheets.Count > 0)
+            PrintGuideBody(_sheets[Mathf.Clamp(_sheet, 0, _sheets.Count - 1)].Body); // laid again: a hidden text's pages are not to be trusted
     }
 
     /// <summary>True when the rules were last laid while the folder was hidden.</summary>
@@ -766,7 +770,7 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             if (rows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text ruleText)
                 text.fontSize = ruleText.fontSizeMax;
             text.enableAutoSizing = false;
-            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.textWrappingMode = TextWrappingModes.Normal; // a long label wraps onto the next rule (LayPapers)
             text.color = _inspecting ? inspectInk : rowInk;
         }
     }
@@ -795,13 +799,7 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             if (paperRows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text text)
                 text.text = UiText.Format(key, UiText.DocumentWord(open[r].Label));
         }
-        float fit = 1f; // the widest label sets one size for every row (none runs past its box; Floor-like shrink only when a label is long)
-        for (int r = 0; r < _paperIds.Count; r++)
-            if (paperRows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text t && t.rectTransform.sizeDelta.x > 0f)
-                fit = Mathf.Min(fit, t.rectTransform.sizeDelta.x / Mathf.Max(0.0001f, t.GetPreferredValues(t.text, 0f, 0f).x));
-        for (int r = 0; r < _paperIds.Count; r++)
-            if (paperRows[r].GetComponentInChildren<TMP_Text>(true) is TMP_Text t)
-                t.fontSize *= fit;
+        LayPapers(_paperIds.Count); // one size for every row: a long label wraps onto the next rule
         if (papersNone != null)
             papersNone.gameObject.SetActive(_paperIds.Count == 0);
     }
@@ -1026,10 +1024,8 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             }
             if (bottom >= pageBottom - 0.0001f && OnSheet(count))
                 return true;
-            if (share <= RowTextLeast + 0.001f || (share <= RowTextFloor + 0.001f && !final && count > 1))
-                return false;
-            if (share > TextFit.Floor + 0.001f && share - 0.05f < TextFit.Floor)
-                share = TextFit.Floor + 0.05f; // the next step lands on the floor before it goes under it
+            if (share <= RowTextFloor + 0.001f)
+                return false; // one size for every rule (folder-one-font): what does not fit goes to the next sheet, a text never shrinks
         }
     }
 
@@ -1082,6 +1078,8 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
     /// <summary>Turns to the GUIDE at sheet <paramref name="index"/> (clamped to the sheets).</summary>
     public void OpenGuide(int index)
     {
+        if (index != _sheet)
+            _sub = 0;
         _sheet = Mathf.Clamp(index, 0, Mathf.Max(0, _sheets.Count - 1));
         ShowPage(GuidePageIndex);
     }
@@ -1110,19 +1108,20 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
         GuideSheet sheet = any ? _sheets[Mathf.Clamp(_sheet, 0, _sheets.Count - 1)] : default;
         if (guideTitle != null)
             guideTitle.text = sheet.Title ?? string.Empty;
-        if (guideBody != null)
+        if (_laidSheet != _sheet || _laidBody != sheet.Body)
         {
-            guideBody.text = sheet.Body ?? string.Empty;
-            TmpFormText.Unbreak(guideBody, guideBody.rectTransform.sizeDelta.x, shrink: false); // auto-sized: only cut, never shrunk again on every sheet
+            _laidSheet = _sheet;
+            _laidBody = sheet.Body;
+            PrintGuideBody(sheet.Body);
         }
         if (guideNumber != null)
-            guideNumber.text = any ? UiText.Format("desk.guide.page", _sheet + 1, _sheets.Count) : string.Empty;
+            guideNumber.text = !any ? string.Empty : UiText.Format("desk.guide.page", _sheet + 1, _sheets.Count) + (_subCount > 1 ? $"  ({_sub + 1}/{_subCount})" : string.Empty);
         if (guideNew != null)
             guideNew.SetActive(any && sheet.IsNew);
         if (guidePrev != null)
-            guidePrev.gameObject.SetActive(_sheet > 0);
+            guidePrev.gameObject.SetActive(_sheet > 0 || _sub > 0);
         if (guideNext != null)
-            guideNext.gameObject.SetActive(_sheet < _sheets.Count - 1);
+            guideNext.gameObject.SetActive(_sheet < _sheets.Count - 1 || _sub < _subCount - 1);
         if (any)
             GuideRead?.Invoke(sheet.Id);
     }
