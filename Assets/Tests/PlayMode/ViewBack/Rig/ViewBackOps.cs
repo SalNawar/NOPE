@@ -31,6 +31,13 @@ public static class ViewBackOps
     private static Button Plate(string plateName) =>
         UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude).FirstOrDefault(b => b.name == plateName);
 
+    /// <summary>The object at <paramref name="path"/>, or null when none is loaded (GameObjectAt throws).</summary>
+    private static GameObject Loaded(string path)
+    {
+        try { return QaGame.GameObjectAt(path); }
+        catch (Exception) { return null; }
+    }
+
     private static bool Over(Rect a, Rect b) => a.xMin < b.xMax && b.xMin < a.xMax && a.yMin < b.yMax && b.yMin < a.yMax;
 
     private static IEnumerator StillOf(QaRunner r, string name)
@@ -101,7 +108,7 @@ public static class ViewBackOps
         {
             var list = new List<(string, Rect)>();
             foreach (string path in new[] { "InspectPlate", "StampBar/Tab", "PcTab", "CityLook", "GuidePrompt/Plate" })
-                if (QaGame.GameObjectAt(path) is GameObject go && QaGame.ScreenRect(go) is Rect rect)
+                if (Loaded(path) is GameObject go && QaGame.ScreenRect(go) is Rect rect)
                     list.Add((path, rect));
             return list;
         }
