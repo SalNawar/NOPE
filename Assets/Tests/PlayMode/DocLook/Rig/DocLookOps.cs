@@ -269,8 +269,9 @@ public static partial class DocLookOps
             float bottomPx = ((DeskConfigSO)QaGame.Field(paper, "_config")).readClose.bottomMargin * Screen.height;
             // D81 part D: an open passport lifts until the page under the click fills the height (the whole booklet passes the screen's edge): its bars are 20 px values and 12 px labels at 1080 lines (15 and 10 under)
             bool booklet = (FormFrame)QaGame.Field(paper, "_frame") == FormFrame.Booklet;
-            float fitMargin = 0.06f * Screen.height; // lift-fit (the owner, 2026-12-03: "too zoomed in"): the room is inside a margin of 6 % of the screen's height at the top and each side
-            bool fills = !booklet && (top.width >= (Screen.width - 2f * fitMargin) * 0.97f || top.height >= (Screen.height - fitMargin - bottomPx) * 0.97f);
+            // lift-fit (the owner, 2026-12-03: "too zoomed in"): the room is inside a margin of 6 % of the screen's height at the top and 2.5 % of its width at each side
+            float fitMargin = 0.06f * Screen.height, fitSide = 0.025f * Screen.width;
+            bool fills = !booklet && (top.width >= (Screen.width - 2f * fitSide) * 0.97f || top.height >= (Screen.height - fitMargin - bottomPx) * 0.97f);
             float valueBarNow = booklet ? (big ? 20f : 15f) : valueBar, labelBarNow = booklet ? (big ? 12f : 10f) : labelBar;
             float upStep = MostStep(rest, up);
             int frames = up.FindIndex(r => Travel(r, top) <= 0.02f * Mathf.Max(1f, Travel(rest, top))) + 1;
@@ -310,8 +311,8 @@ public static partial class DocLookOps
             }
             if (top.xMin < 7f || top.xMax > Screen.width - 7f || (!booklet && top.yMax > Screen.height - 7f)) // lift-whole-2: whole, with a margin of 8 px (an open passport lets its other page pass the edge)
                 wrong.Add($"{paper.name} leaves the screen (8 px margin)");
-            if (!booklet && (top.xMin < fitMargin - 1f || top.xMax > Screen.width - fitMargin + 1f || top.yMax > Screen.height - fitMargin + 1f))
-                wrong.Add($"{paper.name} lies inside the {fitMargin:0} px margin (left {top.xMin:0}, right {Screen.width - top.xMax:0}, top {Screen.height - top.yMax:0})");
+            if (!booklet && (top.xMin < fitSide - 1f || top.xMax > Screen.width - fitSide + 1f || top.yMax > Screen.height - fitMargin + 1f))
+                wrong.Add($"{paper.name} lies inside the margin ({fitMargin:0} px top, {fitSide:0} px sides; left {top.xMin:0}, right {Screen.width - top.xMax:0}, top {Screen.height - top.yMax:0})");
             if (!booklet && top.yMin < bottomPx - 1f)
                 wrong.Add($"{paper.name} bottom {top.yMin:0} px under the band {bottomPx:0} px");
             if (most > 1)

@@ -301,6 +301,25 @@ public sealed class PaperCover : MonoBehaviour
             front.enabled = shown;
     }
 
+    private static readonly int ClipId = Shader.PropertyToID("_Clip");
+    private MaterialPropertyBlock _clipBlock;
+
+    /// <summary>lift-fit: cuts the open front half away from its free edge in toward the spine by <paramref name="share"/> (0 none, 1 all), so the visa page leaves a lifted data page's margin over the lift, not in one frame (DeskDocument.ShowAlone).</summary>
+    public void CutFront(float share)
+    {
+        if (front == null)
+            return;
+        // DocumentCel cuts where a x + b y > c: here where y < line (the hinge's space: the free edge at minus the visa page's height, the spine at 0)
+        float line = share > 0f ? -_coverSize.y * (1f - share) : -10f;
+        _clipBlock ??= new MaterialPropertyBlock();
+        for (int i = 0; i < front.sharedMaterials.Length; i++)
+        {
+            front.GetPropertyBlock(_clipBlock, i);
+            _clipBlock.SetVector(ClipId, new Vector4(0f, -1f, -line, 0f));
+            front.SetPropertyBlock(_clipBlock, i);
+        }
+    }
+
     /// <summary>No cover (a paper that is no booklet).</summary>
     public void Hide()
     {

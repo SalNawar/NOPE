@@ -55,8 +55,8 @@ public static class HandbackDeskOps
         public float Cut, Other, Visible;
     }
 
-    /// <summary>lift-fit (the owner, 2026-12-03: "too zoomed in"): the margin a lifted paper keeps under the top and at each side, a share of the screen's height.</summary>
-    private const float FitMargin = 0.06f;
+    /// <summary>lift-fit (the owner, 2026-12-03: "too zoomed in"): the margin a lifted paper keeps under the top (a share of the screen's height) and at each side (a share of its width).</summary>
+    private const float FitMargin = 0.06f, FitSide = 0.025f;
 
     private static IEnumerator Op(QaRunner runner, QaStep step)
     {
@@ -378,18 +378,18 @@ public static class HandbackDeskOps
     /// </summary>
     private static void FitAsserts(QaRunner runner, string id, DeskDocument paper, List<Sample> samples, float scale)
     {
-        float m = FitMargin * Screen.height;
+        float m = FitMargin * Screen.height, side = FitSide * Screen.width;
         float band = (float)QaGame.Field(QaGame.Field(QaGame.Field(paper, "_config"), "readClose"), "bottomMargin") * Screen.height;
         GameObject plateGo = GameObject.Find("InspectPlate");
         Rect? plate = plateGo != null && plateGo.activeInHierarchy ? QaGame.ScreenRect(plateGo) : null;
-        bool Out(Rect r) => r.xMin < m - 1f || r.xMax > Screen.width - m + 1f || r.yMax > Screen.height - m + 1f || r.yMin < band - 1f || (plate != null && r.Overlaps(plate.Value));
+        bool Out(Rect r) => r.xMin < side - 1f || r.xMax > Screen.width - side + 1f || r.yMax > Screen.height - m + 1f || r.yMin < band - 1f || (plate != null && r.Overlaps(plate.Value));
         List<Sample> settled = samples.Where(s => s.Read >= 1f && s.Page.width > 0f).ToList();
         List<Sample> bad = settled.Where(s => Out(s.Page)).ToList();
         Rect end = settled.Count > 0 ? settled[settled.Count - 1].Page : default;
         int liftingOut = samples.Count(s => s.Read > 0f && s.Read < 1f && Out(s.Page));
         runner.Assert(id + ".fit", Owner, settled.Count > 0 && bad.Count == 0,
-            string.Format(CultureInfo.InvariantCulture, "{0}x{1}: settled page {2:0}x{3:0} px, gaps left {4:0}, right {5:0}, top {6:0}, above the band {7:0} px (margin {8:0}, band {9:0}, plate {10}); {11} of {12} settled frames outside, {13} lifting frames outside",
-                Screen.width, Screen.height, end.width, end.height, end.xMin, Screen.width - end.xMax, Screen.height - end.yMax, end.yMin - band, m, band, plate.HasValue ? plate.Value.ToString() : "hidden", bad.Count, settled.Count, liftingOut),
+            string.Format(CultureInfo.InvariantCulture, "{0}x{1}: settled page {2:0}x{3:0} px, gaps left {4:0}, right {5:0}, top {6:0}, above the band {7:0} px (margin top {8:0}, sides {14:0}, band {9:0}, plate {10}); {11} of {12} settled frames outside, {13} lifting frames outside",
+                Screen.width, Screen.height, end.width, end.height, end.xMin, Screen.width - end.xMax, Screen.height - end.yMax, end.yMin - band, m, band, plate.HasValue ? plate.Value.ToString() : "hidden", bad.Count, settled.Count, liftingOut, side),
             "a lifted paper shows whole inside the screen with a clear margin on every side, never under the INSPECT plate (the owner, 2026-12-03: \"too zoomed in\")");
         float pop = 0f, step = 0f;
         for (int i = 1; i < samples.Count; i++)

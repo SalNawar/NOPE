@@ -50,19 +50,19 @@ public class ReadCloseTests
         Assert.Less(passport / 0.65435f, folderH);
     }
 
-    /// <summary>read-lift-size: every kind other than the open passport (ReadClose.PageFrame) fills the room inside the 16 px margin and above the band on the axis that limits first, never past it; the card's and the ticket's smallest values then reach the brief's bars.</summary>
+    /// <summary>read-lift-size: every kind other than the open passport (ReadClose.PageFrame) fills the room inside the margins (lift-fit: 6 % of the height at the top, 2.5 % of the width at each side) and above the band on the axis that limits first, never past it; the card's and the ticket's smallest values then reach the brief's bars.</summary>
     [Test]
     public void TheLift_FillsTheRoomForEveryKind_AtBothScreens()
     {
         var table = new PaperRealSizes();
-        float margin = table.passportMarginPx;
         foreach ((int w, int h, float ppm, float valueBar) in Screens)
             foreach ((string name, FormFrame frame, float aspect, float value, float label) in Kinds)
             {
+                float margin = table.marginShare * h, side = table.sideShare * w;
                 if (frame == FormFrame.Booklet)
                     continue;
                 float heightPx = table.RestWidth(frame, aspect) / aspect * ppm, widthPx = heightPx * aspect;
-                float bottom = table.bottomMargin * h, roomW = w - 2f * margin, roomH = h - margin - bottom;
+                float bottom = table.bottomMargin * h, roomW = w - 2f * side, roomH = h - margin - bottom;
                 float magnify = ReadClose.Fill(widthPx, heightPx, roomW, h - margin, bottom);
                 Assert.LessOrEqual(widthPx * magnify, roomW + 1e-2f, $"{name} at {w}x{h}: inside the side margins");
                 Assert.LessOrEqual(heightPx * magnify, roomH + 1e-2f, $"{name} at {w}x{h}: under the top margin, above the band");
@@ -175,13 +175,13 @@ public class ReadCloseTests
     public void PageFrame_GrowsThePageUnderTheClickToFillTheHeight()
     {
         // an open passport 267 x 404 px at rest (its two pages one above the other) on a 1920 x 1080 screen, the bottom band 97 px, the margin 16 px
-        (float magnify, float x, float y) = ReadClose.PageFrame(267f, 404f, false, 1920f, 1080f, 97f, 16f);
+        (float magnify, float x, float y) = ReadClose.PageFrame(267f, 404f, false, 1920f, 1080f, 97f, 16f, 16f);
         float room = 1080f - 97f - 16f;
         Assert.AreEqual(room / 202f, magnify, 1e-3f, "the page (half the booklet's height) fills the room");
         Assert.AreEqual(960f, x, 1e-3f);
         // the lower (data) page is centred in the room: the booklet's centre lies a quarter of its grown height above it
         Assert.AreEqual(97f + room / 2f + 404f * magnify / 4f, y, 1e-2f);
-        (_, _, float upperY) = ReadClose.PageFrame(267f, 404f, true, 1920f, 1080f, 97f, 16f);
+        (_, _, float upperY) = ReadClose.PageFrame(267f, 404f, true, 1920f, 1080f, 97f, 16f, 16f);
         Assert.AreEqual(97f + room / 2f - 404f * magnify / 4f, upperY, 1e-2f, "the upper (visa) page sits in the room instead");
         Assert.Greater(202f * magnify, 0.85f * 1080f, "the page fills the screen's height");
     }
@@ -189,11 +189,11 @@ public class ReadCloseTests
     [Test]
     public void PageFrame_StopsAtTheScreensWidth_AndNeverShrinks()
     {
-        (float magnify, _, _) = ReadClose.PageFrame(900f, 300f, false, 1280f, 1024f, 92f, 16f);
+        (float magnify, _, _) = ReadClose.PageFrame(900f, 300f, false, 1280f, 1024f, 92f, 16f, 16f);
         Assert.AreEqual((1280f - 32f) / 900f, magnify, 1e-3f, "a wide booklet is held by the width");
-        (magnify, _, _) = ReadClose.PageFrame(3000f, 2000f, false, 1280f, 1024f, 92f, 16f);
+        (magnify, _, _) = ReadClose.PageFrame(3000f, 2000f, false, 1280f, 1024f, 92f, 16f, 16f);
         Assert.AreEqual(1f, magnify, 1e-3f, "a booklet already larger than the screen is not shrunk");
-        (magnify, _, _) = ReadClose.PageFrame(0f, 0f, false, 1280f, 1024f, 92f, 16f);
+        (magnify, _, _) = ReadClose.PageFrame(0f, 0f, false, 1280f, 1024f, 92f, 16f, 16f);
         Assert.AreEqual(1f, magnify, 1e-3f);
     }
     [Test]
@@ -202,23 +202,37 @@ public class ReadCloseTests
         foreach (bool upper in new[] { false, true })
         foreach ((float w, float h, float band) in new[] { (1920f, 1080f, 97f), (2560f, 1440f, 130f), (1280f, 1024f, 92f) })
         {
-            (float magnify, float x, float y) = ReadClose.PageFrame(267f, 404f, upper, w, h, band, 16f);
+            // lift-fit (the owner, 2026-12-03: "too zoomed in"): the table's margin, 6 % of the screen's height
+            float m = new PaperRealSizes().marginShare * h, side = new PaperRealSizes().sideShare * w;
+            Assert.GreaterOrEqual(m, 0.06f * h - 1e-3f, "a clear margin of 6 % of the screen's height");
+            Assert.GreaterOrEqual(side, 0.025f * w - 1e-3f, "a clear margin at each side");
+            (float magnify, float x, float y) = ReadClose.PageFrame(267f, 404f, upper, w, h, band, m, side);
             float pageW = 267f * magnify, pageH = 404f * magnify / 2f, pageY = upper ? y + 404f * magnify / 4f : y - 404f * magnify / 4f;
-            Assert.GreaterOrEqual(x - pageW / 2f, 16f - 1e-2f, $"{w}x{h}: left margin");
-            Assert.LessOrEqual(x + pageW / 2f, w - 16f + 1e-2f, $"{w}x{h}: right margin");
-            Assert.LessOrEqual(pageY + pageH / 2f, h - 16f + 1e-2f, $"{w}x{h}: top margin");
+            Assert.GreaterOrEqual(x - pageW / 2f, side - 1e-2f, $"{w}x{h}: left margin");
+            Assert.LessOrEqual(x + pageW / 2f, w - side + 1e-2f, $"{w}x{h}: right margin");
+            Assert.LessOrEqual(pageY + pageH / 2f, h - m + 1e-2f, $"{w}x{h}: top margin");
             Assert.GreaterOrEqual(pageY - pageH / 2f, band - 1e-2f, $"{w}x{h}: clear of the bottom band");
         }
     }
 
     [Test]
-    public void PageAlone_OnlyWhenSettled_OpenAndPageFramed()
+    public void PageCut_GrowsWithTheLift_CompleteBeforeItsEnd()
     {
-        Assert.IsTrue(ReadClose.PageAlone(1f, true, true, false));
-        Assert.IsFalse(ReadClose.PageAlone(0.99f, true, true, false), "the other half stays while the lift rises or settles back");
-        Assert.IsFalse(ReadClose.PageAlone(1f, false, true, false), "no booklet");
-        Assert.IsFalse(ReadClose.PageAlone(1f, true, false, false), "the whole booklet lift keeps both halves");
-        Assert.IsFalse(ReadClose.PageAlone(1f, true, true, true), "a shut booklet shows its cover");
+        Assert.AreEqual(0f, ReadClose.PageCut(0f, true, true, false), 1e-6f, "at rest: both halves");
+        Assert.AreEqual(1f, ReadClose.PageCut(1f, true, true, false), 1e-6f, "settled: the framed page alone");
+        Assert.AreEqual(1f, ReadClose.PageCut(ReadClose.CutLead, true, true, false), 1e-6f, "complete at the lead, before the lift ends");
+        Assert.AreEqual(0f, ReadClose.PageCut(1f, false, true, false), 1e-6f, "no booklet");
+        Assert.AreEqual(0f, ReadClose.PageCut(1f, true, false, false), 1e-6f, "the whole booklet lift keeps both halves");
+        Assert.AreEqual(0f, ReadClose.PageCut(1f, true, true, true), 1e-6f, "a shut booklet shows its cover");
+        // lift-fit: no one-frame jump: at 30 frames a second over the 0.18 s lift (a clock step of 0.185) the cut grows by at most 0.45 a frame
+        float before = 0f;
+        for (float t = 0.185f; t < 1.2f; t += 0.185f)
+        {
+            float now = ReadClose.PageCut(System.Math.Min(1f, t), true, true, false);
+            Assert.GreaterOrEqual(now, before, "the cut only grows on the way up");
+            Assert.LessOrEqual(now - before, 0.45f, $"a step of {now - before:0.00} at clock {t:0.00}");
+            before = now;
+        }
     }
 
     [Test]

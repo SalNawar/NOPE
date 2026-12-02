@@ -244,10 +244,10 @@ public static class FolderReadLiftOps
             {
                 if (rc.xMin < -0.5f || rc.yMin < -0.5f || rc.xMax > Screen.width + 0.5f || rc.yMax > Screen.height + 0.5f)
                     off.Add($"{kind} {what} {rc} leaves the screen");
-                // lift-fit (the owner, 2026-12-03: "too zoomed in"): a clear margin of 6 % of the screen's height at the top and each side
-                float m = 0.06f * Screen.height;
-                if (rc.xMin < m - 1f || rc.xMax > Screen.width - m + 1f || rc.yMax > Screen.height - m + 1f)
-                    off.Add($"{kind} {what} {rc} inside the {F(m)} px margin (left {F(rc.xMin)}, right {F(Screen.width - rc.xMax)}, top {F(Screen.height - rc.yMax)})");
+                // lift-fit (the owner, 2026-12-03: "too zoomed in"): a clear margin of 6 % of the screen's height at the top, 2.5 % of its width at each side
+                float m = 0.06f * Screen.height, side = 0.025f * Screen.width;
+                if (rc.xMin < side - 1f || rc.xMax > Screen.width - side + 1f || rc.yMax > Screen.height - m + 1f)
+                    off.Add($"{kind} {what} {rc} inside the margin {F(m)} px top, {F(side)} px sides (left {F(rc.xMin)}, right {F(Screen.width - rc.xMax)}, top {F(Screen.height - rc.yMax)})");
                 if (plate != null && rc.Overlaps(plate.Value))
                     off.Add($"{kind} {what} {rc} under the INSPECT plate {plate.Value}");
             }
