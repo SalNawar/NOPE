@@ -1011,7 +1011,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _restTurn = turn;
         _restScale = sheet.localScale;
         float e = DeskZones.Ease(_readNow);
-        float grow = Mathf.LerpUnclamped(s, ratio * magnify, e);
+        float grow = ReadClose.LiftScale(s, ratio, magnify, e); // the screen size grows evenly, no pop in the last frame
         sheet.localPosition = Vector3.LerpUnclamped(local, transform.InverseTransformPoint(at), e);
         // lifted, the sheet faces the eye upright (a paper lying flat in the office view shows edge-on, so its print never reads)
         sheet.localRotation = Quaternion.SlerpUnclamped(turn, Quaternion.Inverse(transform.rotation) * Quaternion.LookRotation(_readEye.transform.forward, _readEye.transform.up), e);
@@ -1057,8 +1057,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>How far in front of the apron plane the desk's front face lies (m), and the share of the depth to it a lifted paper keeps (never touching it).</summary>
     private const float DeskFrontMargin = 0.05f, DeskFrontShare = 0.95f;
 
-    /// <summary>How far past the camera's near clip plane a lifted paper stays at least (a share of that plane's distance).</summary>
-    private const float NearClipMargin = 1.5f;
+    /// <summary>How many near clip planes ahead of the eye a lifted paper lies at the least (ReadClose.KeepPastNear).</summary>
+    private const float NearMargin = 1.5f;
 
     /// <summary>True while the pointer is over the paper (OnPointerMove, OnPointerExit), and while a click has lifted it to read and holds it there until the next click (D82; StepReadClose).</summary>
     private bool _over, _pinned;
@@ -1150,8 +1150,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         // and nearer than the booth's bars, or at 5:4 their upper part draws over the passport's header (sweep fault 5)
         if (BoothUnderlay.BarsDepth(eye, out float barsDepth))
             ratio = ReadClose.KeepFront(ratio, barsDepth, centre.z, DeskFrontShare);
-        // never through the near clip plane: in the wide desk view at 16:9 the bars' tops lie just under the camera, off the screen
-        ratio = Mathf.Max(ratio, eye.nearClipPlane * NearClipMargin / centre.z);
+        // never nearer than the near clip plane (one rule for the wide desk view and the office view): the bars' limit put the lift inside it and the paper vanished
+        ratio = ReadClose.KeepPastNear(ratio, eye.nearClipPlane, centre.z, NearMargin);
         Vector3 direction = eye.ScreenPointToRay(new Vector3(x, y, 0f)).direction;
         float along = Vector3.Dot(direction, eye.transform.forward);
         if (along <= 1e-4f)

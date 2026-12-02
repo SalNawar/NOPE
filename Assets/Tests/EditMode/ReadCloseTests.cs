@@ -220,4 +220,28 @@ public class ReadCloseTests
         Assert.IsFalse(ReadClose.PageAlone(1f, true, false, false), "the whole booklet lift keeps both halves");
         Assert.IsFalse(ReadClose.PageAlone(1f, true, true, true), "a shut booklet shows its cover");
     }
+
+    [Test]
+    public void KeepPastNear_NeverPutsTheLiftInsideTheNearPlane()
+    {
+        // the desk view: the bars' limit asked for a ratio of 0.02 on a sheet 3 m deep, 6 cm from the eye, inside a 0.3 m near plane
+        Assert.AreEqual(0.15f, ReadClose.KeepPastNear(0.02f, 0.3f, 3f, 1.5f), 1e-5f, "pushed out to 1.5 near planes");
+        Assert.AreEqual(0.6f, ReadClose.KeepPastNear(0.6f, 0.3f, 3f, 1.5f), 1e-6f, "a ratio already past it stays");
+        Assert.AreEqual(1f, ReadClose.KeepPastNear(0.5f, 0.3f, 0.2f, 1.5f), 1e-6f, "never past the sheet's own rest");
+        Assert.AreEqual(0.02f, ReadClose.KeepPastNear(0.02f, 0.3f, 0f, 1.5f), 1e-6f, "no rest depth: unchanged");
+    }
+
+    [Test]
+    public void LiftScale_GrowsTheScreenSizeEvenly()
+    {
+        float rest = 1f, ratio = 0.15f, magnify = 9f;
+        Assert.AreEqual(rest, ReadClose.LiftScale(rest, ratio, magnify, 0f), 1e-6f, "at rest: its rest scale");
+        Assert.AreEqual(ratio * magnify, ReadClose.LiftScale(rest, ratio, magnify, 1f), 1e-5f, "lifted: ratio times magnify");
+        for (int i = 1; i < 10; i++)
+        {
+            float e = i / 10f;
+            float onScreen = ReadClose.LiftScale(rest, ratio, magnify, e) / (rest + (ratio - rest) * e); // scale over depth share
+            Assert.AreEqual(1f + (magnify - 1f) * e, onScreen, 1e-4f, $"the screen size at {e} lies on the straight line");
+        }
+    }
 }

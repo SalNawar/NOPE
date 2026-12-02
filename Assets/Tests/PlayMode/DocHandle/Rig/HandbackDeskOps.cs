@@ -43,6 +43,7 @@ public static class HandbackDeskOps
         public float H, Read, HeldPx;
         public int Shown;
         public Vector2 Root;
+        public bool OverCounter;
         public string State;
     }
 
@@ -67,7 +68,12 @@ public static class HandbackDeskOps
         Vector2 on = PressPoint(paper, cam);
         var samples = new List<Sample>();
         bool handedBack = false;
-        void OnDecided(DeskStamp verdict) => handedBack = true;
+        int decidedAt = -1;
+        void OnDecided(DeskStamp verdict)
+        {
+            handedBack = true;
+            decidedAt = samples.Count;
+        }
         tray.Decided += OnDecided;
         GameManager game = QaGame.Find<GameManager>();
         CaseInstance inst = game != null ? game.ActiveCase : null;
@@ -152,9 +158,11 @@ public static class HandbackDeskOps
             handedBack = true;
 
         WriteTsv(runner, name, samples, scale);
-        int gone = samples.Count(s => s.Shown == 0 || s.H <= 0f);
-        string goneAt = string.Join(",", samples.Where(s => s.Shown == 0 || s.H <= 0f).Select(s => s.Frame).Take(12));
-        runner.Assert(id + ".shown", Owner, gone == 0, $"{gone} of {samples.Count} frames without the passport drawn{(gone > 0 ? " (frames " + goneAt + ")" : string.Empty)}", "no frame, ever, in which a paper that exists is not drawn");
+        // after a hand-back the papers leave the desk: only the frames before it count
+        List<Sample> before = decidedAt >= 0 ? samples.Take(decidedAt).ToList() : samples;
+        int gone = before.Count(s => s.Shown == 0 || s.H <= 0f);
+        string goneAt = string.Join(",", before.Where(s => s.Shown == 0 || s.H <= 0f).Select(s => s.Frame).Take(12));
+        runner.Assert(id + ".shown", Owner, gone == 0, $"{gone} of {before.Count} frames without the passport drawn{(gone > 0 ? " (frames " + goneAt + ")" : string.Empty)}{(decidedAt >= 0 ? $", handed back at sample {decidedAt}" : string.Empty)}", "no frame, ever, in which a paper that exists is not drawn");
 
         switch (mode)
         {
@@ -186,9 +194,12 @@ public static class HandbackDeskOps
             }
             default:
             {
-                List<Sample> held = samples.Where(s => s.Down).Skip(2).ToList();
-                float worstHeld = held.Select(s => s.HeldPx).DefaultIfEmpty(0f).Max() * scale;
-                runner.Assert(id + ".follow", Owner, held.Count > 0 && worstHeld <= 12f, $"held point at most {worstHeld:0.0} px@1080 from the pointer over {held.Count} held frames", "press and drag carries the paper under the pointer at once");
+                // over the mat the held point stays under the pointer; over the counter strip (past the desk's drag area) it waits at the mat's far edge and the drop hands back (reported)
+                List<Sample> held = samples.Where(s => s.Down && s.HeldPx > 0f).ToList();
+                List<Sample> overMat = held.Where(s => !s.OverCounter).ToList();
+                float worstHeld = overMat.Select(s => s.HeldPx).DefaultIfEmpty(0f).Max() * scale;
+                float worstCounter = held.Where(s => s.OverCounter).Select(s => s.HeldPx).DefaultIfEmpty(0f).Max() * scale;
+                runner.Assert(id + ".follow", Owner, overMat.Count > 0 && worstHeld <= 12f, $"held point at most {worstHeld:0.0} px@1080 from the pointer over {overMat.Count} held frames over the mat; over the counter strip {worstCounter:0} px ({held.Count - overMat.Count} frames)", "press and drag carries the paper under the pointer at once");
                 float most = samples.Where(s => s.Down).Select(s => s.H / h0).DefaultIfEmpty(1f).Max();
                 runner.Assert(id + ".noGrow", Owner, most <= 1.05f, $"largest drawn height while held {most * 100f:0} % of rest", "no jump to the reading size while carried");
                 bool clearOfRack = paper != null && !Overlaps(QaGame.ScreenRect(paper.Sheet.gameObject), tray.Rack != null ? QaGame.ScreenRect(tray.Rack.gameObject) : null);
@@ -258,6 +269,10 @@ public static class HandbackDeskOps
         // drawn this frame: an enabled renderer of the paper's solid or face that a camera rendered
         s.Shown = paper.GetComponentsInChildren<Renderer>(false).Count(r => r.enabled && r.isVisible && r.GetComponent<TMPro.TMP_Text>() == null && r.bounds.size.sqrMagnitude > 1e-8f);
         s.Read = (float)QaGame.Field(paper, "_readNow");
+        var desk = QaGame.Find<DeskController>();
+        var counter = desk != null ? QaGame.Field(desk, "counter") as DeskCounter : null;
+        var surface = desk != null ? QaGame.Field(desk, "surface") as DeskSurface : null;
+        s.OverCounter = counter != null && surface != null && surface.TryProject(cam, s.Pointer, out Vector3 onDesk) && counter.Contains(onDesk);
         Vector3 root = cam.WorldToScreenPoint(paper.transform.position);
         s.Root = new Vector2(root.x, root.y);
         DeskDraggable drag = paper.Drag;
