@@ -27,7 +27,7 @@ public class ProgressionRhythmTests
     private const int LastDay = 21;
     /// <summary>Saleh's order of the kinds (2026-09-26, traveller-kind-order): the ticket and the apps arrive on day 2 and the Work Permit with the labourers on day 3, the Travel Permit with the displaced on day 5; day 6 brings the famous (a notice, no new paper or check) and is a mastery day; day 20 is a mastery day with the spoken questions.</summary>
 private static readonly int[] FeatureDays = { 1, 2, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21 };
-/// <summary>The most a day introduces by name (the load cap: day 1 carried 9).</summary>
+/// <summary>The most a day introduces by name (the load cap: day 1 carried 9; PC apps do not count, they are an icon, not a rule to learn).</summary>
 private const int MaxIntroducesPerDay = 6;
     private static readonly int[] Queues = { 8, 10, 12, 12, 13, 14, 14, 14, 14, 16, 16, 16, 16, 17, 17, 17, 18, 18, 18, 18, 18 };
 
@@ -108,6 +108,17 @@ private const int MaxIntroducesPerDay = 6;
             Assert.AreEqual($"DayPlan_Inv_Day{i + 1}", ContentJson.Parse(Read(SourcePath)).Get("days").Items[i].Get("asset").Text);
     }
 
+    /// <summary>Saleh 2026-12-02, "why is there nothing on pc": the PC is never an empty screen. Day 1 shows Mail, Notes and Settings, which work with no new content (the day's directive memo is in the Mail); the Internet and the rest come later.</summary>
+    [Test]
+    public void Day1Desktop_ShowsMailNotesAndSettings_NeverEmpty()
+    {
+        List<Day> days = Days(ContentJson.Parse(Read(SourcePath)));
+        var known = new Introductions(days.Select(d => (d.Number, (IEnumerable<string>)d.Introduces)));
+        foreach (string id in new[] { DesktopAppIds.Mail, DesktopAppIds.Notes, DesktopAppIds.Settings })
+            Assert.IsTrue(known.Has(1, Feature.App(id)), id + " shows on day 1");
+        Assert.IsFalse(known.Has(1, Feature.App(DesktopAppIds.Investigation)), "the Lens case screen waits for the scanner");
+    }
+
     [Test]
     public void FeatureDays_AreThePlanned_NoGapOverThree_NoDayIntroducesOverSix_TheLastDayTheLast()
     {
@@ -122,7 +133,7 @@ private const int MaxIntroducesPerDay = 6;
         }
         Assert.AreEqual(LastDay, feature[feature.Count - 1], "the run ends on a feature day (the Return Order and the range limit)");
         foreach (Day day in days)
-            Assert.LessOrEqual(day.Introduces.Count, MaxIntroducesPerDay, $"day {day.Number} introduces too many named keys at once");
+            Assert.LessOrEqual(day.Introduces.Count(k => !k.StartsWith("app:", StringComparison.Ordinal)), MaxIntroducesPerDay, $"day {day.Number} introduces too many named keys at once");
     }
 
     /// <summary>Saleh 2026-09-26: "day 1 tourists, day 3 labourers, day 5 displaced, day 6 famous displaced (the premades)". Each kind first arrives on its day and never leaves, with its paper and its rule in place by then.</summary>
