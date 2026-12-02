@@ -275,26 +275,18 @@ public sealed class DeskView : MonoBehaviour
         float pitch = DeskViewPose.Pitch(tuning);
         Quaternion look = Quaternion.LookRotation(LevelForward, Vector3.up) * Quaternion.Euler(pitch, 0f, 0f);
 
-        // D81: the mat framing: straight down on the mat, its width filling the knob's share (the click's view; papers big). The rack framing: the old solve
-        // (the stamp rack whole, the mat smaller), at a pitch under 90 as that solve needs: the stamps' view (TAB, the tab), panned to from the mat framing.
-        _matPose = _rackPose = null;
+        // Saleh 2026-12-01 ("this view should be the defult view when in top view"): one framing, the wide one: the mat, the counter strip,
+        // the stamp rack, the scanner and the desk tools whole (the old solve), at a pitch under 90 as that solve needs. The camera never pans in it.
+        _pose = null;
         if (DeskLayout.Bound && config.layout != null)
         {
-            DeskFrame frame = DeskLayout.Frame;
-            if (DeskViewPose.MatFit(tuning, DeskLayout.Mat.Rect, _readingFov, aspect, out var fit))
-                _matPose = PoseAt(frame, new ReadingPose(fit.aimX, fit.aimY, fit.distance, 0f), pitch);
-            float rackPitch = Mathf.Min(pitch, DeskViewPose.RackPitch);
-            if (LensFit.Reading(DeskViewPose.Targets(tuning, DeskLayout.Mat.Rect, config.layout.Homes), rackPitch, _readingFov, aspect,
-                                DeskViewPose.TopMargin(tuning, aspect), tuning.bottomMargin, tuning.sideMargin, FrontEdge(config.layout.deskTop.Rect), out ReadingPose rack))
-                _rackPose = PoseAt(frame, rack, rackPitch);
-            _matPose ??= _rackPose;
-            _rackPose ??= _matPose;
+            float widePitch = Mathf.Min(pitch, DeskViewPose.RackPitch);
+            if (LensFit.Reading(DeskViewPose.Targets(tuning, DeskLayout.Mat.Rect, config.layout.Homes), widePitch, _readingFov, aspect,
+                                DeskViewPose.TopMargin(tuning, aspect), tuning.bottomMargin, tuning.sideMargin, FrontEdge(config.layout.deskTop.Rect), out ReadingPose wide))
+                _pose = PoseAt(DeskLayout.Frame, wide, widePitch);
         }
-        if (_matPose != null)
-        {
-            _frameBlend = Wide ? 1f : 0f;
-            ApplyFraming();
-        }
+        if (_pose != null)
+            deskCamera.transform.SetPositionAndRotation(_pose.Position, _pose.Rotation);
         else
         {
             Vector3 right = Vector3.Cross(Vector3.up, LevelForward);
@@ -312,7 +304,7 @@ public sealed class DeskView : MonoBehaviour
         public Quaternion Rotation;
     }
 
-    private CameraPose _matPose, _rackPose;
+    private CameraPose _pose;
 
     /// <summary>The pose that aims at <paramref name="pose"/>'s point on the desk from its distance, pitched <paramref name="pitch"/> degrees, along the desk's forward.</summary>
     private static CameraPose PoseAt(DeskFrame frame, ReadingPose pose, float pitch)
@@ -326,65 +318,20 @@ public sealed class DeskView : MonoBehaviour
         };
     }
 
-    /// <summary>True while the view holds (or pans to) the rack framing: the stamp rack whole, the mat smaller (the stamps' view).</summary>
-    public bool RackFraming => _rackFrame;
-
-    private bool _rackFrame;
-
-    /// <summary>True while the wide framing is held to show the rulebook's pocket (U4: the pocket lies left of the mat, off the mat framing's screen; DeskViewRules.PocketInView).</summary>
-    private bool _pocketFrame;
-
-    private DeskRulebook _pocket;
-
-    /// <summary>The wide framing (the rack framing's pose) is wanted: for the stamps' rack or for the folder's pocket.</summary>
-    private bool Wide => _rackFrame || _pocketFrame;
-
-    /// <summary>Lets the desk view show the pocket of <paramref name="book"/> by the wide framing when the player reaches for it (BoothCoordinator).</summary>
-    public void WatchPocket(DeskRulebook book) => _pocket = book;
-
-    /// <summary>How far the desk camera has panned from the mat framing (0) to the rack framing (1).</summary>
-    private float _frameBlend;
-
-    /// <summary>Puts the desk camera between the two framings, eased.</summary>
-    private void ApplyFraming()
-    {
-        if (_matPose == null || deskCamera == null)
-            return;
-        float e = DeskZones.Ease(_frameBlend);
-        deskCamera.transform.SetPositionAndRotation(Vector3.LerpUnclamped(_matPose.Position, _rackPose.Position, e), Quaternion.Slerp(_matPose.Rotation, _rackPose.Rotation, e));
-    }
-
-    /// <summary>Takes the view to the rack framing for the stamps (the tab, TAB: DeskStampTray): tilts in if it is off, or pans from the mat framing over the view's seconds. D81: the click's view shows the mat big and the rack only at its edge; the stamps need the rack whole.</summary>
-    public void ShowRack()
-    {
-        if (IsOn)
-        {
-            if (!_rackFrame)
-                QaSignals.TagCamera(CameraMoveCause.ViewKey, DeskViewPose.Seconds(config.deskView, UiMotion.Amount.Still)); // the pan is a view key's move for the QA camera logger
-            _rackFrame = true;
-            return;
-        }
-        _rackAsked = true;
-        TiltIn(CameraMoveCause.ViewKey);
-        _rackAsked = false;
-    }
-
-    private bool _rackAsked;
-
-    /// <summary>The pointer's place across the screen (0 left edge, 1 right edge; 1 without a mouse).</summary>
-    private static float PointerShare() => Mouse.current != null && Screen.width > 0 ? Mouse.current.position.ReadValue().x / Screen.width : 1f;
+    /// <summary>Takes the player to the desk view for the stamps or a machine (the tab, TAB: DeskStampTray; DeskTools.Enter): tilts in if it is off; in it, nothing moves (the one framing shows the rack whole).</summary>
+    public void ShowRack() => TiltIn(CameraMoveCause.ViewKey);
 
     /// <summary>The desk's front edge (the side by the chair) in the desk's frame.</summary>
     private static float FrontEdge(DeskRect deskTop) => deskTop.CentreY - deskTop.Height / 2f;
 
-    /// <summary>Where the reading view's ray through <paramref name="viewport"/> (0..1 each, from the bottom left) meets the level plane at <paramref name="height"/>: what of the desk the view shows there at rest (false while unbound, or for a ray that never comes down to it); <paramref name="matFraming"/>: in the mat framing, which crops the mat on a wide screen (the paper's rest area, D81), else in the rack framing (the widest).</summary>
-    public bool TryViewPoint(Vector2 viewport, float height, out Vector3 point, bool matFraming = false)
+    /// <summary>Where the reading view's ray through <paramref name="viewport"/> (0..1 each, from the bottom left) meets the level plane at <paramref name="height"/>: what of the desk the view shows there at rest (false while unbound, or for a ray that never comes down to it).</summary>
+    public bool TryViewPoint(Vector2 viewport, float height, out Vector3 point)
     {
         point = default;
         if (_office == null || deskCamera == null)
             return false;
-        // What the view shows at rest is the rack framing (the widest: the old reading view): the counter strip and the desk's rest area follow it (DeskCounter.Edges, DeskController.InViewFrame), whatever framing the camera holds now (D81: the mat framing crops the mat).
-        CameraPose pose = matFraming && _matPose != null ? _matPose : _rackPose;
+        // The counter strip and the desk's rest area follow the view at rest (DeskCounter.Edges, DeskController.InViewFrame), not the camera mid-blend.
+        CameraPose pose = _pose;
         Vector3 position = pose != null ? pose.Position : deskCamera.transform.position;
         Quaternion turn = pose != null ? pose.Rotation : deskCamera.transform.rotation;
         float tan = Mathf.Tan(_readingFov * 0.5f * Mathf.Deg2Rad);
@@ -465,21 +412,6 @@ public sealed class DeskView : MonoBehaviour
     private void Update()
     {
         MoveClock(); // the move's clock steps every frame, read or not
-        if (_matPose != null)
-        {
-            bool pocketWas = _pocketFrame;
-            _pocketFrame = IsOn && _pocket != null && _pocket.isActiveAndEnabled && _pocket.HasPocket
-                && DeskViewRules.PocketInView(_pocketFrame, _pocket.Pocketed, _pocket.PocketBusy, PointerShare(), config.deskView.pocketEdge, config.deskView.pocketHold);
-            if (_pocketFrame != pocketWas && !_rackFrame)
-                QaSignals.TagCamera(CameraMoveCause.ViewKey, DeskViewPose.Seconds(config.deskView, UiMotion.Amount.Still)); // the pocket's pan is a view move for the QA camera logger, as the rack's is (ShowRack)
-            float goal = Wide ? 1f : 0f;
-            if (_frameBlend != goal)
-            {
-                float seconds = DeskViewPose.Seconds(config.deskView, UiMotion.Amount.Still);
-                _frameBlend = seconds > 0f ? Mathf.MoveTowards(_frameBlend, goal, UiMotion.Delta(Time.unscaledDeltaTime) / seconds) : goal;
-                ApplyFraming();
-            }
-        }
         if (_office != null && Screen.height > 0 && !Mathf.Approximately((float)Screen.width / Screen.height, _posedAspect))
         {
             Pose();
@@ -568,13 +500,6 @@ public sealed class DeskView : MonoBehaviour
         if (on == IsOn || (on && _office == null) || HoldRegistry.Desk.IsHolding)
             return;
 
-        if (on)
-        {
-            _rackFrame = _rackAsked; // an entry other than the stamps' shows the mat framing
-            _pocketFrame = false;
-            _frameBlend = _rackFrame ? 1f : 0f;
-            ApplyFraming();
-        }
         IsOn = on;
         _liveOn = on;
         LastCause = cause;

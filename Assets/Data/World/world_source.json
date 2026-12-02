@@ -10135,6 +10135,9 @@
         "TC-101"
       ],
       "introduces": [
+        "app:mail",
+        "app:notes",
+        "app:settings",
         "tool:calendar",
         "tool:rulebook",
         "field:Name",
@@ -10209,15 +10212,12 @@
       "asset": "DayPlan_Inv_Day2",
       "day": 2,
       "queue": 10,
-      "bulletin": "ORDER: the Entry Ticket. Most travellers hand the ticket over with their Passport; ask for it when one forgets. Its Citizen ID must match the Passport's, and its departure date must be today. The Bureau also connects Mail, Notes, Settings and the Internet to your PC. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk.",
+      "bulletin": "ORDER: the Entry Ticket. Most travellers hand the ticket over with their Passport; ask for it when one forgets. Its Citizen ID must match the Passport's, and its departure date must be today. The Bureau also connects the Internet to your PC. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk.",
       "papers": [
         "TC-101",
         "TC-230"
       ],
       "introduces": [
-        "app:mail",
-        "app:notes",
-        "app:settings",
         "app:internet",
         "field:CitizenId",
         "field:DepartureDate"
@@ -28941,7 +28941,7 @@
       },
       {
         "key": "keys.desk.inspect",
-        "text": "Inspect mode (the INSPECT plate): click two things to compare them",
+        "text": "Inspect mode on or off (the INSPECT plate). It stays on: click two things to compare them",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -28959,7 +28959,7 @@
       },
       {
         "key": "keys.desk.back",
-        "text": "Back out: a drag, the wheel, a held value, inspect mode, the stamp bar, the switchboard, the city, the desk view. From the plain desk Esc opens Settings",
+        "text": "Back out: a drag, the wheel, a held value, the stamp bar, the switchboard, the city, the desk view, then inspect mode. From the plain desk Esc opens Settings",
         "gloss": "None",
         "tier": "Flavour"
       },
@@ -85756,7 +85756,7 @@
     "basicsTitle": "BASICS",
     "basics": [
       "Left-drag moves a paper: small on the counter, full size on the desk. Click the desk for the desk view. Click a paper there to lift it and read it.",
-      "{inspect}: inspect. Click the INSPECT plate, then one value, then another, to compare them.",
+      "{inspect}: inspect on or off. Click the INSPECT plate once: it stays on. Click one value, then another, to compare them.",
       "{stamps} or the grey DESK VIEW tab: the stamps. Drag one onto the Passport and let go: one verdict per Passport.",
       "Once the Passport is stamped, drop a paper on the counter: the papers go back and the case is decided.",
       "{pc} or the grey PC tab: your PC (from day 2 mail, notes, settings and the internet; from day 5 the Investigation app, the records and the books).",
@@ -85821,10 +85821,10 @@
       },
       {
         "id": "pcapps",
-        "feature": "app:mail",
+        "feature": "app:internet",
         "title": "THE PC APPS",
-        "named": "Mail",
-        "check": "The PC's Mail, Notes, Settings and Internet, new today: press {pc} and open an icon. Esc opens Settings at any time.",
+        "named": "Internet",
+        "check": "The PC's Internet, new today: press {pc} and open its icon. Esc opens Settings at any time.",
         "against": "The Mail holds the Bureau's notices; the Notes keep your own lines.",
         "fault": "A new notice in the Mail that you never read.",
         "point": "pc",
@@ -86197,7 +86197,7 @@
         "categories": [],
         "form": "",
         "target": "paper:TC-101",
-        "text": "Click the Passport to lift it and read it. Click the INSPECT plate (key {inspect}) to compare."
+        "text": "Click the Passport to lift it and read it. Click the INSPECT plate (key {inspect}) once to compare. It stays on."
       },
       {
         "id": "destination",
@@ -86217,7 +86217,7 @@
         ],
         "form": "",
         "target": "calendar",
-        "text": "Click the INSPECT plate. Click the Passport's Valid Until. Press {stamps} for the office view. Click the calendar. Is the Passport valid?"
+        "text": "Click the Passport's Valid Until. Press {stamps} for the office view. Click the calendar. Is the Passport valid?"
       },
       {
         "id": "stamp",

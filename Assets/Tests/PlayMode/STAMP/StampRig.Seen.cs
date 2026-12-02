@@ -53,7 +53,7 @@ public static partial class StampRig
         var view = QaGame.Field(Tray(), "deskView") as DeskView ?? throw new System.InvalidOperationException("stampPressRack: no DeskView.");
         Vector2 at = QaGame.ScreenPoint(Dater(Tray(), Which(step.text)).gameObject) ?? throw new System.InvalidOperationException("stampPressRack: the dater is off the screen.");
         yield return runner.Input.Play(QaPaths.Click(at));
-        yield return QaGame.Until(() => view.IsOn && view.RackFraming, 5f, "the press on the rack to take the player to the stamps' view");
+        yield return QaGame.Until(() => view.IsOn, 5f, "the press on the rack to take the player to the stamps' view");
         yield return QaGame.UntilCameraStill(10f);
     }
 }

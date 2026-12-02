@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "desk-view-objects (Saleh 2026-11-07 'Scanner is fading on top view from the right side'; 2026-10-28 'glasses misplaces', 'Switchboard isnt visible instead it looks weird from the desk'). Day 12 with every machine. The desk view's rack framing (the machines' view) and the mat framing at 1920x1080 and 1280x1024: the screen boxes of the painted scanner, the glasses with their stand, the mat and the switchboard board; scanner, glasses and stand must lie whole on the screen in the rack framing. top-view-objects (Saleh 2026-11-30 'the entire thing was not made for top view'): a still of the office view at each resolution, and deskViewObjects lists every object on the screen with how it is built, a crop per object in stills/objects/."
+   "text": "desk-view-objects (Saleh 2026-11-07 'Scanner is fading on top view from the right side'; 2026-10-28 'glasses misplaces', 'Switchboard isnt visible instead it looks weird from the desk'). Day 12 with every machine. The desk view entered by a machine press and by a click on the mat, at 1920x1080 and 1280x1024: the screen boxes of the painted scanner, the glasses with their stand, the mat and the switchboard board; scanner, glasses and stand must lie whole on the screen in both (one wide framing, Saleh 2026-12-01). top-view-objects (Saleh 2026-11-30 'the entire thing was not made for top view'): a still of the office view at each resolution, and deskViewObjects lists every object on the screen with how it is built, a crop per object in stills/objects/."
   },
   {
    "op": "title"

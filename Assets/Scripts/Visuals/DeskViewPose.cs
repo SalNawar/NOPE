@@ -21,12 +21,6 @@ public sealed class DeskViewTuning
     /// <summary>Degrees the desk view looks below the horizon (90: straight down onto the papers, D81; kept between level and DeskViewPose.MaxPitch).</summary>
     public float pitch = 90f;
 
-    /// <summary>The share of the screen's width the mat fills in the desk view (D81, desk-top-view: 0.94, so a paper at rest shows at least 1.6 times as wide as in the old reading view, where the mat took 0.57); 0 or less gives the old solve (every framed home inside the margins) back.</summary>
-    public float matFill = 0.94f;
-
-    /// <summary>Which share of the width left over beside the mat the view keeps on its right, toward the machine rail (the stamp rack): 0.5 centres the mat, 1 pushes it to the left edge.</summary>
-    public float railBias = 0.85f;
-
     /// <summary>The fallback pose's distance (metres from the aim point back along the view) when there is no desk home map to frame (an art office without it); the solved pose replaces it.</summary>
     public float distance = 0.8f;
 
@@ -59,12 +53,6 @@ public sealed class DeskViewTuning
 
     /// <summary>How high above the desk the papers' stack is framed (metres).</summary>
     public float paperLift = 0.03f;
-
-    /// <summary>The share of the screen's width at its left edge where the pointer, with the folder in its pocket, brings the wide framing that shows the pocket (U4; DeskViewRules.PocketInView).</summary>
-    public float pocketEdge = 0.06f;
-
-    /// <summary>The share of the screen's width the pointer may go to while the wide framing stays, so it can travel from the edge to the book in the pocket (U4).</summary>
-    public float pocketHold = 0.4f;
 
     /// <summary>The homes the reading view frames (DeskHomeMap ids): the rail's machines and the left column, by their inner strips beside the mat unless framed whole, and the deal tray by its strip nearest the mat (the plan's tray, 6 cm deep, whole).</summary>
     public string[] homes =
@@ -104,7 +92,7 @@ public static class DeskViewPose
         return Math.Max(0f, Math.Min(1f, (1f - w) * shareOfA + w * shareOfB));
     }
 
-    /// <summary>The rack framing's pitch (the old solve, LensFit.Reading, refuses 90 degrees; 89.5 is straight down within a degree).</summary>
+    /// <summary>The desk view's pitch (the old solve, LensFit.Reading, refuses 90 degrees; 89.5 is straight down within a degree).</summary>
     public const float RackPitch = 89.5f;
 
     /// <summary>The steepest pitch, in degrees below the horizon (90: straight down; the desk view keeps its yaw because its rotation is the desk's forward turned by the pitch; the old solve, LensFit.Reading, refuses 90).</summary>
@@ -154,35 +142,6 @@ public static class DeskViewPose
     /// <summary>The reading solve's top margin at <paramref name="aspect"/>: the knob's top band of chrome as a share of the half screen (0..1).</summary>
     public static float TopMargin(DeskViewTuning tuning, float aspect) =>
         Math.Min(1f, Math.Max(0f, tuning.topBand) / (CanvasRows(aspect) / 2f));
-
-    /// <summary>
-    /// The desk view's pose (D81): straight down on the mat, its width filling
-    /// <see cref="DeskViewTuning.matFill"/> of the screen's width at
-    /// <paramref name="aspect"/>; the width left over keeps
-    /// <see cref="DeskViewTuning.railBias"/> of itself on the right (the
-    /// machine rail). The mat is centred below the overlay's top band of
-    /// chrome (<see cref="TopMargin"/>); on a screen too short for it, the
-    /// same share of the mat is cut off at its far and near edge. False when
-    /// the knob is 0 or less, or the lens or aspect is bad.
-    /// </summary>
-    public static bool MatFit(DeskViewTuning tuning, DeskRect mat, float fov, float aspect, out (float aimX, float aimY, float distance) pose)
-    {
-        pose = default;
-        if (tuning.matFill <= 0f || fov <= 0f || fov >= 179f || aspect <= 0f || mat.Width <= 0f || mat.Height <= 0f)
-            return false;
-        double tan = Math.Tan(fov * Math.PI / 360.0);
-        double fill = Math.Min(1.0, tuning.matFill);
-        double distance = mat.Width / (fill * 2.0 * tan * aspect);
-        double viewW = 2.0 * distance * tan * aspect, viewH = 2.0 * distance * tan;
-        double spare = viewW - mat.Width;
-        double bias = Math.Max(0.0, Math.Min(1.0, tuning.railBias));
-        double aimX = mat.CentreX - mat.Width / 2.0 - spare * (1.0 - bias) + viewW / 2.0;
-        double band = TopMargin(tuning, aspect) / 2.0 * viewH;
-        double slack = viewH - band - mat.Height;
-        double aimY = mat.CentreY + mat.Height / 2.0 + slack / 2.0 - viewH / 2.0 + band;
-        pose = ((float)aimX, (float)aimY, (float)distance);
-        return true;
-    }
 
     /// <summary>
     /// What the reading pose frames, as points in the desk's frame (x metres

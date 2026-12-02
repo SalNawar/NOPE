@@ -110,8 +110,17 @@ public sealed class CityR17ConfigSO : ScriptableObject
     public Vector4 frontWindowsPlate = new Vector4(1280f, 60f, 1000f, 480f);
 
     [Header("Rain")]
-    [Tooltip("A rainy day's light cooler tint over the whole city (rgb the colour, alpha how much it covers; the view and the hall windows both show it). Alpha 0: no tint.")]
-    public Color rainTint = new Color(0.28f, 0.38f, 0.52f, 0.14f);
+    [Tooltip("Seconds the rain and its weather grade take to come in or to go (the grade, the veils and the streaks fade together).")]
+    public float rainFadeSeconds = 3f;
+
+    [Tooltip("The rain's weather grade on the city (city-rain, 2026-12-02): x exposure (multiply), y saturation (1 keeps the colour), z w unused. Mild: the art must still read.")]
+    public Vector4 rainGrade = new Vector4(0.86f, 0.78f, 0f, 0f);
+
+    [Tooltip("The grade's cool overcast tint (multiplies the frame; white: none).")]
+    public Color rainGradeTint = new Color(0.93f, 0.97f, 1f);
+
+    [Tooltip("The overcast veil over the sky and the clouds while it rains (rgb the colour, alpha its cover at the top of the view; it falls to 60 % of that at the bottom). The planes in front cover it.")]
+    public Color rainSkyVeil = new Color(0.62f, 0.67f, 0.74f, 0.65f);
 
     /// <summary>One depth layer of the rain (CITY-RAIN-LOOK): a streak tile drawn after a plane, so nearer planes hide it.</summary>
     [System.Serializable]
@@ -120,16 +129,16 @@ public sealed class CityR17ConfigSO : ScriptableObject
         [Tooltip("The layer draws right after this plane (0 sky ... 10 deck): the planes after it stand in front of the rain.")]
         public int afterPlane;
 
-        [Tooltip("How fast the streaks fall (plate px a second, at the tile's own scale 1).")]
+        [Tooltip("How fast the streaks fall (plate px a second).")]
         public float speed;
 
-        [Tooltip("Size of the tile on screen: 2 gives streaks half as long and thin (far), 0.5 twice as long and thick (near).")]
+        [Tooltip("Tile px per output px: 1 draws the tile pixel for pixel, so a streak keeps its width in screen px at every resolution.")]
         public float scale;
 
-        [Tooltip("The streaks' colour.")]
+        [Tooltip("The streaks' colour (a cool grey-blue toward the sky, never pure white).")]
         public Color color;
 
-        [Tooltip("Opacity of the brightest streak (0 to 1).")]
+        [Tooltip("Opacity of the brightest streak (0 to 1); each streak draws 40 to 100 % of it.")]
         public float alpha;
 
         [Tooltip("Mist before this layer: the layer's colour over everything behind it, so far planes grow paler (0 to 1).")]
@@ -141,19 +150,19 @@ public sealed class CityR17ConfigSO : ScriptableObject
         [Tooltip("Streaks in the 1024 px tile (the density).")]
         public int streaks;
 
-        [Tooltip("Shortest and longest streak in tile px.")]
+        [Tooltip("Shortest and longest streak in output px.")]
         public Vector2 length;
 
-        [Tooltip("Streak width in tile px (1 or 2).")]
-        public int width;
+        [Tooltip("Streak width in output px (the soft core's full width at half height; 1 to 1.5 at 1080p).")]
+        public float width;
     }
 
-    [Tooltip("The rain's depth layers, far to near: fine slow streaks behind the far planes, longer faster ones in front, a sparse near one over all. All share one slant.")]
+    [Tooltip("The rain's depth layers, far to near: many fine faint slow streaks behind the far planes, more in the middle, a few long fast soft ones over all. All share one slant.")]
     public RainLayer[] rainLayers =
     {
-        new RainLayer { afterPlane = 3, speed = 380f, scale = 1.5f, color = new Color(0.70f, 0.78f, 0.88f), alpha = 0.55f, veil = 0.07f, parallax = 0.18f, streaks = 2600, length = new Vector2(14f, 28f), width = 1 },
-        new RainLayer { afterPlane = 7, speed = 700f, scale = 1f, color = new Color(0.80f, 0.87f, 0.95f), alpha = 0.8f, veil = 0.02f, parallax = 0.42f, streaks = 900, length = new Vector2(20f, 40f), width = 2 },
-        new RainLayer { afterPlane = 10, speed = 1150f, scale = 0.5f, color = new Color(0.90f, 0.95f, 1f), alpha = 0.9f, veil = 0f, parallax = 1f, streaks = 140, length = new Vector2(36f, 70f), width = 2 },
+        new RainLayer { afterPlane = 3, speed = 520f, scale = 1f, color = new Color(0.66f, 0.72f, 0.80f), alpha = 0.5f, veil = 0.10f, parallax = 0.18f, streaks = 2800, length = new Vector2(10f, 24f), width = 1f },
+        new RainLayer { afterPlane = 7, speed = 900f, scale = 1f, color = new Color(0.72f, 0.78f, 0.86f), alpha = 0.6f, veil = 0.04f, parallax = 0.42f, streaks = 1300, length = new Vector2(22f, 46f), width = 1.1f },
+        new RainLayer { afterPlane = 10, speed = 1500f, scale = 1f, color = new Color(0.76f, 0.82f, 0.90f), alpha = 0.5f, veil = 0f, parallax = 1f, streaks = 110, length = new Vector2(55f, 100f), width = 1.5f },
     };
 
     [Header("Rain splashes")]
@@ -161,19 +170,19 @@ public sealed class CityR17ConfigSO : ScriptableObject
     public int splashAfterPlane = 9;
 
     [Tooltip("Opacity of the splash flecks (0 to 1). 0: no splashes.")]
-    [Range(0f, 1f)] public float splashAlpha = 0.9f;
+    [Range(0f, 1f)] public float splashAlpha = 0.45f;
 
-    [Tooltip("The splash flecks' colour (a cool white, no neon).")]
-    public Color splashColor = new Color(0.85f, 0.92f, 1f);
+    [Tooltip("The splash flecks' colour (the streaks' cool grey-blue, no neon).")]
+    public Color splashColor = new Color(0.76f, 0.82f, 0.90f);
 
     [Tooltip("Flecks in the 512 px splash tile (the density).")]
-    public int splashFlecks = 420;
+    public int splashFlecks = 260;
 
     [Tooltip("The lower part of the view the splashes cover (0 to 1 of its height, from the bottom): the near roofs.")]
     [Range(0.05f, 1f)] public float splashBand = 0.3f;
 
-    [Tooltip("Seconds a splash pattern stays before it flashes to a new place.")]
-    public float splashStep = 0.09f;
+    [Tooltip("A splash's life in seconds: it fades in and out over this time, then shows somewhere else (two patterns overlap by half).")]
+    public float splashStep = 0.24f;
 
     [Header("Dressing traffic")]
     [Tooltip("Extra cars on two near lanes, outside the r17 sim's golden count (city-22, city-38). 0: none. Read when the city is built.")]

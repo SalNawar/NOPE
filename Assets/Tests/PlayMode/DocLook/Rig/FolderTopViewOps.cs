@@ -5,10 +5,10 @@ using UnityEngine;
 
 /// <summary>
 /// folder-top-view's rig op (U4, Saleh 2026-11-30: "why cant i pull the folder from top view i need to exit to put it on dest").
-/// <c>folderTopView</c>, from the desk view with the folder in its pocket: the painted book is off the screen in the mat framing;
-/// the pointer at the left edge brings it on; a drag from the book puts the folder on the mat; a drag from the folder to the
-/// pocket puts it back. The desk view must stay on for every frame of it. Asserts <c>folderTopView.book</c> (off the screen before
-/// the pointer reaches for it, on it and pressable after), <c>folderTopView.out</c> (out of the pocket, its footprint on the mat,
+/// <c>folderTopView</c>, from the desk view with the folder in its pocket: the painted book is on the screen and pressable in the
+/// desk view's one wide framing (Saleh 2026-12-01: no pan to the pocket); a drag from the book puts the folder on the mat; a drag from
+/// the folder to the pocket puts it back. The desk view must stay on for every frame of it. Asserts <c>folderTopView.book</c> (on
+/// the screen and pressable once the view rests), <c>folderTopView.out</c> (out of the pocket, its footprint on the mat,
 /// shut), <c>folderTopView.in</c> (in the pocket again, the book shown) and <c>folderTopView.view</c> (on in every frame).
 /// </summary>
 public static class FolderTopViewOps
@@ -37,7 +37,7 @@ public static class FolderTopViewOps
         yield return QaGame.UntilCameraStill(10f);
     }
 
-    /// <summary>A press at <paramref name="from"/> and a drag with the button down to the point <paramref name="aim"/> gives once the folder is held (the camera pans while it is).</summary>
+    /// <summary>A press at <paramref name="from"/> and a drag with the button down to the point <paramref name="aim"/> gives once the folder is held.</summary>
     private static IEnumerator Drag(QaInput input, Vector2 from, System.Func<Vector2> aim)
     {
         input.Set(from, false);
@@ -45,7 +45,7 @@ public static class FolderTopViewOps
         input.Set(from, true);
         yield return QaGame.Frames(6);
         yield return input.MoveTo(from + new Vector2(0f, -30f), 4); // past the drag threshold: the folder is held
-        yield return QaGame.Frames(24); // the camera pans to the wide framing while the folder is held (0.5 s)
+        yield return QaGame.Frames(24);
         yield return input.MoveTo(aim(), 24);
         yield return QaGame.Frames(10);
         input.Set(input.Position, false);
@@ -83,16 +83,13 @@ public static class FolderTopViewOps
         GameObject pocket = QaGame.GameObjectAt("Desk_Pocket");
         float w = Screen.width, h = Screen.height;
         yield return QaGame.UntilCameraStill(10f);
-        bool offBefore = QaGame.ScreenPoint(book) == null;
 
-        // The pointer at the left edge: the wide framing shows the pocket.
-        yield return input.MoveTo(new Vector2(0.02f * w, 0.5f * h), 12);
-        yield return Settle(rb);
+        // The desk view's one wide framing shows the pocket: no pan, no reach to the edge.
         Vector2? at = QaGame.ScreenPoint(book);
         bool pressable = at != null && Under(QaGame.TopAt(at.Value), book);
-        runner.Assert("folderTopView.book", Owner, offBefore && pressable,
-            $"before: {(offBefore ? "off the screen" : "ON the screen")}; at the left edge: {(at != null ? "at " + P(at.Value.x) + "," + P(at.Value.y) : "off the screen")}, pressable {pressable}",
-            "the red book that holds the folder is off the screen in the mat framing and comes on it, pressable, when the pointer reaches the left edge");
+        runner.Assert("folderTopView.book", Owner, pressable,
+            $"{(at != null ? "at " + P(at.Value.x) + "," + P(at.Value.y) : "off the screen")} of {P(w)}x{P(h)}, pressable {pressable}",
+            "the red book that holds the folder is on the screen and pressable in the desk view as it opens");
         if (at == null)
         {
             watching = false;
@@ -124,8 +121,7 @@ public static class FolderTopViewOps
         Vector2 aimed = Vector2.zero;
         yield return Drag(input, new Vector2(fs.x, fs.y), () =>
         {
-            // The pocket lies where the book was shown in the wide framing, which is held while the folder is carried.
-            // The pocket's own screen point is not used: read before the pan ends, it lies at the screen edge (seen in the built player).
+            // The pocket lies where the book was shown (the camera does not move in the desk view).
             return aimed = at.Value;
         });
         yield return Settle(rb);

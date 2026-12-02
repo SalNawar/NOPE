@@ -75,7 +75,7 @@ public sealed partial class DeskRulebook
     /// <summary>True while the folder goes into or out of its pocket (its carry or its size still moving): the QA rig waits for it.</summary>
     public bool PocketMoving => _carry.Running || (_inSeconds > 0f && _inElapsed < _inSeconds);
 
-    /// <summary>True while the folder is held or moves into or out of its pocket: the desk view shows the pocket then (DeskViewRules.PocketInView).</summary>
+    /// <summary>True while the folder is held or moves into or out of its pocket: the QA rig waits on it.</summary>
     public bool PocketBusy => PocketMoving || (drag != null && drag.IsDragging);
 
     /// <summary>Where the folder's root lies in its pocket: the book's centre less the board's centre offset at its fit, so the board, not the spine, lies under the book's middle.</summary>

@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "progression-data: the PC desktop shows Mail, Notes and Settings from day 2, not on day 1 (the desk-first ramp, Feature.App). Stills of the desktop on day 1 and day 2 at 1920x1080 and 1280x1024."
+      "text": "progression-data: the PC desktop shows Mail, Notes and Settings from day 1 (the PC is never empty; Feature.App), the Internet from day 2. Day 1 asserts at least 3 icons and opens each of the three. Stills of the desktop on day 1 and day 2 at 1920x1080 and 1280x1024."
     },
     {
       "op": "title"
@@ -59,6 +59,15 @@
     {
       "op": "still",
       "name": "d1_desktop"
+    },
+    {
+      "op": "uipcIcons",
+      "n": 3,
+      "name": "day1"
+    },
+    {
+      "op": "uipcClear",
+      "name": "day1"
     },
     {
       "op": "res",
