@@ -52,7 +52,10 @@ public static class ViewBackOps
         yield return enter();
         yield return QaGame.Until(isIn, 8f, "the " + view);
         yield return QaGame.UntilCameraStill(8f);
-        yield return QaGame.Frames(30); // the plate fades in over the last third of a turn
+        // The plate fades in over the last third of a turn: wait for it, as a player does.
+        for (float end = Time.realtimeSinceStartup + 6f; Time.realtimeSinceStartup < end && !(Plate(plateName) is Button p && p.TryGetComponent(out CanvasGroup pg) && pg.alpha > 0.99f);)
+            yield return null;
+        yield return QaGame.Frames(5);
 
         Button plate = Plate(plateName);
         bool shown = plate != null && plate.TryGetComponent(out CanvasGroup g) && g.alpha > 0.99f && g.blocksRaycasts;
@@ -92,6 +95,12 @@ public static class ViewBackOps
         r.Assert(id + ".click", Owner, left && !isIn(), left ? "left the view" : "still in the view after the click", "a click on the plate leaves the view");
     }
 
+    private static IEnumerator CityEnter(QaRunner r, SwitchboardView board)
+    {
+        yield return QaGame.Until(() => board.Hidden, 6f, "the board to finish turning away");
+        yield return r.Input.Tap(Key.A);
+    }
+
     private static IEnumerator Op(QaRunner r, QaStep s)
     {
         DeskView desk = QaGame.Find<DeskView>();
@@ -127,7 +136,7 @@ public static class ViewBackOps
         yield return Leg(r, "deskview", "DeskViewBack", () => { desk.TiltIn(CameraMoveCause.ViewKey); return QaGame.Frames(1); }, () => desk.IsOn, Others);
         yield return Leg(r, "pc", "BackPlate", () => r.Input.Tap(Key.Q), () => office.Current == OfficeView.MonitorFocus, Others);
         yield return Leg(r, "switchboard", "BoardBackPlate", () => r.Input.Tap(Key.S), () => board.IsOpen, OthersAndBoard);
-        yield return Leg(r, "city", "CityBack", () => r.Input.Tap(Key.A), () => city.IsOn, Others);
+        yield return Leg(r, "city", "CityBack", () => CityEnter(r, board), () => city.IsOn, Others);
     }
 }
 #endif
