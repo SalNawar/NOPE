@@ -566,6 +566,17 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             for (int i = 0; i < 8; i++)
                 corners[i] = eye + (corners[i] - eye) / _heldRatio;
         }
+        // where it lies, not its swing or shake (ShowMotion): both settle after a let-go, and the open folder brought wholly
+        // onto the mat by its swung box rested 2 to 4 mm past the mat's edge once the swing died (desk_drag_feel_d5, desk-papers-land)
+        float yaw = _physics != null ? _physics.Yaw : 0f, shake = _physics != null ? _physics.ShakeX : 0f;
+        if ((yaw != 0f || shake != 0f) && booklet != null && booklet.parent == transform)
+        {
+            (float ox, float oz) = PaperPhysics.PivotOffset(_pivot.x, _pivot.y, yaw);
+            Vector3 swing = new Vector3(ox + shake, 0f, oz);
+            Quaternion back = Quaternion.Euler(0f, -yaw, 0f);
+            for (int i = 0; i < 8; i++)
+                corners[i] = transform.TransformPoint(back * (transform.InverseTransformPoint(corners[i]) - swing));
+        }
         return true;
     }
 
