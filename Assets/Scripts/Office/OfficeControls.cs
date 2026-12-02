@@ -180,7 +180,8 @@ public sealed class OfficeControls : MonoBehaviour
         deskView: deskView != null && deskView.IsOn,
         dragging: HoldRegistry.Desk.IsHolding || (desk != null && desk.IsDragging) || (stamps != null && stamps.IsCarrying) || (_switchboard != null && _switchboard.IsDragging),
         textFieldFocused: keyboard != null && keyboard.TextFieldFocused,
-        switchboard: _switchboard != null && _switchboard.IsOpen);
+        switchboard: _switchboard != null && _switchboard.IsOpen,
+        readLifted: DeskDocument.ReadLifted);
 
     /// <summary>Polls the back-out (Esc, the right mouse button) and the office's keys, once per press.</summary>
     private void Update()
@@ -245,6 +246,9 @@ public sealed class OfficeControls : MonoBehaviour
                 break;
             case BackOutStep.LeaveSwitchboard:
                 _switchboard.Close();
+                break;
+            case BackOutStep.DropRead:
+                ReadTurn.Desk.Drop();
                 break;
         }
         return LastBackOut;

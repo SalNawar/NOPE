@@ -36,10 +36,13 @@ public readonly struct ControlState
     /// <summary>The view is turned to the switchboard on the right wall.</summary>
     public readonly bool Switchboard;
 
+    /// <summary>A paper or the rulebook folder is lifted to read (ReadTurn.Desk).</summary>
+    public readonly bool ReadLifted;
+
     /// <summary>A state; every flag defaults to false.</summary>
     public ControlState(bool pcOpen = false, bool newsletter = false, bool travellerAtDesk = false, bool wheelOpen = false, bool valueHeld = false,
                         bool inspecting = false, bool cityView = false, bool deskView = false, bool dragging = false,
-                        bool textFieldFocused = false, bool switchboard = false)
+                        bool textFieldFocused = false, bool switchboard = false, bool readLifted = false)
     {
         PcOpen = pcOpen;
         Newsletter = newsletter;
@@ -52,6 +55,7 @@ public readonly struct ControlState
         Dragging = dragging;
         TextFieldFocused = textFieldFocused;
         Switchboard = switchboard;
+        ReadLifted = readLifted;
     }
 }
 
@@ -145,7 +149,10 @@ public enum BackOutStep
     LeaveDeskView,
 
     /// <summary>The view turns back from the switchboard.</summary>
-    LeaveSwitchboard
+    LeaveSwitchboard,
+
+    /// <summary>The paper or the folder lifted to read goes back to its rest; the view stays.</summary>
+    DropRead
 }
 
 /// <summary>
@@ -156,7 +163,7 @@ public enum BackOutStep
 /// a button, a value in inspect mode); right-click and Esc always back out of
 /// the innermost mode, one per press, in one order everywhere (BackOut): a
 /// drag, the wheel, the PC (after its own chain: a menu, the card, the
-/// search, a held value...), the value held, the switchboard, the city view,
+/// search, a held value...), the value held, a paper or the folder lifted to read, the switchboard, the city view,
 /// the reading view, then inspect mode (a toggle: a view change keeps it on). The keys (Resolve): SPACE toggles inspect mode and TAB
 /// the reading view over the stamp rack from every desk state (the PC keeps them for
 /// its own rows and regions), Q switches to the PC and back (not while a PC
@@ -249,6 +256,8 @@ public static class ControlRules
             return BackOutStep.ClosePc;
         if (s.ValueHeld)
             return BackOutStep.DropValue;
+        if (s.ReadLifted)
+            return BackOutStep.DropRead; // a lifted read goes down before the view changes (folder-read-lift)
         if (s.Switchboard)
             return BackOutStep.LeaveSwitchboard;
         if (s.CityView)

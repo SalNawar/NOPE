@@ -152,6 +152,12 @@ public static class ReadClose
 /// <summary>Which one paper is lifted to read (at most one at a time): a paper that asks for the lift takes it from the one before; a paper that lets go gives it up only if it held it. Pure; DeskDocument keeps one for the desk.</summary>
 public sealed class ReadTurn
 {
+    /// <summary>The desk's one turn: the papers and the rulebook folder (DeskRulebook.Read.cs) share it, so one thing at a time is lifted to read.</summary>
+    public static readonly ReadTurn Desk = new ReadTurn();
+
+    /// <summary>Whatever is lifted gives up the lift (a right-click or Esc: ControlRules.BackOut's DropRead).</summary>
+    public void Drop() => Lifted = -1;
+
     /// <summary>The lifted paper's id, or -1 for none.</summary>
     public int Lifted { get; private set; } = -1;
 

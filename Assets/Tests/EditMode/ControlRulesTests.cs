@@ -104,6 +104,16 @@ public class ControlRulesTests
     }
 
     [Test]
+    public void ALiftedRead_GoesDown_BeforeTheViewChanges()
+    {
+        Assert.AreEqual(BackOutStep.DropRead, ControlRules.BackOut(new ControlState(deskView: true, readLifted: true)), "the lifted folder or paper goes down first; the view stays");
+        Assert.AreEqual(BackOutStep.DropRead, ControlRules.BackOut(new ControlState(deskView: true, inspecting: true, readLifted: true)));
+        Assert.AreEqual(BackOutStep.DropValue, ControlRules.BackOut(new ControlState(deskView: true, valueHeld: true, readLifted: true)), "a value held goes first");
+        Assert.AreEqual(BackOutStep.CancelDrag, ControlRules.BackOut(new ControlState(deskView: true, dragging: true, readLifted: true)));
+        Assert.AreEqual(BackOutStep.LeaveDeskView, ControlRules.BackOut(new ControlState(deskView: true)));
+    }
+
+    [Test]
     public void ThePaintedBoard_TakesAClick_OnlyInThePlainOfficeView()
     {
         Assert.IsTrue(ControlRules.BoardOnTheWall(Desk));

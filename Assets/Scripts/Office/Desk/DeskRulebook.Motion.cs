@@ -211,6 +211,7 @@ public sealed partial class DeskRulebook
         booklet.localPosition = local;
         booklet.localRotation = Quaternion.Euler(0f, yaw, 0f);
         booklet.localScale = _bookletScale.Value * (s * PocketSize); // in its pocket it lies shrunk under the book (DeskRulebook.Pocket.cs)
+        ShowRead(); // lifted to read, it eases from here toward the eye (DeskRulebook.Read.cs)
     }
 
     /// <summary>The booklet dropped on the counter (it stays on the clerk's side): it shakes its "no" in place; the desk lays it just off the counter (DeskController.RulebookDropped), never back where it was picked up.</summary>
