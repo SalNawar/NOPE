@@ -217,7 +217,7 @@ public sealed class GuidePrompt : MonoBehaviour
     /// </summary>
     public void KeepClear(Camera office, Collider thing, Vector3? point = null)
     {
-        if (plate == null || _canvasRect == null || office == null)
+        if (plate == null || _canvasRect == null || office == null || _strip)
             return;
         if (plate.anchorMin != new Vector2(0f, 1f) || plate.anchorMax != new Vector2(0f, 1f))
             return; // only the quiet dock (top left) is moved
@@ -261,6 +261,38 @@ public sealed class GuidePrompt : MonoBehaviour
     /// <summary>True while the plate hides because a lifted paper leaves it no room (the arrow still shows).</summary>
     public bool Dodged { get; private set; }
 
+    private bool _strip;
+    private Vector2 _lineMin, _lineMax, _buttonMin, _buttonMax;
+
+    /// <summary>
+    /// In the reading view the plate becomes a short strip in the top band (ChromeLayout.GuideStripTall), which holds no framed work and lies above a paper
+    /// lifted to read (its top margin is deeper). Only the quiet dock (top left) changes. Called by the guide director every frame.
+    /// </summary>
+    public void DockStrip(bool on)
+    {
+        if (on == _strip || plate == null || plate.anchorMin != new Vector2(0f, 1f) || plate.anchorMax != new Vector2(0f, 1f))
+            return;
+        RectTransform lineBox = line != null ? line.rectTransform : null, button = skipButton != null ? (RectTransform)skipButton.transform : null;
+        if (on)
+        {
+            if (lineBox != null) { _lineMin = lineBox.anchorMin; _lineMax = lineBox.anchorMax; }
+            if (button != null) { _buttonMin = button.anchorMin; _buttonMax = button.anchorMax; }
+        }
+        _strip = on;
+        Dodged = false;
+        plate.localScale = Vector3.one * ChromeLayout.QuietPlateScale;
+        plate.sizeDelta = new Vector2(ChromeLayout.GuidePlateWidth, on ? ChromeLayout.GuideStripTall : ChromeLayout.GuidePlateTall);
+        plate.anchoredPosition = new Vector2(ChromeLayout.QuietMargin, on ? -ChromeLayout.GuideStripTop : -ChromeLayout.QuietMargin);
+        if (lineBox != null) { lineBox.anchorMin = on ? new Vector2(0.26f, 0.04f) : _lineMin; lineBox.anchorMax = on ? new Vector2(0.74f, 0.96f) : _lineMax; }
+        foreach (Button b in new[] { skipButton, okButton })
+            if (b != null)
+            {
+                var r = (RectTransform)b.transform;
+                r.anchorMin = on ? new Vector2(0.76f, 0.12f) : _buttonMin;
+                r.anchorMax = on ? new Vector2(0.98f, 0.88f) : _buttonMax;
+            }
+    }
+
     /// <summary>
     /// Keeps the plate off the paper lifted to read, which fills <paramref name="paper"/> (screen pixels, y up), when <paramref name="lifted"/>: the plate moves to the
     /// paper's roomier side and shrinks to fit (ChromeLayout.PlateBesideLifted), or hides when even that leaves no room; else it returns to its quiet place.
@@ -268,8 +300,8 @@ public sealed class GuidePrompt : MonoBehaviour
     /// </summary>
     public void KeepClearOfPaper(bool lifted, Rect paper)
     {
-        if (plate == null || _canvasRect == null || plate.anchorMin != new Vector2(0f, 1f) || plate.anchorMax != new Vector2(0f, 1f))
-            return; // only the quiet dock (top left) is moved
+        if (plate == null || _canvasRect == null || _strip || plate.anchorMin != new Vector2(0f, 1f) || plate.anchorMax != new Vector2(0f, 1f))
+            return; // only the quiet dock (top left) is moved; the strip lies above a lifted paper
         float canvasWidth = _canvasRect.rect.width, k = canvasWidth / Screen.width;
         (float left, float scale) = lifted ? ChromeLayout.PlateBesideLifted(canvasWidth, paper.xMin * k, paper.xMax * k) : (ChromeLayout.QuietMargin, ChromeLayout.QuietPlateScale);
         Dodged = scale <= 0f;

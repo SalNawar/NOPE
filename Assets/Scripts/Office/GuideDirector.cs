@@ -488,6 +488,7 @@ public sealed class GuideDirector : MonoBehaviour
         }
         // A paper lifted to read keeps the plate off its print (it moves beside it, or hides); the arrow and the rim stay on it.
         bool lifted = DeskDocument.TryReadBox(out Rect paper);
+        prompt.DockStrip(deskView != null && deskView.IsOn); // the reading view frames work below the top band: the plate is a strip in it
         prompt.KeepClearOfPaper(lifted, paper);
         if (!prompt.IsShown && !prompt.Dodged)
             prompt.Show(prompt.Header, prompt.Line, _showing == Showing.Step, _showing != Showing.Reminder);

@@ -242,6 +242,9 @@ public static partial class DocLookOps
             Rect rest = SheetRect(paper, camera);
             yield return runner.Input.MoveTo(on, 1);
             // hover never lifts (the owner, 2026-12-02: "its hovering that makes it big"): a click lifts the paper to read
+            var upTrace = new List<(float dt, Rect rect)>();
+            bool tracing = true;
+            runner.StartCoroutine(Trace(paper, camera, upTrace, () => tracing)); // from the click on, so no frame of the move goes unseen
             yield return runner.Input.Play(QaPaths.Click(on));
             var up = new List<Rect>();
             int most = 0;
@@ -273,7 +276,8 @@ public static partial class DocLookOps
             float fitMargin = 0.06f * Screen.height, fitSide = 0.025f * Screen.width;
             bool fills = !booklet && (top.width >= (Screen.width - 2f * fitSide) * 0.97f || top.height >= (Screen.height - fitMargin - bottomPx) * 0.97f);
             float valueBarNow = booklet ? (big ? 20f : 15f) : valueBar, labelBarNow = booklet ? (big ? 12f : 10f) : labelBar;
-            float upStep = MostStep(rest, up);
+            tracing = false;
+            float upStep = MostStep(rest, upTrace.ConvertAll(t => t.rect));
             int frames = up.FindIndex(r => Travel(r, top) <= 0.02f * Mathf.Max(1f, Travel(rest, top))) + 1;
             runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id + "_" + papers.IndexOf(paper) + "_" + QaGame.Field(paper, "_frame"))}_{Screen.width}x{Screen.height}.png"));
             yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
@@ -281,6 +285,9 @@ public static partial class DocLookOps
             if (step.text == "key")
                 yield return runner.Input.Tap(UnityEngine.InputSystem.Key.Space);
             // the click-lift stays until the next click: a click where the pointer pressed puts it back (on the lifted paper, or a press elsewhere)
+            var downTrace = new List<(float dt, Rect rect)>();
+            tracing = true;
+            runner.StartCoroutine(Trace(paper, camera, downTrace, () => tracing));
             yield return runner.Input.Play(QaPaths.Click(on));
             yield return runner.Input.MoveTo(away, 1);
             var down = new List<Rect>();
@@ -291,7 +298,9 @@ public static partial class DocLookOps
             }
             if (step.text == "key")
                 yield return runner.Input.Tap(UnityEngine.InputSystem.Key.Space);
-            float downStep = MostStep(top, down), back = Travel(down[down.Count - 1], rest);
+            tracing = false;
+            float downStep = MostStep(top, downTrace.ConvertAll(t => t.rect)), back = Travel(down[down.Count - 1], rest);
+            detail.Add($"{paper.name} down frames (ms:% of travel): {StepList(top, downTrace)}");
             detail.Add(string.Format(CultureInfo.InvariantCulture,
                 "{0} {16}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px at ({5:0},{6:0})-({7:0},{8:0}), value {9:0.0} px{17}, label {10:0.0} px{11}, lift {12} frames, most step {13:0}% up {14:0}% down, back {15:0.0} px, smallest: {18}, {19} text pairs overlap",
                 paper.name, rest.width, rest.height, top.width, top.height, top.xMin, top.yMin, top.xMax, top.yMax, value, label, fills ? " (fills the frame)" : string.Empty,
@@ -377,6 +386,34 @@ public static partial class DocLookOps
 
     /// <summary>How far apart two rects are (pixels): the larger of the centre's move and the size's change.</summary>
     private static float Travel(Rect a, Rect b) => Mathf.Max(Vector2.Distance(a.center, b.center), Mathf.Max(Mathf.Abs(a.width - b.width), Mathf.Abs(a.height - b.height)));
+
+    /// <summary>Records the frame time and the sheet's rect of every frame while <paramref name="running"/> holds (the rect first moves at the click, before the op's own samples start).</summary>
+    private static IEnumerator Trace(DeskDocument paper, Camera camera, List<(float dt, Rect rect)> into, System.Func<bool> running)
+    {
+        while (running())
+        {
+            yield return null;
+            if (paper == null || camera == null)
+                yield break;
+            into.Add((Time.unscaledDeltaTime, SheetRect(paper, camera)));
+        }
+    }
+
+    /// <summary>The frames that moved, each as "frame time in ms:share of the whole travel in %" (for the report: a step with a long frame time is the player's, one with a short frame time is the motion's).</summary>
+    private static string StepList(Rect from, List<(float dt, Rect rect)> trace)
+    {
+        float whole = trace.Count > 0 ? Travel(from, trace[trace.Count - 1].rect) : 0f;
+        var parts = new List<string>();
+        Rect before = from;
+        foreach ((float dt, Rect r) in trace)
+        {
+            float step = whole >= 1f ? Travel(before, r) / whole * 100f : 0f;
+            if (step > 0.5f)
+                parts.Add(string.Format(CultureInfo.InvariantCulture, "{0:0.0}:{1:0}", dt * 1000f, step));
+            before = r;
+        }
+        return string.Join(" ", parts);
+    }
 
     /// <summary>The largest one-frame move of <paramref name="frames"/> after <paramref name="from"/>, as a share of the whole travel (to the last rect); 0 for no travel.</summary>
     private static float MostStep(Rect from, List<Rect> frames)
