@@ -255,12 +255,12 @@ public static class PersonPlayOps
             yield return QaGame.UntilCameraStill(8f);
             yield break;
         }
-        // D81: TAB from the mat framing pans to the rack framing; a second TAB leaves
+        // TAB takes the desk view (one framing, the rack whole); a second TAB leaves
         for (int taps = 0; taps < 2 && view.IsOn != reading; taps++)
         {
-            bool wasOn = view.IsOn, wasRack = view.RackFraming;
+            bool wasOn = view.IsOn;
             yield return r.Input.Tap(Key.Tab);
-            yield return QaGame.Until(() => view.IsOn != wasOn || view.RackFraming != wasRack, 3f, reading ? "the desk view" : "the office view");
+            yield return QaGame.Until(() => view.IsOn != wasOn, 3f, reading ? "the desk view" : "the office view");
             yield return Secs(0.8f);
         }
         yield return Secs(1.2f);

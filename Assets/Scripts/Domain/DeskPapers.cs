@@ -623,16 +623,6 @@ public static class DeskViewRules
     /// <summary>True when a new speech bubble must wait (V7): the camera is between the desk view and the office view (<paramref name="moveSecondsLeft"/> above 0) and no bubble is up. A bubble already up stays as it is.</summary>
     public static bool SpeechWaits(float moveSecondsLeft, bool bubbleUp) => moveSecondsLeft > 0f && !bubbleUp;
 
-    /// <summary>
-    /// True when the desk view shows the wide framing so the rulebook's pocket (left of the mat, off the mat framing's screen) is on the
-    /// screen (U4: Saleh, "why cant i pull the folder from top view"): while the folder is held or still on its way into or out of the
-    /// pocket, and while it lies in the pocket and the pointer is at the screen's left edge (<paramref name="pointerX"/>, 0..1 of the
-    /// width: under <paramref name="edge"/> brings the wide framing, under <paramref name="hold"/> keeps it, so the pointer can go from
-    /// the edge to the book). <paramref name="wide"/> is the framing now.
-    /// </summary>
-    public static bool PocketInView(bool wide, bool pocketed, bool busy, float pointerX, float edge, float hold) =>
-        busy || (pocketed && pointerX < (wide ? hold : edge));
-
     /// <summary>The click-lift after a left-click on a paper (D82): a paper that lies lifted goes back; a paper at rest lifts when papers may open and the click picked no value. True: lifted after the click.</summary>
     public static bool LiftedAfterClick(bool lifted, bool papersOpen, bool pickedValue) => papersOpen && !pickedValue && !lifted;
 

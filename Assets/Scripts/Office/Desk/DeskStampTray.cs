@@ -723,11 +723,11 @@ public sealed class DeskStampTray : MonoBehaviour
         if (!_live || deskView == null)
             return;
         CancelCarry();
-        if (deskView.IsOn && deskView.RackFraming)
+        if (deskView.IsOn)
             deskView.Return();
         else
         {
-            deskView.ShowRack(); // D81: from the office view it tilts in on the rack; from the mat framing it pans to the rack
+            deskView.ShowRack();
             Present();
         }
     }

@@ -10,15 +10,16 @@ using UnityEngine.InputSystem;
 /// documents on the desk but not open them and highlight them until I go desk view"):
 /// <list type="bullet">
 /// <item><c>deskViewAssert</c> (n 1 the desk view, n 0 the office view): the view is as asked, the camera looks within 1 degree of
-/// straight down, the mat fills at least 88 percent of the screen's width and, on a 5:4 screen, its height fits; every desk paper at
-/// rest is at least 1.6 times as wide on the screen as in the old reading view (OldRestWidth). Asserts <c>deskView.&lt;name&gt;</c>.</item>
+/// straight down and it is the one wide framing (Saleh 2026-12-01, "this view should be the defult view when in top view"): the mat whole
+/// on the screen and both daters whole on it. Each desk paper's width at rest against the old reading view (OldRestWidth) is in the
+/// detail only (a lifted paper is read at its own size: ReadClose). Asserts <c>deskView.&lt;name&gt;</c>.</item>
 /// <item><c>deskViewClick</c> (text "mat" or "paper"): a plain click in the office view takes the view down, and lifts nothing.
 /// Asserts <c>deskViewClick.&lt;name&gt;</c>.</item>
 /// <item><c>deskViewOffice</c>: in the office view the pointer rests on every desk paper and nothing lifts or tints; SPACE then takes
 /// the view down with inspect mode on. Asserts <c>deskViewOffice.&lt;name&gt;</c>.</item>
 /// <item><c>deskViewLift</c>: in the desk view a plain click lifts a paper, a second click and a click elsewhere put it back within
 /// 8 px of its rest, and one paper is lifted at a time. Asserts <c>deskViewLift.&lt;name&gt;</c>.</item>
-/// <item><c>deskViewRack</c>: the stamps' view (TAB) is the rack framing: straight down within 1 degree, and both daters whole on the
+/// <item><c>deskViewRack</c>: the stamps' view (TAB) is the desk view's one framing: straight down within 1 degree, and both daters whole on the
 /// screen. Asserts <c>deskViewRack.&lt;name&gt;</c>.</item>
 /// </list>
 /// </summary>
@@ -121,18 +122,21 @@ public static partial class DocLookOps
             }
             float share = (x1 - x0) / Screen.width;
             detail.Add(string.Format(CultureInfo.InvariantCulture, "mat {0:0}x{1:0} px = {2:0.0}% of the width, x {3:0}..{4:0}, y {5:0}..{6:0} of {7}x{8}", x1 - x0, y1 - y0, share * 100f, x0, x1, y0, y1, Screen.width, Screen.height));
-            if (share < 0.88f)
-                wrong.Add($"the mat fills {share * 100f:0.0}% of the width, under 88%");
-            if (Screen.width < Screen.height * 1.5f && (y0 < -1f || y1 > Screen.height + 1f))
-                wrong.Add($"the mat's height ({y0:0}..{y1:0}) does not fit {Screen.height}");
+            if (x0 < -1f || x1 > Screen.width + 1f || y0 < -1f || y1 > Screen.height + 1f)
+                wrong.Add("the mat is cut by the screen edge");
+            DeskStampTray tray = QaGame.Find<DeskStampTray>();
+            foreach (string dater in new[] { "approvedStamp", "deniedStamp" })
+            {
+                Rect? r = tray != null && QaGame.Field(tray, dater) is Component c ? QaGame.ScreenRect(c.gameObject) : null;
+                if (r == null || r.Value.xMin < 0f || r.Value.yMin < 0f || r.Value.xMax > Screen.width || r.Value.yMax > Screen.height)
+                    wrong.Add($"{dater} is not whole on the screen");
+            }
             bool big = Screen.height >= 1080;
             foreach (DeskDocument paper in DeskPapers())
             {
                 FormFrame frame = (FormFrame)QaGame.Field(paper, "_frame");
                 float px = SheetWidthPx(paper, camera), old = OldRestWidth(frame, big);
                 detail.Add(string.Format(CultureInfo.InvariantCulture, "{0}: {1:0} px wide at rest, {2:0.00} times the old {3:0} px", frame, px, px / old, old));
-                if (px < 1.6f * old - 0.5f)
-                    wrong.Add($"{frame} rest {px:0} px under 1.6 times {old:0}");
             }
             runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
             yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
@@ -430,9 +434,9 @@ public static partial class DocLookOps
         var wrong = new List<string>();
         var detail = new List<string>();
         yield return QaGame.UntilCameraStill(10f);
-        if (view == null || camera == null || !view.IsOn || !view.RackFraming)
+        if (view == null || camera == null || !view.IsOn)
         {
-            runner.Assert(id, "DESK-TOP-VIEW", false, "the rack framing is not on", $"view {(view != null && view.IsOn)}, rack framing {(view != null && view.RackFraming)}");
+            runner.Assert(id, "DESK-TOP-VIEW", false, "the desk view is not on", $"view {(view != null && view.IsOn)}");
             yield break;
         }
         float tilt = Vector3.Angle(camera.transform.forward, Vector3.down);
@@ -470,8 +474,8 @@ public static partial class DocLookOps
     /// <c>deskViewObjects</c> (desk-view-objects, Saleh 2026-11-07 "Scanner is fading on top view from the right side", 2026-10-28 "glasses
     /// misplaces", "Switchboard isnt visible instead it looks weird from the desk"): in the desk view, after the camera rests, takes a still
     /// and writes the screen box of the painted scanner (body, and with its lid), the glasses, their stand, the mat and the switchboard board.
-    /// With text "rack" (the machines' framing) it asserts the scanner's body, the glasses and the stand lie whole on the screen
-    /// (<c>deskViewObjects.&lt;name&gt;</c>); in the mat framing they lie outside by design (detail only); the mat and the board are in the detail.
+    /// It asserts the scanner's body, the glasses and the stand lie whole on the screen in the desk view's one framing, however it was
+    /// entered (<c>deskViewObjects.&lt;name&gt;</c>); the mat and the board are in the detail.
     /// </summary>
     private static IEnumerator DeskViewObjectsOp(QaRunner runner, QaStep step)
     {
@@ -497,7 +501,7 @@ public static partial class DocLookOps
             }
             Rect b = r.Value;
             detail.Add(string.Format(CultureInfo.InvariantCulture, "{0} x {1:0}..{2:0}, y {3:0}..{4:0} ({5:0} wide) of {6}x{7}", n, b.xMin, b.xMax, b.yMin, b.yMax, b.width, Screen.width, Screen.height));
-            if (step.text == "rack" && n != "Board" && n != "DeskMat" && (b.xMin < 0f || b.yMin < 0f || b.xMax > Screen.width || b.yMax > Screen.height))
+            if (n != "Board" && n != "DeskMat" && (b.xMin < 0f || b.yMin < 0f || b.xMax > Screen.width || b.yMax > Screen.height))
                 wrong.Add($"{n} is cut by the screen edge");
         }
         // The glasses lie inside their tray (wave-f-rests, desk-interaction-55): the glasses' mesh boxes within the stand's span (the tray's inner width) in the desk's frame.

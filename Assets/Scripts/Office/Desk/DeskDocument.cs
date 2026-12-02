@@ -1066,6 +1066,9 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>How far in front of the apron plane the desk's front face lies (m), and the share of the depth to it a lifted paper keeps (never touching it).</summary>
     private const float DeskFrontMargin = 0.05f, DeskFrontShare = 0.95f;
 
+    /// <summary>How far past the camera's near clip plane a lifted paper stays at least (a share of that plane's distance).</summary>
+    private const float NearClipMargin = 1.5f;
+
     /// <summary>True while the pointer is over the paper above the lift's bottom band in inspect mode (OnPointerMove, OnPointerExit).</summary>
     private bool _pointerOn;
 
@@ -1159,6 +1162,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         // and nearer than the booth's bars, or at 5:4 their upper part draws over the passport's header (sweep fault 5)
         if (BoothUnderlay.BarsDepth(eye, out float barsDepth))
             ratio = ReadClose.KeepFront(ratio, barsDepth, centre.z, DeskFrontShare);
+        // never through the near clip plane: in the wide desk view at 16:9 the bars' tops lie just under the camera, off the screen
+        ratio = Mathf.Max(ratio, eye.nearClipPlane * NearClipMargin / centre.z);
         Vector3 direction = eye.ScreenPointToRay(new Vector3(x, y, 0f)).direction;
         float along = Vector3.Dot(direction, eye.transform.forward);
         if (along <= 1e-4f)
