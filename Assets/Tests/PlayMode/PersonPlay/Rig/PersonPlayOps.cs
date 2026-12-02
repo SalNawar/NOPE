@@ -520,18 +520,10 @@ public static class PersonPlayOps
             yield break;
         }
         yield return r.Input.MoveTo(on, 8);
-        float lift = 0f;
-        for (float end = Time.unscaledTime + 3f; Time.unscaledTime < end;)
-        {
-            lift = (float)QaGame.Field(paper, "_readNow");
-            if (lift >= 1f)
-                break;
-            yield return null;
-        }
+        float lift = (float)QaGame.Field(paper, "_readNow");
         yield return Secs(0.3f);
         Rep(r, $"   pointer at ({r.Input.Position.x:0},{r.Input.Position.y:0}) on the passport; lift clock {lift:0.00}; lifted sheet {Px(QaGame.ScreenRect(paper.Sheet.gameObject))}");
-        if (lift < 1f)
-            Find(r, "S1", "the passport does not lift under the pointer in inspect mode", $"clock {lift:0.00} after 3 s, inspect {(inspect != null && inspect.IsOn)}");
+        // hover never lifts since 2026-12-02 (the owner: "its hovering that makes it big"): the value is picked on the paper at rest
         yield return Still(r, name + "_lifted");
 
         Transform box = paper.Sheet.GetComponentsInChildren<Transform>(false).FirstOrDefault(t => t.name == $"Slot_{slot}");
