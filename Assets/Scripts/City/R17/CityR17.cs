@@ -77,6 +77,12 @@ public sealed class CityR17 : MonoBehaviour
         }
     }
 
+    /// <summary>The rain's share on screen, 0 clear to 1 rain: it follows <see cref="Rains"/> over the config's rainFadeSeconds while the city shows.</summary>
+    public float RainShown { get; private set; }
+
+    /// <summary>The stage that draws the city (the QA rig reads its rain tiles and its grade).</summary>
+    public CityR17Stage Stage => _stage;
+
     /// <summary>The rendered city (a linear-format texture holding gamma-space colour: show it through <see cref="PresentMaterial"/>).</summary>
     public RenderTexture Output => _stage?.Output;
 
@@ -186,8 +192,12 @@ public sealed class CityR17 : MonoBehaviour
         // the game feel's clock: a fixed-rate capture steps the city by its own frame, not the slow editor's real time
         float dt = Mathf.Min(0.05f, UiMotion.Delta(Time.unscaledDeltaTime));
         bool windows = _windows != null && _windows.Visible;
+        float rainTo = Rains ? 1f : 0f;
         if (!ViewShown && !windows)
+        {
+            RainShown = rainTo;   // unseen, the weather is already what it is when the city shows again
             return;   // nothing shows the city: it holds
+        }
         _watch.Restart();
         if (Screen.width != _screenW || Screen.height != _screenH || _fill != _config.fillScreen || !Mathf.Approximately(_renderScale, _config.renderScale))
             Refit();
@@ -195,6 +205,7 @@ public sealed class CityR17 : MonoBehaviour
         _look.RateCapPx = _config.parallaxRateCap;
         _clock += dt;
         _pending += dt;
+        RainShown = Mathf.MoveTowards(RainShown, rainTo, dt / Mathf.Max(0.05f, _config.rainFadeSeconds));
         bool reduced = MotionPreference.Reduced;
 
         // the look: the pointer in the city view, the hall's turn in the windows
@@ -241,7 +252,7 @@ public sealed class CityR17 : MonoBehaviour
             ShiftY = _look.ShiftY(1),
             Pan = pan,
             Reduced = reduced,
-            Rain = Rains,
+            Rain = RainShown,
             Night = Night,
         };
         ReadCulture(ref state);
