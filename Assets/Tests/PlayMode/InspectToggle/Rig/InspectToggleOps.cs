@@ -49,6 +49,13 @@ public static class InspectToggleOps
         return face.color != Color.white;
     }
 
+    private static string PlateWord()
+    {
+        Button b = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude).FirstOrDefault(x => x.name == "InspectPlate");
+        Transform label = b != null ? b.transform.Find("Label") : null;
+        return label != null && label.TryGetComponent(out TMPro.TMP_Text t) ? t.text : "(no label)";
+    }
+
     private static IEnumerator Run(QaRunner r, string op, string text, string name) =>
         QaRunner.TrackOp(op)(r, new QaStep { op = op, text = text, name = name });
 
@@ -102,11 +109,15 @@ public static class InspectToggleOps
         try
         {
             yield return QaGame.UntilCameraStill(10f);
+            r.Assert("inspect.toggle.word_off", Owner, !inspect.IsOn && PlateWord() == UiText.Get("controls.inspectTab"),
+                     $"inspect {(inspect.IsOn ? "on" : "off")}, plate word '{PlateWord()}'", "the plate says INSPECT while inspect is off");
             yield return r.Input.Tap(Key.Space);
             yield return QaGame.Until(() => inspect.IsOn, 5f, "inspect mode after SPACE");
             yield return Secs(1.2f);
             yield return QaGame.UntilCameraStill(8f);
             yield return Check("on", false);
+            r.Assert("inspect.toggle.word_on", Owner, PlateWord() == UiText.Get("controls.inspectTabOn"),
+                     $"plate word '{PlateWord()}'", "the plate says INSPECT ON while inspect is on");
 
             // 1. the photo in the desk view, TAB to the office view, the face
             Mark();

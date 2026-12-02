@@ -78,6 +78,8 @@ public sealed class OfficeControls : MonoBehaviour
     private Button _inspectPlate;
     private CanvasGroup _inspectGroup;
     private Image _inspectFace;
+    private TMP_Text _inspectLabel;
+    private bool _inspectLabelOn;
 
     /// <summary>The INSPECT plate's face while inspect mode is on (warm bone: a lit key, no neon).</summary>
     private static readonly Color InspectLit = new Color(1f, 0.88f, 0.6f);
@@ -122,14 +124,8 @@ public sealed class OfficeControls : MonoBehaviour
         if (label != null)
         {
             ((RectTransform)label).anchorMax = new Vector2(0.5f, 1f);
-            TMP_Text text = label.GetComponent<TMP_Text>();
-            ThemeTag tag = text.GetComponent<ThemeTag>();
-            if (tag != null)
-                tag.Configure(tag.Role, tag.Part, "controls.inspectTab", tag.BaseStyle, tag.TextKind, tag.ShrinkToFit);
-            // The copy keeps the source's KeyedText, which rewrites DESK VIEW on every enable and language change: re-key it too.
-            if (text.TryGetComponent(out KeyedText keyed))
-                keyed.Configure("controls.inspectTab", "{0}");
-            text.text = UiText.Get("controls.inspectTab");
+            _inspectLabel = label.GetComponent<TMP_Text>();
+            KeyInspectLabel(false);
         }
         Transform cap = copy.transform.Find("Keycap");
         if (cap != null)
@@ -155,6 +151,19 @@ public sealed class OfficeControls : MonoBehaviour
         copy.SetActive(true);
     }
 
+    /// <summary>Puts the plate word for inspect on or off. The copy keeps the source's KeyedText, which rewrites DESK VIEW on every enable and language change: re-key it too.</summary>
+    private void KeyInspectLabel(bool on)
+    {
+        _inspectLabelOn = on;
+        string key = on ? "controls.inspectTabOn" : "controls.inspectTab";
+        ThemeTag tag = _inspectLabel.GetComponent<ThemeTag>();
+        if (tag != null)
+            tag.Configure(tag.Role, tag.Part, key, tag.BaseStyle, tag.TextKind, tag.ShrinkToFit);
+        if (_inspectLabel.TryGetComponent(out KeyedText keyed))
+            keyed.Configure(key, "{0}");
+        _inspectLabel.text = UiText.Get(key);
+    }
+
     /// <summary>The INSPECT plate shows while a traveller is at the desk, in the office view and the desk view (not on the PC, the city or the switchboard); lit while inspect mode is on.</summary>
     private void LateUpdate()
     {
@@ -165,8 +174,11 @@ public sealed class OfficeControls : MonoBehaviour
         bool shown = s.TravellerAtDesk && !s.PcOpen && !s.CityView && !s.Switchboard && !s.Newsletter;
         _inspectGroup.alpha = shown ? 1f : 0f;
         _inspectGroup.blocksRaycasts = _inspectGroup.interactable = shown;
+        bool on = inspect != null && inspect.IsOn;
         if (_inspectFace != null)
-            _inspectFace.color = inspect != null && inspect.IsOn ? InspectLit : Color.white;
+            _inspectFace.color = on ? InspectLit : Color.white;
+        if (_inspectLabel != null && on != _inspectLabelOn)
+            KeyInspectLabel(on);
     }
 
     /// <summary>False while a full-screen view that is not the desk is up (ControlRules.DeskReachable): the slide-in reads it, and the office camera's raycaster is off, so no desk object hovers, lifts, rustles or takes a press under the pointer.</summary>
