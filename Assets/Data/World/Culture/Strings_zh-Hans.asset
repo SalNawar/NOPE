@@ -2563,6 +2563,10 @@ MonoBehaviour:
     text: "\u529E\u516C\u5BA4"
     gloss: 0
     tier: 0
+  - key: controls.backTab
+    text: "\u8FD4\u56DE"
+    gloss: 0
+    tier: 0
   - key: controls.stampsTab
     text: "\u5370\u7AE0"
     gloss: 0

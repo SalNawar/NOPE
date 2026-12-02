@@ -3081,6 +3081,10 @@ MonoBehaviour:
     text: "\u0393\u03A1\u0391\u03A6\u0395\u0399\u039F"
     gloss: 0
     tier: 0
+  - key: controls.backTab
+    text: "\u03A0\u0399\u03A3\u03A9"
+    gloss: 0
+    tier: 0
   - key: controls.stampsTab
     text: "\u03A3\u03A4\u0391\u039C\u03A0\u0395\u03A3"
     gloss: 0

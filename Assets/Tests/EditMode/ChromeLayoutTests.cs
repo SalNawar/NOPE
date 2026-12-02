@@ -64,6 +64,18 @@ public class ChromeLayoutTests
         Assert.Less(height - plate.Top, 0.09f * height + ChromeLayout.InspectPlateInset, "the plate lies in the bottom band a lifted paper keeps clear (bottomMargin 0.09)");
     }
 
+    [TestCase(1920f, 1080f)]
+    [TestCase(1280f, 1024f)]
+    [TestCase(2560f, 1080f)]
+    public void TheBackPlate_LiesInTheTopRightCorner_ClearOfTheStampsTabAndTheGuidePlate(float screenWidth, float screenHeight)
+    {
+        (float width, float height) = ChromeLayout.Canvas(screenWidth, screenHeight);
+        ChromeLayout.Box plate = ChromeLayout.BackPlate(width);
+        Assert.IsTrue(plate.Inside(width, height), $"BACK {plate}");
+        Assert.IsFalse(plate.Overlaps(ChromeLayout.StampTab(width)), "BACK over STAMPS");
+        Assert.IsFalse(plate.Overlaps(ChromeLayout.QuietPlate()), "BACK over the guide's plate");
+    }
+
     [Test]
     public void ATopRightDock_WouldCoverTheStampsTab()
     {

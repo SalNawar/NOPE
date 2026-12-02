@@ -30758,6 +30758,12 @@
         "tier": "Flavour"
       },
       {
+        "key": "controls.backTab",
+        "text": "BACK",
+        "gloss": "None",
+        "tier": "Flavour"
+      },
+      {
         "key": "controls.stampsTab",
         "text": "DESK VIEW",
         "gloss": "None",
@@ -35894,6 +35900,10 @@
           {
             "key": "controls.deskTab",
             "text": "المكتب"
+          },
+          {
+            "key": "controls.backTab",
+            "text": "رجوع"
           },
           {
             "key": "controls.stampsTab",
@@ -45112,6 +45122,10 @@
             "text": "ΓΡΑΦΕΙΟ"
           },
           {
+            "key": "controls.backTab",
+            "text": "ΠΙΣΩ"
+          },
+          {
             "key": "controls.stampsTab",
             "text": "ΣΤΑΜΠΕΣ"
           },
@@ -53682,6 +53696,10 @@
           {
             "key": "controls.deskTab",
             "text": "UFFICIO"
+          },
+          {
+            "key": "controls.backTab",
+            "text": "INDIETRO"
           },
           {
             "key": "controls.stampsTab",
@@ -62358,6 +62376,10 @@
           {
             "key": "controls.deskTab",
             "text": "BÜRO"
+          },
+          {
+            "key": "controls.backTab",
+            "text": "ZURÜCK"
           },
           {
             "key": "controls.stampsTab",
@@ -71268,6 +71290,10 @@
             "text": "办公室"
           },
           {
+            "key": "controls.backTab",
+            "text": "返回"
+          },
+          {
             "key": "controls.stampsTab",
             "text": "印章"
           },
@@ -79486,6 +79512,10 @@
           {
             "key": "controls.deskTab",
             "text": "オフィス"
+          },
+          {
+            "key": "controls.backTab",
+            "text": "戻る"
           },
           {
             "key": "controls.stampsTab",

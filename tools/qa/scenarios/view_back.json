@@ -1,0 +1,21 @@
+{
+  "name": "view_back",
+  "owner": "VIEW-BACK",
+  "seed": 12345,
+  "steps": [
+    {"op": "note", "text": "view_back (owner 2026-12-03: 'no back from switchboard and not clear how to close pc'). Day 1, tutorial off, a traveller at the desk. In the desk view, the PC, the switchboard and the city view the BACK plate shows with its word over a keycap, in the same place and size, inside the screen, clear of the other plates, the how-to card and the MASTER panel; a real pointer click on it brings the office view back. Stills per view at 1920x1080 and 1280x1024."},
+    {"op": "title"},
+    {"op": "res", "w": 1920, "h": 1080},
+    {"op": "newRun", "text": "Biscuit"},
+    {"op": "waitOffice", "n": 1},
+    {"op": "startShift"},
+    {"op": "cheat", "name": "Tutorial", "n": 0},
+    {"op": "sign"},
+    {"op": "waitTraveller", "f": 90},
+    {"op": "wait", "n": 45},
+    {"op": "viewBack"},
+    {"op": "res", "w": 1280, "h": 1024},
+    {"op": "wait", "n": 30},
+    {"op": "viewBack"}
+  ]
+}

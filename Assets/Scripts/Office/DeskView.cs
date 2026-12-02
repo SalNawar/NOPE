@@ -139,6 +139,22 @@ public sealed class DeskView : MonoBehaviour
     /// <summary>The "▲ Back" control (the guide points at it for a thing only the office view shows), or null.</summary>
     public RectTransform BackControl => backButton != null ? (RectTransform)backButton.transform : null;
 
+    /// <summary>Replaces the Back control with <paramref name="plate"/>, the BACK plate of every view (OfficeControls): this view keeps showing and fading it as before.</summary>
+    public void AdoptBack(Button plate)
+    {
+        if (plate == null)
+            return;
+        if (backButton != null)
+        {
+            backButton.gameObject.SetActive(false);
+            Destroy(backButton.gameObject);
+        }
+        backButton = plate;
+        if (!plate.TryGetComponent(out _backGroup))
+            _backGroup = plate.gameObject.AddComponent<CanvasGroup>();
+        plate.gameObject.SetActive(false);
+    }
+
     /// <summary>Raised after the view turns on or off.</summary>
     public event Action Changed;
 

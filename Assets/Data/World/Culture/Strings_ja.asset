@@ -2576,6 +2576,10 @@ MonoBehaviour:
     text: "\u30AA\u30D5\u30A3\u30B9"
     gloss: 0
     tier: 0
+  - key: controls.backTab
+    text: "\u623B\u308B"
+    gloss: 0
+    tier: 0
   - key: controls.stampsTab
     text: "\u30B9\u30BF\u30F3\u30D7"
     gloss: 0

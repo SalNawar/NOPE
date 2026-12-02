@@ -2594,6 +2594,10 @@ MonoBehaviour:
     text: UFFICIO
     gloss: 0
     tier: 0
+  - key: controls.backTab
+    text: "INDIETRO"
+    gloss: 0
+    tier: 0
   - key: controls.stampsTab
     text: TIMBRI
     gloss: 0
