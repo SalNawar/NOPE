@@ -9,7 +9,7 @@ using UnityEngine;
 /// machines-desk-view's rig op (Saleh 2026-10-28, said twice: "flashlight and other machiences should only be usable on overhead camera"):
 /// <c>machinePress</c> (text torch, scanner, reader, dater or babel; n 0 the office view, n 1 the desk view). It presses the machine's
 /// visual centre with real pointer input. In the office view nothing may act (torch not held, no dater carried, no scan, no live click
-/// box) and the view must go to the desk view, rack framing. In the desk view the view must stay, and the torch and a dater must act
+/// box) and the view must go to the desk view. In the desk view the view must stay, and the torch and a dater must act
 /// (held, carried), the others must have a live click box. In the desk view it also takes a still while the machine is in use (<c>_in_use_</c>). Asserts <c>machinePress.&lt;machine&gt;.&lt;name&gt;</c>.
 /// </summary>
 public static partial class DocLookOps
@@ -109,13 +109,13 @@ public static partial class DocLookOps
             yield return QaGame.Until(() => view.IsOn, 2f, "the press takes the view down");
             yield return QaGame.UntilCameraStill(10f);
         }
-        detail.Add($"acted {acted} frames; machines live before the press {live} (interactable boxes then: {string.Join(",", liveBoxes)}); the view {(view.IsOn ? "is" : "is not")} the desk view, rack framing {view.RackFraming}");
+        detail.Add($"acted {acted} frames; machines live before the press {live} (interactable boxes then: {string.Join(",", liveBoxes)}); the view {(view.IsOn ? "is" : "is not")} the desk view");
         if (!desk)
         {
             if (acted > 0 || live)
                 wrong.Add($"the machine acted in the office view ({acted} frames, live before the press {live})");
-            if (!view.IsOn || !view.RackFraming)
-                wrong.Add("the press did not take the view to the desk view's rack framing");
+            if (!view.IsOn)
+                wrong.Add("the press did not take the view to the desk view");
             runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"{QaRunner.Safe(id)}_{Screen.width}x{Screen.height}.png"));
             yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
         }

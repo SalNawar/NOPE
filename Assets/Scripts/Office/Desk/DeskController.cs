@@ -1604,8 +1604,8 @@ public sealed partial class DeskController : MonoBehaviour
         DeskRect? mat = DeskLayout.Bound ? InViewFrame(FrameCorners(DeskLayout.Mat.Rect)) : (DeskRect?)null; // R4: a thing on the desk rests on the mat
         Rect v = config.restViewport;
         float h = surface.transform.position.y;
-        if (deskView == null || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMin), h, out Vector3 bl, true) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMin), h, out Vector3 br, true)
-            || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMax), h, out Vector3 tl, true) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMax), h, out Vector3 tr, true))
+        if (deskView == null || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMin), h, out Vector3 bl) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMin), h, out Vector3 br)
+            || !deskView.TryViewPoint(new Vector2(v.xMin, v.yMax), h, out Vector3 tl) || !deskView.TryViewPoint(new Vector2(v.xMax, v.yMax), h, out Vector3 tr))
             return DropResolver.Area(desk, step, null, mat);
         DeskRect a = InViewFrame(new[] { bl }), b = InViewFrame(new[] { br }), c = InViewFrame(new[] { tl }), d = InViewFrame(new[] { tr });
         _viewCorners[0] = (a.CentreX, a.CentreY);
