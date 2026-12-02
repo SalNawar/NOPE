@@ -82,7 +82,7 @@ public sealed class OfficeControls : MonoBehaviour
     private bool _inspectLabelOn;
 
     /// <summary>The INSPECT plate's face while inspect mode is on (warm bone: a lit key, no neon).</summary>
-    private static readonly Color InspectLit = new Color(1f, 0.88f, 0.6f);
+    private static readonly Color InspectLit = new Color(1f, 0.72f, 0.25f);
 
     /// <summary>The switchboard bound to these controls (null until it installs itself).</summary>
     public SwitchboardView Switchboard => _switchboard;
@@ -148,8 +148,46 @@ public sealed class OfficeControls : MonoBehaviour
         _inspectPlate.interactable = true;
         _inspectPlate.onClick.AddListener(() => Press(ControlKey.Inspect));
         _inspectFace = copy.GetComponent<Image>();
+        _inspectRim = copy.AddComponent<Outline>();
+        _inspectRim.effectColor = InspectLit;
+        _inspectRim.effectDistance = new Vector2(3f, -3f);
+        _inspectRim.enabled = false;
+        BuildInspectFrame(overlay);
         copy.SetActive(true);
     }
+
+    /// <summary>A thin frame in the lit colour round the screen edge while inspect mode is on. It takes no raycasts.</summary>
+    private void BuildInspectFrame(Transform overlay)
+    {
+        var root = new GameObject("InspectFrame", typeof(RectTransform), typeof(CanvasGroup));
+        root.transform.SetParent(overlay, false);
+        var rect = (RectTransform)root.transform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        _inspectFrame = root.GetComponent<CanvasGroup>();
+        _inspectFrame.alpha = 0f;
+        _inspectFrame.blocksRaycasts = _inspectFrame.interactable = false;
+        for (int side = 0; side < 4; side++)
+        {
+            var edge = new GameObject("Edge" + side, typeof(RectTransform), typeof(Image));
+            edge.transform.SetParent(root.transform, false);
+            var er = (RectTransform)edge.transform;
+            bool horizontal = side < 2;
+            bool far = side % 2 == 1;
+            er.anchorMin = new Vector2(horizontal ? 0f : (far ? 1f : 0f), horizontal ? (far ? 1f : 0f) : 0f);
+            er.anchorMax = new Vector2(horizontal ? 1f : (far ? 1f : 0f), horizontal ? (far ? 1f : 0f) : 1f);
+            er.pivot = new Vector2(far ? 1f : 0f, far ? 1f : 0f);
+            er.sizeDelta = horizontal ? new Vector2(0f, 5f) : new Vector2(5f, 0f);
+            er.anchoredPosition = Vector2.zero;
+            Image img = edge.GetComponent<Image>();
+            img.color = InspectLit;
+            img.raycastTarget = false;
+        }
+    }
+
+    private Outline _inspectRim;
+    private CanvasGroup _inspectFrame;
 
     /// <summary>Puts the plate word for inspect on or off. The copy keeps the source's KeyedText, which rewrites DESK VIEW on every enable and language change: re-key it too.</summary>
     private void KeyInspectLabel(bool on)
@@ -178,7 +216,12 @@ public sealed class OfficeControls : MonoBehaviour
         if (_inspectFace != null)
             _inspectFace.color = on ? InspectLit : Color.white;
         if (_inspectLabel != null && on != _inspectLabelOn)
+        {
             KeyInspectLabel(on);
+            _inspectRim.enabled = on;
+            _inspectFrame.alpha = on ? 1f : 0f;
+            HoverHighlighter.InspectCursor = on;
+        }
     }
 
     /// <summary>False while a full-screen view that is not the desk is up (ControlRules.DeskReachable): the slide-in reads it, and the office camera's raycaster is off, so no desk object hovers, lifts, rustles or takes a press under the pointer.</summary>

@@ -368,11 +368,54 @@ public sealed class HoverHighlighter : MonoBehaviour
         }
     }
 
+    /// <summary>True while inspect mode is on: the pointer is a magnifier (set by OfficeControls).</summary>
+    public static bool InspectCursor { get; set; }
+
+    /// <summary>QA: the magnifier is the pointer now (applied, not only asked for).</summary>
+    public static bool MagnifierShown { get; private set; }
+
+    private bool _inspectApplied;
+    private static Texture2D _magnifier;
+
+    /// <summary>A 32 px magnifier drawn in code: a lens ring (centre 11, 11 from the top left) and a handle down and right.</summary>
+    private static Texture2D MakeMagnifier()
+    {
+        const int N = 32;
+        var tex = new Texture2D(N, N, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+        var clear = new Color32[N * N];
+        for (int y = 0; y < N; y++)
+            for (int x = 0; x < N; x++)
+            {
+                float ty = N - 1 - y; // from the top, as the hotspot is
+                float d = Mathf.Sqrt((x - 11f) * (x - 11f) + (ty - 11f) * (ty - 11f));
+                bool ring = d >= 7f && d <= 10f;
+                bool handle = d > 10f && x > 11 && ty > 11 && x < 30 && Mathf.Abs(x - ty) <= 2f;
+                bool glass = d < 7f;
+                int i = y * N + x;
+                if (ring || handle)
+                    clear[i] = d >= 9f || handle ? new Color32(30, 30, 30, 255) : new Color32(255, 190, 70, 255);
+                else if (glass)
+                    clear[i] = new Color32(255, 220, 140, 70);
+            }
+        tex.SetPixels32(clear);
+        tex.Apply();
+        return tex;
+    }
+
     /// <summary>Sets the arrow or the hand cursor (only on change).</summary>
     private void ApplyCursor(bool hand)
     {
-        if (_cursorApplied && hand == _handCursor)
+        if (_cursorApplied && hand == _handCursor && InspectCursor == _inspectApplied)
             return;
+        _inspectApplied = MagnifierShown = InspectCursor;
+        if (InspectCursor)
+        {
+            _magnifier ??= MakeMagnifier();
+            Cursor.SetCursor(_magnifier, new Vector2(11f, 11f), CursorMode.Auto);
+            _handCursor = hand;
+            _cursorApplied = true;
+            return;
+        }
 
         bool useHand = hand && settings.handCursor != null;
         Texture2D texture = useHand ? settings.handCursor : settings.arrowCursor;
