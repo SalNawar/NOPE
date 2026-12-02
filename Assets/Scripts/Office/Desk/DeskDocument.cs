@@ -1038,7 +1038,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     }
 
     /// <summary>The one paper on the desk lifted to read (ReadTurn, by instance id).</summary>
-    private static readonly ReadTurn ReadTurns = new ReadTurn();
+    private static readonly ReadTurn ReadTurns = ReadTurn.Desk;
 
     /// <summary>True while a paper is lifted to read: the office's edge tabs hide, so the top tab never covers its print (CityView.ShowControls).</summary>
     public static bool ReadLifted => ReadTurns.Lifted != -1; // instance ids of runtime objects are negative: only -1 is none (ReadTurn)
@@ -1141,22 +1141,36 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
             magnify = ReadClose.Fill(w, h, Screen.width - 2f * margin, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
             (x, y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f + margin, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
         }
-        _readBox = Rect.MinMaxRect(x - w * magnify / 2f, y - h * magnify / 2f, x + w * magnify / 2f, y + h * magnify / 2f);
-        _readBoxOwner = GetInstanceID();
-        ratio = OnTopRatio(eye);
+        return ReadPlace(GetInstanceID(), eye, centre.z, Rect.MinMaxRect(x - w * magnify / 2f, y - h * magnify / 2f, x + w * magnify / 2f, y + h * magnify / 2f), OnTopRatio(eye), out at, out ratio);
+    }
+
+    /// <summary>
+    /// Where a thing lifted to read goes (a paper's ReadPose, the rulebook folder's: DeskRulebook.Read.cs): its screen
+    /// <paramref name="box"/> (pixels, y up) becomes the read box of <paramref name="owner"/> (TryReadBox), and its centre
+    /// <paramref name="at"/> lies on the eye's ray through the box's centre, nearer the eye by <paramref name="ratio"/> of its rest
+    /// depth <paramref name="restDepth"/>: <paramref name="onTop"/> (in front of every prop), kept in front of the desk front and the
+    /// booth's bars, never through the near clip plane. False when the box's centre is not ahead of the eye.
+    /// </summary>
+    public static bool ReadPlace(int owner, Camera eye, float restDepth, Rect box, float onTop, out Vector3 at, out float ratio)
+    {
+        at = default;
+        _readBox = box;
+        _readBoxOwner = owner;
+        float x = box.center.x, y = box.center.y;
+        ratio = onTop;
         // the sheet faces the eye: it must lie nearer than the desk front's top edge, or at 5:4 the front's face and its edge line cover the sheet's foot
         float lip = Vector3.Dot(new Vector3(eye.transform.position.x, BoothUnderlay.ApronTop, BoothUnderlay.ApronZ - DeskFrontMargin) - eye.transform.position, eye.transform.forward);
-        ratio = ReadClose.KeepFront(ratio, lip, centre.z, DeskFrontShare);
+        ratio = ReadClose.KeepFront(ratio, lip, restDepth, DeskFrontShare);
         // and nearer than the booth's bars, or at 5:4 their upper part draws over the passport's header (sweep fault 5)
         if (BoothUnderlay.BarsDepth(eye, out float barsDepth))
-            ratio = ReadClose.KeepFront(ratio, barsDepth, centre.z, DeskFrontShare);
-        // never nearer than the near clip plane (one rule for the wide desk view and the office view): the bars' limit put the lift inside it and the paper vanished
-        ratio = ReadClose.KeepPastNear(ratio, eye.nearClipPlane, centre.z, NearMargin);
+            ratio = ReadClose.KeepFront(ratio, barsDepth, restDepth, DeskFrontShare);
+        // never nearer than the near clip plane: one rule for the paper and the folder lift, in the wide desk view and the office view (the bars' limit put the lift inside it and the paper vanished)
+        ratio = ReadClose.KeepPastNear(ratio, eye.nearClipPlane, restDepth, NearMargin);
         Vector3 direction = eye.ScreenPointToRay(new Vector3(x, y, 0f)).direction;
         float along = Vector3.Dot(direction, eye.transform.forward);
         if (along <= 1e-4f)
             return false;
-        at = eye.transform.position + direction * (centre.z * ratio / along);
+        at = eye.transform.position + direction * (restDepth * ratio / along);
         return true;
     }
 
@@ -1173,12 +1187,15 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     private float HeldRatio() => OnTopRatio(drag != null ? drag.DragCamera : null);
 
     /// <summary>The ratio toward <paramref name="eye"/> that draws the paper in front of every prop (as HeldRatio; the read-close lift's too); 1 without the eye or the config.</summary>
-    private float OnTopRatio(Camera eye)
+    private float OnTopRatio(Camera eye) => OnTopRatio(eye, transform.position.y, _config);
+
+    /// <summary>The ratio toward <paramref name="eye"/> that draws a thing lying at height <paramref name="y"/> in front of every prop (OnTopRatio; the folder's lift too); 1 without the eye or the config.</summary>
+    public static float OnTopRatio(Camera eye, float y, DeskConfigSO config)
     {
-        if (eye == null || _config == null)
+        if (eye == null || config == null)
             return 1f;
-        float clear = Mathf.Max(Mathf.Max(DeskObstacles.Desk.MaxHeight, DeskLayout.SweptPeak()), _config.heldClearance);
-        return HeldOnTop.Ratio(eye.transform.position.y - transform.position.y, clear, _config.heldLeastRatio);
+        float clear = Mathf.Max(Mathf.Max(DeskObstacles.Desk.MaxHeight, DeskLayout.SweptPeak()), config.heldClearance);
+        return HeldOnTop.Ratio(eye.transform.position.y - y, clear, config.heldLeastRatio);
     }
 
     /// <summary>

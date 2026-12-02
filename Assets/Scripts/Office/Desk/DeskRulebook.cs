@@ -370,6 +370,7 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
             drag.Init(surface);
             drag.DragEnded += Dropped;
         }
+        WireRead();
         Show(_rules);
         ShowMissing(MissingPapers.None, null);
     }
@@ -549,7 +550,8 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
     /// the box's own centre and size, so a drag, which turns the box off,
     /// changes nothing. Where it lies, not where it is drawn: while it is
     /// drawn toward the camera (held, or carried to its rest above every
-    /// prop: HeldOnTop) the box is scaled back from the eye (FOLD-01 round 2).
+    /// prop: HeldOnTop) the box is scaled back from the eye (FOLD-01 round 2),
+    /// and while lifted to read it is taken at its rest (ReadAtRest).
     /// False without the box.
     /// </summary>
     public bool TryBoxCorners(Vector3[] corners, bool open = false)
@@ -559,7 +561,7 @@ public sealed partial class DeskRulebook : MonoBehaviour, IHoverLift
         Transform t = _cardBox.transform;
         Vector3 c = open ? _cardCentre : _cardBox.center, h = (open ? _cardSize : _cardBox.size) / 2f; // open: the whole spread, also while it is still shut or swinging (D66 rules 1 and 2)
         for (int i = 0; i < 8; i++)
-            corners[i] = t.TransformPoint(c + new Vector3((i & 1) == 0 ? -h.x : h.x, (i & 2) == 0 ? -h.y : h.y, (i & 4) == 0 ? -h.z : h.z));
+            corners[i] = ReadAtRest(t.TransformPoint(c + new Vector3((i & 1) == 0 ? -h.x : h.x, (i & 2) == 0 ? -h.y : h.y, (i & 4) == 0 ? -h.z : h.z))); // lifted to read: where it lies
         if (_heldEye != null && _heldRatio > 0f && _heldRatio < 1f)
         {
             Vector3 eye = _heldEye.transform.position;

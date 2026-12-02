@@ -295,4 +295,15 @@ public class DeskViewPoseTests
         Assert.IsFalse(DeskViewRules.LiftedAfterClick(false, false, false), "the office view lifts nothing");
         Assert.IsFalse(DeskViewRules.LiftedAfterClick(false, true, true), "a click that picks a value does not pin the paper");
     }
+
+    [Test]
+    public void FolderLiftedAfterClick_StaysThroughClicksOnIt_AndPicksKeepTheLift()
+    {
+        Assert.IsTrue(DeskViewRules.FolderLiftedAfterClick(false, true, true, false), "a click on the open folder lifts it");
+        Assert.IsTrue(DeskViewRules.FolderLiftedAfterClick(true, true, true, false), "a click on it (a tab, NEXT) keeps the lift");
+        Assert.IsTrue(DeskViewRules.FolderLiftedAfterClick(true, true, true, true), "a pick while lifted keeps the lift");
+        Assert.IsFalse(DeskViewRules.FolderLiftedAfterClick(false, true, true, true), "a pick at rest lifts nothing");
+        Assert.IsFalse(DeskViewRules.FolderLiftedAfterClick(false, true, false, false), "a shut folder only opens");
+        Assert.IsFalse(DeskViewRules.FolderLiftedAfterClick(false, false, true, false), "the office view lifts nothing");
+    }
 }

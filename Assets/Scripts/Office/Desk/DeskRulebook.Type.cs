@@ -58,6 +58,9 @@ public sealed partial class DeskRulebook
                 Fix(text, FolderType.Body);
                 text.textWrappingMode = TextWrappingModes.Normal;
             }
+        foreach (TMP_Text name in sealNames)
+            if (name != null)
+                Fix(name, FolderType.Body); // the SEALS page's names are its text (folder-read-lift: they printed at half the body's size)
         if (guideBody != null)
         {
             guideBody.overflowMode = TextOverflowModes.Page;

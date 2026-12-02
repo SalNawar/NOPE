@@ -640,6 +640,13 @@ public static class PersonPlayOps
         yield return QaGame.Frames(3);
         Peek(); // the result's strip leaves 1.25 s after it shows (ResultFade): read it first
         yield return Still(r, name + "_row"); // taken in the hold: the strip and the line read
+        if ((float)QaGame.Field(rb, "_readNow") > 0f)
+        {
+            // a click on the folder lifted it to read (folder-read-lift): a player puts it down to see the paper under it; Esc keeps the rule held
+            Rep(r, "   the folder is lifted to read: Esc puts it down, the rule stays held");
+            yield return r.Input.Tap(UnityEngine.InputSystem.Key.Escape);
+            yield return Secs(0.4f);
+        }
         r.Assert(id, Owner, reached, reached ? "the rule row pressed" : "the rule row was covered", $"row {Array.IndexOf(rows, row)}");
     }
 
