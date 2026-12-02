@@ -233,6 +233,15 @@ public sealed class DebugPanelController : MonoBehaviour
         _pendingTab = -1;
     }
 
+    /// <summary>Shuts the overlay when it is open (<paramref name="why"/> goes to the log): a screen that must take the next click, as the shift report's GO HOME, is never left under its blocker (fix-go-home).</summary>
+    public void Shut(string why)
+    {
+        if (!_open)
+            return;
+        SetOpen(false);
+        Debug.Log($"[DebugPanelController] Overlay closed: {why} (open, it takes every click).");
+    }
+
     /// <summary>Draws the open overlay, then applies what a click in this pass changed: the tab; a rewind waits for Confirm, anything else runs; a cheat that opened a morning or ended the run closes the overlay.</summary>
     private void OnGUI()
     {

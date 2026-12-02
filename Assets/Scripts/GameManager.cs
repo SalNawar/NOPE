@@ -552,6 +552,9 @@ public sealed partial class GameManager : MonoBehaviour
             Debug.Log($"[GameManager] The shift report, then {(ends ? "the ending" : "Home")}.");
             if (booth != null)
                 booth.SetPhase(BoothPhase.Newsletter);
+            // The report owns the screen: an open cheat menu (End Shift, Decide correctly leave it open) takes every click, so GO HOME was dead under it (fix-go-home).
+            if (RunManager.HasInstance && RunManager.Instance.TryGetComponent(out DebugPanelController cheats))
+                cheats.Shut("the shift report shows");
             // The last verdict's ribbon goes with the shift (QA2 2026-10-16: CORRECT stayed above the report).
             if (officeUI != null)
                 officeUI.SetResultText(string.Empty);
