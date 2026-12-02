@@ -329,6 +329,7 @@ public static partial class StampRig
                 input.Set(press, false);
                 yield return QaGame.Frames(2);
                 GameObject top = QaGame.TopAt(press);
+                string state = $"drag enabled {t.Drag.enabled}, sliding {t.Sliding}, docked {(t.Paper != null && t.Paper.IsDocked)}, holding {HoldRegistry.Desk.IsHolding}";
                 input.Set(press, true);
                 yield return QaGame.Frames(3);
                 yield return FixedStep(input.MoveTo(Vector2.Lerp(press, via, 0.5f), 10));
@@ -371,7 +372,7 @@ public static partial class StampRig
                 if (!began)
                 {
                     carryBad++;
-                    carryLog.Add($"{tag}: the drag never began (the press at {press.x:0},{press.y:0} met {(top != null ? top.name : "nothing")}, the desk view {(view.IsOn ? "on" : "off")})");
+                    carryLog.Add($"{tag}: the drag never began (the press at {press.x:0},{press.y:0} met {(top != null ? top.name : "nothing")}, the desk view {(view.IsOn ? "on" : "off")}; at the press: {state})");
                     continue;
                 }
                 if (worst > CarryPx)
