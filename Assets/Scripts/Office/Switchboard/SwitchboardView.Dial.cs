@@ -63,6 +63,11 @@ public sealed partial class SwitchboardView
         public RectTransform Root;
         public Image[] Lenses;
         public Image[] LensGlows;
+        /// <summary>The marks round the ring (QA boardMarks reads them) and each one's painted colour (the tint multiplies it).</summary>
+        public Image[] Marks;
+        public Color[] MarkPaint;
+        /// <summary>The name of the glyph under the top mark, in the hub (null on a board without it).</summary>
+        public TextMeshProUGUI Selection;
         public Image Horizon;
         public bool Secret;
         public Image Mark;
@@ -262,6 +267,8 @@ public sealed partial class SwitchboardView
             }
             dial.Lenses = new Image[GateDial.Chevrons];
             dial.LensGlows = new Image[GateDial.Chevrons];
+            dial.Marks = new Image[GateDial.Chevrons];
+            dial.MarkPaint = new Color[GateDial.Chevrons];
             for (int k = 0; k < GateDial.Chevrons; k++)
             {
                 BoardPoint at = _gate.ChevronAt(m, k);
@@ -269,6 +276,8 @@ public sealed partial class SwitchboardView
                 dial.LensGlows[k] = Picture("Chevron glow " + (k + 1), root, Sprite("lamp_glow"), Color.clear, Local(at), Vector2.one * 70f);
                 Image wedge = Picture("Chevron " + (k + 1), root, chevron, Color.white, Local(at), new Vector2(40f, 36f));
                 wedge.rectTransform.localRotation = turn;
+                dial.Marks[k] = wedge;
+                dial.MarkPaint[k] = new Color(GatePaint.Brass.R, GatePaint.Brass.G, GatePaint.Brass.B);
                 dial.Lenses[k] = Picture("Lens " + (k + 1), root, lens, Color.clear, Local(at), new Vector2(18f, 14f));
                 dial.Lenses[k].rectTransform.localRotation = turn;
                 dial.Lenses[k].rectTransform.anchoredPosition += (Vector2)(turn * new Vector2(0f, 3f));
@@ -1056,6 +1065,34 @@ public sealed partial class SwitchboardView
             a[k] = d.Lenses[k].color.a;
         return a;
     }
+
+    /// <summary>Dial <paramref name="m"/>'s marks round its ring as drawn (QA boardMarks): each one's angle (degrees clockwise, 0 the top), its area (plate pixels squared) and its colour (the paint times the tint).</summary>
+    internal (float angle, float area, Color colour)[] DialMarks(int m)
+    {
+        Dial d = _dials != null && m >= 0 && m < _dials.Length ? _dials[m] : null;
+        var marks = new (float, float, Color)[d != null && d.Marks != null ? d.Marks.Length : 0];
+        for (int k = 0; k < marks.Length; k++)
+        {
+            RectTransform r = d.Marks[k].rectTransform;
+            Vector2 size = r.sizeDelta * r.localScale.x;
+            marks[k] = (GateDial.ChevronAngle(k), size.x * size.y, d.MarkPaint[k] * d.Marks[k].color);
+        }
+        return marks;
+    }
+
+    /// <summary>The words dial <paramref name="m"/> shows for the glyph under its top mark (QA boardSelection; empty when it shows none).</summary>
+    internal string DialSelection(int m)
+    {
+        Dial d = _dials != null && m >= 0 && m < _dials.Length ? _dials[m] : null;
+        return d != null && d.Selection != null && d.Selection.gameObject.activeInHierarchy ? d.Selection.text : string.Empty;
+    }
+
+    /// <summary>The name the board gives glyph <paramref name="g"/> (a nation's, an era's, the origin's; empty for a blank).</summary>
+    internal string GlyphName(GateGlyph g) => g.Kind == GateGlyphKind.Nation ? Nation(g.Index) : g.Kind == GateGlyphKind.Era ? Era(g.Index)
+        : g.Kind == GateGlyphKind.Origin ? Words(SwitchboardWords.LegendOrigin) : string.Empty;
+
+    /// <summary>The how-to card's words as shown (QA boardHowTo; empty while the card is down).</summary>
+    internal string HowToText => _hint != null && _hint.gameObject.activeInHierarchy && _hintText != null ? _hintText.text : string.Empty;
 
     /// <summary>Dial <paramref name="m"/>'s cradle bars this frame: the alpha of each (QA boardCue).</summary>
     internal float[] DialBars(int m)
