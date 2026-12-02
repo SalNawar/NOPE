@@ -80,15 +80,17 @@ public class GateDialTests
     }
 
     [Test]
-    public void TheRingsRule_NationThenEra_AWrongEraCostsOneDrag_AndAnythingElseStartsOver()
+    public void TheRingsRule_OneTopMark_NationThenEra_AWrongEraCostsOneDrag_AndAnythingElseStartsOver()
     {
-        Assert.AreEqual(DialAction.LockPlace, GateDial.Resolve(false, true, Egypt, Ancient));
-        Assert.AreEqual(DialAction.None, GateDial.Resolve(false, true, Ancient, Egypt), "an era at the top locks nothing");
-        Assert.AreEqual(DialAction.None, GateDial.Resolve(false, true, Origin, Egypt));
-        Assert.AreEqual(DialAction.LockPeriod, GateDial.Resolve(true, true, Egypt, Ancient));
-        Assert.AreEqual(DialAction.LockPeriod, GateDial.Resolve(true, false, Origin, Ancient), "let go in place: the era there locks");
-        Assert.AreEqual(DialAction.Reset, GateDial.Resolve(true, true, Ancient, Egypt), "moved on with no era under chevron 2: start over");
-        Assert.AreEqual(DialAction.None, GateDial.Resolve(true, false, Ancient, Egypt), "a click on the ring changes nothing");
+        // Saleh 2026-12-02 ("like a safe", "the top mark should be the one that selects"): the era is read at the top mark too, never at chevron 2.
+        Assert.AreEqual(DialAction.LockPlace, GateDial.Resolve(false, true, Egypt));
+        Assert.AreEqual(DialAction.None, GateDial.Resolve(false, true, Ancient), "an era at the top locks nothing before PLACE");
+        Assert.AreEqual(DialAction.None, GateDial.Resolve(false, true, Origin));
+        Assert.AreEqual(DialAction.LockPeriod, GateDial.Resolve(true, true, Ancient), "PLACE locked: the era under the top mark locks PERIOD");
+        Assert.AreEqual(DialAction.LockPeriod, GateDial.Resolve(true, false, Ancient), "let go in place: the era there locks");
+        Assert.AreEqual(DialAction.Reset, GateDial.Resolve(true, true, Origin), "moved on with no era and no nation under the top mark: start over");
+        Assert.AreEqual(DialAction.LockPlace, GateDial.Resolve(true, true, Egypt), "moved on to another nation: PLACE locks there");
+        Assert.AreEqual(DialAction.None, GateDial.Resolve(true, false, Egypt), "a click on the ring changes nothing");
     }
 
     [Test]

@@ -11,7 +11,7 @@ public static class SwitchboardWords
     /// <summary>The day-1 hint card pinned to the board.</summary>
     public const string Hint = "switchboard.hint";
 
-    /// <summary>The day-1 hint card of the Stargate dialer (look Stargate).</summary>
+    /// <summary>The how-to card's head on the Stargate dialer while no call waits (all day 1).</summary>
     public const string HintDial = "switchboard.hint.dial";
 
     /// <summary>The legend plate's name for the point of origin (the Bureau's hourglass; the nations and eras print their own names).</summary>
@@ -38,7 +38,7 @@ public static class SwitchboardWords
     /// <summary>A dial's display when it needs the ring turned to a calling nation (the step guidance, a wrong pull).</summary>
     public const string NeedRing = "switchboard.display.needRing";
 
-    /// <summary>A dial's display when it needs the era under the second chevron.</summary>
+    /// <summary>A dial's display when it needs the era under the top mark.</summary>
     public const string NeedEra = "switchboard.display.needEra";
 
     /// <summary>A dial's display when it needs cells seated to the mark.</summary>
@@ -47,6 +47,21 @@ public static class SwitchboardWords
     /// <summary>A dial's display when all is set and MASTER waits (the step guidance).</summary>
     public const string NeedMaster = "switchboard.display.needMaster";
 
+    /// <summary>The how-to card's head while a call waits ({0}: the calling nation's name).</summary>
+    public const string HowToCalls = "switchboard.howto.calls";
+
+    /// <summary>The how-to card's step 1: the nation under the top mark.</summary>
+    public const string HowToPlace = "switchboard.howto.place";
+
+    /// <summary>The how-to card's step 2: the era under the top mark.</summary>
+    public const string HowToEra = "switchboard.howto.era";
+
+    /// <summary>The how-to card's step 3: the cells.</summary>
+    public const string HowToCells = "switchboard.howto.cells";
+
+    /// <summary>The how-to card's step 4: MASTER.</summary>
+    public const string HowToMaster = "switchboard.howto.master";
+
     /// <summary>The tally rising from a module as its group leaves ({0}: how many).</summary>
     public const string Sent = "switchboard.sent";
 
@@ -54,5 +69,5 @@ public static class SwitchboardWords
     public const string Bonus = "switchboard.bonus";
 
     /// <summary>Every key above (the tests check each is in ui.strings).</summary>
-    public static readonly string[] All = { Hint, HintDial, LegendOrigin, Pull, Power, Open, Done, Fuse, Closed, NeedRing, NeedEra, NeedCells, NeedMaster, Sent, Bonus };
+    public static readonly string[] All = { Hint, HintDial, LegendOrigin, Pull, Power, Open, Done, Fuse, Closed, NeedRing, NeedEra, NeedCells, NeedMaster, HowToCalls, HowToPlace, HowToEra, HowToCells, HowToMaster, Sent, Bonus };
 }

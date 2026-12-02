@@ -3162,8 +3162,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.hint.dial
-    text: "\u6307\u793A\u706F\u95EA\u70C1\uFF1A\u628A\u73AF\u8F6C\u5230\u5B83\u7684\u5FBD\u7AE0\uFF0C\u518D\u8F6C\u5230\u5B83\u7684\u65F6\u4EE3\u3002\u88C5\u5165\u7535\u6C60\u76F4\u5230\u523B\u5EA6\u3002\u62C9\u4E0B
-      MASTER"
+    text: "\u6307\u793a\u706f\u4eae\u8d77\u65f6\uff0c\u6709\u65c5\u5ba2\u547c\u53eb\u3002\u6309\u8fd9\u4e9b\u6b65\u9aa4\u505a\uff1a"
     gloss: 0
     tier: 0
   - key: switchboard.legend.origin
@@ -3195,7 +3194,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.display.needRing
-    text: "\u8F6C\u52A8\u5706\u73AF"
+    text: "\u8bbe\u5b9a\u56fd\u5bb6"
     gloss: 0
     tier: 0
   - key: switchboard.display.needEra
@@ -3208,6 +3207,26 @@ MonoBehaviour:
     tier: 0
   - key: switchboard.display.needMaster
     text: "\u62C9\u4E0B\u4E3B\u95F8"
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.calls
+    text: "\u6307\u793a\u706f\u4eae\u4e86\uff1a{0} \u5728\u547c\u53eb\u3002"
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.place
+    text: "1. \u8f6c\u52a8\u5706\u73af\u3002\u628a\u56fd\u5bb6\u5bf9\u51c6\u7ea2\u8272\u6807\u8bb0\u3002"
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.era
+    text: "2. \u8f6c\u52a8\u5706\u73af\u3002\u628a\u65f6\u4ee3\u5bf9\u51c6\u7ea2\u8272\u6807\u8bb0\u3002"
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.cells
+    text: "3. \u63d2\u5165\u7535\u6c60\u3002"
+    gloss: 0
+    tier: 0
+  - key: switchboard.howto.master
+    text: "4. \u62c9\u4e0b\u4e3b\u95f8\u3002"
     gloss: 0
     tier: 0
   - key: switchboard.sent
@@ -6214,3 +6233,15 @@ MonoBehaviour:
     english: seat the cells
   - native: "\u62C9\u4E0B\u4E3B\u95F8"
     english: pull master
+  - native: "\u4eae\u8d77"
+    english: lights up
+  - native: "\u4eae\u4e86"
+    english: is on
+  - native: "\u8fd9\u4e9b"
+    english: these
+  - native: "\u6b65\u9aa4"
+    english: steps
+  - native: "\u505a"
+    english: do
+  - native: "\u5bf9\u51c6"
+    english: line up with
