@@ -47,31 +47,47 @@ public static class DropResolver
     /// nearest place (to its release) inside the area clear of every
     /// keep-out; where none is clear, the nearest place that overlaps the
     /// keep-outs less than the release did, else the release moved inside the
-    /// area. <paramref name="keepOut"/> may be null.
+    /// area. <paramref name="keepOut"/> may be null. A moved rest never covers
+    /// one of <paramref name="others"/> wholly where a clear place leaves them
+    /// all showing (Hides; may be null).
     /// </summary>
-    public static (float x, float y) Rest(DeskRect paper, DeskRect area, IReadOnlyList<DeskRect> keepOut)
+    public static (float x, float y) Rest(DeskRect paper, DeskRect area, IReadOnlyList<DeskRect> keepOut, IReadOnlyList<DeskRect> others = null)
     {
         (float x, float y) inside = Inside(paper, area);
         float w = paper.Width, h = paper.Height;
         float atRelease = Overlap(new DeskRect(inside.x, inside.y, w, h), keepOut);
-        if (atRelease <= 0f)
+        // others (the things lying on the desk): a move never lays it wholly over one where a free place exists (D67 lets papers
+        // overlap; a let-go that glided onto the mat once hid the passport under the folder: desk-papers-land, point 2)
+        bool unmoved = Distance(inside.x - paper.CentreX, inside.y - paper.CentreY) < 1e-6f;
+        if (atRelease <= 0f && (unmoved || !Hides(new DeskRect(inside.x, inside.y, w, h), others)))
             return inside;
 
         float hw = w / 2f, hh = h / 2f;
         var xs = new List<float> { inside.x };
         var ys = new List<float> { inside.y };
-        foreach (DeskRect r in keepOut)
-        {
-            xs.Add(r.CentreX - r.Width / 2f - Gap - hw);
-            xs.Add(r.CentreX + r.Width / 2f + Gap + hw);
-            ys.Add(r.CentreY - r.Height / 2f - Gap - hh);
-            ys.Add(r.CentreY + r.Height / 2f + Gap + hh);
-        }
+        if (keepOut != null)
+            foreach (DeskRect r in keepOut)
+            {
+                xs.Add(r.CentreX - r.Width / 2f - Gap - hw);
+                xs.Add(r.CentreX + r.Width / 2f + Gap + hw);
+                ys.Add(r.CentreY - r.Height / 2f - Gap - hh);
+                ys.Add(r.CentreY + r.Height / 2f + Gap + hh);
+            }
+        if (others != null)
+            foreach (DeskRect r in others)
+            {
+                // a strip of it left uncovered (Reveal) is enough: it shows and a press can take it
+                xs.Add(r.CentreX - r.Width / 2f + Reveal - hw);
+                xs.Add(r.CentreX + r.Width / 2f - Reveal + hw);
+                ys.Add(r.CentreY - r.Height / 2f + Reveal - hh);
+                ys.Add(r.CentreY + r.Height / 2f - Reveal + hh);
+            }
 
         // The nearest clear place; failing that, the nearest place that overlaps less than the release (never the least overlap anywhere).
-        bool clear = false, better = false;
-        (float x, float y) nearestClear = inside, nearestBetter = inside;
-        float clearMove = float.MaxValue, betterMove = float.MaxValue;
+        // A clear place that hides one of the others counts only where no clear place leaves them all showing.
+        bool clear = false, better = false, clearHiding = false;
+        (float x, float y) nearestClear = inside, nearestBetter = inside, nearestHiding = inside;
+        float clearMove = float.MaxValue, betterMove = float.MaxValue, hidingMove = float.MaxValue;
         foreach (float cx in xs)
             foreach (float cy in ys)
             {
@@ -80,7 +96,16 @@ public static class DropResolver
                 float move = Distance(c.x - paper.CentreX, c.y - paper.CentreY);
                 if (overlap <= 0f)
                 {
-                    if (move < clearMove - 1e-6f)
+                    if (Hides(new DeskRect(c.x, c.y, w, h), others))
+                    {
+                        if (move < hidingMove - 1e-6f)
+                        {
+                            clearHiding = true;
+                            nearestHiding = c;
+                            hidingMove = move;
+                        }
+                    }
+                    else if (move < clearMove - 1e-6f)
                     {
                         clear = true;
                         nearestClear = c;
@@ -94,7 +119,23 @@ public static class DropResolver
                     betterMove = move;
                 }
             }
-        return clear ? nearestClear : better ? nearestBetter : inside;
+        return clear ? nearestClear : clearHiding ? nearestHiding : better ? nearestBetter : inside;
+    }
+
+    /// <summary>How much of a thing lying under a moved one is left showing at the least when the move would hide it (metres).</summary>
+    public const float Reveal = 0.03f;
+
+    /// <summary>True when <paramref name="at"/> covers one of <paramref name="others"/> wholly (each edge inside, to a tenth of a millimetre).</summary>
+    public static bool Hides(DeskRect at, IReadOnlyList<DeskRect> others)
+    {
+        if (others == null)
+            return false;
+        const float e = 1e-4f;
+        foreach (DeskRect o in others)
+            if (o.CentreX - o.Width / 2f >= at.CentreX - at.Width / 2f - e && o.CentreX + o.Width / 2f <= at.CentreX + at.Width / 2f + e
+                && o.CentreY - o.Height / 2f >= at.CentreY - at.Height / 2f - e && o.CentreY + o.Height / 2f <= at.CentreY + at.Height / 2f + e)
+                return true;
+        return false;
     }
 
     /// <summary>The clearance a held thing keeps from a keep-out it slides along (metres: above float noise, so the rest finds no overlap).</summary>

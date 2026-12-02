@@ -30,6 +30,22 @@ public class DropResolverTests
     }
 
     [Test]
+    public void AMove_NeverHidesAnotherThingWholly_WhereAFreePlaceExists()
+    {
+        var folder = new DeskRect(0.5f, 0f, 0.5f, 0.4f); // its right edge at 0.75: past the area's 0.6, so it moves 0.15 left
+        var passport = new DeskRect(0.4f, 0f, 0.1f, 0.14f); // wholly under where the least move puts the folder
+        var others = new List<DeskRect> { passport };
+        Assert.AreEqual(0.35f, DropResolver.Rest(folder, Area, null).x, Eps, "without others: the least move inward");
+        (float x, float y) = DropResolver.Rest(folder, Area, null, others);
+        var at = new DeskRect(x, y, folder.Width, folder.Height);
+        Assert.IsFalse(DropResolver.Hides(at, others), "the passport shows");
+        Assert.AreEqual(0.35f, x, Eps, "still the least move along x");
+        Assert.AreEqual(-0.2f, y, Eps, "the nearest place that leaves a strip of the passport showing, inside the area");
+        var dropped = new DeskRect(0.3f, 0f, 0.5f, 0.4f); // let go wholly inside, over the passport (D67): it stays
+        Assert.AreEqual((0.3f, 0f), DropResolver.Rest(dropped, Area, null, others), "a let-go that needs no move is never moved");
+    }
+
+    [Test]
     public void ADropPartlyOutOfView_RestsWhollyInside_TheLeastMove()
     {
         var paper = new DeskRect(0.55f, -0.3f, 0.26f, 0.34f); // its right edge at 0.68 and its bottom at -0.47: past the area's 0.6 and -0.4
