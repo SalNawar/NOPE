@@ -103,7 +103,7 @@ public static class GuidePlateOps
         Object.Destroy(shot);
         float round = ring > 0 ? sum / ring : 0f, rim = Luma(Rim), fill = Luma(Fill);
         float contrast = Mathf.Max((Mathf.Max(rim, round) + 0.05f) / (Mathf.Min(rim, round) + 0.05f), (Mathf.Max(fill, round) + 0.05f) / (Mathf.Min(fill, round) + 0.05f));
-        float need = 48f * Screen.height / 1080f;
+        float need = 48f * Mathf.Min(Screen.width / 1920f, Screen.height / 1080f); // the overlay scales with the smaller side
         string measured = $"{Screen.width}x{Screen.height}: arrow {rows} px tall ({count} px drawn), need {need:0}; contrast to the pixels round it {contrast:0.0} (need 2.5)";
         Rep(r, $"== guide arrow measure {Name(s)}: {measured}");
         r.Assert(id, Owner, rows >= need && contrast >= 2.5f, measured, "the arrow is clear at a glance: 48 px at 1080 lines, a colour that stands out");

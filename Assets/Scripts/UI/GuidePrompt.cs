@@ -286,7 +286,7 @@ public sealed class GuidePrompt : MonoBehaviour
     private const float QuietLineLeast = 16f, QuietLineMost = 26f;
 
     /// <summary>The quiet look's arrow scale, ink (the painting's lamp amber) and bob (the plate's scale and margin: ChromeLayout).</summary>
-    private const float QuietArrowScale = 2f, QuietBob = 8f, QuietArrowLift = 80f;
+    private const float QuietArrowScale = 3.2f, QuietBob = 8f, QuietArrowLift = 80f;
 
     /// <inheritdoc cref="QuietArrowScale"/>
     private static readonly Color QuietArrowInk = new Color(0.88f, 0.14f, 0.1f, 1f);
