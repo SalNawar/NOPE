@@ -126,7 +126,7 @@ public static class ViewBackOps
         yield return QaGame.UntilCameraStill(10f);
         yield return Leg(r, "deskview", "DeskViewBack", () => { desk.TiltIn(CameraMoveCause.ViewKey); return QaGame.Frames(1); }, () => desk.IsOn, Others);
         yield return Leg(r, "pc", "BackPlate", () => r.Input.Tap(Key.Q), () => office.Current == OfficeView.MonitorFocus, Others);
-        yield return Leg(r, "switchboard", "BackPlate", () => r.Input.Tap(Key.S), () => board.IsOpen, OthersAndBoard);
+        yield return Leg(r, "switchboard", "BoardBackPlate", () => r.Input.Tap(Key.S), () => board.IsOpen, OthersAndBoard);
         yield return Leg(r, "city", "CityBack", () => r.Input.Tap(Key.A), () => city.IsOn, Others);
     }
 }
