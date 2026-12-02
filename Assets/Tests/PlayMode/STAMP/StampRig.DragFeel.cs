@@ -449,5 +449,77 @@ public static partial class StampRig
                       $"R5: hover changes the drawn area under {HoverShare * 100f:0} % and moves nothing. " + string.Join("; ", hoverLog));
         Report(runner, $"== deskDragFeel {id}: carry [{string.Join("; ", carryLog)}] rest [{string.Join("; ", restLog)}] glide [{string.Join("; ", glideLog)}] forbidden [{string.Join("; ", forbidLog)}] hover [{string.Join("; ", hoverLog)}]");
     }
+
+    /// <summary>
+    /// <c>deskPressProbe</c> (text "desk" or "office"): the first press after a hover must start the carry. For the passport,
+    /// another paper and the folder, three ways a player presses after the pointer rested on the thing for 20 frames:
+    /// (a) press and move, (b) a 1 px move, then press and move, (c) press, hold 10 frames, then move. Asserts
+    /// <c>pressProbe.&lt;view&gt;</c>: every press began the carry of the thing pressed (no other thing moved). Each press is
+    /// logged with every raycast hit under it (name, distance) to stamp_report.txt.
+    /// </summary>
+    private static IEnumerator PressProbeOp(QaRunner runner, QaStep step)
+    {
+        yield return null;
+        bool desk = !string.Equals(step.text, "office", System.StringComparison.OrdinalIgnoreCase);
+        string id = "pressProbe." + (desk ? "desk" : "office");
+        DeskStampTray tray = Tray();
+        DeskView view = QaGame.Find<DeskView>();
+        QaInput input = runner.Input;
+        DeskRulebook rb = Folder();
+        if (rb != null && rb.Pocketed)
+        {
+            rb.TakeOut(); // RIG HELP, as deskDragFeel
+            yield return QaGame.Until(() => !rb.PocketBusy, 5f, "the folder out of its pocket");
+        }
+        var things = new List<FeelThing>();
+        foreach (DeskDocument p in Papers().Where(p => p.Zone == DeskZone.Desk && !p.IsDocked).OrderBy(p => p.Index == tray.Passport ? 0 : 1).Take(2))
+            things.Add(new FeelThing { Label = p.Index == tray.Passport ? "passport" : "paper" + p.Index, Paper = p });
+        if (rb != null && !rb.Pocketed)
+            things.Add(new FeelThing { Label = "folder", Folder = rb });
+        var all = new List<FeelThing>(things);
+        var wrong = new List<string>();
+        var log = new List<string>();
+        foreach (FeelThing t in things)
+            foreach (char how in "abc")
+            {
+                yield return FeelView(runner, view, desk);
+                yield return QaGame.Until(() => !all.Any(o => o.Sliding), 5f, "the things to settle");
+                Camera cam = QaGame.PointerCamera();
+                Vector2 press = FeelPress(tray, t, cam);
+                yield return input.MoveTo(press, 6);
+                yield return QaGame.Frames(20); // the pointer rests on it: a hover
+                if (how == 'b')
+                {
+                    press += new Vector2(1f, 0f);
+                    input.Set(press, false);
+                    yield return QaGame.Frames(1);
+                }
+                var hits = new List<UnityEngine.EventSystems.RaycastResult>();
+                UnityEngine.EventSystems.EventSystem.current.RaycastAll(new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) { position = press }, hits);
+                string under = string.Join(", ", hits.Take(4).Select(h => string.Format(CultureInfo.InvariantCulture, "{0}/{1} d{2:0.0000}", h.gameObject.transform.parent != null ? h.gameObject.transform.parent.name : "-", h.gameObject.name, h.distance)));
+                var before = all.ToDictionary(o => o, o => o.T.position);
+                bool began = false;
+                FeelThing moved = null;
+                input.Set(press, true);
+                yield return QaGame.Frames(how == 'c' ? 10 : 1);
+                for (int k = 1; k <= 8; k++)
+                {
+                    input.Set(press + new Vector2(0f, 8f * k), true);
+                    yield return QaGame.Frames(1);
+                    began |= t.Drag.IsDragging;
+                    moved ??= all.FirstOrDefault(o => o.Drag.IsDragging);
+                }
+                input.Set(input.Position, false);
+                yield return QaGame.Frames(20);
+                FeelThing shifted = all.Where(o => o != t).FirstOrDefault(o => (o.T.position - before[o]).magnitude > 0.005f);
+                string line = $"{t.Label} ({how}): began {began}, dragged {(moved != null ? moved.Label : "none")}, other moved {(shifted != null ? shifted.Label : "none")}; under the press: {under}";
+                log.Add(line);
+                if (!began || shifted != null)
+                    wrong.Add(line);
+            }
+        Report(runner, $"== deskPressProbe {id}: " + string.Join(" | ", log));
+        runner.Assert(id, DragFeelOwner, things.Count > 0 && wrong.Count == 0, $"{(desk ? "desk" : "office")} view: {wrong.Count} of {log.Count} first presses after a hover began no carry of the thing pressed",
+                      "a press that then moves starts the carry of the thing under the pointer on the first try, after a hover, by any of three press ways. " + string.Join(" | ", wrong));
+    }
 }
 #endif

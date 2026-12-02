@@ -79,9 +79,17 @@
    "name": "d05_feel"
   },
   {
+   "op": "deskPressProbe",
+   "text": "office"
+  },
+  {
    "op": "deskDragFeel",
    "text": "office",
    "name": "d05_office"
+  },
+  {
+   "op": "deskPressProbe",
+   "text": "desk"
   },
   {
    "op": "deskDragFeel",
