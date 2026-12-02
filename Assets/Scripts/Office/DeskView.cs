@@ -90,7 +90,7 @@ public sealed class DeskView : MonoBehaviour
     public static float ReadingBlend { get; private set; }
 
     /// <summary>True while papers may be opened, lifted to read and tinted or picked (D82: only in the desk view); always true while no desk view is bound (a room without the art office's cameras cannot tilt).</summary>
-    public static bool PapersOpen => DeskViewRules.PapersOpen(_liveBound, _liveOn);
+    public static bool PapersOpen => DeskViewRules.PapersOpen(_liveBound, _liveOn || ViewPeek.PapersShown);
 
     private static bool _liveBound, _liveOn;
 
@@ -251,6 +251,7 @@ public sealed class DeskView : MonoBehaviour
         deskCamera.gameObject.SetActive(true);
         Hook(this);
         CameraFeel.Attach(this, office, deskCamera); // the cameras' breathing, impulses and the reading push-in
+        ViewPeek.Attach(this, office, deskCamera); // the lean toward the next view at a screen edge
     }
 
     /// <summary>
@@ -370,6 +371,9 @@ public sealed class DeskView : MonoBehaviour
 
     /// <summary>Returns to the office view (no-op if it is off): a right-click or Esc with nothing else to back out of, the next traveller called, the PC opened, a newsletter: each a view key's consequence.</summary>
     public void Return() => Set(false, CameraMoveCause.ViewKey);
+
+    /// <summary>True while the view may tilt in (BoothRules.DeskViewAllowed, bound): a peek down to it needs that.</summary>
+    public bool ToggleLive => _toggleLive;
 
     /// <summary>Shows the mat's click box (a click toggles) and lets the view tilt in, or not (BoothCoordinator: BoothRules.DeskViewAllowed); never while unbound.</summary>
     public void SetToggleLive(bool live)
