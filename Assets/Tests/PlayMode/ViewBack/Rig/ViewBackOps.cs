@@ -46,7 +46,7 @@ public static class ViewBackOps
         yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
     }
 
-    private static IEnumerator Leg(QaRunner r, string view, string plateName, Func<IEnumerator> enter, Func<bool> isIn, Func<List<(string, Rect)>> avoid)
+    private static IEnumerator Leg(QaRunner r, string view, string plateName, Func<IEnumerator> enter, Func<bool> isIn, Func<List<(string, Rect)>> avoid, int settle = 0)
     {
         string id = $"viewback.{view}.{Screen.width}x{Screen.height}";
         yield return enter();
@@ -55,7 +55,7 @@ public static class ViewBackOps
         // The plate fades in over the last third of a turn: wait for it, as a player does.
         for (float end = Time.realtimeSinceStartup + 6f; Time.realtimeSinceStartup < end && !(Plate(plateName) is Button p && p.TryGetComponent(out CanvasGroup pg) && pg.alpha > 0.99f);)
             yield return null;
-        yield return QaGame.Frames(5);
+        yield return QaGame.Frames(5 + settle); // the PC's power-on and the board's turn end before the still
 
         Button plate = Plate(plateName);
         bool shown = plate != null && plate.TryGetComponent(out CanvasGroup g) && g.alpha > 0.99f && g.blocksRaycasts;
@@ -134,8 +134,8 @@ public static class ViewBackOps
 
         yield return QaGame.UntilCameraStill(10f);
         yield return Leg(r, "deskview", "DeskViewBack", () => { desk.TiltIn(CameraMoveCause.ViewKey); return QaGame.Frames(1); }, () => desk.IsOn, Others);
-        yield return Leg(r, "pc", "BackPlate", () => r.Input.Tap(Key.Q), () => office.Current == OfficeView.MonitorFocus, Others);
-        yield return Leg(r, "switchboard", "BoardBackPlate", () => r.Input.Tap(Key.S), () => board.IsOpen, OthersAndBoard);
+        yield return Leg(r, "pc", "BackPlate", () => r.Input.Tap(Key.Q), () => office.Current == OfficeView.MonitorFocus, Others, 120);
+        yield return Leg(r, "switchboard", "BoardBackPlate", () => r.Input.Tap(Key.S), () => board.Turned, OthersAndBoard, 30);
         yield return Leg(r, "city", "CityBack", () => CityEnter(r, board), () => city.IsOn, Others);
     }
 }
