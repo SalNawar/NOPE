@@ -328,6 +328,7 @@ public static partial class StampRig
                 bool still = desk && stills < 8 && drags < 2;
                 input.Set(press, false);
                 yield return QaGame.Frames(2);
+                GameObject top = QaGame.TopAt(press);
                 input.Set(press, true);
                 yield return QaGame.Frames(3);
                 yield return FixedStep(input.MoveTo(Vector2.Lerp(press, via, 0.5f), 10));
@@ -370,7 +371,7 @@ public static partial class StampRig
                 if (!began)
                 {
                     carryBad++;
-                    carryLog.Add(tag + ": the drag never began");
+                    carryLog.Add($"{tag}: the drag never began (the press at {press.x:0},{press.y:0} met {(top != null ? top.name : "nothing")}, the desk view {(view.IsOn ? "on" : "off")})");
                     continue;
                 }
                 if (worst > CarryPx)
@@ -425,7 +426,10 @@ public static partial class StampRig
                 if (bad != null)
                 {
                     forbidBad++;
-                    forbidLog.Add($"{tag}: rests {bad}");
+                    DeskRect m = DeskLayout.Mat.Rect;
+                    float over = Mathf.Max(Mathf.Max(m.CentreX - m.Width / 2f - (restRect.CentreX - restRect.Width / 2f), restRect.CentreX + restRect.Width / 2f - (m.CentreX + m.Width / 2f)),
+                                           Mathf.Max(m.CentreY - m.Height / 2f - (restRect.CentreY - restRect.Height / 2f), restRect.CentreY + restRect.Height / 2f - (m.CentreY + m.Height / 2f)));
+                    forbidLog.Add(string.Format(CultureInfo.InvariantCulture, "{0}: rests {1} (past the mat edge by {2:0} mm; {3:0.000}x{4:0.000} m)", tag, bad, over * 1000f, restRect.Width, restRect.Height));
                 }
             }
         }
