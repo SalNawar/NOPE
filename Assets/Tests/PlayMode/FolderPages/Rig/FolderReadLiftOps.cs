@@ -233,6 +233,13 @@ public static class FolderReadLiftOps
             leastLifted = Mathf.Min(leastLifted, x);
             xs.Add($"{kind} {F(x)}");
             if (x < bar) off.Add($"{kind} x-height {F(x)} px < {bar}");
+            foreach (TMP_Text t in Bodies(rb))
+            {
+                Bounds tb = t.textBounds;
+                float right = cam.WorldToScreenPoint(t.transform.TransformPoint(new Vector3(tb.max.x, tb.center.y, 0f))).x;
+                if (t.textInfo.characterCount > 0 && right > page.xMax + 0.5f)
+                    off.Add($"{kind} x-height text '{t.text}' runs past the page ({F(right)} > {F(page.xMax)})");
+            }
             foreach ((string what, Rect rc) in new[] { ("folder", box), ("page", page) })
             {
                 if (rc.xMin < -0.5f || rc.yMin < -0.5f || rc.xMax > Screen.width + 0.5f || rc.yMax > Screen.height + 0.5f)
