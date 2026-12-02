@@ -400,6 +400,16 @@ public static class HandbackDeskOps
             string.Format(CultureInfo.InvariantCulture, "{0}x{1}: settled page {2:0}x{3:0} px, gaps left {4:0}, right {5:0}, top {6:0}, above the band {7:0} px (margin top {8:0}, sides {14:0}, band {9:0}, plate {10}); {11} of {12} settled frames outside, {13} lifting frames outside",
                 Screen.width, Screen.height, end.width, end.height, end.xMin, Screen.width - end.xMax, Screen.height - end.yMax, end.yMin - band, m, band, plate.HasValue ? plate.Value.ToString() : "hidden", bad.Count, settled.Count, liftingOut, side),
             "a lifted paper shows whole inside the screen with a clear margin on every side, never under the INSPECT plate (the owner, 2026-12-03: \"too zoomed in\")");
+        // lift-fit 2: at most 72 % of the screen (an open passport's page: 77 % of the height, for its 20 px value bar at 1080 lines), centred in the room above the band
+        bool booklet = (FormFrame)QaGame.Field(paper, "_frame") == FormFrame.Booklet;
+        float capH = (booklet ? 0.77f : 0.72f) * Screen.height, capW = 0.72f * Screen.width;
+        float midY = band + (Screen.height - m - band) / 2f;
+        bool capped = settled.Count > 0 && settled.All(s => s.Page.height <= capH + 1f && s.Page.width <= capW + 1f
+            && Mathf.Abs(s.Page.center.x - Screen.width / 2f) <= 2f && Mathf.Abs(s.Page.center.y - midY) <= 2f);
+        runner.Assert(id + ".cap", Owner, capped,
+            string.Format(CultureInfo.InvariantCulture, "{0}x{1}: settled page {2:0}x{3:0} px = {4:0} % of the height, {5:0} % of the width (cap {6:0} x {7:0} px); centre ({8:0},{9:0}), room centre ({10:0},{11:0})",
+                Screen.width, Screen.height, end.width, end.height, end.height / Screen.height * 100f, end.width / Screen.width * 100f, capW, capH, end.center.x, end.center.y, Screen.width / 2f, midY),
+            "a lifted paper fills at most 72 % of the screen and lies centred in the room above the band, so the desk stays in view (the owner: \"too zoomed in\")");
         float pop = 0f, popMotion = 0f, step = 0f;
         for (int i = 1; i < samples.Count; i++)
         {

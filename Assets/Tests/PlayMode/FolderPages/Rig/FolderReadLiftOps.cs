@@ -251,6 +251,9 @@ public static class FolderReadLiftOps
                 if (plate != null && rc.Overlaps(plate.Value))
                     off.Add($"{kind} {what} {rc} under the INSPECT plate {plate.Value}");
             }
+            // lift-fit 2 (the owner: "too zoomed in"): the folder fills at most 72 % of the screen's height and 84 % of its width (its 11 px bar at 1280x1024 needs 84 %)
+            if (box.height > 0.72f * Screen.height + 1f || box.width > 0.84f * Screen.width + 1f)
+                off.Add($"{kind} folder {F(box.width)}x{F(box.height)} px passes its cap ({F(box.height / Screen.height * 100f)} % of the height, {F(box.width / Screen.width * 100f)} % of the width)");
             tsv.AppendLine($"{name}\t{kind}\tbox {F(box.xMin)},{F(box.yMin)}-{F(box.xMax)},{F(box.yMax)}\tpage {F(page.xMin)},{F(page.yMin)}-{F(page.xMax)},{F(page.yMax)}\txheight {F(x)}");
             r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"lift_{name}_{kind}_{Screen.width}x{Screen.height}.png"));
             yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
