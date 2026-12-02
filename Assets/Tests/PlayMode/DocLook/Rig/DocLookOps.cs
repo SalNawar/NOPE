@@ -269,7 +269,9 @@ public static partial class DocLookOps
             float bottomPx = ((DeskConfigSO)QaGame.Field(paper, "_config")).readClose.bottomMargin * Screen.height;
             // D81 part D: an open passport lifts until the page under the click fills the height (the whole booklet passes the screen's edge): its bars are 20 px values and 12 px labels at 1080 lines (15 and 10 under)
             bool booklet = (FormFrame)QaGame.Field(paper, "_frame") == FormFrame.Booklet;
-            bool fills = !booklet && (top.width >= Screen.width * 0.97f || top.height >= (Screen.height - bottomPx) * 0.97f);
+            // lift-fit (the owner, 2026-12-03: "too zoomed in"): the room is inside a margin of 6 % of the screen's height at the top and 2.5 % of its width at each side
+            float fitMargin = 0.06f * Screen.height, fitSide = 0.025f * Screen.width;
+            bool fills = !booklet && (top.width >= (Screen.width - 2f * fitSide) * 0.97f || top.height >= (Screen.height - fitMargin - bottomPx) * 0.97f);
             float valueBarNow = booklet ? (big ? 20f : 15f) : valueBar, labelBarNow = booklet ? (big ? 12f : 10f) : labelBar;
             float upStep = MostStep(rest, up);
             int frames = up.FindIndex(r => Travel(r, top) <= 0.02f * Mathf.Max(1f, Travel(rest, top))) + 1;
@@ -294,8 +296,14 @@ public static partial class DocLookOps
                 "{0} {16}: rest {1:0}x{2:0} px, lifted {3:0}x{4:0} px at ({5:0},{6:0})-({7:0},{8:0}), value {9:0.0} px{17}, label {10:0.0} px{11}, lift {12} frames, most step {13:0}% up {14:0}% down, back {15:0.0} px, smallest: {18}, {19} text pairs overlap",
                 paper.name, rest.width, rest.height, top.width, top.height, top.xMin, top.yMin, top.xMax, top.yMax, value, label, fills ? " (fills the frame)" : string.Empty,
                 frames, upStep * 100f, downStep * 100f, back, QaGame.Field(paper, "_frame"), value + 1e-3f < valueBarNow ? $" (under the {valueBarNow} px bar)" : string.Empty, who, overlaps));
-            if (!booklet && !fills) // read-lift-size: every paper kind fills the room above the band
+            // lift-fit 2 (the owner: "too zoomed in"): every kind fills at most its cap of the screen (72 %; the card 81 % of the height and 94.5 % of the width, the ticket 82 % and 73 %, for their value bars); it fills the room held to that cap
+            FormFrame kind = (FormFrame)QaGame.Field(paper, "_frame");
+            (float capH, float capW) = kind == FormFrame.Card ? (0.81f, 0.945f) : kind == FormFrame.Ticket ? (0.82f, 0.73f) : (0.72f, 0.72f);
+            bool fillsCap = !booklet && (top.width >= Mathf.Min(Screen.width - 2f * fitSide, capW * Screen.width) * 0.97f || top.height >= Mathf.Min(Screen.height - fitMargin - bottomPx, capH * Screen.height) * 0.97f);
+            if (!booklet && !fillsCap) // read-lift-size: every paper kind fills the room above the band, held to its cap
                 wrong.Add($"{paper.name} does not fill the frame ({top.width:0}x{top.height:0} px)");
+            if (!booklet && (top.height > capH * Screen.height + 1f || top.width > capW * Screen.width + 1f))
+                wrong.Add($"{paper.name} passes its cap ({top.width:0}x{top.height:0} px = {top.height / Screen.height * 100f:0} % of the height, {top.width / Screen.width * 100f:0} % of the width)");
             if (!fills && value + 1e-3f < valueBarNow) // lift-whole-2: a paper that fills the frame at its whole-paper cap may stay under the bar
                 wrong.Add($"{paper.name} value {value:0.0} px < {valueBarNow}");
             if (!fills && label + 1e-3f < labelBarNow)
@@ -309,6 +317,8 @@ public static partial class DocLookOps
             }
             if (top.xMin < 7f || top.xMax > Screen.width - 7f || (!booklet && top.yMax > Screen.height - 7f)) // lift-whole-2: whole, with a margin of 8 px (an open passport lets its other page pass the edge)
                 wrong.Add($"{paper.name} leaves the screen (8 px margin)");
+            if (!booklet && (top.xMin < fitSide - 1f || top.xMax > Screen.width - fitSide + 1f || top.yMax > Screen.height - fitMargin + 1f))
+                wrong.Add($"{paper.name} lies inside the margin ({fitMargin:0} px top, {fitSide:0} px sides; left {top.xMin:0}, right {Screen.width - top.xMax:0}, top {Screen.height - top.yMax:0})");
             if (!booklet && top.yMin < bottomPx - 1f)
                 wrong.Add($"{paper.name} bottom {top.yMin:0} px under the band {bottomPx:0} px");
             if (most > 1)

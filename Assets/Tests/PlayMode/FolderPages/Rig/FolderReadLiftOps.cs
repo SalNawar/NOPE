@@ -244,9 +244,16 @@ public static class FolderReadLiftOps
             {
                 if (rc.xMin < -0.5f || rc.yMin < -0.5f || rc.xMax > Screen.width + 0.5f || rc.yMax > Screen.height + 0.5f)
                     off.Add($"{kind} {what} {rc} leaves the screen");
+                // lift-fit (the owner, 2026-12-03: "too zoomed in"): a clear margin of 6 % of the screen's height at the top, 2.5 % of its width at each side
+                float m = 0.06f * Screen.height, side = 0.025f * Screen.width;
+                if (rc.xMin < side - 1f || rc.xMax > Screen.width - side + 1f || rc.yMax > Screen.height - m + 1f)
+                    off.Add($"{kind} {what} {rc} inside the margin {F(m)} px top, {F(side)} px sides (left {F(rc.xMin)}, right {F(Screen.width - rc.xMax)}, top {F(Screen.height - rc.yMax)})");
                 if (plate != null && rc.Overlaps(plate.Value))
                     off.Add($"{kind} {what} {rc} under the INSPECT plate {plate.Value}");
             }
+            // lift-fit 2 (the owner: "too zoomed in"): the folder fills at most 72 % of the screen's height and 84 % of its width (its 11 px bar at 1280x1024 needs 84 %)
+            if (box.height > 0.72f * Screen.height + 1f || box.width > 0.84f * Screen.width + 1f)
+                off.Add($"{kind} folder {F(box.width)}x{F(box.height)} px passes its cap ({F(box.height / Screen.height * 100f)} % of the height, {F(box.width / Screen.width * 100f)} % of the width)");
             tsv.AppendLine($"{name}\t{kind}\tbox {F(box.xMin)},{F(box.yMin)}-{F(box.xMax)},{F(box.yMax)}\tpage {F(page.xMin)},{F(page.yMin)}-{F(page.xMax)},{F(page.yMax)}\txheight {F(x)}");
             r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"lift_{name}_{kind}_{Screen.width}x{Screen.height}.png"));
             yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");

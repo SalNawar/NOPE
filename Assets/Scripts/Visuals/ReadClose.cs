@@ -52,8 +52,30 @@ public sealed class PaperRealSizes
     /// <summary>How much taller than the room above the bottom band a lifted paper may grow (a share of that room): the top of the sheet is cropped, so a tall form still reaches the type bars (tc520-read-bar). 0.9 keeps the lower half in view: the open passport's data page (its smallest value is 0.0065 of its height and needs 0.73).</summary>
     public float topCrop = 0.9f;
 
-    /// <summary>D74 (director's call, reversible; every paper kind since lift-whole-2): a lifted paper grows only as far as it lies whole on the screen: this margin (pixels) under the top and at each side, never cropped. 0 gives the old lift (top cropped) back.</summary>
-    public float passportMarginPx = 16f;
+    /// <summary>D74 (every paper kind since lift-whole-2): a lifted paper grows only as far as it lies whole on the screen: this margin under the top and at each side, never cropped. A share of the screen's height (lift-fit, the owner on 2026-12-03: "too zoomed in"; it was 16 px). 0 gives the old lift (top cropped) back.</summary>
+    public float marginShare = 0.06f;
+
+    /// <summary>lift-fit: the margin a lifted paper keeps at each side, a share of the screen's width (40 px at 1920, 32 px at 1280). Narrower than the top margin: a card held by the width at 5:4 then keeps its smallest value at 13 px.</summary>
+    public float sideShare = 0.025f;
+
+    /// <summary>lift-fit 2 (the owner: "too zoomed in"): the largest share of the screen a lifted paper or the folder fills, its height of the screen's height and its width of the screen's width, so the desk stays in view. A kind whose smallest print needs more takes its own cap below, raised only as far as its bar needs.</summary>
+    public LiftCap cap = new LiftCap(0.72f, 0.72f);
+
+    /// <summary>The open passport's page: 0.77 of the height keeps its smallest value at the 20 px bar at 1080 lines (19.1 px at 0.72).</summary>
+    public LiftCap passportCap = new LiftCap(0.77f, 0.72f);
+
+    /// <summary>The card: 0.81 of the height keeps its smallest value at 16 px at 1080 lines, 0.945 of the width at 13 px at 1280x1024 (10 px at 0.72).</summary>
+    public LiftCap cardCap = new LiftCap(0.81f, 0.945f);
+
+    /// <summary>The ticket: 0.82 of the height keeps its smallest value at 16 px at 1080 lines, 0.73 of the width at 13 px at 1280x1024.</summary>
+    public LiftCap ticketCap = new LiftCap(0.82f, 0.73f);
+
+    /// <summary>The rulebook folder: 0.84 of the width keeps its body text at the 11 px x-height bar at 1280x1024 (9.6 px at 0.72).</summary>
+    public LiftCap folderCap = new LiftCap(0.72f, 0.84f);
+
+    /// <summary>The cap of a paper drawn with <paramref name="frame"/>.</summary>
+    public LiftCap CapOf(FormFrame frame) =>
+        frame == FormFrame.Booklet ? passportCap : frame == FormFrame.Card ? cardCap : frame == FormFrame.Ticket ? ticketCap : cap;
 
     /// <summary>D81 part D (director's call, reversible): a lifted open passport grows until the page under the click fills the screen's height (ReadClose.PageFrame), not the whole booklet (D74). False gives the whole-booklet lift back.</summary>
     public bool bookletPage = true;
@@ -69,9 +91,31 @@ public sealed class PaperRealSizes
     public float RestWidth(FormFrame frame, float aspect) => ReadClose.RestWidth(aspect, Of(frame), realScale);
 }
 
+/// <summary>The largest share of the screen a lifted thing fills (PaperRealSizes.cap): its height of the screen's height, its width of the screen's width.</summary>
+[Serializable]
+public struct LiftCap
+{
+    /// <summary>The share of the screen's height.</summary>
+    public float height;
+
+    /// <summary>The share of the screen's width.</summary>
+    public float width;
+
+    /// <summary>A cap of <paramref name="height"/> of the screen's height and <paramref name="width"/> of its width.</summary>
+    public LiftCap(float height, float width)
+    {
+        this.height = height;
+        this.width = width;
+    }
+}
+
 /// <summary>The read-close lift in numbers (PaperRealSizes; DeskDocument applies it). Pure, so it is tested headless.</summary>
 public static class ReadClose
 {
+    /// <summary>The growth <paramref name="magnify"/> of a thing <paramref name="widthPx"/> by <paramref name="heightPx"/> at rest, held so it fills at most <paramref name="cap"/> of a screen <paramref name="screenW"/> by <paramref name="screenH"/> (lift-fit 2); never under 1.</summary>
+    public static float Cap(float magnify, float widthPx, float heightPx, float screenW, float screenH, LiftCap cap) =>
+        widthPx > 0f && heightPx > 0f ? Math.Max(1f, Math.Min(magnify, Math.Min(cap.height * screenH / heightPx, cap.width * screenW / widthPx))) : magnify;
+
     /// <summary>
     /// A paper's world width at rest (metres): the side of <paramref name="real"/>
     /// that lies across its art, times <paramref name="realScale"/>. A portrait
@@ -103,22 +147,33 @@ public static class ReadClose
     /// The open passport's lift (D81, desk-top-view part D): the page under the click fills the screen's height. The booklet is two pages
     /// one above the other (<paramref name="heightPx"/> in all, <paramref name="widthPx"/> wide at rest); the page, half the height, is
     /// grown to fill the room from the bottom band <paramref name="bottomPx"/> up to <paramref name="marginPx"/> under the screen's top,
-    /// or less when the booklet's width would pass the screen's. Returns that growth (never under 1) and where the booklet's centre goes on
+    /// or less when the booklet's width would pass the screen's less <paramref name="sidePx"/> at each side. Returns that growth (never under 1) and where the booklet's centre goes on
     /// the screen (pixels, y up): so the page under the click, the upper one (<paramref name="upperPage"/>) or the lower, is centred in the
-    /// room; the other page lies beyond the screen's edge.
+    /// room; the other page lies beyond the page's edge (cut away: PageCut).
     /// </summary>
-    public static (float magnify, float x, float y) PageFrame(float widthPx, float heightPx, bool upperPage, float screenW, float screenH, float bottomPx, float marginPx)
+    public static (float magnify, float x, float y) PageFrame(float widthPx, float heightPx, bool upperPage, float screenW, float screenH, float bottomPx, float marginPx, float sidePx, LiftCap cap)
     {
         float room = screenH - bottomPx - marginPx;
         float pageH = heightPx / 2f;
-        float magnify = widthPx > 0f && pageH > 0f ? Math.Max(1f, Math.Min(room / pageH, (screenW - 2f * marginPx) / widthPx)) : 1f;
+        float magnify = widthPx > 0f && pageH > 0f ? Math.Max(1f, Math.Min(room / pageH, (screenW - 2f * sidePx) / widthPx)) : 1f;
+        magnify = Cap(magnify, widthPx, pageH, screenW, screenH, cap); // lift-fit 2: the page fills at most the cap, centred in the room
         float offset = heightPx * magnify / 4f;
         float pageCentre = bottomPx + room / 2f;
         return (magnify, screenW / 2f, upperPage ? pageCentre - offset : pageCentre + offset);
     }
 
-    /// <summary>True when a lifted booklet shows its framed page alone (G7-lift-cut): the lift has settled (<paramref name="readNow"/> is 1), the booklet is open, and the page frame is on (<paramref name="pageFrame"/>, PaperRealSizes.bookletPage). The other half then is cut away, so no sliver of it shows in the margin round the page.</summary>
-    public static bool PageAlone(float readNow, bool booklet, bool pageFrame, bool shut) => readNow >= 1f && booklet && pageFrame && !shut;
+    /// <summary>The share of the lift clock by which the other half of a page lift is cut away completely (PageCut).</summary>
+    public const float CutLead = 0.6f;
+
+    /// <summary>
+    /// How much of the other half of an open booklet is cut away at the lift clock <paramref name="readNow"/> (G7-lift-cut; 0 none,
+    /// 1 all: the framed page shows alone). Only for an open booklet (not <paramref name="shut"/>) with the page frame on
+    /// (<paramref name="pageFrame"/>, PaperRealSizes.bookletPage). The cut grows with the lift and is complete at CutLead of the
+    /// clock (lift-fit): the other half wipes off from its free edge while the paper rises, so no sliver of it is left in the
+    /// margin to vanish in the last frame.
+    /// </summary>
+    public static float PageCut(float readNow, bool booklet, bool pageFrame, bool shut) =>
+        booklet && pageFrame && !shut ? DeskZones.Ease(readNow / CutLead) : 0f;
 
     /// <summary>
     /// The lift's ratio toward the eye kept so the sheet lies nearer than the

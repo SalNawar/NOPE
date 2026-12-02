@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using UnityEngine;
 
 /// <summary>
@@ -49,7 +50,13 @@ public static class HandbackDeskOps
         public Vector2 Root;
         public bool OverCounter;
         public string State;
+        /// <summary>lift-fit: the framed page on the screen (px, y up; a paper that is no open booklet: the whole sheet), the other half's cut share and its height on the screen (px, clamped to the screen), and the drawn part's height on the screen (clamped).</summary>
+        public Rect Page;
+        public float Cut, Other, Visible;
     }
+
+    /// <summary>lift-fit (the owner, 2026-12-03: "too zoomed in"): the margin a lifted paper keeps under the top (a share of the screen's height) and at each side (a share of its width).</summary>
+    private const float FitMargin = 0.06f, FitSide = 0.025f;
 
     private static IEnumerator Op(QaRunner runner, QaStep step)
     {
@@ -89,6 +96,8 @@ public static class HandbackDeskOps
         runner.Recorder.CaptureWidth = SeqRecorder.DefaultWidth;
         runner.Recorder.Begin(Path.Combine(runner.OutDir, "seq", name));
         int old = Time.captureFramerate;
+        PaperRealSizes knobs = null;
+        float liftSeconds = 0f;
         Time.captureFramerate = SeqRecorder.Fps;
         try
         {
@@ -161,10 +170,15 @@ public static class HandbackDeskOps
                 case "click":
                 case "hold":
                     yield return MoveWatched(on, 8, false);
+                    // lift-fit: the lift's pose is a function of its clock alone; a one-second clock lets the measure sample it about 20 times (at 0.18 s the editor drew it in 3 frames)
+                    knobs = ((DeskConfigSO)QaGame.Field(paper, "_config")).readClose;
+                    liftSeconds = knobs.seconds;
+                    knobs.seconds = 1f;
                     runner.Input.Set(on, true);
                     yield return Watch(mode == "hold" ? 9 : 2);
                     runner.Input.Set(on, false);
-                    yield return Watch(40);
+                    yield return Watch(60);
+                    knobs.seconds = liftSeconds;
                     break;
                 default:
                     Vector2 to = Target(step, tray);
@@ -181,6 +195,8 @@ public static class HandbackDeskOps
         }
         finally
         {
+            if (knobs != null)
+                knobs.seconds = liftSeconds;
             Time.captureFramerate = old;
             runner.Recorder.Stop();
             tray.Decided -= OnDecided;
@@ -215,6 +231,7 @@ public static class HandbackDeskOps
                     if (samples[i].H < samples[i - 1].H * 0.99f && samples[i - 1].H > h0 * 1.03f)
                         drops++;
                 runner.Assert(id + ".noFlash", Owner, drops == 0, $"{drops} frames where the lifted paper shrank, end height {samples[samples.Count - 1].H / h0 * 100f:0} % of rest", "the lift rises once and holds: no flash");
+                FitAsserts(runner, id, paper, samples, scale);
                 // put it back: a second click where the pointer is
                 yield return runner.Input.Play(QaPaths.Click(runner.Input.Position));
                 for (float end = Time.unscaledTime + 3f; Time.unscaledTime < end && (float)QaGame.Field(paper, "_readNow") > 0f;)
@@ -321,10 +338,93 @@ public static class HandbackDeskOps
             Vector3 hp = cam.WorldToScreenPoint(heldPoint);
             s.HeldPx = hp.z > 0f ? Vector2.Distance(new Vector2(hp.x, hp.y), s.Pointer) : 9999f;
         }
+        PageOnScreen(paper, cam, ref s);
         s.State = string.Format(CultureInfo.InvariantCulture, "over {0} pointerOn {1} pinned {2} alone {3} insp {4} hold {5} drag {6} zone {7} top {8}",
             Flag(paper, "_over"), Flag(paper, "_pointerOn"), Flag(paper, "_pinned"), Flag(paper, "_alone"), paper.Inspecting ? 1 : 0,
             HoldRegistry.Desk.IsHolding ? 1 : 0, drag != null && drag.IsDragging ? 1 : 0, paper.Zone, Where(QaGame.TopAt(input.Position)));
         return s;
+    }
+
+    /// <summary>
+    /// lift-fit: the framed page's screen box (all four corners), the other half's cut share and on-screen height, and the drawn
+    /// part's on-screen height. An open booklet frames the page the lift latched (_upperPage): the data page under the spine or
+    /// the visa page over it; the other half is drawn less its cut (the code's _cut; code without it: _alone, all or none).
+    /// </summary>
+    private static void PageOnScreen(DeskDocument paper, Camera cam, ref Sample s)
+    {
+        if (paper.Sheet == null)
+            return;
+        float hh = paper.Size.y / 2f, hw = paper.Size.x / 2f;
+        PaperCover cover = QaGame.Field(paper, "cover") as PaperCover;
+        bool booklet = (FormFrame)QaGame.Field(paper, "_frame") == FormFrame.Booklet && cover != null && !cover.IsShut;
+        float spine = booklet ? (float)typeof(DeskDocument).GetMethod("SpineY", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(paper, null) : 0f;
+        bool upper = Flag(paper, "_upperPage") == 1;
+        float cut = typeof(DeskDocument).GetField("_cut", BindingFlags.NonPublic | BindingFlags.Instance) is FieldInfo f ? (float)f.GetValue(paper) : Flag(paper, "_alone") == 1 ? 1f : 0f;
+        Rect Box(float y0, float y1)
+        {
+            float x0 = float.MaxValue, x1 = float.MinValue, v0 = float.MaxValue, v1 = float.MinValue;
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 w = cam.WorldToScreenPoint(paper.Sheet.TransformPoint(new Vector3((i & 1) == 0 ? -hw : hw, (i & 2) == 0 ? y0 : y1, 0f)));
+                x0 = Mathf.Min(x0, w.x); x1 = Mathf.Max(x1, w.x); v0 = Mathf.Min(v0, w.y); v1 = Mathf.Max(v1, w.y);
+            }
+            return Rect.MinMaxRect(x0, v0, x1, v1);
+        }
+        float OnScreen(Rect r) => Mathf.Max(0f, Mathf.Min(r.yMax, Screen.height) - Mathf.Max(r.yMin, 0f));
+        s.Cut = booklet ? cut : 0f;
+        s.Page = !booklet ? Box(-hh, hh) : upper ? Box(spine, hh) : Box(-hh, spine);
+        Rect other = !booklet ? default : upper ? Box(-hh + (spine + hh) * cut, spine) : Box(spine, hh - (hh - spine) * cut);
+        s.Other = booklet && cut < 1f ? OnScreen(other) : 0f;
+        s.Visible = Mathf.Max(0f, Mathf.Min(Mathf.Max(s.Page.yMax, s.Other > 0f ? other.yMax : 0f), Screen.height) - Mathf.Max(Mathf.Min(s.Page.yMin, s.Other > 0f ? other.yMin : float.MaxValue), 0f));
+    }
+
+    /// <summary>
+    /// lift-fit's asserts on a click or hold leg: <c>.fit</c> on every settled frame (the clock at 1) the framed page lies
+    /// whole inside the screen with FitMargin of the screen's height at the top and each side, above the bottom band
+    /// (readClose.bottomMargin) and clear of the INSPECT plate; <c>.noPop</c> in the frame the other half's cut completes its
+    /// on-screen part drops by no more than the page's own move in that frame (12 px at 1080 lines at the least): no sliver vanishes alone. Reports the largest one-frame
+    /// step of the drawn part's on-screen height and the frames outside the margin while lifting.
+    /// </summary>
+    private static void FitAsserts(QaRunner runner, string id, DeskDocument paper, List<Sample> samples, float scale)
+    {
+        float m = FitMargin * Screen.height, side = FitSide * Screen.width;
+        float band = (float)QaGame.Field(QaGame.Field(QaGame.Field(paper, "_config"), "readClose"), "bottomMargin") * Screen.height;
+        GameObject plateGo = GameObject.Find("InspectPlate");
+        Rect? plate = plateGo != null && plateGo.activeInHierarchy ? QaGame.ScreenRect(plateGo) : null;
+        bool Out(Rect r) => r.xMin < side - 1f || r.xMax > Screen.width - side + 1f || r.yMax > Screen.height - m + 1f || r.yMin < band - 1f || (plate != null && r.Overlaps(plate.Value));
+        List<Sample> settled = samples.Where(s => s.Read >= 1f && s.Page.width > 0f).ToList();
+        List<Sample> bad = settled.Where(s => Out(s.Page)).ToList();
+        Rect end = settled.Count > 0 ? settled[settled.Count - 1].Page : default;
+        int liftingOut = samples.Count(s => s.Read > 0f && s.Read < 1f && Out(s.Page));
+        runner.Assert(id + ".fit", Owner, settled.Count > 0 && bad.Count == 0,
+            string.Format(CultureInfo.InvariantCulture, "{0}x{1}: settled page {2:0}x{3:0} px, gaps left {4:0}, right {5:0}, top {6:0}, above the band {7:0} px (margin top {8:0}, sides {14:0}, band {9:0}, plate {10}); {11} of {12} settled frames outside, {13} lifting frames outside",
+                Screen.width, Screen.height, end.width, end.height, end.xMin, Screen.width - end.xMax, Screen.height - end.yMax, end.yMin - band, m, band, plate.HasValue ? plate.Value.ToString() : "hidden", bad.Count, settled.Count, liftingOut, side),
+            "a lifted paper shows whole inside the screen with a clear margin on every side, never under the INSPECT plate (the owner, 2026-12-03: \"too zoomed in\")");
+        // lift-fit 2: at most 72 % of the screen (an open passport's page: 77 % of the height, for its 20 px value bar at 1080 lines), centred in the room above the band
+        bool booklet = (FormFrame)QaGame.Field(paper, "_frame") == FormFrame.Booklet;
+        float capH = (booklet ? 0.77f : 0.72f) * Screen.height, capW = 0.72f * Screen.width;
+        float midY = band + (Screen.height - m - band) / 2f;
+        bool capped = settled.Count > 0 && settled.All(s => s.Page.height <= capH + 1f && s.Page.width <= capW + 1f
+            && Mathf.Abs(s.Page.center.x - Screen.width / 2f) <= 2f && Mathf.Abs(s.Page.center.y - midY) <= 2f);
+        runner.Assert(id + ".cap", Owner, capped,
+            string.Format(CultureInfo.InvariantCulture, "{0}x{1}: settled page {2:0}x{3:0} px = {4:0} % of the height, {5:0} % of the width (cap {6:0} x {7:0} px); centre ({8:0},{9:0}), room centre ({10:0},{11:0})",
+                Screen.width, Screen.height, end.width, end.height, end.height / Screen.height * 100f, end.width / Screen.width * 100f, capW, capH, end.center.x, end.center.y, Screen.width / 2f, midY),
+            "a lifted paper fills at most 72 % of the screen and lies centred in the room above the band, so the desk stays in view (the owner: \"too zoomed in\")");
+        float pop = 0f, popMotion = 0f, step = 0f;
+        for (int i = 1; i < samples.Count; i++)
+        {
+            if (samples[i - 1].Cut < 1f && samples[i].Cut >= 1f)
+            {
+                Rect a = samples[i - 1].Page, b = samples[i].Page;
+                pop = Mathf.Max(pop, samples[i - 1].Other - samples[i].Other);
+                popMotion = Mathf.Max(Mathf.Abs(a.xMin - b.xMin), Mathf.Abs(a.yMin - b.yMin), Mathf.Abs(a.xMax - b.xMax), Mathf.Abs(a.yMax - b.yMax));
+            }
+            if (samples[i].Read > 0f || samples[i - 1].Read > 0f)
+                step = Mathf.Max(step, Mathf.Abs(samples[i].Visible - samples[i - 1].Visible));
+        }
+        runner.Assert(id + ".noPop", Owner, pop * scale <= Mathf.Max(12f, popMotion * scale),
+            string.Format(CultureInfo.InvariantCulture, "the other half's last on-screen part {0:0.0} px@1080 when its cut completed, the page moved {1:0.0} px@1080 in that frame; largest one-frame step of the drawn height {2:0.0} px@1080 (lift clock slowed to 1 s)", pop * scale, popMotion * scale, step * scale),
+            "no one-frame jump of content: the last part of the other half to go is no larger than the page's own move in that frame (12 px at 1080 at the least)");
     }
 
     /// <summary>Saves this frame (end of frame, as shown) as a JPG under stills/hb_&lt;leg&gt;_&lt;n&gt;.jpg; on a turn of the shown state also lists the paper's renderers.</summary>
@@ -397,9 +497,10 @@ public static class HandbackDeskOps
         string path = Path.Combine(runner.OutDir, "handback_desk.tsv");
         var lines = new List<string>();
         if (!File.Exists(path))
-            lines.Add("leg\tframe\tmx\tmy\tdown\th_px1080\tshown\tread\theld_px1080\tstate");
+            lines.Add("leg\tframe\tmx\tmy\tdown\th_px1080\tshown\tread\theld_px1080\tpage_px\tcut\tother_px\tvisible_px\tstate");
         foreach (Sample s in samples)
-            lines.Add(string.Format(CultureInfo.InvariantCulture, "{0}\t{1}\t{2:0}\t{3:0}\t{4}\t{5:0.0}\t{6}\t{7:0.00}\t{8:0.0}\t{9}", name, s.Frame, s.Pointer.x, s.Pointer.y, s.Down ? 1 : 0, s.H * scale, s.Shown, s.Read, s.HeldPx * scale, s.State));
+            lines.Add(string.Format(CultureInfo.InvariantCulture, "{0}\t{1}\t{2:0}\t{3:0}\t{4}\t{5:0.0}\t{6}\t{7:0.00}\t{8:0.0}\t{9:0},{10:0}-{11:0},{12:0}\t{13:0.00}\t{14:0.0}\t{15:0.0}\t{16}", name, s.Frame, s.Pointer.x, s.Pointer.y, s.Down ? 1 : 0, s.H * scale, s.Shown, s.Read, s.HeldPx * scale,
+                s.Page.xMin, s.Page.yMin, s.Page.xMax, s.Page.yMax, s.Cut, s.Other, s.Visible, s.State));
         File.AppendAllLines(path, lines);
     }
 }

@@ -494,7 +494,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _slots.Clear();
         _form = null;
         _readNow = 0f;
-        ShowAlone(false);
+        ShowAlone(0f);
         _frame = FormFrame.Plain;
         RepaintFace();
         if (config != null)
@@ -1004,8 +1004,12 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         sheet.localRotation = turn;
         // The depth stays 1 at rest: the parts' heights over the sheet are metres (PaperLayers), so a paper read large never lifts its photo through the paper over it.
         sheet.localScale = new Vector3(_sizeNow * s, _sizeNow * s, s);
-        ShowAlone(_config != null && cover != null && ReadClose.PageAlone(_readNow, _frame == FormFrame.Booklet, _config.readClose.bookletPage, cover.IsShut));
-        if (_readNow <= 0f || _readEye == null || !ReadPose(_readEye, out Vector3 at, out float ratio, out float magnify))
+        // ReadPose latches the framed page first, so the cut takes the right half from the lift's first frame
+        Vector3 at = default;
+        float ratio = 1f, magnify = 1f;
+        bool lifted = _readNow > 0f && _readEye != null && ReadPose(_readEye, out at, out ratio, out magnify);
+        ShowAlone(lifted && _config != null && cover != null ? ReadClose.PageCut(_readNow, _frame == FormFrame.Booklet, _config.readClose.bookletPage, cover.IsShut) : 0f);
+        if (!lifted)
             return;
         _restLocal = local;
         _restTurn = turn;
@@ -1018,23 +1022,31 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         sheet.localScale = new Vector3(_sizeNow * grow, _sizeNow * grow, Mathf.LerpUnclamped(s, ratio, e));
     }
 
-    /// <summary>True while the settled lift of an open passport shows its framed page alone (ShowAlone).</summary>
+    /// <summary>True while the lift of an open passport shows its framed page alone (ShowAlone: the cut is complete).</summary>
     private bool _alone;
 
+    /// <summary>How much of the other half of an open passport the lift cuts away now (ShowAlone; 0 none, 1 all).</summary>
+    private float _cut;
+
     /// <summary>
-    /// G7-lift-cut: a settled page lift shows the framed page alone (<paramref name="alone"/>): the other half is cut away
-    /// (the front half, or the data page when the visa page is framed), so no sliver of it shows in the margin round the page
-    /// and the page reads as whole. The halves show again as the lift leaves its end.
+    /// G7-lift-cut: a page lift cuts the other half away by <paramref name="cut"/> (ReadClose.PageCut), from its free edge in
+    /// toward the spine: the front half, or the data page when the visa page is framed. At 1 the framed page shows alone, so no
+    /// sliver of the other half shows in the margin round the page. lift-fit: the cut grows with the lift, so nothing vanishes
+    /// in one frame. The halves come back as the lift settles back.
     /// </summary>
-    private void ShowAlone(bool alone)
+    private void ShowAlone(float cut)
     {
-        if (alone == _alone)
+        if (cut == _cut)
             return;
-        _alone = alone;
+        _cut = cut;
+        _alone = cut >= 1f;
         if (cover != null)
-            cover.ShowFront(!alone || _upperPage);
+        {
+            cover.ShowFront(!_alone || _upperPage);
+            cover.CutFront(_upperPage ? 0f : cut);
+        }
         if (depth != null)
-            depth.ClipBelow(alone && _upperPage ? SpineY() / Mathf.Max(Size.y, 1e-4f) : -10f);
+            depth.ClipBelow(_upperPage && cut > 0f ? Mathf.Lerp(-0.5f, SpineY() / Mathf.Max(Size.y, 1e-4f), cut) : -10f);
     }
 
     /// <summary>The one paper on the desk lifted to read (ReadTurn, by instance id).</summary>
@@ -1122,8 +1134,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         float h = worldH * perMetre, w = sheet.TransformVector(Size.x, 0f, 0f).magnitude * perMetre;
         PaperRealSizes knobs = _config.readClose;
         // D74 for every paper kind (lift-whole-2): the lifted paper lies whole on the screen (a margin round it, no crop, the band still clear)
-        bool whole = knobs.passportMarginPx > 0f;
-        float margin = whole ? knobs.passportMarginPx : 0f;
+        bool whole = knobs.marginShare > 0f;
+        float margin = whole ? knobs.marginShare * Screen.height : 0f, side = whole ? knobs.sideShare * Screen.width : 0f;
         float bottom = knobs.bottomMargin * Screen.height;
         float x, y;
         if (knobs.bookletPage && _frame == FormFrame.Booklet)
@@ -1134,12 +1146,14 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
                 _upperPage = Mouse.current.position.ReadValue().y > centre.y;
                 _pageLatched = true;
             }
-            (magnify, x, y) = ReadClose.PageFrame(w, h, _upperPage, Screen.width, Screen.height, bottom, margin);
+            (magnify, x, y) = ReadClose.PageFrame(w, h, _upperPage, Screen.width, Screen.height, bottom, margin, side, knobs.CapOf(_frame));
         }
         else
         {
-            magnify = ReadClose.Fill(w, h, Screen.width - 2f * margin, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
-            (x, y) = ReadClose.Clamp(centre.x, centre.y, w * magnify / 2f + margin, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
+            magnify = ReadClose.Fill(w, h, Screen.width - 2f * side, Screen.height - margin, bottom, whole ? 0f : knobs.topCrop);
+            magnify = ReadClose.Cap(magnify, w, h, Screen.width, Screen.height, knobs.CapOf(_frame));
+            // lift-fit 2: centred in the room above the bottom band (the clamp only acts on a paper larger than the room)
+            (x, y) = ReadClose.Clamp(Screen.width / 2f, (bottom + Screen.height - margin) / 2f, w * magnify / 2f + side, h * magnify / 2f, Screen.width, Screen.height - margin, bottom);
         }
         return ReadPlace(GetInstanceID(), eye, centre.z, Rect.MinMaxRect(x - w * magnify / 2f, y - h * magnify / 2f, x + w * magnify / 2f, y + h * magnify / 2f), OnTopRatio(eye), out at, out ratio);
     }

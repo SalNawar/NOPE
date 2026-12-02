@@ -358,7 +358,7 @@ public static partial class DocLookOps
     }
 
     /// <summary>
-    /// G7-lift-cut: a click on each page of the open passport lifts that page whole: its box lies inside the screen with 16 px at the left, right and top
+    /// G7-lift-cut: a click on each page of the open passport lifts that page whole: its box lies inside the screen with 6 % of the screen's height at the top and 2.5 % of its width at the left and right (lift-fit)
     /// and clear of the bottom band, the other half is cut away (the front half's renderer is off, or the data page is clipped), and the halves
     /// show again once the second click puts the passport back. Asserts <c>liftPageAlone.&lt;name&gt;</c>; a still of each lifted page.
     /// </summary>
@@ -405,7 +405,8 @@ public static partial class DocLookOps
                 bool alone = (bool)QaGame.Field(paper, "_alone");
                 detail.Add(string.Format(CultureInfo.InvariantCulture, "{0} {1}x{2}: gaps left {3:0.0}, right {4:0.0}, top {5:0.0}, above the band {6:0.0} px; other half cut {7}, front half drawn {8}",
                                          page, Screen.width, Screen.height, left, right, top, bottom, alone, cover != null && cover.FrontShown));
-                if (left < 15.5f || right < 15.5f || top < 15.5f || bottom < -0.5f)
+                float margin = 0.06f * Screen.height - 0.5f, side = 0.025f * Screen.width - 0.5f; // lift-fit (the owner, 2026-12-03: "too zoomed in"): 6 % of the height at the top, 2.5 % of the width at each side; was 16 px
+                if (left < side || right < side || top < margin || bottom < -0.5f)
                     wrong.Add($"{page} page is not whole inside the screen with a margin (left {left:0.0}, right {right:0.0}, top {top:0.0}, band {bottom:0.0})");
                 if (!alone)
                     wrong.Add($"{page} page lifted with the other half still drawn");

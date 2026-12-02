@@ -140,9 +140,10 @@ public sealed partial class DeskRulebook
         }
         float w = max.x - min.x, ht = max.y - min.y;
         PaperRealSizes knobs = _config.readClose;
-        float margin = Mathf.Max(0f, knobs.passportMarginPx), bottom = knobs.bottomMargin * Screen.height;
-        magnify = ReadClose.Fill(w, ht, Screen.width - 2f * margin, Screen.height - margin, bottom);
-        (float x, float y) = ReadClose.Clamp((min.x + max.x) / 2f, (min.y + max.y) / 2f, w * magnify / 2f + margin, ht * magnify / 2f, Screen.width, Screen.height - margin, bottom);
+        float margin = Mathf.Max(0f, knobs.marginShare) * Screen.height, side = Mathf.Max(0f, knobs.sideShare) * Screen.width, bottom = knobs.bottomMargin * Screen.height;
+        magnify = ReadClose.Cap(ReadClose.Fill(w, ht, Screen.width - 2f * side, Screen.height - margin, bottom), w, ht, Screen.width, Screen.height, knobs.folderCap);
+        // lift-fit 2: centred in the room above the bottom band
+        (float x, float y) = ReadClose.Clamp(Screen.width / 2f, (bottom + Screen.height - margin) / 2f, w * magnify / 2f + side, ht * magnify / 2f, Screen.width, Screen.height - margin, bottom);
         Rect box = Rect.MinMaxRect(x - w * magnify / 2f, y - ht * magnify / 2f, x + w * magnify / 2f, y + ht * magnify / 2f);
         if (!DeskDocument.ReadPlace(GetInstanceID(), eye, depth, box, DeskDocument.OnTopRatio(eye, transform.position.y, _config), out Vector3 world, out ratio))
             return false;
