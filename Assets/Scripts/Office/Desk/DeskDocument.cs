@@ -1011,7 +1011,7 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _restTurn = turn;
         _restScale = sheet.localScale;
         float e = DeskZones.Ease(_readNow);
-        float grow = Mathf.LerpUnclamped(s, ratio * magnify, e);
+        float grow = ReadClose.LiftScale(s, ratio, magnify, e); // the screen size grows evenly, no pop in the last frame
         sheet.localPosition = Vector3.LerpUnclamped(local, transform.InverseTransformPoint(at), e);
         // lifted, the sheet faces the eye upright (a paper lying flat in the office view shows edge-on, so its print never reads)
         sheet.localRotation = Quaternion.SlerpUnclamped(turn, Quaternion.Inverse(transform.rotation) * Quaternion.LookRotation(_readEye.transform.forward, _readEye.transform.up), e);

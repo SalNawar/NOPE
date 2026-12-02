@@ -230,4 +230,18 @@ public class ReadCloseTests
         Assert.AreEqual(1f, ReadClose.KeepPastNear(0.5f, 0.3f, 0.2f, 1.5f), 1e-6f, "never past the sheet's own rest");
         Assert.AreEqual(0.02f, ReadClose.KeepPastNear(0.02f, 0.3f, 0f, 1.5f), 1e-6f, "no rest depth: unchanged");
     }
+
+    [Test]
+    public void LiftScale_GrowsTheScreenSizeEvenly()
+    {
+        float rest = 1f, ratio = 0.15f, magnify = 9f;
+        Assert.AreEqual(rest, ReadClose.LiftScale(rest, ratio, magnify, 0f), 1e-6f, "at rest: its rest scale");
+        Assert.AreEqual(ratio * magnify, ReadClose.LiftScale(rest, ratio, magnify, 1f), 1e-5f, "lifted: ratio times magnify");
+        for (int i = 1; i < 10; i++)
+        {
+            float e = i / 10f;
+            float onScreen = ReadClose.LiftScale(rest, ratio, magnify, e) / (rest + (ratio - rest) * e); // scale over depth share
+            Assert.AreEqual(1f + (magnify - 1f) * e, onScreen, 1e-4f, $"the screen size at {e} lies on the straight line");
+        }
+    }
 }

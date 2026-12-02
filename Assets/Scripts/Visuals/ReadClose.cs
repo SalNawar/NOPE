@@ -142,6 +142,18 @@ public static class ReadClose
     /// owner's video of 2026-12-02: the passport gone). The screen size does
     /// not change with the ratio (the sheet grows with it). At most 1.
     /// </summary>
+    /// <summary>
+    /// The sheet's scale at the lift's eased share <paramref name="e"/>: from
+    /// <paramref name="rest"/> (its held ratio at rest, 1 lying) to
+    /// <paramref name="ratio"/> times <paramref name="magnify"/>. Its depth
+    /// goes from rest to ratio in step, so its size on the screen
+    /// (scale over depth) grows evenly from 1 to magnify. A plain lerp of the
+    /// scale grew the screen size almost all in the last frame (209, 214, 257,
+    /// then 1928 px: a pop at the end of every click lift).
+    /// </summary>
+    public static float LiftScale(float rest, float ratio, float magnify, float e) =>
+        (rest + (ratio - rest) * e) * (1f + (magnify - 1f) * e);
+
     public static float KeepPastNear(float ratio, float near, float restDepth, float margin) =>
         restDepth > 0f && near > 0f ? Math.Min(1f, Math.Max(ratio, near * margin / restDepth)) : ratio;
 
