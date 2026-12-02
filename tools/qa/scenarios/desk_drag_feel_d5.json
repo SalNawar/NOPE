@@ -1,0 +1,96 @@
+{
+ "name": "desk_drag_feel_d5",
+ "owner": "DESK-DRAG-FEEL",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "desk-drag-feel, day 5 (3 or more papers): as desk_drag_feel on day 5, jumped by cheat as day_play_05a does, traveller 1. Office view, then desk view."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "res",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "wait",
+   "n": 2
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "jumpday",
+   "n": 5
+  },
+  {
+   "op": "flowSettled",
+   "f": 120
+  },
+  {
+   "op": "waitOffice",
+   "n": 5,
+   "f": 30
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "dayGate",
+   "text": "shift",
+   "f": 30,
+   "name": "d05_briefing_closed"
+  },
+  {
+   "op": "cheat",
+   "name": "Tutorial",
+   "n": 0
+  },
+  {
+   "op": "cheat",
+   "name": "SetStability",
+   "f": 100
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "dayGate",
+   "text": "traveller",
+   "f": 90,
+   "name": "d05_traveller_1_arrived"
+  },
+  {
+   "op": "wait",
+   "f": 3
+  },
+  {
+   "op": "stampStack",
+   "x2": 0.6,
+   "y2": 0.1,
+   "name": "d05_feel"
+  },
+  {
+   "op": "deskDragFeel",
+   "text": "office",
+   "name": "d05_office"
+  },
+  {
+   "op": "deskDragFeel",
+   "text": "desk",
+   "name": "d05_desk"
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}
