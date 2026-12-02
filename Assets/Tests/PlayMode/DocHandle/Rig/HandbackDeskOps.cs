@@ -42,6 +42,7 @@ public static class HandbackDeskOps
         public bool Down;
         public float H, Read, HeldPx;
         public int Shown;
+        public Vector2 Root;
         public string State;
     }
 
@@ -83,7 +84,11 @@ public static class HandbackDeskOps
                 for (int i = 0; i < frames; i++)
                 {
                     yield return new WaitForEndOfFrame();
-                    samples.Add(Measure(paper, cam, runner.Input));
+                    Sample m = Measure(paper, cam, runner.Input);
+                    bool turn = samples.Count > 0 && (samples[samples.Count - 1].Shown != m.Shown || samples[samples.Count - 1].State?.Contains("alone 1") != m.State?.Contains("alone 1"));
+                    if (samples.Count % 6 == 0 || turn)
+                        Capture(runner, name, samples.Count, paper, turn);
+                    samples.Add(m);
                     yield return null;
                 }
             }
@@ -198,8 +203,13 @@ public static class HandbackDeskOps
         {
             var desk = QaGame.Find<DeskController>();
             var counter = desk != null ? QaGame.Field(desk, "counter") as DeskCounter : null;
-            if (counter != null && QaGame.ScreenPoint(counter.Strip.gameObject) is Vector2 p)
-                return p;
+            Camera cam = QaGame.PointerCamera();
+            if (counter != null && cam != null)
+            {
+                Vector3 s = cam.WorldToScreenPoint(counter.Strip.position);
+                if (s.z > 0f && s.x > 0f && s.y > 0f && s.x < Screen.width && s.y < Screen.height)
+                    return s;
+            }
         }
         return new Vector2(step.x2 * Screen.width, step.y2 * Screen.height);
     }
@@ -237,24 +247,41 @@ public static class HandbackDeskOps
 
     private static Sample Measure(DeskDocument paper, Camera cam, QaInput input)
     {
-        var s = new Sample { Frame = Time.frameCount, Pointer = input.Position, Down = input.Down };
+        // the pointer the game read this frame (the virtual mouse's state), not the one set for the next frame
+        UnityEngine.InputSystem.Mouse mouse = UnityEngine.InputSystem.Mouse.current;
+        var s = new Sample { Frame = Time.frameCount, Pointer = mouse != null ? mouse.position.ReadValue() : input.Position, Down = input.Down };
         if (paper == null)
             return s;
         s.H = DrawnHeight(paper, cam);
         // drawn this frame: an enabled renderer of the paper's solid or face that a camera rendered
         s.Shown = paper.GetComponentsInChildren<Renderer>(false).Count(r => r.enabled && r.isVisible && r.GetComponent<TMPro.TMP_Text>() == null && r.bounds.size.sqrMagnitude > 1e-8f);
         s.Read = (float)QaGame.Field(paper, "_readNow");
+        Vector3 root = cam.WorldToScreenPoint(paper.transform.position);
+        s.Root = new Vector2(root.x, root.y);
         DeskDraggable drag = paper.Drag;
         if (drag != null && drag.IsDragging)
         {
             Vector3 heldPoint = paper.transform.position - drag.GrabOffset;
             Vector3 hp = cam.WorldToScreenPoint(heldPoint);
-            s.HeldPx = hp.z > 0f ? Vector2.Distance(new Vector2(hp.x, hp.y), input.Position) : 9999f;
+            s.HeldPx = hp.z > 0f ? Vector2.Distance(new Vector2(hp.x, hp.y), s.Pointer) : 9999f;
         }
         s.State = string.Format(CultureInfo.InvariantCulture, "over {0} on {1} pinned {2} alone {3} insp {4} hold {5} drag {6} zone {7} top {8}",
             Flag(paper, "_over"), Flag(paper, "_pointerOn"), Flag(paper, "_pinned"), Flag(paper, "_alone"), paper.Inspecting ? 1 : 0,
             HoldRegistry.Desk.IsHolding ? 1 : 0, drag != null && drag.IsDragging ? 1 : 0, paper.Zone, Where(QaGame.TopAt(input.Position)));
         return s;
+    }
+
+    /// <summary>Saves this frame (end of frame, as shown) as a JPG under stills/hb_&lt;leg&gt;_&lt;n&gt;.jpg; on a turn of the shown state also lists the paper's renderers.</summary>
+    private static void Capture(QaRunner runner, string leg, int n, DeskDocument paper, bool turn)
+    {
+        Texture2D shot = ScreenCapture.CaptureScreenshotAsTexture();
+        string dir = Path.Combine(runner.OutDir, "stills");
+        Directory.CreateDirectory(dir);
+        File.WriteAllBytes(Path.Combine(dir, $"hb_{leg}_{n:000}.jpg"), shot.EncodeToJPG(70));
+        UnityEngine.Object.Destroy(shot);
+        if (turn && paper != null)
+            foreach (Renderer r in paper.GetComponentsInChildren<Renderer>(true))
+                Log(runner, string.Format(CultureInfo.InvariantCulture, "   frame {0} {1}: {2} active {3} enabled {4} visible {5} layer {6} bounds {7}", n, leg, r.name, r.gameObject.activeInHierarchy, r.enabled, r.isVisible, r.gameObject.layer, r.bounds));
     }
 
     private static int Flag(object o, string field) => QaGame.Field(o, field) is bool b && b ? 1 : 0;
