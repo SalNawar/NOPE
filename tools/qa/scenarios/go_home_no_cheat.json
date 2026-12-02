@@ -1,0 +1,261 @@
+{
+  "name": "go_home_no_cheat",
+  "owner": "fix-go-home",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "go_home_no_cheat (fix-go-home): day 1, no cheat: traveller 1 by real input, the AVAILABLE sign turned off by a real click so nobody else comes, the shift clock runs to closing time (Time.timeScale 20 only shortens the wait), then GO HOME by a real click."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "dayGate",
+      "text": "briefing",
+      "n": 1,
+      "f": 120,
+      "name": "d01_briefing_shown"
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "dayGate",
+      "text": "shift",
+      "f": 30,
+      "name": "d01_briefing_closed"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personWatch"
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "dayGate",
+      "text": "traveller",
+      "f": 90,
+      "name": "d01_t1_arrived"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "counterDrag",
+      "name": "d01_t1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "d01_t1_dest"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "d01_t1_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "d01_t1_readout_destination"
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "d01_t1_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "d01_t1_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "d01_t1_readout_expiry"
+    },
+    {
+      "op": "personFace",
+      "name": "d01_t1_face"
+    },
+    {
+      "op": "personPick",
+      "text": "Photo",
+      "name": "d01_t1_photo"
+    },
+    {
+      "op": "personReadout",
+      "text": "face vs photo",
+      "name": "d01_t1_readout_photo"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personDecide"
+    },
+    {
+      "op": "stampView",
+      "n": 1
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "still",
+      "name": "d01_t1_desk"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "still",
+      "name": "d01_t1_desk"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "n": 2
+    },
+    {
+      "op": "stampAim",
+      "text": "readout",
+      "n": -1,
+      "x": 0.5,
+      "y": 0.73,
+      "name": "d01_t1_stamp"
+    },
+    {
+      "op": "stampView",
+      "n": 0
+    },
+    {
+      "op": "personSettle"
+    },
+    {
+      "op": "still",
+      "name": "d01_t1_office"
+    },
+    {
+      "op": "stampHandBack",
+      "n": 0,
+      "name": "d01_t1"
+    },
+    {
+      "op": "personVerdict",
+      "name": "d01_t1"
+    },
+    {
+      "op": "dayGate",
+      "text": "caseDone",
+      "n": 1,
+      "f": 30,
+      "name": "d01_t1_done"
+    },
+    {
+      "op": "timeScale",
+      "f": 20
+    },
+    {
+      "op": "dayGate",
+      "text": "results",
+      "f": 120,
+      "name": "go_home_no_cheat_closing"
+    },
+    {
+      "op": "timeScale",
+      "f": 1
+    },
+    {
+      "op": "dayGate",
+      "text": "results",
+      "f": 120,
+      "name": "go_home_no_cheat_shift_ended"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "still",
+      "name": "go_home_no_cheat_report"
+    },
+    {
+      "op": "goHomeClick",
+      "name": "go_home_no_cheat",
+      "f": 10
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "go_home_no_cheat_home"
+    }
+  ]
+}
