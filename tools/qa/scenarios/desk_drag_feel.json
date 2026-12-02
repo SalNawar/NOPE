@@ -1,0 +1,74 @@
+{
+ "name": "desk_drag_feel",
+ "owner": "DESK-DRAG-FEEL",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "desk-drag-feel (Saleh 2026-12-02: 'moving things on the desk still feels slopy because it is going to places unexpected there are these invisible walls an snapping that is unintended'). Day 1, case 1, no tutorial. The papers go to the mat by stampStack. deskDragFeel drags every paper on the mat (passport first) and the folder (TakeOut: RIG HELP) by the virtual mouse over a via point (rack, counter strip, tray, off the desk) to 8 drops (mid mat, two corners, left edge, on another thing, rack, bell, off the desk), first from the office view, then from the desk view. Each frame: held point against the pointer (R1), rest against the drop (R2), glide back with no teleport (R4), rest on the mat clear of props (R4), hover (R5). Red on the old code: R1 (the clamp and the bound hold the paper at invisible walls) and R4 (rest off the mat)."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "Tutorial",
+   "n": 0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "stampStack",
+   "x2": 0.6,
+   "y2": 0.1,
+   "name": "d01_feel"
+  },
+  {
+   "op": "deskPressProbe",
+   "text": "office"
+  },
+  {
+   "op": "deskDragFeel",
+   "text": "office",
+   "name": "d01_office"
+  },
+  {
+   "op": "deskPressProbe",
+   "text": "desk"
+  },
+  {
+   "op": "deskDragFeel",
+   "text": "desk",
+   "name": "d01_desk"
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}

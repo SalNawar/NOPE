@@ -191,6 +191,7 @@ public static class CounterDragOps
             rows.AppendLine("step\ti\tframe\tptrX\tptrY_top\tdown\tdragging\tzone\tsize\tgrabScale\tsettledScale\trootX_m\trootY_m\twantX_m\twantY_m\theldBack_mm\tpastClamp_mm\tpointerX_m\tpointerY_m\theldX_m\theldY_m\terr_px1080\tdrawn_px1080");
         var corners = new Vector3[4];
         float worst = 0f, atRelease = float.NaN, drawnWorst = 0f, drawnAtRelease = float.NaN, worstBack = 0f, worstPast = 0f, farAtRelease = float.NaN;
+        bool offMatAtRelease = false;
         int worstFrame = -1, dragFrames = 0, firstDrag = -1, heldFrames = 0, firstHeld = -1, lastHeld = -1, pastFrames = 0;
         bool easingAtRelease = false;
         Ray? releaseRay = null;
@@ -262,6 +263,7 @@ public static class CounterDragOps
                     // Where its far edge lies once its size ends (the root the drop is judged at): past the back step, the release is G3's.
                     paper.RestCorners(paper.SettledRoot, corners);
                     farAtRelease = corners.Max(c => DeskLayout.Frame.Local(c).y);
+                    offMatAtRelease = DeskLayout.Bound && !corners.All(c => { Vector2 l = DeskLayout.Frame.Local(c); return DeskLayout.Mat.Rect.Contains(l.x, l.y); });
                     roots.Clear();
                 }
                 else if (firstDrag >= 0)
@@ -314,7 +316,8 @@ public static class CounterDragOps
             }
         }
         bool onDesk = paper != null && paper.Zone == DeskZone.Desk && !paper.IsDocked && !paper.IsSliding;
-        bool overStep = stepKnown && !float.IsNaN(farAtRelease) && farAtRelease > backStep + 0.001f;
+        // desk-drag-feel R4 (Saleh 2026-12-02): a desk paper rests on the mat, so a let-go partly off the mat glides onto it, as one past the back step did (G3); the old rule (rest exactly where let go anywhere on the desk) is replaced
+        bool overStep = (stepKnown && !float.IsNaN(farAtRelease) && farAtRelease > backStep + 0.001f) || offMatAtRelease;
         float farAtRest = float.NaN;
         if (paper != null)
         {
@@ -326,7 +329,7 @@ public static class CounterDragOps
         runner.Assert(rest, Owner, restOk,
                       paper == null ? "the paper is gone" : !onDesk ? $"it lies in the {paper.Zone} zone{(paper.IsDocked ? ", docked" : string.Empty)}{(paper.IsSliding ? ", still sliding" : string.Empty)}, not on the desk"
                       : overStep
-                          ? FormattableString.Invariant($"let go before it lay wholly on the desk (G3, by design): it slid onto the desk and rests wholly short of the back step; the pressed point rests {restPx:0.0} px from the spot under the pointer (not asserted); {after}")
+                          ? FormattableString.Invariant($"let go before it lay wholly on the mat (G3, R4, by design): it slid onto the mat and rests wholly short of the back step; the pressed point rests {restPx:0.0} px from the spot under the pointer (not asserted); {after}")
                           : FormattableString.Invariant($"the point it was pressed at rests {restPx:0.0} px from the spot under the pointer that let it go, on the screen it was let go on (max {limit:0.#}); {restNowPx:0.0} px through the camera of now; the sheet lay {pressHeight * 1000f:0.0} mm over the desk where pressed, {restHeight * 1000f:0.0} mm at rest; {after}"),
                       how + "; the release's ray met on the sheet as it lies");
     }

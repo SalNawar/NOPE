@@ -292,8 +292,7 @@ public sealed class HoverHighlighter : MonoBehaviour
             _lift = clickable.GetComponentInParent<IHoverLift>();
             if (_lift != null)
             {
-                // A paper, the folder or its tabs lift, Papers, Please-style, and get no outline (D15).
-                _lift.HoverLift(settings.paperHoverLift);
+                // A paper, the folder or its tabs get no outline (D15) and no lift: hover alone moves and grows nothing (desk-drag-feel R5, Saleh 2026-12-02: "its hovering that makes it big").
                 return;
             }
             _hullCamera = _eventCamera;

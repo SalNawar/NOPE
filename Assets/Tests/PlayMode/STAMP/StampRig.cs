@@ -90,6 +90,8 @@ public static partial class StampRig
         QaRunner.RegisterOp("stampInkCulture", InkCulture);
         QaRunner.RegisterOp("stampSeen", Seen);
         QaRunner.RegisterOp("stampPressRack", PressRack);
+        QaRunner.RegisterOp("deskDragFeel", DragFeelOp);
+        QaRunner.RegisterOp("deskPressProbe", PressProbeOp);
     }
 
     // ---------------- The game's parts ----------------
