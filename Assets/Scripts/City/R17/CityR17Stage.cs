@@ -27,7 +27,7 @@ public sealed class CityR17Stage : IDisposable
     private static readonly int BlurId = Shader.PropertyToID("_Blur");
 
     /// <summary>The sprite shader's passes.</summary>
-    public const int PassAlpha = 0, PassAdd = 1, PassDepthMask = 2, PassMorph = 3;
+    public const int PassAlpha = 0, PassAdd = 1, PassDepthMask = 2, PassMorph = 3, PassGrade = 4;
 
     private readonly CityR17ConfigSO _config;
     private readonly CityR17Scene _scene;
@@ -213,8 +213,8 @@ public sealed class CityR17Stage : IDisposable
         /// <summary>The hall's night share, 0 to 1: it fades the spotlights in.</summary>
         public float Night;
 
-        /// <summary>The day's weather: true draws the rain over the city (the cooler tint and the streaks).</summary>
-        public bool Rain;
+        /// <summary>The rain's share, 0 (clear) to 1 (rain), faded over the config's rainFadeSeconds: the streaks, the veils and the weather grade.</summary>
+        public float Rain;
 
         /// <summary>The leading culture's departure-board plate art, or null (neutral: every screen shows its ad).</summary>
         public Texture2D Emblem;
@@ -254,7 +254,11 @@ public sealed class CityR17Stage : IDisposable
             switch (_stepKinds[i])
             {
                 case StepKind.Plane: DrawPlane(cmd, plane); break;
-                case StepKind.Clouds: DrawClouds(cmd); break;
+                case StepKind.Clouds:
+                    DrawClouds(cmd);
+                    if (state.Rain > 0f)
+                        DrawSkyVeil(cmd, fr);
+                    break;
                 case StepKind.Traffic:
                     Traffic?.Draw(cmd, plane);
                     DrawTrails(cmd, plane);
@@ -270,17 +274,18 @@ public sealed class CityR17Stage : IDisposable
                 case StepKind.Laundry: DrawLaundry(cmd); break;
             }
             // a rain layer stands in front of the planes up to its own and behind the later ones (drawn after the plane's last step)
-            if (state.Rain && (i + 1 == _steps.Count || _stepKinds[i + 1] == StepKind.Plane))
+            if (state.Rain > 0f && (i + 1 == _steps.Count || _stepKinds[i + 1] == StepKind.Plane))
                 for (int l = 0; l < _config.rainLayers.Length; l++)
                     if (_config.rainLayers[l].afterPlane == plane)
                         DrawRainLayer(cmd, fr, l);
-            if (state.Rain && plane == _config.splashAfterPlane && _stepKinds[i] == StepKind.Plane)
+            if (state.Rain > 0f && plane == _config.splashAfterPlane && _stepKinds[i] == StepKind.Plane)
                 DrawSplashes(cmd, fr);
         }
         DrawSpots(cmd);
-        if (state.Rain)
-            DrawRainTint(cmd, fr);
-        cmd.Blit(_target, _output);
+        if (state.Rain > 0f)
+            DrawGrade(cmd, fr, state.Rain);
+        else
+            cmd.Blit(_target, _output);
         cmd.GenerateMips(_output);
         long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
         Graphics.ExecuteCommandBuffer(cmd);
@@ -416,49 +421,97 @@ public sealed class CityR17Stage : IDisposable
 
     private static readonly Vector4 White = new Vector4(1, 1, 1, 1), NoHaze = Vector4.zero;
 
-    /// <summary>The light cooler tint over the whole city, last in the frame so the view and the hall windows both show it.</summary>
-    private void DrawRainTint(CommandBuffer cmd, CityR17Framing fr)
+    /// <summary>The grade's factors at a rain share: x exposure, y saturation (each eased from 1, none, to the config's value), z the share; <paramref name="tint"/> the eased tint.</summary>
+    public Vector4 GradeAt(float rain, out Color tint)
     {
-        Color tint = _config.rainTint;
-        Sprite(cmd, PassAlpha, Texture2D.whiteTexture, 4, 4, new CityR17Rect(1, 1, 2, 2), RectMatrix(_x0, _y0, fr.W, fr.H), new Vector4(tint.r, tint.g, tint.b, tint.a), NoHaze);
+        float k = Mathf.Clamp01(rain);
+        tint = Color.Lerp(Color.white, _config.rainGradeTint, k);
+        return new Vector4(Mathf.Lerp(1f, _config.rainGrade.x, k), Mathf.Lerp(1f, _config.rainGrade.y, k), k, 0f);
     }
 
     /// <summary>
-    /// One depth layer of the rain (CITY-RAIN-LOOK): its mist over what is behind it, then its streak tile falling at the layer's
-    /// speed (held under Reduced Motion). All layers use the one slant of <see cref="CityWeather.RainSlantRun"/>.
+    /// The rain's weather grade (city-rain, 2026-12-02), the frame's resolve: the drawn frame copied into the output with its exposure
+    /// and saturation lowered a little and a cool overcast tint multiplied in, all by the rain's share. A multiply, not a veil: the art keeps its contrast.
+    /// </summary>
+    private void DrawGrade(CommandBuffer cmd, CityR17Framing fr, float rain)
+    {
+        Vector4 g = GradeAt(rain, out Color tint);
+        cmd.SetRenderTarget(_output);
+        MaterialPropertyBlock b = Block();
+        b.SetTexture(MainTexId, _target);
+        b.SetVector(UvId, new Vector4(0, 0, 1, 1));
+        b.SetVector(TintId, new Vector4(tint.r * g.x, tint.g * g.x, tint.b * g.x, g.y));
+        b.SetVector(HazeId, NoHaze);
+        b.SetVector(ClipXId, new Vector4(-1e9f, 1e9f, 0, 0));
+        b.SetVector(BlurId, Vector4.zero);
+        cmd.DrawMesh(_quad, RectMatrix(_x0, _y0, fr.W, fr.H), _sprite, 0, PassGrade, b);
+    }
+
+    private Texture2D _skyRamp;
+
+    /// <summary>The overcast veil over the sky and the clouds (drawn right after the clouds, so every plane in front covers it): a soft vertical ramp, full at the top, 60 % at the bottom.</summary>
+    private void DrawSkyVeil(CommandBuffer cmd, CityR17Framing fr)
+    {
+        if (_skyRamp == null)
+        {
+            _skyRamp = new Texture2D(1, 64, TextureFormat.RGBA32, false, true) { name = "City R17 sky veil", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, hideFlags = HideFlags.DontSave };
+            var px = new Color32[64];
+            for (int y = 0; y < 64; y++)
+                px[y] = new Color32(255, 255, 255, (byte)(255f * Mathf.Lerp(0.6f, 1f, y / 63f)));   // row 0 is the bottom
+            _skyRamp.SetPixels32(px);
+            _skyRamp.Apply(false, true);
+        }
+        Color c = _config.rainSkyVeil;
+        Sprite(cmd, PassAlpha, _skyRamp, 1, 64, new CityR17Rect(0, 0.5, 1, 63), RectMatrix(_x0, _y0, fr.W, fr.H), new Vector4(c.r, c.g, c.b, c.a * _f.Rain), NoHaze);
+    }
+
+    /// <summary>
+    /// One depth layer of the rain (CITY-RAIN-LOOK; redrawn 2026-12-02): its mist over what is behind it, then its streak tile falling at the layer's
+    /// speed (held under Reduced Motion), read pixel for pixel (scale 1), so a streak keeps its width in screen px. All layers share the slant of
+    /// <see cref="CityWeather.RainSlantRun"/>.
     /// </summary>
     private void DrawRainLayer(CommandBuffer cmd, CityR17Framing fr, int l)
     {
         CityR17ConfigSO.RainLayer layer = _config.rainLayers[l];
         Matrix4x4 view = RectMatrix(_x0, _y0, fr.W, fr.H);
         if (layer.veil > 0f)
-            Sprite(cmd, PassAlpha, Texture2D.whiteTexture, 4, 4, new CityR17Rect(1, 1, 2, 2), view, new Vector4(layer.color.r, layer.color.g, layer.color.b, layer.veil), NoHaze);
+            Sprite(cmd, PassAlpha, Texture2D.whiteTexture, 4, 4, new CityR17Rect(1, 1, 2, 2), view, new Vector4(layer.color.r, layer.color.g, layer.color.b, layer.veil * _f.Rain), NoHaze);
         _rain ??= new Texture2D[_config.rainLayers.Length];
         if (_rain[l] == null)
             _rain[l] = RainTile(layer, 2353 + 97 * l);
-        (float rx, float ry) = CityWeather.RainSource(_f.Seconds, layer.speed * layer.scale, RainTileSize, _f.Reduced);
-        rx -= (float)(_f.ShiftX * layer.parallax * layer.scale);
-        Sprite(cmd, PassAlpha, _rain[l], RainTileSize, RainTileSize, new CityR17Rect(rx, ry, fr.W * layer.scale, fr.H * layer.scale), view,
-            new Vector4(layer.color.r, layer.color.g, layer.color.b, layer.alpha), NoHaze);
+        double tilePerPlate = _sc * Math.Max(0.1f, layer.scale);
+        (float rx, float ry) = CityWeather.RainSource(_f.Seconds, (float)(layer.speed * tilePerPlate), RainTileSize, _f.Reduced);
+        rx -= (float)(_f.ShiftX * layer.parallax * tilePerPlate);
+        Sprite(cmd, PassAlpha, _rain[l], RainTileSize, RainTileSize, new CityR17Rect(rx, ry, fr.W * tilePerPlate, fr.H * tilePerPlate), view,
+            new Vector4(layer.color.r, layer.color.g, layer.color.b, layer.alpha * _f.Rain), NoHaze);
     }
 
-    /// <summary>Splash flecks in a band along the bottom of the view (city-43), the pattern flashing to a new place every splashStep seconds.</summary>
+    /// <summary>
+    /// Splashes on the near roofs (city-43; redrawn 2026-12-02): soft small ellipses in a band along the bottom of the view, two patterns,
+    /// each fading in and out over splashStep and moving on while it is clear, half a life apart. Held still under Reduced Motion.
+    /// </summary>
     private void DrawSplashes(CommandBuffer cmd, CityR17Framing fr)
     {
         if (_config.splashAlpha <= 0f)
             return;
         _splash ??= SplashTile(_config.splashFlecks, 2353 + 7);
-        double h = fr.H * _config.splashBand;
-        (float sx, float sy) = CityWeather.SplashSource(_f.Seconds, _config.splashStep, SplashTileSize, _f.Reduced);
+        double h = fr.H * _config.splashBand, step = Math.Max(0.05, _config.splashStep);
         Color c = _config.splashColor;
-        Sprite(cmd, PassAlpha, _splash, SplashTileSize, SplashTileSize, new CityR17Rect(sx, sy, fr.W, h), RectMatrix(_x0, _y0 + fr.H - h, fr.W, h),
-            new Vector4(c.r, c.g, c.b, _config.splashAlpha), NoHaze);
+        for (int k = 0; k < 2; k++)
+        {
+            double t = _f.Seconds + k * step * 0.5;
+            float life = _f.Reduced ? 0.5f : (float)(t / step - Math.Floor(t / step));
+            float a = Mathf.Sin(Mathf.PI * life);
+            (float sx, float sy) = CityWeather.SplashSource(t + k * 7.31, step, SplashTileSize, _f.Reduced);
+            Sprite(cmd, PassAlpha, _splash, SplashTileSize, SplashTileSize, new CityR17Rect(sx, sy, fr.W * _sc, h * _sc), RectMatrix(_x0, _y0 + fr.H - h, fr.W, h),
+                new Vector4(c.r, c.g, c.b, _config.splashAlpha * a * a * _f.Rain), NoHaze);
+        }
     }
 
     private const int SplashTileSize = 512;
     private Texture2D _splash;
 
-    /// <summary>The splash tile: small flat flecks, each a 4 px line with a 2 px crown above it (a drop's splash seen side on); wraps on both edges.</summary>
+    /// <summary>The splash tile: soft flat ellipses (about 3 by 1 px, a drop's splash seen side on), bilinear; wraps on both edges.</summary>
     private static Texture2D SplashTile(int flecks, int seed)
     {
         var px = new Color32[SplashTileSize * SplashTileSize];
@@ -467,31 +520,32 @@ public sealed class CityR17Stage : IDisposable
         var rng = new System.Random(seed);
         for (int i = 0; i < flecks; i++)
         {
-            int x = rng.Next(SplashTileSize), y = rng.Next(SplashTileSize);
-            byte v = (byte)(120 + rng.Next(136));
-            for (int k = 0; k < 4; k++)
-                px[y * SplashTileSize + (x + k) % SplashTileSize].a = v;
-            for (int k = 1; k < 3; k++)
-                px[((y + SplashTileSize - 1) % SplashTileSize) * SplashTileSize + (x + k) % SplashTileSize].a = (byte)(v / 2);
+            float cx = (float)(rng.NextDouble() * SplashTileSize), cy = (float)(rng.NextDouble() * SplashTileSize);
+            float rx = 1.2f + (float)rng.NextDouble(), ry = 0.55f, bright = 0.5f + 0.5f * (float)rng.NextDouble();
+            for (int dy = -2; dy <= 2; dy++)
+                for (int dx = -4; dx <= 4; dx++)
+                {
+                    int x = Mathf.FloorToInt(cx) + dx, y = Mathf.FloorToInt(cy) + dy;
+                    float ex = (x + 0.5f - cx) / rx, ey = (y + 0.5f - cy) / ry;
+                    Plot(px, SplashTileSize, x, y, bright * Mathf.Exp(-1.1f * (ex * ex + ey * ey)));
+                }
         }
-        var tex = new Texture2D(SplashTileSize, SplashTileSize, TextureFormat.RGBA32, false, true)
-        {
-            name = "City R17 splash tile",
-            wrapMode = TextureWrapMode.Repeat,
-            filterMode = FilterMode.Point,
-            hideFlags = HideFlags.DontSave,
-        };
-        tex.SetPixels32(px);
-        tex.Apply(false, true);
-        return tex;
+        return Tile(px, SplashTileSize, "City R17 splash tile");
     }
 
     private const int RainTileSize = 1024;
     private Texture2D[] _rain;
 
+    /// <summary>The rain tiles made so far (null entries are layers not drawn yet), for the QA rig.</summary>
+    public Texture2D[] RainTiles => _rain;
+
+    /// <summary>The splash tile, or null before the first splash, for the QA rig.</summary>
+    public Texture2D SplashTexture => _splash;
+
     /// <summary>
-    /// A layer's streak tile (white, its alpha the streak; wrapping on both edges, drawn once from a seed): slanted streaks of random length,
-    /// width-wide, each brightest at its middle and fading at both ends, each with its own brightness, so no two look alike.
+    /// A layer's streak tile (white, its alpha the streak; wrapping on both edges, drawn once from a seed), in output px: antialiased slanted
+    /// streaks of random length on the shared slant (a few percent of jitter), a soft core <c>width</c> px wide, the alpha falling to zero at
+    /// both ends (no hard caps), each with its own brightness, so no two look alike and none is a block.
     /// </summary>
     private static Texture2D RainTile(CityR17ConfigSO.RainLayer layer, int seed)
     {
@@ -499,30 +553,57 @@ public sealed class CityR17Stage : IDisposable
         for (int i = 0; i < px.Length; i++)
             px[i] = new Color32(255, 255, 255, 0);   // white under the clear pixels, so the filter never darkens a streak's edge
         var rng = new System.Random(seed);
-        int lo = Mathf.Max(2, (int)layer.length.x), hi = Mathf.Max(lo, (int)layer.length.y);
+        float lo = Mathf.Max(3f, layer.length.x), hi = Mathf.Max(lo, layer.length.y);
+        float sigma = Mathf.Max(0.35f, layer.width / 2.355f);   // the width is the core's full width at half height
         for (int i = 0; i < layer.streaks; i++)
         {
-            int x = rng.Next(RainTileSize), y = rng.Next(RainTileSize), len = lo + rng.Next(hi - lo + 1);
-            float bright = 0.35f + 0.65f * (float)rng.NextDouble();
-            for (int k = 0; k < len; k++)
+            float cx = (float)(rng.NextDouble() * RainTileSize), cy = (float)(rng.NextDouble() * RainTileSize);
+            float len = lo + (hi - lo) * (float)rng.NextDouble();
+            float slant = (1f / CityWeather.RainSlantRun) * (1f + 0.12f * ((float)rng.NextDouble() - 0.5f));
+            float bright = 0.4f + 0.6f * (float)rng.NextDouble();
+            float inv = 1f / Mathf.Sqrt(1f + slant * slant), dx = slant * inv, dy = inv;   // unit direction, down the screen
+            int half = Mathf.CeilToInt(len * 0.5f) + 2, side = Mathf.CeilToInt(sigma * 3f) + 1;
+            for (int yy = -half; yy <= half; yy++)
             {
-                byte v = (byte)(255f * bright * Mathf.Sin(Mathf.PI * (k + 0.5f) / len));
-                for (int w = 0; w < Mathf.Max(1, layer.width); w++)
+                int y = Mathf.FloorToInt(cy) + yy;
+                int xc = Mathf.FloorToInt(cx + yy * slant);
+                for (int x = xc - side; x <= xc + side; x++)
                 {
-                    int cx = (x + w + k / CityWeather.RainSlantRun) % RainTileSize, py = (y + k) % RainTileSize;
-                    px[py * RainTileSize + cx].a = (byte)Mathf.Max(px[py * RainTileSize + cx].a, v);
+                    float ox = x + 0.5f - cx, oy = y + 0.5f - cy;
+                    float u = (ox * dx + oy * dy) / (len * 0.5f), across = ox * dy - oy * dx;
+                    if (u <= -1f || u >= 1f)
+                        continue;
+                    float end = Mathf.Cos(u * Mathf.PI * 0.5f);   // falls to 0 at both ends
+                    Plot(px, RainTileSize, x, y, bright * end * end * Mathf.Exp(-0.5f * across * across / (sigma * sigma)));
                 }
             }
         }
-        var tex = new Texture2D(RainTileSize, RainTileSize, TextureFormat.RGBA32, false, true)
+        return Tile(px, RainTileSize, "City R17 rain tile");
+    }
+
+    /// <summary>Raises a wrapped pixel's alpha to <paramref name="v"/> (0 to 1) when that is more.</summary>
+    private static void Plot(Color32[] px, int size, int x, int y, float v)
+    {
+        x = ((x % size) + size) % size;
+        y = ((y % size) + size) % size;
+        byte b = (byte)Mathf.Clamp(Mathf.RoundToInt(255f * v), 0, 255);
+        int i = y * size + x;
+        if (b > px[i].a)
+            px[i].a = b;
+    }
+
+    /// <summary>A wrapping, bilinear, non-mipped, readable linear-colour texture from <paramref name="px"/>.</summary>
+    private static Texture2D Tile(Color32[] px, int size, string name)
+    {
+        var tex = new Texture2D(size, size, TextureFormat.RGBA32, false, true)
         {
-            name = "City R17 rain tile",
+            name = name,
             wrapMode = TextureWrapMode.Repeat,
             filterMode = FilterMode.Bilinear,
             hideFlags = HideFlags.DontSave,
         };
         tex.SetPixels32(px);
-        tex.Apply(false, true);
+        tex.Apply(false, false);   // kept readable: the QA rig measures the streaks (about 4 MB a tile)
         return tex;
     }
 
@@ -1028,6 +1109,8 @@ public sealed class CityR17Stage : IDisposable
                     CityR17.Release(t);
         if (_splash != null)
             CityR17.Release(_splash);
+        if (_skyRamp != null)
+            CityR17.Release(_skyRamp);
         CityR17.Release(_sprite);
         CityR17.Release(_lamp);
         CityR17.Release(_quad);
