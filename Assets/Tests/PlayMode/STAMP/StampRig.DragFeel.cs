@@ -181,6 +181,34 @@ public static partial class StampRig
         }
     }
 
+    private static bool IsUnder(GameObject top, FeelThing t) => top != null && top.transform.IsChildOf(t.T);
+
+    /// <summary>
+    /// A thing wholly under another (a let-go glides to the nearest free mat place and may come to lie over it, D67): the press
+    /// point is on it only when the raycast's top hit is its own. Else the thing on top is dragged off by real input to
+    /// <paramref name="free"/>, as a player would, and true is returned when the thing is pressable after.
+    /// </summary>
+    private static IEnumerator Uncover(QaRunner runner, DeskStampTray tray, FeelThing t, List<FeelThing> all, Vector2 free, System.Action<bool> done)
+    {
+        Camera cam = QaGame.PointerCamera();
+        Vector2 press = FeelPress(tray, t, cam);
+        FeelThing cover = all.FirstOrDefault(o => o != t && IsUnder(QaGame.TopAt(press), o));
+        if (cover != null)
+        {
+            Vector2 from = FeelPress(tray, cover, cam);
+            runner.Input.Set(from, false);
+            yield return QaGame.Frames(2);
+            runner.Input.Set(from, true);
+            yield return QaGame.Frames(2);
+            yield return FixedStep(runner.Input.MoveTo(free, 16));
+            runner.Input.Set(free, false);
+            yield return QaGame.Until(() => !all.Any(o => o.Sliding), 5f, "the things to settle");
+            yield return QaGame.Frames(5);
+            press = FeelPress(tray, t, QaGame.PointerCamera());
+        }
+        done(IsUnder(QaGame.TopAt(press), t));
+    }
+
     private static IEnumerator DragFeelOp(QaRunner runner, QaStep step)
     {
         yield return null;
@@ -263,6 +291,14 @@ public static partial class StampRig
                 yield return QaGame.Until(() => !t.Sliding, 5f, t.Label + " to settle");
                 if (t.Folder != null && t.Folder.Pocketed)
                     break;
+                bool pressable = false;
+                yield return Uncover(runner, tray, t, things, FramePx(QaGame.PointerCamera(), new Vector2(mat.CentreX - mat.Width / 4f, mat.CentreY + mat.Height / 4f)), v => pressable = v);
+                if (!pressable)
+                {
+                    carryBad++;
+                    carryLog.Add($"{t.Label}>{drops[d]}: no point of it shows on top, even with the thing over it moved off");
+                    continue;
+                }
                 Camera cam = QaGame.PointerCamera();
                 Vector2 press = FeelPress(tray, t, cam);
                 if (!FeelFootprint(t, out DeskRect fp))
@@ -484,8 +520,15 @@ public static partial class StampRig
             {
                 yield return FeelView(runner, view, desk);
                 yield return QaGame.Until(() => !all.Any(o => o.Sliding), 5f, "the things to settle");
+                bool pressable = false;
+                yield return Uncover(runner, tray, t, all, FramePx(QaGame.PointerCamera(), DeskLayout.Mat.Rect is DeskRect m ? new Vector2(m.CentreX - m.Width / 4f, m.CentreY + m.Height / 4f) : Vector2.zero), v => pressable = v);
                 Camera cam = QaGame.PointerCamera();
                 Vector2 press = FeelPress(tray, t, cam);
+                if (!pressable)
+                {
+                    wrong.Add($"{t.Label} ({how}): no point of it shows on top, even with the thing over it moved off");
+                    continue;
+                }
                 yield return input.MoveTo(press, 6);
                 yield return QaGame.Frames(20); // the pointer rests on it: a hover
                 if (how == 'b')
@@ -497,13 +540,6 @@ public static partial class StampRig
                 var hits = new List<UnityEngine.EventSystems.RaycastResult>();
                 UnityEngine.EventSystems.EventSystem.current.RaycastAll(new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) { position = press }, hits);
                 string under = string.Join(", ", hits.Take(4).Select(h => string.Format(CultureInfo.InvariantCulture, "{0}/{1} d{2:0.0000}", h.gameObject.transform.parent != null ? h.gameObject.transform.parent.name : "-", h.gameObject.name, h.distance)));
-                // TEMP diag: every enabled box the rig counts on the ray (name, layer, distance), and a still of the press
-                Ray probeRay = cam.ScreenPointToRay(press);
-                string boxes = string.Join(", ", all.SelectMany(o => o.T.GetComponentsInChildren<BoxCollider>(true).Where(b => b.enabled && b.gameObject.activeInHierarchy && RayBox(probeRay, b.transform, b.center, b.size, out _))
-                    .Select(b => { RayBox(probeRay, b.transform, b.center, b.size, out float bd); return string.Format(CultureInfo.InvariantCulture, "{0}:{1}/L{2} d{3:0.0000}", o.Label, b.name, b.gameObject.layer, bd); })));
-                runner.Recorder.Still(System.IO.Path.Combine(runner.OutDir, "stills", $"probe_{(desk ? "desk" : "office")}_{t.Label}_{how}.png"));
-                yield return QaGame.Until(() => !runner.Recorder.StillPending, 10f, "the still");
-                under += " || rig boxes: " + boxes;
                 var before = all.ToDictionary(o => o, o => o.T.position);
                 bool began = false;
                 FeelThing moved = null;
