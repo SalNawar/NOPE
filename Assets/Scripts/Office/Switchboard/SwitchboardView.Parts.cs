@@ -424,18 +424,20 @@ public sealed partial class SwitchboardView
         };
     }
 
-    /// <summary>The day-1 hint card, pinned on the wood left of the board, a little crooked.</summary>
+    /// <summary>The day-1 hint card, pinned on the wood left of the board, a little crooked (the dialer's is the bigger how-to card: DrawHowTo).</summary>
     private void BuildHint(RectTransform plate)
     {
-        float x = Mathf.Max(130f, _layout.Board.X - 150f);
+        float x = Dialer ? Mathf.Max(140f, _layout.Board.X - 135f) : Mathf.Max(130f, _layout.Board.X - 150f);
         _hint = Layer("Hint card", plate);
-        _hint.sizeDelta = new Vector2(200f, 156f);
+        _hint.sizeDelta = Dialer ? new Vector2(250f, 320f) : new Vector2(200f, 156f);
         _hint.anchoredPosition = Local(new BoardPoint(x, 430f));
-        _hint.localRotation = Quaternion.Euler(0f, 0f, 4f);
+        _hint.localRotation = Quaternion.Euler(0f, 0f, Dialer ? 2f : 4f);
         Picture("Shadow", _hint, null, new Color(0f, 0f, 0f, 0.35f), new Vector2(6f, -8f), _hint.sizeDelta);
         Picture("Paper", _hint, null, PaperColor, Vector2.zero, _hint.sizeDelta);
         Picture("Tape", _hint, null, TapeColor, new Vector2(0f, _hint.sizeDelta.y / 2f - 4f), new Vector2(74f, 20f)).rectTransform.localRotation = Quaternion.Euler(0f, 0f, -6f);
         _hintText = Label("Hint", _hint, new Vector2(0f, -4f), new Vector2(_hint.sizeDelta.x - 26f, _hint.sizeDelta.y - 30f), NameInk, 10f, 20f, _font);
+        if (Dialer)
+            _hintText.alignment = TextAlignmentOptions.TopLeft;
         _hint.gameObject.SetActive(false);
     }
 

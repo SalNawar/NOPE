@@ -375,7 +375,7 @@ public sealed partial class SwitchboardView : MonoBehaviour
                     break;
                 case SwitchEventKind.FusePopped:
                     Play(SwitchSound.Fuse, 0.9f);
-                    Sparks(Dialer ? _gate.ChevronAt(e.Module, GateDial.PeriodChevron) : _layout.Modules[e.Module].Lamp.Centre);
+                    Sparks(Dialer ? _gate.ChevronAt(e.Module, GateDial.PlaceChevron) : _layout.Modules[e.Module].Lamp.Centre);
                     Shake(_config.fuseShake);
                     Debug.Log($"[Switchboard] Module {_layout.Modules[e.Module].Id}: wrong period, the fuse popped ({_board.Rules.FuseSeconds:0.#} s).");
                     break;
