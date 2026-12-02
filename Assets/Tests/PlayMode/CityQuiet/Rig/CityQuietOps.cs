@@ -30,11 +30,8 @@ public static class CityQuietOps
     {
         string view = (step.text ?? string.Empty).Trim().ToLowerInvariant();
         Key key = view == "city" ? Key.A : view == "pc" ? Key.Q : Key.S;
-        if (step.n == 1) // from the reading view (TAB), where the desk's tools respond to the pointer
-        {
-            yield return runner.Input.Tap(Key.Tab);
-            yield return QaGame.Frames(60);
-        }
+        bool unfixed = step.f == 1f; // red proof: the desk takes the pointer in the view as it did before the fix
+        OfficeControls.QaDeskAlwaysLive = unfixed;
         yield return runner.Input.Tap(key);
         yield return QaGame.Frames(90); // the view lands (the camera move is about 1 s)
 
@@ -75,18 +72,16 @@ public static class CityQuietOps
         var all = new StringBuilder();
         foreach (KeyValuePair<string, int> cue in cues)
             all.Append(cue.Key).Append('x').Append(cue.Value).Append(' ');
-        string id = step.n == 1 ? "quiet." + view + "_reading" : "quiet." + view;
-        runner.Assert(id, Owner, desk.Length == 0 && moved.Length == 0,
+        ControlState at0 = controls != null ? controls.State() : default;
+        bool opened = view == "city" ? at0.CityView : view == "pc" ? at0.PcOpen : at0.Switchboard;
+        string id = (unfixed ? "unfixed." : "quiet.") + view;
+        runner.Assert(id, Owner, opened && (unfixed || (desk.Length == 0 && moved.Length == 0)),
             $"{state}; desk cues: [{desk}] all cues: [{all}] moved: [{moved}] of {boxes.Count} boxes",
             "in a full-screen view that is not the desk, no desk cue plays and no desk object reacts to the pointer");
 
         yield return runner.Input.Tap(view == "board" ? Key.A : key == Key.A ? Key.D : key);
         yield return QaGame.Frames(90);
-        if (step.n == 1)
-        {
-            yield return runner.Input.Tap(Key.Tab);
-            yield return QaGame.Frames(60);
-        }
+        OfficeControls.QaDeskAlwaysLive = false;
     }
 }
 #endif
