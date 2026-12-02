@@ -132,6 +132,14 @@
       "n": 6
     },
     {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
       "op": "personLook",
       "name": "arrow_cover",
       "n": 1
@@ -298,6 +306,14 @@
       "op": "personStep",
       "name": "c1_s6_stamp_step",
       "n": 6
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
     },
     {
       "op": "personLook",
