@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "folder-top-view (U4, Saleh 2026-11-30: 'why cant i pull the folder from top view i need to exit to put it on dest so many extra steps so much friction'). Day 1, case 1, no tutorial. The desk view is entered by a click on the mat with the folder in its pocket. The pocket lies left of the mat, off the screen of the mat framing. The pointer at the left edge brings the wide framing: the book is on the screen and pressable. One drag from the book lays the folder, shut, on the mat. One drag from the folder to the pocket puts it back. The desk view stays on in every frame. Red on the old code: the book never comes on the screen."
+   "text": "folder-top-view (U4, Saleh 2026-11-30: 'why cant i pull the folder from top view i need to exit to put it on dest so many extra steps so much friction'). Day 1, case 1, no tutorial. The desk view is entered by a click on the mat with the folder in its pocket. The desk view's one wide framing (Saleh 2026-12-01) shows the pocket left of the mat: the book is on the screen and pressable as the view opens, with no pan. One drag from the book lays the folder, shut, on the mat. One drag from the folder to the pocket puts it back. The desk view stays on in every frame."
   },
   {
    "op": "title"
