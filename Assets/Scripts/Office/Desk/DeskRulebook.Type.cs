@@ -38,14 +38,13 @@ public sealed partial class DeskRulebook
             head.alignment = TextAlignmentOptions.Center;
             head.transform.localPosition += new Vector3(0f, 0f, FolderType.TitleRaise);
         }
-        if (guideTitle != null && guideNew != null)
+        if (guideNew != null && guideNew.GetComponentInChildren<TMP_Text>(true) is TMP_Text mark)
         {
-            // the NEW mark keeps its corner: the title lies left of it, so a long title never runs under it
-            var mark = (RectTransform)guideNew.transform;
-            RectTransform box = guideTitle.rectTransform;
-            float left = box.localPosition.x - box.sizeDelta.x / 2f, right = mark.localPosition.x - mark.sizeDelta.x / 2f - 0.003f;
-            box.sizeDelta = new Vector2(right - left, box.sizeDelta.y);
-            box.localPosition = new Vector3((left + right) / 2f, box.localPosition.y, box.localPosition.z);
+            // the NEW mark keeps its corner at the sheet's top edge, above the headings' glyphs, at one size
+            Fix(mark, FolderType.Label);
+            RectTransform box = mark.rectTransform;
+            box.sizeDelta = new Vector2(box.sizeDelta.x, 0.007f);
+            box.localPosition = new Vector3(box.localPosition.x, box.localPosition.y, sheetSize.y / 2f - 0.0035f - 0.001f);
         }
         foreach (TMP_Text text in new[] { none, papersNone, guideBody })
             if (text != null)

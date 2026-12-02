@@ -120,7 +120,8 @@ public static class FolderPagesOps
                     float bottom = float.MaxValue;
                     foreach (Vector3 c in new[] { new Vector3(b.min.x, b.min.y), new Vector3(b.max.x, b.min.y) })
                         bottom = Mathf.Min(bottom, sheet.InverseTransformPoint(t.transform.TransformPoint(c)).z);
-                    titleBottom = bottom;
+                    TMP_LineInfo last = t.textInfo.lineInfo[t.textInfo.lineCount - 1]; // capitals only: the glyphs end on the last baseline
+                    titleBottom = sheet.InverseTransformPoint(t.transform.TransformPoint(new Vector3(0f, last.baseline, 0f))).z;
                     if (t.textInfo.lineCount > 2) { _crossed++; if (_firstCross.Length == 0) _firstCross = $"{label} title takes {t.textInfo.lineCount} lines"; }
                     tsv.AppendLine(string.Join("\t", label, part, "SIZE " + F(t.fontSize), "autosize " + t.enableAutoSizing, "lines " + t.textInfo.lineCount, "bottom " + F(bottom), "text " + t.text.Replace("\n", "|")));
                     return; // a heading sits in its band, not on the rules
