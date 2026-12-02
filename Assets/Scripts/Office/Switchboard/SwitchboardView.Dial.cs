@@ -1101,7 +1101,7 @@ public sealed partial class SwitchboardView
     private void DrawSelection(Dial d, SwitchModule m, int top, bool closed)
     {
         GateGlyph g = _ring[top];
-        string name = closed ? string.Empty : GlyphName(g);
+        string name = closed || m.State == SwitchModuleState.Open ? string.Empty : GlyphName(g); // an open route's hub shows the horizon and "+N SENT", not a name
         bool locked = g.Kind == GateGlyphKind.Nation && m.PlaceJack == g.Index || g.Kind == GateGlyphKind.Era && m.HasPeriod && m.PeriodJack.Period == g.Index;
         Color ink = locked ? LampGreen : EmblemCream;
         if (d.Selection.text != name)
