@@ -1,0 +1,324 @@
+{
+  "name": "ftue_arrow",
+  "owner": "G8-TUTORIAL-PLATE",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "ftue_arrow (night 2026-12-03, ftue-arrow): day 1 tutorial played by real input to the stamp step, at 1920x1080 and 1280x1024. At step 2 the arrow points at the counter strip (size and colour). At the stamp step the passport is lifted (SPACE): no arrow pixel may lie over it; SPACE again: the arrow shows again at the rack, and its size and contrast are measured."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "guideArrowMeasure",
+      "name": "counter_1080"
+    },
+    {
+      "op": "still",
+      "name": "arrow_counter_1080"
+    },
+    {
+      "op": "counterDrag",
+      "name": "c1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "personStep",
+      "name": "s3_passport_on_desk",
+      "n": 3
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personStep",
+      "name": "s4_inspect_on",
+      "n": 4
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "c1_dest"
+    },
+    {
+      "op": "personStep",
+      "name": "c1_s5_after_dest_pick",
+      "n": 4
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "c1_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "c1_readout_destination"
+    },
+    {
+      "op": "personStep",
+      "name": "c1_s5_expiry_step",
+      "n": 5
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "c1_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "c1_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "c1_readout_expiry"
+    },
+    {
+      "op": "personStep",
+      "name": "c1_s6_stamp_step",
+      "n": 6
+    },
+    {
+      "op": "guideArrowCover",
+      "name": "stamp_step_lifted"
+    },
+    {
+      "op": "still",
+      "name": "arrow_lifted_cover"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "guideArrowBack",
+      "name": "stamp_step"
+    },
+    {
+      "op": "guideArrowMeasure",
+      "name": "stamp_rack"
+    },
+    {
+      "op": "still",
+      "name": "arrow_rack"
+    },
+    {
+      "op": "call",
+      "target": "RunManager.LoadTitleScene"
+    },
+    {
+      "op": "waitScene",
+      "name": "TitleScene",
+      "f": 120
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller",
+      "f": 90
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "guideArrowMeasure",
+      "name": "counter_1024"
+    },
+    {
+      "op": "still",
+      "name": "arrow_counter_1024"
+    },
+    {
+      "op": "counterDrag",
+      "name": "c1_passport",
+      "text": "office"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "personStep",
+      "name": "s3_passport_on_desk",
+      "n": 3
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "personStep",
+      "name": "s4_inspect_on",
+      "n": 4
+    },
+    {
+      "op": "personPick",
+      "text": "Destination",
+      "name": "c1_dest"
+    },
+    {
+      "op": "personStep",
+      "name": "c1_s5_after_dest_pick",
+      "n": 4
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personRulebook",
+      "name": "c1_rule"
+    },
+    {
+      "op": "personReadout",
+      "text": "destination vs rule",
+      "name": "c1_readout_destination"
+    },
+    {
+      "op": "personStep",
+      "name": "c1_s5_expiry_step",
+      "n": 5
+    },
+    {
+      "op": "personPick",
+      "text": "Valid Until",
+      "name": "c1_exp"
+    },
+    {
+      "op": "wait",
+      "f": 1.2
+    },
+    {
+      "op": "personCalendar",
+      "name": "c1_cal"
+    },
+    {
+      "op": "personReadout",
+      "text": "valid until vs calendar",
+      "name": "c1_readout_expiry"
+    },
+    {
+      "op": "personStep",
+      "name": "c1_s6_stamp_step",
+      "n": 6
+    },
+    {
+      "op": "guideArrowCover",
+      "name": "stamp_step_lifted"
+    },
+    {
+      "op": "still",
+      "name": "arrow_lifted_cover"
+    },
+    {
+      "op": "key",
+      "key": "Space"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "guideArrowBack",
+      "name": "stamp_step"
+    },
+    {
+      "op": "guideArrowMeasure",
+      "name": "stamp_rack"
+    },
+    {
+      "op": "still",
+      "name": "arrow_rack"
+    }
+  ]
+}
