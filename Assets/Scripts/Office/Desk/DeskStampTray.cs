@@ -487,8 +487,8 @@ public sealed class DeskStampTray : MonoBehaviour
         return root;
     }
 
-    /// <summary>The painted label's width over its face's width, its height over its width, its largest height over the face's height, the word's lift off the face (metres), the word's share of the label and the height stretch of its word (a condensed engraving: the word is as wide as the label lets it be, so only a taller letter reads larger) and the share of the face's width that the label's centre sits toward the dater's handle end (the painted barrel's blank cream label, measured in Saleh's recording of 2026-11-30, frames f_000 and f_030).</summary>
-    private const float PlateWidthShare = 0.7f, PlateAspect = 0.4f, PlateDepthShare = 0.6f, PlateThickness = 0.0002f, PlateTextShare = 0.96f, PlateCondense = 1.25f, PlateShift = 0.12f;
+    /// <summary>The painted label's width over its face's width, its height over its width, its largest height over the face's height, the word's lift off the face (metres), the word's share of the label and the height stretch of its word (a condensed engraving: the word is as wide as the label lets it be, so only a taller letter reads larger) and the share of the face's width that the label's centre sits toward the dater's handle end (the painted barrel's blank cream label, measured in Saleh's recording of 2026-11-30, frames f_000 and f_030; 0.12 put the word 5 percent of the face left of the label's middle, measured again in the still of 2026-12-03).</summary>
+    private const float PlateWidthShare = 0.7f, PlateAspect = 0.4f, PlateDepthShare = 0.6f, PlateThickness = 0.0002f, PlateTextShare = 0.96f, PlateCondense = 1.25f, PlateShift = 0.065f;
 
     /// <summary>
     /// Prints the verdict word on the dater <paramref name="kind"/> (D63; Saleh:
