@@ -333,7 +333,7 @@ public sealed partial class DeskController : MonoBehaviour
             // Clear of the desk's objects too (DESK-PLAN's registry: DETAIN, the bell, the AVAILABLE sign, the glasses, the stamp
             // rack, the pocket...; Saleh's playtest of 2026-10-28, point 2: "folder clipping detain button"), as DOC-HANDLE keeps
             // it clear of the machines: a folder let go half over the back step lay through what stands there.
-            Vector3 rest = RestOf(folder, at, counter != null && counter.Contains(released), true, "folder");
+            Vector3 rest = RestOf(folder, at, counter != null && counter.Contains(released), true, "folder", rulebook);
             if (rulebook.Opened)
                 rest += OntoMat(rest); // an open folder let go near an edge lies with its spread whole on the mat (D66 rule 2); a shut one is brought onto the mat by RestOf (RestArea is the mat: desk-drag-feel R4)
             // Along the desk, drawn above every prop as it was held (DeskRulebook.RestAt; FOLD-01 round 2, F4): over a casing's
@@ -1023,7 +1023,7 @@ public sealed partial class DeskController : MonoBehaviour
     /// </summary>
     private void HandleDragged(DeskDraggable drag, Vector3 point)
     {
-        DeskZone under = ZoneAt(point);
+        DeskZone under = ZoneAt(point, drag.DragCamera);
         // The scanner's lid opens for a paper dragged near it (ScannerLid), in the reading view only (DeskTools: the office view's machines do not respond).
         scanner.SetNear(DeskTools.Live && !_scanners.Hidden && scanner.Near(point));
         DeskDocument paper = drag.GetComponent<DeskDocument>();
@@ -1068,7 +1068,7 @@ public sealed partial class DeskController : MonoBehaviour
         _overCounter = false;
         scanner.SetNear(false);
         ShowCounter();
-        DeskZone zone = ZoneAt(released);
+        DeskZone zone = ZoneAt(released, drag.DragCamera);
         bool verdict = stamps != null && stamps.HasVerdict;
         _stack.BringToFront(index);
         // Judged where its root lies once its size ends its ease, the held point under the pointer (FOLD-01 round 4, G4).
@@ -1435,7 +1435,37 @@ public sealed partial class DeskController : MonoBehaviour
     }
 
     /// <summary>The zone a point on the desk lies in: the counter's strip, else the desk.</summary>
-    private DeskZone ZoneAt(Vector3 point) => counter != null && counter.Contains(point) ? DeskZone.Counter : DeskZone.Desk;
+    private DeskZone ZoneAt(Vector3 point, Camera eye) => counter != null && counter.Contains(point) && !OverRack(point, eye) ? DeskZone.Counter : DeskZone.Desk;
+
+    /// <summary>
+    /// True when the pointer at <paramref name="point"/> (on the desk plane, seen through <paramref name="eye"/>) is over the
+    /// stamp rack: its footprint, at the desk or at its top along the pointer's ray. The rack is a desk tool that reaches the
+    /// counter's near edge in the wide desk view, so a drop there glides back onto the mat and is never a hand-back
+    /// (desk-papers-land; the old rule handed the papers back from the rack's DENIED dater).
+    /// </summary>
+    private bool OverRack(Vector3 point, Camera eye)
+    {
+        if (!DeskLayout.Bound)
+            return false;
+        DeskLayout.Standing(_footprints, _ids, _heights);
+        for (int i = 0; i < _ids.Count; i++)
+        {
+            if (_ids[i] == null || _ids[i].IndexOf(DeskHomeMap.StampRack, StringComparison.Ordinal) < 0)
+                continue;
+            if (Holds(_footprints[i], point))
+                return true;
+            float down = eye != null ? eye.transform.position.y - point.y : 0f;
+            if (down > 1e-4f && Holds(_footprints[i], point + (eye.transform.position - point) * (_heights[i] / down)))
+                return true;
+        }
+        return false;
+
+        static bool Holds(DeskRect r, Vector3 world)
+        {
+            Vector2 p = DeskLayout.Frame.Local(world);
+            return Mathf.Abs(p.x - r.CentreX) <= r.Width / 2f && Mathf.Abs(p.y - r.CentreY) <= r.Height / 2f;
+        }
+    }
 
     /// <summary>The counter shows while a traveller's papers are on the desk, "▲ HAND BACK ▲" once the passport carries its verdict, lit while a dragged paper's pointer is over it.</summary>
     private void ShowCounter()
@@ -1459,7 +1489,7 @@ public sealed partial class DeskController : MonoBehaviour
         if (surface == null)
             return at;
         paper.RestCorners(new Vector3(at.x, surface.transform.position.y, at.z), _corners);
-        Vector3 rest = RestOf(InViewFrame(_corners), at, offCounter, paper.Zone == DeskZone.Desk, "paper");
+        Vector3 rest = RestOf(InViewFrame(_corners), at, offCounter, paper.Zone == DeskZone.Desk, "paper", paper);
         return new Vector3(rest.x, at.y, rest.z);
     }
 
@@ -1536,18 +1566,41 @@ public sealed partial class DeskController : MonoBehaviour
     /// resting paper (MachineSlideIn). Papers over papers and the folder over
     /// papers are allowed, as in Papers, Please.
     /// </summary>
-    private Vector3 RestOf(DeskRect footprint, Vector3 at, bool offCounter, bool onDesk, string what)
+    private Vector3 RestOf(DeskRect footprint, Vector3 at, bool offCounter, bool onDesk, string what, Component self = null)
     {
         FillKeepOuts(onDesk, offCounter, null);
         bool trace = DropTrace.On;
         DeskRect area = RestArea(footprint, onDesk);
-        (float x, float y) = DropResolver.Rest(footprint, area, _keepOut);
+        if (onDesk)
+            Lying(self);
+        (float x, float y) = DropResolver.Rest(footprint, area, _keepOut, onDesk ? _lying : null);
         if (trace)
             Trace(what, footprint, area, x, y, at.y);
         if (Mathf.Approximately(x, footprint.CentreX) && Mathf.Approximately(y, footprint.CentreY))
             return at;
         return at + RestRight * (x - footprint.CentreX) + RestForward * (y - footprint.CentreY);
     }
+
+    /// <summary>Fills _lying with the footprints (the rest's frame) of the case papers on the desk and the folder out of its pocket, all but <paramref name="self"/> and what is held or docked: a move never hides one wholly (DropResolver.Rest).</summary>
+    private void Lying(Component self)
+    {
+        _lying.Clear();
+        float y = surface.transform.position.y;
+        for (int i = 0; i < _papers.Count; i++)
+        {
+            DeskDocument paper = _papers[i];
+            if (paper == null || paper == self || !paper.isActiveAndEnabled || paper.Zone != DeskZone.Desk || paper.Index == _dragged || _docks.IsDocked(paper.Index))
+                continue;
+            Vector3 p = paper.transform.position;
+            paper.RestCorners(new Vector3(p.x, y, p.z), _restingCorners);
+            _lying.Add(InViewFrame(_restingCorners));
+        }
+        if (rulebook != null && rulebook != self && rulebook.isActiveAndEnabled && !_rulebookDragged && !rulebook.Pocketed && rulebook.TryBoxCorners(_restingFolder, rulebook.Opened))
+            _lying.Add(InViewFrame(_restingFolder));
+    }
+
+    /// <summary>Lying's buffer.</summary>
+    private readonly List<DeskRect> _lying = new List<DeskRect>();
 
     /// <summary>RestOf's buffers: each registry entry's id and height, and each keep-out's source (filled only while the QA rig traces: DropTrace).</summary>
     private readonly List<string> _ids = new List<string>();
