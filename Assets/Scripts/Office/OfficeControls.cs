@@ -78,9 +78,7 @@ public sealed class OfficeControls : MonoBehaviour
     private Button _inspectPlate;
     private CanvasGroup _inspectGroup;
     private Image _inspectFace;
-    private Button _backPlate;
-    private CanvasGroup _backGroup;
-    private TMP_Text _backKey;
+    private CanvasGroup _pcBack, _boardBack;
 
     /// <summary>The INSPECT plate's face while inspect mode is on (warm bone: a lit key, no neon).</summary>
     private static readonly Color InspectLit = new Color(1f, 0.88f, 0.6f);
@@ -107,27 +105,35 @@ public sealed class OfficeControls : MonoBehaviour
     /// <summary>
     /// The BACK plate (the same word, look and place in every view that is not the office view): a copy of the STAMPS tab's plate in the top right
     /// corner (ChromeLayout.BackPlate). The desk view and the city view each adopt one and fade it as they faded their own back control; this class owns
-    /// the one for the PC and the switchboard. A click does what Esc does (BackOut).
+    /// the one for the PC (printed with Q: Esc never leaves the PC) and the one for the switchboard, which has its own canvas over the office's (BindSwitchboard).
+    /// A click does what Esc does (BackOut).
     /// </summary>
     private void BuildBackPlates()
     {
         if (stamps == null || stamps.TabRect == null)
             return;
         if (deskView != null)
-            deskView.AdoptBack(MakeBackPlate("DeskViewBack", ControlRules.BackKey, out _));
+            deskView.AdoptBack(MakeBackPlate("DeskViewBack", ControlRules.BackKey, null));
         if (cityView != null)
-            cityView.AdoptBack(MakeBackPlate("CityBack", ControlRules.BackKey, out _));
-        _backPlate = MakeBackPlate("BackPlate", ControlRules.BackKey, out _backKey);
-        _backGroup = _backPlate.GetComponent<CanvasGroup>();
-        _backGroup.alpha = 0f;
-        _backGroup.blocksRaycasts = _backGroup.interactable = false;
-        _backPlate.gameObject.SetActive(true);
+            cityView.AdoptBack(MakeBackPlate("CityBack", ControlRules.BackKey, null));
+        _pcBack = MakeBackPlate("BackPlate", ControlRules.PcKey, null).GetComponent<CanvasGroup>();
+        _pcBack.gameObject.SetActive(true);
+        if (_switchboard != null)
+            BuildBoardBack();
     }
 
-    private Button MakeBackPlate(string plateName, string keyText, out TMP_Text keyLabel)
+    private void BuildBoardBack()
+    {
+        if (_boardBack != null || stamps == null || stamps.TabRect == null)
+            return;
+        _boardBack = MakeBackPlate("BoardBackPlate", ControlRules.BackKey, _switchboard.transform).GetComponent<CanvasGroup>();
+        _boardBack.gameObject.SetActive(true);
+    }
+
+    private Button MakeBackPlate(string plateName, string keyText, Transform parent)
     {
         RectTransform source = stamps.TabRect;
-        Transform overlay = pcTab != null ? pcTab.transform.parent : source.parent;
+        Transform overlay = parent != null ? parent : pcTab != null ? pcTab.transform.parent : source.parent;
         GameObject copy = Instantiate(source.gameObject, overlay);
         copy.name = plateName;
         var rect = (RectTransform)copy.transform;
@@ -147,13 +153,9 @@ public sealed class OfficeControls : MonoBehaviour
                 keyed.Configure("controls.backTab", "{0}"); // the copy keeps the STAMPS tab's KeyedText: re-key it
             text.text = UiText.Get("controls.backTab");
         }
-        keyLabel = null;
         Transform cap = copy.transform.Find("Keycap");
         if (cap != null)
-        {
-            keyLabel = cap.GetComponentInChildren<TMP_Text>();
-            keyLabel.text = keyText;
-        }
+            cap.GetComponentInChildren<TMP_Text>().text = keyText;
         CanvasGroup group = copy.TryGetComponent(out CanvasGroup found) ? found : copy.AddComponent<CanvasGroup>();
         group.alpha = 0f; // the copy keeps the STAMPS tab's fade: each view sets its own
         group.blocksRaycasts = group.interactable = false;
@@ -165,17 +167,22 @@ public sealed class OfficeControls : MonoBehaviour
         return button;
     }
 
-    /// <summary>The PC and the switchboard have no view of their own to show a plate: it shows while either is up, printed with Q on the PC (Esc never leaves it) and Esc on the board.</summary>
+    /// <summary>The PC's plate and the switchboard's show while their view is up (they have no view script of their own to fade them).</summary>
     private void ShowBackPlate()
     {
-        if (_backPlate == null)
+        if (_pcBack == null)
             return;
         ControlState s = State();
-        bool shown = !s.Newsletter && (s.PcOpen || s.Switchboard);
-        _backGroup.alpha = shown ? 1f : 0f;
-        _backGroup.blocksRaycasts = _backGroup.interactable = shown;
-        if (_backKey != null)
-            _backKey.text = s.PcOpen ? ControlRules.PcKey : ControlRules.BackKey;
+        Show(_pcBack, !s.Newsletter && s.PcOpen);
+        Show(_boardBack, !s.Newsletter && s.Switchboard);
+    }
+
+    private static void Show(CanvasGroup group, bool shown)
+    {
+        if (group == null)
+            return;
+        group.alpha = shown ? 1f : 0f;
+        group.blocksRaycasts = group.interactable = shown;
     }
 
     /// <summary>
@@ -320,7 +327,12 @@ public sealed class OfficeControls : MonoBehaviour
     }
 
     /// <summary>Binds the switchboard (SwitchboardView installs itself into the office at load): its keys and back-out come through here.</summary>
-    public void BindSwitchboard(SwitchboardView switchboard) => _switchboard = switchboard;
+    public void BindSwitchboard(SwitchboardView switchboard)
+    {
+        _switchboard = switchboard;
+        if (_pcBack != null) // the plates are built (Start ran): the board's plate joins its canvas
+            BuildBoardBack();
+    }
 
     /// <summary>One office key: what ControlRules says it does here, done.</summary>
     public void Press(ControlKey key) => Do(ControlRules.Resolve(key, State()));
