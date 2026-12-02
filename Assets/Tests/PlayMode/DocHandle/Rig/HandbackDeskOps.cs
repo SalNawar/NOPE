@@ -22,6 +22,10 @@ using UnityEngine;
 /// within 12 px at 1080p of the pointer on every held frame after the second), <c>.noGrow</c> (never above 105 % of
 /// rest), <c>.shown</c>, and <c>.result</c>: <c>n</c> 1 the papers are handed back; <c>n</c> 0 either handed back or the
 /// passport rests clear of the stamp rack.</item>
+/// <item><c>drops</c> (desk-papers-land, the wide desk view): one real drag per place in <c>target</c>
+/// ("name@x,y=hand|mat;...", screen shares, y from the bottom). Asserts <c>.&lt;name&gt;</c>: "hand" places (the counter
+/// strip and its objects) hand back; "mat" places (the stamp rack, places neither mat nor counter) glide back wholly onto
+/// the mat with no hand-back. A hand-back ends the leg.</item>
 /// </list>
 /// Every frame goes to handback_desk.tsv; each leg records a 30 fps sequence (seq/&lt;name&gt;) for a look.
 /// </summary>
@@ -67,6 +71,7 @@ public static class HandbackDeskOps
         float h0 = DrawnHeight(paper, cam);
         Vector2 on = PressPoint(paper, cam);
         var samples = new List<Sample>();
+        var dropped = new List<(string place, bool wantHand, bool hand, bool onMat, string note)>();
         bool handedBack = false;
         int decidedAt = -1;
         void OnDecided(DeskStamp verdict)
@@ -79,7 +84,7 @@ public static class HandbackDeskOps
         CaseInstance inst = game != null ? game.ActiveCase : null;
         Log(runner, $"== handbackDesk {name} ({mode}) at {Screen.width}x{Screen.height}: passport {paper.Index}, rest height {h0 * scale:0.0} px@1080, press point ({on.x:0},{on.y:0}) meets {Where(QaGame.TopAt(on))}, inspect {paper.Inspecting}");
 
-        if (mode == "drag")
+        if (mode == "drag" || mode == "drops")
             Log(runner, "   counter zone by screen height at x 0.5 and 0.83: " + ZoneRow(cam));
         runner.Recorder.CaptureWidth = SeqRecorder.DefaultWidth;
         runner.Recorder.Begin(Path.Combine(runner.OutDir, "seq", name));
@@ -126,6 +131,32 @@ public static class HandbackDeskOps
                     yield return Watch(40);
                     yield return MoveWatched(away, 8, false);
                     yield return Watch(20);
+                    break;
+                case "drops":
+                    // one press-drag-release per place (target "name@x,y=hand|mat;...", shares, y from the bottom); a hand-back ends the leg
+                    foreach (string spec in (step.target ?? string.Empty).Split(';').Select(p => p.Trim()).Where(p => p.Length > 0))
+                    {
+                        string place = spec.Split('@')[0];
+                        string[] xy = spec.Split('@')[1].Split('=')[0].Split(',');
+                        bool wantHand = spec.EndsWith("=hand", StringComparison.OrdinalIgnoreCase);
+                        Vector2 dropAt = new Vector2(float.Parse(xy[0], CultureInfo.InvariantCulture) * Screen.width, float.Parse(xy[1], CultureInfo.InvariantCulture) * Screen.height);
+                        Vector2 from = PressPoint(paper, cam);
+                        yield return MoveWatched(from, 6, false);
+                        runner.Input.Set(from, true);
+                        yield return Watch(2);
+                        yield return MoveWatched(dropAt, 18, true);
+                        yield return Watch(3);
+                        runner.Input.Set(dropAt, false);
+                        string under = Where(QaGame.TopAt(dropAt));
+                        yield return Watch(30);
+                        bool left = handedBack || (game != null && game.ActiveCase != inst);
+                        bool onMat = !left && paper != null && paper.Zone == DeskZone.Desk && OnMat(paper);
+                        dropped.Add((place, wantHand, left, onMat, $"from ({from.x:0},{from.y:0}) to ({dropAt.x:0},{dropAt.y:0}) over {under}: handed back {left}, {(left ? "gone" : $"zone {paper.Zone}, wholly on the mat {onMat}")}"));
+                        Log(runner, $"   drop {place}: " + dropped[dropped.Count - 1].note);
+                        if (left)
+                            break;
+                        yield return MoveWatched(away, 6, false);
+                    }
                     break;
                 case "click":
                 case "hold":
@@ -190,6 +221,14 @@ public static class HandbackDeskOps
                     yield return null;
                 yield return runner.Input.MoveTo(away, 6);
                 Log(runner, $"   after the second click: lift clock {(float)QaGame.Field(paper, "_readNow"):0.00}");
+                break;
+            }
+            case "drops":
+            {
+                runner.Assert(id + ".places", Owner, dropped.Count > 0, $"{dropped.Count} drops: {string.Join(", ", dropped.Select(d => d.place))}", "every place of the leg was reached by a real drag");
+                foreach ((string place, bool wantHand, bool hand, bool onMat, string note) in dropped)
+                    runner.Assert(id + "." + place, Owner, wantHand ? hand : !hand && onMat, note,
+                        wantHand ? "a stamped passport dropped on the counter strip or an object on it is handed back in one drag" : "a drop on the stamp rack or on a place that is neither mat nor counter glides back wholly onto the mat, no hand-back");
                 break;
             }
             default:
@@ -327,6 +366,24 @@ public static class HandbackDeskOps
         {
             return -1; // a field the code under test no longer has
         }
+    }
+
+    /// <summary>True when the paper's footprint lies wholly on the art mat (DeskLayout.Mat, 2 mm tolerance, as deskDragFeel).</summary>
+    private static bool OnMat(DeskDocument paper)
+    {
+        if (!DeskLayout.Bound)
+            return false;
+        var corners = new Vector3[4];
+        paper.RestCorners(paper.transform.position, corners);
+        DeskRect m = DeskLayout.Mat.Rect;
+        const float tol = 0.002f;
+        foreach (Vector3 c in corners)
+        {
+            Vector2 p = DeskLayout.Frame.Local(c);
+            if (Mathf.Abs(p.x - m.CentreX) > m.Width / 2f + tol || Mathf.Abs(p.y - m.CentreY) > m.Height / 2f + tol)
+                return false;
+        }
+        return true;
     }
 
     private static bool Overlaps(Rect? a, Rect? b) => a is Rect x && b is Rect y && x.Overlaps(y);
