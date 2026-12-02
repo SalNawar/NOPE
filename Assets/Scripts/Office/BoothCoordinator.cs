@@ -130,8 +130,7 @@ public sealed class BoothCoordinator : MonoBehaviour
         if (deskView != null)
         {
             deskView.Changed += Apply;
-            DeskTools.Enter = deskView.ShowRack; // a press on a machine in the office view takes the rack framing
-            deskView.WatchPocket(rulebook); // the desk view shows the folder's pocket when the player reaches for it (U4)
+            DeskTools.Enter = deskView.ShowRack; // a press on a machine in the office view takes the desk view
         }
         if (cityView != null)
             cityView.Changed += Apply;
