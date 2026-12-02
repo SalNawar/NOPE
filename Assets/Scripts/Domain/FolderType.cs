@@ -7,11 +7,17 @@
 public static class FolderType
 {
     /// <summary>The heading of every page (bold).</summary>
-    public const float Title = 0.13f;
+    public const float Title = 0.11f;
 
     /// <summary>The text of every page: the guide's body, the rules, the papers' rows. Its line steps one painted rule.</summary>
-    public const float Body = 0.11f;
+    public const float Body = 0.10f;
 
-    /// <summary>How many ruled lines a guide page holds (the painted rules under the heading, above the PREV / NEXT row).</summary>
-    public const int GuideLines = 6;
+    /// <summary>How many lines a guide page holds: the sheet's whole height under the heading and over the PREV / NEXT row, two lines to a painted rule (every second baseline stands on a rule, none crosses a glyph).</summary>
+    public const int GuideLines = 11;
+
+    /// <summary>The guide's line step as a share of the painted rules' pitch.</summary>
+    public const float GuideStep = 0.5f;
+
+    /// <summary>How far the headings stand over the heading band's middle as built (metres): a heading of two lines clears the first text line.</summary>
+    public const float TitleRaise = 0.003f;
 }

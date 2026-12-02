@@ -36,6 +36,7 @@ public sealed partial class DeskRulebook
             Fix(head, FolderType.Title);
             head.textWrappingMode = TextWrappingModes.Normal;
             head.alignment = TextAlignmentOptions.Center;
+            head.transform.localPosition += new Vector3(0f, 0f, FolderType.TitleRaise);
         }
         if (guideTitle != null && guideNew != null)
         {
@@ -92,16 +93,17 @@ public sealed partial class DeskRulebook
         if (guideBody == null)
             return;
         guideBody.fontSize = FolderType.Body;
-        guideBody.text = body ?? string.Empty;
+        guideBody.text = System.Text.RegularExpressions.Regex.Replace(body ?? string.Empty, "[\r\n]{2,}", "\n"); // no blank line between the blocks: a line is a line of the page
         TmpFormText.Unbreak(guideBody, guideBody.rectTransform.sizeDelta.x, shrink: false); // only cut a word too wide, never shrunk
         if (RuleGrid(out float foot, out float pitch) && guideBody.font != null && guideBody.font.faceInfo.pointSize > 0f)
         {
             UnityEngine.TextCore.FaceInfo face = guideBody.font.faceInfo;
             float em = FolderType.Body * TmpFormText.WorldEmPerFontSize, unit = em / face.pointSize;
-            guideBody.lineSpacing = RuledLines.Spacing(pitch, em, face.lineHeight / face.pointSize);
+            float step = pitch * FolderType.GuideStep;
+            guideBody.lineSpacing = (step - em * face.lineHeight / face.pointSize) / em * 100f; // a line steps half a rule (it may be a hair tight)
             float ascent = face.ascentLine * unit, lineBox = (face.ascentLine - face.descentLine) * unit;
             RectTransform rect = guideBody.rectTransform;
-            rect.sizeDelta = new Vector2(rect.sizeDelta.x, RuledLines.PageHeight(lineBox, pitch, FolderType.GuideLines));
+            rect.sizeDelta = new Vector2(rect.sizeDelta.x, RuledLines.PageHeight(lineBox, step, FolderType.GuideLines));
             // line 0's baseline just over rule 0; the other lines step down one rule each
             float want = foot + BaselineGap * em;
             Vector3 at = rect.localPosition;

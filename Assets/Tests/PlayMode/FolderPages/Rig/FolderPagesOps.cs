@@ -94,6 +94,7 @@ public static class FolderPagesOps
             foreach (TMP_Text t in bodies) t.ForceMeshUpdate(true);
             if (head != null) head.ForceMeshUpdate(true);
             Camera cam = QaGame.PointerCamera();
+            float titleBottom = float.MaxValue, bodyTop = float.MinValue;
             void One(string part, TMP_Text t)
             {
                 if (t == null || !t.gameObject.activeInHierarchy || t.textInfo.characterCount == 0)
@@ -114,6 +115,16 @@ public static class FolderPagesOps
                     }
                 }
                 float em = t.fontSize * 0.1f;
+                if (part == "title")
+                {
+                    float bottom = float.MaxValue;
+                    foreach (Vector3 c in new[] { new Vector3(b.min.x, b.min.y), new Vector3(b.max.x, b.min.y) })
+                        bottom = Mathf.Min(bottom, sheet.InverseTransformPoint(t.transform.TransformPoint(c)).z);
+                    titleBottom = bottom;
+                    if (t.textInfo.lineCount > 2) { _crossed++; if (_firstCross.Length == 0) _firstCross = $"{label} title takes {t.textInfo.lineCount} lines"; }
+                    tsv.AppendLine(string.Join("\t", label, part, "SIZE " + F(t.fontSize), "autosize " + t.enableAutoSizing, "lines " + t.textInfo.lineCount, "bottom " + F(bottom), "text " + t.text.Replace("\n", "|")));
+                    return; // a heading sits in its band, not on the rules
+                }
                 float xh = t.font != null && t.font.faceInfo.pointSize > 0f ? t.font.faceInfo.meanLine / t.font.faceInfo.pointSize * em : 0.5f * em;
                 for (int i = 0; i < t.textInfo.lineCount; i++)
                 {
@@ -122,6 +133,7 @@ public static class FolderPagesOps
                         continue;
                     Vector3 basePt = new Vector3(0f, li.baseline, 0f);
                     float zb = sheet.InverseTransformPoint(t.transform.TransformPoint(basePt)).z;
+                    if (bodyTop == float.MinValue) bodyTop = zb + 0.75f * em; // the first body line's capital height
                     float lo = zb + 0.12f * em, hi = zb + 0.6f * em;
                     foreach (float rz in ruleZ)
                         if (rz > lo && rz < hi)
@@ -144,6 +156,11 @@ public static class FolderPagesOps
             }
             One("title", head);
             foreach (TMP_Text t in bodies) One("body", t);
+            if (titleBottom != float.MaxValue && bodyTop != float.MinValue && titleBottom < bodyTop - 0.0005f)
+            {
+                _crossed++;
+                if (_firstCross.Length == 0) _firstCross = $"{label}: the heading's foot {F(titleBottom)} is under the first text line's top {F(bodyTop)}";
+            }
             r.Recorder.Still(Path.Combine(r.OutDir, "stills", $"folder_{name}_{QaRunner.Safe(label)}_{Screen.width}x{Screen.height}.png"));
             yield return QaGame.Until(() => !r.Recorder.StillPending, 10f, "the still");
         }
@@ -179,6 +196,8 @@ public static class FolderPagesOps
         yield return Secs(0.8f);
         string[] labels = { "TRANSPONDER CARD", "Stranding Waiver", "Entry Ticket", "Work Permit" };
         var paperBodies = new List<TMP_Text>();
+        MethodInfo layPapers = typeof(DeskRulebook).GetMethod("LayPapers", any);
+        Priv<TMP_Text>(rb, "papersNone").gameObject.SetActive(false); // ShowMissing hides it while rows show
         for (int i = 0; i < paperRows.Length && i < labels.Length; i++)
         {
             paperRows[i].gameObject.SetActive(true);
@@ -187,6 +206,8 @@ public static class FolderPagesOps
             t.text = UiText.Format("desk.rulebook.paperNotCarried", UiText.DocumentWord(labels[i]));
             paperBodies.Add(t);
         }
+        layPapers?.Invoke(rb, new object[] { Mathf.Min(paperRows.Length, labels.Length) }); // as ShowMissing lays them
+        paperBodies.RemoveAll(t => !t.gameObject.activeInHierarchy);
         yield return Measure("papers", "papers", papersTitle, paperBodies);
         rb.ShowPage(0);
 
