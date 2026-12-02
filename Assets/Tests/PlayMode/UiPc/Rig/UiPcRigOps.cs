@@ -72,6 +72,7 @@ public static class UiPcRigOps
         QaRunner.RegisterOp("uipcWindows", Windows);
         QaRunner.RegisterOp("uipcSweep", Sweep);
         QaRunner.RegisterOp("uipcClear", Clear);
+        QaRunner.RegisterOp("uipcIcons", Icons);
         QaRunner.RegisterOp("uipcDock", Dock);
         QaRunner.RegisterOp("uipcOrder", Order);
         QaRunner.RegisterOp("uipcEnter", Enter);
@@ -1046,6 +1047,20 @@ public static class UiPcRigOps
         float w = Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin), h = Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin);
         float smaller = Mathf.Min(a.width * a.height, b.width * b.height);
         return w > 0f && h > 0f && smaller > 0f ? w * h / smaller : 0f;
+    }
+
+    /// <summary>The PC is never an empty screen: counts the desktop icons that show and asserts at least <c>n</c> (default 1) of them (assert <c>icons</c>).</summary>
+    private static IEnumerator Icons(QaRunner runner, QaStep step)
+    {
+        DesktopIcons icons = QaGame.Find<DesktopIcons>();
+        int shown = 0;
+        if (icons != null)
+            foreach (string id in DesktopAppIds.DefaultOrder)
+                if (icons.IsShown(id))
+                    shown++;
+        int want = step.n > 0 ? step.n : 1;
+        runner.Assert("icons." + QaRunner.Safe(string.IsNullOrEmpty(step.name) ? "pc" : step.name), Owner, shown >= want, $"{shown} desktop icons show (at least {want})", "the PC desktop is never an empty screen");
+        yield break;
     }
 
     /// <summary>Opens Mail, Notes, Portals and Settings one after the other and measures each against the others and the icon band; then the idle strip (asserts <c>clear</c> and <c>idle</c>).</summary>

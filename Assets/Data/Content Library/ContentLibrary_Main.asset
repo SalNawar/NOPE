@@ -19728,11 +19728,11 @@ MonoBehaviour:
         target: 
         text: 
     - id: pcapps
-      feature: app:mail
+      feature: app:internet
       title: THE PC APPS
-      named: Mail
-      check: 'The PC''s Mail, Notes, Settings and Internet, new today: press {pc}
-        and open an icon. Esc opens Settings at any time.'
+      named: Internet
+      check: 'The PC''s Internet, new today: press {pc} and open its icon. Esc opens
+        Settings at any time.'
       against: The Mail holds the Bureau's notices; the Notes keep your own lines.
       fault: A new notice in the Mail that you never read.
       point: pc

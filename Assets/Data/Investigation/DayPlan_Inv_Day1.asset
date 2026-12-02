@@ -20,6 +20,9 @@ MonoBehaviour:
   papers:
   - TC-101
   introduces:
+  - app:mail
+  - app:notes
+  - app:settings
   - tool:calendar
   - tool:rulebook
   - field:Name

@@ -10135,6 +10135,9 @@
         "TC-101"
       ],
       "introduces": [
+        "app:mail",
+        "app:notes",
+        "app:settings",
         "tool:calendar",
         "tool:rulebook",
         "field:Name",
@@ -10209,15 +10212,12 @@
       "asset": "DayPlan_Inv_Day2",
       "day": 2,
       "queue": 10,
-      "bulletin": "ORDER: the Entry Ticket. Most travellers hand the ticket over with their Passport; ask for it when one forgets. Its Citizen ID must match the Passport's, and its departure date must be today. The Bureau also connects Mail, Notes, Settings and the Internet to your PC. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk.",
+      "bulletin": "ORDER: the Entry Ticket. Most travellers hand the ticket over with their Passport; ask for it when one forgets. Its Citizen ID must match the Passport's, and its departure date must be today. The Bureau also connects the Internet to your PC. The world widens: Medieval travellers join the queue, and two more nations, China and Britain, travel through this desk.",
       "papers": [
         "TC-101",
         "TC-230"
       ],
       "introduces": [
-        "app:mail",
-        "app:notes",
-        "app:settings",
         "app:internet",
         "field:CitizenId",
         "field:DepartureDate"
@@ -85821,10 +85821,10 @@
       },
       {
         "id": "pcapps",
-        "feature": "app:mail",
+        "feature": "app:internet",
         "title": "THE PC APPS",
-        "named": "Mail",
-        "check": "The PC's Mail, Notes, Settings and Internet, new today: press {pc} and open an icon. Esc opens Settings at any time.",
+        "named": "Internet",
+        "check": "The PC's Internet, new today: press {pc} and open its icon. Esc opens Settings at any time.",
         "against": "The Mail holds the Bureau's notices; the Notes keep your own lines.",
         "fault": "A new notice in the Mail that you never read.",
         "point": "pc",
