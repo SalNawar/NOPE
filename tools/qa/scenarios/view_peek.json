@@ -1,0 +1,30 @@
+{
+  "name": "view_peek",
+  "owner": "VIEW-PEEK",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "view_peek (2026-12-03, view-peek; Saleh: 'moving between views still annoying I should be able to move the mouse to peak to a view > if in inspect mode I can imediatly inspect , if in normal mode I can clic to switch to that view'). Day 1, no tutorial, a traveller at the desk, the passport on the desk. viewPeek, plain pointer moves and clicks only: the office view's bottom edge leans the camera down to the desk and back; a click in that peek takes the desk view; the passport dragged to the top edge starts no peek; in inspect mode the photo held, a peek up and a click on the face gives a result with no view change; a peek up and a click in normal mode takes the office view. Per frame: pointer, peek, lean, camera, what is under the pointer (view_peek.tsv); 30 fps sequences under seq/. At 1920x1080, then 1280x1024."
+    },
+    { "op": "title" },
+    { "op": "camres", "w": 1920, "h": 1080 },
+    { "op": "newRun", "text": "Biscuit" },
+    { "op": "waitOffice", "n": 1 },
+    { "op": "wait", "f": 2 },
+    { "op": "startShift" },
+    { "op": "cheat", "name": "Tutorial", "n": 0 },
+    { "op": "wait", "f": 1 },
+    { "op": "personWatch" },
+    { "op": "sign" },
+    { "op": "waitTraveller", "f": 90 },
+    { "op": "wait", "f": 2 },
+    { "op": "counterDrag", "name": "c1_passport", "text": "office" },
+    { "op": "wait", "f": 2 },
+    { "op": "viewPeek", "name": "w1920" },
+    { "op": "camres", "w": 1280, "h": 1024 },
+    { "op": "wait", "f": 2 },
+    { "op": "viewPeek", "name": "w1280" },
+    { "op": "still", "name": "vp_end" }
+  ]
+}

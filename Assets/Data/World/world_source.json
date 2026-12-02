@@ -86090,6 +86090,7 @@
     "basicsTitle": "BASICS",
     "basics": [
       "Left-drag moves a paper: small on the counter, full size on the desk. Click the desk for the desk view. Click a paper or the rulebook there to lift it and read it.",
+      "Rest the pointer at the top edge of the desk view: you look up at the traveller. Rest it at the bottom edge of the office view: you look down at the desk. Click to go there. In inspect mode a click picks a value there.",
       "{inspect}: inspect on or off. Click the INSPECT plate once: it stays on. Click one value, then another, to compare them.",
       "{stamps} or the grey DESK VIEW tab: the stamps. Drag one onto the Passport and let go: one verdict per Passport.",
       "Once the Passport is stamped, drop a paper on the counter: the papers go back and the case is decided.",
