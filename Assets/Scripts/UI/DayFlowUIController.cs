@@ -578,6 +578,8 @@ public sealed class DayFlowUIController : MonoBehaviour
 
         Action cb = _onGoHome;
         _onGoHome = null;
+        if (cb == null)
+            Debug.LogWarning("[DayFlowUIController] GO HOME clicked with no handoff waiting (the report was not shown by ShowResults, or GO HOME was already taken): nothing follows.");
         cb?.Invoke();
     }
 }

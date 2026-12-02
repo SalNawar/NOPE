@@ -448,8 +448,9 @@
       "name": "d16_results"
     },
     {
-      "op": "button",
-      "target": "DayFlowUIController.goHomeButton"
+      "op": "goHomeClick",
+      "name": "d16",
+      "f": 30
     },
     {
       "op": "dayGate",

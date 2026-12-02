@@ -432,8 +432,9 @@
       "name": "d1_results"
     },
     {
-      "op": "button",
-      "target": "DayFlowUIController.goHomeButton"
+      "op": "goHomeClick",
+      "name": "e2e_d1",
+      "f": 30
     },
     {
       "op": "waitScene",
@@ -753,8 +754,9 @@
       "name": "d12_results"
     },
     {
-      "op": "button",
-      "target": "DayFlowUIController.goHomeButton"
+      "op": "goHomeClick",
+      "name": "e2e_d12",
+      "f": 30
     },
     {
       "op": "waitScene",
@@ -816,8 +818,9 @@
       "name": "p17_results_d21"
     },
     {
-      "op": "button",
-      "target": "DayFlowUIController.goHomeButton"
+      "op": "goHomeClick",
+      "name": "e2e_d21",
+      "f": 30
     },
     {
       "op": "waitScene",
