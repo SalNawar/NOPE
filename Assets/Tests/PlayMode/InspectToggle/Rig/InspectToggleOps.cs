@@ -119,7 +119,12 @@ public static class InspectToggleOps
             }
             yield return QaGame.UntilCameraStill(8f);
             yield return Check("office_view_photo_held", true);
-            yield return Run(r, "personFace", null, "it_face");
+            // the face as the second pick (personFace asserts a first pick held, so the traveller is pressed here)
+            Collider zone = QaGame.Field(QaGame.Find<GuideDirector>(), "traveller") as Collider;
+            Vector2? facePoint = zone != null ? QaGame.ScreenPoint(zone.gameObject) : null;
+            if (facePoint.HasValue)
+                yield return r.Input.Play(QaPaths.Click(facePoint.Value));
+            yield return QaGame.Frames(3);
             Result("face");
             yield return Run(r, "personReadout", "face vs photo", "it_readout_photo");
             yield return Check("after_face", false);
