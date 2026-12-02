@@ -45,10 +45,10 @@ using UnityEngine.InputSystem;
 /// between the two only as a held paper's pointer crosses the counter's edge
 /// (the held point stays under the cursor: DeskDraggable.GrabScale), and its
 /// docked size in a machine until it is clear of it (SetDocked); the reading
-/// view's tilt, a click and a drop never change it. In inspect mode the
-/// paper under the pointer lifts toward the camera until its print reads
-/// (ReadClose: the read-close lift, one paper at a time) and settles back
-/// when the pointer leaves it. Held, it is drawn above
+/// view's tilt, a click and a drop never change it. A click lifts the
+/// paper toward the camera until its print reads (ReadClose: the read-close
+/// lift, one paper at a time) and the next click settles it back; hover
+/// alone never lifts it (the owner, 2026-12-02). Held, it is drawn above
 /// everything on the desk (HeldOnTop: moved toward the camera along its rays,
 /// its picture unchanged), its swing pivoted on the held point; let go, it
 /// rests exactly where it was released, settling as much as it was moving
@@ -495,7 +495,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         _form = null;
         _readNow = 0f;
         ShowAlone(false);
-        _pointerOn = false;
         _frame = FormFrame.Plain;
         RepaintFace();
         if (config != null)
@@ -647,26 +646,19 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
         bool pin = DeskViewRules.LiftedAfterClick(_pinned, DeskView.PapersOpen, slot >= 0);
         if (pin && eventData.enterEventCamera != null)
             _readEye = eventData.enterEventCamera;
+        if (pin)
+            ReadTurns.Leave(GetInstanceID()); // a click lifts even the paper a pick settled a moment ago
         _pinned = pin && _readEye != null && ReadTurns.Want(GetInstanceID(), true);
         if (!_pinned && slot < 0)
             ReadTurns.Want(GetInstanceID(), false);
         Clicked?.Invoke(this, slot);
     }
 
-    /// <summary>In inspect mode, the box under the pointer tints, and the paper asks for the read-close lift (not from the bottom band the lift keeps clear: there the lifted paper would leave the pointer and drop back under it again). Not while a desk object is held: the lift would move the target under the held tool.</summary>
+    /// <summary>In inspect mode, the box under the pointer tints. Hover alone never lifts or sizes a paper (the owner, 2026-12-02: "its hovering that makes it big"): the lift to read is a click's (OnPointerClick).</summary>
     public void OnPointerMove(PointerEventData eventData)
     {
         _over = true;
         SetHovered(Inspecting && click != null && click.Interactable ? SlotUnder(eventData) : -1);
-        _pointerOn = _config != null && DeskViewRules.HoverLifts(Inspecting, HoldRegistry.Desk.IsHolding, eventData.position.y >= _config.readClose.bottomMargin * Screen.height);
-        if (!_pointerOn)
-        {
-            ReadTurns.Leave(GetInstanceID());
-            return;
-        }
-        if (eventData.enterEventCamera != null)
-            _readEye = eventData.enterEventCamera;
-        ReadTurns.Want(GetInstanceID(), true);
     }
 
     /// <summary>The box showing the document's row <paramref name="rowIndex"/> (DocumentRow.Index), or -1.</summary>
@@ -730,7 +722,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     {
         _over = false;
         SetHovered(-1);
-        _pointerOn = false;
         ReadTurns.Leave(GetInstanceID());
     }
 
@@ -1066,9 +1057,6 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     /// <summary>How far in front of the apron plane the desk's front face lies (m), and the share of the depth to it a lifted paper keeps (never touching it).</summary>
     private const float DeskFrontMargin = 0.05f, DeskFrontShare = 0.95f;
 
-    /// <summary>True while the pointer is over the paper above the lift's bottom band in inspect mode (OnPointerMove, OnPointerExit).</summary>
-    private bool _pointerOn;
-
     /// <summary>True while the pointer is over the paper (OnPointerMove, OnPointerExit), and while a click has lifted it to read and holds it there until the next click (D82; StepReadClose).</summary>
     private bool _over, _pinned;
 
@@ -1085,8 +1073,8 @@ public sealed partial class DeskDocument : MonoBehaviour, IPointerClickHandler, 
     private Vector3 _restLocal, _restScale = Vector3.one;
     private Quaternion _restTurn = Quaternion.identity;
 
-    /// <summary>True when the paper takes the read-close lift now: it holds the turn, inspect mode is on, the pointer is over it, it lies on the desk, takes input, is not dragged, carried or docked, and nothing else on the desk is held (a held stamp aims at the paper at rest).</summary>
-    private bool ReadWanted => _config != null && _readEye != null && ReadTurns.Lifted == GetInstanceID() && DeskView.PapersOpen && ((Inspecting && _pointerOn) || _pinned)
+    /// <summary>True when the paper takes the read-close lift now: it holds the turn, a click lifted it (_pinned; hover never does), it lies on the desk, takes input, is not dragged, carried or docked, and nothing else on the desk is held (a held stamp aims at the paper at rest).</summary>
+    private bool ReadWanted => _config != null && _readEye != null && ReadTurns.Lifted == GetInstanceID() && DeskView.PapersOpen && _pinned
         && click != null && click.Interactable && (drag == null || !drag.IsDragging) && !HoldRegistry.Desk.IsHolding && !_carry.Running && !_docked && Zone == DeskZone.Desk;
 
     /// <summary>Each frame: the lift's clock moves toward lifted or rest over readClose.seconds (at once under Reduced Motion); a paper that no longer takes the lift gives up its turn.</summary>

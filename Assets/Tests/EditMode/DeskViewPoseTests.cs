@@ -352,13 +352,4 @@ public class DeskViewPoseTests
         Assert.IsFalse(DeskViewRules.LiftedAfterClick(false, false, false), "the office view lifts nothing");
         Assert.IsFalse(DeskViewRules.LiftedAfterClick(false, true, true), "a click that picks a value does not pin the paper");
     }
-
-    [Test]
-    public void HoverLifts_NeverWhileADeskObjectIsHeld()
-    {
-        Assert.IsTrue(DeskViewRules.HoverLifts(true, false, true), "inspect mode, nothing held, above the band: the paper lifts to read");
-        Assert.IsFalse(DeskViewRules.HoverLifts(true, true, true), "V1: a held stamp aims at the paper at rest, so no lift under it");
-        Assert.IsFalse(DeskViewRules.HoverLifts(false, false, true), "no inspect mode, no lift");
-        Assert.IsFalse(DeskViewRules.HoverLifts(true, false, false), "the bottom band keeps the lift clear");
-    }
 }
