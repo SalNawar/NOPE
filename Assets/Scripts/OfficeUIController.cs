@@ -60,6 +60,9 @@ public sealed partial class OfficeUIController : MonoBehaviour
             UiAppear.Of(resultBackdrop, AppearStyle.Whip).Open(); // the verdict ribbon whips in (the game feel)
     }
 
+    /// <summary>True while the verdict ribbon shows (the guide's strip narrows then).</summary>
+    public bool RibbonShown => resultBackdrop != null && resultBackdrop.activeInHierarchy;
+
     /// <summary>The ribbon's design width (the builder's VerdictStripSize), kept when the canvas has room: the ribbon never covers the guide's plate or the STAMPS tab (ChromeLayout.VerdictStrip).</summary>
     private const float RibbonWidth = 820f;
 

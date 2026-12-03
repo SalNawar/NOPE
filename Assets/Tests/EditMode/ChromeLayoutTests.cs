@@ -153,4 +153,13 @@ public class ChromeLayoutTests
         Assert.IsFalse(new ChromeLayout.Box(ChromeLayout.QuietMargin, ChromeLayout.GuideStripTop, ChromeLayout.QuietMargin + ChromeLayout.GuidePlateWidth, bottom)
                            .Overlaps(ChromeLayout.BackPlate(1920f)));
     }
+
+    [TestCase(1920f)]
+    [TestCase(2400f)]
+    public void TheWideGuideStrip_StopsLeftOfTheBackPlate(float canvasWidth)
+    {
+        float right = ChromeLayout.QuietMargin + ChromeLayout.GuideStripWidth(canvasWidth);
+        Assert.LessOrEqual(right + ChromeLayout.ClearGap, ChromeLayout.BackPlate(canvasWidth).Left + 0.01f);
+        Assert.Greater(right, ChromeLayout.GuidePlateWidth);
+    }
 }
