@@ -37,6 +37,12 @@ public static class ChromeLayout
     /// <summary>The guide's quiet plate under the painted desk: its scale and its margin from the top-left corner (clear of the STAMPS tab on the top edge and the CITY tab on the left edge).</summary>
     public const float QuietPlateScale = 1f, QuietMargin = 16f;
 
+    /// <summary>The guide's plate as a strip in the reading view: its height and its top margin (canvas units). Its bottom lies above a lifted paper's top margin (ReadClose.marginShare, 6 % of 1080) and above the framed work (DeskViewTuning.topBand, 96).</summary>
+    public const float GuideStripTall = 56f, GuideStripTop = 4f;
+
+    /// <summary>The wide strip's width on a canvas <paramref name="canvasWidth"/> wide: from the quiet margin to the BACK plate's left edge less a gap.</summary>
+    public static float GuideStripWidth(float canvasWidth) => BackPlate(canvasWidth).Left - ClearGap - QuietMargin;
+
     /// <summary>A rectangle in canvas units from the top-left corner (x right, y down).</summary>
     public readonly struct Box
     {

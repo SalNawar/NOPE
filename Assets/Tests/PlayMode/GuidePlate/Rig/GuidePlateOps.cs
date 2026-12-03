@@ -54,6 +54,21 @@ public static class GuidePlateOps
         return prompt != null && prompt.ArrowShown && arrow != null ? QaGame.ScreenRect(arrow.gameObject) : null;
     }
 
+    /// <summary>The pixels inside <paramref name="area"/> that differ between two captures of the same frame.</summary>
+    private static int Differing(Texture2D a, Texture2D b, Rect area)
+    {
+        Color32[] pa = a.GetPixels32(), pb = b.GetPixels32();
+        int n = 0;
+        for (int y = (int)area.yMin; y < (int)area.yMax && y < a.height; y++)
+            for (int x = (int)area.xMin; x < (int)area.xMax && x < a.width; x++)
+            {
+                Color32 c = pa[y * a.width + x], d = pb[y * b.width + x];
+                if (Mathf.Abs(c.r - d.r) + Mathf.Abs(c.g - d.g) + Mathf.Abs(c.b - d.b) > 12)
+                    n++;
+            }
+        return n;
+    }
+
     /// <summary>Counts the arrow's pixels (fill and rim) in <paramref name="area"/>, and the rows they span.</summary>
     private static int ArrowPixels(Texture2D shot, Rect area, out int rows)
     {
@@ -123,10 +138,25 @@ public static class GuidePlateOps
             r.Assert(id, Owner, false, "no paper is lifted", "a paper is lifted to read");
             yield break;
         }
+        // The page as seen: the lifted box clipped to the screen (an open passport's box reaches past it).
+        Rect seen = Rect.MinMaxRect(Mathf.Max(0f, paper.xMin), Mathf.Max(0f, paper.yMin), Mathf.Min(Screen.width, paper.xMax), Mathf.Min(Screen.height, paper.yMax));
         _paperCover = paper;
-        int over = ArrowPixels(shot, paper, out _);
+        // The arrow's pixels are the ones that change when its object goes off, never a colour match (the page's own ink and cream matched it: 2026-12-03).
+        // A hidden arrow is inactive, so none of its pixels can be drawn: its state is the proof.
+        int over = 0;
+        GameObject arrowObject = QaGame.Field(prompt, "arrow") is Component arrowPart ? arrowPart.gameObject : null;
+        Rect? arrowBox = ArrowRect(prompt);
+        if (prompt != null && prompt.ArrowShown && arrowObject != null)
+        {
+            Texture2D without = null;
+            arrowObject.SetActive(false);
+            yield return Shot(t => without = t);
+            arrowObject.SetActive(true);
+            over = Differing(shot, without, seen);
+            Object.Destroy(without);
+        }
         Object.Destroy(shot);
-        string measured = $"paper box {Px(paper)}, arrow {(prompt != null && prompt.ArrowShown ? "shown" : "hidden")}, {over} arrow pixels over the paper";
+        string measured = $"page box {Px(seen)} (lifted box {Px(paper)}), arrow {(arrowBox == null ? "hidden (object inactive)" : "shown at " + Px(arrowBox.Value))}, {over} pixels differ over the page with the arrow off";
         Rep(r, $"== guide arrow cover {Name(s)}: {measured}");
         r.Assert(id, Owner, over == 0, measured, "no arrow pixel over a lifted paper");
     }

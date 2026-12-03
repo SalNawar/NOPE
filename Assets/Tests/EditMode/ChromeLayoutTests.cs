@@ -142,4 +142,24 @@ public class ChromeLayoutTests
         (_, float scale) = ChromeLayout.PlateBesideLifted(1920f, 250f, 1650f);
         Assert.AreEqual(0f, scale);
     }
+
+    [TestCase(1080f)]
+    [TestCase(1536f)] // 5:4
+    public void TheGuideStrip_LiesAboveTheFramedWorkAndALiftedPaper(float canvasHeight)
+    {
+        float bottom = ChromeLayout.GuideStripTop + ChromeLayout.GuideStripTall;
+        Assert.Less(bottom, new DeskViewTuning().topBand, "under the top band the reading view frames");
+        Assert.Less(bottom, 0.06f * canvasHeight, "under a lifted paper's top margin (ReadClose.marginShare)");
+        Assert.IsFalse(new ChromeLayout.Box(ChromeLayout.QuietMargin, ChromeLayout.GuideStripTop, ChromeLayout.QuietMargin + ChromeLayout.GuidePlateWidth, bottom)
+                           .Overlaps(ChromeLayout.BackPlate(1920f)));
+    }
+
+    [TestCase(1920f)]
+    [TestCase(2400f)]
+    public void TheWideGuideStrip_StopsLeftOfTheBackPlate(float canvasWidth)
+    {
+        float right = ChromeLayout.QuietMargin + ChromeLayout.GuideStripWidth(canvasWidth);
+        Assert.LessOrEqual(right + ChromeLayout.ClearGap, ChromeLayout.BackPlate(canvasWidth).Left + 0.01f);
+        Assert.Greater(right, ChromeLayout.GuidePlateWidth);
+    }
 }

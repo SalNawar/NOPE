@@ -488,6 +488,9 @@ public sealed class GuideDirector : MonoBehaviour
         }
         // A paper lifted to read keeps the plate off its print (it moves beside it, or hides); the arrow and the rim stay on it.
         bool lifted = DeskDocument.TryReadBox(out Rect paper);
+        if (_ui == null)
+            _ui = FindFirstObjectByType<OfficeUIController>();
+        prompt.DockStrip(deskView != null && deskView.IsOn, _ui != null && _ui.RibbonShown); // the reading view frames work below the top band: the plate is a strip in it
         prompt.KeepClearOfPaper(lifted, paper);
         if (!prompt.IsShown && !prompt.Dodged)
             prompt.Show(prompt.Header, prompt.Line, _showing == Showing.Step, _showing != Showing.Reminder);
@@ -522,6 +525,8 @@ public sealed class GuideDirector : MonoBehaviour
         if (lifted && target.Form == null && target.Name != "rulebook" && target.Name != "seals")
             prompt.HideArrowOver(paper);
     }
+
+    private OfficeUIController _ui;
 
     /// <summary>The paper the "paper:" target names when it lies on the counter (it shows tiny there: the arrow sits close and the paper wears the guide's rim); else null.</summary>
     private DeskDocument CounterPaper(Target target)
