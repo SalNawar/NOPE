@@ -128,7 +128,7 @@
     {"op": "boardLog", "n": 1, "name": "q5"},
     {"op": "boardDial", "n": 0, "text": "call", "name": "q5_d0_place"},
     {"op": "boardDial", "n": 0, "text": "callEra", "name": "q5_d0_era"},
-    {"op": "boardDial", "n": 1, "text": "call", "name": "q5_d1_place"},
+    {"op": "boardDial", "n": 1, "text": "heldCall", "name": "q5_d1_place"},
     {"op": "recstart", "name": "refused"},
     {"op": "boardDial", "n": 1, "text": "refused:callEra", "name": "q5_refused"},
     {"op": "wait", "f": 1.0},

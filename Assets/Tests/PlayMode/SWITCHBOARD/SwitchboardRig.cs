@@ -282,6 +282,11 @@ public static class SwitchboardRig
                 if (NextCall(board, out SwitchRoute next))
                     return new GateGlyph(GateGlyphKind.Nation, next.Destination);
                 throw new InvalidOperationException("boardDial call: no call waits that no dial holds.");
+            case "heldCall": // the nation of a call another dial holds: the set-up of a refusal
+                for (int j = 0; j < board.Modules.Count; j++)
+                    if (j != m && board.Modules[j].HasPeriod && board.Modules[j].PlaceJack >= 0)
+                        return new GateGlyph(GateGlyphKind.Nation, board.Modules[j].PlaceJack);
+                throw new InvalidOperationException("boardDial heldCall: no other dial holds a call.");
             case "callEra":
             case "wrongEra":
                 int at = module.PlaceJack;
