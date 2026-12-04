@@ -300,6 +300,9 @@ public sealed class DeskDraggable : MonoBehaviour, IBeginDragHandler, IDragHandl
     /// <summary>The lowest angle (degrees) the eye sees a carried paper at: the office view sees the desk area's far edge at about 17 degrees, the desk view sees the desk at 45 or more.</summary>
     private const float MinView = 16f;
 
+    /// <summary>How fast a raised paper turns toward the eye past the threshold: 2 turns it to MinView and as much again, so it opens up (seen at 32 degrees at the horizon) instead of holding the far edge's grazing look (held-in-view run 2: x0.13 at the horizon with 1).</summary>
+    private const float TiltGain = 2f;
+
     /// <summary>The rotation at the drag's start, the held point last raised, and whether the paper is tilted now (Raised).</summary>
     private Quaternion _carryTurn = Quaternion.identity;
     private Vector3 _raisedHeld;
@@ -311,7 +314,8 @@ public sealed class DeskDraggable : MonoBehaviour, IBeginDragHandler, IDragHandl
     /// <paramref name="raised"/> is then the ray's point at the distance where
     /// the plane is seen at MinView (so the carry is continuous there), and
     /// <paramref name="tilt"/> turns the paper about that point toward the eye
-    /// until the eye sees it at MinView again (none at the threshold).
+    /// by TiltGain times what the eye's view falls short of MinView (none at
+    /// the threshold, so the turn is continuous).
     /// </summary>
     private bool Raised(bool onPlane, Vector3 point, out Vector3 raised, out Quaternion tilt)
     {
@@ -330,7 +334,7 @@ public sealed class DeskDraggable : MonoBehaviour, IBeginDragHandler, IDragHandl
         float seen = Mathf.Asin(Mathf.Clamp(Vector3.Dot(toEye, up), -1f, 1f)) * Mathf.Rad2Deg;
         Vector3 axis = Vector3.Cross(up, Vector3.ProjectOnPlane(toEye, up));
         if (seen < MinView && axis.sqrMagnitude > 1e-8f)
-            tilt = Quaternion.AngleAxis(MinView - seen, axis.normalized);
+            tilt = Quaternion.AngleAxis(TiltGain * (MinView - seen), axis.normalized);
         return true;
     }
 
