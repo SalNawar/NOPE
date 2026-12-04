@@ -296,14 +296,14 @@
     },
     {
       "op": "note",
-      "text": "In the desk view the folder's screen point (its bounds' middle, 1174,243) misses the folder, so the press met nothing and the drop measured no move. The drag presses the folder's root where the r step left it (1092,473 from the bottom left); restTrace f 8 judges the rest (R2)."
+      "text": "In the desk view the folder's screen point (its bounds' middle, 1174,243) misses the folder, so the press met nothing and the drop measured no move. The drag presses the shut folder's middle where the r step left it (1230,390 from the bottom left; its root is the spine); restTrace f 8 judges the rest (R2)."
     },
     {
       "op": "drag",
       "name": "f_folder_over_passport",
       "path": "Plain",
-      "x": 0.5689,
-      "y": 0.4381,
+      "x": 0.6406,
+      "y": 0.3611,
       "x2": 0.4656,
       "y2": 0.2148
     },
