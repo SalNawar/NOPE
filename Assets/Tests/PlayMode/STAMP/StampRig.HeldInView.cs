@@ -13,6 +13,8 @@ using UnityEngine;
 /// top right and right middle; it lets go above the far edge. Measured every frame of the carry at the frame's end:
 /// <list type="bullet">
 /// <item><c>heldInView.&lt;view&gt;.drawn</c>: an enabled renderer of the thing lies on the screen, in front of the eye.</item>
+/// <item><c>.visible</c>: the ray from the eye to the thing's drawn centre meets no box of the booth's window frame or bars
+/// first (HiddenBy).</item>
 /// <item><c>.carry</c>: the held point against the pointer, within CarryPx (deskDragFeel's bound).</item>
 /// <item><c>.size</c>: the drawn screen area against the area at rest before the press, within SizeLow to SizeHigh.</item>
 /// <item><c>.rest</c>: after the let-go the thing rests on the mat clear of the props, or a target took it.</item>
@@ -24,11 +26,11 @@ public static partial class StampRig
     private const float SizeLow = 0.15f, SizeHigh = 3f;
 
     /// <summary>The thing's enabled renderers' bounds, projected: false when none is drawn or the box is behind the eye.</summary>
-    private static bool ScreenBox(FeelThing t, Camera cam, out Rect box)
+    private static bool ScreenBox(FeelThing t, Camera cam, out Rect box, out Bounds all)
     {
         box = default;
         bool any = false;
-        Bounds all = default;
+        all = default;
         foreach (Renderer r in t.T.GetComponentsInChildren<Renderer>(false))
         {
             if (!r.enabled || r is ParticleSystemRenderer)
@@ -54,6 +56,22 @@ public static partial class StampRig
         }
         box = Rect.MinMaxRect(x0, y0, x1, y1);
         return true;
+    }
+
+    /// <summary>
+    /// The booth part that hides <paramref name="at"/> from <paramref name="eye"/>: the first of the window frame's and the
+    /// bars' boxes (DeskPaintedMap.BoothFrame, BoothBars; world bounds, so a gap between the bars counts as hidden) that the
+    /// ray from the eye to the point enters before it; null when none does. The booth's side walls are not judged (their
+    /// boxes reach from the eye's side to the back, so a box test cannot tell).
+    /// </summary>
+    private static string HiddenBy(Vector3 eye, Vector3 at, List<Renderer> front)
+    {
+        Vector3 to = at - eye;
+        var ray = new Ray(eye, to);
+        foreach (Renderer r in front)
+            if (r != null && r.enabled && r.bounds.IntersectRay(ray, out float d) && d < to.magnitude - 0.01f)
+                return r.name;
+        return null;
     }
 
     private static IEnumerator HeldInViewOp(QaRunner runner, QaStep step)
@@ -84,7 +102,9 @@ public static partial class StampRig
         List<(string id, DeskRect rect)> props = FeelProps();
         DeskRect mat = DeskLayout.Mat.Rect;
 
-        int frames = 0, undrawn = 0, carryBad = 0, sizeBad = 0, restBad = 0, carries = 0;
+        int frames = 0, undrawn = 0, hidden = 0, carryBad = 0, sizeBad = 0, restBad = 0, carries = 0;
+        List<Renderer> boothFront = Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                                          .Where(r => r.name == DeskPaintedMap.BoothFrame || r.name == DeskPaintedMap.BoothBars).ToList();
         float carryWorst = 0f, ratioLow = float.MaxValue, ratioHigh = 0f, farthest = 0f;
         var log = new List<string>();
         var restLog = new List<string>();
@@ -146,9 +166,15 @@ public static partial class StampRig
                     Vector3 lifted = held + Vector3.up * (drag.GrabHeight - Vector3.Dot(held - surface.transform.position, Vector3.up));
                     Vector3 s1 = c.WorldToScreenPoint(held), s2 = c.WorldToScreenPoint(lifted);
                     float err = Mathf.Min(s1.z > 0f ? Vector2.Distance(s1, pointer) : float.MaxValue, s2.z > 0f ? Vector2.Distance(s2, pointer) : float.MaxValue);
-                    bool drawn = ScreenBox(t, c, out Rect box) && box.xMax > 0f && box.xMin < Screen.width && box.yMax > 0f && box.yMin < Screen.height && box.width * box.height > 1f;
+                    bool drawn = ScreenBox(t, c, out Rect box, out Bounds shape) && box.xMax > 0f && box.xMin < Screen.width && box.yMax > 0f && box.yMin < Screen.height && box.width * box.height > 1f;
                     float ratio = restArea > 0f && drawn ? box.width * box.height / restArea : 0f;
+                    string hider = drawn ? HiddenBy(c.transform.position, shape.center, boothFront) : null;
                     bool bad = false;
+                    if (hider != null)
+                    {
+                        hidden++;
+                        bad = true;
+                    }
                     if (!drawn)
                     {
                         undrawn++;
@@ -165,8 +191,8 @@ public static partial class StampRig
                         bad = true;
                     }
                     if (bad && thingBad++ < 3)
-                        log.Add(string.Format(CultureInfo.InvariantCulture, "{0} at {1} (pointer {2:0},{3:0}): drawn {4}, {5:0.0} px off, size x{6:0.00}, {7:0.0} m from the eye",
-                                              t.Label, place, pointer.x, pointer.y, drawn, err, ratio, Vector3.Distance(c.transform.position, held)));
+                        log.Add(string.Format(CultureInfo.InvariantCulture, "{0} at {1} (pointer {2:0},{3:0}): drawn {4}, hidden by {8}, {5:0.0} px off, size x{6:0.00}, {7:0.0} m from the eye",
+                                              t.Label, place, pointer.x, pointer.y, drawn, err, ratio, Vector3.Distance(c.transform.position, held), hider ?? "nothing"));
                     thingWorst = Mathf.Max(thingWorst, err < float.MaxValue ? err : 1e6f);
                     thingLow = Mathf.Min(thingLow, ratio);
                     thingHigh = Mathf.Max(thingHigh, ratio);
@@ -220,6 +246,8 @@ public static partial class StampRig
                                     desk ? "desk" : "office", carries, frames, carryWorst, ratioLow == float.MaxValue ? 0f : ratioLow, ratioHigh, farthest);
         string detail = string.Join("; ", log);
         runner.Assert(id + ".drawn", DragFeelOwner, carries > 0 && undrawn == 0, $"{undrawn} frames not drawn; " + head, "the held thing is drawn on the screen every frame. " + detail);
+        runner.Assert(id + ".visible", DragFeelOwner, carries > 0 && hidden == 0 && (desk || boothFront.Count > 0), $"{hidden} frames hidden ({boothFront.Count} booth front parts); " + head,
+                      "the ray from the eye to the held thing's centre meets no box of the booth's window frame or bars first. " + detail);
         runner.Assert(id + ".carry", DragFeelOwner, carries > 0 && carryBad == 0, $"{carryBad} frames off; " + head, $"the held point stays within {CarryPx} px of the pointer. " + detail);
         runner.Assert(id + ".size", DragFeelOwner, carries > 0 && sizeBad == 0, $"{sizeBad} frames off; " + head, $"the drawn area stays x{SizeLow} to x{SizeHigh} of its rest area. " + detail);
         runner.Assert(id + ".rest", DragFeelOwner, carries > 0 && restBad == 0, $"{restBad} of {carries} let-goes off the mat", "a let-go past the desk glides to a legal rest or a target takes it. " + string.Join("; ", restLog));
