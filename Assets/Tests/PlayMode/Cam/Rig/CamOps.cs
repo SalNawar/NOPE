@@ -1245,10 +1245,10 @@ public static class CamOps
     /// never the camera tags: the push-in that follows a tilt re-tags itself
     /// with the tilt's cause about every 0.2 s while it settles
     /// (CameraFeel.TickMotion), so one drop tilt is several DeskDropTilt tags.
-    /// A paper landing with the reading view off and the desk taking input
-    /// (DeskView's toggle live) expects the D1 tilt in the same frame
-    /// (DeskController.Read tilts right after PaperExamined); a landing with
-    /// the view on expects none.
+    /// A paper landing never tilts the view (D81, D82, b3148c4: "a drop no
+    /// longer tilts"; the desk view comes from a click on the desk): a landing
+    /// with the view off and the desk taking input (DeskView's toggle live)
+    /// counts as one that must be left alone, and any drop tilt fails.
     /// </summary>
     private sealed class TiltCount
     {
@@ -1256,7 +1256,7 @@ public static class CamOps
         public DeskView View;
         public CityView City;
         public OfficeViewController Office;
-        public int Landings, Expected, Met, DropTilts, ViewKeys, Untagged, WhileHolding;
+        public int Landings, Expected, DropTilts, ViewKeys, Untagged, WhileHolding;
         public readonly List<string> Notes = new List<string>();
 
         /// <summary>The landings still waiting for their tilt: the frame, the paper and whether something was held then.</summary>
@@ -1289,16 +1289,7 @@ public static class CamOps
             {
                 case CameraMoveCause.DeskDropTilt:
                     DropTilts++;
-                    int i = Pending.FindIndex(p => p.frame == Time.frameCount);
-                    if (i >= 0)
-                    {
-                        Met++;
-                        Pending.RemoveAt(i);
-                    }
-                    else
-                    {
-                        Note($"a drop tilt at frame {Time.frameCount} with no paper landing that frame");
-                    }
+                    Note($"a drop tilt at frame {Time.frameCount}: a landing no longer tilts the view (D81, D82)");
                     break;
                 case CameraMoveCause.Untagged:
                     Untagged++;
@@ -1365,14 +1356,12 @@ public static class CamOps
             yield break;
         }
         Stop(done);
-        foreach ((int frame, int paper, bool holding) in done.Pending)
-            done.Note($"paper {paper} landed at frame {frame} with the view off and no tilt followed" + (holding ? " (something was held then: DOC-HANDLE ends a paper's hold before the drop's tilt)" : ""));
         if (done.Expected == 0)
-            done.Note("no landing found the view off and the desk live: the drop tilt was never played (camplay turns the view back before every other drop)");
-        bool ok = done.Desk != null && done.View != null && done.Landings > 0 && done.Expected > 0 && done.Met == done.Expected && done.DropTilts == done.Met && done.WhileHolding == 0;
+            done.Note("no landing found the view off and the desk live: the no-tilt rule was never exercised (camplay turns the view back before every other drop)");
+        bool ok = done.Desk != null && done.View != null && done.Landings > 0 && done.Expected > 0 && done.DropTilts == 0 && done.WhileHolding == 0;
         runner.Assert("tilts." + name, Owner, ok,
-                      $"{done.Landings} paper landings ({done.Expected} with the view off and live), {done.DropTilts} drop tilts ({done.Met} on those landings), {done.ViewKeys} view-key turns, {done.Untagged} untagged tilts, {done.WhileHolding} turns while holding",
-                      done.Notes.Count > 0 ? string.Join("; ", done.Notes) : "each landing with the view off tilts in once, in its own frame; none with the view on, none without a landing, nothing turns while holding (v2's CAM pass at #6; the views' own turns, not the push-in's re-tags); 0 untagged moves is the run's camera assertion");
+                      $"{done.Landings} paper landings ({done.Expected} with the view off and live), {done.DropTilts} drop tilts, {done.ViewKeys} view-key turns, {done.Untagged} untagged tilts, {done.WhileHolding} turns while holding",
+                      done.Notes.Count > 0 ? string.Join("; ", done.Notes) : "no landing tilts the view in (D81, D82: a drop no longer tilts), nothing turns while holding (v2's CAM pass at #6; the views' own turns, not the push-in's re-tags); 0 untagged moves is the run's camera assertion");
     }
 
     private static void Stop(TiltCount count)
