@@ -20,7 +20,8 @@ using UnityEngine;
 /// </summary>
 public static partial class StampRig
 {
-    private const float SizeLow = 0.3f, SizeHigh = 3f;
+    // The floor: the office view sees a paper on the desk plane just past the desk area's far edge at about x0.23 of its size at rest on the mat (held-in-view red run, 3.6 m from the eye), so x0.15 is a paper still plainly seen.
+    private const float SizeLow = 0.15f, SizeHigh = 3f;
 
     /// <summary>The thing's enabled renderers' bounds, projected: false when none is drawn or the box is behind the eye.</summary>
     private static bool ScreenBox(FeelThing t, Camera cam, out Rect box)
@@ -123,6 +124,8 @@ public static partial class StampRig
             int thingBad = 0;
             float thingWorst = 0f, thingLow = float.MaxValue, thingHigh = 0f;
             DeskDraggable drag = t.Drag;
+            Quaternion turn0 = t.T.rotation;
+            string lastHeld = "never";
             runner.StartCoroutine(Watch());
             IEnumerator Watch()
             {
@@ -133,9 +136,11 @@ public static partial class StampRig
                     if (!drag.IsDragging || drag.DragCamera == null)
                         continue;
                     frames++;
+                    lastHeld = place;
                     Camera c = drag.DragCamera;
                     Vector2 pointer = input.Mouse.position.ReadValue();
-                    Vector3 held = t.T.position - drag.GrabOffset;
+                    // A paper raised past the desk is turned about its held point: the grab offset turns with it.
+                    Vector3 held = t.T.position - t.T.rotation * Quaternion.Inverse(turn0) * drag.GrabOffset;
                     farthest = Mathf.Max(farthest, Vector3.Distance(c.transform.position, held));
                     // On the plane the root lies at the desk and the held point at the grab height (deskDragFeel's measure); raised past the desk it is the root's own point.
                     Vector3 lifted = held + Vector3.up * (drag.GrabHeight - Vector3.Dot(held - surface.transform.position, Vector3.up));
@@ -190,7 +195,7 @@ public static partial class StampRig
             if (!began)
             {
                 carryBad++;
-                log.Add(t.Label + ": the carry never began or ended early");
+                log.Add($"{t.Label}: the carry never began or ended early (last held at {lastHeld})");
                 continue;
             }
             carryWorst = Mathf.Max(carryWorst, thingWorst);

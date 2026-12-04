@@ -172,6 +172,8 @@ public sealed class DeskDraggable : MonoBehaviour, IBeginDragHandler, IDragHandl
         _grabOffset = Vector3.zero;
         _grabHeight = 0f;
         GrabScale = 1f;
+        _carryTurn = transform.rotation;
+        _tilted = false;
         _camera = eventData.pressEventCamera;
         _pointer = eventData.position;
         if (_surface != null && _anchor != null)
@@ -270,16 +272,21 @@ public sealed class DeskDraggable : MonoBehaviour, IBeginDragHandler, IDragHandl
             return;
         bool onPlane = _surface.TryProject(_camera, _pointer, out Vector3 point);
         Vector3 at;
-        if (_anchor == null && Beyond(onPlane, point, out Vector3 raised))
+        if (_anchor == null && Raised(onPlane, point, out Vector3 raised, out Quaternion tilt))
         {
-            // held-in-view (2026-12-04): far past the desk's farthest corner the held point leaves the plane and stays on the pointer's ray at the cap's distance (Beyond), so the paper rises under the pointer instead of shrinking away (the office view's ray met the plane up to 448 m away, or not at all above the horizon).
-            point = raised;
-            at = raised + GrabOffset;
+            // held-in-view (2026-12-04): where the eye would see the desk plane at a grazing angle the held point leaves the plane and stays on the pointer's ray, the paper tilted toward the eye (Raised), so it stays drawn under the pointer instead of shrinking away (the office view's ray met the plane up to 448 m away, or not at all above the horizon).
+            if (!onPlane)
+                point = raised;
+            _raisedHeld = raised;
+            _tilted = true;
+            transform.rotation = tilt * _carryTurn;
+            at = raised + tilt * GrabOffset;
         }
         else if (!onPlane)
             return;
         else
         {
+            Untilt();
             Vector3 held = Aimed(AtGrabHeight(point));
             // A paper or the folder is never clamped while carried (desk-drag-feel R1, Saleh 2026-12-02: "invisible walls"): the held point stays under the pointer, the release decides where it lies. Only a stamp, carried by its anchor, keeps the clamp.
             at = _anchor != null ? _surface.Clamp(held + GrabOffset) : _surface.Clamp(held, Unbounded) + GrabOffset;
@@ -290,24 +297,50 @@ public sealed class DeskDraggable : MonoBehaviour, IBeginDragHandler, IDragHandl
         Dragged?.Invoke(this, point);
     }
 
-    /// <summary>How far past the desk area's farthest corner (a share of its distance from the eye) a carried paper may still lie on the desk plane: the desk view's whole screen stays inside it, the office view's grazing rays do not.</summary>
-    private const float ReachShare = 1.25f;
+    /// <summary>The lowest angle (degrees) the eye sees a carried paper at: the office view sees the desk area's far edge at about 17 degrees, the desk view sees the desk at 45 or more.</summary>
+    private const float MinView = 16f;
+
+    /// <summary>The rotation at the drag's start, the held point last raised, and whether the paper is tilted now (Raised).</summary>
+    private Quaternion _carryTurn = Quaternion.identity;
+    private Vector3 _raisedHeld;
+    private bool _tilted;
 
     /// <summary>
-    /// True when the pointer's ray meets the desk plane farther from the eye
-    /// than ReachShare times the desk area's farthest corner, or not at all
-    /// (<paramref name="onPlane"/> false: above the horizon):
-    /// <paramref name="raised"/> is then the ray's point at that distance.
+    /// True when the eye would see the desk plane where the pointer's ray meets
+    /// it at less than MinView, or the ray misses it (above the horizon):
+    /// <paramref name="raised"/> is then the ray's point at the distance where
+    /// the plane is seen at MinView (so the carry is continuous there), and
+    /// <paramref name="tilt"/> turns the paper about that point toward the eye
+    /// until the eye sees it at MinView again (none at the threshold).
     /// </summary>
-    private bool Beyond(bool onPlane, Vector3 point, out Vector3 raised)
+    private bool Raised(bool onPlane, Vector3 point, out Vector3 raised, out Quaternion tilt)
     {
         Ray ray = _camera.ScreenPointToRay(_pointer);
-        float reach = 0f;
-        foreach (Vector3 corner in _surface.Corners())
-            reach = Mathf.Max(reach, Vector3.Distance(ray.origin, corner));
-        reach *= ReachShare;
+        Vector3 up = _surface.transform.up;
+        float eyeHeight = Vector3.Dot(ray.origin - _surface.transform.position, up);
+        raised = default;
+        tilt = Quaternion.identity;
+        if (eyeHeight <= 0f)
+            return false;
+        float reach = eyeHeight / Mathf.Sin(MinView * Mathf.Deg2Rad);
+        if (onPlane && Vector3.Distance(ray.origin, point) <= reach)
+            return false;
         raised = ray.GetPoint(reach);
-        return !onPlane || Vector3.Distance(ray.origin, point) > reach;
+        Vector3 toEye = (ray.origin - raised).normalized;
+        float seen = Mathf.Asin(Mathf.Clamp(Vector3.Dot(toEye, up), -1f, 1f)) * Mathf.Rad2Deg;
+        Vector3 axis = Vector3.Cross(up, Vector3.ProjectOnPlane(toEye, up));
+        if (seen < MinView && axis.sqrMagnitude > 1e-8f)
+            tilt = Quaternion.AngleAxis(MinView - seen, axis.normalized);
+        return true;
+    }
+
+    /// <summary>A tilted paper back to its rotation at the drag's start, about its raised held point (Raised).</summary>
+    private void Untilt()
+    {
+        if (!_tilted)
+            return;
+        _tilted = false;
+        transform.SetPositionAndRotation(_raisedHeld + GrabOffset + _surface.transform.up * _height, _carryTurn);
     }
 
     /// <summary>Turns the proxy back on (unless the object is out of the raycast), lets go of the hold and reports where the pointer was released (nothing once the drag was cut short: a cancel, the focus lost).</summary>
@@ -319,6 +352,7 @@ public sealed class DeskDraggable : MonoBehaviour, IBeginDragHandler, IDragHandl
         HoldRegistry.Desk.End(this);
         if (proxy != null)
             proxy.enabled = _raycastable;
+        Untilt();
         Vector3 released = transform.position;
         if (_surface != null && _surface.TryProject(eventData.pressEventCamera, eventData.position, out Vector3 point))
             released = point;
@@ -354,6 +388,7 @@ public sealed class DeskDraggable : MonoBehaviour, IBeginDragHandler, IDragHandl
         HoldRegistry.Desk.End(this);
         if (proxy != null)
             proxy.enabled = _raycastable;
+        Untilt();
         DragCancelled?.Invoke(this);
     }
 }
