@@ -171,6 +171,7 @@ def scenario(d, last_day, queue, part, parts, lo, hi):
         steps += [
             s('dayGate', text='ending', f=120, name=f'{D}_ending_reached'),
             s('flowEdition', f=30),
+            s('flowSettled', f=5),  # the edition is laid out behind the scene change's fade (the title scene loads under it): wait for the fade to clear before the stills and the click
         ] + still_both(f'{D}_ending_edition') + [
             s('click', target='EveningEdition/Page/Buttons/TitleButton'),
             s('wait', f=2),
