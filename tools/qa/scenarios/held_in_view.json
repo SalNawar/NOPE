@@ -1,0 +1,64 @@
+{
+ "name": "held_in_view",
+ "owner": "DESK-DRAG-FEEL",
+ "seed": 12345,
+ "steps": [
+  {
+   "op": "note",
+   "text": "held-in-view (2026-12-04, a test agent on the head: in the office view a held paper followed the pointer's ray onto the desk plane; above the desk's far edge on screen the ray met the plane up to 448 m away, so the paper shrank and vanished). Day 1, case 1, no tutorial. The papers go to the mat by stampStack. deskHeldInView carries the passport, one other paper and the folder by the virtual mouse to the screen places past the desk (above the far edge, the top middle, the top corners, the left and right middles) and lets go above the far edge, first in the office view, then in the desk view. Each frame: drawn, held point within 6 px of the pointer, drawn area x0.3 to x3 of rest; after the let-go a legal rest or a target. Red on the old code: drawn and size (the paper far away), carry (no plane hit above the horizon: the paper stops)."
+  },
+  {
+   "op": "title"
+  },
+  {
+   "op": "camres",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "op": "newRun",
+   "text": "Biscuit"
+  },
+  {
+   "op": "waitOffice",
+   "n": 1
+  },
+  {
+   "op": "startShift"
+  },
+  {
+   "op": "cheat",
+   "name": "Tutorial",
+   "n": 0
+  },
+  {
+   "op": "sign"
+  },
+  {
+   "op": "waitTraveller",
+   "f": 90
+  },
+  {
+   "op": "wait",
+   "f": 2
+  },
+  {
+   "op": "stampStack",
+   "x2": 0.6,
+   "y2": 0.1,
+   "name": "d01_held"
+  },
+  {
+   "op": "deskHeldInView",
+   "text": "office"
+  },
+  {
+   "op": "deskHeldInView",
+   "text": "desk"
+  },
+  {
+   "op": "probe",
+   "name": "end"
+  }
+ ]
+}

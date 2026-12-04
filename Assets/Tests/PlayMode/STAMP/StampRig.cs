@@ -92,6 +92,7 @@ public static partial class StampRig
         QaRunner.RegisterOp("stampPressRack", PressRack);
         QaRunner.RegisterOp("deskDragFeel", DragFeelOp);
         QaRunner.RegisterOp("deskPressProbe", PressProbeOp);
+        QaRunner.RegisterOp("deskHeldInView", HeldInViewOp);
     }
 
     // ---------------- The game's parts ----------------

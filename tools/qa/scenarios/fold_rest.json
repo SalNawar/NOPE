@@ -296,6 +296,14 @@
     },
     {
       "op": "note",
+      "text": "held-in-view (2026-12-04): wait for the view blend to end. Without it the press below came 2 frames after the Tab, while the camera still moved from the office view to the desk view (camera.tsv frames 3054 to 3072), so it did not meet the folder: f_folder_over_passport traced no rest. A rig fault, not the game's."
+    },
+    {
+      "op": "wait",
+      "f": 2.5
+    },
+    {
+      "op": "note",
       "text": "In the desk view the folder's screen point (its bounds' middle, 1174,243) misses the folder, so the press met nothing and the drop measured no move. The drag presses the shut folder's middle where the r step left it (1230,390 from the bottom left; its root is the spine); restTrace f 8 judges the rest (R2)."
     },
     {

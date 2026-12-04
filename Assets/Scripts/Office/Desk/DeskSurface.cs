@@ -44,6 +44,9 @@ public sealed class DeskSurface : MonoBehaviour
         return true;
     }
 
+    /// <summary>The booth's front (its window frame and bars, world bounds; the office binder's), or null: a carried paper raised past the desk stays nearer to the eye than it (DeskDraggable).</summary>
+    public Bounds? BoothFront { get; set; }
+
     /// <summary>The clamp area (local XZ, centred on the transform).</summary>
     public DeskRect Area => new DeskRect(0f, 0f, size.x, size.y);
 
