@@ -266,15 +266,48 @@ public sealed class DeskDraggable : MonoBehaviour, IBeginDragHandler, IDragHandl
             _followedTurn = _camera.transform.rotation;
         }
         _followedScale = GrabScale;
-        if (_surface == null || !_surface.TryProject(_camera, _pointer, out Vector3 point))
+        if (_surface == null || _camera == null)
             return;
-        Vector3 held = Aimed(AtGrabHeight(point));
-        // A paper or the folder is never clamped while carried (desk-drag-feel R1, Saleh 2026-12-02: "invisible walls"): the held point stays under the pointer, the release decides where it lies. Only a stamp, carried by its anchor, keeps the clamp.
-        Vector3 at = _anchor != null ? _surface.Clamp(held + GrabOffset) : _surface.Clamp(held, Unbounded) + GrabOffset;
+        bool onPlane = _surface.TryProject(_camera, _pointer, out Vector3 point);
+        Vector3 at;
+        if (_anchor == null && Beyond(onPlane, point, out Vector3 raised))
+        {
+            // held-in-view (2026-12-04): far past the desk's farthest corner the held point leaves the plane and stays on the pointer's ray at the cap's distance (Beyond), so the paper rises under the pointer instead of shrinking away (the office view's ray met the plane up to 448 m away, or not at all above the horizon).
+            point = raised;
+            at = raised + GrabOffset;
+        }
+        else if (!onPlane)
+            return;
+        else
+        {
+            Vector3 held = Aimed(AtGrabHeight(point));
+            // A paper or the folder is never clamped while carried (desk-drag-feel R1, Saleh 2026-12-02: "invisible walls"): the held point stays under the pointer, the release decides where it lies. Only a stamp, carried by its anchor, keeps the clamp.
+            at = _anchor != null ? _surface.Clamp(held + GrabOffset) : _surface.Clamp(held, Unbounded) + GrabOffset;
+        }
         if (Bound != null)
             at = Bound(at);
         transform.position = at + _surface.transform.up * _height;
         Dragged?.Invoke(this, point);
+    }
+
+    /// <summary>How far past the desk area's farthest corner (a share of its distance from the eye) a carried paper may still lie on the desk plane: the desk view's whole screen stays inside it, the office view's grazing rays do not.</summary>
+    private const float ReachShare = 1.25f;
+
+    /// <summary>
+    /// True when the pointer's ray meets the desk plane farther from the eye
+    /// than ReachShare times the desk area's farthest corner, or not at all
+    /// (<paramref name="onPlane"/> false: above the horizon):
+    /// <paramref name="raised"/> is then the ray's point at that distance.
+    /// </summary>
+    private bool Beyond(bool onPlane, Vector3 point, out Vector3 raised)
+    {
+        Ray ray = _camera.ScreenPointToRay(_pointer);
+        float reach = 0f;
+        foreach (Vector3 corner in _surface.Corners())
+            reach = Mathf.Max(reach, Vector3.Distance(ray.origin, corner));
+        reach *= ReachShare;
+        raised = ray.GetPoint(reach);
+        return !onPlane || Vector3.Distance(ray.origin, point) > reach;
     }
 
     /// <summary>Turns the proxy back on (unless the object is out of the raycast), lets go of the hold and reports where the pointer was released (nothing once the drag was cut short: a cancel, the focus lost).</summary>
