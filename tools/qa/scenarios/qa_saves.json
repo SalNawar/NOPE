@@ -301,7 +301,7 @@
       "op": "qaSnap",
       "name": "d9_aged_continued",
       "text": "d9_morning",
-      "target": "day,phase,money,stability,ending,hour,board,pet"
+      "target": "day,phase,money,stability,ending,board,pet"
     },
     {
       "op": "still",

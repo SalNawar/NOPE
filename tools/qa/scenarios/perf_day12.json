@@ -101,9 +101,6 @@
       "name": "callnext"
     },
     {
-      "op": "sign"
-    },
-    {
       "op": "waitTraveller"
     },
     {

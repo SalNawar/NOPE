@@ -157,7 +157,7 @@ public static class SwitchboardRig
         bool other = what.StartsWith(OtherPrefix, StringComparison.OrdinalIgnoreCase);
         if (other)
             what = what.Substring(OtherPrefix.Length).Trim();
-        GateGlyph glyph = Target(view, board, m, what);
+        GateGlyph glyph = Target(view, board, m, what, refusal);
         int slot = GateDial.SlotOf(ring, glyph.Kind, glyph.Index);
         if (slot < 0)
             throw new InvalidOperationException($"boardDial: no slot carries {glyph}.");
@@ -272,8 +272,8 @@ public static class SwitchboardRig
         return false;
     }
 
-    /// <summary>The glyph <paramref name="what"/> brings under dial <paramref name="m"/>'s top mark.</summary>
-    private static GateGlyph Target(SwitchboardView view, Switchboard board, int m, string what)
+    /// <summary>The glyph <paramref name="what"/> brings under dial <paramref name="m"/>'s top mark (with <paramref name="refusal"/>, a "callEra" is the waiting era another dial already holds, the one the lock must refuse).</summary>
+    private static GateGlyph Target(SwitchboardView view, Switchboard board, int m, string what, bool refusal = false)
     {
         SwitchModule module = board.Modules[m];
         switch (what)
@@ -288,7 +288,7 @@ public static class SwitchboardRig
                 if (at < 0)
                     throw new InvalidOperationException($"boardDial {what}: dial {m} has no PLACE lock.");
                 for (int e = 0; e < board.Periods; e++)
-                    if (board.Waiting(new SwitchRoute(at, e)) > 0 == (what == "callEra") && (what == "wrongEra" || board.PeriodJackHolder(new SwitchRoute(at, e)) < 0))
+                    if (board.Waiting(new SwitchRoute(at, e)) > 0 == (what == "callEra") && (what == "wrongEra" || (refusal ? board.PeriodJackHolder(new SwitchRoute(at, e)) >= 0 : board.PeriodJackHolder(new SwitchRoute(at, e)) < 0)))
                         return new GateGlyph(GateGlyphKind.Era, e);
                 throw new InvalidOperationException($"boardDial {what}: no such era at nation {at}.");
             case "reset":
