@@ -652,12 +652,20 @@ public sealed class QaRunner : MonoBehaviour
         int traceFrom = DropTrace.Entries.Count;
         if (checkRest)
             DropTrace.On = true;
+        // held-in-view (2026-12-04): what the press met (the raycast's top hit) and what was carried at the release, so a press that began no drag says why.
+        string pressedTop = "-", carriedNow = "-";
         yield return Input.Play(path, i =>
         {
             // The sample queued on this frame is seen by the game on the next one.
-            if (i == path.PressIndex) pressFrame = Time.frameCount + 1;
+            if (i == path.PressIndex)
+            {
+                pressFrame = Time.frameCount + 1;
+                GameObject top = QaGame.TopAt(path.Start);
+                pressedTop = top == null ? "nothing" : (top.transform.parent != null ? top.transform.parent.name + "/" : string.Empty) + top.name;
+            }
             if (i == path.ReleaseIndex)
             {
+                carriedNow = string.Join(",", UnityEngine.Object.FindObjectsByType<DeskDraggable>(FindObjectsSortMode.None).Where(d => d.IsDragging).Select(d => d.name).DefaultIfEmpty("nothing"));
                 releaseFrame = Time.frameCount + 1;
                 atRelease = dragged != null ? Measure(dragged, byRoot) : null;
                 rootAtRelease = dragged != null ? dragged.transform.position : (Vector3?)null;
@@ -667,7 +675,7 @@ public sealed class QaRunner : MonoBehaviour
         _drags.WriteLine(string.Join("\t", name, kind, F(path.Start.x), F(path.Start.y), F(path.End.x), F(path.End.y),
             pressFrame, releaseFrame, Screen.width, Screen.height));
         _drags.Flush();
-        note($"{kind} from {F(path.Start.x)},{F(path.Start.y)} released at {F(path.End.x)},{F(path.End.y)}");
+        note($"{kind} from {F(path.Start.x)},{F(path.Start.y)} released at {F(path.End.x)},{F(path.End.y)}; the press met {pressedTop}, carried at the release: {carriedNow}");
         if (checkRest)
             yield return QaGame.Frames(s.n > 0 ? s.n : 45);
         sampling = false;
