@@ -21,9 +21,10 @@ using UnityEngine;
 /// view's frame (metres) and on the screen (pixels, origin TOP-left, as the
 /// stills; the pointer camera of the moment of the write). With
 /// <c>f</c> over 0 the step asserts <c>restTrace.&lt;name&gt;</c>: at least
-/// one rest was recorded, none moved more than <c>f</c> pixels at 1080p from
-/// its release (DOC-HANDLE D1's 8 px), and each lies wholly in its area and
-/// over no keep-out. <c>slideClear</c> asserts that no track slider of the
+/// one rest was recorded, none let go on a legal place (wholly in its area,
+/// over no keep-out) moved more than <c>f</c> pixels at 1080p from its release
+/// (DOC-HANDLE D1's 8 px; desk-drag-feel R2), a let-go elsewhere may glide (R4),
+/// and each rest lies wholly in its area and over no keep-out. <c>slideClear</c> asserts that no track slider of the
 /// desk's slide-in lies over a resting thing (SlideClearOp). <c>covered</c>
 /// asserts that nothing drawn hides a resting thing (CoveredOp).
 /// </summary>
@@ -137,13 +138,17 @@ public static class RestTraceOps
         if (header)
             sb.AppendLine("step\twhat\tframe\trow\tsource\tblocks\tcx_m\tcy_m\tw_m\th_m\tx0_px\ty0_px\tx1_px\ty1_px\tatRelease_m2\tatRest_m2\tnote");
         float worst = 0f;
-        int count = DropTrace.Entries.Count;
+        int count = DropTrace.Entries.Count, glides = 0;
         var wrong = new List<string>();
         foreach (DropTrace e in DropTrace.Entries)
         {
             var rest = new DeskRect(e.RestX, e.RestY, e.Footprint.Width, e.Footprint.Height);
             float px = MovePx(e, camera);
-            worst = Mathf.Max(worst, px);
+            // desk-drag-feel (2026-12-02): a let-go on a legal place rests as let go (R2, the f limit); one past the mat or over a keep-out glides to a legal rest (R4, judged below).
+            if (e.ReleaseLegal)
+                worst = Mathf.Max(worst, px);
+            else
+                glides++;
             float over = 0f;
             foreach ((string source, DeskRect rect, bool blocks) in e.KeepOut)
                 if (blocks && Shared(rest, rect) > 1e-6f)
@@ -165,7 +170,7 @@ public static class RestTraceOps
         DropTrace.Entries.Clear();
         if (step.f > 0f)
             runner.Assert("restTrace." + name, "DOC-HANDLE", count > 0 && worst <= step.f && wrong.Count == 0,
-                          count > 0 ? $"{count} rest(s), the largest move {worst:0.0} px at 1080p (max {step.f:0.#}), {wrong.Count} over a keep-out or out of the area" : "no rest recorded",
+                          count > 0 ? $"{count} rest(s), the largest move after a legal let-go {worst:0.0} px at 1080p (max {step.f:0.#}), {glides} glide(s) from a forbidden let-go, {wrong.Count} over a keep-out or out of the area" : "no rest recorded",
                           count == 0 ? "Nothing was let go on the desk since the last write (or the trace is off)."
                                      : wrong.Count > 0 ? string.Join("; ", wrong) : "rests.tsv lists each rest's keep-outs (DropTrace)");
     }

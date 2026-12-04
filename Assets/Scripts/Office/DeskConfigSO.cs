@@ -84,9 +84,6 @@ public sealed class DeskConfigSO : ScriptableObject
     /// <summary>How far inside the mat rectangle the papers that make room keep (metres): the painted leather's stitch line lies inside the rectangle, so a paper pushed aside never lies over the stitch (FolderRoom's mat).</summary>
     [Min(0f)] public float matStitchInset = 0.025f;
 
-    /// <summary>How fast a shut folder's hold on the mat eases in while the folder is dragged out of its pocket (metres a second; 0.48 is 6 px a frame at 60 fps and 1080p), so the ease does not change with the frame rate.</summary>
-    [Min(0f)] public float folderEaseSpeed = 0.48f;
-
     /// <summary>
     /// The staged hand-over (DOC-HANDLE, BUG-49b; the feel bible's A10): each
     /// paper the traveller hands over slides in from the hand-over point onto

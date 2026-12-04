@@ -14,7 +14,7 @@ using UnityEngine.UI;
 /// highlight and swaps the cursor: the hand cursor on any interactable
 /// Clickable (an office object) or Selectable (UI), the arrow elsewhere
 /// (Saleh's D15). A paper, the rulebook and its tabs (an IHoverLift on the
-/// Clickable or above it) lift, Papers, Please-style, and get no outline; a
+/// Clickable or above it) get no outline and no lift (desk-drag-feel R5); a
 /// prop gets a thin rim of InteractionFeedbackSO.outlinePixels round its
 /// silhouette: its meshes drawn again through Graphics.RenderMesh in two
 /// steps, every frame while hovered, only on the camera the pointer's raycast

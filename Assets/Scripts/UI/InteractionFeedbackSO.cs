@@ -2,9 +2,9 @@ using UnityEngine;
 
 /// <summary>
 /// Look of the interaction feedback: the game cursor (arrow, and a hand over
-/// anything clickable), the hover outline on office props and desktop UI, and
-/// a paper's hover lift (Saleh's D15: papers lift Papers, Please-style, props
-/// get a thin outline on the office camera).
+/// anything clickable) and the hover outline on office props and desktop UI
+/// (Saleh's D15: props get a thin outline on the office camera; a hovered
+/// paper gets the hand cursor only, desk-drag-feel R5).
 /// </summary>
 [CreateAssetMenu(fileName = "InteractionFeedback_", menuName = "TimeDesk/UI/Interaction Feedback", order = 10)]
 public sealed class InteractionFeedbackSO : ScriptableObject
@@ -37,10 +37,6 @@ public sealed class InteractionFeedbackSO : ScriptableObject
 
     /// <summary>The outline's material (TimeDesk/HoverHull: a stencil mask of the prop's silhouette, then its meshes pushed out by outlinePixels in screen space where the mask is not, unlit, never depth-tested against the desk: HoverHighlighter makes its mask and hull from it).</summary>
     public Material outlineMaterial;
-
-    /// <summary>How far a hovered paper lifts, as a share of a held paper's shadow lift (D15; DeskPaperDepth.HoverLift): a paper gets this and the hand cursor, never an outline.</summary>
-    [Range(0f, 1f)]
-    public float paperHoverLift = 0.3f;
 
     /// <summary>How long the outline takes to fade in and to fade out (seconds; a cut under Reduced Motion): it never pops on or off.</summary>
     [Min(0f)]

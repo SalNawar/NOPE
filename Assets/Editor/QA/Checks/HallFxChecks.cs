@@ -20,6 +20,10 @@ public static class HallFxChecks
     [GateCheck("city.weather.rain.direction", "CITY", GateKind.Play)]
     public static GateResult RainDirection() => GateResults.Require("city.weather.rain.direction", "CITY", "city_weather.seq.rain_fall.rain");
 
+    /// <summary>look-city (D64): every look_city recording, desk view windows and city view, day, rain and night, passes flicker (the editor run).</summary>
+    [GateCheck("lookcity.flicker", "CITY", GateKind.Play)]
+    public static GateResult LookCityFlicker() => GateResults.Require("lookcity.flicker", "CITY", "look_city.seq.lc_*.flicker");
+
     /// <summary>The Helix monitor before and after a drop, under and out of the warning, passes flicker (the editor run).</summary>
     [GateCheck("hallfx.helix.flicker", "HALL-FX", GateKind.Play)]
     public static GateResult HelixFlicker() => GateResults.Require("hallfx.helix.flicker", "HALL-FX", "hall_fx_helix.seq.*.flicker");

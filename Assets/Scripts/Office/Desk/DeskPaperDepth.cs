@@ -17,8 +17,8 @@ using UnityEngine;
 /// Under it lies a soft contact shadow in the cel kit's ink
 /// (PaperDepth.Shadow): tight at rest, and while its drag holds it up wider,
 /// softer and further to the bottom right, easing back when it is dropped
-/// (DeskConfigSO's shadow knobs); hovered, it lifts part of the way (D15:
-/// papers lift, HoverLift); darker the higher it lies in the papers' stack
+/// (DeskConfigSO's shadow knobs); hover never lifts it (desk-drag-feel R5;
+/// HoverLift stays for rigs); darker the higher it lies in the papers' stack
 /// (BUG-40c: DeskEvents.StackChanged, PaperDepth.RankStrength). A page turn
 /// flicks its loose sheets (Flick: D3 retires "the folder never bends"), and
 /// every bend it shows is reported (Bent) so the folder's printed rows ride it
@@ -295,7 +295,7 @@ public sealed class DeskPaperDepth : MonoBehaviour
         }
     }
 
-    /// <summary>The hover lift (D15: a paper under the pointer lifts, Papers, Please-style, and no outline is drawn on it): <paramref name="share"/> of a hold's shadow lift (0 lying; InteractionFeedbackSO.paperHoverLift), eased like a hold.</summary>
+    /// <summary>A lift of <paramref name="share"/> of a hold's shadow lift, eased like a hold (0 lying). Hover calls it only with 0 (desk-drag-feel R5, 2026-12-02); test rigs may call it.</summary>
     public void HoverLift(float share) => _hover = Mathf.Clamp01(share);
 
     /// <summary>The face's, the body's and the shadow's renderers (found once).</summary>
