@@ -647,6 +647,11 @@ public sealed class QaRunner : MonoBehaviour
         bool sampling = checkRest;
         if (sampling)
             StartCoroutine(SamplePictures(dragged, pictures, () => sampling, shaking));
+        // The desk's rest trace tells a let-go on a legal place from one past the mat or over a keep-out (desk-drag-feel R2 against R4).
+        bool traceWasOn = DropTrace.On;
+        int traceFrom = DropTrace.Entries.Count;
+        if (checkRest)
+            DropTrace.On = true;
         yield return Input.Play(path, i =>
         {
             // The sample queued on this frame is seen by the game on the next one.
@@ -666,6 +671,12 @@ public sealed class QaRunner : MonoBehaviour
         if (checkRest)
             yield return QaGame.Frames(s.n > 0 ? s.n : 45);
         sampling = false;
+        List<DropTrace> traced = DropTrace.Entries.Skip(Mathf.Min(traceFrom, DropTrace.Entries.Count)).ToList();
+        if (checkRest && !traceWasOn)
+        {
+            DropTrace.Entries.RemoveRange(Mathf.Min(traceFrom, DropTrace.Entries.Count), traced.Count);
+            DropTrace.On = false;
+        }
         if (fixedHere)
         {
             Time.captureFramerate = _dragRestoreRate ?? 0;
@@ -689,8 +700,14 @@ public sealed class QaRunner : MonoBehaviour
             yield break;
         }
         float moved = QaCameraMoves.To1080((rest.Value.center - atRelease.Value.center).magnitude, Screen.height);
-        Assert($"drop.{name}", Scenario.owner, moved <= limit, $"{moved:0.0} px after the release (max {limit:0.#})",
-            $"{dragged.name} ({kind}): released with its centre at {atRelease.Value.center}, at rest at {rest.Value.center}{(byRoot ? " (its root, both through the camera of now)" : string.Empty)}");
+        string where = $"{dragged.name} ({kind}): released with its centre at {atRelease.Value.center}, at rest at {rest.Value.center}{(byRoot ? " (its root, both through the camera of now)" : string.Empty)}";
+        if (traced.Count > 0 && traced.Any(e => !e.ReleaseLegal))
+            // desk-drag-feel R4 (2026-12-02): let go past the mat or over a keep-out, it glides to a legal rest; the f limit holds a legal let-go only (R2).
+            Assert($"drop.{name}", Scenario.owner, traced.All(e => e.RestLegal), $"{moved:0.0} px glide from a forbidden let-go to a {(traced.All(e => e.RestLegal) ? "legal" : "FORBIDDEN")} rest",
+                where + "; the desk's trace: " + string.Join("; ", traced.Select(e => $"{e.What} release {(e.ReleaseLegal ? "legal" : "forbidden")}, rest {(e.RestLegal ? "legal" : "forbidden")}")));
+        else
+            Assert($"drop.{name}", Scenario.owner, moved <= limit, $"{moved:0.0} px after the release (max {limit:0.#})",
+                where + (traced.Count == 0 ? "; no rest traced" : "; a legal let-go rests where let go (R2)"));
         bool carried = rootAtRelease != null && dragged != null && (dragged.transform.position - rootAtRelease.Value).magnitude > 0.001f;
         AssertJump(name, kind, dragged, pictures, pressFrame, releaseFrame, note, carried, shaking);
         AssertCovered("drop." + name + ".covered", dragged, 0.005f, note);

@@ -5,7 +5,7 @@
   "steps": [
     {
       "op": "note",
-      "text": "FOLD-01 (Saleh's playtest of 2026-10-28, point 4: 'You move the folder and it snaps somewhere else'; Papers, Please: a thing let go lies where it is let go). Day 1 and day 12, 1920x1080, the reading view and the office view. Each drop op asserts that the dropped thing's screen centre moves 8 px or less at 1080p after the release (more only where the step says why: a release over DETAIN or partly off the view). Each restTrace step writes the rest's keep-outs to rests.tsv (DropTrace) and asserts the rule's own move in px at 1080p. Screen fractions are from the bottom-left (QaRunner.Frac); rests.tsv and the stills are top-left. Round 2 (the verifier's F1 to F4): the drag holds a held thing wholly where it may rest (the reading view and the desk short of the back step's lip), so a release past the view's edge or over the back step rests where it is let go; a thing let go over the machine rail, its trays and tracks, or the tool pods on the left takes the least move clear of them (DeskPaintedMap.ShellStanding), eased and drawn above every prop on the way; each drop op also asserts drop.<name>.jump (the picture moves 1 px or less at the release) and drop.<name>.covered (nothing drawn hides 0.5% or more of the thing at rest)."
+      "text": "FOLD-01 (Saleh's playtest of 2026-10-28, point 4: 'You move the folder and it snaps somewhere else'; Papers, Please: a thing let go lies where it is let go). Day 1 and day 12, 1920x1080, the reading view and the office view. Each drop op asserts that the dropped thing's screen centre moves 8 px or less at 1080p after the release (more only where the step says why: a release over DETAIN or partly off the view). Each restTrace step writes the rest's keep-outs to rests.tsv (DropTrace) and asserts the rule's own move in px at 1080p. Screen fractions are from the bottom-left (QaRunner.Frac); rests.tsv and the stills are top-left. Round 2 (the verifier's F1 to F4): the drag holds a held thing wholly where it may rest (the reading view and the desk short of the back step's lip), so a release past the view's edge or over the back step rests where it is let go; a thing let go over the machine rail, its trays and tracks, or the tool pods on the left takes the least move clear of them (DeskPaintedMap.ShellStanding), eased and drawn above every prop on the way; each drop op also asserts drop.<name>.jump (the picture moves 1 px or less at the release) and drop.<name>.covered (nothing drawn hides 0.5% or more of the thing at rest). desk-drag-feel (2026-12-02, Saleh: 'invisible walls an snapping'): nothing clamps a carried thing any more, so Round 2's carry clamp is gone. A let-go wholly on the mat and over no keep-out rests where let go (R2: the f limit, 8 px). A let-go past the mat or over a keep-out (the counter, DETAIN, the rail, the tool pods) glides to a legal rest (R4): the drop and restTrace ops judge that rest (wholly on the mat, over no keep-out), not the glide's length (the desk's trace, DropTrace.ReleaseLegal and RestLegal)."
     },
     {
       "op": "title"
@@ -287,13 +287,25 @@
       "name": "passport_to_mat"
     },
     {
-      "op": "drop",
-      "text": "root",
+      "op": "note",
+      "text": "D81 (2026-12-01): a drop no longer tilts into the desk view, so the desk view is taken with Tab here (the steps below are placed in the desk view; before, they ran in the office view, over the counter, and only the carry clamp kept them on the desk)."
+    },
+    {
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "op": "note",
+      "text": "In the desk view the folder's screen point (its bounds' middle, 1174,243) misses the folder, so the press met nothing and the drop measured no move. The drag presses the shut folder's middle where the r step left it (1230,390 from the bottom left; its root is the spine); restTrace f 8 judges the rest (R2)."
+    },
+    {
+      "op": "drag",
       "name": "f_folder_over_passport",
       "path": "Plain",
-      "target": "Rulebook",
-      "x2": 0.485,
-      "y2": 0.349
+      "x": 0.6406,
+      "y": 0.3611,
+      "x2": 0.4656,
+      "y2": 0.2148
     },
     {
       "op": "restTrace",
@@ -306,8 +318,8 @@
       "name": "p_passport_over_folder",
       "path": "Plain",
       "target": "PaperTemplate(Clone)",
-      "x2": 0.47,
-      "y2": 0.42
+      "x2": 0.4727,
+      "y2": 0.1852
     },
     {
       "op": "restTrace",
@@ -320,8 +332,8 @@
       "name": "p_passport_mat_top",
       "path": "Plain",
       "target": "PaperTemplate(Clone)",
-      "x2": 0.66,
-      "y2": 0.55
+      "x2": 0.6425,
+      "y2": 0.5167
     },
     {
       "op": "restTrace",
@@ -357,8 +369,8 @@
       "name": "q_passport_back_to_mat_top",
       "path": "Plain",
       "target": "PaperTemplate(Clone)",
-      "x2": 0.66,
-      "y2": 0.55
+      "x2": 0.6425,
+      "y2": 0.5167
     },
     {
       "op": "restTrace",

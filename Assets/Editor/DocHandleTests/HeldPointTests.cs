@@ -6,7 +6,9 @@ using Object = UnityEngine.Object;
 
 /// <summary>
 /// FOLD-01 round 4 (Papers, Please: the point pressed on a paper stays under
-/// the pointer). G1: the desk surface's clamp holds the pressed point, not the
+/// the pointer). desk-drag-feel (2026-12-02, R1): a paper is no longer clamped
+/// while carried, so the pressed point stays under the pointer past the old
+/// clamp edge too (the G1 and P1 "further out" cases). Before: the desk surface's clamp held the pressed point, not the
 /// root, so a paper pressed on its near half can hang past the clamp's far
 /// edge while it grows at the counter's edge (round 3 clamped the root, and a
 /// passport stood still for 11 frames while the pointer moved 43.5 px on). A
@@ -111,11 +113,13 @@ public class HeldPointTests
     }
 
     [Test, Category("NeedsEditor")]
-    public void G1_APointerOffTheDesk_StopsThePressedPointAtTheClampsEdge()
+    public void G1_APointerOffTheDesk_KeepsThePressedPointUnderThePointerPastTheOldClampEdge()
     {
-        DeskDraggable drag = Follow(new Vector3(-0.2f, 0f, 0.43f), new Vector3(-0.2f, 0f, 0.62f), Grows);
+        var pointer = new Vector3(-0.2f, 0f, 0.62f);
+        DeskDraggable drag = Follow(new Vector3(-0.2f, 0f, 0.43f), pointer, Grows);
         Vector3 held = _dragObject.transform.position - drag.GrabOffset;
-        Assert.AreEqual(FarEdge, held.z, 1e-4f, "the pressed point stops at the clamp's edge; the paper hangs past it by its offset");
+        Assert.Greater(held.z, FarEdge + 0.1f, "no clamp during the carry (desk-drag-feel R1, 2026-12-02: no invisible walls): the old rule stopped it at the clamp's far edge");
+        Assert.Less(Vector3.Distance(held, pointer), 1e-4f, "the pressed point stays under the pointer off the desk; the release decides where it lies");
     }
 
     [Test, Category("NeedsEditor")]
@@ -154,14 +158,16 @@ public class HeldPointTests
     }
 
     [Test, Category("NeedsEditor")]
-    public void P1_APointerGoingFurtherOutThanThePress_StopsThePressedPointWhereItWasPressed()
+    public void P1_APointerGoingFurtherOutThanThePress_MovesThePaperFurtherOutWithThePointer()
     {
         var root = new Vector3(0f, 0f, -0.3669f);
         var pressed = new Vector3(0f, 0f, -0.5673f);
+        var pointer = new Vector3(0.05f, 0f, -0.62f);
         Assert.Less(pressed.z, NearEdge - 0.05f, "the press lies 6 cm past the clamp's near edge");
-        Drag(root, pressed, new Vector3(0.05f, 0f, -0.62f));
+        Drag(root, pressed, pointer);
         Vector3 at = _dragObject.transform.position;
-        Assert.AreEqual(root.z, at.z, 1e-4f, "the pressed point stops where it was pressed: the paper goes no further out, and never jumps in");
+        // desk-drag-feel R1 (2026-12-02, "invisible walls"): the old rule stopped the pressed point where it was pressed; now it goes on with the pointer.
+        Assert.AreEqual(root.z + (pointer.z - pressed.z), at.z, 1e-4f, "the paper goes further out exactly as far as the pointer, and never jumps in");
         Assert.AreEqual(0.05f, at.x, 1e-4f, "it still follows the pointer across");
     }
 
