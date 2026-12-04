@@ -300,8 +300,8 @@ public sealed class DeskDraggable : MonoBehaviour, IBeginDragHandler, IDragHandl
     /// <summary>The lowest angle (degrees) the eye sees a carried paper at: the office view sees the desk area's far edge at about 17 degrees, the desk view sees the desk at 45 or more.</summary>
     private const float MinView = 16f;
 
-    /// <summary>How fast a raised paper turns toward the eye past the threshold: 2 turns it to MinView and as much again, so it opens up (seen at 32 degrees at the horizon) instead of holding the far edge's grazing look (held-in-view run 2: x0.13 at the horizon with 1).</summary>
-    private const float TiltGain = 2f;
+    /// <summary>How fast a raised paper turns toward the eye past the threshold: 1.5 turns it to MinView and half as much again, so it opens up (seen at 24 degrees at the horizon) instead of holding the far edge's grazing look (held-in-view run 2: x0.13 at the horizon with 1; run 4: the folder x3.4 at the top left with 2).</summary>
+    private const float TiltGain = 1.5f;
 
     /// <summary>The rotation at the drag's start, the held point last raised, and whether the paper is tilted now (Raised).</summary>
     private Quaternion _carryTurn = Quaternion.identity;
