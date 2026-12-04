@@ -19,6 +19,7 @@
     { "op": "dayGate", "text": "results", "f": 120, "name": "d14_shift_ended" },
     { "op": "goHomeClick", "name": "d14", "f": 30 },
     { "op": "dayGate", "text": "home", "f": 120, "name": "d14_home_reached" },
+    { "op": "wait", "f": 2 },
     { "op": "qaHome", "name": "d14", "f": 120 },
     { "op": "flowSettled", "f": 120 },
     { "op": "dayGate", "text": "briefing", "n": 15, "f": 120, "name": "d14_next_day_reached" },
