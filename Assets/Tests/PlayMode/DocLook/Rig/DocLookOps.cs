@@ -553,6 +553,9 @@ public static partial class DocLookOps
             bool shut = (bool)QaGame.Field(cover, "_shut");
             if (shut != bookletShut.Value)
                 wrong.Add($"{paper.name} is {State(shut)}, the step checks it {State(bookletShut.Value)}");
+            // a counter paper's grab pad reaches 24 px past the sheet (GrabPad, a press anywhere near takes the paper): on a small
+            // shut passport it covers the hidden visa half. Fit it to the sheet alone, so the probe judges the page's own boxes.
+            paper.FitGrabPad(camera, 0f, 0f, null);
             float spine = (float)QaGame.Field(cover, "_spine");
             float bottom = -paper.Size.y / 2f, top = paper.Size.y / 2f;
             Probe(paper.name + " visa page", paper.Sheet.TransformPoint(new Vector3(0f, (spine + top) / 2f, 0f)), paper.transform, !bookletShut.Value, camera, wrong, ref probes);

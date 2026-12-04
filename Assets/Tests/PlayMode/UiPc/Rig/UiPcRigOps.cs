@@ -1326,8 +1326,15 @@ public static class UiPcRigOps
             yield return runner.Input.MoveTo(over.Value, 5);
             yield return Wheel(runner, -3f);
         }
-        yield return QaGame.Frames(5);
+        // the scroll glides to a row top once still for 0.15 s (TreeScrollRect.LateUpdate, d7542da): read the place it rests on, not one mid-glide
         Vector2 before = view.content.anchoredPosition;
+        for (float still = 0f, guard = 0f; still < 0.6f && guard < 10f; guard += Time.unscaledDeltaTime)
+        {
+            yield return null;
+            Vector2 now = view.content.anchoredPosition;
+            still = (now - before).sqrMagnitude < 0.01f ? still + Time.unscaledDeltaTime : 0f;
+            before = now;
+        }
         string chosen = orders.Chosen;
         int level = view.Level;
         yield return ClickObject(runner, minimise);
@@ -1377,13 +1384,29 @@ public static class UiPcRigOps
         int money = world.money;
         bool kept = scroll != null && (after - before).sqrMagnitude < 1f;
         bool inAccount = Shows(account.transform, AccountWindow.Amount(money));
+        // a minimised Orders is switched off and redraws when restored (OnEnable): judge the line a player sees on restoring it, then put the Account back in front
+        DesktopWindow ordersWindow = orders.Window, accountWindow = account.GetComponentInParent<DesktopWindow>(true);
+        bool hidden = ordersWindow != null && ordersWindow.IsMinimised;
+        if (hidden)
+        {
+            ordersWindow.Open();
+            yield return QaGame.Frames(3);
+        }
         TMP_Text wallet = (TMP_Text)QaGame.Field(orders, "walletText");
         bool inOrders = wallet != null && wallet.text == OrderLines.Wallet(world, RunManager.Instance.Library);
         OfficeReadouts readouts = QaGame.Find<OfficeReadouts>();
         TMP_Text credits = readouts != null ? (TMP_Text)QaGame.Field(readouts, "_creditsText") : null;
         bool inHud = credits != null && credits.text == money.ToString(CultureInfo.InvariantCulture);
+        string walletSeen = wallet != null ? wallet.text : "none";
+        if (hidden)
+        {
+            ordersWindow.Minimise();
+            if (accountWindow != null)
+                accountWindow.Open();
+            yield return QaGame.Frames(3);
+        }
         runner.Assert("balance", Owner, kept && inAccount && inOrders && inHud,
-            $"money {money}: Account {(inAccount ? "shows it" : "stale")} (scroll {before} -> {after}), Orders '{(wallet != null ? wallet.text : "none")}', office credits '{(credits != null ? credits.text : "no readout bound: OfficeReadouts has no credits text (the art's ReadoutCredits anchor nor the fallback HUD's)")}'",
+            $"money {money}: Account {(inAccount ? "shows it" : "stale")} (scroll {before} -> {after}), Orders '{walletSeen}', office credits '{(credits != null ? credits.text : "no readout bound: OfficeReadouts has no credits text (the art's ReadoutCredits anchor nor the fallback HUD's)")}'",
             "the wallet is the same everywhere and the Account follows it live without losing its place (BUG-58a, CODE-121)");
     }
 
