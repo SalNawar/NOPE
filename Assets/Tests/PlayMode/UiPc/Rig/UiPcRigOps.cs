@@ -1328,11 +1328,11 @@ public static class UiPcRigOps
         }
         // the scroll glides to a row top once still for 0.15 s (TreeScrollRect.LateUpdate, d7542da): read the place it rests on, not one mid-glide
         Vector2 before = view.content.anchoredPosition;
-        for (int still = 0, guard = 0; still < 20 && guard < 400; guard++)
+        for (float still = 0f, guard = 0f; still < 0.6f && guard < 10f; guard += Time.unscaledDeltaTime)
         {
             yield return null;
             Vector2 now = view.content.anchoredPosition;
-            still = (now - before).sqrMagnitude < 0.01f ? still + 1 : 0;
+            still = (now - before).sqrMagnitude < 0.01f ? still + Time.unscaledDeltaTime : 0f;
             before = now;
         }
         string chosen = orders.Chosen;
