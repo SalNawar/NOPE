@@ -329,13 +329,40 @@ public sealed class DeskDraggable : MonoBehaviour, IBeginDragHandler, IDragHandl
         float reach = eyeHeight / Mathf.Sin(MinView * Mathf.Deg2Rad);
         if (onPlane && Vector3.Distance(ray.origin, point) <= reach)
             return false;
-        raised = ray.GetPoint(reach);
+        raised = ray.GetPoint(Mathf.Min(reach, BeforeBooth(ray, up)));
         Vector3 toEye = (ray.origin - raised).normalized;
         float seen = Mathf.Asin(Mathf.Clamp(Vector3.Dot(toEye, up), -1f, 1f)) * Mathf.Rad2Deg;
         Vector3 axis = Vector3.Cross(up, Vector3.ProjectOnPlane(toEye, up));
         if (seen < MinView && axis.sqrMagnitude > 1e-8f)
             tilt = Quaternion.AngleAxis(TiltGain * (MinView - seen), axis.normalized);
         return true;
+    }
+
+    /// <summary>How far (metres, along the desk) in front of the booth's front a raised held point stays: more than half a paper or the shut folder, so none of it reaches behind the window frame.</summary>
+    private const float BoothMargin = 0.3f;
+
+    /// <summary>
+    /// The distance along <paramref name="ray"/> at which it comes BoothMargin
+    /// short of the booth's front (DeskSurface.BoothFront: its nearest corner,
+    /// measured along the desk away from the eye), so a raised paper is drawn
+    /// in front of the window frame and the bars (held-in-view run 2: at the
+    /// screen's top the paper hung behind the lintel); infinity without a booth.
+    /// </summary>
+    private float BeforeBooth(Ray ray, Vector3 up)
+    {
+        if (!(_surface.BoothFront is Bounds front))
+            return float.PositiveInfinity;
+        Vector3 away = Vector3.ProjectOnPlane(_camera.transform.forward + _camera.transform.up, up).normalized;
+        float along = Vector3.Dot(ray.direction, away);
+        if (along < 1e-3f)
+            return float.PositiveInfinity;
+        float depth = float.MaxValue;
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 c = new Vector3((i & 1) == 0 ? front.min.x : front.max.x, (i & 2) == 0 ? front.min.y : front.max.y, (i & 4) == 0 ? front.min.z : front.max.z);
+            depth = Mathf.Min(depth, Vector3.Dot(c - ray.origin, away));
+        }
+        return Mathf.Max(0.05f, (depth - BoothMargin) / along);
     }
 
     /// <summary>A tilted paper back to its rotation at the drag's start, about its raised held point (Raised).</summary>

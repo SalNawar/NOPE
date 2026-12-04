@@ -868,6 +868,9 @@ public sealed class OfficeSceneBinder : MonoBehaviour
                 CloseHallBehindBooth(hall.transform);
                 // The counter's floor and the desk's front apron close what a moving or taller view saw past the booth (the night pops, 2026-10-28).
                 BoothUnderlay.Install(paintedDesk.transform, BoothBars());
+                // A paper carried up past the desk stays in front of the booth's front (held-in-view, 2026-12-04).
+                if (surface != null)
+                    surface.BoothFront = BoothFront();
             }
             gameObject.AddComponent<AnimeHallShiftLink>().Configure(hall, config, TextOf(OfficeAnchorId.ReadoutDay), lights, traveller);
             gameObject.AddComponent<AnimeHallPortalLink>().Configure(hall, config, game, portalEffects, lights);
@@ -901,6 +904,20 @@ public sealed class OfficeSceneBinder : MonoBehaviour
             if (r.name == DeskPaintedMap.BoothBars)
                 return r;
         return null;
+    }
+
+    /// <summary>The painted booth's window frame and bars together (DeskPaintedMap.BoothFrame, BoothBars), world bounds; null when neither is there.</summary>
+    private Bounds? BoothFront()
+    {
+        Bounds? front = null;
+        foreach (Renderer r in paintedDesk.GetComponentsInChildren<Renderer>(true))
+            if (r.name == DeskPaintedMap.BoothFrame || r.name == DeskPaintedMap.BoothBars)
+            {
+                Bounds b = front ?? r.bounds;
+                b.Encapsulate(r.bounds);
+                front = b;
+            }
+        return front;
     }
 
     // -----------------------------
