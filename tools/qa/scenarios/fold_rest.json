@@ -295,11 +295,15 @@
       "key": "Tab"
     },
     {
-      "op": "drop",
-      "text": "root",
+      "op": "note",
+      "text": "In the desk view the folder's screen point (its bounds' middle, 1174,243) misses the folder, so the press met nothing and the drop measured no move. The drag presses the folder's root where the r step left it (1092,473 from the bottom left); restTrace f 8 judges the rest (R2)."
+    },
+    {
+      "op": "drag",
       "name": "f_folder_over_passport",
       "path": "Plain",
-      "target": "Rulebook",
+      "x": 0.5689,
+      "y": 0.4381,
       "x2": 0.4656,
       "y2": 0.2148
     },
