@@ -177,9 +177,9 @@ MonoBehaviour:
           centre: 0
         - field: 3
           value:
-            x0: 0.66813
+            x0: 0.6627
             y0: 0.579
-            x1: 0.93
+            x1: 0.962
             y1: 0.656
           label:
             x0: 0.515

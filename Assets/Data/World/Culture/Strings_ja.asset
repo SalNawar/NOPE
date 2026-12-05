@@ -3366,10 +3366,6 @@ MonoBehaviour:
     text: "\u30D9\u30C3\u30C9\u306B\u6A2A\u306B\u306A\u3063\u3066\u7720\u308D\u3046\u3002\u660E\u65E5\u306E\u30D6\u30EA\u30FC\u30D5\u30A3\u30F3\u30B0\u306F\u4ECA\u591C\u306E\u9078\u629E\u3092\u53CD\u6620\u3059\u308B\u3002"
     gloss: 0
     tier: 0
-  - key: home.sleep.radio
-    text: "\u30e9\u30b8\u30aa: \u300c{0}\u300d"
-    gloss: 0
-    tier: 0
   - key: adopt.title
     text: "\u76F8\u68D2\u3092\u8FCE\u3048\u308B"
     gloss: 0
