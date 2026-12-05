@@ -1,5 +1,56 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
+
+/// <summary>
+/// Breaks a right-to-left line into lines of a text box (<see cref="Width"/>, as
+/// <see cref="Measure"/> measures a visual line) before DisplayText shapes it,
+/// and remembers the last result: the same text at the same width is broken
+/// once, however often a typed line is rebuilt. The owner calls
+/// <see cref="Reset"/> when what Measure reads (font, size) changes.
+/// </summary>
+public sealed class LineWrap
+{
+    /// <summary>A visual line's width in the box's style now.</summary>
+    public readonly Func<string, float> Measure;
+
+    /// <summary>The box's text width in the same units; 0 or less: no break.</summary>
+    public float Width;
+
+    private string _logical;
+    private float _width;
+    private string _broken;
+    private readonly List<int> _sources = new List<int>();
+
+    public LineWrap(Func<string, float> measure) => Measure = measure;
+
+    /// <summary>Forgets the last result (the font or the size changed).</summary>
+    public void Reset() => _logical = null;
+
+    /// <summary>
+    /// <paramref name="logical"/> with a line break where it wraps
+    /// (ArabicShaper.WrapLogical); <paramref name="sources"/> (null skips it)
+    /// receives, per character of the result, its index in <paramref name="logical"/>.
+    /// With no width, no measure or no logical text it is returned as it is.
+    /// </summary>
+    public string Break(string logical, List<int> sources)
+    {
+        if (Width <= 0f || Measure == null || string.IsNullOrEmpty(logical))
+        {
+            for (int i = 0; sources != null && i < (logical?.Length ?? 0); i++)
+                sources.Add(i);
+            return logical;
+        }
+        if (_logical == null || Width != _width || _logical != logical)
+        {
+            _broken = ArabicShaper.WrapLogical(logical, Width, Measure, _sources);
+            _logical = logical;
+            _width = Width;
+        }
+        sources?.AddRange(_sources);
+        return _broken;
+    }
+}
 
 /// <summary>One tongue's look: its parsed glyph table (Pseudoscript), its direction and, for a living tongue, its real speech.</summary>
 public sealed class ForeignText
@@ -106,8 +157,8 @@ public static class DisplayText
     /// foreign form before). Right to left: the composed logical string
     /// through ArabicShaper.ToVisual.
     /// </summary>
-    public static string For(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion) =>
-        Compose(canonical, reveal, timing, reducedMotion, null);
+    public static string For(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion, LineWrap wrap = null) =>
+        Compose(canonical, reveal, timing, reducedMotion, null, wrap);
 
     /// <summary>
     /// True when For's text reads right to left: a right-to-left tongue's text
@@ -138,10 +189,10 @@ public static class DisplayText
     /// inside it keep their own order); a left-to-right text shows its first
     /// characters. Typed to the end (or past it), it is For's text.
     /// </summary>
-    public static string Typed(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion, int typed, string hideOpen, string hideClose)
+    public static string Typed(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion, int typed, string hideOpen, string hideClose, LineWrap wrap = null)
     {
         var sources = new List<int>();
-        string shown = Compose(canonical, reveal, timing, reducedMotion, sources);
+        string shown = Compose(canonical, reveal, timing, reducedMotion, sources, wrap);
         if (canonical == null || typed >= canonical.Length)
             return shown;
 
@@ -163,7 +214,7 @@ public static class DisplayText
     }
 
     /// <summary>For's text; <paramref name="sources"/> (null skips it) receives, per character of it, the index in <paramref name="canonical"/> of the character it shows.</summary>
-    private static string Compose(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion, List<int> sources)
+    private static string Compose(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion, List<int> sources, LineWrap wrap)
     {
         if (canonical == null)
             return string.Empty;
@@ -181,13 +232,17 @@ public static class DisplayText
             sources?.AddRange(logicalSources);
             return logical;
         }
+        // A box that wraps a visual string puts the end of the sentence on line 1: break the logical text first, then shape each line.
+        List<int> brokenSources = wrap != null && sources != null ? new List<int>() : null;
+        if (wrap != null)
+            logical = wrap.Break(logical, brokenSources);
         if (sources == null)
             return ArabicShaper.ToVisual(logical);
 
         var visualSources = new List<int>(logical.Length);
         string visual = ArabicShaper.ToVisual(logical, visualSources);
         foreach (int i in visualSources)
-            sources.Add(i >= 0 ? logicalSources[i] : -1); // a tag written again around a styled run comes from no letter (ArabicShaper)
+            sources.Add(i < 0 ? -1 : logicalSources[brokenSources != null ? brokenSources[i] : i]); // a tag written again around a styled run comes from no letter (ArabicShaper)
         return visual;
     }
 

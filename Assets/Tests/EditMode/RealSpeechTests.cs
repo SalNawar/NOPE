@@ -192,6 +192,65 @@ public class RealSpeechTests
         Assert.AreEqual(0, Visible(Typed(Line, reveal, 0)));
     }
 
+    private const string Long = "Home إلى Kingdom of Iraq (Modern), please. أريد أن أسمع المطر.";
+
+    private static Reveal LongReveal() => Reveal.Untranslated(Tongue(Arabic, true), Athens, Long);
+
+    /// <summary>A box that wraps the shaped text puts the end of the sentence on line 1; the wrap breaks the logical text first.</summary>
+    [Test]
+    public void ARealRightToLeftText_Wrapped_HasTheFirstWordsOnTheFirstLine()
+    {
+        Reveal reveal = LongReveal();
+        var wrap = new LineWrap(s => s.Length) { Width = 24f };
+        string[] lines = DisplayText.For(Line, reveal, Timing, false, wrap).Split('\n');
+        Assert.Greater(lines.Length, 1);
+        Assert.IsTrue(ArabicShaper.ToLogical(lines[0]).StartsWith("Home"), lines[0]);
+        Assert.IsTrue(ArabicShaper.ToLogical(lines[lines.Length - 1]).EndsWith("المطر."), "the end is on the last line");
+        Assert.AreEqual(ArabicShaper.ToVisual(Long), DisplayText.For(Line, reveal, Timing, false, new LineWrap(s => s.Length)), "no width, no break");
+        Assert.AreEqual(ArabicShaper.ToVisual(Long), DisplayText.For(Line, reveal, Timing, false), "no wrap object, as before");
+    }
+
+    /// <summary>The same wrapped line typed out: the characters keep their place, and the ones hidden are the last read, not the first.</summary>
+    [Test]
+    public void ARealRightToLeftText_Wrapped_TypesOutItsEndLast()
+    {
+        Reveal reveal = LongReveal();
+        var wrap = new LineWrap(s => s.Length) { Width = 24f };
+        string whole = DisplayText.For(Line, reveal, Timing, false, wrap);
+        Assert.AreEqual(whole, DisplayText.Typed(Line, reveal, Timing, false, Line.Length, "[", "]", wrap));
+        string typed = DisplayText.Typed(Line, reveal, Timing, false, 3, "[", "]", wrap);
+        Assert.AreEqual(whole, typed.Replace("[", "").Replace("]", ""), "the characters keep their place, breaks included");
+        int[] shown = VisiblePerLine(typed);
+        Assert.Greater(shown[0], 0, "the first words show");
+        Assert.AreEqual(0, shown[shown.Length - 1], "the last line is not typed yet");
+        StringAssert.Contains("Home", typed, "the first word is whole and shown");
+        Assert.AreEqual(0, Visible(DisplayText.Typed(Line, reveal, Timing, false, 0, "[", "]", wrap)));
+    }
+
+    /// <summary>The characters not hidden on each line of a typed form (a hidden run may cross a line break).</summary>
+    private static int[] VisiblePerLine(string typed)
+    {
+        var counts = new List<int> { 0 };
+        bool hidden = false;
+        foreach (char c in typed)
+        {
+            if (c == '[') hidden = true;
+            else if (c == ']') hidden = false;
+            else if (c == '\n') counts.Add(0);
+            else if (!hidden) counts[counts.Count - 1]++;
+        }
+        return counts.ToArray();
+    }
+
+    /// <summary>English (the translator owned) is left to right: the wrap is not used.</summary>
+    [Test]
+    public void APlainText_IsNeverWrappedByTheRightToLeftPath()
+    {
+        var wrap = new LineWrap(s => 1000f) { Width = 5f };
+        Assert.AreEqual(Line, DisplayText.For(Line, Reveal.Plain, Timing, false, wrap));
+        Assert.AreEqual(Line, DisplayText.For(Line, Reveal.Flipping(Tongue(Arabic, true, ("I come from {0}.", "أنا من {0}.")), 99f, Athens), Timing, false, wrap), "settled into English");
+    }
+
     [Test]
     public void Flipping_ShowsTheRealTextUntilTheFirstLetterFlips_ThenTheFlipRunsAsToday()
     {

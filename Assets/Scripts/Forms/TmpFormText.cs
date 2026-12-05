@@ -103,6 +103,22 @@ public sealed class TmpFormText : ITextMeasure
             text.text = laid;
     }
 
+    /// <summary>
+    /// A right-to-left text already in visual order (a form row whose text
+    /// DisplayText shaped: the interview record) wrapped to
+    /// <paramref name="width"/> as Unbreak does a logical one: its logical text
+    /// is broken into lines first, then each line is shaped, so line 1 holds
+    /// the first words. Any other text is left alone.
+    /// </summary>
+    public static void WrapVisual(TMP_Text text, float width)
+    {
+        if (text == null || width <= 0f || !ArabicShaper.IsVisual(text.text))
+            return;
+        string laid = string.Join("\n", ArabicShaper.Wrap(ArabicShaper.ToLogical(text.text), width, s => Width(text, s)));
+        if (laid != text.text)
+            text.text = laid;
+    }
+
     /// <summary>A single line's width in <paramref name="text"/>'s style now.</summary>
     private static float Width(TMP_Text text, string line) => text.GetPreferredValues(line, float.PositiveInfinity, float.PositiveInfinity).x;
 
