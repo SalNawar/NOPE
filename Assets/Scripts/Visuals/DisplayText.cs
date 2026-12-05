@@ -1,15 +1,23 @@
 using System.Collections.Generic;
 using System.Text;
 
-/// <summary>One tongue's look: its parsed glyph table (Pseudoscript) and its direction.</summary>
+/// <summary>One tongue's look: its parsed glyph table (Pseudoscript), its direction and, for a living tongue, its real speech.</summary>
 public sealed class ForeignText
 {
-    /// <summary>A tongue's look from its 26-cell table and whether its script reads right to left.</summary>
-    public ForeignText(IReadOnlyList<string> table, bool rightToLeft)
+    /// <summary>A tongue's look from its 26-cell table, whether its script reads right to left and its real speech (RealSpeech's table: key to text; null: the cipher only).</summary>
+    public ForeignText(IReadOnlyList<string> table, bool rightToLeft, IReadOnlyDictionary<string, string> speech = null)
     {
         Table = table;
         RightToLeft = rightToLeft;
+        Speech = speech;
     }
+
+    /// <summary>The tongue's real speech table (RealSpeech), or null for a tongue that shows the cipher.</summary>
+    public IReadOnlyDictionary<string, string> Speech { get; }
+
+    /// <summary>The real text of a line in this tongue (RealSpeech.Compose), or null when it has none: the cipher shows then.</summary>
+    public string Real(string text, IReadOnlyList<(int start, int length)> english, IReadOnlyList<(int start, int length, string name)> slots) =>
+        Speech == null ? null : RealSpeech.Compose(text, english, slots, Speech, Table);
 
     /// <summary>The 26 cells for a..z.</summary>
     public IReadOnlyList<string> Table { get; }
@@ -34,24 +42,25 @@ public enum RevealKind
 /// <summary>How a text shows: plain (canonical), untranslated (the foreign form), or flipping from the foreign form to canonical; its English spans (key words) always as they are.</summary>
 public readonly struct Reveal
 {
-    private Reveal(RevealKind kind, ForeignText foreign, float elapsed, IReadOnlyList<(int start, int length)> english)
+    private Reveal(RevealKind kind, ForeignText foreign, float elapsed, IReadOnlyList<(int start, int length)> english, string real)
     {
         Kind = kind;
         Foreign = foreign;
         Elapsed = elapsed;
         English = english;
+        Real = real;
     }
 
     /// <summary>The canonical text as it is.</summary>
     public static Reveal Plain => default;
 
-    /// <summary>The text in a tongue's glyphs, but for its English spans (null: none).</summary>
-    public static Reveal Untranslated(ForeignText foreign, IReadOnlyList<(int start, int length)> english = null) =>
-        new Reveal(RevealKind.Untranslated, foreign, 0f, english);
+    /// <summary>The text in a tongue's glyphs, but for its English spans (null: none); <paramref name="real"/> (null: none) is its real text, shown in place of the glyphs.</summary>
+    public static Reveal Untranslated(ForeignText foreign, IReadOnlyList<(int start, int length)> english = null, string real = null) =>
+        new Reveal(RevealKind.Untranslated, foreign, 0f, english, real);
 
-    /// <summary>The text <paramref name="elapsed"/> seconds into its flip; its English spans (null: none) never flip.</summary>
-    public static Reveal Flipping(ForeignText foreign, float elapsed, IReadOnlyList<(int start, int length)> english = null) =>
-        new Reveal(RevealKind.Flipping, foreign, elapsed, english);
+    /// <summary>The text <paramref name="elapsed"/> seconds into its flip; its English spans (null: none) never flip; <paramref name="real"/> (null: none) shows until the first letter flips.</summary>
+    public static Reveal Flipping(ForeignText foreign, float elapsed, IReadOnlyList<(int start, int length)> english = null, string real = null) =>
+        new Reveal(RevealKind.Flipping, foreign, elapsed, english, real);
 
     /// <summary>Plain, untranslated or flipping.</summary>
     public RevealKind Kind { get; }
@@ -64,6 +73,9 @@ public readonly struct Reveal
 
     /// <summary>The text's spans that stay English (start, length: its key words, DialogLine.English), or null for none.</summary>
     public IReadOnlyList<(int start, int length)> English { get; }
+
+    /// <summary>The line's real text in its tongue (ForeignText.Real; English spans filled in), or null: the glyphs show.</summary>
+    public string Real { get; }
 }
 
 /// <summary>
@@ -75,7 +87,9 @@ public readonly struct Reveal
 /// (Pseudoscript), but for its English spans (the key words, as they are); a
 /// flipping text turns into English letter by letter (FlipSequence), each
 /// glyph passing through scramble glyphs of its tongue while the English
-/// spans never change; reduced motion shows the English from the reveal. Right-to-left text is
+/// spans never change; reduced motion shows the English from the reveal. A
+/// line with a real text (Reveal.Real: a living tongue's table, RealSpeech)
+/// shows that text where it would show glyphs. Right-to-left text is
 /// composed in logical order and shaped by ArabicShaper; a line typing out
 /// shows its characters in reading order (Typed). Never pass its
 /// result to CompareController or CompareEvidence: evidence stays canonical.
@@ -103,6 +117,15 @@ public static class DisplayText
     /// </summary>
     public static bool ReadsRightToLeft(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion) =>
         ShowsForeign(canonical, reveal, timing, reducedMotion) && reveal.Foreign.RightToLeft;
+
+    /// <summary>
+    /// True when typing the line out must go through <see cref="Typed"/> (the
+    /// caller's invisible markup) and not a count of visible characters: the
+    /// text reads right to left, or shows a real text, which has its own length
+    /// (a count of the canonical characters would cut it short or run past it).
+    /// </summary>
+    public static bool TypesByMarkup(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion) =>
+        ReadsRightToLeft(canonical, reveal, timing, reducedMotion) || (ShowsForeign(canonical, reveal, timing, reducedMotion) && ShowsReal(canonical, reveal, timing, reducedMotion));
 
     /// <summary>
     /// For's text <paramref name="typed"/> characters into typing the line out,
@@ -152,7 +175,7 @@ public static class DisplayText
         }
 
         List<int> logicalSources = sources != null ? new List<int>(canonical.Length * 2) : null;
-        string logical = Logical(canonical, reveal, timing, reducedMotion, logicalSources);
+        string logical = ShowsReal(canonical, reveal, timing, reducedMotion) ? RealLogical(canonical, reveal.Real, logicalSources) : Logical(canonical, reveal, timing, reducedMotion, logicalSources);
         if (!reveal.Foreign.RightToLeft)
         {
             sources?.AddRange(logicalSources);
@@ -166,6 +189,29 @@ public static class DisplayText
         foreach (int i in visualSources)
             sources.Add(i >= 0 ? logicalSources[i] : -1); // a tag written again around a styled run comes from no letter (ArabicShaper)
         return visual;
+    }
+
+    /// <summary>
+    /// True when the real text shows: the reveal has one and the text is
+    /// untranslated, or flipping with no letter changed yet. Shortcut: once a
+    /// flip starts, its letters pass through the cipher (a real text has no
+    /// letter to letter map to the English); upgrade when the owner wants the
+    /// flip to run over the real text.
+    /// </summary>
+    private static bool ShowsReal(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion) =>
+        !string.IsNullOrEmpty(reveal.Real) && (reveal.Kind == RevealKind.Untranslated || Progress(canonical, reveal, timing, reducedMotion) == 0);
+
+    /// <summary>
+    /// The real text in logical order. Shortcut: character i is typed with
+    /// canonical character i * canonical length / real length, a monotonic
+    /// map (the two texts have no letter to letter map); upgrade when typing
+    /// must reach each English span at its canonical time.
+    /// </summary>
+    private static string RealLogical(string canonical, string real, List<int> sources)
+    {
+        for (int i = 0; sources != null && i < real.Length; i++)
+            sources.Add((int)((long)i * canonical.Length / real.Length));
+        return real;
     }
 
     /// <summary>

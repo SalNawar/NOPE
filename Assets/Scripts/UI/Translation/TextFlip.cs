@@ -17,9 +17,9 @@ using UnityEngine;
 /// next line or the release. A flipping text is rebuilt only when
 /// DisplayText.Progress changes, never per frame. A text typing out (the
 /// speech bubble, Type) shows its first characters in reading order: a
-/// left-to-right text by its visible count, a right-to-left one rebuilt with
-/// the characters not typed yet drawn clear in place (DisplayText.Typed; audit
-/// R2-001), only when the count changes. The right-to-left order of a
+/// left-to-right text by its visible count, a right-to-left one or a real text
+/// (its own length) rebuilt with the characters not typed yet drawn clear in
+/// place (DisplayText.Typed; audit R2-001), only when the count changes. The right-to-left order of a
 /// mixed line (a flip in progress) is DisplayText's (TEXT-LANG's) and is
 /// worked out for each written step.
 /// </summary>
@@ -93,7 +93,7 @@ public sealed class TextFlip
         if (!Running || _text == null)
             return false;
 
-        Reveal now = Reveal.Flipping(_reveal.Foreign, elapsed, _reveal.English);
+        Reveal now = Reveal.Flipping(_reveal.Foreign, elapsed, _reveal.English, _reveal.Real);
         int progress = DisplayText.Progress(_canonical, now, _tr.Speech.Timing, _tr.Speech.ReducedMotion);
         bool settled = DisplayText.Remaining(_canonical, now, _tr.Speech.Timing, _tr.Speech.ReducedMotion) <= 0f;
         if (progress != _progress || settled)
@@ -118,7 +118,7 @@ public sealed class TextFlip
             return;
 
         _typed = typed;
-        if (DisplayText.ReadsRightToLeft(_canonical, _shown, _tr.Speech.Timing, _tr.Speech.ReducedMotion))
+        if (DisplayText.TypesByMarkup(_canonical, _shown, _tr.Speech.Timing, _tr.Speech.ReducedMotion))
             Apply(_shown);
         else
             _text.maxVisibleCharacters = typed;
@@ -158,11 +158,11 @@ public sealed class TextFlip
             return;
         }
 
-        bool rightToLeft = DisplayText.ReadsRightToLeft(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion);
-        _text.text = rightToLeft
+        bool byMarkup = DisplayText.TypesByMarkup(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion);
+        _text.text = byMarkup
             ? DisplayText.Typed(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion, _typed, HideOpen, HideClose)
             : DisplayText.For(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion);
-        _text.maxVisibleCharacters = rightToLeft ? int.MaxValue : _typed;
+        _text.maxVisibleCharacters = byMarkup ? int.MaxValue : _typed;
     }
 
     /// <summary>

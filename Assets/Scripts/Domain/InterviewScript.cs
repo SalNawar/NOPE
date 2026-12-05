@@ -131,7 +131,7 @@ public static class InterviewScript
         string template = ClaimTemplate(wording, c);
         var fills = new Dictionary<string, string> { { Interview.PlaceToken, c.claimPlace } };
         lines.Add(new DialogLine(ClaimLineId, DialogSpeaker.Traveller, Interview.Fill(template, Interview.PlaceToken, c.claimPlace), null,
-                                 KeyWords.Spans(template, fills, c.keyWords)));
+                                 KeyWords.Spans(template, fills, c.keyWords), KeyWords.OpenSlots(template, fills, c.keyWords)));
         return lines;
     }
 
@@ -174,7 +174,8 @@ public static class InterviewScript
         string value = a != null ? a.value : null;
         var fills = new Dictionary<string, string> { { Interview.ValueToken, value }, { Interview.PlaceToken, c?.claimPlace } };
         string text = Interview.Fill(Interview.Fill(answer.text, Interview.ValueToken, value), Interview.PlaceToken, c?.claimPlace);
-        return DialogLine.Answer(answer.id, text, a, KeyWords.Spans(answer.text, fills, c?.keyWords, Interview.ValueToken));
+        return DialogLine.Answer(answer.id, text, a, KeyWords.Spans(answer.text, fills, c?.keyWords, Interview.ValueToken),
+                                 KeyWords.OpenSlots(answer.text, fills, c?.keyWords, Interview.ValueToken));
     }
 
     /// <summary>
@@ -417,7 +418,8 @@ public static class InterviewScript
                 { Interview.PlaceToken, fills[Interview.PlaceToken] }
             };
             choice.Lines.Add(new DialogLine(reply.id, DialogSpeaker.Traveller, Confrontations.Fill(reply.text, said), null,
-                                            KeyWords.Spans(reply.text, said, c != null ? c.keyWords : null)).WithGesture(TravellerPose.Objecting));
+                                            KeyWords.Spans(reply.text, said, c != null ? c.keyWords : null),
+                                            KeyWords.OpenSlots(reply.text, said, c != null ? c.keyWords : null)).WithGesture(TravellerPose.Objecting));
         }
         return choice;
     }
@@ -569,7 +571,8 @@ public static class InterviewScript
         string place = c != null ? c.claimPlace : null;
         var fills = new Dictionary<string, string> { { Interview.PlaceToken, place }, { Interview.DocumentToken, document } };
         string text = Interview.Fill(Interview.Fill(template, Interview.PlaceToken, place), Interview.DocumentToken, document);
-        return new DialogLine(line != null ? line.id : null, DialogSpeaker.Traveller, text, null, KeyWords.Spans(template, fills, c != null ? c.keyWords : null));
+        return new DialogLine(line != null ? line.id : null, DialogSpeaker.Traveller, text, null, KeyWords.Spans(template, fills, c != null ? c.keyWords : null),
+                              KeyWords.OpenSlots(template, fills, c != null ? c.keyWords : null));
     }
 
     /// <summary>An authored node as a runtime node: namespaced ids, the desk speaking each choice's label, the traveller's lines with their key-word spans.</summary>

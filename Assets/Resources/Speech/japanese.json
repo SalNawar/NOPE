@@ -1,0 +1,6117 @@
+[
+ {
+  "key": "One leisure departure to {0}, {1}.",
+  "en": "One leisure departure to [0:<place>], [1:please].",
+  "text": ""
+ },
+ {
+  "key": "One Debt Relief departure to {0}. I have a contract to work.",
+  "en": "One Debt Relief departure to [0:<place>]. I have a contract to work.",
+  "text": ""
+ },
+ {
+  "key": "{0}. Send me {1} to {2}.",
+  "en": "[0:Please]. Send me [1:home] to [2:<place>].",
+  "text": ""
+ },
+ {
+  "key": "{0}! Our anniversary. Well, mine. He left. Long story!",
+  "en": "[0:<place>]! Our anniversary. Well, mine. He left. Long story!",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My goat's been alone for days. Or centuries?",
+  "en": "[0:Home] to [1:<place>]. My goat's been alone for days. Or centuries?",
+  "text": ""
+ },
+ {
+  "key": "{0}. Leisure. Go.",
+  "en": "[0:<place>]. Leisure. Go.",
+  "text": ""
+ },
+ {
+  "key": "{0}. {1}. Now.",
+  "en": "[0:<place>]. [1:Home]. Now.",
+  "text": ""
+ },
+ {
+  "key": "{0}, {1}. Is it safe? They said it's safe. It's safe?",
+  "en": "[0:<place>], [1:please]. Is it safe? They said it's safe. It's safe?",
+  "text": ""
+ },
+ {
+  "key": "Debt Relief to {0}! A fresh start! Like the brochure!",
+  "en": "Debt Relief to [0:<place>]! A fresh start! Like the brochure!",
+  "text": ""
+ },
+ {
+  "key": "{0}. Somewhere with a view, and a better class of peasant.",
+  "en": "[0:<place>]. Somewhere with a view, and a better class of peasant.",
+  "text": ""
+ },
+ {
+  "key": "Return me to {0} at once. I was somebody there.",
+  "en": "Return me to [0:<place>] at once. I was somebody there.",
+  "text": ""
+ },
+ {
+  "key": "One leisure departure to {0}, as the notice words it.",
+  "en": "One leisure departure to [0:<place>], as the notice words it.",
+  "text": ""
+ },
+ {
+  "key": "Debt Relief to {0}. It's all in the contract. So am I.",
+  "en": "Debt Relief to [0:<place>]. It's all in the contract. So am I.",
+  "text": ""
+ },
+ {
+  "key": "Send me {0} to {1}. But first: what is a {2}?",
+  "en": "Send me [0:home] to [1:<place>]. But first: what is a [2:home]?",
+  "text": ""
+ },
+ {
+  "key": "Debt Relief to {0}! Mum did it, Gran did it. Tradition!",
+  "en": "Debt Relief to [0:<place>]! Mum did it, Gran did it. Tradition!",
+  "text": ""
+ },
+ {
+  "key": "{0}. Debt Relief. Contract's signed.",
+  "en": "[0:<place>]. Debt Relief. Contract's signed.",
+  "text": ""
+ },
+ {
+  "key": "Debt Relief to {0}. It's safe. The small print says so.",
+  "en": "Debt Relief to [0:<place>]. It's safe. The small print says so.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}? Now? Is it still there? Say it's there.",
+  "en": "[0:Home] to [1:<place>]? Now? Is it still there? Say it's there.",
+  "text": ""
+ },
+ {
+  "key": "{0}! Two weeks of sun and history! I bought the hat!",
+  "en": "[0:<place>]! Two weeks of sun and history! I bought the hat!",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}! What an adventure! Can't wait to tell everyone!",
+  "en": "[0:Home] to [1:<place>]! What an adventure! Can't wait to tell everyone!",
+  "text": ""
+ },
+ {
+  "key": "{0}, under contract. A temporary arrangement, naturally.",
+  "en": "[0:<place>], under contract. A temporary arrangement, naturally.",
+  "text": ""
+ },
+ {
+  "key": "Debt Relief to {0}, per clause one. I've read the rest.",
+  "en": "Debt Relief to [0:<place>], per clause one. I've read the rest.",
+  "text": ""
+ },
+ {
+  "key": "Return to {0}, per the displacement regulations.",
+  "en": "Return to [0:<place>], per the displacement regulations.",
+  "text": ""
+ },
+ {
+  "key": "{0}. A holiday. Apparently I'm owed one.",
+  "en": "[0:<place>]. A holiday. Apparently I'm owed one.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. If it's still there. Things usually aren't.",
+  "en": "[0:Home] to [1:<place>]. If it's still there. Things usually aren't.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. I left an equation unbalanced.",
+  "en": "[0:Home] to [1:<place>], [2:please]. I left an equation unbalanced.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. Quickly. I have letters to set.",
+  "en": "[0:Home] to [1:<place>]. Quickly. I have letters to set.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. I have a very large horse to finish.",
+  "en": "[0:Home] to [1:<place>], [2:please]. I have a very large horse to finish.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. It is almost Thursday.",
+  "en": "[0:Home] to [1:<place>], [2:please]. It is almost Thursday.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. I have a machine to ask a question.",
+  "en": "[0:Home] to [1:<place>], [2:please]. I have a machine to ask a question.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}! An engine needs my notes!",
+  "en": "[0:Home] to [1:<place>], [2:please]! An engine needs my notes!",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My statues are waiting. All of them.",
+  "en": "[0:Home] to [1:<place>]. My statues are waiting. All of them.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My barge is waiting, and it is gold.",
+  "en": "[0:Home] to [1:<place>]. My barge is waiting, and it is gold.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, if you {2}. My Citadel is half built.",
+  "en": "[0:Home] to [1:<place>], if you [2:please]. My Citadel is half built.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My army does not conquer the world on its own.",
+  "en": "[0:Home] to [1:<place>]. My army does not conquer the world on its own.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. My notes on your hall are done.",
+  "en": "[0:Home] to [1:<place>], [2:please]. My notes on your hall are done.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, if it is proper. My students are waiting.",
+  "en": "[0:Home] to [1:<place>], if it is proper. My students are waiting.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. The terrain there is more favourable.",
+  "en": "[0:Home] to [1:<place>]. The terrain there is more favourable.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My terracotta army is waiting.",
+  "en": "[0:Home] to [1:<place>]. My terracotta army is waiting.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. The Senate meets on the Ides. I may skip it.",
+  "en": "[0:Home] to [1:<place>]. The Senate meets on the Ides. I may skip it.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. Do not disturb my circles on the way out.",
+  "en": "[0:Home] to [1:<place>]. Do not disturb my circles on the way out.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. Twenty-four years away. Nobody will know me.",
+  "en": "[0:Home] to [1:<place>]. Twenty-four years away. Nobody will know me.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My riders wait for nobody but me.",
+  "en": "[0:Home] to [1:<place>]. My riders wait for nobody but me.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. Jupiter will not observe itself.",
+  "en": "[0:Home] to [1:<place>]. Jupiter will not observe itself.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My castle needs an eighth floor.",
+  "en": "[0:Home] to [1:<place>]. My castle needs an eighth floor.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. The wave will not draw itself.",
+  "en": "[0:Home] to [1:<place>], [2:please]. The wave will not draw itself.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. We have a court to keep.",
+  "en": "[0:Home] to [1:<place>]. We have a court to keep.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My laws apply there, as everywhere.",
+  "en": "[0:Home] to [1:<place>]. My laws apply there, as everywhere.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. Here I stand. Then I would like to go.",
+  "en": "[0:Home] to [1:<place>]. Here I stand. Then I would like to go.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. Then Vienna. Haydn is expecting me, poor man.",
+  "en": "[0:Home] to [1:<place>]. Then Vienna. Haydn is expecting me, poor man.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. The paper must go out before it is banned.",
+  "en": "[0:Home] to [1:<place>]. The paper must go out before it is banned.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My laws will not enforce themselves.",
+  "en": "[0:Home] to [1:<place>]. My laws will not enforce themselves.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. A block of marble is waiting for me.",
+  "en": "[0:Home] to [1:<place>]. A block of marble is waiting for me.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. The rain machines are ready for my next scene.",
+  "en": "[0:Home] to [1:<place>]. The rain machines are ready for my next scene.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, good clerk. The Globe opens at two.",
+  "en": "[0:Home] to [1:<place>], good clerk. The Globe opens at two.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. My barnacles need me.",
+  "en": "[0:Home] to [1:<place>], [2:please]. My barnacles need me.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. Time is relative. My lecture is not.",
+  "en": "[0:Home] to [1:<place>], [2:please]. Time is relative. My lecture is not.",
+  "text": ""
+ },
+ {
+  "key": "One honeymoon to {0}, {1}! Just me and the brochure!",
+  "en": "One honeymoon to [0:<place>], [1:please]! Just me and the brochure!",
+  "text": ""
+ },
+ {
+  "key": "Debt Relief to {0}. Never done this from this side.",
+  "en": "Debt Relief to [0:<place>]. Never done this from this side.",
+  "text": ""
+ },
+ {
+  "key": "{0}, under contract. The best the mills ever wrote.",
+  "en": "[0:<place>], under contract. The best the mills ever wrote.",
+  "text": ""
+ },
+ {
+  "key": "Debt Relief to {0}. The colliery. It's still open?",
+  "en": "Debt Relief to [0:<place>]. The colliery. It's still open?",
+  "text": ""
+ },
+ {
+  "key": "One Premium leisure departure to {0}, as worded.",
+  "en": "One Premium leisure departure to [0:<place>], as worded.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. The queen has a temple half built.",
+  "en": "[0:Home] to [1:<place>]. The queen has a temple half built.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. The Assembly meets tomorrow.",
+  "en": "[0:Home] to [1:<place>], [2:please]. The Assembly meets tomorrow.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. The archive needs me.",
+  "en": "[0:Home] to [1:<place>]. The archive needs me.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. The caliph wants a song.",
+  "en": "[0:Home] to [1:<place>]. The caliph wants a song.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My school opens on Monday.",
+  "en": "[0:Home] to [1:<place>]. My school opens on Monday.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. The salon meets on Thursday.",
+  "en": "[0:Home] to [1:<place>]. The salon meets on Thursday.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. I miss the sea.",
+  "en": "[0:Home] to [1:<place>], [2:please]. I miss the sea.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My crew is waiting at Cinecitta.",
+  "en": "[0:Home] to [1:<place>]. My crew is waiting at Cinecitta.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. The station needs me.",
+  "en": "[0:Home] to [1:<place>], [2:please]. The station needs me.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. My students are waiting.",
+  "en": "[0:Home] to [1:<place>]. My students are waiting.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. The institute needs me.",
+  "en": "[0:Home] to [1:<place>], [2:please]. The institute needs me.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}, {2}. I want to hear the rain.",
+  "en": "[0:Home] to [1:<place>], [2:please]. I want to hear the rain.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. The school of languages opens soon.",
+  "en": "[0:Home] to [1:<place>]. The school of languages opens soon.",
+  "text": ""
+ },
+ {
+  "key": "{0} to {1}. The loom works need me.",
+  "en": "[0:Home] to [1:<place>]. The loom works need me.",
+  "text": ""
+ },
+ {
+  "key": "{0}",
+  "en": "[0:<place>]",
+  "text": ""
+ },
+ {
+  "key": "Here you are.",
+  "en": "Here you are.",
+  "text": ""
+ },
+ {
+  "key": "Here.",
+  "en": "Here.",
+  "text": ""
+ },
+ {
+  "key": "Face up, top edge first, as the sign above you requires.",
+  "en": "Face up, top edge first, as the sign above you requires.",
+  "text": ""
+ },
+ {
+  "key": "Here you go! Sorry about the crease, I sat on it. Twice.",
+  "en": "Here you go! Sorry about the crease, I sat on it. Twice.",
+  "text": ""
+ },
+ {
+  "key": "Here. Is it the right one? It's the right one. Is it?",
+  "en": "Here. Is it the right one? It's the right one. Is it?",
+  "text": ""
+ },
+ {
+  "key": "Here you go! Isn't paperwork fun? Everything in its box!",
+  "en": "Here you go! Isn't paperwork fun? Everything in its box!",
+  "text": ""
+ },
+ {
+  "key": "Take it. Mind the fingerprints; they're mine.",
+  "en": "Take it. Mind the fingerprints; they're mine.",
+  "text": ""
+ },
+ {
+  "key": "Here. It's probably wrong.",
+  "en": "Here. It's probably wrong.",
+  "text": ""
+ },
+ {
+  "key": "Take it. But ask yourself first: what is a paper?",
+  "en": "Take it. But ask yourself first: what is a paper?",
+  "text": ""
+ },
+ {
+  "key": "Here. I checked each figure. Twice, and then by another method.",
+  "en": "Here. I checked each figure. Twice, and then by another method.",
+  "text": ""
+ },
+ {
+  "key": "Here. Careful. Paper matters. More than people think.",
+  "en": "Here. Careful. Paper matters. More than people think.",
+  "text": ""
+ },
+ {
+  "key": "Here. Forgive the drawings in the margin. I cannot help it.",
+  "en": "Here. Forgive the drawings in the margin. I cannot help it.",
+  "text": ""
+ },
+ {
+  "key": "Here. Take it carefully. People queue for my signature.",
+  "en": "Here. Take it carefully. People queue for my signature.",
+  "text": ""
+ },
+ {
+  "key": "Here. The procedure seems quite mechanical. I like that.",
+  "en": "Here. The procedure seems quite mechanical. I like that.",
+  "text": ""
+ },
+ {
+  "key": "Here! In my own hand! I do love a form. So many little boxes!",
+  "en": "Here! In my own hand! I do love a form. So many little boxes!",
+  "text": ""
+ },
+ {
+  "key": "Here. You may keep a copy. I have it carved in several temples.",
+  "en": "Here. You may keep a copy. I have it carved in several temples.",
+  "text": ""
+ },
+ {
+  "key": "Here. In Alexandria, {0} are carried to me on a cushion.",
+  "en": "Here. In Alexandria, [0:papers] are carried to me on a cushion.",
+  "text": ""
+ },
+ {
+  "key": "Here. Take your time. Patience wins more cities than siege engines.",
+  "en": "Here. Take your time. Patience wins more cities than siege engines.",
+  "text": ""
+ },
+ {
+  "key": "Here. Quickly. I have an empire to start before lunch.",
+  "en": "Here. Quickly. I have an empire to start before lunch.",
+  "text": ""
+ },
+ {
+  "key": "Here. A document has four causes. Yours has at least two.",
+  "en": "Here. A document has four causes. Yours has at least two.",
+  "text": ""
+ },
+ {
+  "key": "Here. Handed with both hands, as is correct.",
+  "en": "Here. Handed with both hands, as is correct.",
+  "text": ""
+ },
+ {
+  "key": "Here. Know your {0} and know your clerk, and you need not fear.",
+  "en": "Here. Know your [0:papers] and know your clerk, and you need not fear.",
+  "text": ""
+ },
+ {
+  "key": "Here. One form, one standard. As it should be everywhere.",
+  "en": "Here. One form, one standard. As it should be everywhere.",
+  "text": ""
+ },
+ {
+  "key": "Here. I came, I saw, I handed it over.",
+  "en": "Here. I came, I saw, I handed it over.",
+  "text": ""
+ },
+ {
+  "key": "Here. Give me a place to stand and I will stamp it myself.",
+  "en": "Here. Give me a place to stand and I will stamp it myself.",
+  "text": ""
+ },
+ {
+  "key": "Here. I have seen stranger {0}. Paper money, for one.",
+  "en": "Here. I have seen stranger [0:papers]. Paper money, for one.",
+  "text": ""
+ },
+ {
+  "key": "Here. I cannot read it. That has never stopped me.",
+  "en": "Here. I cannot read it. That has never stopped me.",
+  "text": ""
+ },
+ {
+  "key": "Here. I dropped two copies from a tower. They landed together.",
+  "en": "Here. I dropped two copies from a tower. They landed together.",
+  "text": ""
+ },
+ {
+  "key": "Here. Quickly. I conquer faster than I read.",
+  "en": "Here. Quickly. I conquer faster than I read.",
+  "text": ""
+ },
+ {
+  "key": "Here. I signed it with my newest name. I have many.",
+  "en": "Here. I signed it with my newest name. I have many.",
+  "text": ""
+ },
+ {
+  "key": "Here. We do not usually hand things over. Mark it.",
+  "en": "Here. We do not usually hand things over. Mark it.",
+  "text": ""
+ },
+ {
+  "key": "Here. A body at rest. Now a body in motion. Thank you.",
+  "en": "Here. A body at rest. Now a body in motion. Thank you.",
+  "text": ""
+ },
+ {
+  "key": "Here. Do not nail it to anything, {0}. I have done enough of that.",
+  "en": "Here. Do not nail it to anything, [0:please]. I have done enough of that.",
+  "text": ""
+ },
+ {
+  "key": "Here. Mind the ink. I write while I walk.",
+  "en": "Here. Mind the ink. I write while I walk.",
+  "text": ""
+ },
+ {
+  "key": "Here. Note the means of production: a pen. Mine.",
+  "en": "Here. Note the means of production: a pen. Mine.",
+  "text": ""
+ },
+ {
+  "key": "Here. Check it against my laws. Law {0} is very strict.",
+  "en": "Here. Check it against my laws. Law [0:1] is very strict.",
+  "text": ""
+ },
+ {
+  "key": "Here. Careful, my hands are full of marble dust.",
+  "en": "Here. Careful, my hands are full of marble dust.",
+  "text": ""
+ },
+ {
+  "key": "Here. Every paper tells a different story. Like my films.",
+  "en": "Here. Every paper tells a different story. Like my films.",
+  "text": ""
+ },
+ {
+  "key": "Here. Read it as you would a sonnet. Slowly, with feeling.",
+  "en": "Here. Read it as you would a sonnet. Slowly, with feeling.",
+  "text": ""
+ },
+ {
+  "key": "Here. Pardon the beetle. It was in my pocket.",
+  "en": "Here. Pardon the beetle. It was in my pocket.",
+  "text": ""
+ },
+ {
+  "key": "Here. If you move fast enough, it is already stamped.",
+  "en": "Here. If you move fast enough, it is already stamped.",
+  "text": ""
+ },
+ {
+  "key": "Here you go! I laminated it! Well, I meant to!",
+  "en": "Here you go! I laminated it! Well, I meant to!",
+  "text": ""
+ },
+ {
+  "key": "Here. You know the drill. So did I.",
+  "en": "Here. You know the drill. So did I.",
+  "text": ""
+ },
+ {
+  "key": "Here. Read it slowly. Or quickly. Whatever suits a busy clerk.",
+  "en": "Here. Read it slowly. Or quickly. Whatever suits a busy clerk.",
+  "text": ""
+ },
+ {
+  "key": "Here. Is it all there? I counted twice. Three times.",
+  "en": "Here. Is it all there? I counted twice. Three times.",
+  "text": ""
+ },
+ {
+  "key": "Here. Take your time. I always do.",
+  "en": "Here. Take your time. I always do.",
+  "text": ""
+ },
+ {
+  "key": "My {0}. The seal is the queen's own. Mind the corners.",
+  "en": "My [0:papers]. The seal is the queen's own. Mind the corners.",
+  "text": ""
+ },
+ {
+  "key": "Here. Read them closely. I wrote half of them myself.",
+  "en": "Here. Read them closely. I wrote half of them myself.",
+  "text": ""
+ },
+ {
+  "key": "My {0}. Every character checked twice.",
+  "en": "My [0:papers]. Every character checked twice.",
+  "text": ""
+ },
+ {
+  "key": "My {0}. Sing them back to me if you like.",
+  "en": "My [0:papers]. Sing them back to me if you like.",
+  "text": ""
+ },
+ {
+  "key": "Here. And a copy of my poems, for your desk.",
+  "en": "Here. And a copy of my poems, for your desk.",
+  "text": ""
+ },
+ {
+  "key": "My {0}. The ermine has none. I asked.",
+  "en": "My [0:papers]. The ermine has none. I asked.",
+  "text": ""
+ },
+ {
+  "key": "Here. They smell a little of the sea.",
+  "en": "Here. They smell a little of the sea.",
+  "text": ""
+ },
+ {
+  "key": "My {0}. Do you like them? I drew on the back.",
+  "en": "My [0:papers]. Do you like them? I drew on the back.",
+  "text": ""
+ },
+ {
+  "key": "My {0}. All measured, all in order.",
+  "en": "My [0:papers]. All measured, all in order.",
+  "text": ""
+ },
+ {
+  "key": "Here. Read them in any metre you like.",
+  "en": "Here. Read them in any metre you like.",
+  "text": ""
+ },
+ {
+  "key": "My {0}. {1} count them. I always do.",
+  "en": "My [0:papers]. [1:Please] count them. I always do.",
+  "text": ""
+ },
+ {
+  "key": "Here. The paper is a little wet. It rained.",
+  "en": "Here. The paper is a little wet. It rained.",
+  "text": ""
+ },
+ {
+  "key": "My {0}. Translated, checked and in order.",
+  "en": "My [0:papers]. Translated, checked and in order.",
+  "text": ""
+ },
+ {
+  "key": "My {0}. If one is wrong, stop and ask why.",
+  "en": "My [0:papers]. If one is wrong, stop and ask why.",
+  "text": ""
+ },
+ {
+  "key": "{0} waiver, it's the Premium unit! My cousin went Economy once. We don't talk about him.",
+  "en": "[0:No] waiver, it's the Premium unit! My cousin went Economy once. We don't talk about him.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Do I need one? It's Premium. Premium never fails. Does it?",
+  "en": "A waiver? Do I need one? It's Premium. Premium never fails. Does it?",
+  "text": ""
+ },
+ {
+  "key": "A waiver? My transponder has people for that.",
+  "en": "A waiver? My transponder has people for that.",
+  "text": ""
+ },
+ {
+  "key": "Premium units are exempt from the {0}. It's on the back of the form.",
+  "en": "Premium units are exempt from the [0:<document>]. It's on the back of the form.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I had a basket once. The goat ate it.",
+  "en": "A ticket? I had a basket once. The goat ate it.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Nobody waived anything. The sky just opened. Rude, honestly.",
+  "en": "A waiver? Nobody waived anything. The sky just opened. Rude, honestly.",
+  "text": ""
+ },
+ {
+  "key": "Oh, the waiver! I meant to, then my sister rang, and then...",
+  "en": "Oh, the waiver! I meant to, then my sister rang, and then...",
+  "text": ""
+ },
+ {
+  "key": "Intake? {0}, {1}, I'm going. Out. Away. Big difference!",
+  "en": "Intake? [0:No], [1:no], I'm going. Out. Away. Big difference!",
+  "text": ""
+ },
+ {
+  "key": "A return order? I've got a return booking! Is that one of those? It's pink.",
+  "en": "A return order? I've got a return booking! Is that one of those? It's pink.",
+  "text": ""
+ },
+ {
+  "key": "Premium. {0}.",
+  "en": "Premium. [0:No].",
+  "text": ""
+ },
+ {
+  "key": "Ticket. Didn't pack. Sky opened.",
+  "en": "Ticket. Didn't pack. Sky opened.",
+  "text": ""
+ },
+ {
+  "key": "Waiver. Never signed one. Never asked.",
+  "en": "Waiver. Never signed one. Never asked.",
+  "text": ""
+ },
+ {
+  "key": "Forgot it. Next question.",
+  "en": "Forgot it. Next question.",
+  "text": ""
+ },
+ {
+  "key": "Leaving. Not arriving.",
+  "en": "Leaving. Not arriving.",
+  "text": ""
+ },
+ {
+  "key": "Got a return booking. Same thing.",
+  "en": "Got a return booking. Same thing.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Was I meant to pack? Nobody said the sky packs you.",
+  "en": "A ticket? Was I meant to pack? Nobody said the sky packs you.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Did I sign something? I don't remember signing. Is that bad?",
+  "en": "A waiver? Did I sign something? I don't remember signing. Is that bad?",
+  "text": ""
+ },
+ {
+  "key": "The waiver. Oh {0}. Oh {1}. It's on the kitchen table. Isn't it.",
+  "en": "The waiver. Oh [0:no]. Oh [1:no]. It's on the kitchen table. Isn't it.",
+  "text": ""
+ },
+ {
+  "key": "An intake declaration? Am I arriving? I thought I was leaving. Am I?",
+  "en": "An intake declaration? Am I arriving? I thought I was leaving. Am I?",
+  "text": ""
+ },
+ {
+  "key": "A return order? I have a return booking. Is that worse? Is it better?",
+  "en": "A return order? I have a return booking. Is that worse? Is it better?",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Oh, it's Premium! Like the advert: travel without a care!",
+  "en": "A waiver? Oh, it's Premium! Like the advert: travel without a care!",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I came with nothing! Travelling light! Very modern!",
+  "en": "A ticket? I came with nothing! Travelling light! Very modern!",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I never waive anything! I say {0} to everything!",
+  "en": "A waiver? I never waive anything! I say [0:yes] to everything!",
+  "text": ""
+ },
+ {
+  "key": "Oops! Left it at {0}! {1}'s lovely, though!",
+  "en": "Oops! Left it at [0:home]! [1:Home]'s lovely, though!",
+  "text": ""
+ },
+ {
+  "key": "An intake declaration? I'm going out, not in! Out is the fun way!",
+  "en": "An intake declaration? I'm going out, not in! Out is the fun way!",
+  "text": ""
+ },
+ {
+  "key": "A return order? I've got a return booking! Round trip! The best kind!",
+  "en": "A return order? I've got a return booking! Round trip! The best kind!",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I travel with staff. The staff did not come.",
+  "en": "A ticket? I travel with staff. The staff did not come.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I waive nothing. I am waved through.",
+  "en": "A waiver? I waive nothing. I am waved through.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? My secretary handles those. I am between secretaries.",
+  "en": "A waiver? My secretary handles those. I am between secretaries.",
+  "text": ""
+ },
+ {
+  "key": "An intake declaration? I don't arrive. I make an entrance, and this is an exit.",
+  "en": "An intake declaration? I don't arrive. I make an entrance, and this is an exit.",
+  "text": ""
+ },
+ {
+  "key": "A return order? I shall return when I choose. I have a booking for that.",
+  "en": "A return order? I shall return when I choose. I have a booking for that.",
+  "text": ""
+ },
+ {
+  "key": "The displaced are not required to carry a ticket. I checked. Twice.",
+  "en": "The displaced are not required to carry a ticket. I checked. Twice.",
+  "text": ""
+ },
+ {
+  "key": "{0} waiver: none was offered at the time of displacement. Note that.",
+  "en": "[0:No] waiver: none was offered at the time of displacement. Note that.",
+  "text": ""
+ },
+ {
+  "key": "I don't have it. I know. I've already filed a complaint about myself.",
+  "en": "I don't have it. I know. I've already filed a complaint about myself.",
+  "text": ""
+ },
+ {
+  "key": "Intake declarations are for arrivals. I am a departure. Section one.",
+  "en": "Intake declarations are for arrivals. I am a departure. Section one.",
+  "text": ""
+ },
+ {
+  "key": "A return order is issued on return. I have not yet returned.",
+  "en": "A return order is issued on return. I have not yet returned.",
+  "text": ""
+ },
+ {
+  "key": "Premium unit. They never fail, I'm told. I'm told a lot of things.",
+  "en": "Premium unit. They never fail, I'm told. I'm told a lot of things.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? The sky didn't give me time to pack. Nothing does.",
+  "en": "A ticket? The sky didn't give me time to pack. Nothing does.",
+  "text": ""
+ },
+ {
+  "key": "{0} waiver. Nobody asked. Nobody ever asks.",
+  "en": "[0:No] waiver. Nobody asked. Nobody ever asks.",
+  "text": ""
+ },
+ {
+  "key": "Didn't bring it. Of course I didn't.",
+  "en": "Didn't bring it. Of course I didn't.",
+  "text": ""
+ },
+ {
+  "key": "Intake? I'm leaving. Leaving's the one thing I'm good at.",
+  "en": "Intake? I'm leaving. Leaving's the one thing I'm good at.",
+  "text": ""
+ },
+ {
+  "key": "A return order? I've got a return booking. We'll see.",
+  "en": "A return order? I've got a return booking. We'll see.",
+  "text": ""
+ },
+ {
+  "key": "A ticket lists what one carries. I carry only questions.",
+  "en": "A ticket lists what one carries. I carry only questions.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Can one waive what one never had?",
+  "en": "A waiver? Can one waive what one never had?",
+  "text": ""
+ },
+ {
+  "key": "A ticket? What I carry is on {0} list. It is a method.",
+  "en": "A ticket? What I carry is on [0:no] list. It is a method.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? One cannot waive a quantity one never had.",
+  "en": "A waiver? One cannot waive a quantity one never had.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I had tools. Did I have tools? I had tools.",
+  "en": "A ticket? I had tools. Did I have tools? I had tools.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I signed nothing. I sign nothing. Lawyers everywhere.",
+  "en": "A waiver? I signed nothing. I sign nothing. Lawyers everywhere.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I carry notebooks. They were in my other coat.",
+  "en": "A ticket? I carry notebooks. They were in my other coat.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I have sketched many machines. None for signing things.",
+  "en": "A waiver? I have sketched many machines. None for signing things.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? My orchestra carries everything. My orchestra is not here.",
+  "en": "A ticket? My orchestra carries everything. My orchestra is not here.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I waive nothing. Ask any concert promoter.",
+  "en": "A waiver? I waive nothing. Ask any concert promoter.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I carried a pencil and a problem. Both are gone.",
+  "en": "A ticket? I carried a pencil and a problem. Both are gone.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Logically, I never agreed to anything.",
+  "en": "A waiver? Logically, I never agreed to anything.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Heavens, {0}. I came as I was. As one does.",
+  "en": "A ticket? Heavens, [0:no]. I came as I was. As one does.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? {0} one asked me to sign anything. How rude of the sky.",
+  "en": "A waiver? [0:No] one asked me to sign anything. How rude of the sky.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Two hundred chariots and a very large statue of me.",
+  "en": "A ticket? Two hundred chariots and a very large statue of me.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I wrote the first peace treaty. I do not sign other people's.",
+  "en": "A waiver? I wrote the first peace treaty. I do not sign other people's.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A carpet. Do not ask what was in it.",
+  "en": "A ticket? A carpet. Do not ask what was in it.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I am a queen. I waive, I do not sign.",
+  "en": "A waiver? I am a queen. I waive, I do not sign.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A horse, a sword and a book of poetry.",
+  "en": "A ticket? A horse, a sword and a book of poetry.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I keep my word without one. It has been enough so far.",
+  "en": "A waiver? I keep my word without one. It has been enough so far.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? One horse. His name is Bucephalus. He is outside.",
+  "en": "A ticket? One horse. His name is Bucephalus. He is outside.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I cut through knots. I do not sign them.",
+  "en": "A waiver? I cut through knots. I do not sign them.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Notes on animals, plants, stars and your desk.",
+  "en": "A ticket? Notes on animals, plants, stars and your desk.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? First define the waiver. Then we may discuss it.",
+  "en": "A waiver? First define the waiver. Then we may discuss it.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Books of songs and rites. And my students' homework.",
+  "en": "A ticket? Books of songs and rites. And my students' homework.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Is it proper to waive one's duty? Let us think on it.",
+  "en": "A waiver? Is it proper to waive one's duty? Let us think on it.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Thirteen chapters on bamboo. Nothing else is needed.",
+  "en": "A ticket? Thirteen chapters on bamboo. Nothing else is needed.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? The best victory is the one that needs {0} signature.",
+  "en": "A waiver? The best victory is the one that needs [0:no] signature.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Eight thousand clay soldiers. They are being made.",
+  "en": "A ticket? Eight thousand clay soldiers. They are being made.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I am searching for an elixir of life. Waivers are for others.",
+  "en": "A waiver? I am searching for an elixir of life. Waivers are for others.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Eight legions. They are waiting at the Rubicon.",
+  "en": "A ticket? Eight legions. They are waiting at the Rubicon.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? The die is cast. I do not sign after the die.",
+  "en": "A waiver? The die is cast. I do not sign after the die.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A compass, a lever and a crown I must weigh.",
+  "en": "A ticket? A compass, a lever and a crown I must weigh.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Is it heavier than water? Let me check.",
+  "en": "A waiver? Is it heavier than water? Let me check.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Silk, spices and a gold tablet from the Khan.",
+  "en": "A ticket? Silk, spices and a gold tablet from the Khan.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? At the Khan's court, a gold tablet was enough.",
+  "en": "A waiver? At the Khan's court, a gold tablet was enough.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A horse, a bow and an empire.",
+  "en": "A ticket? A horse, a bow and an empire.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? My law is the Yassa. It has {0} waivers.",
+  "en": "A waiver? My law is the Yassa. It has [0:no] waivers.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? One telescope and my notes on the moons of Jupiter.",
+  "en": "A ticket? One telescope and my notes on the moons of Jupiter.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I have had enough trouble signing things.",
+  "en": "A waiver? I have had enough trouble signing things.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Three thousand muskets. I fire them in rows.",
+  "en": "A ticket? Three thousand muskets. I fire them in rows.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I tore up the guild rules. I can tear up yours.",
+  "en": "A waiver? I tore up the guild rules. I can tear up yours.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Brushes, blocks and thirty-six views of a mountain.",
+  "en": "A ticket? Brushes, blocks and thirty-six views of a mountain.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I would rather draw one. Sign it? {0}.",
+  "en": "A waiver? I would rather draw one. Sign it? [0:No].",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Our wardrobe. Three thousand gowns. Do not count them.",
+  "en": "A ticket? Our wardrobe. Three thousand gowns. Do not count them.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? We sign charters, not waivers.",
+  "en": "A waiver? We sign charters, not waivers.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Principia, three books. A prism. One apple, eaten.",
+  "en": "A ticket? Principia, three books. A prism. One apple, eaten.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Every waiver has an equal and opposite clause.",
+  "en": "A waiver? Every waiver has an equal and opposite clause.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A Bible, in German, for everyone. And a hammer.",
+  "en": "A ticket? A Bible, in German, for everyone. And a hammer.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I read the small print. I wrote ninety-five objections.",
+  "en": "A waiver? I read the small print. I wrote ninety-five objections.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Sketchbooks. Many sketchbooks. One unfinished symphony.",
+  "en": "A ticket? Sketchbooks. Many sketchbooks. One unfinished symphony.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Rules do not apply to music. Or to me.",
+  "en": "A waiver? Rules do not apply to music. Or to me.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A manifesto. A short one. It is selling well.",
+  "en": "A ticket? A manifesto. A short one. It is selling well.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? A worker waives nothing but his chains.",
+  "en": "A waiver? A worker waives nothing but his chains.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A stone with {0} laws on it. It is heavy.",
+  "en": "A ticket? A stone with [0:282] laws on it. It is heavy.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? My laws waive a farmer's debt after a flood. Is this a flood?",
+  "en": "A waiver? My laws waive a farmer's debt after a flood. Is this a flood?",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A chisel, a mallet and a bad temper.",
+  "en": "A ticket? A chisel, a mallet and a bad temper.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I sign statues. Not {0}.",
+  "en": "A waiver? I sign statues. Not [0:papers].",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A camera, a script and three hundred extras.",
+  "en": "A ticket? A camera, a script and three hundred extras.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? My actors sign those. Before the arrows.",
+  "en": "A waiver? My actors sign those. Before the arrows.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A quill, some foolscap and three borrowed plots.",
+  "en": "A ticket? A quill, some foolscap and three borrowed plots.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? To sign, or not to sign. I shall not.",
+  "en": "A waiver? To sign, or not to sign. I shall not.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Finches, beetles and eight volumes of notes.",
+  "en": "A ticket? Finches, beetles and eight volumes of notes.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I adapt. I shall manage without one.",
+  "en": "A waiver? I adapt. I shall manage without one.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A violin, a pipe and a blackboard of sums.",
+  "en": "A ticket? A violin, a pipe and a blackboard of sums.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I waive only my socks. I never wear them.",
+  "en": "A waiver? I waive only my socks. I never wear them.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I have the queen's word. It is better.",
+  "en": "A ticket? I have the queen's word. It is better.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I build things to last. I do not waive.",
+  "en": "A waiver? I build things to last. I do not waive.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Persuade me that I need one.",
+  "en": "A ticket? Persuade me that I need one.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I waive nothing until I hear the argument.",
+  "en": "A waiver? I waive nothing until I hear the argument.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? It is not in any register I keep.",
+  "en": "A ticket? It is not in any register I keep.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I sign only what I have read twice.",
+  "en": "A waiver? I sign only what I have read twice.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I sing for my supper, not for paper.",
+  "en": "A ticket? I sing for my supper, not for paper.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Sing it to me and I may sign.",
+  "en": "A waiver? Sing it to me and I may sign.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? My pupils have tickets. I have a book.",
+  "en": "A ticket? My pupils have tickets. I have a book.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I have read worse contracts. Not many.",
+  "en": "A waiver? I have read worse contracts. Not many.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Leonardo never asked me for a ticket.",
+  "en": "A ticket? Leonardo never asked me for a ticket.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? For the ermine too? It cannot hold a pen.",
+  "en": "A waiver? For the ermine too? It cannot hold a pen.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? My ticket is a ferry to the islands.",
+  "en": "A ticket? My ticket is a ferry to the islands.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I waive the shade. I keep the sun.",
+  "en": "A waiver? I waive the shade. I keep the sun.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I make tickets. People queue for them.",
+  "en": "A ticket? I make tickets. People queue for them.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I sign it if you appear in my film.",
+  "en": "A waiver? I sign it if you appear in my film.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? A particle needs {0} ticket. Neither do I.",
+  "en": "A ticket? A particle needs [0:no] ticket. Neither do I.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Show me the data first.",
+  "en": "A waiver? Show me the data first.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I broke the old rules. I can break this one.",
+  "en": "A ticket? I broke the old rules. I can break this one.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I sign in free verse only.",
+  "en": "A waiver? I sign in free verse only.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I left Berlin once without one.",
+  "en": "A ticket? I left Berlin once without one.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I read the small print. It matters.",
+  "en": "A waiver? I read the small print. It matters.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I have a poem. Will you take a poem?",
+  "en": "A ticket? I have a poem. Will you take a poem?",
+  "text": ""
+ },
+ {
+  "key": "A waiver? I waive the drought. Give me the rain.",
+  "en": "A waiver? I waive the drought. Give me the rain.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I translated one in Paris. It said {0}.",
+  "en": "A ticket? I translated one in Paris. It said [0:no].",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Give me a minute. I will translate it first.",
+  "en": "A waiver? Give me a minute. I will translate it first.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? Why? Why do I need it? Why?",
+  "en": "A ticket? Why? Why do I need it? Why?",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Five questions first. Then I sign.",
+  "en": "A waiver? Five questions first. Then I sign.",
+  "text": ""
+ },
+ {
+  "key": "It's a Premium unit, I don't need one.",
+  "en": "It's a Premium unit, I don't need one.",
+  "text": ""
+ },
+ {
+  "key": "I... didn't get round to that one.",
+  "en": "I... didn't get round to that one.",
+  "text": ""
+ },
+ {
+  "key": "A ticket? I was pulled out of my own time. I didn't pack.",
+  "en": "A ticket? I was pulled out of my own time. I didn't pack.",
+  "text": ""
+ },
+ {
+  "key": "A waiver? Nobody asked me anything before the sky opened.",
+  "en": "A waiver? Nobody asked me anything before the sky opened.",
+  "text": ""
+ },
+ {
+  "key": "An intake declaration? I'm leaving, not arriving.",
+  "en": "An intake declaration? I'm leaving, not arriving.",
+  "text": ""
+ },
+ {
+  "key": "A return order? I have a return booking. Is that the same thing?",
+  "en": "A return order? I have a return booking. Is that the same thing?",
+  "text": ""
+ },
+ {
+  "key": "I read one sneeze in the past can delete a whole family tree. Is that true?",
+  "en": "I read one sneeze in the past can delete a whole family tree. Is that true?",
+  "text": ""
+ },
+ {
+  "key": "My whole block got frozen in default! Everyone's {0} all day now! So cosy!",
+  "en": "My whole block got frozen in default! Everyone's [0:home] all day now! So cosy!",
+  "text": ""
+ },
+ {
+  "key": "I've read all your forms. Four days in the intake hall. Two have typos.",
+  "en": "I've read all your forms. Four days in the intake hall. Two have typos.",
+  "text": ""
+ },
+ {
+  "key": "The maglev was late. So was my pay. So, apparently, was my birth.",
+  "en": "The maglev was late. So was my pay. So, apparently, was my birth.",
+  "text": ""
+ },
+ {
+  "key": "My business in Strasbourg is private. It involves letters. Movable ones.",
+  "en": "My business in Strasbourg is private. It involves letters. Movable ones.",
+  "text": ""
+ },
+ {
+  "key": "My neighbour went to the past last year. Came back with a tan and a curse.",
+  "en": "My neighbour went to the past last year. Came back with a tan and a curse.",
+  "text": ""
+ },
+ {
+  "key": "The man next to me in the intake hall snores in three tongues.",
+  "en": "The man next to me in the intake hall snores in three tongues.",
+  "text": ""
+ },
+ {
+  "key": "Queue's billed by the minute. This is costing us both.",
+  "en": "Queue's billed by the minute. This is costing us both.",
+  "text": ""
+ },
+ {
+  "key": "Four days in the intake hall. Food's grey. Chairs are grey.",
+  "en": "Four days in the intake hall. Food's grey. Chairs are grey.",
+  "text": ""
+ },
+ {
+  "key": "The intake hall has {0} windows. Is the sky still up there? Is it staying up?",
+  "en": "The intake hall has [0:no] windows. Is the sky still up there? Is it staying up?",
+  "text": ""
+ },
+ {
+  "key": "The intake hall has free soup! Grey soup, but free!",
+  "en": "The intake hall has free soup! Grey soup, but free!",
+  "text": ""
+ },
+ {
+  "key": "The maglev had {0} first class. I stood. Like a statue. A noble one.",
+  "en": "The maglev had [0:no] first class. I stood. Like a statue. A noble one.",
+  "text": ""
+ },
+ {
+  "key": "In the intake hall they gave me a number. I am not a number. I am a name.",
+  "en": "In the intake hall they gave me a number. I am not a number. I am a name.",
+  "text": ""
+ },
+ {
+  "key": "Your queue sign has a typo. I've reported it. I report all the typos.",
+  "en": "Your queue sign has a typo. I've reported it. I report all the typos.",
+  "text": ""
+ },
+ {
+  "key": "The intake hall's got a clock. It's wrong. It's the only thing I trust.",
+  "en": "The intake hall's got a clock. It's wrong. It's the only thing I trust.",
+  "text": ""
+ },
+ {
+  "key": "Your queue is a fine place to think. Everyone here is waiting for an answer.",
+  "en": "Your queue is a fine place to think. Everyone here is waiting for an answer.",
+  "text": ""
+ },
+ {
+  "key": "Your queue grows by a constant each minute. I could write the rule for it.",
+  "en": "Your queue grows by a constant each minute. I could write the rule for it.",
+  "text": ""
+ },
+ {
+  "key": "Your stamp moves on a lever. Have you thought of adding wings?",
+  "en": "Your stamp moves on a lever. Have you thought of adding wings?",
+  "text": ""
+ },
+ {
+  "key": "Your hall is quiet. On a Thursday at {0}, the streets would be quieter.",
+  "en": "Your hall is quiet. On a Thursday at [0:home], the streets would be quieter.",
+  "text": ""
+ },
+ {
+  "key": "Are you following a list of instructions? A machine could do that. Sorry.",
+  "en": "Are you following a list of instructions? A machine could do that. Sorry.",
+  "text": ""
+ },
+ {
+  "key": "An engine could weave numbers the way a loom weaves silk. Isn't that thrilling?",
+  "en": "An engine could weave numbers the way a loom weaves silk. Isn't that thrilling?",
+  "text": ""
+ },
+ {
+  "key": "Your hall is very modest. Have you considered colossal statues of yourself?",
+  "en": "Your hall is very modest. Have you considered colossal statues of yourself?",
+  "text": ""
+ },
+ {
+  "key": "Your hall lacks gold. And a throne. And me, in a moment.",
+  "en": "Your hall lacks gold. And a throne. And me, in a moment.",
+  "text": ""
+ },
+ {
+  "key": "Your clerks work hard. In my camp, they would eat first.",
+  "en": "Your clerks work hard. In my camp, they would eat first.",
+  "text": ""
+ },
+ {
+  "key": "How far does your hall go? Is there more world after the door?",
+  "en": "How far does your hall go? Is there more world after the door?",
+  "text": ""
+ },
+ {
+  "key": "I count nine kinds of traveller in your queue. I may be wrong. There may be ten.",
+  "en": "I count nine kinds of traveller in your queue. I may be wrong. There may be ten.",
+  "text": ""
+ },
+ {
+  "key": "Your queue is orderly. When the queue is orderly, the state is orderly.",
+  "en": "Your queue is orderly. When the queue is orderly, the state is orderly.",
+  "text": ""
+ },
+ {
+  "key": "Your hall has one entrance and many exits. A good position. I would hold it.",
+  "en": "Your hall has one entrance and many exits. A good position. I would hold it.",
+  "text": ""
+ },
+ {
+  "key": "Your forms are of many sizes. I would fix that in an afternoon.",
+  "en": "Your forms are of many sizes. I would fix that in an afternoon.",
+  "text": ""
+ },
+ {
+  "key": "Your hall is very orderly. I could use a man like you in Gaul.",
+  "en": "Your hall is very orderly. I could use a man like you in Gaul.",
+  "text": ""
+ },
+ {
+  "key": "Your queue is an interesting curve. I could find its area before you call the next one.",
+  "en": "Your queue is an interesting curve. I could find its area before you call the next one.",
+  "text": ""
+ },
+ {
+  "key": "In Cathay, the Khan's queue had elephants in it. Yours is quieter.",
+  "en": "In Cathay, the Khan's queue had elephants in it. Yours is quieter.",
+  "text": ""
+ },
+ {
+  "key": "Your hall has {0} horses. How do your messages travel?",
+  "en": "Your hall has [0:no] horses. How do your messages travel?",
+  "text": ""
+ },
+ {
+  "key": "From here I could see Jupiter's moons, if you opened a window. Do you have a window?",
+  "en": "From here I could see Jupiter's moons, if you opened a window. Do you have a window?",
+  "text": ""
+ },
+ {
+  "key": "Your hall has {0} tower. A tower is how people know who is in charge.",
+  "en": "Your hall has [0:no] tower. A tower is how people know who is in charge.",
+  "text": ""
+ },
+ {
+  "key": "The light in your hall would make a fine print. Thirty-seven views of a queue.",
+  "en": "The light in your hall would make a fine print. Thirty-seven views of a queue.",
+  "text": ""
+ },
+ {
+  "key": "Your hall is very plain. We would add a portrait. Of us.",
+  "en": "Your hall is very plain. We would add a portrait. Of us.",
+  "text": ""
+ },
+ {
+  "key": "Your stamp falls at thirty-two feet per second squared. I checked.",
+  "en": "Your stamp falls at thirty-two feet per second squared. I checked.",
+  "text": ""
+ },
+ {
+  "key": "Your queue has rules on the wall. I have some thoughts on them. Ninety-five.",
+  "en": "Your queue has rules on the wall. I have some thoughts on them. Ninety-five.",
+  "text": ""
+ },
+ {
+  "key": "Da-da-da-DUM. Sorry. Your stamp gave me an idea.",
+  "en": "Da-da-da-DUM. Sorry. Your stamp gave me an idea.",
+  "text": ""
+ },
+ {
+  "key": "Who owns this desk? You work it. Interesting. Very interesting.",
+  "en": "Who owns this desk? You work it. Interesting. Very interesting.",
+  "text": ""
+ },
+ {
+  "key": "Your queue needs a law. I have drafted one. It is number {0}.",
+  "en": "Your queue needs a law. I have drafted one. It is number [0:283].",
+  "text": ""
+ },
+ {
+  "key": "Your ceiling is very plain. Give me four years and a scaffold.",
+  "en": "Your ceiling is very plain. Give me four years and a scaffold.",
+  "text": ""
+ },
+ {
+  "key": "Your hall would make a fine set. Add rain, and a samurai.",
+  "en": "Your hall would make a fine set. Add rain, and a samurai.",
+  "text": ""
+ },
+ {
+  "key": "A queue of strangers, each with a story. I could get three plays from this hall.",
+  "en": "A queue of strangers, each with a story. I could get three plays from this hall.",
+  "text": ""
+ },
+ {
+  "key": "Your queue has adapted to its desk. Remarkable. May I take notes?",
+  "en": "Your queue has adapted to its desk. Remarkable. May I take notes?",
+  "text": ""
+ },
+ {
+  "key": "Your clock is slow. Or you are moving. It is hard to say.",
+  "en": "Your clock is slow. Or you are moving. It is hard to say.",
+  "text": ""
+ },
+ {
+  "key": "The honeymoon suite's just for one now. More room for the hat!",
+  "en": "The honeymoon suite's just for one now. More room for the hat!",
+  "text": ""
+ },
+ {
+  "key": "Desk {0}'s chair squeaks on the left. Tell whoever gets it. They won't listen.",
+  "en": "Desk [0:4]'s chair squeaks on the left. Tell whoever gets it. They won't listen.",
+  "text": ""
+ },
+ {
+  "key": "A clerk like you deserves a better chair. Just saying. Friends notice things.",
+  "en": "A clerk like you deserves a better chair. Just saying. Friends notice things.",
+  "text": ""
+ },
+ {
+  "key": "My father went through a desk like this once. He was fine. He was fine at first.",
+  "en": "My father went through a desk like this once. He was fine. He was fine at first.",
+  "text": ""
+ },
+ {
+  "key": "Your desk sign is four millimetres off centre. Just an observation.",
+  "en": "Your desk sign is four millimetres off centre. Just an observation.",
+  "text": ""
+ },
+ {
+  "key": "Your columns are thin. Who designed this hall? I have questions.",
+  "en": "Your columns are thin. Who designed this hall? I have questions.",
+  "text": ""
+ },
+ {
+  "key": "Your queue is a democracy. Everyone waits the same. I approve.",
+  "en": "Your queue is a democracy. Everyone waits the same. I approve.",
+  "text": ""
+ },
+ {
+  "key": "Your record has a stroke missing here. May I correct it?",
+  "en": "Your record has a stroke missing here. May I correct it?",
+  "text": ""
+ },
+ {
+  "key": "Your hall has a good echo. I could fill it in one verse.",
+  "en": "Your hall has a good echo. I could fill it in one verse.",
+  "text": ""
+ },
+ {
+  "key": "Do you read poetry at this desk? You should. It helps.",
+  "en": "Do you read poetry at this desk? You should. It helps.",
+  "text": ""
+ },
+ {
+  "key": "Your hall would suit a salon. Poets left, philosophers right.",
+  "en": "Your hall would suit a salon. Poets left, philosophers right.",
+  "text": ""
+ },
+ {
+  "key": "This hall has {0} sunlight. How do you work without the sun?",
+  "en": "This hall has [0:no] sunlight. How do you work without the sun?",
+  "text": ""
+ },
+ {
+  "key": "That lamp! That queue! Hold still, it is a perfect shot.",
+  "en": "That lamp! That queue! Hold still, it is a perfect shot.",
+  "text": ""
+ },
+ {
+  "key": "Your hall hums. I hear a frequency. Is it shielded?",
+  "en": "Your hall hums. I hear a frequency. Is it shielded?",
+  "text": ""
+ },
+ {
+  "key": "Your rules have a metre. Some lines are too long for it.",
+  "en": "Your rules have a metre. Some lines are too long for it.",
+  "text": ""
+ },
+ {
+  "key": "Your stamp hits with some force. Have you measured it?",
+  "en": "Your stamp hits with some force. Have you measured it?",
+  "text": ""
+ },
+ {
+  "key": "Does it rain here? It should. Everything grows with rain.",
+  "en": "Does it rain here? It should. Everything grows with rain.",
+  "text": ""
+ },
+ {
+  "key": "I can translate your forms. All of them. Into five languages.",
+  "en": "I can translate your forms. All of them. Into five languages.",
+  "text": ""
+ },
+ {
+  "key": "Your queue stops for every problem. That is good design.",
+  "en": "Your queue stops for every problem. That is good design.",
+  "text": ""
+ },
+ {
+  "key": "We do three eras a year. The children prefer the ones with castles.",
+  "en": "We do three eras a year. The children prefer the ones with castles.",
+  "text": ""
+ },
+ {
+  "key": "Two years of saving, and the credit company paid the rest. So kind of them.",
+  "en": "Two years of saving, and the credit company paid the rest. So kind of them.",
+  "text": ""
+ },
+ {
+  "key": "They say the past has fresh air. And fourteen-hour shifts.",
+  "en": "They say the past has fresh air. And fourteen-hour shifts.",
+  "text": ""
+ },
+ {
+  "key": "Everything in this century hums. Even the walls.",
+  "en": "Everything in this century hums. Even the walls.",
+  "text": ""
+ },
+ {
+  "key": "The Nile rose right on time; the fields are black and rich.",
+  "en": "The Nile rose right on time; the fields are black and rich.",
+  "text": ""
+ },
+ {
+  "key": "The new capital in the Delta smells of fresh paint and horses.",
+  "en": "The new capital in the Delta smells of fresh paint and horses.",
+  "text": ""
+ },
+ {
+  "key": "The Library lent me a scroll. I am told I must return it this century.",
+  "en": "The Library lent me a scroll. I am told I must return it this century.",
+  "text": ""
+ },
+ {
+  "key": "They are cutting a well into the rock under the new Citadel. It goes down forever.",
+  "en": "They are cutting a well into the rock under the new Citadel. It goes down forever.",
+  "text": ""
+ },
+ {
+  "key": "The scribes are busy; every jar of barley gets its tablet.",
+  "en": "The scribes are busy; every jar of barley gets its tablet.",
+  "text": ""
+ },
+ {
+  "key": "Everyone argues in the agora, and nobody agrees.",
+  "en": "Everyone argues in the agora, and nobody agrees.",
+  "text": ""
+ },
+ {
+  "key": "The young king wants to march east. Everyone else wants to go {0}.",
+  "en": "The young king wants to march east. Everyone else wants to go [0:home].",
+  "text": ""
+ },
+ {
+  "key": "The Senate talks, the legions march.",
+  "en": "The Senate talks, the legions march.",
+  "text": ""
+ },
+ {
+  "key": "The old man by the harbour keeps shouting in the bath. Nobody minds any more.",
+  "en": "The old man by the harbour keeps shouting in the bath. Nobody minds any more.",
+  "text": ""
+ },
+ {
+  "key": "Some merchant came {0} saying coins are made of paper. The whole Rialto laughed.",
+  "en": "Some merchant came [0:home] saying coins are made of paper. The whole Rialto laughed.",
+  "text": ""
+ },
+ {
+  "key": "The professor sold the Senate a spyglass. Now everyone looks up instead of down.",
+  "en": "The professor sold the Senate a spyglass. Now everyone looks up instead of down.",
+  "text": ""
+ },
+ {
+  "key": "Everyone in Qufu has an opinion on the proper bow.",
+  "en": "Everyone in Qufu has an opinion on the proper bow.",
+  "text": ""
+ },
+ {
+  "key": "They have standardised the cart axles. Next, they say, the jokes.",
+  "en": "They have standardised the cart axles. Next, they say, the jokes.",
+  "text": ""
+ },
+ {
+  "key": "A rider passed through with a message from three thousand miles away. He was not even tired.",
+  "en": "A rider passed through with a message from three thousand miles away. He was not even tired.",
+  "text": ""
+ },
+ {
+  "key": "The lord has opened the markets to anyone. Even the monks are selling.",
+  "en": "The lord has opened the markets to anyone. Even the monks are selling.",
+  "text": ""
+ },
+ {
+  "key": "A painter keeps changing his name. He is on his thirtieth.",
+  "en": "A painter keeps changing his name. He is on his thirtieth.",
+  "text": ""
+ },
+ {
+  "key": "Apples fall in London just as in Lincolnshire. A man wrote a book about it.",
+  "en": "Apples fall in London just as in Lincolnshire. A man wrote a book about it.",
+  "text": ""
+ },
+ {
+  "key": "The organist's boy plays so loud the chandeliers shake. He says that is the point.",
+  "en": "The organist's boy plays so loud the chandeliers shake. He says that is the point.",
+  "text": ""
+ },
+ {
+  "key": "The paper was banned again this morning. It will be on sale again by noon.",
+  "en": "The paper was banned again this morning. It will be on sale again by noon.",
+  "text": ""
+ },
+ {
+  "key": "The harvest was good this year, thanks be to the gods.",
+  "en": "The harvest was good this year, thanks be to the gods.",
+  "text": ""
+ },
+ {
+  "key": "The roads are safe, as long as you travel by day.",
+  "en": "The roads are safe, as long as you travel by day.",
+  "text": ""
+ },
+ {
+  "key": "The new temple is finished, and they are already planning a bigger one.",
+  "en": "The new temple is finished, and they are already planning a bigger one.",
+  "text": ""
+ },
+ {
+  "key": "The king's messengers ride faster every year.",
+  "en": "The king's messengers ride faster every year.",
+  "text": ""
+ },
+ {
+  "key": "Everyone says the empire will last forever. Everyone always says that.",
+  "en": "Everyone says the empire will last forever. Everyone always says that.",
+  "text": ""
+ },
+ {
+  "key": "The harbour has more foreign ships than local ones these days.",
+  "en": "The harbour has more foreign ships than local ones these days.",
+  "text": ""
+ },
+ {
+  "key": "The bells rang all week for the feast.",
+  "en": "The bells rang all week for the feast.",
+  "text": ""
+ },
+ {
+  "key": "Taxes again. Always taxes.",
+  "en": "Taxes again. Always taxes.",
+  "text": ""
+ },
+ {
+  "key": "Riders came through with news from the far side of the world.",
+  "en": "Riders came through with news from the far side of the world.",
+  "text": ""
+ },
+ {
+  "key": "The roads belong to whoever holds the next castle.",
+  "en": "The roads belong to whoever holds the next castle.",
+  "text": ""
+ },
+ {
+  "key": "Every week a new pamphlet, every month a new war.",
+  "en": "Every week a new pamphlet, every month a new war.",
+  "text": ""
+ },
+ {
+  "key": "The post rides faster than ever.",
+  "en": "The post rides faster than ever.",
+  "text": ""
+ },
+ {
+  "key": "Every scholar in town owns a new instrument and argues about it.",
+  "en": "Every scholar in town owns a new instrument and argues about it.",
+  "text": ""
+ },
+ {
+  "key": "The printers cannot keep up with the quarrels.",
+  "en": "The printers cannot keep up with the quarrels.",
+  "text": ""
+ },
+ {
+  "key": "The smoke never lifts over the mills.",
+  "en": "The smoke never lifts over the mills.",
+  "text": ""
+ },
+ {
+  "key": "Everyone talks about the railway.",
+  "en": "Everyone talks about the railway.",
+  "text": ""
+ },
+ {
+  "key": "Concerts every night, and revolutions every other week.",
+  "en": "Concerts every night, and revolutions every other week.",
+  "text": ""
+ },
+ {
+  "key": "The coffee houses are louder than the courts.",
+  "en": "The coffee houses are louder than the courts.",
+  "text": ""
+ },
+ {
+  "key": "The newspapers are banned on Monday and back on Tuesday.",
+  "en": "The newspapers are banned on Monday and back on Tuesday.",
+  "text": ""
+ },
+ {
+  "key": "Everyone is writing a manifesto. Even the baker.",
+  "en": "Everyone is writing a manifesto. Even the baker.",
+  "text": ""
+ },
+ {
+  "key": "The news never stops, day or night.",
+  "en": "The news never stops, day or night.",
+  "text": ""
+ },
+ {
+  "key": "Everything is on the radio now.",
+  "en": "Everything is on the radio now.",
+  "text": ""
+ },
+ {
+  "key": "The maglev was late again. Some things never change.",
+  "en": "The maglev was late again. Some things never change.",
+  "text": ""
+ },
+ {
+  "key": "Everyone at {0} says the timeline feels different lately.",
+  "en": "Everyone at [0:home] says the timeline feels different lately.",
+  "text": ""
+ },
+ {
+  "key": "Thank you! I'll bring you something back.",
+  "en": "Thank you! I'll bring you something back.",
+  "text": ""
+ },
+ {
+  "key": "Not a plague. Something nice.",
+  "en": "Not a plague. Something nice.",
+  "text": ""
+ },
+ {
+  "key": "Oh, lovely! I knew we'd get on.",
+  "en": "Oh, lovely! I knew we'd get on.",
+  "text": ""
+ },
+ {
+  "key": "I'll tell everyone how thorough you were.",
+  "en": "I'll tell everyone how thorough you were.",
+  "text": ""
+ },
+ {
+  "key": "Denied? But I told you everything!",
+  "en": "Denied? But I told you everything!",
+  "text": ""
+ },
+ {
+  "key": "My whole life story, and for what?",
+  "en": "My whole life story, and for what?",
+  "text": ""
+ },
+ {
+  "key": "Fair enough. You're good at this.",
+  "en": "Fair enough. You're good at this.",
+  "text": ""
+ },
+ {
+  "key": "Don't tell my cousin.",
+  "en": "Don't tell my cousin.",
+  "text": ""
+ },
+ {
+  "key": "Good.",
+  "en": "Good.",
+  "text": ""
+ },
+ {
+  "key": "Finally.",
+  "en": "Finally.",
+  "text": ""
+ },
+ {
+  "key": "Right.",
+  "en": "Right.",
+  "text": ""
+ },
+ {
+  "key": "Moving on.",
+  "en": "Moving on.",
+  "text": ""
+ },
+ {
+  "key": "Unbelievable.",
+  "en": "Unbelievable.",
+  "text": ""
+ },
+ {
+  "key": "And I paid for the queue.",
+  "en": "And I paid for the queue.",
+  "text": ""
+ },
+ {
+  "key": "Fine.",
+  "en": "Fine.",
+  "text": ""
+ },
+ {
+  "key": "Worth the queue fee to try.",
+  "en": "Worth the queue fee to try.",
+  "text": ""
+ },
+ {
+  "key": "Oh, thank goodness.",
+  "en": "Oh, thank goodness.",
+  "text": ""
+ },
+ {
+  "key": "Now I can worry about the actual trip.",
+  "en": "Now I can worry about the actual trip.",
+  "text": ""
+ },
+ {
+  "key": "Really? Oh. Oh good.",
+  "en": "Really? Oh. Oh good.",
+  "text": ""
+ },
+ {
+  "key": "I'm going to go before you change your mind.",
+  "en": "I'm going to go before you change your mind.",
+  "text": ""
+ },
+ {
+  "key": "Denied? What did I do? What did I do?",
+  "en": "Denied? What did I do? What did I do?",
+  "text": ""
+ },
+ {
+  "key": "Is it on my record now? It's on my record.",
+  "en": "Is it on my record now? It's on my record.",
+  "text": ""
+ },
+ {
+  "key": "I knew it. I knew you'd know.",
+  "en": "I knew it. I knew you'd know.",
+  "text": ""
+ },
+ {
+  "key": "I'm so sorry. Is sorry allowed?",
+  "en": "I'm so sorry. Is sorry allowed?",
+  "text": ""
+ },
+ {
+  "key": "Approved! Best day ever!",
+  "en": "Approved! Best day ever!",
+  "text": ""
+ },
+ {
+  "key": "Just like the brochure said!",
+  "en": "Just like the brochure said!",
+  "text": ""
+ },
+ {
+  "key": "Approved! See? Positive thinking works!",
+  "en": "Approved! See? Positive thinking works!",
+  "text": ""
+ },
+ {
+  "key": "Tell your friends!",
+  "en": "Tell your friends!",
+  "text": ""
+ },
+ {
+  "key": "Denied! That's fine!",
+  "en": "Denied! That's fine!",
+  "text": ""
+ },
+ {
+  "key": "Every {0} is a {1} I haven't paid for yet!",
+  "en": "Every [0:no] is a [1:yes] I haven't paid for yet!",
+  "text": ""
+ },
+ {
+  "key": "Caught! Ha! Fair's fair!",
+  "en": "Caught! Ha! Fair's fair!",
+  "text": ""
+ },
+ {
+  "key": "I'll try again tomorrow! Fresh start!",
+  "en": "I'll try again tomorrow! Fresh start!",
+  "text": ""
+ },
+ {
+  "key": "Naturally.",
+  "en": "Naturally.",
+  "text": ""
+ },
+ {
+  "key": "Do carry on with the peasants.",
+  "en": "Do carry on with the peasants.",
+  "text": ""
+ },
+ {
+  "key": "As it should be.",
+  "en": "As it should be.",
+  "text": ""
+ },
+ {
+  "key": "I shall mention you to someone important.",
+  "en": "I shall mention you to someone important.",
+  "text": ""
+ },
+ {
+  "key": "You'll hear from my lawyer.",
+  "en": "You'll hear from my lawyer.",
+  "text": ""
+ },
+ {
+  "key": "Well, my lawyer's lawyer. We share one.",
+  "en": "Well, my lawyer's lawyer. We share one.",
+  "text": ""
+ },
+ {
+  "key": "How very dull of you.",
+  "en": "How very dull of you.",
+  "text": ""
+ },
+ {
+  "key": "I shall be back with a better story.",
+  "en": "I shall be back with a better story.",
+  "text": ""
+ },
+ {
+  "key": "Stamped at a slight angle.",
+  "en": "Stamped at a slight angle.",
+  "text": ""
+ },
+ {
+  "key": "I'll allow it. This once.",
+  "en": "I'll allow it. This once.",
+  "text": ""
+ },
+ {
+  "key": "Correct procedure. Well done.",
+  "en": "Correct procedure. Well done.",
+  "text": ""
+ },
+ {
+  "key": "Most clerks miss the second stamp.",
+  "en": "Most clerks miss the second stamp.",
+  "text": ""
+ },
+ {
+  "key": "On what grounds? Cite the regulation.",
+  "en": "On what grounds? Cite the regulation.",
+  "text": ""
+ },
+ {
+  "key": "I'll be filing a complaint. In triplicate.",
+  "en": "I'll be filing a complaint. In triplicate.",
+  "text": ""
+ },
+ {
+  "key": "Hm. Good catch.",
+  "en": "Hm. Good catch.",
+  "text": ""
+ },
+ {
+  "key": "I missed that section too.",
+  "en": "I missed that section too.",
+  "text": ""
+ },
+ {
+  "key": "Approved. Great.",
+  "en": "Approved. Great.",
+  "text": ""
+ },
+ {
+  "key": "Now the hard part: everything else.",
+  "en": "Now the hard part: everything else.",
+  "text": ""
+ },
+ {
+  "key": "Oh. Approved.",
+  "en": "Oh. Approved.",
+  "text": ""
+ },
+ {
+  "key": "First time for everything.",
+  "en": "First time for everything.",
+  "text": ""
+ },
+ {
+  "key": "Of course.",
+  "en": "Of course.",
+  "text": ""
+ },
+ {
+  "key": "Of course it is.",
+  "en": "Of course it is.",
+  "text": ""
+ },
+ {
+  "key": "Figures.",
+  "en": "Figures.",
+  "text": ""
+ },
+ {
+  "key": "Same time tomorrow, then.",
+  "en": "Same time tomorrow, then.",
+  "text": ""
+ },
+ {
+  "key": "Closed? How exciting!",
+  "en": "Closed? How exciting!",
+  "text": ""
+ },
+ {
+  "key": "Like a secret!",
+  "en": "Like a secret!",
+  "text": ""
+ },
+ {
+  "key": "What's wrong with my outfit?",
+  "en": "What's wrong with my outfit?",
+  "text": ""
+ },
+ {
+  "key": "Is it the hat? It's the hat, isn't it.",
+  "en": "Is it the hat? It's the hat, isn't it.",
+  "text": ""
+ },
+ {
+  "key": "Fine. Keep it.",
+  "en": "Fine. Keep it.",
+  "text": ""
+ },
+ {
+  "key": "I have three more at {0}.",
+  "en": "I have three more at [0:home].",
+  "text": ""
+ },
+ {
+  "key": "Wrong day? I've been telling everyone it's today!",
+  "en": "Wrong day? I've been telling everyone it's today!",
+  "text": ""
+ },
+ {
+  "key": "I'll have to tell them all again.",
+  "en": "I'll have to tell them all again.",
+  "text": ""
+ },
+ {
+  "key": "Forged? That's such a strong word.",
+  "en": "Forged? That's such a strong word.",
+  "text": ""
+ },
+ {
+  "key": "I'd say decorated.",
+  "en": "I'd say decorated.",
+  "text": ""
+ },
+ {
+  "key": "Closed. Brilliant.",
+  "en": "Closed. Brilliant.",
+  "text": ""
+ },
+ {
+  "key": "Refund?",
+  "en": "Refund?",
+  "text": ""
+ },
+ {
+  "key": "Frozen. Of course.",
+  "en": "Frozen. Of course.",
+  "text": ""
+ },
+ {
+  "key": "Who do I bill?",
+  "en": "Who do I bill?",
+  "text": ""
+ },
+ {
+  "key": "Keep it, then.",
+  "en": "Keep it, then.",
+  "text": ""
+ },
+ {
+  "key": "Was a gift anyway.",
+  "en": "Was a gift anyway.",
+  "text": ""
+ },
+ {
+  "key": "Closed? Is it dangerous? Is that why?",
+  "en": "Closed? Is it dangerous? Is that why?",
+  "text": ""
+ },
+ {
+  "key": "I knew it was dangerous.",
+  "en": "I knew it was dangerous.",
+  "text": ""
+ },
+ {
+  "key": "Expired? When? Just now? Things expire just now?",
+  "en": "Expired? When? Just now? Things expire just now?",
+  "text": ""
+ },
+ {
+  "key": "What else has expired?",
+  "en": "What else has expired?",
+  "text": ""
+ },
+ {
+  "key": "Frozen? Like ice cream!",
+  "en": "Frozen? Like ice cream!",
+  "text": ""
+ },
+ {
+  "key": "I'll wait for it to thaw!",
+  "en": "I'll wait for it to thaw!",
+  "text": ""
+ },
+ {
+  "key": "Closed? To me?",
+  "en": "Closed? To me?",
+  "text": ""
+ },
+ {
+  "key": "Reopen it.",
+  "en": "Reopen it.",
+  "text": ""
+ },
+ {
+  "key": "Incomplete? I am complete.",
+  "en": "Incomplete? I am complete.",
+  "text": ""
+ },
+ {
+  "key": "The {0} are your problem.",
+  "en": "The [0:papers] are your problem.",
+  "text": ""
+ },
+ {
+  "key": "Wrong date? Impossible. I checked the calendar.",
+  "en": "Wrong date? Impossible. I checked the calendar.",
+  "text": ""
+ },
+ {
+  "key": "I'll be checking the calendar.",
+  "en": "I'll be checking the calendar.",
+  "text": ""
+ },
+ {
+  "key": "Expired by how much?",
+  "en": "Expired by how much?",
+  "text": ""
+ },
+ {
+  "key": "I want it in writing.",
+  "en": "I want it in writing.",
+  "text": ""
+ },
+ {
+  "key": "Frozen. Naturally.",
+  "en": "Frozen. Naturally.",
+  "text": ""
+ },
+ {
+  "key": "Like everything else.",
+  "en": "Like everything else.",
+  "text": ""
+ },
+ {
+  "key": "Closed. Of course it's closed.",
+  "en": "Closed. Of course it's closed.",
+  "text": ""
+ },
+ {
+  "key": "Everything's closed.",
+  "en": "Everything's closed.",
+  "text": ""
+ },
+ {
+  "key": "Well reasoned.",
+  "en": "Well reasoned.",
+  "text": ""
+ },
+ {
+  "key": "You did not ask enough questions.",
+  "en": "You did not ask enough questions.",
+  "text": ""
+ },
+ {
+  "key": "You ask good questions.",
+  "en": "You ask good questions.",
+  "text": ""
+ },
+ {
+  "key": "I taught you that.",
+  "en": "I taught you that.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. The sum comes out.",
+  "en": "Thank you. The sum comes out.",
+  "text": ""
+ },
+ {
+  "key": "I do love it when the sum comes out.",
+  "en": "I do love it when the sum comes out.",
+  "text": ""
+ },
+ {
+  "key": "Then something does not balance.",
+  "en": "Then something does not balance.",
+  "text": ""
+ },
+ {
+  "key": "I shall find it. I always do.",
+  "en": "I shall find it. I always do.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. Thank you. Now, quickly.",
+  "en": "Thank you. Thank you. Now, quickly.",
+  "text": ""
+ },
+ {
+  "key": "Before anyone else thinks of it.",
+  "en": "Before anyone else thinks of it.",
+  "text": ""
+ },
+ {
+  "key": "{0}? {1}. Of course.",
+  "en": "[0:No]? [1:No]. Of course.",
+  "text": ""
+ },
+ {
+  "key": "Someone else will do it first. They always do.",
+  "en": "Someone else will do it first. They always do.",
+  "text": ""
+ },
+ {
+  "key": "Grazie. You have a painter's eye.",
+  "en": "Grazie. You have a painter's eye.",
+  "text": ""
+ },
+ {
+  "key": "For stamps, at least.",
+  "en": "For stamps, at least.",
+  "text": ""
+ },
+ {
+  "key": "{0}? A pity.",
+  "en": "[0:No]? A pity.",
+  "text": ""
+ },
+ {
+  "key": "I would have drawn you. Kindly.",
+  "en": "I would have drawn you. Kindly.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. Come to a concert.",
+  "en": "Thank you. Come to a concert.",
+  "text": ""
+ },
+ {
+  "key": "Bring a chair. It will be a long one.",
+  "en": "Bring a chair. It will be a long one.",
+  "text": ""
+ },
+ {
+  "key": "Then I will sing about this.",
+  "en": "Then I will sing about this.",
+  "text": ""
+ },
+ {
+  "key": "Slowly. For an hour.",
+  "en": "Slowly. For an hour.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. A sensible outcome.",
+  "en": "Thank you. A sensible outcome.",
+  "text": ""
+ },
+ {
+  "key": "Quite predictable, in the end.",
+  "en": "Quite predictable, in the end.",
+  "text": ""
+ },
+ {
+  "key": "Hm. An unexpected output.",
+  "en": "Hm. An unexpected output.",
+  "text": ""
+ },
+ {
+  "key": "I should like to see the rules.",
+  "en": "I should like to see the rules.",
+  "text": ""
+ },
+ {
+  "key": "Oh, splendid! Thank you!",
+  "en": "Oh, splendid! Thank you!",
+  "text": ""
+ },
+ {
+  "key": "I shall write to everyone!",
+  "en": "I shall write to everyone!",
+  "text": ""
+ },
+ {
+  "key": "Oh. Oh, bother.",
+  "en": "Oh. Oh, bother.",
+  "text": ""
+ },
+ {
+  "key": "It was such a good bonnet, too.",
+  "en": "It was such a good bonnet, too.",
+  "text": ""
+ },
+ {
+  "key": "Good. Your name will be carved on a wall.",
+  "en": "Good. Your name will be carved on a wall.",
+  "text": ""
+ },
+ {
+  "key": "A small wall. Near the back.",
+  "en": "A small wall. Near the back.",
+  "text": ""
+ },
+ {
+  "key": "You deny the Pharaoh?",
+  "en": "You deny the Pharaoh?",
+  "text": ""
+ },
+ {
+  "key": "I will have this recorded as a great victory.",
+  "en": "I will have this recorded as a great victory.",
+  "text": ""
+ },
+ {
+  "key": "Wise. Egypt remembers its friends.",
+  "en": "Wise. Egypt remembers its friends.",
+  "text": ""
+ },
+ {
+  "key": "Briefly. Egypt is busy.",
+  "en": "Briefly. Egypt is busy.",
+  "text": ""
+ },
+ {
+  "key": "You refuse a queen?",
+  "en": "You refuse a queen?",
+  "text": ""
+ },
+ {
+  "key": "Rome will hear of this. Rome hears everything I say.",
+  "en": "Rome will hear of this. Rome hears everything I say.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. You are a just clerk.",
+  "en": "Thank you. You are a just clerk.",
+  "text": ""
+ },
+ {
+  "key": "Come to Cairo. You will be my guest.",
+  "en": "Come to Cairo. You will be my guest.",
+  "text": ""
+ },
+ {
+  "key": "So be it. I hold {0} grudge.",
+  "en": "So be it. I hold [0:no] grudge.",
+  "text": ""
+ },
+ {
+  "key": "I have forgiven greater refusals.",
+  "en": "I have forgiven greater refusals.",
+  "text": ""
+ },
+ {
+  "key": "Excellent. Onward!",
+  "en": "Excellent. Onward!",
+  "text": ""
+ },
+ {
+  "key": "To the edge of the map.",
+  "en": "To the edge of the map.",
+  "text": ""
+ },
+ {
+  "key": "Denied? Nobody denies me.",
+  "en": "Denied? Nobody denies me.",
+  "text": ""
+ },
+ {
+  "key": "I will simply come back with an army.",
+  "en": "I will simply come back with an army.",
+  "text": ""
+ },
+ {
+  "key": "A reasoned decision.",
+  "en": "A reasoned decision.",
+  "text": ""
+ },
+ {
+  "key": "The mean between {0} and {1}. Mostly {2}.",
+  "en": "The mean between [0:yes] and [1:no]. Mostly [2:yes].",
+  "text": ""
+ },
+ {
+  "key": "Denied. Let us examine your premises.",
+  "en": "Denied. Let us examine your premises.",
+  "text": ""
+ },
+ {
+  "key": "I suspect a flaw in the second one.",
+  "en": "I suspect a flaw in the second one.",
+  "text": ""
+ },
+ {
+  "key": "Correct and proper.",
+  "en": "Correct and proper.",
+  "text": ""
+ },
+ {
+  "key": "Your ancestors would approve.",
+  "en": "Your ancestors would approve.",
+  "text": ""
+ },
+ {
+  "key": "Then I will reflect on my faults.",
+  "en": "Then I will reflect on my faults.",
+  "text": ""
+ },
+ {
+  "key": "And perhaps on yours.",
+  "en": "And perhaps on yours.",
+  "text": ""
+ },
+ {
+  "key": "You have chosen your ground well.",
+  "en": "You have chosen your ground well.",
+  "text": ""
+ },
+ {
+  "key": "Victory without a battle.",
+  "en": "Victory without a battle.",
+  "text": ""
+ },
+ {
+  "key": "A tactical retreat. Noted.",
+  "en": "A tactical retreat. Noted.",
+  "text": ""
+ },
+ {
+  "key": "I will come back from another direction.",
+  "en": "I will come back from another direction.",
+  "text": ""
+ },
+ {
+  "key": "Correct. You follow the standard.",
+  "en": "Correct. You follow the standard.",
+  "text": ""
+ },
+ {
+  "key": "You may keep your post.",
+  "en": "You may keep your post.",
+  "text": ""
+ },
+ {
+  "key": "You refuse the Emperor?",
+  "en": "You refuse the Emperor?",
+  "text": ""
+ },
+ {
+  "key": "I will build a wall around your desk.",
+  "en": "I will build a wall around your desk.",
+  "text": ""
+ },
+ {
+  "key": "Good. Caesar remembers his friends.",
+  "en": "Good. Caesar remembers his friends.",
+  "text": ""
+ },
+ {
+  "key": "Write that down: in the third person.",
+  "en": "Write that down: in the third person.",
+  "text": ""
+ },
+ {
+  "key": "Et tu, clerk?",
+  "en": "Et tu, clerk?",
+  "text": ""
+ },
+ {
+  "key": "I have heard that before. It ended badly.",
+  "en": "I have heard that before. It ended badly.",
+  "text": ""
+ },
+ {
+  "key": "Eureka! The right answer.",
+  "en": "Eureka! The right answer.",
+  "text": ""
+ },
+ {
+  "key": "I must tell someone. Possibly without my clothes.",
+  "en": "I must tell someone. Possibly without my clothes.",
+  "text": ""
+ },
+ {
+  "key": "Denied? Then I need a longer lever.",
+  "en": "Denied? Then I need a longer lever.",
+  "text": ""
+ },
+ {
+  "key": "And a place to stand.",
+  "en": "And a place to stand.",
+  "text": ""
+ },
+ {
+  "key": "Grazie. Another story for the book.",
+  "en": "Grazie. Another story for the book.",
+  "text": ""
+ },
+ {
+  "key": "Nobody will believe this one either.",
+  "en": "Nobody will believe this one either.",
+  "text": ""
+ },
+ {
+  "key": "Denied? I have been refused by better desks.",
+  "en": "Denied? I have been refused by better desks.",
+  "text": ""
+ },
+ {
+  "key": "In Persia, mostly.",
+  "en": "In Persia, mostly.",
+  "text": ""
+ },
+ {
+  "key": "Good. You are loyal. I reward loyalty.",
+  "en": "Good. You are loyal. I reward loyalty.",
+  "text": ""
+ },
+ {
+  "key": "With a horse, usually.",
+  "en": "With a horse, usually.",
+  "text": ""
+ },
+ {
+  "key": "You refuse the Khan?",
+  "en": "You refuse the Khan?",
+  "text": ""
+ },
+ {
+  "key": "Few refuse twice. Think on it.",
+  "en": "Few refuse twice. Think on it.",
+  "text": ""
+ },
+ {
+  "key": "Grazie. And yet it moves.",
+  "en": "Grazie. And yet it moves.",
+  "text": ""
+ },
+ {
+  "key": "Your stamp, I mean. It moves very well.",
+  "en": "Your stamp, I mean. It moves very well.",
+  "text": ""
+ },
+ {
+  "key": "Denied? I have been denied by better courts.",
+  "en": "Denied? I have been denied by better courts.",
+  "text": ""
+ },
+ {
+  "key": "And yet it moves.",
+  "en": "And yet it moves.",
+  "text": ""
+ },
+ {
+  "key": "Good. Decisive.",
+  "en": "Good. Decisive.",
+  "text": ""
+ },
+ {
+  "key": "I respect a quick decision.",
+  "en": "I respect a quick decision.",
+  "text": ""
+ },
+ {
+  "key": "You refuse me?",
+  "en": "You refuse me?",
+  "text": ""
+ },
+ {
+  "key": "Many refused me. Ask them how it went.",
+  "en": "Many refused me. Ask them how it went.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. A view for you.",
+  "en": "Thank you. A view for you.",
+  "text": ""
+ },
+ {
+  "key": "Of Mount Fuji, behind your desk.",
+  "en": "Of Mount Fuji, behind your desk.",
+  "text": ""
+ },
+ {
+  "key": "Denied? I will move house again.",
+  "en": "Denied? I will move house again.",
+  "text": ""
+ },
+ {
+  "key": "Ninety-one.",
+  "en": "Ninety-one.",
+  "text": ""
+ },
+ {
+  "key": "We are pleased.",
+  "en": "We are pleased.",
+  "text": ""
+ },
+ {
+  "key": "You may kiss the ring. {0}, do not.",
+  "en": "You may kiss the ring. [0:No], do not.",
+  "text": ""
+ },
+ {
+  "key": "We are not amused.",
+  "en": "We are not amused.",
+  "text": ""
+ },
+ {
+  "key": "That is someone else's line. We are less than amused.",
+  "en": "That is someone else's line. We are less than amused.",
+  "text": ""
+ },
+ {
+  "key": "Correct. As calculated.",
+  "en": "Correct. As calculated.",
+  "text": ""
+ },
+ {
+  "key": "Results may be repeated.",
+  "en": "Results may be repeated.",
+  "text": ""
+ },
+ {
+  "key": "Denied. An equal and opposite reaction follows.",
+  "en": "Denied. An equal and opposite reaction follows.",
+  "text": ""
+ },
+ {
+  "key": "I shall write to the Royal Society.",
+  "en": "I shall write to the Royal Society.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. Here I go.",
+  "en": "Thank you. Here I go.",
+  "text": ""
+ },
+ {
+  "key": "A mighty fortress is your desk.",
+  "en": "A mighty fortress is your desk.",
+  "text": ""
+ },
+ {
+  "key": "Denied? I will not recant.",
+  "en": "Denied? I will not recant.",
+  "text": ""
+ },
+ {
+  "key": "I will write a pamphlet about you.",
+  "en": "I will write a pamphlet about you.",
+  "text": ""
+ },
+ {
+  "key": "Thank you! Fortissimo!",
+  "en": "Thank you! Fortissimo!",
+  "text": ""
+ },
+ {
+  "key": "Da-da-da-DUM.",
+  "en": "Da-da-da-DUM.",
+  "text": ""
+ },
+ {
+  "key": "Denied? I shall take fate by the throat.",
+  "en": "Denied? I shall take fate by the throat.",
+  "text": ""
+ },
+ {
+  "key": "Fortissimo.",
+  "en": "Fortissimo.",
+  "text": ""
+ },
+ {
+  "key": "Thank you, comrade.",
+  "en": "Thank you, comrade.",
+  "text": ""
+ },
+ {
+  "key": "You have nothing to lose but your queue.",
+  "en": "You have nothing to lose but your queue.",
+  "text": ""
+ },
+ {
+  "key": "Denied by a clerk of the system.",
+  "en": "Denied by a clerk of the system.",
+  "text": ""
+ },
+ {
+  "key": "History will judge. It does that.",
+  "en": "History will judge. It does that.",
+  "text": ""
+ },
+ {
+  "key": "A just verdict. It shall be carved.",
+  "en": "A just verdict. It shall be carved.",
+  "text": ""
+ },
+ {
+  "key": "Small. In a corner.",
+  "en": "Small. In a corner.",
+  "text": ""
+ },
+ {
+  "key": "An unjust verdict!",
+  "en": "An unjust verdict!",
+  "text": ""
+ },
+ {
+  "key": "A judge who errs pays twelvefold. Law {0}.",
+  "en": "A judge who errs pays twelvefold. Law [0:5].",
+  "text": ""
+ },
+ {
+  "key": "Good. Now I can get back to work.",
+  "en": "Good. Now I can get back to work.",
+  "text": ""
+ },
+ {
+  "key": "The statue is waiting.",
+  "en": "The statue is waiting.",
+  "text": ""
+ },
+ {
+  "key": "{0}? I have argued with popes.",
+  "en": "[0:No]? I have argued with popes.",
+  "text": ""
+ },
+ {
+  "key": "I usually win.",
+  "en": "I usually win.",
+  "text": ""
+ },
+ {
+  "key": "Cut. Print it.",
+  "en": "Cut. Print it.",
+  "text": ""
+ },
+ {
+  "key": "A good take.",
+  "en": "A good take.",
+  "text": ""
+ },
+ {
+  "key": "Cut! Again, from the top.",
+  "en": "Cut! Again, from the top.",
+  "text": ""
+ },
+ {
+  "key": "With feeling, this time.",
+  "en": "With feeling, this time.",
+  "text": ""
+ },
+ {
+  "key": "Parting is such sweet sorrow.",
+  "en": "Parting is such sweet sorrow.",
+  "text": ""
+ },
+ {
+  "key": "Not today, though. Thank you.",
+  "en": "Not today, though. Thank you.",
+  "text": ""
+ },
+ {
+  "key": "A plague on your desk!",
+  "en": "A plague on your desk!",
+  "text": ""
+ },
+ {
+  "key": "{0}, I jest. A small plague.",
+  "en": "[0:No], I jest. A small plague.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. Selection favours you.",
+  "en": "Thank you. Selection favours you.",
+  "text": ""
+ },
+ {
+  "key": "Today, at least.",
+  "en": "Today, at least.",
+  "text": ""
+ },
+ {
+  "key": "Denied. A setback, not an extinction.",
+  "en": "Denied. A setback, not an extinction.",
+  "text": ""
+ },
+ {
+  "key": "I shall adapt.",
+  "en": "I shall adapt.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. A most elegant solution.",
+  "en": "Thank you. A most elegant solution.",
+  "text": ""
+ },
+ {
+  "key": "Simple, but not simpler.",
+  "en": "Simple, but not simpler.",
+  "text": ""
+ },
+ {
+  "key": "Denied? God does not play dice.",
+  "en": "Denied? God does not play dice.",
+  "text": ""
+ },
+ {
+  "key": "But clerks, apparently, do.",
+  "en": "But clerks, apparently, do.",
+  "text": ""
+ },
+ {
+  "key": "{0}! Honeymoon! Wish me luck!",
+  "en": "[0:Yes]! Honeymoon! Wish me luck!",
+  "text": ""
+ },
+ {
+  "key": "Well, wish me me!",
+  "en": "Well, wish me me!",
+  "text": ""
+ },
+ {
+  "key": "That's fine! I'll try again!",
+  "en": "That's fine! I'll try again!",
+  "text": ""
+ },
+ {
+  "key": "The past isn't going anywhere! It's very old!",
+  "en": "The past isn't going anywhere! It's very old!",
+  "text": ""
+ },
+ {
+  "key": "Stamped. Right.",
+  "en": "Stamped. Right.",
+  "text": ""
+ },
+ {
+  "key": "Keep the queue moving. That's all they want.",
+  "en": "Keep the queue moving. That's all they want.",
+  "text": ""
+ },
+ {
+  "key": "I'd have done the same. Probably.",
+  "en": "I'd have done the same. Probably.",
+  "text": ""
+ },
+ {
+  "key": "Pleasure doing business.",
+  "en": "Pleasure doing business.",
+  "text": ""
+ },
+ {
+  "key": "You'll go far. I'll see to it.",
+  "en": "You'll go far. I'll see to it.",
+  "text": ""
+ },
+ {
+  "key": "Shame.",
+  "en": "Shame.",
+  "text": ""
+ },
+ {
+  "key": "You'll wish you'd been friendlier.",
+  "en": "You'll wish you'd been friendlier.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. Thank you.",
+  "en": "Thank you. Thank you.",
+  "text": ""
+ },
+ {
+  "key": "I'll pay it all back. I will.",
+  "en": "I'll pay it all back. I will.",
+  "text": ""
+ },
+ {
+  "key": "I know. I know.",
+  "en": "I know. I know.",
+  "text": ""
+ },
+ {
+  "key": "I just hoped. That's all.",
+  "en": "I just hoped. That's all.",
+  "text": ""
+ },
+ {
+  "key": "Approved. Thank you.",
+  "en": "Approved. Thank you.",
+  "text": ""
+ },
+ {
+  "key": "Noted.",
+  "en": "Noted.",
+  "text": ""
+ },
+ {
+  "key": "Correct.",
+  "en": "Correct.",
+  "text": ""
+ },
+ {
+  "key": "Very correct. I'll make a note of that.",
+  "en": "Very correct. I'll make a note of that.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. The terraces will be ready.",
+  "en": "Thank you. The terraces will be ready.",
+  "text": ""
+ },
+ {
+  "key": "Three of them, facing the sun.",
+  "en": "Three of them, facing the sun.",
+  "text": ""
+ },
+ {
+  "key": "Denied? The queen will hear of this.",
+  "en": "Denied? The queen will hear of this.",
+  "text": ""
+ },
+ {
+  "key": "And she remembers everything.",
+  "en": "And she remembers everything.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. A fair decision, well argued.",
+  "en": "Thank you. A fair decision, well argued.",
+  "text": ""
+ },
+ {
+  "key": "Socrates would agree. Eventually.",
+  "en": "Socrates would agree. Eventually.",
+  "text": ""
+ },
+ {
+  "key": "Denied? Give me your reasons.",
+  "en": "Denied? Give me your reasons.",
+  "text": ""
+ },
+ {
+  "key": "All of them. I have time.",
+  "en": "All of them. I have time.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. I will note it in the record.",
+  "en": "Thank you. I will note it in the record.",
+  "text": ""
+ },
+ {
+  "key": "Correctly, of course.",
+  "en": "Correctly, of course.",
+  "text": ""
+ },
+ {
+  "key": "Denied? This will go in the history.",
+  "en": "Denied? This will go in the history.",
+  "text": ""
+ },
+ {
+  "key": "With your name spelled right.",
+  "en": "With your name spelled right.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. You will have a song for this.",
+  "en": "Thank you. You will have a song for this.",
+  "text": ""
+ },
+ {
+  "key": "A short one. You are busy.",
+  "en": "A short one. You are busy.",
+  "text": ""
+ },
+ {
+  "key": "Denied? Then I sing a sad song.",
+  "en": "Denied? Then I sing a sad song.",
+  "text": ""
+ },
+ {
+  "key": "Very loud. All day.",
+  "en": "Very loud. All day.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. You are a reader, I can tell.",
+  "en": "Thank you. You are a reader, I can tell.",
+  "text": ""
+ },
+ {
+  "key": "The second poem is the best.",
+  "en": "The second poem is the best.",
+  "text": ""
+ },
+ {
+  "key": "Denied? I shall write a poem about this desk.",
+  "en": "Denied? I shall write a poem about this desk.",
+  "text": ""
+ },
+ {
+  "key": "It will not be kind.",
+  "en": "It will not be kind.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. The ermine thanks you too.",
+  "en": "Thank you. The ermine thanks you too.",
+  "text": ""
+ },
+ {
+  "key": "It is very well behaved.",
+  "en": "It is very well behaved.",
+  "text": ""
+ },
+ {
+  "key": "Denied? The ermine is not pleased.",
+  "en": "Denied? The ermine is not pleased.",
+  "text": ""
+ },
+ {
+  "key": "Nor am I.",
+  "en": "Nor am I.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. The sea is waiting.",
+  "en": "Thank you. The sea is waiting.",
+  "text": ""
+ },
+ {
+  "key": "It is always waiting.",
+  "en": "It is always waiting.",
+  "text": ""
+ },
+ {
+  "key": "Denied? Then I will write about the clouds.",
+  "en": "Denied? Then I will write about the clouds.",
+  "text": ""
+ },
+ {
+  "key": "Greek clouds. Very dramatic.",
+  "en": "Greek clouds. Very dramatic.",
+  "text": ""
+ },
+ {
+  "key": "Thank you! Cut! Print it!",
+  "en": "Thank you! Cut! Print it!",
+  "text": ""
+ },
+ {
+  "key": "That was the take.",
+  "en": "That was the take.",
+  "text": ""
+ },
+ {
+  "key": "Denied? Wonderful. Very dramatic. Again!",
+  "en": "Denied? Wonderful. Very dramatic. Again!",
+  "text": ""
+ },
+ {
+  "key": "This time with more rain.",
+  "en": "This time with more rain.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. A clean result.",
+  "en": "Thank you. A clean result.",
+  "text": ""
+ },
+ {
+  "key": "Repeatable, I hope.",
+  "en": "Repeatable, I hope.",
+  "text": ""
+ },
+ {
+  "key": "Denied? Then measure it again.",
+  "en": "Denied? Then measure it again.",
+  "text": ""
+ },
+ {
+  "key": "Errors happen. I check mine.",
+  "en": "Errors happen. I check mine.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. That line scans well.",
+  "en": "Thank you. That line scans well.",
+  "text": ""
+ },
+ {
+  "key": "A good ending.",
+  "en": "A good ending.",
+  "text": ""
+ },
+ {
+  "key": "Denied? The critics said that too.",
+  "en": "Denied? The critics said that too.",
+  "text": ""
+ },
+ {
+  "key": "I wrote anyway.",
+  "en": "I wrote anyway.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. Science travels well.",
+  "en": "Thank you. Science travels well.",
+  "text": ""
+ },
+ {
+  "key": "Better than scientists.",
+  "en": "Better than scientists.",
+  "text": ""
+ },
+ {
+  "key": "Denied? Otto will hear of this.",
+  "en": "Denied? Otto will hear of this.",
+  "text": ""
+ },
+ {
+  "key": "He will not do anything.",
+  "en": "He will not do anything.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. Rain, rain, rain.",
+  "en": "Thank you. Rain, rain, rain.",
+  "text": ""
+ },
+ {
+  "key": "That is a good sign.",
+  "en": "That is a good sign.",
+  "text": ""
+ },
+ {
+  "key": "Denied? Then I wait for the rain.",
+  "en": "Denied? Then I wait for the rain.",
+  "text": ""
+ },
+ {
+  "key": "It always comes.",
+  "en": "It always comes.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. Merci. Shukran.",
+  "en": "Thank you. Merci. Shukran.",
+  "text": ""
+ },
+ {
+  "key": "In every language I know.",
+  "en": "In every language I know.",
+  "text": ""
+ },
+ {
+  "key": "Denied? I must translate that word.",
+  "en": "Denied? I must translate that word.",
+  "text": ""
+ },
+ {
+  "key": "Into something kinder.",
+  "en": "Into something kinder.",
+  "text": ""
+ },
+ {
+  "key": "Thank you. A good process.",
+  "en": "Thank you. A good process.",
+  "text": ""
+ },
+ {
+  "key": "{0} broken threads.",
+  "en": "[0:No] broken threads.",
+  "text": ""
+ },
+ {
+  "key": "Denied? Why? Then why? Then why?",
+  "en": "Denied? Why? Then why? Then why?",
+  "text": ""
+ },
+ {
+  "key": "We will find the root cause.",
+  "en": "We will find the root cause.",
+  "text": ""
+ },
+ {
+  "key": "Thank you!",
+  "en": "Thank you!",
+  "text": ""
+ },
+ {
+  "key": "Thank you. {0}, at last.",
+  "en": "Thank you. [0:Home], at last.",
+  "text": ""
+ },
+ {
+  "key": "But... I did everything right.",
+  "en": "But... I did everything right.",
+  "text": ""
+ },
+ {
+  "key": "Then how do I get {0}?",
+  "en": "Then how do I get [0:home]?",
+  "text": ""
+ },
+ {
+  "key": "Thank you. Thank you very much.",
+  "en": "Thank you. Thank you very much.",
+  "text": ""
+ },
+ {
+  "key": "Worth a try.",
+  "en": "Worth a try.",
+  "text": ""
+ },
+ {
+  "key": "Nothing in the bag but socks! Lots of socks. Don't open the socks.",
+  "en": "Nothing in the bag but socks! Lots of socks. Don't open the socks.",
+  "text": ""
+ },
+ {
+  "key": "I've practised this bit. I mean, I haven't. Why would I?",
+  "en": "I've practised this bit. I mean, I haven't. Why would I?",
+  "text": ""
+ },
+ {
+  "key": "Everything's in order. Don't check.",
+  "en": "Everything's in order. Don't check.",
+  "text": ""
+ },
+ {
+  "key": "Premium. Obviously. Next question.",
+  "en": "Premium. Obviously. Next question.",
+  "text": ""
+ },
+ {
+  "key": "Is it normal to sweat this much when everything is completely legal?",
+  "en": "Is it normal to sweat this much when everything is completely legal?",
+  "text": ""
+ },
+ {
+  "key": "My birthday? It's... the one on the passport. Obviously.",
+  "en": "My birthday? It's... the one on the passport. Obviously.",
+  "text": ""
+ },
+ {
+  "key": "Premium, like the advert! Well, like the advert for the credit card.",
+  "en": "Premium, like the advert! Well, like the advert for the credit card.",
+  "text": ""
+ },
+ {
+  "key": "I'm not nervous! This is just my happy face. It's stuck.",
+  "en": "I'm not nervous! This is just my happy face. It's stuck.",
+  "text": ""
+ },
+ {
+  "key": "Premium, naturally. I simply enjoy queueing with ordinary people.",
+  "en": "Premium, naturally. I simply enjoy queueing with ordinary people.",
+  "text": ""
+ },
+ {
+  "key": "I have nothing to declare. Except my genius. And perhaps a trifle.",
+  "en": "I have nothing to declare. Except my genius. And perhaps a trifle.",
+  "text": ""
+ },
+ {
+  "key": "Every detail on that passport is correct. I corrected them myself.",
+  "en": "Every detail on that passport is correct. I corrected them myself.",
+  "text": ""
+ },
+ {
+  "key": "I have read the penalties section. Purely out of interest.",
+  "en": "I have read the penalties section. Purely out of interest.",
+  "text": ""
+ },
+ {
+  "key": "If this goes wrong, tell my creditors I tried.",
+  "en": "If this goes wrong, tell my creditors I tried.",
+  "text": ""
+ },
+ {
+  "key": "My luggage is exactly as boring as it looks. {0} don't look.",
+  "en": "My luggage is exactly as boring as it looks. [0:Please] don't look.",
+  "text": ""
+ },
+ {
+  "key": "The ink's a bit fresh, I know. I write everything twice. Habit.",
+  "en": "The ink's a bit fresh, I know. I write everything twice. Habit.",
+  "text": ""
+ },
+ {
+  "key": "The chip? I've never had it read. I didn't know you could read it.",
+  "en": "The chip? I've never had it read. I didn't know you could read it.",
+  "text": ""
+ },
+ {
+  "key": "The ticket's been through a few hands. All of them mine, of course.",
+  "en": "The ticket's been through a few hands. All of them mine, of course.",
+  "text": ""
+ },
+ {
+  "key": "Why are you holding it up to the light? It's paper. It's just paper.",
+  "en": "Why are you holding it up to the light? It's paper. It's just paper.",
+  "text": ""
+ },
+ {
+  "key": "Don't put that in the machine. It's fine. It's a passport.",
+  "en": "Don't put that in the machine. It's fine. It's a passport.",
+  "text": ""
+ },
+ {
+  "key": "I know that I know nothing. Especially about where I was born.",
+  "en": "I know that I know nothing. Especially about where I was born.",
+  "text": ""
+ },
+ {
+  "key": "Nothing to see here. I mean, everything to see. It's all fine.",
+  "en": "Nothing to see here. I mean, everything to see. It's all fine.",
+  "text": ""
+ },
+ {
+  "key": "Nothing from {0} in my luggage. {1} meaning here. Obviously.",
+  "en": "Nothing from [0:home] in my luggage. [1:Home] meaning here. Obviously.",
+  "text": ""
+ },
+ {
+  "key": "Premium, {0}. We Premiums always... what is it we always do?",
+  "en": "Premium, [0:yes]. We Premiums always... what is it we always do?",
+  "text": ""
+ },
+ {
+  "key": "My details? It's all on the passport. That passport. The one you're holding.",
+  "en": "My details? It's all on the passport. That passport. The one you're holding.",
+  "text": ""
+ },
+ {
+  "key": "{0}. {1}. {2}. I say it every morning so I don't forget.",
+  "en": "[0:Home]. [1:Yes]. [2:<place>]. I say it every morning so I don't forget.",
+  "text": ""
+ },
+ {
+  "key": "The sky opened and took me from the past. The very old past. Ancient-ish.",
+  "en": "The sky opened and took me from the past. The very old past. Ancient-ish.",
+  "text": ""
+ },
+ {
+  "key": "Ooh, a form! I love a form. Am I dotting the i's? I'm dotting the i's.",
+  "en": "Ooh, a form! I love a form. Am I dotting the i's? I'm dotting the i's.",
+  "text": ""
+ },
+ {
+  "key": "I'd love to, but my sister says never sign what you haven't read, and I never read.",
+  "en": "I'd love to, but my sister says never sign what you haven't read, and I never read.",
+  "text": ""
+ },
+ {
+  "key": "Signed. That's a minute of my time, billed.",
+  "en": "Signed. That's a minute of my time, billed.",
+  "text": ""
+ },
+ {
+  "key": "{0}. Nobody mentioned a waiver at booking.",
+  "en": "[0:No]. Nobody mentioned a waiver at booking.",
+  "text": ""
+ },
+ {
+  "key": "What does that clause... is it binding? It says binding. Signed. Oh {0}.",
+  "en": "What does that clause... is it binding? It says binding. Signed. Oh [0:no].",
+  "text": ""
+ },
+ {
+  "key": "Sign my debt over to my kin? What if it works? I can't. I can't.",
+  "en": "Sign my debt over to my kin? What if it works? I can't. I can't.",
+  "text": ""
+ },
+ {
+  "key": "Of course! If the agency printed it, it must be good for me.",
+  "en": "Of course! If the agency printed it, it must be good for me.",
+  "text": ""
+ },
+ {
+  "key": "Oh, I'd love to, but I promised Mum I'd never sign anything with small print.",
+  "en": "Oh, I'd love to, but I promised Mum I'd never sign anything with small print.",
+  "text": ""
+ },
+ {
+  "key": "Very well. Have it framed.",
+  "en": "Very well. Have it framed.",
+  "text": ""
+ },
+ {
+  "key": "I do not sign things. People sign things for me.",
+  "en": "I do not sign things. People sign things for me.",
+  "text": ""
+ },
+ {
+  "key": "Clause {0} is badly drafted, but it's in order. Signed, dated, initialled.",
+  "en": "Clause [0:9] is badly drafted, but it's in order. Signed, dated, initialled.",
+  "text": ""
+ },
+ {
+  "key": "Only after I read clause {0}. There is {1} clause {2}. Come back when there is.",
+  "en": "Only after I read clause [0:9]. There is [1:no] clause [2:9]. Come back when there is.",
+  "text": ""
+ },
+ {
+  "key": "Another signature. The debt collects them.",
+  "en": "Another signature. The debt collects them.",
+  "text": ""
+ },
+ {
+  "key": "What's the point. You'll lose it anyway.",
+  "en": "What's the point. You'll lose it anyway.",
+  "text": ""
+ },
+ {
+  "key": "Where do I... there? Lovely.",
+  "en": "Where do I... there? Lovely.",
+  "text": ""
+ },
+ {
+  "key": "I'd rather not sign anything today, thank you.",
+  "en": "I'd rather not sign anything today, thank you.",
+  "text": ""
+ },
+ {
+  "key": "I don't think that one is for me.",
+  "en": "I don't think that one is for me.",
+  "text": ""
+ },
+ {
+  "key": "Sign? I don't even know which century that pen is from.",
+  "en": "Sign? I don't even know which century that pen is from.",
+  "text": ""
+ },
+ {
+  "key": "I signed one already. It's in the pile you have.",
+  "en": "I signed one already. It's in the pile you have.",
+  "text": ""
+ },
+ {
+  "key": "Oh, that's the agency's typing! My cousin had the same. Took weeks.",
+  "en": "Oh, that's the agency's typing! My cousin had the same. Took weeks.",
+  "text": ""
+ },
+ {
+  "key": "The costume desk said {value} was all the rage. Is it not?",
+  "en": "The costume desk said [value] was all the rage. Is it not?",
+  "text": ""
+ },
+ {
+  "key": "Fine, fine. It's {other}. I was going to tell you, eventually.",
+  "en": "Fine, fine. It's [other]. I was going to tell you, eventually.",
+  "text": ""
+ },
+ {
+  "key": "My cousin did the paper. I said it looked wrong. I did say.",
+  "en": "My cousin did the paper. I said it looked wrong. I did say.",
+  "text": ""
+ },
+ {
+  "key": "{0}, {1}, it's {value}. Ask anyone. Ask my cousin.",
+  "en": "[0:No], [1:no], it's [value]. Ask anyone. Ask my cousin.",
+  "text": ""
+ },
+ {
+  "key": "Clerical error. Not mine. Stamp it or don't.",
+  "en": "Clerical error. Not mine. Stamp it or don't.",
+  "text": ""
+ },
+ {
+  "key": "Rental costume. Take it up with the rental.",
+  "en": "Rental costume. Take it up with the rental.",
+  "text": ""
+ },
+ {
+  "key": "{other}. Happy? That cost me the queue fee.",
+  "en": "[other]. Happy? That cost me the queue fee.",
+  "text": ""
+ },
+ {
+  "key": "Fine. Wrong {0}. Right fee. Can we go?",
+  "en": "Fine. Wrong [0:home]. Right fee. Can we go?",
+  "text": ""
+ },
+ {
+  "key": "It says {value}. Read it again.",
+  "en": "It says [value]. Read it again.",
+  "text": ""
+ },
+ {
+  "key": "Is that bad? Someone at the counter filled it in. Is it a paradox?",
+  "en": "Is that bad? Someone at the counter filled it in. Is it a paradox?",
+  "text": ""
+ },
+ {
+  "key": "They told me {value} was safe! Will someone faint?",
+  "en": "They told me [value] was safe! Will someone faint?",
+  "text": ""
+ },
+ {
+  "key": "It's {other}. I'm so sorry. I practised the other one.",
+  "en": "It's [other]. I'm so sorry. I practised the other one.",
+  "text": ""
+ },
+ {
+  "key": "It's from {0}! I'll leave it here. {1} keep it. {2}.",
+  "en": "It's from [0:2150]! I'll leave it here. [1:Please] keep it. [2:Please].",
+  "text": ""
+ },
+ {
+  "key": "It's {value}. It is. {0} say it is.",
+  "en": "It's [value]. It is. [0:Please] say it is.",
+  "text": ""
+ },
+ {
+  "key": "Oh! A little typo! The agency's so busy. We'll laugh about this!",
+  "en": "Oh! A little typo! The agency's so busy. We'll laugh about this!",
+  "text": ""
+ },
+ {
+  "key": "The brochure said {value}! Isn't it the look there?",
+  "en": "The brochure said [value]! Isn't it the look there?",
+  "text": ""
+ },
+ {
+  "key": "Ha! You got me! It's {other}. Worth a try!",
+  "en": "Ha! You got me! It's [other]. Worth a try!",
+  "text": ""
+ },
+ {
+  "key": "Caught! I edited it myself. It looked so official!",
+  "en": "Caught! I edited it myself. It looked so official!",
+  "text": ""
+ },
+ {
+  "key": "{value}! Definitely {value}! Isn't it a lovely day?",
+  "en": "[value]! Definitely [value]! Isn't it a lovely day?",
+  "text": ""
+ },
+ {
+  "key": "My secretary fills these in. Take it up with her.",
+  "en": "My secretary fills these in. Take it up with her.",
+  "text": ""
+ },
+ {
+  "key": "My tailor chose {value}. My tailor is never wrong.",
+  "en": "My tailor chose [value]. My tailor is never wrong.",
+  "text": ""
+ },
+ {
+  "key": "Very well. {other}. Do be discreet, it's a family matter.",
+  "en": "Very well. [other]. Do be discreet, it's a family matter.",
+  "text": ""
+ },
+ {
+  "key": "One travels under a better address. Everyone who matters does.",
+  "en": "One travels under a better address. Everyone who matters does.",
+  "text": ""
+ },
+ {
+  "key": "It is {value} because I say it is {value}.",
+  "en": "It is [value] because I say it is [value].",
+  "text": ""
+ },
+ {
+  "key": "A clerical slip. It changes nothing in the rules, I know.",
+  "en": "A clerical slip. It changes nothing in the rules, I know.",
+  "text": ""
+ },
+ {
+  "key": "The dress guide I was issued lists {value}. Your guide may differ.",
+  "en": "The dress guide I was issued lists [value]. Your guide may differ.",
+  "text": ""
+ },
+ {
+  "key": "Correct. It's {other}. I'd have caught it too.",
+  "en": "Correct. It's [other]. I'd have caught it too.",
+  "text": ""
+ },
+ {
+  "key": "Noted. I altered it. Badly, it seems.",
+  "en": "Noted. I altered it. Badly, it seems.",
+  "text": ""
+ },
+ {
+  "key": "I've read the regulations. {value} is in order.",
+  "en": "I've read the regulations. [value] is in order.",
+  "text": ""
+ },
+ {
+  "key": "Someone typed it wrong. Somebody always does.",
+  "en": "Someone typed it wrong. Somebody always does.",
+  "text": ""
+ },
+ {
+  "key": "They handed me {value}. I didn't ask questions. I never do.",
+  "en": "They handed me [value]. I didn't ask questions. I never do.",
+  "text": ""
+ },
+ {
+  "key": "{other}. Obviously. It always is.",
+  "en": "[other]. Obviously. It always is.",
+  "text": ""
+ },
+ {
+  "key": "It's from {0}. I needed the money. Who doesn't.",
+  "en": "It's from [0:2150]. I needed the money. Who doesn't.",
+  "text": ""
+ },
+ {
+  "key": "It's {value}. Not that it matters.",
+  "en": "It's [value]. Not that it matters.",
+  "text": ""
+ },
+ {
+  "key": "Is it {value}? And what is {value}, really?",
+  "en": "Is it [value]? And what is [value], really?",
+  "text": ""
+ },
+ {
+  "key": "{value}, darling. Quite certainly {value}.",
+  "en": "[value], darling. Quite certainly [value].",
+  "text": ""
+ },
+ {
+  "key": "It says {value}. You don't want trouble over a number.",
+  "en": "It says [value]. You don't want trouble over a number.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Note it down. I certainly will.",
+  "en": "[value]. Note it down. I certainly will.",
+  "text": ""
+ },
+ {
+  "key": "Oh! That must be a clerical slip. Someone at the agency typed it.",
+  "en": "Oh! That must be a clerical slip. Someone at the agency typed it.",
+  "text": ""
+ },
+ {
+  "key": "The costume desk said {value} was fine. I thought it was right.",
+  "en": "The costume desk said [value] was fine. I thought it was right.",
+  "text": ""
+ },
+ {
+  "key": "All right. It's {other}. It always was.",
+  "en": "All right. It's [other]. It always was.",
+  "text": ""
+ },
+ {
+  "key": "Fine. I changed it. {value} looked better on paper.",
+  "en": "Fine. I changed it. [value] looked better on paper.",
+  "text": ""
+ },
+ {
+  "key": "I'm not from where I said. {0} don't write that down.",
+  "en": "I'm not from where I said. [0:Please] don't write that down.",
+  "text": ""
+ },
+ {
+  "key": "It's from {0}. I was going to sell it. Everyone does it.",
+  "en": "It's from [0:2150]. I was going to sell it. Everyone does it.",
+  "text": ""
+ },
+ {
+  "key": "It's {other}. I just wanted one nice trip.",
+  "en": "It's [other]. I just wanted one nice trip.",
+  "text": ""
+ },
+ {
+  "key": "It's {value}. I don't know what your book says.",
+  "en": "It's [value]. I don't know what your book says.",
+  "text": ""
+ },
+ {
+  "key": "The paper is correct. Your records are behind.",
+  "en": "The paper is correct. Your records are behind.",
+  "text": ""
+ },
+ {
+  "key": "I know my own {0}. It's {value} there.",
+  "en": "I know my own [0:home]. It's [value] there.",
+  "text": ""
+ },
+ {
+  "key": "It's a souvenir. People take souvenirs.",
+  "en": "It's a souvenir. People take souvenirs.",
+  "text": ""
+ },
+ {
+  "key": "I've changed my money into {value}.",
+  "en": "I've changed my money into [value].",
+  "text": ""
+ },
+ {
+  "key": "We pay in {value}.",
+  "en": "We pay in [value].",
+  "text": ""
+ },
+ {
+  "key": "We trade with {value}.",
+  "en": "We trade with [value].",
+  "text": ""
+ },
+ {
+  "key": "I've been practising my {value}.",
+  "en": "I've been practising my [value].",
+  "text": ""
+ },
+ {
+  "key": "At {0} we speak {value}.",
+  "en": "At [0:home] we speak [value].",
+  "text": ""
+ },
+ {
+  "key": "Just the approved kit: {value}.",
+  "en": "Just the approved kit: [value].",
+  "text": ""
+ },
+ {
+  "key": "Every day I use {value}.",
+  "en": "Every day I use [value].",
+  "text": ""
+ },
+ {
+  "key": "{value}, like the brochure says.",
+  "en": "[value], like the brochure says.",
+  "text": ""
+ },
+ {
+  "key": "Our capital is {value}.",
+  "en": "Our capital is [value].",
+  "text": ""
+ },
+ {
+  "key": "{value}, I'm told.",
+  "en": "[value], I'm told.",
+  "text": ""
+ },
+ {
+  "key": "We are ruled by {value}.",
+  "en": "We are ruled by [value].",
+  "text": ""
+ },
+ {
+  "key": "I was born on {value}.",
+  "en": "I was born on [value].",
+  "text": ""
+ },
+ {
+  "key": "Just the approved kit: {value}. My therapist says I overpack. Emotionally.",
+  "en": "Just the approved kit: [value]. My therapist says I overpack. Emotionally.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Is that right? I checked the list twice. Three times.",
+  "en": "[value]. Is that right? I checked the list twice. Three times.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Not that it'll be enough.",
+  "en": "[value]. Not that it'll be enough.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Don't ask how much. Well, you can ask.",
+  "en": "[value]. Don't ask how much. Well, you can ask.",
+  "text": ""
+ },
+ {
+  "key": "{value}! I learned it off a tape. Mostly the menu bits.",
+  "en": "[value]! I learned it off a tape. Mostly the menu bits.",
+  "text": ""
+ },
+ {
+  "key": "{value}, of course! I talk it all day. Ask anyone. Ask the goat.",
+  "en": "[value], of course! I talk it all day. Ask anyone. Ask the goat.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Every day. I'd show you, but it's back {0} with the goat.",
+  "en": "[value]. Every day. I'd show you, but it's back [0:home] with the goat.",
+  "text": ""
+ },
+ {
+  "key": "{value}! Or near it. Near-ish. Is near-ish allowed?",
+  "en": "[value]! Or near it. Near-ish. Is near-ish allowed?",
+  "text": ""
+ },
+ {
+  "key": "{value}. Lovely person, I hear. I hear a lot of things.",
+  "en": "[value]. Lovely person, I hear. I hear a lot of things.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Write that down, people always forget my birthday.",
+  "en": "[value]. Write that down, people always forget my birthday.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Next.",
+  "en": "[value]. Next.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Fluent enough.",
+  "en": "[value]. Fluent enough.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Standard.",
+  "en": "[value]. Standard.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Where else.",
+  "en": "[value]. Where else.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Allegedly.",
+  "en": "[value]. Allegedly.",
+  "text": ""
+ },
+ {
+  "key": "{value}. It's on the passport.",
+  "en": "[value]. It's on the passport.",
+  "text": ""
+ },
+ {
+  "key": "{value}. At least, that's what my mother told me.",
+  "en": "[value]. At least, that's what my mother told me.",
+  "text": ""
+ },
+ {
+  "key": "{value}! Isn't money pretty?",
+  "en": "[value]! Isn't money pretty?",
+  "text": ""
+ },
+ {
+  "key": "{value}! What a lovely thing to say out loud!",
+  "en": "[value]! What a lovely thing to say out loud!",
+  "text": ""
+ },
+ {
+  "key": "{value}! It does everything! Nearly!",
+  "en": "[value]! It does everything! Nearly!",
+  "text": ""
+ },
+ {
+  "key": "{value}! Gorgeous this time of year!",
+  "en": "[value]! Gorgeous this time of year!",
+  "text": ""
+ },
+ {
+  "key": "{value}! I'm sure they're doing their best!",
+  "en": "[value]! I'm sure they're doing their best!",
+  "text": ""
+ },
+ {
+  "key": "{value}! A happy day, I'm told!",
+  "en": "[value]! A happy day, I'm told!",
+  "text": ""
+ },
+ {
+  "key": "{value}. I have people who carry it.",
+  "en": "[value]. I have people who carry it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I speak it beautifully.",
+  "en": "[value]. I speak it beautifully.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The finest available.",
+  "en": "[value]. The finest available.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I know the best people there.",
+  "en": "[value]. I know the best people there.",
+  "text": ""
+ },
+ {
+  "key": "{value}. We've met. Well, I've waved.",
+  "en": "[value]. We've met. Well, I've waved.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A holiday, in some circles.",
+  "en": "[value]. A holiday, in some circles.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Exchanged at the posted rate.",
+  "en": "[value]. Exchanged at the posted rate.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Correctly pronounced.",
+  "en": "[value]. Correctly pronounced.",
+  "text": ""
+ },
+ {
+  "key": "{value}. On the approved list, item by item.",
+  "en": "[value]. On the approved list, item by item.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Spelled as on the form.",
+  "en": "[value]. Spelled as on the form.",
+  "text": ""
+ },
+ {
+  "key": "{value}. As of the last bulletin.",
+  "en": "[value]. As of the last bulletin.",
+  "text": ""
+ },
+ {
+  "key": "{value}. As recorded.",
+  "en": "[value]. As recorded.",
+  "text": ""
+ },
+ {
+  "key": "{value}. For all the good it does.",
+  "en": "[value]. For all the good it does.",
+  "text": ""
+ },
+ {
+  "key": "{value}. It works. Mostly. On good days.",
+  "en": "[value]. It works. Mostly. On good days.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Where everything happens. To other people.",
+  "en": "[value]. Where everything happens. To other people.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Not that anyone asked me.",
+  "en": "[value]. Not that anyone asked me.",
+  "text": ""
+ },
+ {
+  "key": "{value}. It seemed like a good idea at the time.",
+  "en": "[value]. It seemed like a good idea at the time.",
+  "text": ""
+ },
+ {
+  "key": "{value}. But what is money, if not a promise?",
+  "en": "[value]. But what is money, if not a promise?",
+  "text": ""
+ },
+ {
+  "key": "{value}. Though I prefer questions to words.",
+  "en": "[value]. Though I prefer questions to words.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A tool. Do tools know they are tools?",
+  "en": "[value]. A tool. Do tools know they are tools?",
+  "text": ""
+ },
+ {
+  "key": "{value}. A city is its people, is it not?",
+  "en": "[value]. A city is its people, is it not?",
+  "text": ""
+ },
+ {
+  "key": "{value}. And who rules the ruler?",
+  "en": "[value]. And who rules the ruler?",
+  "text": ""
+ },
+ {
+  "key": "{value}. Or so I have been told. Who told me?",
+  "en": "[value]. Or so I have been told. Who told me?",
+  "text": ""
+ },
+ {
+  "key": "{value}. I can calculate your change, if you like.",
+  "en": "[value]. I can calculate your change, if you like.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The best tongue for numbers.",
+  "en": "[value]. The best tongue for numbers.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A useful instrument, carefully used.",
+  "en": "[value]. A useful instrument, carefully used.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The house of learning is there.",
+  "en": "[value]. The house of learning is there.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A patron of learning, thank heaven.",
+  "en": "[value]. A patron of learning, thank heaven.",
+  "text": ""
+ },
+ {
+  "key": "{value}. By my own reckoning, which is reliable.",
+  "en": "[value]. By my own reckoning, which is reliable.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Not enough. Never enough. The investors...",
+  "en": "[value]. Not enough. Never enough. The investors...",
+  "text": ""
+ },
+ {
+  "key": "{value}. Every letter of it.",
+  "en": "[value]. Every letter of it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. {0} don't copy it. People copy things.",
+  "en": "[value]. [0:Please] don't copy it. People copy things.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Or near it. Near enough, I hope.",
+  "en": "[value]. Or near it. Near enough, I hope.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I hope they like books. They will like books.",
+  "en": "[value]. I hope they like books. They will like books.",
+  "text": ""
+ },
+ {
+  "key": "{value}. {0} don't write it down twice.",
+  "en": "[value]. [0:Please] don't write it down twice.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My patrons pay late, but they pay.",
+  "en": "[value]. My patrons pay late, but they pay.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I write it backwards, but I speak it forwards.",
+  "en": "[value]. I write it backwards, but I speak it forwards.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I would improve it, given a week.",
+  "en": "[value]. I would improve it, given a week.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Full of commissions, most unfinished.",
+  "en": "[value]. Full of commissions, most unfinished.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A generous patron, when reminded.",
+  "en": "[value]. A generous patron, when reminded.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My notebooks say so, mirrored.",
+  "en": "[value]. My notebooks say so, mirrored.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Concerts are not cheap to give.",
+  "en": "[value]. Concerts are not cheap to give.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Sung slowly, it takes hours.",
+  "en": "[value]. Sung slowly, it takes hours.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I prefer an orchestra.",
+  "en": "[value]. I prefer an orchestra.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The whole city listens on Thursday.",
+  "en": "[value]. The whole city listens on Thursday.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Who also listens on Thursday.",
+  "en": "[value]. Who also listens on Thursday.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Write it large.",
+  "en": "[value]. Write it large.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I'd rather count something interesting.",
+  "en": "[value]. I'd rather count something interesting.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Though I prefer logic.",
+  "en": "[value]. Though I prefer logic.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Could it think, do you suppose?",
+  "en": "[value]. Could it think, do you suppose?",
+  "text": ""
+ },
+ {
+  "key": "{value}. I run there, sometimes. Long distances.",
+  "en": "[value]. I run there, sometimes. Long distances.",
+  "text": ""
+ },
+ {
+  "key": "{value}, I believe.",
+  "en": "[value], I believe.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A computable date.",
+  "en": "[value]. A computable date.",
+  "text": ""
+ },
+ {
+  "key": "{value}! Terribly pretty, isn't it?",
+  "en": "[value]! Terribly pretty, isn't it?",
+  "text": ""
+ },
+ {
+  "key": "{value}, naturally! I speak it all day.",
+  "en": "[value], naturally! I speak it all day.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Every day! Can't do without it!",
+  "en": "[value]. Every day! Can't do without it!",
+  "text": ""
+ },
+ {
+  "key": "{value}! Such a lovely city!",
+  "en": "[value]! Such a lovely city!",
+  "text": ""
+ },
+ {
+  "key": "{value}! Long may they reign!",
+  "en": "[value]! Long may they reign!",
+  "text": ""
+ },
+ {
+  "key": "{value}! A winter baby. Very mathematical.",
+  "en": "[value]! A winter baby. Very mathematical.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Stamped with my name, naturally.",
+  "en": "[value]. Stamped with my name, naturally.",
+  "text": ""
+ },
+ {
+  "key": "{value}. It looks best on a temple wall.",
+  "en": "[value]. It looks best on a temple wall.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I won Kadesh with it. Ask anyone. Ask my walls.",
+  "en": "[value]. I won Kadesh with it. Ask anyone. Ask my walls.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I built it. It is named after me.",
+  "en": "[value]. I built it. It is named after me.",
+  "text": ""
+ },
+ {
+  "key": "{value}. You are looking at him.",
+  "en": "[value]. You are looking at him.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A day of great rejoicing, I am told.",
+  "en": "[value]. A day of great rejoicing, I am told.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Mine have a better portrait.",
+  "en": "[value]. Mine have a better portrait.",
+  "text": ""
+ },
+ {
+  "key": "{value}. One of my nine.",
+  "en": "[value]. One of my nine.",
+  "text": ""
+ },
+ {
+  "key": "{value}. You can see it from the sea at night.",
+  "en": "[value]. You can see it from the sea at night.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The Library alone is worth the trip.",
+  "en": "[value]. The Library alone is worth the trip.",
+  "text": ""
+ },
+ {
+  "key": "{value}. {0}. Do sit up straight.",
+  "en": "[value]. [0:Yes]. Do sit up straight.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In a palace, naturally.",
+  "en": "[value]. In a palace, naturally.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I give most of them away.",
+  "en": "[value]. I give most of them away.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And a little Kurdish, at {0}.",
+  "en": "[value]. And a little Kurdish, at [0:home].",
+  "text": ""
+ },
+ {
+  "key": "{value}. It brings water up through solid rock.",
+  "en": "[value]. It brings water up through solid rock.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Its walls will outlast me.",
+  "en": "[value]. Its walls will outlast me.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I prefer to be called a servant.",
+  "en": "[value]. I prefer to be called a servant.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Tikrit, the night my family left it.",
+  "en": "[value]. In Tikrit, the night my family left it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Soon it will have my face on it.",
+  "en": "[value]. Soon it will have my face on it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My tutor made me read everything in it.",
+  "en": "[value]. My tutor made me read everything in it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Excellent for a phalanx. Even better for two.",
+  "en": "[value]. Excellent for a phalanx. Even better for two.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A fine city to leave in a hurry.",
+  "en": "[value]. A fine city to leave in a hurry.",
+  "text": ""
+ },
+ {
+  "key": "{value}. That is me. Since last week.",
+  "en": "[value]. That is me. Since last week.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The night a temple burned. An omen, they say.",
+  "en": "[value]. The night a temple burned. An omen, they say.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Money is a measure, not a good.",
+  "en": "[value]. Money is a measure, not a good.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The tool of all reasoning.",
+  "en": "[value]. The tool of all reasoning.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A tool for its purpose. Its final cause.",
+  "en": "[value]. A tool for its purpose. Its final cause.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A city exists for the good life.",
+  "en": "[value]. A city exists for the good life.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My former pupil. Quite headstrong.",
+  "en": "[value]. My former pupil. Quite headstrong.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Stagira, which explains a great deal.",
+  "en": "[value]. In Stagira, which explains a great deal.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Wealth gained wrongly is a floating cloud.",
+  "en": "[value]. Wealth gained wrongly is a floating cloud.",
+  "text": ""
+ },
+ {
+  "key": "{value}. When names are right, all is right.",
+  "en": "[value]. When names are right, all is right.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Music shapes the heart.",
+  "en": "[value]. Music shapes the heart.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A city of rites, when it remembers them.",
+  "en": "[value]. A city of rites, when it remembers them.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I advise him. He listens, sometimes.",
+  "en": "[value]. I advise him. He listens, sometimes.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My mother prayed at Mount Ni.",
+  "en": "[value]. My mother prayed at Mount Ni.",
+  "text": ""
+ },
+ {
+  "key": "{value}. An army marches on its supplies.",
+  "en": "[value]. An army marches on its supplies.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Orders must be clear, or the general is at fault.",
+  "en": "[value]. Orders must be clear, or the general is at fault.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Use what the enemy fears.",
+  "en": "[value]. Use what the enemy fears.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A good place to defend. A bad place to attack.",
+  "en": "[value]. A good place to defend. A bad place to attack.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Whom I serve, when it suits the campaign.",
+  "en": "[value]. Whom I serve, when it suits the campaign.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The rest is strategy.",
+  "en": "[value]. The rest is strategy.",
+  "text": ""
+ },
+ {
+  "key": "{value}. One coin for the whole empire.",
+  "en": "[value]. One coin for the whole empire.",
+  "text": ""
+ },
+ {
+  "key": "{value}. One script for the whole empire.",
+  "en": "[value]. One script for the whole empire.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Made to one measure in every workshop.",
+  "en": "[value]. Made to one measure in every workshop.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The centre of all under heaven.",
+  "en": "[value]. The centre of all under heaven.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The first. There will be ten thousand more.",
+  "en": "[value]. The first. There will be ten thousand more.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Handan, as a hostage. I improved since.",
+  "en": "[value]. In Handan, as a hostage. I improved since.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I owe a great many of them.",
+  "en": "[value]. I owe a great many of them.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I write it in the third person.",
+  "en": "[value]. I write it in the third person.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My engineers built a bridge with it in ten days.",
+  "en": "[value]. My engineers built a bridge with it in ten days.",
+  "text": ""
+ },
+ {
+  "key": "{value}. All roads lead there. I checked.",
+  "en": "[value]. All roads lead there. I checked.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Officially, the Senate. Ask them who decides.",
+  "en": "[value]. Officially, the Senate. Ask them who decides.",
+  "text": ""
+ },
+ {
+  "key": "{value}. By the knife, they say. I hope not twice.",
+  "en": "[value]. By the knife, they say. I hope not twice.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I could tell you if it is pure. Give me a bath.",
+  "en": "[value]. I could tell you if it is pure. Give me a bath.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Good for proofs. Bad for shouting in the street.",
+  "en": "[value]. Good for proofs. Bad for shouting in the street.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My invention, of course. It moves water uphill.",
+  "en": "[value]. My invention, of course. It moves water uphill.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My machines keep its walls safe.",
+  "en": "[value]. My machines keep its walls safe.",
+  "text": ""
+ },
+ {
+  "key": "{value}. He asked me about his crown. It was not pure.",
+  "en": "[value]. He asked me about his crown. It was not pure.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I have calculated it to several places.",
+  "en": "[value]. I have calculated it to several places.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Cathay, money is made of paper. Truly.",
+  "en": "[value]. In Cathay, money is made of paper. Truly.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Though I forgot most of it in China.",
+  "en": "[value]. Though I forgot most of it in China.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Fine, but you should see the Khan's ships.",
+  "en": "[value]. Fine, but you should see the Khan's ships.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Smaller than Hangzhou. Do not tell them I said so.",
+  "en": "[value]. Smaller than Hangzhou. Do not tell them I said so.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A good man. Not as rich as the Khan.",
+  "en": "[value]. A good man. Not as rich as the Khan.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I was a boy when my father left. He came back.",
+  "en": "[value]. I was a boy when my father left. He came back.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I take tribute instead.",
+  "en": "[value]. I take tribute instead.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My scribes write. I ride.",
+  "en": "[value]. My scribes write. I ride.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My riders change horses every few hours. Never stop.",
+  "en": "[value]. My riders change horses every few hours. Never stop.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Its walls were very thick. Were.",
+  "en": "[value]. Its walls were very thick. Were.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I prefer to be called Khan.",
+  "en": "[value]. I prefer to be called Khan.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Born holding a blood clot. An omen, my mother said.",
+  "en": "[value]. Born holding a blood clot. An omen, my mother said.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Never enough for good lenses.",
+  "en": "[value]. Never enough for good lenses.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I write in it, not in Latin. It annoys people.",
+  "en": "[value]. I write in it, not in Latin. It annoys people.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My own. Ground the lenses myself.",
+  "en": "[value]. My own. Ground the lenses myself.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The best university, the worst weather.",
+  "en": "[value]. The best university, the worst weather.",
+  "text": ""
+ },
+ {
+  "key": "{value}. He bought my spyglass. A wise man.",
+  "en": "[value]. He bought my spyglass. A wise man.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Pisa. The tower leans. I did not do it.",
+  "en": "[value]. In Pisa. The tower leans. I did not do it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Free to trade in my markets.",
+  "en": "[value]. Free to trade in my markets.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And a little Portuguese, from the missionaries.",
+  "en": "[value]. And a little Portuguese, from the missionaries.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The tallest in Japan. For now.",
+  "en": "[value]. The tallest in Japan. For now.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My castle. My town. My market.",
+  "en": "[value]. My castle. My town. My market.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Me. Others will say otherwise.",
+  "en": "[value]. Me. Others will say otherwise.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The fool of Owari, they called me then.",
+  "en": "[value]. The fool of Owari, they called me then.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Enough for ink and noodles.",
+  "en": "[value]. Enough for ink and noodles.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My prints need {0} words. I add them anyway.",
+  "en": "[value]. My prints need [0:no] words. I add them anyway.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Mine wear out quickly. I use them all day.",
+  "en": "[value]. Mine wear out quickly. I use them all day.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I have lived in ninety houses there.",
+  "en": "[value]. I have lived in ninety houses there.",
+  "text": ""
+ },
+ {
+  "key": "{value}. He has not bought a print. Yet.",
+  "en": "[value]. He has not bought a print. Yet.",
+  "text": ""
+ },
+ {
+  "key": "{value}. At a hundred and ten, I will draw it perfectly.",
+  "en": "[value]. At a hundred and ten, I will draw it perfectly.",
+  "text": ""
+ },
+ {
+  "key": "{value}. We restored it. You are welcome.",
+  "en": "[value]. We restored it. You are welcome.",
+  "text": ""
+ },
+ {
+  "key": "{value}. We speak six, and quarrel in all of them.",
+  "en": "[value]. We speak six, and quarrel in all of them.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Our courtiers smoke it. We do not approve.",
+  "en": "[value]. Our courtiers smoke it. We do not approve.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Our city. Our stage. Our playwright.",
+  "en": "[value]. Our city. Our stage. Our playwright.",
+  "text": ""
+ },
+ {
+  "key": "{value}. {0}. And {1} husband, before you ask.",
+  "en": "[value]. [0:Yes]. And [1:no] husband, before you ask.",
+  "text": ""
+ },
+ {
+  "key": "{value}. At Greenwich. A disappointment to our father.",
+  "en": "[value]. At Greenwich. A disappointment to our father.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Clipped by forgers. I would hang them.",
+  "en": "[value]. Clipped by forgers. I would hang them.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I write my books in Latin anyway.",
+  "en": "[value]. I write my books in Latin anyway.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My own design. Mirrors, not lenses.",
+  "en": "[value]. My own design. Mirrors, not lenses.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The plague drove me out once. I invented calculus.",
+  "en": "[value]. The plague drove me out once. I invented calculus.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A king. Gravity applies to him too.",
+  "en": "[value]. A king. Gravity applies to him too.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Christmas Day. I was very small.",
+  "en": "[value]. Christmas Day. I was very small.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Not for sale: forgiveness, I mean.",
+  "en": "[value]. Not for sale: forgiveness, I mean.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The language of the market and the kitchen.",
+  "en": "[value]. The language of the market and the kitchen.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Useful for printing pamphlets. Many pamphlets.",
+  "en": "[value]. Useful for printing pamphlets. Many pamphlets.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Its printers print me, thank God.",
+  "en": "[value]. Its printers print me, thank God.",
+  "text": ""
+ },
+ {
+  "key": "{value}. He wanted me arrested. I declined.",
+  "en": "[value]. He wanted me arrested. I declined.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The eve of Saint Martin. Hence the name.",
+  "en": "[value]. The eve of Saint Martin. Hence the name.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The court pays me in them. Slowly.",
+  "en": "[value]. The court pays me in them. Slowly.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Music says it better.",
+  "en": "[value]. Music says it better.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Too delicate. I break the strings.",
+  "en": "[value]. Too delicate. I break the strings.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Too small for my music.",
+  "en": "[value]. Too small for my music.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A patron. He likes his music quiet.",
+  "en": "[value]. A patron. He likes his music quiet.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My father made me younger on posters.",
+  "en": "[value]. My father made me younger on posters.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Value comes from labour. Yours, today.",
+  "en": "[value]. Value comes from labour. Yours, today.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Every page of it underlined.",
+  "en": "[value]. Every page of it underlined.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Owned by a man who does not use it.",
+  "en": "[value]. Owned by a man who does not use it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Its barricades are excellent this year.",
+  "en": "[value]. Its barricades are excellent this year.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Not for long, I expect.",
+  "en": "[value]. Not for long, I expect.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Trier. A bourgeois start, I admit.",
+  "en": "[value]. In Trier. A bourgeois start, I admit.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Interest capped by law. You are welcome.",
+  "en": "[value]. Interest capped by law. You are welcome.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Carved, so nobody can argue.",
+  "en": "[value]. Carved, so nobody can argue.",
+  "text": ""
+ },
+ {
+  "key": "{value}. It seals contracts. Contracts are law.",
+  "en": "[value]. It seals contracts. Contracts are law.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The city I wrote the laws for.",
+  "en": "[value]. The city I wrote the laws for.",
+  "text": ""
+ },
+ {
+  "key": "{value}. {0}. Me.",
+  "en": "[value]. [0:Yes]. Me.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The gods chose the day. I approved.",
+  "en": "[value]. The gods chose the day. I approved.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Never enough for good marble.",
+  "en": "[value]. Never enough for good marble.",
+  "text": ""
+ },
+ {
+  "key": "{value}. With a Florentine accent, I am told.",
+  "en": "[value]. With a Florentine accent, I am told.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I prefer a chisel.",
+  "en": "[value]. I prefer a chisel.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Too many painters there.",
+  "en": "[value]. Too many painters there.",
+  "text": ""
+ },
+ {
+  "key": "{value}. He wants a bronze horse. Ask Leonardo.",
+  "en": "[value]. He wants a bronze horse. Ask Leonardo.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Caprese. The air was full of stone dust.",
+  "en": "[value]. In Caprese. The air was full of stone dust.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The budget is never enough.",
+  "en": "[value]. The budget is never enough.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My films need few words.",
+  "en": "[value]. My films need few words.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The crew play music on it between takes.",
+  "en": "[value]. The crew play music on it between takes.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Too bright to film at noon.",
+  "en": "[value]. Too bright to film at noon.",
+  "text": ""
+ },
+ {
+  "key": "{value}. He has not reviewed my film.",
+  "en": "[value]. He has not reviewed my film.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Tokyo. The youngest of seven.",
+  "en": "[value]. In Tokyo. The youngest of seven.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Neither a borrower nor a lender be.",
+  "en": "[value]. Neither a borrower nor a lender be.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I have added a few words to it.",
+  "en": "[value]. I have added a few words to it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I put one in a play. It got a laugh.",
+  "en": "[value]. I put one in a play. It got a laugh.",
+  "text": ""
+ },
+ {
+  "key": "{value}. All the world's a stage. This one smells.",
+  "en": "[value]. All the world's a stage. This one smells.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Long may she reign. And attend my plays.",
+  "en": "[value]. Long may she reign. And attend my plays.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Stratford-upon-Avon. A quiet place.",
+  "en": "[value]. In Stratford-upon-Avon. A quiet place.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Specimens are cheaper than you think.",
+  "en": "[value]. Specimens are cheaper than you think.",
+  "text": ""
+ },
+ {
+  "key": "{value}. With a great deal of Latin.",
+  "en": "[value]. With a great deal of Latin.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Useful for posting specimens.",
+  "en": "[value]. Useful for posting specimens.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Too much smoke for beetles.",
+  "en": "[value]. Too much smoke for beetles.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I hear she likes dogs.",
+  "en": "[value]. I hear she likes dogs.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Shrewsbury. A curious child.",
+  "en": "[value]. In Shrewsbury. A curious child.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Inflation is relative too, it seems.",
+  "en": "[value]. Inflation is relative too, it seems.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And mathematics, which is clearer.",
+  "en": "[value]. And mathematics, which is clearer.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Light goes in, a picture comes out. Wonderful.",
+  "en": "[value]. Light goes in, a picture comes out. Wonderful.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The trams run on time. Relatively.",
+  "en": "[value]. The trams run on time. Relatively.",
+  "text": ""
+ },
+ {
+  "key": "{value}. An old soldier. He does not do physics.",
+  "en": "[value]. An old soldier. He does not do physics.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Ulm. Relative to my mother, on time.",
+  "en": "[value]. In Ulm. Relative to my mother, on time.",
+  "text": ""
+ },
+ {
+  "key": "{value}! I practised counting it on the maglev!",
+  "en": "[value]! I practised counting it on the maglev!",
+  "text": ""
+ },
+ {
+  "key": "{value}! I know how to say table for one!",
+  "en": "[value]! I know how to say table for one!",
+  "text": ""
+ },
+ {
+  "key": "{value}! Brand new! Well, new to me!",
+  "en": "[value]! Brand new! Well, new to me!",
+  "text": ""
+ },
+ {
+  "key": "{value}! The brochure has a map!",
+  "en": "[value]! The brochure has a map!",
+  "text": ""
+ },
+ {
+  "key": "{value}! I've heard they're lovely!",
+  "en": "[value]! I've heard they're lovely!",
+  "text": ""
+ },
+ {
+  "key": "{value}! A summer baby!",
+  "en": "[value]! A summer baby!",
+  "text": ""
+ },
+ {
+  "key": "{value}. I've converted it for others often enough.",
+  "en": "[value]. I've converted it for others often enough.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I've heard it asked often enough.",
+  "en": "[value]. I've heard it asked often enough.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The approved kit. I approved plenty.",
+  "en": "[value]. The approved kit. I approved plenty.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Same as on every form I ever read.",
+  "en": "[value]. Same as on every form I ever read.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Not that it matters from the mill.",
+  "en": "[value]. Not that it matters from the mill.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Check it twice. We always did at Desk {0}.",
+  "en": "[value]. Check it twice. We always did at Desk [0:4].",
+  "text": ""
+ },
+ {
+  "key": "{value}. Plenty of it. More where that came from.",
+  "en": "[value]. Plenty of it. More where that came from.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I pick things up fast.",
+  "en": "[value]. I pick things up fast.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Top of the line.",
+  "en": "[value]. Top of the line.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I'll be running the place within a year.",
+  "en": "[value]. I'll be running the place within a year.",
+  "text": ""
+ },
+ {
+  "key": "{value}. We'll get on.",
+  "en": "[value]. We'll get on.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A lucky day, all round.",
+  "en": "[value]. A lucky day, all round.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Is that right? It has to be right.",
+  "en": "[value]. Is that right? It has to be right.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I've been practising. Every night.",
+  "en": "[value]. I've been practising. Every night.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The approved one. I checked.",
+  "en": "[value]. The approved one. I checked.",
+  "text": ""
+ },
+ {
+  "key": "{value}. That's where the office is. They said.",
+  "en": "[value]. That's where the office is. They said.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I think. Is it?",
+  "en": "[value]. I think. Is it?",
+  "text": ""
+ },
+ {
+  "key": "{value}. My father kept the record.",
+  "en": "[value]. My father kept the record.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Exchanged at the posted rate, receipt kept.",
+  "en": "[value]. Exchanged at the posted rate, receipt kept.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Adequately.",
+  "en": "[value]. Adequately.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Every item declared.",
+  "en": "[value]. Every item declared.",
+  "text": ""
+ },
+ {
+  "key": "{value}. As the brochure spells it.",
+  "en": "[value]. As the brochure spells it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. As it says.",
+  "en": "[value]. As it says.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Counted in grain, mostly.",
+  "en": "[value]. Counted in grain, mostly.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And the language of masons.",
+  "en": "[value]. And the language of masons.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A plumb line, a cubit rod, a reed pen.",
+  "en": "[value]. A plumb line, a cubit rod, a reed pen.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Where the queen keeps her court.",
+  "en": "[value]. Where the queen keeps her court.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And I keep her accounts.",
+  "en": "[value]. And I keep her accounts.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The year is not written down. Nobody wrote me down.",
+  "en": "[value]. The year is not written down. Nobody wrote me down.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Owls, we call them.",
+  "en": "[value]. Owls, we call them.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The best language for an argument.",
+  "en": "[value]. The best language for an argument.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A wax tablet and a sharp mind.",
+  "en": "[value]. A wax tablet and a sharp mind.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Its walls listen to everything.",
+  "en": "[value]. Its walls listen to everything.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Pericles speaks. I write.",
+  "en": "[value]. Pericles speaks. I write.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Miletus. Write it neatly.",
+  "en": "[value]. In Miletus. Write it neatly.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Strung on cords of a hundred.",
+  "en": "[value]. Strung on cords of a hundred.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Written with care.",
+  "en": "[value]. Written with care.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A brush, ink and bamboo strips.",
+  "en": "[value]. A brush, ink and bamboo strips.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Where the Han archives are.",
+  "en": "[value]. Where the Han archives are.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I teach his empress.",
+  "en": "[value]. I teach his empress.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The caliph pays in it.",
+  "en": "[value]. The caliph pays in it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And the language of music.",
+  "en": "[value]. And the language of music.",
+  "text": ""
+ },
+ {
+  "key": "{value}. An oud with five strings.",
+  "en": "[value]. An oud with five strings.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The round city of the caliphs.",
+  "en": "[value]. The round city of the caliphs.",
+  "text": ""
+ },
+ {
+  "key": "{value}. For now. I have outlived five.",
+  "en": "[value]. For now. I have outlived five.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In the court of Baghdad.",
+  "en": "[value]. In the court of Baghdad.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Too little of it, always.",
+  "en": "[value]. Too little of it, always.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And some Latin for my pupils.",
+  "en": "[value]. And some Latin for my pupils.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A quill and a printing press.",
+  "en": "[value]. A quill and a printing press.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Its printers know my name now.",
+  "en": "[value]. Its printers know my name now.",
+  "text": ""
+ },
+ {
+  "key": "{value}. She reads poems, I am told.",
+  "en": "[value]. She reads poems, I am told.",
+  "text": ""
+ },
+ {
+  "key": "{value}. To a court musician.",
+  "en": "[value]. To a court musician.",
+  "text": ""
+ },
+ {
+  "key": "{value}. My family has some.",
+  "en": "[value]. My family has some.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And Latin for my letters.",
+  "en": "[value]. And Latin for my letters.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A pen, and a very patient painter.",
+  "en": "[value]. A pen, and a very patient painter.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Where the Sforza court is.",
+  "en": "[value]. Where the Sforza court is.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Il Moro. We are close.",
+  "en": "[value]. Il Moro. We are close.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Siena, near Milan.",
+  "en": "[value]. In Siena, near Milan.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Poets do not count it.",
+  "en": "[value]. Poets do not count it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The language of the light.",
+  "en": "[value]. The language of the light.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A typewriter and a window.",
+  "en": "[value]. A typewriter and a window.",
+  "text": ""
+ },
+ {
+  "key": "{value}. White walls, blue doors.",
+  "en": "[value]. White walls, blue doors.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A government. They change.",
+  "en": "[value]. A government. They change.",
+  "text": ""
+ },
+ {
+  "key": "{value}. On Crete, in the sun.",
+  "en": "[value]. On Crete, in the sun.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Producers have it. I spend it.",
+  "en": "[value]. Producers have it. I spend it.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And the language of dreams.",
+  "en": "[value]. And the language of dreams.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A camera and a notebook of dreams.",
+  "en": "[value]. A camera and a notebook of dreams.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The most beautiful set in the world.",
+  "en": "[value]. The most beautiful set in the world.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A man in a grey suit. {0} colour.",
+  "en": "[value]. A man in a grey suit. [0:No] colour.",
+  "text": ""
+ },
+ {
+  "key": "{value}. By the sea, in Rimini.",
+  "en": "[value]. By the sea, in Rimini.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Science runs on very little.",
+  "en": "[value]. Science runs on very little.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And the language of numbers.",
+  "en": "[value]. And the language of numbers.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A cloud chamber and photographic plates.",
+  "en": "[value]. A cloud chamber and photographic plates.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The institute is there.",
+  "en": "[value]. The institute is there.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I study atoms, not rulers.",
+  "en": "[value]. I study atoms, not rulers.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Suzhou. Write it carefully.",
+  "en": "[value]. In Suzhou. Write it carefully.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Poets live on very little.",
+  "en": "[value]. Poets live on very little.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The language I set free.",
+  "en": "[value]. The language I set free.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A pen and a notebook with {0} lines.",
+  "en": "[value]. A pen and a notebook with [0:no] lines.",
+  "text": ""
+ },
+ {
+  "key": "{value}. City of poets and rivers.",
+  "en": "[value]. City of poets and rivers.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Rulers come and go. Verse stays.",
+  "en": "[value]. Rulers come and go. Verse stays.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Baghdad, in a house of poets.",
+  "en": "[value]. In Baghdad, in a house of poets.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I left with ten of them.",
+  "en": "[value]. I left with ten of them.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And the language of physics.",
+  "en": "[value]. And the language of physics.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A Geiger counter and a pencil.",
+  "en": "[value]. A Geiger counter and a pencil.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The institute is in Dahlem.",
+  "en": "[value]. The institute is in Dahlem.",
+  "text": ""
+ },
+ {
+  "key": "{value}. I do not discuss him.",
+  "en": "[value]. I do not discuss him.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Vienna, in {0}.",
+  "en": "[value]. In Vienna, in [0:1878].",
+  "text": ""
+ },
+ {
+  "key": "{value}. Too little in Jaykur.",
+  "en": "[value]. Too little in Jaykur.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Of the rain and the river.",
+  "en": "[value]. Of the rain and the river.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A pen and the Shatt al-Arab.",
+  "en": "[value]. A pen and the Shatt al-Arab.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Far from my village.",
+  "en": "[value]. Far from my village.",
+  "text": ""
+ },
+ {
+  "key": "{value}. Kings change. The river does not.",
+  "en": "[value]. Kings change. The river does not.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Jaykur, by the palms.",
+  "en": "[value]. In Jaykur, by the palms.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And French francs, now.",
+  "en": "[value]. And French francs, now.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And French, which I translate.",
+  "en": "[value]. And French, which I translate.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A dictionary, and another one.",
+  "en": "[value]. A dictionary, and another one.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The finest city to come {0} to.",
+  "en": "[value]. The finest city to come [0:home] to.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The Pasha sent me to Paris.",
+  "en": "[value]. The Pasha sent me to Paris.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Tahta, upriver.",
+  "en": "[value]. In Tahta, upriver.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A loom pays for itself.",
+  "en": "[value]. A loom pays for itself.",
+  "text": ""
+ },
+ {
+  "key": "{value}. And the language of machines.",
+  "en": "[value]. And the language of machines.",
+  "text": ""
+ },
+ {
+  "key": "{value}. A loom that stops itself.",
+  "en": "[value]. A loom that stops itself.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The factories are near there.",
+  "en": "[value]. The factories are near there.",
+  "text": ""
+ },
+ {
+  "key": "{value}. The Emperor. Long may he reign.",
+  "en": "[value]. The Emperor. Long may he reign.",
+  "text": ""
+ },
+ {
+  "key": "{value}. In Kosai, a weaving town.",
+  "en": "[value]. In Kosai, a weaving town.",
+  "text": ""
+ },
+ {
+  "key": "News? Only a rumour: someone sells pocket calculators to the ancients.",
+  "en": "News? Only a rumour: someone sells pocket calculators to the ancients.",
+  "text": ""
+ },
+ {
+  "key": "They say a courier from your own century carries them. Watch for anyone who counts too fast.",
+  "en": "They say a courier from your own century carries them. Watch for anyone who counts too fast.",
+  "text": ""
+ },
+ {
+  "key": "Calculators? I saw nothing. Nothing at all.",
+  "en": "Calculators? I saw nothing. Nothing at all.",
+  "text": ""
+ },
+ {
+  "key": "My temple at Abu Simbel has four of me out front. Each one larger than the last.",
+  "en": "My temple at Abu Simbel has four of me out front. Each one larger than the last.",
+  "text": ""
+ },
+ {
+  "key": "We signed the first peace treaty ever written. They still say they won Kadesh. They did not.",
+  "en": "We signed the first peace treaty ever written. They still say they won Kadesh. They did not.",
+  "text": ""
+ },
+ {
+  "key": "Periclean Athens! My honeymoon. Well, our honeymoon. Dmitri's account froze on Tuesday.",
+  "en": "Periclean Athens! My honeymoon. Well, our honeymoon. Dmitri's account froze on Tuesday.",
+  "text": ""
+ },
+ {
+  "key": "The brochure says the owls are real. Dmitri can have the postcard. I read every form, you know.",
+  "en": "The brochure says the owls are real. Dmitri can have the postcard. I read every form, you know.",
+  "text": ""
+ },
+ {
+  "key": "Me again! New waiver, signed in blue, like the lady said. Third line from the bottom.",
+  "en": "Me again! New waiver, signed in blue, like the lady said. Third line from the bottom.",
+  "text": ""
+ },
+ {
+  "key": "My Driftbox! It beeps when it's happy. It beeps a lot. Is that a lot?",
+  "en": "My Driftbox! It beeps when it's happy. It beeps a lot. Is that a lot?",
+  "text": ""
+ },
+ {
+  "key": "Me again! New unit, signed waiver, proof of means. What's this notice about a range limit?",
+  "en": "Me again! New unit, signed waiver, proof of means. What's this notice about a range limit?",
+  "text": ""
+ },
+ {
+  "key": "Then I'll save for a Premium. Tell the owls to wait for me. Tell Dmitri... actually, don't.",
+  "en": "Then I'll save for a Premium. Tell the owls to wait for me. Tell Dmitri... actually, don't.",
+  "text": ""
+ },
+ {
+  "key": "Desk {0} closed this morning. The Drive found my account on Tuesday, and the Drive doesn't wait.",
+  "en": "Desk [0:4] closed this morning. The Drive found my account on Tuesday, and the Drive doesn't wait.",
+  "text": ""
+ },
+ {
+  "key": "They're sending it to you. Sorry. Keep the good pen, it's in the second drawer.",
+  "en": "They're sending it to you. Sorry. Keep the good pen, it's in the second drawer.",
+  "text": ""
+ },
+ {
+  "key": "Luck is a Premium feature. I'm on Economy.",
+  "en": "Luck is a Premium feature. I'm on Economy.",
+  "text": ""
+ },
+ {
+  "key": "My business in Strasbourg? Mirrors. Pilgrims buy little mirrors to catch the holy light.",
+  "en": "My business in Strasbourg? Mirrors. Pilgrims buy little mirrors to catch the holy light.",
+  "text": ""
+ },
+ {
+  "key": "Mirrors. And a small press. A very small press. {0} do not write that down.",
+  "en": "Mirrors. And a small press. A very small press. [0:Please] do not write that down.",
+  "text": ""
+ },
+ {
+  "key": "Best contract in the building, this. Read it twice if you like. I'll wait.",
+  "en": "Best contract in the building, this. Read it twice if you like. I'll wait.",
+  "text": ""
+ },
+ {
+  "key": "Of course. And for a clerk who reads quickly, there's {0} cr in it. Between friends.",
+  "en": "Of course. And for a clerk who reads quickly, there's [0:200] cr in it. Between friends.",
+  "text": ""
+ },
+ {
+  "key": "Suit yourself. It was a very quick {0}.",
+  "en": "Suit yourself. It was a very quick [0:200].",
+  "text": ""
+ },
+ {
+  "key": "The Analytical Engine will weave algebra as the loom weaves flowers. I wrote that, you know.",
+  "en": "The Analytical Engine will weave algebra as the loom weaves flowers. I wrote that, you know.",
+  "text": ""
+ },
+ {
+  "key": "In {0}, of course. Where else would I have been? Is that a trick question?",
+  "en": "In [0:1843], of course. Where else would I have been? Is that a trick question?",
+  "text": ""
+ },
+ {
+  "key": "It froze on Tuesday. The Drive put me on its list on Monday. You see my problem.",
+  "en": "It froze on Tuesday. The Drive put me on its list on Monday. You see my problem.",
+  "text": ""
+ },
+ {
+  "key": "My father's waiver passed his debt to me when he didn't come back. The colliery was my way out.",
+  "en": "My father's waiver passed his debt to me when he didn't come back. The colliery was my way out.",
+  "text": ""
+ },
+ {
+  "key": "Nobody can. Stamp it quickly, then. Everyone else does.",
+  "en": "Nobody can. Stamp it quickly, then. Everyone else does.",
+  "text": ""
+ },
+ {
+  "key": "Routine leisure departure. Republican Rome. I hear the concrete is excellent.",
+  "en": "Routine leisure departure. Republican Rome. I hear the concrete is excellent.",
+  "text": ""
+ },
+ {
+  "key": "Only my patience. Take all the time the Directorate pays you for. I'll be timing it.",
+  "en": "Only my patience. Take all the time the Directorate pays you for. I'll be timing it.",
+  "text": ""
+ },
+ {
+  "key": "Routine leisure departure. Republican Rome. The Tyburn Mills sent us a very interesting contract.",
+  "en": "Routine leisure departure. Republican Rome. The Tyburn Mills sent us a very interesting contract.",
+  "text": ""
+ },
+ {
+  "key": "Stamped here, on day eleven. Two hundred credits went missing the same day. Curious, isn't it?",
+  "en": "Stamped here, on day eleven. Two hundred credits went missing the same day. Curious, isn't it?",
+  "text": ""
+ },
+ {
+  "key": "Your ceiling is three cubits too low. I say this as a friend.",
+  "en": "Your ceiling is three cubits too low. I say this as a friend.",
+  "text": ""
+ },
+ {
+  "key": "The queen gave me her daughter to teach. And a temple to build. In that order.",
+  "en": "The queen gave me her daughter to teach. And a temple to build. In that order.",
+  "text": ""
+ },
+ {
+  "key": "They will chisel her name off the walls one day. I put mine behind the doors.",
+  "en": "They will chisel her name off the walls one day. I put mine behind the doors.",
+  "text": ""
+ },
+ {
+  "key": "You ask questions like a clerk. Ask them like a philosopher and I will answer.",
+  "en": "You ask questions like a clerk. Ask them like a philosopher and I will answer.",
+  "text": ""
+ },
+ {
+  "key": "Pericles reads my speeches aloud. The Assembly cheers. Nobody asks who wrote them.",
+  "en": "Pericles reads my speeches aloud. The Assembly cheers. Nobody asks who wrote them.",
+  "text": ""
+ },
+ {
+  "key": "The comic poets call me names in every play. I have heard better insults from goats.",
+  "en": "The comic poets call me names in every play. I have heard better insults from goats.",
+  "text": ""
+ },
+ {
+  "key": "My brother died before the Book of Han was done. I finished the astronomy tables.",
+  "en": "My brother died before the Book of Han was done. I finished the astronomy tables.",
+  "text": ""
+ },
+ {
+  "key": "The empress herself sits in my lessons. She takes better notes than the ministers.",
+  "en": "The empress herself sits in my lessons. She takes better notes than the ministers.",
+  "text": ""
+ },
+ {
+  "key": "If your record has an error, it is copied forever. I check every character twice.",
+  "en": "If your record has an error, it is copied forever. I check every character twice.",
+  "text": ""
+ },
+ {
+  "key": "Name any song from Baghdad. I know it, and I know who stole it from whom.",
+  "en": "Name any song from Baghdad. I know it, and I know who stole it from whom.",
+  "text": ""
+ },
+ {
+  "key": "Six caliphs have asked me to sing. I have outlived five of them.",
+  "en": "Six caliphs have asked me to sing. I have outlived five of them.",
+  "text": ""
+ },
+ {
+  "key": "You want me to hum for the stamp? Pay me like a caliph first.",
+  "en": "You want me to hum for the stamp? Pay me like a caliph first.",
+  "text": ""
+ },
+ {
+  "key": "I wrote a book of poems and printed it myself. The printers were very surprised.",
+  "en": "I wrote a book of poems and printed it myself. The printers were very surprised.",
+  "text": ""
+ },
+ {
+  "key": "Eve was framed. It is all in the second poem. You may borrow a copy.",
+  "en": "Eve was framed. It is all in the second poem. You may borrow a copy.",
+  "text": ""
+ },
+ {
+  "key": "My school is losing its rent. Is there a desk in your century for a teacher?",
+  "en": "My school is losing its rent. Is there a desk in your century for a teacher?",
+  "text": ""
+ },
+ {
+  "key": "Leonardo painted me with an ermine. He said I turned my head the right way.",
+  "en": "Leonardo painted me with an ermine. He said I turned my head the right way.",
+  "text": ""
+ },
+ {
+  "key": "My salon has poets on Mondays and philosophers on Thursdays. The ermine prefers poets.",
+  "en": "My salon has poets on Mondays and philosophers on Thursdays. The ermine prefers poets.",
+  "text": ""
+ },
+ {
+  "key": "Is the ermine allowed? It has {0} {1}. It has never had {2}.",
+  "en": "Is the ermine allowed? It has [0:no] [1:papers]. It has never had [2:papers].",
+  "text": ""
+ },
+ {
+  "key": "Your window has {0} sea in it. I can lend you one. It is very blue.",
+  "en": "Your window has [0:no] sea in it. I can lend you one. It is very blue.",
+  "text": ""
+ },
+ {
+  "key": "I changed my name so my family soap company would not be embarrassed.",
+  "en": "I changed my name so my family soap company would not be embarrassed.",
+  "text": ""
+ },
+ {
+  "key": "In {0}, do the islands still have their light? Tell me the truth.",
+  "en": "In [0:2150], do the islands still have their light? Tell me the truth.",
+  "text": ""
+ },
+ {
+  "key": "This hall! The lamps, the queue, the clerk. You are all in my next film.",
+  "en": "This hall! The lamps, the queue, the clerk. You are all in my next film.",
+  "text": ""
+ },
+ {
+  "key": "I write down every dream in a notebook. Last night I dreamt of your stamp.",
+  "en": "I write down every dream in a notebook. Last night I dreamt of your stamp.",
+  "text": ""
+ },
+ {
+  "key": "{0}! Do not stamp yet. The light is wrong. We do it again.",
+  "en": "[0:No]! Do not stamp yet. The light is wrong. We do it again.",
+  "text": ""
+ },
+ {
+  "key": "The producers want an ending. I never know the ending.",
+  "en": "The producers want an ending. I never know the ending.",
+  "text": ""
+ },
+ {
+  "key": "Uranium can split in three, or in four. I saw it. Nobody believed me at first.",
+  "en": "Uranium can split in three, or in four. I saw it. Nobody believed me at first.",
+  "text": ""
+ },
+ {
+  "key": "They call me the Chinese Marie Curie. I would rather they called me He Zehui.",
+  "en": "They call me the Chinese Marie Curie. I would rather they called me He Zehui.",
+  "text": ""
+ },
+ {
+  "key": "Your hall hums. Is that a reactor? Who checks the shielding?",
+  "en": "Your hall hums. Is that a reactor? Who checks the shielding?",
+  "text": ""
+ },
+ {
+  "key": "I wrote a poem about cholera, and the old metre could not hold it. So I broke it.",
+  "en": "I wrote a poem about cholera, and the old metre could not hold it. So I broke it.",
+  "text": ""
+ },
+ {
+  "key": "The critics say a woman should not change Arabic verse. The verse did not ask them.",
+  "en": "The critics say a woman should not change Arabic verse. The verse did not ask them.",
+  "text": ""
+ },
+ {
+  "key": "Badr says he was first with free verse. We can argue in the queue.",
+  "en": "Badr says he was first with free verse. We can argue in the queue.",
+  "text": ""
+ },
+ {
+  "key": "Otto Hahn found the barium. I explained it. The prize went to Otto.",
+  "en": "Otto Hahn found the barium. I explained it. The prize went to Otto.",
+  "text": ""
+ },
+ {
+  "key": "I left Berlin with ten marks and a diamond ring. Do you check rings?",
+  "en": "I left Berlin with ten marks and a diamond ring. Do you check rings?",
+  "text": ""
+ },
+ {
+  "key": "Element one hundred and nine has my name. That is better than a prize.",
+  "en": "Element one hundred and nine has my name. That is better than a prize.",
+  "text": ""
+ },
+ {
+  "key": "Rain, rain, rain. That is the whole poem. Also the Gulf, and the hunger.",
+  "en": "Rain, rain, rain. That is the whole poem. Also the Gulf, and the hunger.",
+  "text": ""
+ },
+ {
+  "key": "Nazik says she was first with free verse. She was not. Ask anyone in Basra.",
+  "en": "Nazik says she was first with free verse. She was not. Ask anyone in Basra.",
+  "text": ""
+ },
+ {
+  "key": "My village has palm trees and a river. Does it still have them in {0}?",
+  "en": "My village has palm trees and a river. Does it still have them in [0:2150]?",
+  "text": ""
+ },
+ {
+  "key": "I went to Paris to lead the prayers. I came back with two thousand books.",
+  "en": "I went to Paris to lead the prayers. I came back with two thousand books.",
+  "text": ""
+ },
+ {
+  "key": "I translated the geography of the French. Now Cairo knows where Paris is.",
+  "en": "I translated the geography of the French. Now Cairo knows where Paris is.",
+  "text": ""
+ },
+ {
+  "key": "Your form asks my religion and my tailor. Ask what I can translate.",
+  "en": "Your form asks my religion and my tailor. Ask what I can translate.",
+  "text": ""
+ },
+ {
+  "key": "Your queue stops when one traveller has a problem. Good. My loom does the same.",
+  "en": "Your queue stops when one traveller has a problem. Good. My loom does the same.",
+  "text": ""
+ },
+ {
+  "key": "My mother wove all night. I built a loom so she could sleep.",
+  "en": "My mother wove all night. I built a loom so she could sleep.",
+  "text": ""
+ },
+ {
+  "key": "Why is the stamp slow? Why? Why? Why? Why? Five times, then you know.",
+  "en": "Why is the stamp slow? Why? Why? Why? Why? Five times, then you know.",
+  "text": ""
+ }
+]

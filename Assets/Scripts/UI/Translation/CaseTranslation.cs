@@ -36,13 +36,13 @@ public sealed class CaseTranslation
 
     /// <summary>A transcript line, settled: the traveller's in their tongue unless translated, its key words in English; the desk's always plain.</summary>
     public Reveal Line(DialogLine line) =>
-        line != null ? Speech.Line(Translation.InTongue(line.Speaker), line.English) : Reveal.Plain;
+        line != null ? Speech.Line(Translation.InTongue(line.Speaker), line.English, line.Text, line.Slots) : Reveal.Plain;
 
     /// <summary>True when the transcript shows <paramref name="line"/> untranslated (its glyphs and English key words): a copy of it is a foreign clip.</summary>
     public bool Untranslated(DialogLine line) => Line(line).Kind == RevealKind.Untranslated;
 
     /// <summary>The bubble's traveller <paramref name="line"/> <paramref name="lineSeconds"/> after it started: plain, untranslated, or flipping, its key words in English (a null line: no key words).</summary>
-    public Reveal Bubble(DialogLine line, float lineSeconds) => Speech.Bubble(lineSeconds, line != null ? line.English : null);
+    public Reveal Bubble(DialogLine line, float lineSeconds) => Speech.Bubble(lineSeconds, line != null ? line.English : null, line?.Text, line?.Slots);
 
     /// <summary>True when the clerk understands <paramref name="line"/> (the desk's always; the traveller's unless their tongue is foreign today without its Speech translator).</summary>
     public bool Understood(DialogLine line) => line == null || Speech.Understood(Translation.InTongue(line.Speaker));

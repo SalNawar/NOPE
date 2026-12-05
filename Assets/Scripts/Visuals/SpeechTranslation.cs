@@ -54,16 +54,17 @@ public sealed class SpeechTranslation
     /// <summary>True when the traveller's tongue is foreign today (their lines show in its script unless translated): the BABEL rack lights the cartridge that covers it.</summary>
     public bool Foreign => _foreign;
 
-    /// <summary>A transcript line, settled: plain when understood; else untranslated but for its <paramref name="english"/> spans (its key words).</summary>
-    public Reveal Line(bool inTongue, IReadOnlyList<(int start, int length)> english) =>
-        Understood(inTongue) ? Reveal.Plain : Reveal.Untranslated(_text, english);
+    /// <summary>A transcript line, settled: plain when understood; else untranslated but for its <paramref name="english"/> spans (its key words), in its tongue's real speech when <paramref name="text"/> (the line's canonical text) and <paramref name="slots"/> (DialogLine.Slots) find it there.</summary>
+    public Reveal Line(bool inTongue, IReadOnlyList<(int start, int length)> english, string text = null, IReadOnlyList<(int start, int length, string name)> slots = null) =>
+        Understood(inTongue) ? Reveal.Plain : Reveal.Untranslated(_text, english, _text?.Real(text, english, slots));
 
-    /// <summary>The bubble's traveller line <paramref name="lineSeconds"/> after it started: plain when not foreign, flipping on the line's clock when translated, else untranslated; its <paramref name="english"/> spans (its key words) always as they are.</summary>
-    public Reveal Bubble(float lineSeconds, IReadOnlyList<(int start, int length)> english)
+    /// <summary>The bubble's traveller line <paramref name="lineSeconds"/> after it started: plain when not foreign, flipping on the line's clock when translated, else untranslated; its <paramref name="english"/> spans (its key words) always as they are; real speech as Line.</summary>
+    public Reveal Bubble(float lineSeconds, IReadOnlyList<(int start, int length)> english, string text = null, IReadOnlyList<(int start, int length, string name)> slots = null)
     {
         if (!_foreign)
             return Reveal.Plain;
-        return _translated ? Reveal.Flipping(_text, lineSeconds, english) : Reveal.Untranslated(_text, english);
+        string real = _text?.Real(text, english, slots);
+        return _translated ? Reveal.Flipping(_text, lineSeconds, english, real) : Reveal.Untranslated(_text, english, real);
     }
 
     /// <summary>The compare bar's text for an answer: its canonical value when it is understood, else the placeholder (its evidence then says it is not understood: EvidencePicks.ForAnswer).</summary>
