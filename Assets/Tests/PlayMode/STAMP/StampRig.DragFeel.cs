@@ -454,7 +454,8 @@ public static partial class StampRig
                         restLog.Add(string.Format(CultureInfo.InvariantCulture, "{0}: moved {1:0.0} px from where it was dropped on the mat", tag, total));
                     }
                 }
-                else if (total > 2f && (maxStep > TeleportShare * total || seconds < GlideMin || seconds > GlideMax))
+                // A glide is timed by its frames over 0.3 px; under 6 px the spring's last frames fall below that and the time reads short (2 px read 0.10 s of a 0.25 s carry).
+                else if (total > 6f && (maxStep > TeleportShare * total || seconds < GlideMin || seconds > GlideMax))
                 {
                     glideBad++;
                     glideLog.Add(string.Format(CultureInfo.InvariantCulture, "{0} ({1}): {2:0} px in {3:0.00} s, largest frame step {4:0} px", tag, Forbidden(atRelease, props), total, seconds, maxStep));
