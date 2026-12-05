@@ -192,14 +192,16 @@ public static class DisplayText
     }
 
     /// <summary>
-    /// True when the real text shows: the reveal has one and the text is
-    /// untranslated, or flipping with no letter changed yet. Shortcut: once a
+    /// True when the real text shows: the reveal has one, the line has a
+    /// letter that is not English (else ShowsForeign is false and the line
+    /// shows as it is, in its own font), and the text is untranslated, or
+    /// flipping with no letter changed yet. Shortcut: once a
     /// flip starts, its letters pass through the cipher (a real text has no
     /// letter to letter map to the English); upgrade when the owner wants the
     /// flip to run over the real text.
     /// </summary>
     private static bool ShowsReal(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion) =>
-        !string.IsNullOrEmpty(reveal.Real) && (reveal.Kind == RevealKind.Untranslated || Progress(canonical, reveal, timing, reducedMotion) == 0);
+        !string.IsNullOrEmpty(reveal.Real) && FlipSequence.Letters(canonical, reveal.English) > 0 && (reveal.Kind == RevealKind.Untranslated || Progress(canonical, reveal, timing, reducedMotion) == 0);
 
     /// <summary>
     /// The real text in logical order. Shortcut: character i is typed with

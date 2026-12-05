@@ -127,6 +127,19 @@ public class RealSpeechTests
     }
 
     [Test]
+    public void ALineWithNoLetterOutsideItsEnglishSpans_ShowsAsItIs_EvenWithARealText()
+    {
+        const string place = "Athens";
+        var whole = new[] { (0, 6) };
+        ForeignText tongue = Tongue(Greek, false, ("{0}", "{0}。"));
+        Reveal reveal = Reveal.Untranslated(tongue, whole, tongue.Real(place, whole, null));
+        Assert.AreEqual("Athens。", reveal.Real);
+        Assert.IsFalse(DisplayText.ShowsForeign(place, reveal, Timing, false), "the own font and no foreign clip");
+        Assert.AreEqual(place, For(place, reveal), "the text agrees with ShowsForeign: no real text in the own font");
+        Assert.IsFalse(DisplayText.TypesByMarkup(place, reveal, Timing, false));
+    }
+
+    [Test]
     public void ANullTongue_ShowsNoRealText_AndAPlainRevealShowsTheCanonicalText()
     {
         Assert.AreEqual(Line, For(Line, Reveal.Untranslated(null, Athens, "Έρχομαι από Athens.")));
