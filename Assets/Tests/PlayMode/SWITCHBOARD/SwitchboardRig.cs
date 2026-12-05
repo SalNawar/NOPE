@@ -443,12 +443,18 @@ public static class SwitchboardRig
                 Sample(u <= 0.5f && view.IsDragging);
             }
             runner.Input.Set(runner.Input.Position, false);
-            for (int i = step.n > 0 ? step.n : 30; i > 0; i--)
+            // The board runs on real time (unscaledDeltaTime ignores captureFramerate): a fast player gives n frames in less than n / Fps s, and a thrown arm needs about 0.16 s to land.
+            int settle = step.n > 0 ? step.n : 30;
+            float until = Time.realtimeSinceStartup + (float)settle / SeqRecorder.Fps;
+            for (int i = settle; i > 0 || Time.realtimeSinceStartup < until; i--)
             {
                 yield return null;
                 Sample(false);
             }
         }
+        if (f >= 1f) // a full pull lands home within the op (a refused pull lands too, then springs back)
+            runner.Assert("lever." + Name(step, "pull") + ".lands", Owner, home,
+                $"home {home}; arm at most {maxSwing:0.00}, at the end {view.MasterSwing:0.00}; MASTER closed {fires} time(s); {frames} frame(s)", "a full pull lands MASTER home before the op ends");
         string text = step.text ?? string.Empty;
         if (string.IsNullOrEmpty(step.name) || string.IsNullOrEmpty(text))
             yield break;
