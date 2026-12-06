@@ -142,14 +142,16 @@ public static class DialogLines
 public sealed class DialogLine
 {
     /// <summary>A spoken line, optionally with the expression a premade shows while saying it and its key-word spans (KeyWords.Spans; null for none).</summary>
-    public DialogLine(string id, DialogSpeaker speaker, string text, string expression = null, IReadOnlyList<(int start, int length)> english = null)
-        : this(id, speaker, text, false, default, null, false, expression, english, null)
+    public DialogLine(string id, DialogSpeaker speaker, string text, string expression = null, IReadOnlyList<(int start, int length)> english = null,
+                      IReadOnlyList<(int start, int length, string name)> slots = null)
+        : this(id, speaker, text, false, default, null, false, expression, english, null, slots)
     {
     }
 
     private DialogLine(string id, DialogSpeaker speaker, string text, bool isAnswer, ClueCategory category, string value, bool isTell, string expression,
-                       IReadOnlyList<(int start, int length)> english, string gesture)
+                       IReadOnlyList<(int start, int length)> english, string gesture, IReadOnlyList<(int start, int length, string name)> slots)
     {
+        Slots = slots ?? Array.Empty<(int start, int length, string name)>();
         Gesture = gesture;
         Id = id;
         Speaker = speaker;
@@ -163,12 +165,13 @@ public sealed class DialogLine
     }
 
     /// <summary>A traveller's answer line: its sentence and key-word spans (null for none), plus the answer's category, canonical value and tell flag (no expression).</summary>
-    public static DialogLine Answer(string id, string text, InterviewAnswer a, IReadOnlyList<(int start, int length)> english = null) =>
-        new DialogLine(id, DialogSpeaker.Traveller, text, true, a != null ? a.category : default, a != null ? a.value : null, a != null && a.isTell, null, english, null);
+    public static DialogLine Answer(string id, string text, InterviewAnswer a, IReadOnlyList<(int start, int length)> english = null,
+                                    IReadOnlyList<(int start, int length, string name)> slots = null) =>
+        new DialogLine(id, DialogSpeaker.Traveller, text, true, a != null ? a.category : default, a != null ? a.value : null, a != null && a.isTell, null, english, null, slots);
 
     /// <summary>This line with the pose category the traveller takes while saying it (TravellerPose: a challenge's reply or a reaction to a denial is "objecting").</summary>
     public DialogLine WithGesture(string gesture) =>
-        new DialogLine(Id, Speaker, Text, IsAnswer, Category, Value, IsTell, Expression, English, gesture);
+        new DialogLine(Id, Speaker, Text, IsAnswer, Category, Value, IsTell, Expression, English, gesture, Slots);
 
     /// <summary>Stable id (the transcript names its row Line_{Id}).</summary>
     public string Id { get; }
@@ -203,6 +206,14 @@ public sealed class DialogLine
     /// sorted and apart; empty for none (a desk line: always English). Never null.
     /// </summary>
     public IReadOnlyList<(int start, int length)> English { get; }
+
+    /// <summary>
+    /// The ranges of <see cref="Text"/> that hold a slot's fill which does not
+    /// stay English (KeyWords.OpenSlots: an answer's value, a confrontation's
+    /// value and other), each with its slot's name; empty for none. Real
+    /// speech names each as one part of the line (RealSpeech). Never null.
+    /// </summary>
+    public IReadOnlyList<(int start, int length, string name)> Slots { get; }
 }
 
 /// <summary>One choice the player can pick at a node.</summary>

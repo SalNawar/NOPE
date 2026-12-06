@@ -1,0 +1,242 @@
+{
+  "name": "real_speech",
+  "owner": "REAL-SPEECH",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "real-speech (Saleh 2026-12-05): on day 12, with no translator owned, a traveller of a living tongue speaks real language. Stills of the speech of a Greek, an Arabic, a Japanese and a German traveller for the director look."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "cheat",
+      "name": "ForceAppearance",
+      "text": "premade:socrates"
+    },
+    {
+      "op": "flowSettled"
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 5
+    },
+    {
+      "op": "still",
+      "name": "greek_arrive"
+    },
+    {
+      "op": "click",
+      "target": "Intercom"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "greek_talk"
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "cheat",
+      "name": "ForceAppearance",
+      "text": "premade:sayyab"
+    },
+    {
+      "op": "flowSettled"
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 5
+    },
+    {
+      "op": "still",
+      "name": "arabic_arrive"
+    },
+    {
+      "op": "click",
+      "target": "Intercom"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "arabic_talk"
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "cheat",
+      "name": "ForceAppearance",
+      "text": "premade:kurosawa"
+    },
+    {
+      "op": "flowSettled"
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 5
+    },
+    {
+      "op": "still",
+      "name": "japanese_arrive"
+    },
+    {
+      "op": "click",
+      "target": "Intercom"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "japanese_talk"
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "cheat",
+      "name": "ForceAppearance",
+      "text": "premade:einstein"
+    },
+    {
+      "op": "flowSettled"
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 5
+    },
+    {
+      "op": "still",
+      "name": "german_arrive"
+    },
+    {
+      "op": "click",
+      "target": "Intercom"
+    },
+    {
+      "op": "wait",
+      "f": 2
+    },
+    {
+      "op": "still",
+      "name": "german_talk"
+    }
+  ]
+}

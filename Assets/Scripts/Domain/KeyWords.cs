@@ -42,7 +42,7 @@ public static class KeyWords
             return spans;
 
         var quiet = new List<(int start, int length)>();
-        string text = Fill(template, fills, rule, spans, tongueSlot, quiet);
+        string text = Fill(template, fills, rule, spans, tongueSlot, quiet, null);
         var map = new List<int>();
         string folded = TextMatch.Fold(text, map);
         foreach (string word in rule.words ?? new List<string>())
@@ -51,6 +51,22 @@ public static class KeyWords
         if (rule.digits)
             AddDigitRuns(text, spans);
         return Cut(Merge(spans), quiet);
+    }
+
+    /// <summary>
+    /// The ranges of the line <paramref name="template"/> gives with
+    /// <paramref name="fills"/> that hold a slot's fill which does not stay
+    /// English: each filled slot that <paramref name="rule"/> does not list
+    /// (null: none listed) and <paramref name="tongueSlot"/>'s fill (null:
+    /// none). (start, length, the slot's name), in order. Real speech shows
+    /// such a fill in the tongue's cipher, as one named part of the line.
+    /// </summary>
+    public static IReadOnlyList<(int start, int length, string name)> OpenSlots(string template, IReadOnlyDictionary<string, string> fills, KeyWordRule rule, string tongueSlot = null)
+    {
+        var open = new List<(int start, int length, string name)>();
+        if (template != null)
+            Fill(template, fills, rule, new List<(int start, int length)>(), tongueSlot, new List<(int start, int length)>(), open);
+        return open;
     }
 
     /// <summary>The spans with every character inside <paramref name="quiet"/> taken out (a span cut in two where a quiet range lies inside it).</summary>
@@ -112,9 +128,9 @@ public static class KeyWords
         slot == Interview.PlaceToken || slot == Interview.NameToken || slot == Interview.DocumentToken ||
         slot == Interview.ValueToken || slot == Interview.HonorificToken;
 
-    /// <summary>The template with its filled slots (one pass, left to right), adding each listed slot's non-empty fill as a span and <paramref name="tongueSlot"/>'s fills to <paramref name="quiet"/>.</summary>
+    /// <summary>The template with its filled slots (one pass, left to right), adding each listed slot's non-empty fill as a span, <paramref name="tongueSlot"/>'s fills to <paramref name="quiet"/> and every non-empty fill that does not stay English to <paramref name="open"/> (null: not wanted).</summary>
     private static string Fill(string template, IReadOnlyDictionary<string, string> fills, KeyWordRule rule, List<(int start, int length)> spans,
-                               string tongueSlot, List<(int start, int length)> quiet)
+                               string tongueSlot, List<(int start, int length)> quiet, List<(int start, int length, string name)> open)
     {
         if (fills == null || fills.Count == 0)
             return template;
@@ -132,9 +148,14 @@ public static class KeyWords
 
             value = value ?? string.Empty;
             if (value.Length > 0 && slot == tongueSlot)
+            {
                 quiet.Add((sb.Length, value.Length));
-            else if (value.Length > 0 && rule.slots != null && rule.slots.Contains(slot))
+                open?.Add((sb.Length, value.Length, slot));
+            }
+            else if (value.Length > 0 && rule?.slots != null && rule.slots.Contains(slot))
                 spans.Add((sb.Length, value.Length));
+            else if (value.Length > 0)
+                open?.Add((sb.Length, value.Length, slot));
             sb.Append(value);
             i = close;
         }

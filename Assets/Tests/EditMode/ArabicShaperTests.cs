@@ -301,6 +301,26 @@ public class ArabicShaperTests
         Assert.IsTrue(carried.All(l => l.Contains("<b>")), "both lines keep the bold");
     }
 
+    /// <summary>WrapLogical breaks where Wrap does but stays logical: a break takes the place of a space, and each character says where it came from.</summary>
+    [Test]
+    public void WrapLogical_BreaksLikeWrap_StaysLogical_AndKeepsTheSources()
+    {
+        const string text = "Home إلى Kingdom, please. أريد أن أسمع المطر.";
+        var sources = new List<int>();
+        string broken = ArabicShaper.WrapLogical(text, 14f, Units, sources);
+        Assert.AreEqual(text, broken.Replace('\n', ' '), "only spaces became breaks");
+        Assert.Greater(broken.Split('\n').Length, 1);
+        Assert.AreEqual(broken.Length, sources.Count);
+        for (int i = 0; i < broken.Length; i++)
+            Assert.AreEqual(text[sources[i]], broken[i] == '\n' ? ' ' : broken[i], "character " + i);
+        CollectionAssert.AreEqual(ArabicShaper.Wrap(text, 14f, Units), ArabicShaper.ToVisualLines(broken.Split('\n')));
+
+        string cut = ArabicShaper.WrapLogical("بتثجحخ", 4f, Units, sources);
+        Assert.AreEqual("بتثج\nحخ", cut, "a word cut in two gets a break, from the letter before it");
+        CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 3, 4, 5 }, sources);
+        Assert.AreEqual(string.Empty, ArabicShaper.WrapLogical(null, 4f, Units, sources));
+    }
+
     [Test]
     public void Wrap_WithoutAWidth_KeepsEachParagraphOnOneLine()
     {

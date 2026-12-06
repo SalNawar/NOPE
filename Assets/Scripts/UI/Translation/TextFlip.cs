@@ -17,9 +17,9 @@ using UnityEngine;
 /// next line or the release. A flipping text is rebuilt only when
 /// DisplayText.Progress changes, never per frame. A text typing out (the
 /// speech bubble, Type) shows its first characters in reading order: a
-/// left-to-right text by its visible count, a right-to-left one rebuilt with
-/// the characters not typed yet drawn clear in place (DisplayText.Typed; audit
-/// R2-001), only when the count changes. The right-to-left order of a
+/// left-to-right text by its visible count, a right-to-left one or a real text
+/// (its own length) rebuilt with the characters not typed yet drawn clear in
+/// place (DisplayText.Typed; audit R2-001), only when the count changes. The right-to-left order of a
 /// mixed line (a flip in progress) is DisplayText's (TEXT-LANG's) and is
 /// worked out for each written step.
 /// </summary>
@@ -51,6 +51,11 @@ public sealed class TextFlip
 
     /// <summary>Characters typed out so far (Type), or -1 while the text is not typing out (it shows whole).</summary>
     private int _typed = -1;
+
+    /// <summary>The right-to-left line break and what its cache was made for (Wrap).</summary>
+    private LineWrap _wrap;
+    private TMP_FontAsset _wrapFont;
+    private float _wrapSize;
 
     /// <summary>True while a flip is still changing the text.</summary>
     public bool Running { get; private set; }
@@ -84,6 +89,8 @@ public sealed class TextFlip
         RestoreSize();
         Apply(reveal);
         HoldSize();
+        if (_sizeHeld && DisplayText.ReadsRightToLeft(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion))
+            Apply(reveal); // the size is now fixed: break the lines at it, so typing and flipping never move them
         Running = reveal.Kind == RevealKind.Flipping && DisplayText.Remaining(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion) > 0f;
     }
 
@@ -93,7 +100,7 @@ public sealed class TextFlip
         if (!Running || _text == null)
             return false;
 
-        Reveal now = Reveal.Flipping(_reveal.Foreign, elapsed, _reveal.English);
+        Reveal now = Reveal.Flipping(_reveal.Foreign, elapsed, _reveal.English, _reveal.Real);
         int progress = DisplayText.Progress(_canonical, now, _tr.Speech.Timing, _tr.Speech.ReducedMotion);
         bool settled = DisplayText.Remaining(_canonical, now, _tr.Speech.Timing, _tr.Speech.ReducedMotion) <= 0f;
         if (progress != _progress || settled)
@@ -118,7 +125,7 @@ public sealed class TextFlip
             return;
 
         _typed = typed;
-        if (DisplayText.ReadsRightToLeft(_canonical, _shown, _tr.Speech.Timing, _tr.Speech.ReducedMotion))
+        if (DisplayText.TypesByMarkup(_canonical, _shown, _tr.Speech.Timing, _tr.Speech.ReducedMotion))
             Apply(_shown);
         else
             _text.maxVisibleCharacters = typed;
@@ -154,15 +161,38 @@ public sealed class TextFlip
             Fit(_text);
         if (_typed < 0)
         {
-            _text.text = DisplayText.For(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion);
+            _text.text = DisplayText.For(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion, Wrap());
             return;
         }
 
-        bool rightToLeft = DisplayText.ReadsRightToLeft(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion);
-        _text.text = rightToLeft
-            ? DisplayText.Typed(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion, _typed, HideOpen, HideClose)
-            : DisplayText.For(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion);
-        _text.maxVisibleCharacters = rightToLeft ? int.MaxValue : _typed;
+        bool byMarkup = DisplayText.TypesByMarkup(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion);
+        _text.text = byMarkup
+            ? DisplayText.Typed(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion, _typed, HideOpen, HideClose, Wrap())
+            : DisplayText.For(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion, Wrap());
+        _text.maxVisibleCharacters = byMarkup ? int.MaxValue : _typed;
+    }
+
+    /// <summary>
+    /// The line break for a right-to-left text (DisplayText breaks its logical
+    /// text first, so line 1 holds the first words; TMP would wrap the shaped
+    /// string and put the end of the sentence first). It measures at the
+    /// size TMP measures at: the largest size while the text auto-sizes (a
+    /// shrink only makes the lines narrower), else its size. The cache is
+    /// dropped when the font, the size or the width changes.
+    /// </summary>
+    private LineWrap Wrap()
+    {
+        _wrap ??= new LineWrap(line => _text.GetPreferredValues(line, float.PositiveInfinity, float.PositiveInfinity).x);
+        float width = _text.rectTransform.rect.width - _text.margin.x - _text.margin.z;
+        float size = _text.enableAutoSizing ? _text.fontSizeMax : _text.fontSize;
+        if (_text.font != _wrapFont || size != _wrapSize || width != _wrap.Width)
+        {
+            _wrap.Reset();
+            _wrapFont = _text.font;
+            _wrapSize = size;
+            _wrap.Width = width;
+        }
+        return _wrap;
     }
 
     /// <summary>

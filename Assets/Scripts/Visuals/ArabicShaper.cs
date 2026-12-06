@@ -165,7 +165,46 @@ public static class ArabicShaper
     /// box's preferred width); with no measure or no width the paragraphs are
     /// not broken. Each paragraph (split at a line break) starts a new line.
     /// </summary>
-    public static List<string> Wrap(string logical, float width, Func<string, float> measure)
+    public static List<string> Wrap(string logical, float width, Func<string, float> measure) =>
+        ToVisualLines(LogicalLines(logical, width, measure));
+
+    /// <summary>
+    /// The logical text with a line break where <see cref="Wrap"/> breaks it,
+    /// still in logical order (a break replaces the space or line break it
+    /// falls on; a word cut in two gets a new one): ToVisual then shapes each
+    /// line by itself, so a caller that needs ToVisual's per-character
+    /// <paramref name="sources"/> (a typed line) gets them. <paramref name="sources"/>
+    /// (cleared first; null skips it) receives, per character of the result,
+    /// the index in <paramref name="logical"/> it comes from (a new break: the
+    /// character before it).
+    /// </summary>
+    public static string WrapLogical(string logical, float width, Func<string, float> measure, List<int> sources)
+    {
+        sources?.Clear();
+        string text = logical ?? string.Empty;
+        List<string> lines = LogicalLines(text, width, measure);
+        var sb = new StringBuilder(text.Length + lines.Count);
+        int at = 0;
+        for (int i = 0; i < lines.Count; i++)
+        {
+            if (i > 0)
+            {
+                bool separator = at < text.Length && (text[at] == ' ' || text[at] == '\n');
+                sb.Append('\n');
+                sources?.Add(separator ? at : Math.Max(at - 1, 0));
+                if (separator)
+                    at++;
+            }
+            sb.Append(lines[i]);
+            for (int k = 0; sources != null && k < lines[i].Length; k++)
+                sources.Add(at + k);
+            at += lines[i].Length;
+        }
+        return sb.ToString();
+    }
+
+    /// <summary>The logical lines Wrap and WrapLogical break a text into (before any is put into visual order).</summary>
+    private static List<string> LogicalLines(string logical, float width, Func<string, float> measure)
     {
         var lines = new List<string>();
         foreach (string paragraph in (logical ?? string.Empty).Split('\n'))
@@ -194,7 +233,7 @@ public static class ArabicShaper
             }
             lines.Add(line ?? string.Empty);
         }
-        return ToVisualLines(lines);
+        return lines;
     }
 
     /// <summary>

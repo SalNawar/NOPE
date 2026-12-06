@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 using TMPro;
@@ -13,7 +14,9 @@ using UnityEngine;
 /// resolved once per script with every cell of every tongue in that script.
 /// When the table does not parse, no font draws the script, or the culture
 /// service is not running, the tongue shows in the fallback cipher in the
-/// text's own font, and one warning names the script.
+/// text's own font, and one warning names the script. A living tongue also has
+/// real speech (Resources/Speech/{tongue id}.json, RealSpeech): its look
+/// carries it, and its script's font must draw every character of it.
 /// </summary>
 public sealed class TranslationPresenter
 {
@@ -21,6 +24,10 @@ public sealed class TranslationPresenter
     private readonly TranslationSettings _settings;
     private readonly Dictionary<string, (ForeignText text, TMP_FontAsset font)> _looks = new Dictionary<string, (ForeignText, TMP_FontAsset)>();
     private readonly HashSet<string> _warned = new HashSet<string>();
+    private readonly Dictionary<string, IReadOnlyDictionary<string, string>> _speech = new Dictionary<string, IReadOnlyDictionary<string, string>>();
+
+    /// <summary>Where a tongue's real speech file is, under Resources, before the tongue's id.</summary>
+    private const string SpeechPath = "Speech/";
 
     /// <summary>A presenter for one day's translation and the library's settings.</summary>
     public TranslationPresenter(TranslationDay day, TranslationSettings settings)
@@ -47,12 +54,13 @@ public sealed class TranslationPresenter
     /// <summary>
     /// What a script's font must draw: every cell of every tongue written in
     /// it, upper-cased where the case rule shows it so, plus a..z and A..Z
-    /// (the flipped English letters).
+    /// (the flipped English letters) and every character of the real speech of
+    /// those tongues.
     /// </summary>
-    private static string ScriptSample(TranslationSettings settings, string scriptId)
+    private string ScriptSample(string scriptId)
     {
         var sb = new StringBuilder("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ");
-        foreach (Tongue t in settings?.rules?.tongues ?? new List<Tongue>())
+        foreach (Tongue t in _settings.rules?.tongues ?? new List<Tongue>())
         {
             if (t == null || t.Native || t.script != scriptId)
                 continue;
@@ -65,8 +73,36 @@ public sealed class TranslationPresenter
                 if (cell.Length == 1)
                     sb.Append(char.ToUpperInvariant(cell[0]));
             }
+            foreach (string text in SpeechOf(t.id)?.Values ?? (IEnumerable<string>)Array.Empty<string>())
+                sb.Append(text);
         }
         return sb.ToString();
+    }
+
+    /// <summary>A tongue's real speech (key to text), read once; null when it has no file, the file does not parse (warned once) or holds no text yet.</summary>
+    private IReadOnlyDictionary<string, string> SpeechOf(string tongueId)
+    {
+        if (string.IsNullOrEmpty(tongueId))
+            return null;
+        if (_speech.TryGetValue(tongueId, out IReadOnlyDictionary<string, string> cached))
+            return cached;
+
+        Dictionary<string, string> table = null;
+        TextAsset file = Resources.Load<TextAsset>(SpeechPath + tongueId);
+        if (file != null)
+        {
+            try
+            {
+                table = SpeechTable.Parse(file.text);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[Translation] The real speech of '{tongueId}' does not parse ({e.Message}): it shows in the cipher.");
+            }
+        }
+        IReadOnlyDictionary<string, string> speech = table != null && table.Count > 0 ? table : null;
+        _speech[tongueId] = speech;
+        return speech;
     }
 
     /// <summary>A tongue's look, built once: its table and script font, or the fallback cipher in the text's own font (warned once per script).</summary>
@@ -89,10 +125,10 @@ public sealed class TranslationPresenter
         }
         else
         {
-            RuntimeFonts.Result font = fonts.Resolve("script:" + script.id, script.fonts, () => ScriptSample(_settings, script.id));
+            RuntimeFonts.Result font = fonts.Resolve("script:" + script.id, script.fonts, () => ScriptSample(script.id));
             if (font.Asset != null && font.Covers)
             {
-                look = (new ForeignText(table, script.rightToLeft), font.Asset);
+                look = (new ForeignText(table, script.rightToLeft, SpeechOf(tongue.id)), font.Asset);
                 _looks[tongue.id] = look;
                 return look;
             }

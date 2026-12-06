@@ -612,6 +612,7 @@ public sealed class FormView : MonoBehaviour, IPointerMoveHandler, IPointerExitH
             : TextAlignmentOptions.TopLeft;
         FormItem laid = art != null ? TmpFormText.OnArt(text, item, style, art, _measureText) : item;
         Place(text.rectTransform, laid.Rect);
+        TmpFormText.WrapVisual(text, text.rectTransform.rect.width - text.margin.x - text.margin.z); // a shaped right-to-left row breaks its logical text, not the shaped one
     }
 
     /// <summary>Shrinks printed <paramref name="text"/> (already styled as <paramref name="item"/>) just enough that its widest word fits the item's box, so a word wraps whole and never breaks in the middle; the box's place and size stay the layout's (the document design spec D2). Measured on the hidden measure text (a form is often filled while inactive).</summary>
