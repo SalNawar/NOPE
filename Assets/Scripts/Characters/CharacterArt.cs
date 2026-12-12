@@ -103,15 +103,17 @@ public sealed class CharacterArt : IDisposable
     }
 
     /// <summary>
-    /// True when art is delivered for <paramref name="keyName"/>
-    /// (Resources/Characters/{key}), with no fallback: a premade shows its
+    /// True when the 80s drawing is delivered for <paramref name="keyName"/>
+    /// (Resources/Characters/80s/{key}), with no fallback: a premade shows its
     /// whole picture once its neutral one is, and its layered stand-in look
-    /// until then (days 7-15 B4). Loads the sprite to look, then releases its
+    /// until then (days 7-15 B4). Only the 80s set counts: a look with parts is
+    /// drawn from the 80s set and never mixed with the classic set, so a classic
+    /// picture would draw nothing. Loads the sprite to look, then releases its
     /// texture (a later Get loads it again).
     /// </summary>
     public static bool HasFinalArt(string keyName)
     {
-        Sprite sprite = Load(keyName) ?? Load(LookArtSets.PathOf(LookArtSets.Retro, keyName));
+        Sprite sprite = Load(LookArtSets.PathOf(LookArtSets.Retro, keyName));
         if (sprite == null)
             return false;
         Resources.UnloadAsset(sprite.texture);
