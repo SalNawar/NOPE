@@ -306,9 +306,23 @@ public class ArabicShaperTests
     [TestCase("<b>صورته واسمه</b> ب")]
     [TestCase("رقم -12 و 3.5 من (ب)")]
     [TestCase("سطر\nسطر آخر 3")]
+    [TestCase("Home إلى Kingdom of Iraq (Modern)، please. أريد أن أسمع المطر.", Description = "a line that starts with a Latin span")]
     public void ToLogical_UndoesToVisual(string logical)
     {
         Assert.AreEqual(logical, ArabicShaper.ToLogical(ArabicShaper.ToVisual(logical)));
+    }
+
+    /// <summary>A shaped line's words part at its no-break spaces too (the form's word fit measures each word, not the whole Arabic run); each word is shaped as it prints. Other text keeps its no-break spaces.</summary>
+    [Test]
+    public void LineWords_PartAShapedLineAtItsNoBreakSpaces()
+    {
+        string visual = ArabicShaper.ToVisual("مطر، مطر، مطر. Basra هذه القصيدة.");
+        Assert.AreEqual(1, TextFit.Words(ArabicShaper.ToVisual("أريد أن أسمع المطر")).Length, "ToVisual joins a right-to-left run with no-break spaces");
+        string[] words = TextFit.LineWords(visual);
+        Assert.AreEqual(6, words.Length);
+        CollectionAssert.Contains(words, "Basra");
+        CollectionAssert.Contains(words, ArabicShaper.ToVisual("القصيدة."));
+        Assert.AreEqual(1, TextFit.LineWords("12 km").Length, "a no-break space in other text still holds");
     }
 
     [Test]

@@ -1505,9 +1505,8 @@ public static class FormLayout
             if (string.IsNullOrEmpty(text) || Lines(Measure(text, role, full, width * OneLineGuard), role, full) <= 1)
                 return full;
             float size = full;
-            foreach (string word in text.Split(' '))
-                if (word.Length > 0)
-                    size = Math.Min(size, OneLine(word, role, _m.cellSize, _m.cellFloor, width));
+            foreach (string word in TextFit.LineWords(text)) // a shaped Arabic run is many words, not one
+                size = Math.Min(size, OneLine(word, role, _m.cellSize, _m.cellFloor, width));
             return size;
         }
 

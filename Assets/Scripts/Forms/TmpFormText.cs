@@ -64,7 +64,7 @@ public sealed class TmpFormText : ITextMeasure
             return 1f;
         Style(measure, role, size);
         float widest = 0f;
-        foreach (string word in TextFit.Words(text))
+        foreach (string word in TextFit.LineWords(text))
             widest = Mathf.Max(widest, Width(measure, word));
         return TextFit.WordShare(widest, width);
     }
@@ -108,13 +108,26 @@ public sealed class TmpFormText : ITextMeasure
     /// DisplayText shaped: the interview record) wrapped to
     /// <paramref name="width"/> as Unbreak does a logical one: its logical text
     /// is broken into lines first, then each line is shaped, so line 1 holds
-    /// the first words. Any other text is left alone.
+    /// the first words. Any other text is left alone. The lines are measured
+    /// on <paramref name="measure"/> (null: the text itself), set to the
+    /// text's font, material, size and style first: a text not yet awake
+    /// (a form filled while hidden) does not measure.
     /// </summary>
-    public static void WrapVisual(TMP_Text text, float width)
+    public static void WrapVisual(TMP_Text text, float width, TMP_Text measure = null)
     {
         if (text == null || width <= 0f || !ArabicShaper.IsVisual(text.text))
             return;
-        string laid = string.Join("\n", ArabicShaper.Wrap(ArabicShaper.ToLogical(text.text), width, s => Width(text, s)));
+        if (measure == null)
+            measure = text;
+        else
+        {
+            measure.font = text.font;
+            measure.fontSharedMaterial = text.fontSharedMaterial;
+            measure.fontSize = text.fontSize;
+            measure.fontStyle = text.fontStyle;
+            measure.textWrappingMode = text.textWrappingMode;
+        }
+        string laid = string.Join("\n", ArabicShaper.Wrap(ArabicShaper.ToLogical(text.text), width, s => Width(measure, s)));
         if (laid != text.text)
             text.text = laid;
     }
