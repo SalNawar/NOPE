@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -337,10 +338,20 @@ public static class QaPlayHarness
             string tool = Path.Combine(GateResults.ProjectRoot, "tools", "qa", "seqtools.py");
             string head = GitHead.Read(GateResults.ProjectRoot);
             bool dirty = SessionState.GetBool(DirtyKey, false);
-            var log = new StringBuilder();
-            foreach (string seq in Directory.GetDirectories(seqRoot))
-                analyses.Add(Python(log, tool, "all", seq, head, dirty));
-            File.WriteAllText(Path.Combine(OutDir, "analysis.txt"), log.ToString());
+            // This blocks the editor, and run_batch.py calls an editor dead after 12 minutes without a heartbeat.
+            // hall_fx_city has 28 sequences at about 20 s each: one by one it took 9 to 11 minutes and then went over (alpha_1203b CI, 2026-12-04).
+            // Six at a time keeps it far below the limit. Each sequence writes its own files.
+            string[] seqs = Directory.GetDirectories(seqRoot);
+            string results = GateResults.Folder; // Unity's Application.dataPath works on the main thread only
+            var logs = new StringBuilder[seqs.Length];
+            var done = new SeqAnalysis[seqs.Length];
+            Parallel.For(0, seqs.Length, new ParallelOptions { MaxDegreeOfParallelism = 6 }, i =>
+            {
+                logs[i] = new StringBuilder();
+                done[i] = Python(logs[i], tool, "all", seqs[i], results, head, dirty);
+            });
+            analyses.AddRange(done);
+            File.WriteAllText(Path.Combine(OutDir, "analysis.txt"), string.Concat(logs.Select(l => l.ToString())));
         }
         bool ok = analyses.All(a => a.Ran && a.ExitOk);
         if (analyses.Count > 0)
@@ -369,9 +380,9 @@ public static class QaPlayHarness
         File.WriteAllText(Path.Combine(OutDir, "harness.txt"), text.ToString());
     }
 
-    private static SeqAnalysis Python(StringBuilder log, string tool, string command, string seq, string head, bool dirty)
+    private static SeqAnalysis Python(StringBuilder log, string tool, string command, string seq, string results, string head, bool dirty)
     {
-        var start = new ProcessStartInfo("python", $"\"{tool}\" {command} \"{seq}\" --result-dir \"{GateResults.Folder}\" --commit \"{head}\"{(dirty ? " --dirty" : string.Empty)}")
+        var start = new ProcessStartInfo("python", $"\"{tool}\" {command} \"{seq}\" --result-dir \"{results}\" --commit \"{head}\"{(dirty ? " --dirty" : string.Empty)}")
         {
             UseShellExecute = false,
             RedirectStandardOutput = true,
