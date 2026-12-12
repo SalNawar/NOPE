@@ -109,7 +109,7 @@ public readonly struct Reveal
     public static Reveal Untranslated(ForeignText foreign, IReadOnlyList<(int start, int length)> english = null, string real = null) =>
         new Reveal(RevealKind.Untranslated, foreign, 0f, english, real);
 
-    /// <summary>The text <paramref name="elapsed"/> seconds into its flip; its English spans (null: none) never flip; <paramref name="real"/> (null: none) shows until the first letter flips.</summary>
+    /// <summary>The text <paramref name="elapsed"/> seconds into its flip; its English spans (null: none) never flip; <paramref name="real"/> (null: none) is the text it flips from, in place of the glyphs.</summary>
     public static Reveal Flipping(ForeignText foreign, float elapsed, IReadOnlyList<(int start, int length)> english = null, string real = null) =>
         new Reveal(RevealKind.Flipping, foreign, elapsed, english, real);
 
@@ -140,7 +140,8 @@ public readonly struct Reveal
 /// glyph passing through scramble glyphs of its tongue while the English
 /// spans never change; reduced motion shows the English from the reveal. A
 /// line with a real text (Reveal.Real: a living tongue's table, RealSpeech)
-/// shows that text where it would show glyphs. Right-to-left text is
+/// shows that text where it would show glyphs, and its flip runs from that
+/// text to the English, never through the cipher (RealLogical). Right-to-left text is
 /// composed in logical order and shaped by ArabicShaper; a line typing out
 /// shows its characters in reading order (Typed). Never pass its
 /// result to CompareController or CompareEvidence: evidence stays canonical.
@@ -176,7 +177,7 @@ public static class DisplayText
     /// (a count of the canonical characters would cut it short or run past it).
     /// </summary>
     public static bool TypesByMarkup(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion) =>
-        ReadsRightToLeft(canonical, reveal, timing, reducedMotion) || (ShowsForeign(canonical, reveal, timing, reducedMotion) && ShowsReal(canonical, reveal, timing, reducedMotion));
+        ReadsRightToLeft(canonical, reveal, timing, reducedMotion) || (ShowsForeign(canonical, reveal, timing, reducedMotion) && ShowsReal(canonical, reveal));
 
     /// <summary>
     /// For's text <paramref name="typed"/> characters into typing the line out,
@@ -226,7 +227,7 @@ public static class DisplayText
         }
 
         List<int> logicalSources = sources != null ? new List<int>(canonical.Length * 2) : null;
-        string logical = ShowsReal(canonical, reveal, timing, reducedMotion) ? RealLogical(canonical, reveal.Real, logicalSources) : Logical(canonical, reveal, timing, reducedMotion, logicalSources);
+        string logical = ShowsReal(canonical, reveal) ? RealLogical(canonical, reveal, timing, reducedMotion, logicalSources) : Logical(canonical, reveal, timing, reducedMotion, logicalSources);
         if (!reveal.Foreign.RightToLeft)
         {
             sources?.AddRange(logicalSources);
@@ -247,28 +248,72 @@ public static class DisplayText
     }
 
     /// <summary>
-    /// True when the real text shows: the reveal has one, the line has a
+    /// True when the real text shows: the reveal has one and the line has a
     /// letter that is not English (else ShowsForeign is false and the line
-    /// shows as it is, in its own font), and the text is untranslated, or
-    /// flipping with no letter changed yet. Shortcut: once a
-    /// flip starts, its letters pass through the cipher (a real text has no
-    /// letter to letter map to the English); upgrade when the owner wants the
-    /// flip to run over the real text.
+    /// shows as it is, in its own font). Callers have already ruled out a
+    /// plain or a settled reveal. A flip of such a line runs over the real
+    /// text (RealLogical), never over the cipher.
     /// </summary>
-    private static bool ShowsReal(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion) =>
-        !string.IsNullOrEmpty(reveal.Real) && FlipSequence.Letters(canonical, reveal.English) > 0 && (reveal.Kind == RevealKind.Untranslated || Progress(canonical, reveal, timing, reducedMotion) == 0);
+    private static bool ShowsReal(string canonical, Reveal reveal) =>
+        !string.IsNullOrEmpty(reveal.Real) && FlipSequence.Letters(canonical, reveal.English) > 0;
 
     /// <summary>
-    /// The real text in logical order. Shortcut: character i is typed with
-    /// canonical character i * canonical length / real length, a monotonic
-    /// map (the two texts have no letter to letter map); upgrade when typing
-    /// must reach each English span at its canonical time.
+    /// The real text, or its flip into the canonical text, in logical order.
+    /// The line has max(real length, canonical length) positions in reading
+    /// order. Position i shows real[i] before its flip, one of the real
+    /// text's own letters while it flips (real[i] itself when canonical[i] is
+    /// the same character), canonical[i] after it; a position past the end of
+    /// a string shows nothing there. Position i flips with the glyph letter of
+    /// rank i * letters / positions, so the knobs, Remaining and Progress are
+    /// those of the canonical line, and the last frame is the canonical text.
+    /// A character of the cipher never shows. Untranslated, or flipping with
+    /// no letter started: the real text as it is.
+    /// Shortcut: the two texts are laid over each other by position, not by
+    /// word, so an English key word keeps its place only where it has the
+    /// same index in both texts; upgrade when the flip must keep each key word
+    /// still (the key word's index in the real text is then needed).
+    /// Shortcut: a right-to-left line flips the same way. ArabicShaper puts
+    /// the mixed Arabic and English frame in order, as it did the cipher's
+    /// mixed frame; upgrade to a line-wise flip when a frame reads wrong.
+    /// <paramref name="sources"/> (null skips it) receives, per character, the
+    /// canonical index i * canonical length / positions (a monotonic map: the
+    /// typing-out count reaches the end of the line with the canonical text).
     /// </summary>
-    private static string RealLogical(string canonical, string real, List<int> sources)
+    private static string RealLogical(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion, List<int> sources)
     {
-        for (int i = 0; sources != null && i < real.Length; i++)
-            sources.Add((int)((long)i * canonical.Length / real.Length));
-        return real;
+        string real = reveal.Real;
+        bool flipping = reveal.Kind == RevealKind.Flipping && !reducedMotion;
+        int letters = FlipSequence.Letters(canonical, reveal.English);
+        int positions = Math.Max(real.Length, canonical.Length);
+        var sb = new StringBuilder(positions);
+        for (int i = 0; i < positions; i++)
+        {
+            int step = 0;
+            CellState state = flipping ? FlipSequence.StateAt((int)((long)i * letters / positions), timing ?? DefaultTiming, reveal.Elapsed, out step) : CellState.Foreign;
+            int c = state == CellState.English ? CharAt(canonical, i) : CharAt(real, i);
+            if (state == CellState.Flipping && c != CharAt(canonical, i) && (IsLetterOrDigit(c) || IsLetterOrDigit(CharAt(canonical, i))))
+                c = Scramble(real, i, step, c);
+            if (c < 0)
+                continue;
+            sb.Append((char)c);
+            sources?.Add((int)((long)i * canonical.Length / positions));
+        }
+        return sb.ToString();
+    }
+
+    /// <summary>The character at <paramref name="i"/>, or -1 past the end.</summary>
+    private static int CharAt(string text, int i) => i < text.Length ? text[i] : -1;
+
+    private static bool IsLetterOrDigit(int c) => c >= 0 && char.IsLetterOrDigit((char)c);
+
+    /// <summary>A letter of the real text for position <paramref name="i"/> at a scramble step (the same every time): <paramref name="fallback"/> when the real text has no letter.</summary>
+    private static int Scramble(string real, int i, int step, int fallback)
+    {
+        int at = (int)((i + 7L * (step + 1)) % real.Length);
+        for (int tried = 0; tried < real.Length; tried++, at = (at + 1) % real.Length)
+            if (char.IsLetter(real[at]))
+                return real[at];
+        return fallback;
     }
 
     /// <summary>

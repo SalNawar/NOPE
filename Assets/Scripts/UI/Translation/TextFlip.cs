@@ -21,7 +21,8 @@ using UnityEngine;
 /// (its own length) rebuilt with the characters not typed yet drawn clear in
 /// place (DisplayText.Typed; audit R2-001), only when the count changes. The right-to-left order of a
 /// mixed line (a flip in progress) is DisplayText's (TEXT-LANG's) and is
-/// worked out for each written step.
+/// worked out for each written step. A flip from a real text (its own length)
+/// holds the size that fits the longer of the real text and the English.
 /// </summary>
 public sealed class TextFlip
 {
@@ -88,7 +89,8 @@ public sealed class TextFlip
         _progress = DisplayText.Progress(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion);
         RestoreSize();
         Apply(reveal);
-        HoldSize();
+        // A flip from a real text runs to the English, which may be the longer: fit the size to both forms.
+        HoldSize(reveal.Kind == RevealKind.Flipping && !string.IsNullOrEmpty(reveal.Real) && !_tr.Speech.ReducedMotion ? _canonical : null);
         if (_sizeHeld && DisplayText.ReadsRightToLeft(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion))
             Apply(reveal); // the size is now fixed: break the lines at it, so typing and flipping never move them
         Running = reveal.Kind == RevealKind.Flipping && DisplayText.Remaining(_canonical, reveal, _tr.Speech.Timing, _tr.Speech.ReducedMotion) > 0f;
@@ -201,14 +203,25 @@ public sealed class TextFlip
     /// auto-size turned off, so neither a flip's letters nor its settle in the
     /// text's own font resize it (its English fits at the size its foreign
     /// form fits at; FitLabel's note). A text that does not size itself, or
-    /// is not shown (nothing to lay out), is left alone.
+    /// is not shown (nothing to lay out), is left alone. With
+    /// <paramref name="alsoFit"/> (the English a flip from a real text ends
+    /// on, which can be longer than the real text) the size is the smaller of
+    /// the two fits, and the text is written back as it was.
     /// </summary>
-    private void HoldSize()
+    private void HoldSize(string alsoFit)
     {
         if (_text == null || !_text.enableAutoSizing || !_text.isActiveAndEnabled)
             return;
         _text.ForceMeshUpdate();
         float fitted = _text.fontSize;
+        if (alsoFit != null)
+        {
+            string form = _text.text;
+            _text.text = alsoFit;
+            _text.ForceMeshUpdate();
+            fitted = Mathf.Min(fitted, _text.fontSize);
+            _text.text = form;
+        }
         _text.enableAutoSizing = false;
         _text.fontSize = fitted;
         _sizeHeld = true;
