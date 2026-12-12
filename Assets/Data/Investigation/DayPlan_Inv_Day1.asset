@@ -16,7 +16,9 @@ MonoBehaviour:
   visitorsCount: 8
   shiftStartMinute: -1
   shiftEndMinute: -1
-  bulletin: 'ORDER: Desk 3 opens. Each traveller hands you a Passport. Approve only the destination open today (the rulebook names it), a Passport still valid (its Valid Until against the calendar) and a photo of the person at the desk.'
+  bulletin: 'ORDER: Desk 3 opens. Each traveller hands you a Passport. Approve only
+    the destination open today (the rulebook names it), a Passport still valid (its
+    Valid Until against the calendar) and a photo of the person at the desk.'
   papers:
   - TC-101
   introduces:

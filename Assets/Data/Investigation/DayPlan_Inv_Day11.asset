@@ -19,8 +19,8 @@ MonoBehaviour:
   bulletin: 'ORDER: the labour paper set. A Debt Relief labourer must now also carry
     an Economy transponder and a signed Stranding Waiver. From today the papers on
     your desk carry the world''s language: the Bureau issues you a Translation Lens.
-    Click the glasses on your desk to put them on, then point at a word to read it. Your PC stays in English: scan a paper to read
-    its copy cleanly.'
+    Click the glasses on your desk to put them on, then point at a word to read it.
+    Your PC stays in English: scan a paper to read its copy cleanly.'
   papers:
   - TC-101
   - TC-230

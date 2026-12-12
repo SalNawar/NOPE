@@ -822,7 +822,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: steps.hint.wheel
-    text: "\u30a4\u30f3\u30bf\u30fc\u30db\u30f3\u3092\u4f7f\u3046: \u30c7\u30b9\u30af\u306e\u30a4\u30f3\u30bf\u30fc\u30db\u30f3\u3092\u30af\u30ea\u30c3\u30af\u3002"
+    text: "\u30A4\u30F3\u30BF\u30FC\u30DB\u30F3\u3092\u4F7F\u3046: \u30C7\u30B9\u30AF\u306E\u30A4\u30F3\u30BF\u30FC\u30DB\u30F3\u3092\u30AF\u30EA\u30C3\u30AF\u3002"
     gloss: 0
     tier: 0
   - key: app.link.seal
@@ -1162,11 +1162,13 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: ending.run.cases
-    text: "<b>\u6848\u4EF6\u3002</b>\u5224\u5B9A\u3057\u305F\u6848\u4EF6: {0}\u3002\u4F5C\u6210\u3057\u305F\u9055\u53CD\u901A\u77E5: {1}\u3002\u62D8\u675F\u3057\u305F\u6E21\u822A\u8005: {2}\u3002"
+    text: "<b>\u6848\u4EF6\u3002</b>\u5224\u5B9A\u3057\u305F\u6848\u4EF6: {0}\u3002\u4F5C\u6210\u3057\u305F\u9055\u53CD\u901A\u77E5:
+      {1}\u3002\u62D8\u675F\u3057\u305F\u6E21\u822A\u8005: {2}\u3002"
     gloss: 0
     tier: 0
   - key: ending.run.wallet
-    text: "<b>\u8CA1\u5E03\u3002</b>\u6700\u7D42\u7684\u306A\u8CA1\u5E03\u306E\u6B8B\u9AD8\u306F{0} {1}\u3067\u3057\u305F\u3002"
+    text: "<b>\u8CA1\u5E03\u3002</b>\u6700\u7D42\u7684\u306A\u8CA1\u5E03\u306E\u6B8B\u9AD8\u306F{0}
+      {1}\u3067\u3057\u305F\u3002"
     gloss: 0
     tier: 0
   - key: settings.language
@@ -1842,7 +1844,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.debtReliefDepartures
-    text: "\u50B5\u52D9\u6551\u6E08\u306E\u51FA\u767A: {0}\n(\u8CA0\u50B5{1:N0}
+    text: "\u50B5\u52D9\u6551\u6E08\u306E\u51FA\u767A: {0}   (\u8CA0\u50B5{1:N0}
       {2}\u3092\u52B4\u50CD\u3078)"
     gloss: 0
     tier: 0
@@ -2541,7 +2543,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: rule.openRepaired
-    text: "\u4FEE\u7406\u3057\u305F\u30DD\u30FC\u30BF\u30EB\u3082\u672C\u65E5\u7A3C\u50CD\u3057\u307E\u3059: {0}\u3002"
+    text: "\u4FEE\u7406\u3057\u305F\u30DD\u30FC\u30BF\u30EB\u3082\u672C\u65E5\u7A3C\u50CD\u3057\u307E\u3059:
+      {0}\u3002"
     gloss: 0
     tier: 0
   - key: desk.scanHint
@@ -2557,7 +2560,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: desk.wheelHint
-    text: "\u30a4\u30f3\u30bf\u30fc\u30db\u30f3\u3092\u62bc\u3057\u3066\u8a71\u3057\u3001\u66f8\u985e\u3092\u6c42\u3081\u308b\u3002"
+    text: "\u30A4\u30F3\u30BF\u30FC\u30DB\u30F3\u3092\u62BC\u3057\u3066\u8A71\u3057\u3001\u66F8\u985E\u3092\u6C42\u3081\u308B\u3002"
     gloss: 0
     tier: 0
   - key: desk.readyCaption
@@ -3268,7 +3271,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.hint.dial
-    text: "\u30e9\u30f3\u30d7\u304c\u70b9\u3044\u305f\u3089\u3001\u65c5\u884c\u8005\u304c\u547c\u3093\u3067\u3044\u308b\u3002\u6b21\u306e\u624b\u9806\u3092\u884c\u3046\uff1a"
+    text: "\u30E9\u30F3\u30D7\u304C\u70B9\u3044\u305F\u3089\u3001\u65C5\u884C\u8005\u304C\u547C\u3093\u3067\u3044\u308B\u3002\u6B21\u306E\u624B\u9806\u3092\u884C\u3046\uFF1A"
     gloss: 0
     tier: 0
   - key: switchboard.legend.origin
@@ -3300,7 +3303,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.display.needRing
-    text: "\u56fd\u3092\u5408\u308f\u305b\u308b"
+    text: "\u56FD\u3092\u5408\u308F\u305B\u308B"
     gloss: 0
     tier: 0
   - key: switchboard.display.needEra
@@ -3316,23 +3319,23 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.howto.calls
-    text: "\u30e9\u30f3\u30d7\u304c\u70b9\u706f\uff1a{0} \u304b\u3089\u306e\u547c\u3073\u51fa\u3057\u3002"
+    text: "\u30E9\u30F3\u30D7\u304C\u70B9\u706F\uFF1A{0} \u304B\u3089\u306E\u547C\u3073\u51FA\u3057\u3002"
     gloss: 0
     tier: 0
   - key: switchboard.howto.place
-    text: "1. \u30ea\u30f3\u30b0\u3092\u56de\u3059\u3002\u56fd\u3092\u8d64\u3044\u5370\u306e\u4e0b\u306b\u5408\u308f\u305b\u308b\u3002"
+    text: "1. \u30EA\u30F3\u30B0\u3092\u56DE\u3059\u3002\u56FD\u3092\u8D64\u3044\u5370\u306E\u4E0B\u306B\u5408\u308F\u305B\u308B\u3002"
     gloss: 0
     tier: 0
   - key: switchboard.howto.era
-    text: "2. \u30ea\u30f3\u30b0\u3092\u56de\u3059\u3002\u6642\u4ee3\u3092\u8d64\u3044\u5370\u306e\u4e0b\u306b\u5408\u308f\u305b\u308b\u3002"
+    text: "2. \u30EA\u30F3\u30B0\u3092\u56DE\u3059\u3002\u6642\u4EE3\u3092\u8D64\u3044\u5370\u306E\u4E0B\u306B\u5408\u308F\u305B\u308B\u3002"
     gloss: 0
     tier: 0
   - key: switchboard.howto.cells
-    text: "3. \u30bb\u30eb\u3092\u5dee\u3059\u3002"
+    text: "3. \u30BB\u30EB\u3092\u5DEE\u3059\u3002"
     gloss: 0
     tier: 0
   - key: switchboard.howto.master
-    text: "4. \u30de\u30b9\u30bf\u30fc\u3092\u5f15\u304f\u3002"
+    text: "4. \u30DE\u30B9\u30BF\u30FC\u3092\u5F15\u304F\u3002"
     gloss: 0
     tier: 0
   - key: switchboard.sent
@@ -4368,7 +4371,7 @@ MonoBehaviour:
     english: service
   - native: "\u5FA9\u5E30"
     english: return
-  - native: "\u30a4\u30f3\u30bf\u30fc\u30db\u30f3"
+  - native: "\u30A4\u30F3\u30BF\u30FC\u30DB\u30F3"
     english: intercom
   - native: "\u30D9\u30C3\u30C9"
     english: bed
@@ -4580,10 +4583,10 @@ MonoBehaviour:
     english: failure
   - native: "\u4ECA\u671D"
     english: this morning
-  - native: "\u672C\u65E5"
-    english: today
   - native: "\u4E0D\u5177\u5408"
     english: faults
+  - native: "\u672C\u65E5"
+    english: today
   - native: "\u6709\u52B9"
     english: valid
   - native: "\u65E5\u4ED8"
@@ -6370,13 +6373,13 @@ MonoBehaviour:
     english: seat the cells
   - native: "\u30DE\u30B9\u30BF\u30FC\u3092\u5F15\u304F"
     english: pull master
-  - native: "\u70b9\u3044\u305f\u3089"
+  - native: "\u70B9\u3044\u305F\u3089"
     english: when lit
-  - native: "\u547c\u3093\u3067\u3044\u308b"
+  - native: "\u547C\u3093\u3067\u3044\u308B"
     english: is calling
-  - native: "\u884c\u3046"
+  - native: "\u884C\u3046"
     english: do
-  - native: "\u70b9\u706f"
+  - native: "\u70B9\u706F"
     english: lit
   - native: "\u306A\u308A\u307E\u3059"
     english: becomes

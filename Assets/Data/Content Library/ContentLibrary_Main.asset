@@ -19667,9 +19667,13 @@ MonoBehaviour:
     basicsTitle: BASICS
     basics:
     - 'Left-drag moves a paper: small on the counter, full size on the desk. Click
-      the desk for the desk view. Click a paper or the rulebook there to lift it and read it.'
-    - 'Rest the pointer at the top edge of the desk view: you look up at the traveller. Rest it at the bottom edge of the office view: you look down at the desk. Click to go there. In inspect mode a click picks a value there.'
-    - '{inspect}: inspect on or off. Click the INSPECT plate once: it stays on. Click one value, then another, to compare them.'
+      the desk for the desk view. Click a paper or the rulebook there to lift it
+      and read it.'
+    - 'Rest the pointer at the top edge of the desk view: you look up at the traveller.
+      Rest it at the bottom edge of the office view: you look down at the desk. Click
+      to go there. In inspect mode a click picks a value there.'
+    - '{inspect}: inspect on or off. Click the INSPECT plate once: it stays on. Click
+      one value, then another, to compare them.'
     - '{stamps} or the grey DESK VIEW tab: the stamps. Drag one onto the Passport
       and let go: one verdict per Passport.'
     - 'Once the Passport is stamped, drop a paper on the counter: the papers go back
@@ -19677,7 +19681,8 @@ MonoBehaviour:
     - '{pc} or the grey PC tab: your PC (from day 2 mail, notes, settings and the
       internet; from day 5 the Investigation app, the records and the books).'
     - '{back}: back out of what you are doing.'
-    - 'DETAIN: lift the cover of the red DETAIN button and press it, only for a traveller who breaks the law. A right detention pays a bonus. A wrong one earns a slip.'
+    - 'DETAIN: lift the cover of the red DETAIN button and press it, only for a traveller
+      who breaks the law. A right detention pays a bonus. A wrong one earns a slip.'
     - 'F1 lists every key. A new page joins this GUIDE with each new rule: check
       it every morning.'
     pages:
@@ -20063,7 +20068,8 @@ MonoBehaviour:
       categories: 
       form: 
       target: paper:TC-101
-      text: Click the Passport to lift it and read it. Click the INSPECT plate (key {inspect}) once to compare. It stays on.
+      text: Click the Passport to lift it and read it. Click the INSPECT plate (key
+        {inspect}) once to compare. It stays on.
     - id: destination
       action: 4
       categories: 0a000000
@@ -20076,7 +20082,8 @@ MonoBehaviour:
       categories: 0d000000
       form: 
       target: calendar
-      text: Click the Passport's Valid Until. Press {stamps} for the office view. Click the calendar. Is the Passport valid?
+      text: Click the Passport's Valid Until. Press {stamps} for the office view.
+        Click the calendar. Is the Passport valid?
     - id: stamp
       action: 6
       categories: 
