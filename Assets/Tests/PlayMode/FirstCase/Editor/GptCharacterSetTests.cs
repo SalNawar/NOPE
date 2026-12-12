@@ -65,7 +65,15 @@ public class GptCharacterSetTests
                         if (look == null || look.Parts.Count == 0)
                             continue;
                         bool photo = look != inst.look;
-                        if (look.PremadeId != null) { if (!photo) premades++; continue; }
+                        if (look.PremadeId != null)
+                        {
+                            if (!photo) premades++;
+                            // A premade drawn whole needs its 80s picture: a classic-only one draws no portrait (sayyab, 2026-12-12).
+                            foreach (LookPart whole in look.Parts)
+                                if (LookArtSets.RetroName(whole.Key.Name, Has80s) == null)
+                                    holes.Add($"seed {seed} day {day} {whole.Key.Name}");
+                            continue;
+                        }
                         string who = look.Parts.Where(p => p.Layer == LookLayer.Outfit).Select(p => p.Key.NationId).FirstOrDefault() ?? "none";
                         string row = $"{who}/{look.Gender}";
                         if (!photo)
