@@ -278,6 +278,8 @@ public static class DisplayText
     /// <paramref name="sources"/> (null skips it) receives, per character, the
     /// canonical index i * canonical length / positions (a monotonic map: the
     /// typing-out count reaches the end of the line with the canonical text).
+    /// A real text that does not flip (untranslated, or reduced motion) is
+    /// stretched over the whole line: i * canonical length / real length.
     /// </summary>
     private static string RealLogical(string canonical, Reveal reveal, FlipTiming timing, bool reducedMotion, List<int> sources)
     {
@@ -296,7 +298,7 @@ public static class DisplayText
             if (c < 0)
                 continue;
             sb.Append((char)c);
-            sources?.Add((int)((long)i * canonical.Length / positions));
+            sources?.Add((int)((long)i * canonical.Length / (flipping ? positions : real.Length)));
         }
         return sb.ToString();
     }

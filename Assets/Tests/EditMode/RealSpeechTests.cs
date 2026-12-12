@@ -171,6 +171,17 @@ public class RealSpeechTests
     }
 
     [Test]
+    public void Typing_AShorterUntranslatedRealText_StretchesItOverTheWholeLine()
+    {
+        ForeignText greek = Tongue(Greek, false, ("I come from {0}.", "Έρχομαι {0}."));
+        string shown = greek.Real(Line, Athens, null);
+        Assert.Less(shown.Length, Line.Length);
+        Reveal reveal = Reveal.Untranslated(greek, Athens, shown);
+        Assert.Less(Visible(Typed(Line, reveal, shown.Length)), shown.Length, "the real text is not typed out before the line's count ends");
+        Assert.AreEqual(shown, Typed(Line, reveal, Line.Length));
+    }
+
+    [Test]
     public void ARealRightToLeftText_GoesThroughTheShaper_AndTypesInReadingOrder()
     {
         ForeignText arabic = Tongue(Arabic, true, ("I come from {0}.", "أنا من {0}."));
