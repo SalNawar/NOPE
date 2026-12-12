@@ -26597,31 +26597,31 @@
         "key": "taskbar.moreHint",
         "text": "More windows",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "startmenu.quitForfeit",
         "text": "Quit? Today's shift is forfeit. Click again",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "app.orders.closed",
         "text": "Orders closed today",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "app.orders.walletClosed",
         "text": "Wallet {0} · Orders are closed today: it is the last day, so nothing would arrive.",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "notes.daysNone",
         "text": "Pages from earlier days show here.",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "startmenu.settings",
@@ -26639,7 +26639,7 @@
         "key": "startmenu.quitTitle",
         "text": "Quit to title",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "briefing.masthead",
@@ -26981,19 +26981,19 @@
         "key": "briefing.byline0",
         "text": "By Mara Ilves, Staff Writer",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "briefing.byline1",
         "text": "By Tobias Wren, Bureau Correspondent",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "briefing.moreStories",
         "text": "+ {0} more",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "briefing.deskHeader",
@@ -27035,7 +27035,7 @@
         "key": "tray.money",
         "text": "Wallet: {1}",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "verdict.correct",
@@ -28385,19 +28385,19 @@
         "key": "ending.run.desk",
         "text": "<b>The desk.</b> The last day at the desk was day {0}.",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "ending.run.cases",
         "text": "<b>The cases.</b> Cases decided: {0}. Citations written: {1}. Travellers detained: {2}.",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "ending.run.wallet",
         "text": "<b>The wallet.</b> The wallet held {0} {1} at the end.",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "settings.language",
@@ -29777,13 +29777,13 @@
         "key": "compare.today",
         "text": "today  {0}",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "compare.rule",
         "text": "today's rule",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "compare.pickAnother",
@@ -30605,7 +30605,7 @@
         "key": "rule.openRepaired",
         "text": "Your repaired portals also run today: {0}.",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "desk.scanHint",
@@ -30773,13 +30773,13 @@
         "key": "controls.inspectTab",
         "text": "INSPECT",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "controls.inspectTabOn",
         "text": "INSPECT ON",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "stamp.zone.handBack",
@@ -30953,13 +30953,13 @@
         "key": "guide.remind",
         "text": "REMINDER",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "guide.remindLine",
         "text": "Check destination, date and photo.",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "settings.replayTutorial",
@@ -30977,7 +30977,7 @@
         "key": "tooltip.credits",
         "text": "Wallet: {0}",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "tooltip.day",
@@ -32003,7 +32003,7 @@
         "key": "home.sleep.radio",
         "text": "On the radio: \"{0}\"",
         "gloss": "None",
-        "tier": "Full"
+        "tier": "Flavour"
       },
       {
         "key": "adopt.title",
@@ -33374,12 +33374,36 @@
             "text": "القائمة"
           },
           {
+            "key": "taskbar.moreHint",
+            "text": "نوافذ أخرى"
+          },
+          {
+            "key": "startmenu.quitForfeit",
+            "text": "الخروج? تضيع مناوبة اليوم. انقر مرة أخرى"
+          },
+          {
+            "key": "app.orders.closed",
+            "text": "الطلبات مغلقة اليوم"
+          },
+          {
+            "key": "app.orders.walletClosed",
+            "text": "المحفظة {0} · الطلبات مغلقة اليوم: إنه اليوم الأخير, فلن يصل شيء."
+          },
+          {
+            "key": "notes.daysNone",
+            "text": "تظهر هنا صفحات الأيام السابقة."
+          },
+          {
             "key": "startmenu.settings",
             "text": "الإعدادات"
           },
           {
             "key": "startmenu.quit",
             "text": "إنهاء اللعبة"
+          },
+          {
+            "key": "startmenu.quitTitle",
+            "text": "الخروج إلى شاشة العنوان"
           },
           {
             "key": "briefing.masthead",
@@ -33590,6 +33614,18 @@
             "text": "· أخبار الخط الزمني ·"
           },
           {
+            "key": "briefing.byline0",
+            "text": "بقلم مارا إيلفز, كاتبة في هيئة التحرير"
+          },
+          {
+            "key": "briefing.byline1",
+            "text": "بقلم توبياس رين, مراسل المكتب"
+          },
+          {
+            "key": "briefing.moreStories",
+            "text": "+ {0} أخرى"
+          },
+          {
             "key": "briefing.deskHeader",
             "text": "من DESK 3"
           },
@@ -33612,6 +33648,10 @@
           {
             "key": "wallet.creditsShort",
             "text": "ر"
+          },
+          {
+            "key": "tray.money",
+            "text": "المحفظة: {1}"
           },
           {
             "key": "verdict.correct",
@@ -34462,6 +34502,18 @@
             "text": "العالم الذي تتركه خلفك"
           },
           {
+            "key": "ending.run.desk",
+            "text": "<b>المكتب.</b> كان آخر يوم عند المكتب هو اليوم {0}."
+          },
+          {
+            "key": "ending.run.cases",
+            "text": "<b>القضايا.</b> القضايا المحسومة: {0}. المخالفات المحررة: {1}. المسافرون الموقوفون: {2}."
+          },
+          {
+            "key": "ending.run.wallet",
+            "text": "<b>المحفظة.</b> في النهاية كانت المحفظة تحمل {0} {1}."
+          },
+          {
             "key": "settings.language",
             "text": "اللغة"
           },
@@ -35294,6 +35346,14 @@
             "text": "{0}  ·  {2}  مقابل  {4}"
           },
           {
+            "key": "compare.today",
+            "text": "اليوم  {0}"
+          },
+          {
+            "key": "compare.rule",
+            "text": "قاعدة اليوم"
+          },
+          {
             "key": "compare.pickAnother",
             "text": "{0}:  {1}    مقابل    (اختر قيمة أخرى للمقارنة)"
           },
@@ -35806,6 +35866,10 @@
             "text": "قيود السفر سارية."
           },
           {
+            "key": "rule.openRepaired",
+            "text": "البوابات التي أصلحتها تعمل اليوم أيضا: {0}."
+          },
+          {
             "key": "desk.scanHint",
             "text": "اسحب ورقة إلى الماسح لفتحها على الحاسوب."
           },
@@ -35908,6 +35972,14 @@
           {
             "key": "controls.stampsTab",
             "text": "الأختام"
+          },
+          {
+            "key": "controls.inspectTab",
+            "text": "فحص"
+          },
+          {
+            "key": "controls.inspectTabOn",
+            "text": "الفحص مفعل"
           },
           {
             "key": "stamp.zone.handBack",
@@ -36018,12 +36090,24 @@
             "text": "فهمت"
           },
           {
+            "key": "guide.remind",
+            "text": "تذكير"
+          },
+          {
+            "key": "guide.remindLine",
+            "text": "تحقق من الوجهة والتاريخ والصورة."
+          },
+          {
             "key": "settings.replayTutorial",
             "text": "أعد درس المكتب"
           },
           {
             "key": "keys.replayTutorial",
             "text": "أعد درس المكتب"
+          },
+          {
+            "key": "tooltip.credits",
+            "text": "المحفظة: {0}"
           },
           {
             "key": "tooltip.day",
@@ -36676,6 +36760,10 @@
           {
             "key": "home.sleep.body",
             "text": "استلق على السرير لتنام. ستعكس إحاطة الغد خيارات الليلة."
+          },
+          {
+            "key": "home.sleep.radio",
+            "text": "في الراديو: «{0}»"
           },
           {
             "key": "adopt.title",
@@ -42574,6 +42662,126 @@
           {
             "native": "الحمراء",
             "english": "red"
+          },
+          {
+            "native": "نوافذ",
+            "english": "windows"
+          },
+          {
+            "native": "الخروج",
+            "english": "quitting"
+          },
+          {
+            "native": "تضيع",
+            "english": "is lost"
+          },
+          {
+            "native": "إنه",
+            "english": "it is"
+          },
+          {
+            "native": "الأخير",
+            "english": "the last"
+          },
+          {
+            "native": "فلن",
+            "english": "so will not"
+          },
+          {
+            "native": "صفحات",
+            "english": "pages"
+          },
+          {
+            "native": "الأيام",
+            "english": "the days"
+          },
+          {
+            "native": "شاشة",
+            "english": "screen"
+          },
+          {
+            "native": "بقلم",
+            "english": "by"
+          },
+          {
+            "native": "مارا",
+            "english": "Mara"
+          },
+          {
+            "native": "إيلفز",
+            "english": "Ilves"
+          },
+          {
+            "native": "كاتبة",
+            "english": "writer"
+          },
+          {
+            "native": "هيئة",
+            "english": "staff"
+          },
+          {
+            "native": "التحرير",
+            "english": "the editing"
+          },
+          {
+            "native": "توبياس",
+            "english": "Tobias"
+          },
+          {
+            "native": "رين",
+            "english": "Wren"
+          },
+          {
+            "native": "مراسل",
+            "english": "correspondent"
+          },
+          {
+            "native": "القضايا",
+            "english": "the cases"
+          },
+          {
+            "native": "المحسومة",
+            "english": "the decided"
+          },
+          {
+            "native": "المحررة",
+            "english": "the written"
+          },
+          {
+            "native": "الموقوفون",
+            "english": "the detained"
+          },
+          {
+            "native": "النهاية",
+            "english": "the end"
+          },
+          {
+            "native": "أصلحتها",
+            "english": "you repaired"
+          },
+          {
+            "native": "تعمل",
+            "english": "run"
+          },
+          {
+            "native": "أيضا",
+            "english": "also"
+          },
+          {
+            "native": "مفعل",
+            "english": "on"
+          },
+          {
+            "native": "والتاريخ",
+            "english": "and the date"
+          },
+          {
+            "native": "والصورة",
+            "english": "and the photo"
+          },
+          {
+            "native": "الراديو",
+            "english": "the radio"
           }
         ]
       },
@@ -42594,12 +42802,36 @@
             "text": "Μενού"
           },
           {
+            "key": "taskbar.moreHint",
+            "text": "Περισσότερα παράθυρα"
+          },
+          {
+            "key": "startmenu.quitForfeit",
+            "text": "Έξοδος; Η σημερινή βάρδια χάνεται. Κάνε ξανά κλικ"
+          },
+          {
+            "key": "app.orders.closed",
+            "text": "Οι παραγγελίες είναι κλειστές σήμερα"
+          },
+          {
+            "key": "app.orders.walletClosed",
+            "text": "Πορτοφόλι {0} · Οι παραγγελίες είναι κλειστές σήμερα: είναι η τελευταία ημέρα, οπότε τίποτα δεν θα έφτανε."
+          },
+          {
+            "key": "notes.daysNone",
+            "text": "Οι σελίδες από προηγούμενες ημέρες εμφανίζονται εδώ."
+          },
+          {
             "key": "startmenu.settings",
             "text": "Ρυθμίσεις"
           },
           {
             "key": "startmenu.quit",
             "text": "Έξοδος από το παιχνίδι"
+          },
+          {
+            "key": "startmenu.quitTitle",
+            "text": "Έξοδος στην αρχική οθόνη"
           },
           {
             "key": "briefing.masthead",
@@ -42810,6 +43042,18 @@
             "text": "· ΕΙΔΗΣΕΙΣ ΧΡΟΝΟΓΡΑΜΜΗΣ ·"
           },
           {
+            "key": "briefing.byline0",
+            "text": "Από τη Μάρα Ίλβες, συντάκτρια"
+          },
+          {
+            "key": "briefing.byline1",
+            "text": "Από τον Τόμπιας Ρεν, ανταποκριτή της Υπηρεσίας"
+          },
+          {
+            "key": "briefing.moreStories",
+            "text": "+ {0} ακόμη"
+          },
+          {
             "key": "briefing.deskHeader",
             "text": "ΑΠΟ ΤΟ DESK 3"
           },
@@ -42832,6 +43076,10 @@
           {
             "key": "wallet.creditsShort",
             "text": "μον."
+          },
+          {
+            "key": "tray.money",
+            "text": "Πορτοφόλι: {1}"
           },
           {
             "key": "verdict.correct",
@@ -43682,6 +43930,18 @@
             "text": "Ο κόσμος που αφήνεις πίσω σου"
           },
           {
+            "key": "ending.run.desk",
+            "text": "<b>Το γραφείο.</b> Η τελευταία ημέρα στο γραφείο ήταν η ημέρα {0}."
+          },
+          {
+            "key": "ending.run.cases",
+            "text": "<b>Οι υποθέσεις.</b> Υποθέσεις που κρίθηκαν: {0}. Παραβάσεις που γράφτηκαν: {1}. Ταξιδιώτες που κρατήθηκαν: {2}."
+          },
+          {
+            "key": "ending.run.wallet",
+            "text": "<b>Το πορτοφόλι.</b> Στο τέλος το πορτοφόλι είχε {0} {1}."
+          },
+          {
             "key": "settings.language",
             "text": "Γλώσσα"
           },
@@ -44514,6 +44774,14 @@
             "text": "{0}  ·  {2}  έναντι  {4}"
           },
           {
+            "key": "compare.today",
+            "text": "σήμερα  {0}"
+          },
+          {
+            "key": "compare.rule",
+            "text": "ο σημερινός κανόνας"
+          },
+          {
             "key": "compare.pickAnother",
             "text": "{0}:  {1}    έναντι    (διάλεξε άλλη τιμή για σύγκριση)"
           },
@@ -45026,6 +45294,10 @@
             "text": "Ισχύει ταξιδιωτικός περιορισμός."
           },
           {
+            "key": "rule.openRepaired",
+            "text": "Οι πύλες που επισκεύασες λειτουργούν επίσης σήμερα: {0}."
+          },
+          {
             "key": "desk.scanHint",
             "text": "Σύρε ένα έγγραφο στον σαρωτή για να το ανοίξεις στον υπολογιστή."
           },
@@ -45128,6 +45400,14 @@
           {
             "key": "controls.stampsTab",
             "text": "ΣΤΑΜΠΕΣ"
+          },
+          {
+            "key": "controls.inspectTab",
+            "text": "ΕΠΙΘΕΩΡΗΣΗ"
+          },
+          {
+            "key": "controls.inspectTabOn",
+            "text": "ΕΠΙΘΕΩΡΗΣΗ ΕΝΕΡΓΗ"
           },
           {
             "key": "stamp.zone.handBack",
@@ -45238,12 +45518,24 @@
             "text": "Κατάλαβα"
           },
           {
+            "key": "guide.remind",
+            "text": "ΥΠΕΝΘΥΜΙΣΗ"
+          },
+          {
+            "key": "guide.remindLine",
+            "text": "Έλεγξε προορισμό, ημερομηνία και φωτογραφία."
+          },
+          {
             "key": "settings.replayTutorial",
             "text": "Επανάληψη της εκμάθησης γραφείου"
           },
           {
             "key": "keys.replayTutorial",
             "text": "Επανάληψη της εκμάθησης γραφείου"
+          },
+          {
+            "key": "tooltip.credits",
+            "text": "Πορτοφόλι: {0}"
           },
           {
             "key": "tooltip.day",
@@ -45896,6 +46188,10 @@
           {
             "key": "home.sleep.body",
             "text": "Ξάπλωσε στο κρεβάτι για να κοιμηθείς. Η ενημέρωση του αύριο θα αντικατοπτρίζει τις επιλογές της απόψε."
+          },
+          {
+            "key": "home.sleep.radio",
+            "text": "Στο ραδιόφωνο: «{0}»"
           },
           {
             "key": "adopt.title",
@@ -51150,6 +51446,106 @@
           {
             "native": "έθνος",
             "english": "nation"
+          },
+          {
+            "native": "παράθυρα",
+            "english": "windows"
+          },
+          {
+            "native": "χάνεται",
+            "english": "is lost"
+          },
+          {
+            "native": "κλειστές",
+            "english": "closed"
+          },
+          {
+            "native": "τελευταία",
+            "english": "last"
+          },
+          {
+            "native": "οπότε",
+            "english": "so"
+          },
+          {
+            "native": "έφτανε",
+            "english": "would arrive"
+          },
+          {
+            "native": "σελίδες",
+            "english": "pages"
+          },
+          {
+            "native": "προηγούμενες",
+            "english": "earlier"
+          },
+          {
+            "native": "Μάρα",
+            "english": "Mara"
+          },
+          {
+            "native": "Ίλβες",
+            "english": "Ilves"
+          },
+          {
+            "native": "συντάκτρια",
+            "english": "staff writer"
+          },
+          {
+            "native": "Τόμπιας",
+            "english": "Tobias"
+          },
+          {
+            "native": "Ρεν",
+            "english": "Wren"
+          },
+          {
+            "native": "ανταποκριτή",
+            "english": "correspondent"
+          },
+          {
+            "native": "υποθέσεις",
+            "english": "cases"
+          },
+          {
+            "native": "κρίθηκαν",
+            "english": "were decided"
+          },
+          {
+            "native": "γράφτηκαν",
+            "english": "were written"
+          },
+          {
+            "native": "είχε",
+            "english": "held"
+          },
+          {
+            "native": "σημερινός",
+            "english": "today's"
+          },
+          {
+            "native": "πύλες",
+            "english": "portals"
+          },
+          {
+            "native": "επισκεύασες",
+            "english": "you repaired"
+          },
+          {
+            "native": "λειτουργούν",
+            "english": "run"
+          },
+          {
+            "native": "επίσης",
+            "english": "also"
+          },
+          {
+            "native": "ΕΝΕΡΓΗ",
+            "english": "active"
+          },
+          {
+            "native": "ραδιόφωνο",
+            "english": "radio"
           }
         ]
       },
@@ -51170,12 +51566,36 @@
             "text": "Menu"
           },
           {
+            "key": "taskbar.moreHint",
+            "text": "Altre finestre"
+          },
+          {
+            "key": "startmenu.quitForfeit",
+            "text": "Uscire? Il turno di oggi è perso. Clicca di nuovo"
+          },
+          {
+            "key": "app.orders.closed",
+            "text": "Ordini chiusi oggi"
+          },
+          {
+            "key": "app.orders.walletClosed",
+            "text": "Portafoglio {0} · Oggi gli ordini sono chiusi: è l'ultimo giorno, quindi non arriverebbe nulla."
+          },
+          {
+            "key": "notes.daysNone",
+            "text": "Qui compaiono le pagine dei giorni precedenti."
+          },
+          {
             "key": "startmenu.settings",
             "text": "Impostazioni"
           },
           {
             "key": "startmenu.quit",
             "text": "Esci dal gioco"
+          },
+          {
+            "key": "startmenu.quitTitle",
+            "text": "Esci al titolo"
           },
           {
             "key": "briefing.masthead",
@@ -51386,6 +51806,18 @@
             "text": "· NOTIZIE DELLA LINEA TEMPORALE ·"
           },
           {
+            "key": "briefing.byline0",
+            "text": "Di Mara Ilves, redattrice"
+          },
+          {
+            "key": "briefing.byline1",
+            "text": "Di Tobias Wren, corrispondente dell'Ufficio"
+          },
+          {
+            "key": "briefing.moreStories",
+            "text": "+ altre {0}"
+          },
+          {
             "key": "briefing.deskHeader",
             "text": "DA DESK 3"
           },
@@ -51408,6 +51840,10 @@
           {
             "key": "wallet.creditsShort",
             "text": "cr"
+          },
+          {
+            "key": "tray.money",
+            "text": "Portafoglio: {1}"
           },
           {
             "key": "verdict.correct",
@@ -52258,6 +52694,18 @@
             "text": "Il mondo che ti lasci alle spalle"
           },
           {
+            "key": "ending.run.desk",
+            "text": "<b>La scrivania.</b> L'ultimo giorno alla scrivania è stato il giorno {0}."
+          },
+          {
+            "key": "ending.run.cases",
+            "text": "<b>I casi.</b> Casi decisi: {0}. Richiami scritti: {1}. Viaggiatori trattenuti: {2}."
+          },
+          {
+            "key": "ending.run.wallet",
+            "text": "<b>Il portafoglio.</b> Alla fine il portafoglio conteneva {0} {1}."
+          },
+          {
             "key": "settings.language",
             "text": "Lingua"
           },
@@ -53090,6 +53538,14 @@
             "text": "{0}  ·  {2}  vs  {4}"
           },
           {
+            "key": "compare.today",
+            "text": "oggi  {0}"
+          },
+          {
+            "key": "compare.rule",
+            "text": "la regola di oggi"
+          },
+          {
             "key": "compare.pickAnother",
             "text": "{0}:  {1}    vs    (scegli un altro valore da confrontare)"
           },
@@ -53602,6 +54058,10 @@
             "text": "Restrizione di viaggio in vigore."
           },
           {
+            "key": "rule.openRepaired",
+            "text": "Anche i portali che hai riparato funzionano oggi: {0}."
+          },
+          {
             "key": "desk.scanHint",
             "text": "Trascina un documento sullo scanner per aprirlo sul PC."
           },
@@ -53704,6 +54164,14 @@
           {
             "key": "controls.stampsTab",
             "text": "TIMBRI"
+          },
+          {
+            "key": "controls.inspectTab",
+            "text": "ISPEZIONA"
+          },
+          {
+            "key": "controls.inspectTabOn",
+            "text": "ISPEZIONE ATTIVA"
           },
           {
             "key": "stamp.zone.handBack",
@@ -53814,12 +54282,24 @@
             "text": "Capito"
           },
           {
+            "key": "guide.remind",
+            "text": "PROMEMORIA"
+          },
+          {
+            "key": "guide.remindLine",
+            "text": "Controlla destinazione, data e foto."
+          },
+          {
             "key": "settings.replayTutorial",
             "text": "Rivedi il tutorial della scrivania"
           },
           {
             "key": "keys.replayTutorial",
             "text": "Rivedi il tutorial della scrivania"
+          },
+          {
+            "key": "tooltip.credits",
+            "text": "Portafoglio: {0}"
           },
           {
             "key": "tooltip.day",
@@ -54472,6 +54952,10 @@
           {
             "key": "home.sleep.body",
             "text": "Sdraiati sul letto per dormire. Il briefing di domani rifletterà le scelte di stanotte."
+          },
+          {
+            "key": "home.sleep.radio",
+            "text": "Alla radio: «{0}»"
           },
           {
             "key": "adopt.title",
@@ -59830,6 +60314,106 @@
           {
             "native": "l'era",
             "english": "the era"
+          },
+          {
+            "native": "Altre",
+            "english": "other"
+          },
+          {
+            "native": "finestre",
+            "english": "windows"
+          },
+          {
+            "native": "perso",
+            "english": "lost"
+          },
+          {
+            "native": "chiusi",
+            "english": "closed"
+          },
+          {
+            "native": "l'ultimo",
+            "english": "the last"
+          },
+          {
+            "native": "quindi",
+            "english": "so"
+          },
+          {
+            "native": "arriverebbe",
+            "english": "would arrive"
+          },
+          {
+            "native": "compaiono",
+            "english": "appear"
+          },
+          {
+            "native": "pagine",
+            "english": "pages"
+          },
+          {
+            "native": "precedenti",
+            "english": "earlier"
+          },
+          {
+            "native": "titolo",
+            "english": "title"
+          },
+          {
+            "native": "Mara",
+            "english": "Mara"
+          },
+          {
+            "native": "Ilves",
+            "english": "Ilves"
+          },
+          {
+            "native": "redattrice",
+            "english": "staff writer"
+          },
+          {
+            "native": "Tobias",
+            "english": "Tobias"
+          },
+          {
+            "native": "Wren",
+            "english": "Wren"
+          },
+          {
+            "native": "corrispondente",
+            "english": "correspondent"
+          },
+          {
+            "native": "casi",
+            "english": "cases"
+          },
+          {
+            "native": "decisi",
+            "english": "decided"
+          },
+          {
+            "native": "scritti",
+            "english": "written"
+          },
+          {
+            "native": "conteneva",
+            "english": "held"
+          },
+          {
+            "native": "Anche",
+            "english": "also"
+          },
+          {
+            "native": "funzionano",
+            "english": "run"
+          },
+          {
+            "native": "Controlla",
+            "english": "check"
+          },
+          {
+            "native": "radio",
+            "english": "radio"
           }
         ]
       },
@@ -59850,12 +60434,36 @@
             "text": "Menü"
           },
           {
+            "key": "taskbar.moreHint",
+            "text": "Weitere Fenster"
+          },
+          {
+            "key": "startmenu.quitForfeit",
+            "text": "Beenden? Die heutige Schicht verfällt. Noch einmal klicken"
+          },
+          {
+            "key": "app.orders.closed",
+            "text": "Bestellungen heute geschlossen"
+          },
+          {
+            "key": "app.orders.walletClosed",
+            "text": "Geldbörse {0} · Bestellungen sind heute geschlossen: Es ist der letzte Tag, daher käme nichts mehr an."
+          },
+          {
+            "key": "notes.daysNone",
+            "text": "Hier erscheinen die Seiten früherer Tage."
+          },
+          {
             "key": "startmenu.settings",
             "text": "Einstellungen"
           },
           {
             "key": "startmenu.quit",
             "text": "Spiel beenden"
+          },
+          {
+            "key": "startmenu.quitTitle",
+            "text": "Zum Titelbildschirm"
           },
           {
             "key": "briefing.masthead",
@@ -60066,6 +60674,18 @@
             "text": "· ZEITLINIEN-NACHRICHTEN ·"
           },
           {
+            "key": "briefing.byline0",
+            "text": "Von Mara Ilves, Redakteurin"
+          },
+          {
+            "key": "briefing.byline1",
+            "text": "Von Tobias Wren, Korrespondent des Amtes"
+          },
+          {
+            "key": "briefing.moreStories",
+            "text": "+ {0} weitere"
+          },
+          {
             "key": "briefing.deskHeader",
             "text": "VON SCHALTER 3"
           },
@@ -60088,6 +60708,10 @@
           {
             "key": "wallet.creditsShort",
             "text": "Cr"
+          },
+          {
+            "key": "tray.money",
+            "text": "Geldbörse: {1}"
           },
           {
             "key": "verdict.correct",
@@ -60938,6 +61562,18 @@
             "text": "Die Welt, die du hinterlässt"
           },
           {
+            "key": "ending.run.desk",
+            "text": "<b>Der Schreibtisch.</b> Der letzte Tag am Schreibtisch war Tag {0}."
+          },
+          {
+            "key": "ending.run.cases",
+            "text": "<b>Die Fälle.</b> Entschiedene Fälle: {0}. Verwarnungen geschrieben: {1}. Festgehaltene Reisende: {2}."
+          },
+          {
+            "key": "ending.run.wallet",
+            "text": "<b>Die Geldbörse.</b> Am Ende enthielt die Geldbörse {0} {1}."
+          },
+          {
             "key": "settings.language",
             "text": "Sprache"
           },
@@ -61770,6 +62406,14 @@
             "text": "{0}  ·  {2}  gegen  {4}"
           },
           {
+            "key": "compare.today",
+            "text": "heute  {0}"
+          },
+          {
+            "key": "compare.rule",
+            "text": "die heutige Regel"
+          },
+          {
             "key": "compare.pickAnother",
             "text": "{0}:  {1}    gegen    (anderen Wert zum Vergleich wählen)"
           },
@@ -62282,6 +62926,10 @@
             "text": "Reisebeschränkung in Kraft."
           },
           {
+            "key": "rule.openRepaired",
+            "text": "Deine reparierten Portale laufen heute ebenfalls: {0}."
+          },
+          {
             "key": "desk.scanHint",
             "text": "Zieh ein Papier auf den Scanner, um es am PC zu öffnen."
           },
@@ -62384,6 +63032,14 @@
           {
             "key": "controls.stampsTab",
             "text": "STEMPEL"
+          },
+          {
+            "key": "controls.inspectTab",
+            "text": "PRÜFEN"
+          },
+          {
+            "key": "controls.inspectTabOn",
+            "text": "PRÜFEN AN"
           },
           {
             "key": "stamp.zone.handBack",
@@ -62494,12 +63150,24 @@
             "text": "Verstanden"
           },
           {
+            "key": "guide.remind",
+            "text": "ERINNERUNG"
+          },
+          {
+            "key": "guide.remindLine",
+            "text": "Reiseziel, Datum und Foto prüfen."
+          },
+          {
             "key": "settings.replayTutorial",
             "text": "Schreibtisch-Einführung wiederholen"
           },
           {
             "key": "keys.replayTutorial",
             "text": "Schreibtisch-Einführung wiederholen"
+          },
+          {
+            "key": "tooltip.credits",
+            "text": "Geldbörse: {0}"
           },
           {
             "key": "tooltip.day",
@@ -63152,6 +63820,10 @@
           {
             "key": "home.sleep.body",
             "text": "Leg dich aufs Bett, um zu schlafen. Das Briefing von morgen spiegelt die Entscheidungen von heute Nacht wider."
+          },
+          {
+            "key": "home.sleep.radio",
+            "text": "Im Radio: „{0}“"
           },
           {
             "key": "adopt.title",
@@ -68742,6 +69414,98 @@
           {
             "native": "setz",
             "english": "seat"
+          },
+          {
+            "native": "verfällt",
+            "english": "is lost"
+          },
+          {
+            "native": "letzte",
+            "english": "last"
+          },
+          {
+            "native": "daher",
+            "english": "so"
+          },
+          {
+            "native": "käme",
+            "english": "would come"
+          },
+          {
+            "native": "früherer",
+            "english": "of earlier"
+          },
+          {
+            "native": "Titelbildschirm",
+            "english": "title screen"
+          },
+          {
+            "native": "Mara",
+            "english": "Mara"
+          },
+          {
+            "native": "Ilves",
+            "english": "Ilves"
+          },
+          {
+            "native": "Redakteurin",
+            "english": "staff writer"
+          },
+          {
+            "native": "Tobias",
+            "english": "Tobias"
+          },
+          {
+            "native": "Wren",
+            "english": "Wren"
+          },
+          {
+            "native": "Korrespondent",
+            "english": "correspondent"
+          },
+          {
+            "native": "Amtes",
+            "english": "of the Bureau"
+          },
+          {
+            "native": "Fälle",
+            "english": "cases"
+          },
+          {
+            "native": "Entschiedene",
+            "english": "decided"
+          },
+          {
+            "native": "geschrieben",
+            "english": "written"
+          },
+          {
+            "native": "Festgehaltene",
+            "english": "detained"
+          },
+          {
+            "native": "Ende",
+            "english": "end"
+          },
+          {
+            "native": "enthielt",
+            "english": "held"
+          },
+          {
+            "native": "reparierten",
+            "english": "repaired"
+          },
+          {
+            "native": "laufen",
+            "english": "run"
+          },
+          {
+            "native": "ebenfalls",
+            "english": "also"
+          },
+          {
+            "native": "Radio",
+            "english": "radio"
           }
         ]
       },
@@ -68762,12 +69526,36 @@
             "text": "菜单"
           },
           {
+            "key": "taskbar.moreHint",
+            "text": "更多窗口"
+          },
+          {
+            "key": "startmenu.quitForfeit",
+            "text": "退出？今日值班作废。请再点击一次"
+          },
+          {
+            "key": "app.orders.closed",
+            "text": "今日订购已关闭"
+          },
+          {
+            "key": "app.orders.walletClosed",
+            "text": "钱包 {0} · 今日订购已关闭：这是最后一天，不会有东西送达。"
+          },
+          {
+            "key": "notes.daysNone",
+            "text": "之前几天的页面会显示在这里。"
+          },
+          {
             "key": "startmenu.settings",
             "text": "设置"
           },
           {
             "key": "startmenu.quit",
             "text": "退出游戏"
+          },
+          {
+            "key": "startmenu.quitTitle",
+            "text": "退出到标题画面"
           },
           {
             "key": "briefing.masthead",
@@ -68978,6 +69766,18 @@
             "text": "· 时间线新闻 ·"
           },
           {
+            "key": "briefing.byline0",
+            "text": "作者：玛拉·伊尔维斯，本报撰稿人"
+          },
+          {
+            "key": "briefing.byline1",
+            "text": "作者：托拜厄斯·雷恩，局驻站记者"
+          },
+          {
+            "key": "briefing.moreStories",
+            "text": "另有 {0} 条"
+          },
+          {
             "key": "briefing.deskHeader",
             "text": "来自 DESK 3"
           },
@@ -69000,6 +69800,10 @@
           {
             "key": "wallet.creditsShort",
             "text": "点"
+          },
+          {
+            "key": "tray.money",
+            "text": "钱包：{1}"
           },
           {
             "key": "verdict.correct",
@@ -69850,6 +70654,18 @@
             "text": "你留下的世界"
           },
           {
+            "key": "ending.run.desk",
+            "text": "<b>办公桌。</b>在办公桌的最后一天是第{0}天。"
+          },
+          {
+            "key": "ending.run.cases",
+            "text": "<b>案件。</b>已裁定案件：{0}。已开具违规通知：{1}。被拘留旅客：{2}。"
+          },
+          {
+            "key": "ending.run.wallet",
+            "text": "<b>钱包。</b>最后钱包里有 {0} {1}。"
+          },
+          {
             "key": "settings.language",
             "text": "语言"
           },
@@ -70682,6 +71498,14 @@
             "text": "{0}  ·  {2}  对比  {4}"
           },
           {
+            "key": "compare.today",
+            "text": "今日  {0}"
+          },
+          {
+            "key": "compare.rule",
+            "text": "今日规则"
+          },
+          {
             "key": "compare.pickAnother",
             "text": "{0}：  {1}    对比    （再选一个数值进行比对）"
           },
@@ -71194,6 +72018,10 @@
             "text": "出行限制生效中。"
           },
           {
+            "key": "rule.openRepaired",
+            "text": "你修复的传送门今天也会运行：{0}。"
+          },
+          {
             "key": "desk.scanHint",
             "text": "将证件拖到扫描仪上，即可在电脑上打开。"
           },
@@ -71296,6 +72124,14 @@
           {
             "key": "controls.stampsTab",
             "text": "印章"
+          },
+          {
+            "key": "controls.inspectTab",
+            "text": "检查"
+          },
+          {
+            "key": "controls.inspectTabOn",
+            "text": "检查已开启"
           },
           {
             "key": "stamp.zone.handBack",
@@ -71406,12 +72242,24 @@
             "text": "知道了"
           },
           {
+            "key": "guide.remind",
+            "text": "提醒"
+          },
+          {
+            "key": "guide.remindLine",
+            "text": "核对目的地、日期和照片。"
+          },
+          {
             "key": "settings.replayTutorial",
             "text": "重玩办公桌教程"
           },
           {
             "key": "keys.replayTutorial",
             "text": "重玩办公桌教程"
+          },
+          {
+            "key": "tooltip.credits",
+            "text": "钱包：{0}"
           },
           {
             "key": "tooltip.day",
@@ -72064,6 +72912,10 @@
           {
             "key": "home.sleep.body",
             "text": "躺到床上睡觉。明天的简报会反映今晚的选择。"
+          },
+          {
+            "key": "home.sleep.radio",
+            "text": "广播里说：“{0}”"
           },
           {
             "key": "adopt.title",
@@ -76966,6 +77818,94 @@
           {
             "native": "对准",
             "english": "line up with"
+          },
+          {
+            "native": "更多",
+            "english": "more"
+          },
+          {
+            "native": "几天",
+            "english": "a few days"
+          },
+          {
+            "native": "最后",
+            "english": "last"
+          },
+          {
+            "native": "到",
+            "english": "to"
+          },
+          {
+            "native": "标题画面",
+            "english": "title screen"
+          },
+          {
+            "native": "作者",
+            "english": "by"
+          },
+          {
+            "native": "玛拉",
+            "english": "Mara"
+          },
+          {
+            "native": "伊尔维斯",
+            "english": "Ilves"
+          },
+          {
+            "native": "本报",
+            "english": "this paper's"
+          },
+          {
+            "native": "撰稿人",
+            "english": "writer"
+          },
+          {
+            "native": "托拜厄斯",
+            "english": "Tobias"
+          },
+          {
+            "native": "雷恩",
+            "english": "Wren"
+          },
+          {
+            "native": "驻站记者",
+            "english": "resident correspondent"
+          },
+          {
+            "native": "另有",
+            "english": "there are also"
+          },
+          {
+            "native": "案件",
+            "english": "cases"
+          },
+          {
+            "native": "裁定",
+            "english": "decided"
+          },
+          {
+            "native": "开具",
+            "english": "issued"
+          },
+          {
+            "native": "被",
+            "english": "were"
+          },
+          {
+            "native": "里",
+            "english": "in"
+          },
+          {
+            "native": "开启",
+            "english": "turned on"
+          },
+          {
+            "native": "广播",
+            "english": "radio"
+          },
+          {
+            "native": "说",
+            "english": "says"
           }
         ]
       },
@@ -76986,12 +77926,36 @@
             "text": "メニュー"
           },
           {
+            "key": "taskbar.moreHint",
+            "text": "ほかのウィンドウ"
+          },
+          {
+            "key": "startmenu.quitForfeit",
+            "text": "終了しますか? 今日の勤務は無効になります。もう一度クリック"
+          },
+          {
+            "key": "app.orders.closed",
+            "text": "本日の注文は終了"
+          },
+          {
+            "key": "app.orders.walletClosed",
+            "text": "財布 {0} · 本日の注文は終了です。最終日のため、何も届きません。"
+          },
+          {
+            "key": "notes.daysNone",
+            "text": "以前の日のページがここに表示されます。"
+          },
+          {
             "key": "startmenu.settings",
             "text": "設定"
           },
           {
             "key": "startmenu.quit",
             "text": "ゲーム終了"
+          },
+          {
+            "key": "startmenu.quitTitle",
+            "text": "タイトルに戻る"
           },
           {
             "key": "briefing.masthead",
@@ -77202,6 +78166,18 @@
             "text": "· 時間線ニュース ·"
           },
           {
+            "key": "briefing.byline0",
+            "text": "文: マーラ・イルヴェス、専属記者"
+          },
+          {
+            "key": "briefing.byline1",
+            "text": "文: トバイアス・レン、局付き特派員"
+          },
+          {
+            "key": "briefing.moreStories",
+            "text": "ほか{0}件"
+          },
+          {
             "key": "briefing.deskHeader",
             "text": "DESK 3より"
           },
@@ -77224,6 +78200,10 @@
           {
             "key": "wallet.creditsShort",
             "text": "cr"
+          },
+          {
+            "key": "tray.money",
+            "text": "財布: {1}"
           },
           {
             "key": "verdict.correct",
@@ -78074,6 +79054,18 @@
             "text": "あなたが残していく世界"
           },
           {
+            "key": "ending.run.desk",
+            "text": "<b>デスク。</b>デスクでの最後の日は{0}日目でした。"
+          },
+          {
+            "key": "ending.run.cases",
+            "text": "<b>案件。</b>判定した案件: {0}。作成した違反通知: {1}。拘束した渡航者: {2}。"
+          },
+          {
+            "key": "ending.run.wallet",
+            "text": "<b>財布。</b>最終的な財布の残高は{0} {1}でした。"
+          },
+          {
             "key": "settings.language",
             "text": "言語"
           },
@@ -78906,6 +79898,14 @@
             "text": "{0}  ·  {2}  対  {4}"
           },
           {
+            "key": "compare.today",
+            "text": "本日  {0}"
+          },
+          {
+            "key": "compare.rule",
+            "text": "本日の規則"
+          },
+          {
             "key": "compare.pickAnother",
             "text": "{0}:  {1}    対    (照合する別の値を選択)"
           },
@@ -79418,6 +80418,10 @@
             "text": "渡航制限が発効中。"
           },
           {
+            "key": "rule.openRepaired",
+            "text": "修理したポータルも本日稼働します: {0}。"
+          },
+          {
             "key": "desk.scanHint",
             "text": "書類をスキャナーにドラッグするとPCで開きます。"
           },
@@ -79520,6 +80524,14 @@
           {
             "key": "controls.stampsTab",
             "text": "スタンプ"
+          },
+          {
+            "key": "controls.inspectTab",
+            "text": "検査"
+          },
+          {
+            "key": "controls.inspectTabOn",
+            "text": "検査オン"
           },
           {
             "key": "stamp.zone.handBack",
@@ -79630,12 +80642,24 @@
             "text": "了解"
           },
           {
+            "key": "guide.remind",
+            "text": "リマインダー"
+          },
+          {
+            "key": "guide.remindLine",
+            "text": "目的地、日付、写真を確認。"
+          },
+          {
             "key": "settings.replayTutorial",
             "text": "デスクのチュートリアルを再生"
           },
           {
             "key": "keys.replayTutorial",
             "text": "デスクのチュートリアルを再生"
+          },
+          {
+            "key": "tooltip.credits",
+            "text": "財布: {0}"
           },
           {
             "key": "tooltip.day",
@@ -80288,6 +81312,10 @@
           {
             "key": "home.sleep.body",
             "text": "ベッドに横になって眠ろう。明日のブリーフィングは今夜の選択を反映する。"
+          },
+          {
+            "key": "home.sleep.radio",
+            "text": "ラジオ: 「{0}」"
           },
           {
             "key": "adopt.title",
@@ -85238,6 +86266,86 @@
           {
             "native": "点灯",
             "english": "lit"
+          },
+          {
+            "native": "なります",
+            "english": "becomes"
+          },
+          {
+            "native": "一度",
+            "english": "once"
+          },
+          {
+            "native": "最終日",
+            "english": "last day"
+          },
+          {
+            "native": "ため",
+            "english": "because"
+          },
+          {
+            "native": "ません",
+            "english": "not"
+          },
+          {
+            "native": "タイトル",
+            "english": "title"
+          },
+          {
+            "native": "文",
+            "english": "text by"
+          },
+          {
+            "native": "マーラ",
+            "english": "Mara"
+          },
+          {
+            "native": "イルヴェス",
+            "english": "Ilves"
+          },
+          {
+            "native": "専属記者",
+            "english": "staff writer"
+          },
+          {
+            "native": "トバイアス",
+            "english": "Tobias"
+          },
+          {
+            "native": "レン",
+            "english": "Wren"
+          },
+          {
+            "native": "付き",
+            "english": "attached to"
+          },
+          {
+            "native": "特派員",
+            "english": "correspondent"
+          },
+          {
+            "native": "最後",
+            "english": "last"
+          },
+          {
+            "native": "作成",
+            "english": "wrote"
+          },
+          {
+            "native": "拘束",
+            "english": "detained"
+          },
+          {
+            "native": "最終的な",
+            "english": "final"
+          },
+          {
+            "native": "稼働",
+            "english": "run"
+          },
+          {
+            "native": "ラジオ",
+            "english": "radio"
           }
         ]
       }

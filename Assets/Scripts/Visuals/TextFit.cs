@@ -36,6 +36,9 @@ public static class TextFit
     /// <summary>The text's words (split at spaces and line breaks, empties dropped).</summary>
     public static string[] Words(string text) => (text ?? string.Empty).Split(WordBreaks, StringSplitOptions.RemoveEmptyEntries);
 
+    /// <summary>The words a printed text wraps at: Words, but a shaped right-to-left text (ArabicShaper.IsVisual) also parts at its no-break spaces, since WrapVisual breaks its lines there.</summary>
+    public static string[] LineWords(string text) => Words(ArabicShaper.IsVisual(text) ? text.Replace(' ', ' ') : text);
+
     /// <summary>
     /// The share of its size a text whose widest word is
     /// <paramref name="widestWord"/> wide at full size prints at in a box

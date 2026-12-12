@@ -51,7 +51,7 @@ public sealed class BabelRack : MonoBehaviour
     [SerializeField] private float speakSeconds = 1.8f, dropHeight = 0.07f;
 
     private static readonly Color LampOn = new Color(0.24f, 1f, 0.53f), LampPilot = new Color(0.12f, 0.55f, 0.28f), LampOff = new Color(0.05f, 0.16f, 0.09f);
-    private const float NeedleRest = 50f, NeedleRed = -50f;
+    private const float NeedleRest = 50f, NeedleRed = -50f, LeverPitch = 0.05f;
 
     private Quaternion _needleRest;
     private Vector3[] _seat;
@@ -157,6 +157,39 @@ public sealed class BabelRack : MonoBehaviour
             }
         }
         return any;
+    }
+
+    /// <summary>
+    /// The painted desk draws no rack (its slats are painted, the model never shows): the four levers stand on the slot's stand-in
+    /// <paramref name="slot"/> instead (its local axes are metres: x right, y up), a row across the slot, each with its own click box
+    /// over it (the stand-in fit gave every box of the rack one shape) and its outline.
+    /// </summary>
+    public void SeatOn(Transform slot)
+    {
+        Rest();
+        for (int i = 0; i < levers.Length; i++)
+        {
+            if (levers[i] == null)
+                continue;
+            levers[i].SetParent(slot, false);
+            levers[i].localPosition = new Vector3((i - 1.5f) * LeverPitch, 0f, 0f);
+            levers[i].localScale = Vector3.one;
+            _leverRest[i] = Quaternion.identity;
+            PoseLever(i);
+            Renderer[] look = levers[i].GetComponentsInChildren<Renderer>(true);
+            foreach (Renderer r in look)
+                r.enabled = true;
+            if (i >= leverClicks.Length || leverClicks[i] == null)
+                continue;
+            Transform box = leverClicks[i].transform;
+            box.SetParent(slot, false);
+            box.SetLocalPositionAndRotation(levers[i].localPosition + Vector3.up * 0.0125f, Quaternion.identity);
+            box.localScale = Vector3.one;
+            var collider = box.GetComponent<BoxCollider>();
+            collider.center = Vector3.zero;
+            collider.size = new Vector3(LeverPitch * 0.8f, 0.03f, 0.04f);
+            leverClicks[i].SetOutline(look);
+        }
     }
 
     /// <summary>The crate is open: today's new cartridges drop into their bays, one after another.</summary>

@@ -5,7 +5,7 @@
  "steps": [
   {
    "op": "note",
-   "text": "babel-tuner (desk-interaction-63, Saleh 2026-10-19): day 12 with every machine. A still of the BABEL rack in the desk view at 1920x1080 and 1280x1024 must show the four tuner levers under the bays. Step 2 of the tuner: the levers flip on click, a matching set locks a bay; the rig op babelTune presses each lever with real input (on screen, click box on top, the bit flips), sets the first seated bay combination (locked) and one more flip (static)."
+   "text": "babel-tuner (desk-interaction-63, Saleh 2026-10-19): day 12 with every machine. In the desk view at 1920x1080 and 1280x1024 the four tuner levers stand on the BABEL slot of the painted desk. The rig op babelTune presses each lever with real input (on screen, click box on top, the bit flips), then presses the first seated bay combination: the bay locks, its lamp is lit and the needle holds. The still shows the locked rack. A second babelTune (static) presses one lever more: the lock breaks and the rack gives static."
   },
   {
    "op": "title"
@@ -101,6 +101,11 @@
    "name": "babel_levers_1920"
   },
   {
+   "op": "babelTune",
+   "text": "static",
+   "name": "babel_1920"
+  },
+  {
    "op": "call",
    "target": "DeskView.Return"
   },
@@ -147,6 +152,11 @@
   {
    "op": "still",
    "name": "babel_levers_1280"
+  },
+  {
+   "op": "babelTune",
+   "text": "static",
+   "name": "babel_1280"
   },
   {
    "op": "call",

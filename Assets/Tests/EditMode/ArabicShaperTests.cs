@@ -118,14 +118,82 @@ public class ArabicShaperTests
             Assert.IsTrue(ArabicShaper.CanShape(w, out _), w);
     }
 
-    /// <summary>Audit R2-022: the Arabic comma, question mark and digits are outside the tables (they would be reversed), so no table may use them.</summary>
-    [TestCase("،", "U+060C")]
-    [TestCase("؟", "U+061F")]
+    /// <summary>Audit R2-022: the Arabic digits are outside the tables (they would be reversed), so no table may use them.</summary>
     [TestCase("١", "U+0661")]
-    public void CanShape_RejectsArabicPunctuationAndDigits(string text, string code)
+    public void CanShape_RejectsArabicDigits(string text, string code)
     {
         Assert.IsFalse(ArabicShaper.CanShape(text, out string unsupported));
         StringAssert.Contains(code, unsupported);
+    }
+
+    /// <summary>The Arabic comma, semicolon and question mark are neutral marks that never join: the shaper accepts them.</summary>
+    [TestCase("\u060C")]
+    [TestCase("\u061B")]
+    [TestCase("\u061F")]
+    public void CanShape_AcceptsTheArabicMarks(string mark)
+    {
+        Assert.IsTrue(ArabicShaper.CanShape("تاريخ خاطئ" + mark, out string unsupported), unsupported);
+    }
+
+    /// <summary>A mark keeps its place at the end of its Arabic clause: it is the first character on the left of the visual line, and ToLogical gives the text back.</summary>
+    [TestCase("\u060C")]
+    [TestCase("\u061B")]
+    [TestCase("\u061F")]
+    public void ToVisual_AnArabicMarkAtTheEndOfAClause_StaysAtItsEnd(string mark)
+    {
+        string logical = "تاريخ خاطئ" + mark;
+        string visual = ArabicShaper.ToVisual(logical);
+        Assert.AreEqual(mark, visual.Substring(0, 1), "the mark is on the left, where the clause ends");
+        Assert.AreEqual(logical, ArabicShaper.ToLogical(visual));
+        Assert.AreEqual(ArabicShaper.ToVisual("تاريخ خاطئ").Length + 1, visual.Length, "the mark is not shaped or doubled");
+    }
+
+    /// <summary>A mark after an English span: it reads after the span, so it is on the left of it (an Arabic paragraph).</summary>
+    [TestCase("\u060C")]
+    [TestCase("\u061B")]
+    [TestCase("\u061F")]
+    public void ToVisual_AnArabicMarkAfterAnEnglishSpan_StandsOnItsLeft(string mark)
+    {
+        string logical = "اليوم Desk 3" + mark;
+        string visual = ArabicShaper.ToVisual(logical);
+        StringAssert.StartsWith(mark + "Desk 3", visual, Codes(visual));
+        Assert.AreEqual(logical, ArabicShaper.ToLogical(visual));
+    }
+
+    /// <summary>A mark between an English span and Arabic text: it ends the span, so it stands on the left of the span and the Arabic follows it.</summary>
+    [TestCase("\u060C")]
+    [TestCase("\u061B")]
+    [TestCase("\u061F")]
+    public void ToVisual_AnArabicMarkBetweenAnEnglishSpanAndArabic_EndsTheSpan(string mark)
+    {
+        string logical = "Desk" + mark + " اليوم";
+        string visual = ArabicShaper.ToVisual(logical);
+        Assert.IsTrue(visual.EndsWith(mark + "Desk"), Codes(visual));
+        Assert.AreEqual(logical, ArabicShaper.ToLogical(visual));
+    }
+
+    /// <summary>A mark between two English spans is neutral as ASCII punctuation is: the spans keep their reading order around it.</summary>
+    [TestCase("\u060C")]
+    [TestCase("\u061B")]
+    public void ToVisual_AnArabicMarkBetweenTwoEnglishSpans_KeepsTheirOrder(string mark)
+    {
+        StringAssert.Contains("Desk" + mark + " Mark", ArabicShaper.ToVisual("اليوم Desk" + mark + " Mark"));
+    }
+
+    /// <summary>Wrapped, a mark stays on the line of the word it follows, at that line's left end.</summary>
+    [TestCase("\u060C")]
+    [TestCase("\u061B")]
+    [TestCase("\u061F")]
+    public void Wrap_AnArabicMark_StaysWithItsWordAtTheLineEnd(string mark)
+    {
+        List<string> lines = ArabicShaper.Wrap("أول" + mark + " ثاني ثالث" + mark, 6f, Units);
+        Assert.AreEqual(3, lines.Count, string.Join(" | ", lines));
+        Assert.AreEqual(mark[0], lines[0][0]);
+        Assert.AreEqual(mark[0], lines[2][0]);
+        Assert.AreEqual("أول" + mark + " ثاني ثالث" + mark, string.Join(" ", lines.Select(ArabicShaper.ToLogical)));
+
+        string broken = ArabicShaper.WrapLogical("أول" + mark + " ثاني ثالث" + mark, 6f, Units, null);
+        CollectionAssert.AreEqual(new[] { "أول" + mark, "ثاني", "ثالث" + mark }, broken.Split('\n'));
     }
 
     /// <summary>BUG-37a / CODE-42: the per-line API is ToVisual on each line, but its lines keep their plain spaces (they are laid out already; only a box that wraps a visual string needs no-break ones).</summary>
@@ -238,9 +306,23 @@ public class ArabicShaperTests
     [TestCase("<b>صورته واسمه</b> ب")]
     [TestCase("رقم -12 و 3.5 من (ب)")]
     [TestCase("سطر\nسطر آخر 3")]
+    [TestCase("Home إلى Kingdom of Iraq (Modern)، please. أريد أن أسمع المطر.", Description = "a line that starts with a Latin span")]
     public void ToLogical_UndoesToVisual(string logical)
     {
         Assert.AreEqual(logical, ArabicShaper.ToLogical(ArabicShaper.ToVisual(logical)));
+    }
+
+    /// <summary>A shaped line's words part at its no-break spaces too (the form's word fit measures each word, not the whole Arabic run); each word is shaped as it prints. Other text keeps its no-break spaces.</summary>
+    [Test]
+    public void LineWords_PartAShapedLineAtItsNoBreakSpaces()
+    {
+        string visual = ArabicShaper.ToVisual("مطر، مطر، مطر. Basra هذه القصيدة.");
+        Assert.AreEqual(1, TextFit.Words(ArabicShaper.ToVisual("أريد أن أسمع المطر")).Length, "ToVisual joins a right-to-left run with no-break spaces");
+        string[] words = TextFit.LineWords(visual);
+        Assert.AreEqual(6, words.Length);
+        CollectionAssert.Contains(words, "Basra");
+        CollectionAssert.Contains(words, ArabicShaper.ToVisual("القصيدة."));
+        Assert.AreEqual(1, TextFit.LineWords("12 km").Length, "a no-break space in other text still holds");
     }
 
     [Test]

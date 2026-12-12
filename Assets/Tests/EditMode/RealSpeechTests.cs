@@ -171,6 +171,17 @@ public class RealSpeechTests
     }
 
     [Test]
+    public void Typing_AShorterUntranslatedRealText_StretchesItOverTheWholeLine()
+    {
+        ForeignText greek = Tongue(Greek, false, ("I come from {0}.", "Έρχομαι {0}."));
+        string shown = greek.Real(Line, Athens, null);
+        Assert.Less(shown.Length, Line.Length);
+        Reveal reveal = Reveal.Untranslated(greek, Athens, shown);
+        Assert.Less(Visible(Typed(Line, reveal, shown.Length)), shown.Length, "the real text is not typed out before the line's count ends");
+        Assert.AreEqual(shown, Typed(Line, reveal, Line.Length));
+    }
+
+    [Test]
     public void ARealRightToLeftText_GoesThroughTheShaper_AndTypesInReadingOrder()
     {
         ForeignText arabic = Tongue(Arabic, true, ("I come from {0}.", "أنا من {0}."));
@@ -252,7 +263,7 @@ public class RealSpeechTests
     }
 
     [Test]
-    public void Flipping_ShowsTheRealTextUntilTheFirstLetterFlips_ThenTheFlipRunsAsToday()
+    public void Flipping_ShowsTheRealTextUntilTheFirstLetterFlips_ThenTheFlipRunsOverTheRealText()
     {
         ForeignText greek = Tongue(Greek, false, ("I come from {0}.", "Έρχομαι από {0}."));
         string real = greek.Real(Line, Athens, null);
@@ -261,10 +272,105 @@ public class RealSpeechTests
         Assert.AreEqual(real, For(Line, Reveal.Flipping(greek, float.NaN, Athens, real)), "not revealed yet");
 
         string flipping = For(Line, Reveal.Flipping(greek, Timing.startDelay + 0.01f, Athens, real));
-        Assert.AreEqual(For(Line, Reveal.Flipping(new ForeignText(Cells(Greek), false), Timing.startDelay + 0.01f, Athens)), flipping, "the letters pass through the cipher as before");
+        Assert.AreNotEqual(real, flipping, "the first letter flips");
+        Assert.AreNotEqual(For(Line, Reveal.Flipping(new ForeignText(Cells(Greek), false), Timing.startDelay + 0.01f, Athens)), flipping, "no longer over the cipher");
         Assert.AreEqual(Line, For(Line, Reveal.Flipping(greek, 5f, Athens, real)), "settled: English");
         Assert.AreEqual(Line, For(Line, Reveal.Flipping(greek, 0f, Athens, real), true), "reduced motion: English at the reveal");
         Assert.AreEqual(0, DisplayText.Progress(Line, Reveal.Flipping(greek, 0.1f, Athens, real), Timing, false), "the text stays while the progress is 0");
+    }
+
+    /// <summary>A table whose 26 cells appear in no real text and no English: a cell on screen is a cipher cell.</summary>
+    private static string CipherOnly()
+    {
+        var cells = new char[26];
+        for (int i = 0; i < 26; i++)
+            cells[i] = (char)(0x24B6 + i);
+        return new string(cells);
+    }
+
+    /// <summary>The frames of a flip from the reveal to a little after its end, every 5 ms.</summary>
+    private static IEnumerable<(float elapsed, string text)> Frames(ForeignText tongue, string real, bool reduced = false)
+    {
+        float end = FlipSequence.Duration(FlipSequence.Letters(Line, Athens), Timing) + 0.1f;
+        for (float e = 0f; e <= end; e += 0.005f)
+            yield return (e, DisplayText.For(Line, Reveal.Flipping(tongue, e, Athens, real), Timing, reduced));
+    }
+
+    [TestCase("Έρχομαι από {0}, φίλε μου.", Description = "the real text is longer than the English")]
+    [TestCase("Έρχομαι {0}.", Description = "the real text is shorter than the English")]
+    [TestCase("Έρχομαι από {0}.", Description = "about as long")]
+    public void AFlipOfARealLine_StartsAsTheRealText_NeverShowsTheCipher_AndEndsAsTheCanonicalText(string tableText)
+    {
+        ForeignText greek = Tongue(CipherOnly(), false, ("I come from {0}.", tableText));
+        string real = greek.Real(Line, Athens, null);
+        string allowed = real + Line;
+        string previousText = null;
+        int previousProgress = -1;
+        foreach ((float elapsed, string text) in Frames(greek, real))
+        {
+            foreach (char c in text)
+            {
+                Assert.IsTrue(c < 0x24B6 || c > 0x24CF, $"{elapsed:F3} s: a cipher cell in '{text}'");
+                Assert.GreaterOrEqual(allowed.IndexOf(c), 0, $"{elapsed:F3} s: '{c}' is neither real nor English");
+            }
+            Assert.LessOrEqual(text.Length, System.Math.Max(real.Length, Line.Length));
+            int progress = DisplayText.Progress(Line, Reveal.Flipping(greek, elapsed, Athens, real), Timing, false);
+            Assert.GreaterOrEqual(progress, previousProgress);
+            if (previousText != null && text != previousText)
+                Assert.AreNotEqual(previousProgress, progress, $"{elapsed:F3} s: the text changed with no new progress, the owner would not redraw it");
+            previousText = text;
+            previousProgress = progress;
+        }
+        Assert.AreEqual(real, For(Line, Reveal.Flipping(greek, 0f, Athens, real)), "the first frame is the real text");
+        Assert.AreEqual(Line, previousText, "the last frame is the canonical text");
+        Assert.AreEqual(Line, For(Line, Reveal.Flipping(greek, 0.5f, Athens, real), true), "reduced motion: English at once");
+    }
+
+    [Test]
+    public void AFlipOfARealLine_KeepsItsTimingAndTypesOutByMarkup()
+    {
+        ForeignText greek = Tongue(CipherOnly(), false, ("I come from {0}.", "Έρχομαι {0}."));
+        string real = greek.Real(Line, Athens, null);
+        Reveal cipherOnly = Reveal.Flipping(new ForeignText(Cells(CipherOnly()), false), 0.4f, Athens);
+        Reveal now = Reveal.Flipping(greek, 0.4f, Athens, real);
+        Assert.AreEqual(DisplayText.Remaining(Line, cipherOnly, Timing, false), DisplayText.Remaining(Line, now, Timing, false), "the flip takes as long as before");
+        Assert.AreEqual(DisplayText.Progress(Line, cipherOnly, Timing, false), DisplayText.Progress(Line, now, Timing, false));
+        Assert.IsTrue(DisplayText.TypesByMarkup(Line, now, Timing, false), "a flipping real line has its own length at every step");
+        Assert.IsFalse(DisplayText.TypesByMarkup(Line, Reveal.Flipping(greek, 5f, Athens, real), Timing, false), "settled: the canonical text");
+
+        foreach ((float elapsed, string text) in Frames(greek, real))
+        {
+            Reveal frame = Reveal.Flipping(greek, elapsed, Athens, real);
+            Assert.AreEqual(text, Typed(Line, frame, Line.Length).Replace("[", "").Replace("]", ""));
+            Assert.AreEqual(text, Typed(Line, frame, Line.Length + 5));
+            Assert.AreEqual(0, Visible(Typed(Line, frame, 0)));
+            int previous = -1;
+            for (int typed = 0; typed <= Line.Length; typed++)
+            {
+                int visible = Visible(Typed(Line, frame, typed));
+                Assert.GreaterOrEqual(visible, previous, $"{elapsed:F3} s, typed {typed}");
+                previous = visible;
+            }
+        }
+    }
+
+    [Test]
+    public void AFlipOfARealRightToLeftLine_StartsShapedAsTheRealText_NeverShowsTheCipher_AndEndsAsTheCanonicalText()
+    {
+        ForeignText arabic = Tongue(CipherOnly(), true, ("I come from {0}.", "أنا من {0}."));
+        string real = arabic.Real(Line, Athens, null);
+        var wrap = new LineWrap(s => s.Length) { Width = 9f };
+        string previous = null;
+        foreach ((float elapsed, string text) in Frames(arabic, real))
+        {
+            Assert.IsFalse(text.Any(c => c >= 0x24B6 && c <= 0x24CF), $"{elapsed:F3} s: a cipher cell in '{text}'");
+            string wrapped = DisplayText.For(Line, Reveal.Flipping(arabic, elapsed, Athens, real), Timing, false, wrap);
+            Assert.IsFalse(wrapped.Any(c => c >= 0x24B6 && c <= 0x24CF), $"{elapsed:F3} s: a cipher cell in the wrapped '{wrapped}'");
+            previous = text;
+        }
+        Assert.AreEqual(ArabicShaper.ToVisual(real), For(Line, Reveal.Flipping(arabic, 0f, Athens, real)), "the first frame is the shaped real text");
+        Assert.AreEqual(Line, previous, "the last frame is the canonical text");
+        Assert.AreEqual(Line, For(Line, Reveal.Flipping(arabic, 0.5f, Athens, real), true), "reduced motion: English at once");
     }
 
     [Test]

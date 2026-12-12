@@ -27,12 +27,37 @@ MonoBehaviour:
     text: "Men\xFC"
     gloss: 0
     tier: 0
+  - key: taskbar.moreHint
+    text: Weitere Fenster
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitForfeit
+    text: "Beenden? Die heutige Schicht verf\xE4llt. Noch einmal klicken"
+    gloss: 0
+    tier: 0
+  - key: app.orders.closed
+    text: Bestellungen heute geschlossen
+    gloss: 0
+    tier: 0
+  - key: app.orders.walletClosed
+    text: "Geldb\xF6rse {0} \xB7 Bestellungen sind heute geschlossen: Es ist der
+      letzte Tag, daher k\xE4me nichts mehr an."
+    gloss: 0
+    tier: 0
+  - key: notes.daysNone
+    text: "Hier erscheinen die Seiten fr\xFCherer Tage."
+    gloss: 0
+    tier: 0
   - key: startmenu.settings
     text: Einstellungen
     gloss: 0
     tier: 0
   - key: startmenu.quit
     text: Spiel beenden
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitTitle
+    text: Zum Titelbildschirm
     gloss: 0
     tier: 0
   - key: briefing.masthead
@@ -244,6 +269,18 @@ MonoBehaviour:
     text: "\xB7 ZEITLINIEN-NACHRICHTEN \xB7"
     gloss: 0
     tier: 0
+  - key: briefing.byline0
+    text: Von Mara Ilves, Redakteurin
+    gloss: 0
+    tier: 0
+  - key: briefing.byline1
+    text: Von Tobias Wren, Korrespondent des Amtes
+    gloss: 0
+    tier: 0
+  - key: briefing.moreStories
+    text: + {0} weitere
+    gloss: 0
+    tier: 0
   - key: briefing.deskHeader
     text: VON SCHALTER 3
     gloss: 0
@@ -266,6 +303,10 @@ MonoBehaviour:
     tier: 0
   - key: wallet.creditsShort
     text: Cr
+    gloss: 0
+    tier: 0
+  - key: tray.money
+    text: "Geldb\xF6rse: {1}"
     gloss: 0
     tier: 0
   - key: verdict.correct
@@ -784,7 +825,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: steps.hint.wheel
-    text: "Nutze die Sprechanlage: klicke die Sprechanlage am Schreibtisch."
+    text: 'Nutze die Sprechanlage: klicke die Sprechanlage am Schreibtisch.'
     gloss: 0
     tier: 0
   - key: app.link.seal
@@ -1120,6 +1161,19 @@ MonoBehaviour:
     tier: 0
   - key: ending.world.leftBehind
     text: "Die Welt, die du hinterl\xE4sst"
+    gloss: 0
+    tier: 0
+  - key: ending.run.desk
+    text: <b>Der Schreibtisch.</b> Der letzte Tag am Schreibtisch war Tag {0}.
+    gloss: 0
+    tier: 0
+  - key: ending.run.cases
+    text: "<b>Die F\xE4lle.</b> Entschiedene F\xE4lle: {0}. Verwarnungen geschrieben:
+      {1}. Festgehaltene Reisende: {2}."
+    gloss: 0
+    tier: 0
+  - key: ending.run.wallet
+    text: "<b>Die Geldb\xF6rse.</b> Am Ende enthielt die Geldb\xF6rse {0} {1}."
     gloss: 0
     tier: 0
   - key: settings.language
@@ -1808,7 +1862,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.debtReliefDepartures
-    text: "Schuldenerlass-Abreisen: {0}\n({1:N0} {2} Schulden in Arbeit umgesetzt)"
+    text: 'Schuldenerlass-Abreisen: {0}   ({1:N0} {2} Schulden in Arbeit umgesetzt)'
     gloss: 0
     tier: 0
   - key: results.timeline
@@ -1820,7 +1874,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.portalFaults
-    text: "Portalst\u00F6rungen heute: {0}"
+    text: "Portalst\xF6rungen heute: {0}"
     gloss: 0
     tier: 0
   - key: results.unproven
@@ -1884,7 +1938,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.row.waitFee
-    text: "Wartegeb\u00FChr"
+    text: "Wartegeb\xFChr"
     gloss: 0
     tier: 0
   - key: results.row.net
@@ -1980,6 +2034,14 @@ MonoBehaviour:
     tier: 0
   - key: compare.pair
     text: "{0}  \xB7  {2}  gegen  {4}"
+    gloss: 0
+    tier: 0
+  - key: compare.today
+    text: heute  {0}
+    gloss: 0
+    tier: 0
+  - key: compare.rule
+    text: die heutige Regel
     gloss: 0
     tier: 0
   - key: compare.pickAnother
@@ -2080,11 +2142,11 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: records.relation.father
-    text: "Vater von {0}"
+    text: Vater von {0}
     gloss: 0
     tier: 0
   - key: records.relation.sister
-    text: "Schwester von {0}"
+    text: Schwester von {0}
     gloss: 0
     tier: 0
   - key: records.kin.father
@@ -2497,6 +2559,10 @@ MonoBehaviour:
     text: "Reisebeschr\xE4nkung in Kraft."
     gloss: 0
     tier: 0
+  - key: rule.openRepaired
+    text: 'Deine reparierten Portale laufen heute ebenfalls: {0}.'
+    gloss: 0
+    tier: 0
   - key: desk.scanHint
     text: "Zieh ein Papier auf den Scanner, um es am PC zu \xF6ffnen."
     gloss: 0
@@ -2510,7 +2576,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: desk.wheelHint
-    text: "Dr\u00fccke die Sprechanlage, um zu sprechen und Papiere zu verlangen."
+    text: "Dr\xFCcke die Sprechanlage, um zu sprechen und Papiere zu verlangen."
     gloss: 0
     tier: 0
   - key: desk.readyCaption
@@ -2599,6 +2665,14 @@ MonoBehaviour:
     tier: 0
   - key: controls.stampsTab
     text: STEMPEL
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTab
+    text: "PR\xDCFEN"
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTabOn
+    text: "PR\xDCFEN AN"
     gloss: 0
     tier: 0
   - key: stamp.zone.handBack
@@ -2709,12 +2783,24 @@ MonoBehaviour:
     text: Verstanden
     gloss: 0
     tier: 0
+  - key: guide.remind
+    text: ERINNERUNG
+    gloss: 0
+    tier: 0
+  - key: guide.remindLine
+    text: "Reiseziel, Datum und Foto pr\xFCfen."
+    gloss: 0
+    tier: 0
   - key: settings.replayTutorial
     text: "Schreibtisch-Einf\xFChrung wiederholen"
     gloss: 0
     tier: 0
   - key: keys.replayTutorial
     text: "Schreibtisch-Einf\xFChrung wiederholen"
+    gloss: 0
+    tier: 0
+  - key: tooltip.credits
+    text: "Geldb\xF6rse: {0}"
     gloss: 0
     tier: 0
   - key: tooltip.day
@@ -2779,7 +2865,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: confront.noValueLabel
-    text: "Das Foto stimmt nicht \u00FCberein"
+    text: "Das Foto stimmt nicht \xFCberein"
     gloss: 0
     tier: 0
   - key: deviation.hiddenMismatch.papers
@@ -3153,11 +3239,11 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: app.orders.service
-    text: "Warten {0}"
+    text: Warten {0}
     gloss: 0
     tier: 0
   - key: app.orders.serviceBooked
-    text: "Gewartet, morgen in Wartung"
+    text: Gewartet, morgen in Wartung
     gloss: 0
     tier: 0
   - key: app.orders.wear
@@ -3178,19 +3264,19 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: portals.waiting.title
-    text: "Wartende Anrufe"
+    text: Wartende Anrufe
     gloss: 0
     tier: 0
   - key: portals.waiting.none
-    text: "Keine Anrufe in der Warteschleife."
+    text: Keine Anrufe in der Warteschleife.
     gloss: 0
     tier: 0
   - key: portals.waiting.row
-    text: "{0}: {1} wartend, {2} s"
+    text: '{0}: {1} wartend, {2} s'
     gloss: 0
     tier: 0
   - key: portals.waiting.calibrating
-    text: "Kalibrierung, noch {0} s"
+    text: Kalibrierung, noch {0} s
     gloss: 0
     tier: 0
   - key: switchboard.hint
@@ -3198,7 +3284,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.hint.dial
-    text: "Wenn eine Lampe angeht, ruft ein Reisender. Mach diese Schritte:"
+    text: 'Wenn eine Lampe angeht, ruft ein Reisender. Mach diese Schritte:'
     gloss: 0
     tier: 0
   - key: switchboard.legend.origin
@@ -3230,11 +3316,11 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.display.needRing
-    text: "NATION W\u00c4HLEN"
+    text: "NATION W\xC4HLEN"
     gloss: 0
     tier: 0
   - key: switchboard.display.needEra
-    text: "\u00C4RA W\u00C4HLEN"
+    text: "\xC4RA W\xC4HLEN"
     gloss: 0
     tier: 0
   - key: switchboard.display.needCells
@@ -3246,23 +3332,23 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.howto.calls
-    text: "Eine Lampe leuchtet: {0} ruft."
+    text: 'Eine Lampe leuchtet: {0} ruft.'
     gloss: 0
     tier: 0
   - key: switchboard.howto.place
-    text: "1. Dreh den Ring. Stell die NATION unter die rote Marke."
+    text: 1. Dreh den Ring. Stell die NATION unter die rote Marke.
     gloss: 0
     tier: 0
   - key: switchboard.howto.era
-    text: "2. Dreh den Ring. Stell die \u00c4RA unter die rote Marke."
+    text: "2. Dreh den Ring. Stell die \xC4RA unter die rote Marke."
     gloss: 0
     tier: 0
   - key: switchboard.howto.cells
-    text: "3. Setz die Zellen ein."
+    text: 3. Setz die Zellen ein.
     gloss: 0
     tier: 0
   - key: switchboard.howto.master
-    text: "4. Zieh MASTER."
+    text: 4. Zieh MASTER.
     gloss: 0
     tier: 0
   - key: switchboard.sent
@@ -3370,11 +3456,16 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: home.sleep.title
-    text: "Tag {0}: {1}"
+    text: 'Tag {0}: {1}'
     gloss: 0
     tier: 0
   - key: home.sleep.body
-    text: "Leg dich aufs Bett, um zu schlafen. Das Briefing von morgen spiegelt die Entscheidungen von heute Nacht wider."
+    text: Leg dich aufs Bett, um zu schlafen. Das Briefing von morgen spiegelt die
+      Entscheidungen von heute Nacht wider.
+    gloss: 0
+    tier: 0
+  - key: home.sleep.radio
+    text: "Im Radio: \u201E{0}\u201C"
     gloss: 0
     tier: 0
   - key: adopt.title
@@ -4292,39 +4383,39 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
-  - native: "Beziehung"
+  - native: Beziehung
     english: relation
-  - native: "Vater"
+  - native: Vater
     english: father
-  - native: "Schwester"
+  - native: Schwester
     english: sister
-  - native: "Joram"
+  - native: Joram
     english: Joram
-  - native: "Ilse"
+  - native: Ilse
     english: Ilse
-  - native: "Verwandtenakte"
+  - native: Verwandtenakte
     english: kin record
   - native: "Verschlei\xDF"
     english: wear
-  - native: "wieder"
+  - native: wieder
     english: again
-  - native: "Gewartet"
+  - native: Gewartet
     english: serviced
-  - native: 'Sprechanlage'
+  - native: Sprechanlage
     english: intercom
-  - native: "dich"
+  - native: dich
     english: yourself
-  - native: "aufs"
+  - native: aufs
     english: onto the
-  - native: "Bett"
+  - native: Bett
     english: bed
-  - native: "Briefing"
+  - native: Briefing
     english: briefing
-  - native: "spiegelt"
+  - native: spiegelt
     english: reflects
-  - native: "Nacht"
+  - native: Nacht
     english: night
-  - native: "wider"
+  - native: wider
     english: back
   - native: miteinander
     english: with each other
@@ -5112,10 +5203,10 @@ MonoBehaviour:
     english: origin
   - native: HERRSCHER
     english: ruler
+  - native: "Portalst\xF6rungen"
+    english: portal faults
   - native: heute
     english: today
-  - native: "Portalst\u00F6rungen"
-    english: portal faults
   - native: Heutige
     english: today's
   - native: heutigen
@@ -6602,39 +6693,85 @@ MonoBehaviour:
     english: insert
   - native: Ursprung
     english: origin
-  - native: "\u006E\u0061\u0063\u0068\u0074\u0061\u0075\u0074\u006F\u006D\u0061\u0074"
+  - native: nachtautomat
     english: night machine
-  - native: "\u0073\u0063\u0068\u006C\u0061\u0066\u0065\u006E"
+  - native: schlafen
     english: sleep
-  - native: "Wartende"
+  - native: Wartende
     english: waiting
-  - native: "Anrufe"
+  - native: Anrufe
     english: calls
-  - native: "Warteschleife"
+  - native: Warteschleife
     english: waiting line
-  - native: "wartend"
+  - native: wartend
     english: waiting
-  - native: "s"
+  - native: s
     english: s
-  - native: "Kalibrierung"
+  - native: Kalibrierung
     english: calibration
-  - native: "\u00C4RA"
+  - native: "\xC4RA"
     english: era
-  - native: "angeht"
+  - native: angeht
     english: comes on
-  - native: "ruft"
+  - native: ruft
     english: calls
-  - native: "mach"
+  - native: mach
     english: do
-  - native: "Schritte"
+  - native: Schritte
     english: steps
-  - native: "Nation"
+  - native: Nation
     english: nation
-  - native: "leuchtet"
+  - native: leuchtet
     english: is on
-  - native: "dreh"
+  - native: dreh
     english: turn
-  - native: "stell"
+  - native: stell
     english: put
-  - native: "setz"
+  - native: setz
     english: seat
+  - native: "verf\xE4llt"
+    english: is lost
+  - native: letzte
+    english: last
+  - native: daher
+    english: so
+  - native: "k\xE4me"
+    english: would come
+  - native: "fr\xFCherer"
+    english: of earlier
+  - native: Titelbildschirm
+    english: title screen
+  - native: Mara
+    english: Mara
+  - native: Ilves
+    english: Ilves
+  - native: Redakteurin
+    english: staff writer
+  - native: Tobias
+    english: Tobias
+  - native: Wren
+    english: Wren
+  - native: Korrespondent
+    english: correspondent
+  - native: Amtes
+    english: of the Bureau
+  - native: "F\xE4lle"
+    english: cases
+  - native: Entschiedene
+    english: decided
+  - native: geschrieben
+    english: written
+  - native: Festgehaltene
+    english: detained
+  - native: Ende
+    english: end
+  - native: enthielt
+    english: held
+  - native: reparierten
+    english: repaired
+  - native: laufen
+    english: run
+  - native: ebenfalls
+    english: also
+  - native: Radio
+    english: radio

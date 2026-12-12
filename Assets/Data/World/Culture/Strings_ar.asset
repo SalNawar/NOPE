@@ -27,12 +27,44 @@ MonoBehaviour:
     text: "\u0627\u0644\u0642\u0627\u0626\u0645\u0629"
     gloss: 0
     tier: 0
+  - key: taskbar.moreHint
+    text: "\u0646\u0648\u0627\u0641\u0630 \u0623\u062E\u0631\u0649"
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitForfeit
+    text: "\u0627\u0644\u062E\u0631\u0648\u062C? \u062A\u0636\u064A\u0639 \u0645\u0646\u0627\u0648\u0628\u0629
+      \u0627\u0644\u064A\u0648\u0645. \u0627\u0646\u0642\u0631 \u0645\u0631\u0629
+      \u0623\u062E\u0631\u0649"
+    gloss: 0
+    tier: 0
+  - key: app.orders.closed
+    text: "\u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0645\u063A\u0644\u0642\u0629
+      \u0627\u0644\u064A\u0648\u0645"
+    gloss: 0
+    tier: 0
+  - key: app.orders.walletClosed
+    text: "\u0627\u0644\u0645\u062D\u0641\u0638\u0629 {0} \xB7 \u0627\u0644\u0637\u0644\u0628\u0627\u062A
+      \u0645\u063A\u0644\u0642\u0629 \u0627\u0644\u064A\u0648\u0645: \u0625\u0646\u0647
+      \u0627\u0644\u064A\u0648\u0645 \u0627\u0644\u0623\u062E\u064A\u0631, \u0641\u0644\u0646
+      \u064A\u0635\u0644 \u0634\u064A\u0621."
+    gloss: 0
+    tier: 0
+  - key: notes.daysNone
+    text: "\u062A\u0638\u0647\u0631 \u0647\u0646\u0627 \u0635\u0641\u062D\u0627\u062A
+      \u0627\u0644\u0623\u064A\u0627\u0645 \u0627\u0644\u0633\u0627\u0628\u0642\u0629."
+    gloss: 0
+    tier: 0
   - key: startmenu.settings
     text: "\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A"
     gloss: 0
     tier: 0
   - key: startmenu.quit
     text: "\u0625\u0646\u0647\u0627\u0621 \u0627\u0644\u0644\u0639\u0628\u0629"
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitTitle
+    text: "\u0627\u0644\u062E\u0631\u0648\u062C \u0625\u0644\u0649 \u0634\u0627\u0634\u0629
+      \u0627\u0644\u0639\u0646\u0648\u0627\u0646"
     gloss: 0
     tier: 0
   - key: briefing.masthead
@@ -258,6 +290,20 @@ MonoBehaviour:
       \xB7"
     gloss: 0
     tier: 0
+  - key: briefing.byline0
+    text: "\u0628\u0642\u0644\u0645 \u0645\u0627\u0631\u0627 \u0625\u064A\u0644\u0641\u0632,
+      \u0643\u0627\u062A\u0628\u0629 \u0641\u064A \u0647\u064A\u0626\u0629 \u0627\u0644\u062A\u062D\u0631\u064A\u0631"
+    gloss: 0
+    tier: 0
+  - key: briefing.byline1
+    text: "\u0628\u0642\u0644\u0645 \u062A\u0648\u0628\u064A\u0627\u0633 \u0631\u064A\u0646,
+      \u0645\u0631\u0627\u0633\u0644 \u0627\u0644\u0645\u0643\u062A\u0628"
+    gloss: 0
+    tier: 0
+  - key: briefing.moreStories
+    text: "+ {0} \u0623\u062E\u0631\u0649"
+    gloss: 0
+    tier: 0
   - key: briefing.deskHeader
     text: "\u0645\u0646 DESK 3"
     gloss: 0
@@ -280,6 +326,10 @@ MonoBehaviour:
     tier: 0
   - key: wallet.creditsShort
     text: "\u0631"
+    gloss: 0
+    tier: 0
+  - key: tray.money
+    text: "\u0627\u0644\u0645\u062D\u0641\u0638\u0629: {1}"
     gloss: 0
     tier: 0
   - key: verdict.correct
@@ -851,7 +901,10 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: steps.hint.wheel
-    text: "\u0627\u0633\u062a\u062e\u062f\u0645 \u062c\u0647\u0627\u0632 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0627\u0644\u062f\u0627\u062e\u0644\u064a: \u0627\u0646\u0642\u0631 \u062c\u0647\u0627\u0632 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0627\u0644\u062f\u0627\u062e\u0644\u064a \u0639\u0644\u0649 \u0627\u0644\u0645\u0643\u062a\u0628."
+    text: "\u0627\u0633\u062A\u062E\u062F\u0645 \u062C\u0647\u0627\u0632 \u0627\u0644\u0627\u062A\u0635\u0627\u0644
+      \u0627\u0644\u062F\u0627\u062E\u0644\u064A: \u0627\u0646\u0642\u0631 \u062C\u0647\u0627\u0632
+      \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0627\u0644\u062F\u0627\u062E\u0644\u064A
+      \u0639\u0644\u0649 \u0627\u0644\u0645\u0643\u062A\u0628."
     gloss: 0
     tier: 0
   - key: app.link.seal
@@ -1212,6 +1265,25 @@ MonoBehaviour:
   - key: ending.world.leftBehind
     text: "\u0627\u0644\u0639\u0627\u0644\u0645 \u0627\u0644\u0630\u064A \u062A\u062A\u0631\u0643\u0647
       \u062E\u0644\u0641\u0643"
+    gloss: 0
+    tier: 0
+  - key: ending.run.desk
+    text: "<b>\u0627\u0644\u0645\u0643\u062A\u0628.</b> \u0643\u0627\u0646 \u0622\u062E\u0631
+      \u064A\u0648\u0645 \u0639\u0646\u062F \u0627\u0644\u0645\u0643\u062A\u0628
+      \u0647\u0648 \u0627\u0644\u064A\u0648\u0645 {0}."
+    gloss: 0
+    tier: 0
+  - key: ending.run.cases
+    text: "<b>\u0627\u0644\u0642\u0636\u0627\u064A\u0627.</b> \u0627\u0644\u0642\u0636\u0627\u064A\u0627
+      \u0627\u0644\u0645\u062D\u0633\u0648\u0645\u0629: {0}. \u0627\u0644\u0645\u062E\u0627\u0644\u0641\u0627\u062A
+      \u0627\u0644\u0645\u062D\u0631\u0631\u0629: {1}. \u0627\u0644\u0645\u0633\u0627\u0641\u0631\u0648\u0646
+      \u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0648\u0646: {2}."
+    gloss: 0
+    tier: 0
+  - key: ending.run.wallet
+    text: "<b>\u0627\u0644\u0645\u062D\u0641\u0638\u0629.</b> \u0641\u064A \u0627\u0644\u0646\u0647\u0627\u064A\u0629
+      \u0643\u0627\u0646\u062A \u0627\u0644\u0645\u062D\u0641\u0638\u0629 \u062A\u062D\u0645\u0644
+      {0} {1}."
     gloss: 0
     tier: 0
   - key: settings.language
@@ -2008,7 +2080,7 @@ MonoBehaviour:
     tier: 0
   - key: results.debtReliefDepartures
     text: "\u0645\u063A\u0627\u062F\u0631\u0627\u062A \u062A\u0633\u0648\u064A\u0629
-      \u0627\u0644\u062F\u064A\u0648\u0646: {0}\n({1:N0} {2} \u0645\u0646 \u0627\u0644\u062F\u064A\u0646
+      \u0627\u0644\u062F\u064A\u0648\u0646: {0}   ({1:N0} {2} \u0645\u0646 \u0627\u0644\u062F\u064A\u0646
       \u0635\u0627\u0631\u062A \u0639\u0645\u0644\u0627)"
     gloss: 0
     tier: 0
@@ -2022,7 +2094,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.portalFaults
-    text: "\u0623\u0639\u0637\u0627\u0644 \u0627\u0644\u0628\u0648\u0627\u0628\u0627\u062A \u0627\u0644\u064A\u0648\u0645: {0}"
+    text: "\u0623\u0639\u0637\u0627\u0644 \u0627\u0644\u0628\u0648\u0627\u0628\u0627\u062A
+      \u0627\u0644\u064A\u0648\u0645: {0}"
     gloss: 0
     tier: 0
   - key: results.unproven
@@ -2208,6 +2281,14 @@ MonoBehaviour:
     text: "{0}  \xB7  {2}  \u0645\u0642\u0627\u0628\u0644  {4}"
     gloss: 0
     tier: 0
+  - key: compare.today
+    text: "\u0627\u0644\u064A\u0648\u0645  {0}"
+    gloss: 0
+    tier: 0
+  - key: compare.rule
+    text: "\u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u064A\u0648\u0645"
+    gloss: 0
+    tier: 0
   - key: compare.pickAnother
     text: "{0}:  {1}    \u0645\u0642\u0627\u0628\u0644    (\u0627\u062E\u062A\u0631
       \u0642\u064A\u0645\u0629 \u0623\u062E\u0631\u0649 \u0644\u0644\u0645\u0642\u0627\u0631\u0646\u0629)"
@@ -2328,7 +2409,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: records.note.kin
-    text: "\u0633\u062C\u0644 \u0642\u0631\u064A\u0628. \u0633\u062C\u0644 \u0627\u0644\u0645\u0633\u0627\u0641\u0631 \u0645\u0641\u0642\u0648\u062F."
+    text: "\u0633\u062C\u0644 \u0642\u0631\u064A\u0628. \u0633\u062C\u0644 \u0627\u0644\u0645\u0633\u0627\u0641\u0631
+      \u0645\u0641\u0642\u0648\u062F."
     gloss: 0
     tier: 0
   - key: records.note.none
@@ -2770,6 +2852,12 @@ MonoBehaviour:
     text: "\u0642\u064A\u0648\u062F \u0627\u0644\u0633\u0641\u0631 \u0633\u0627\u0631\u064A\u0629."
     gloss: 0
     tier: 0
+  - key: rule.openRepaired
+    text: "\u0627\u0644\u0628\u0648\u0627\u0628\u0627\u062A \u0627\u0644\u062A\u064A
+      \u0623\u0635\u0644\u062D\u062A\u0647\u0627 \u062A\u0639\u0645\u0644 \u0627\u0644\u064A\u0648\u0645
+      \u0623\u064A\u0636\u0627: {0}."
+    gloss: 0
+    tier: 0
   - key: desk.scanHint
     text: "\u0627\u0633\u062D\u0628 \u0648\u0631\u0642\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0627\u0633\u062D
       \u0644\u0641\u062A\u062D\u0647\u0627 \u0639\u0644\u0649 \u0627\u0644\u062D\u0627\u0633\u0648\u0628."
@@ -2788,7 +2876,9 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: desk.wheelHint
-    text: "\u0627\u0636\u063a\u0637 \u062c\u0647\u0627\u0632 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0627\u0644\u062f\u0627\u062e\u0644\u064a \u0644\u0644\u062d\u062f\u064a\u062b \u0648\u0637\u0644\u0628 \u0627\u0644\u0623\u0648\u0631\u0627\u0642."
+    text: "\u0627\u0636\u063A\u0637 \u062C\u0647\u0627\u0632 \u0627\u0644\u0627\u062A\u0635\u0627\u0644
+      \u0627\u0644\u062F\u0627\u062E\u0644\u064A \u0644\u0644\u062D\u062F\u064A\u062B
+      \u0648\u0637\u0644\u0628 \u0627\u0644\u0623\u0648\u0631\u0627\u0642."
     gloss: 0
     tier: 0
   - key: desk.readyCaption
@@ -2883,6 +2973,14 @@ MonoBehaviour:
     tier: 0
   - key: controls.stampsTab
     text: "\u0627\u0644\u0623\u062E\u062A\u0627\u0645"
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTab
+    text: "\u0641\u062D\u0635"
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTabOn
+    text: "\u0627\u0644\u0641\u062D\u0635 \u0645\u0641\u0639\u0644"
     gloss: 0
     tier: 0
   - key: stamp.zone.handBack
@@ -2997,12 +3095,25 @@ MonoBehaviour:
     text: "\u0641\u0647\u0645\u062A"
     gloss: 0
     tier: 0
+  - key: guide.remind
+    text: "\u062A\u0630\u0643\u064A\u0631"
+    gloss: 0
+    tier: 0
+  - key: guide.remindLine
+    text: "\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0648\u062C\u0647\u0629
+      \u0648\u0627\u0644\u062A\u0627\u0631\u064A\u062E \u0648\u0627\u0644\u0635\u0648\u0631\u0629."
+    gloss: 0
+    tier: 0
   - key: settings.replayTutorial
     text: "\u0623\u0639\u062F \u062F\u0631\u0633 \u0627\u0644\u0645\u0643\u062A\u0628"
     gloss: 0
     tier: 0
   - key: keys.replayTutorial
     text: "\u0623\u0639\u062F \u062F\u0631\u0633 \u0627\u0644\u0645\u0643\u062A\u0628"
+    gloss: 0
+    tier: 0
+  - key: tooltip.credits
+    text: "\u0627\u0644\u0645\u062D\u0641\u0638\u0629: {0}"
     gloss: 0
     tier: 0
   - key: tooltip.day
@@ -3482,7 +3593,8 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: portals.state.service
-    text: "\u062A\u062D\u062A \u0627\u0644\u0635\u064A\u0627\u0646\u0629 \xB7 \u064A\u0639\u0648\u062F \u0644\u0644\u062E\u062F\u0645\u0629 \u063A\u062F\u0627"
+    text: "\u062A\u062D\u062A \u0627\u0644\u0635\u064A\u0627\u0646\u0629 \xB7 \u064A\u0639\u0648\u062F
+      \u0644\u0644\u062E\u062F\u0645\u0629 \u063A\u062F\u0627"
     gloss: 0
     tier: 0
   - key: app.orders.service
@@ -3521,15 +3633,18 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: portals.waiting.none
-    text: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0645\u0643\u0627\u0644\u0645\u0627\u062A \u0645\u0646\u062A\u0638\u0631\u0629."
+    text: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0645\u0643\u0627\u0644\u0645\u0627\u062A
+      \u0645\u0646\u062A\u0638\u0631\u0629."
     gloss: 0
     tier: 0
   - key: portals.waiting.row
-    text: "{0}: {1} \u0641\u064A \u0627\u0644\u0627\u0646\u062A\u0638\u0627\u0631, {2} \u062B"
+    text: "{0}: {1} \u0641\u064A \u0627\u0644\u0627\u0646\u062A\u0638\u0627\u0631,
+      {2} \u062B"
     gloss: 0
     tier: 0
   - key: portals.waiting.calibrating
-    text: "\u062C\u0627\u0631 \u0627\u0644\u0645\u0639\u0627\u064A\u0631\u0629, \u0628\u0627\u0642\u064A {0} \u062B"
+    text: "\u062C\u0627\u0631 \u0627\u0644\u0645\u0639\u0627\u064A\u0631\u0629, \u0628\u0627\u0642\u064A
+      {0} \u062B"
     gloss: 0
     tier: 0
   - key: switchboard.hint
@@ -3539,7 +3654,9 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.hint.dial
-    text: "\u0639\u0646\u062f\u0645\u0627 \u064a\u0636\u064a\u0621 \u0645\u0635\u0628\u0627\u062d, \u064a\u062a\u0635\u0644 \u0645\u0633\u0627\u0641\u0631. \u0646\u0641\u0630 \u0647\u0630\u0647 \u0627\u0644\u062e\u0637\u0648\u0627\u062a:"
+    text: "\u0639\u0646\u062F\u0645\u0627 \u064A\u0636\u064A\u0621 \u0645\u0635\u0628\u0627\u062D,
+      \u064A\u062A\u0635\u0644 \u0645\u0633\u0627\u0641\u0631. \u0646\u0641\u0630
+      \u0647\u0630\u0647 \u0627\u0644\u062E\u0637\u0648\u0627\u062A:"
     gloss: 0
     tier: 0
   - key: switchboard.legend.origin
@@ -3587,23 +3704,27 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.howto.calls
-    text: "\u0645\u0635\u0628\u0627\u062d \u0645\u0636\u0627\u0621: {0} \u062a\u062a\u0635\u0644."
+    text: "\u0645\u0635\u0628\u0627\u062D \u0645\u0636\u0627\u0621: {0} \u062A\u062A\u0635\u0644."
     gloss: 0
     tier: 0
   - key: switchboard.howto.place
-    text: "1. \u0623\u062f\u0631 \u0627\u0644\u062d\u0644\u0642\u0629. \u0636\u0639 \u0627\u0644\u0623\u0645\u0629 \u062a\u062d\u062a \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062d\u0645\u0631\u0627\u0621."
+    text: "1. \u0623\u062F\u0631 \u0627\u0644\u062D\u0644\u0642\u0629. \u0636\u0639
+      \u0627\u0644\u0623\u0645\u0629 \u062A\u062D\u062A \u0627\u0644\u0639\u0644\u0627\u0645\u0629
+      \u0627\u0644\u062D\u0645\u0631\u0627\u0621."
     gloss: 0
     tier: 0
   - key: switchboard.howto.era
-    text: "2. \u0623\u062f\u0631 \u0627\u0644\u062d\u0644\u0642\u0629. \u0636\u0639 \u0627\u0644\u0639\u0635\u0631 \u062a\u062d\u062a \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062d\u0645\u0631\u0627\u0621."
+    text: "2. \u0623\u062F\u0631 \u0627\u0644\u062D\u0644\u0642\u0629. \u0636\u0639
+      \u0627\u0644\u0639\u0635\u0631 \u062A\u062D\u062A \u0627\u0644\u0639\u0644\u0627\u0645\u0629
+      \u0627\u0644\u062D\u0645\u0631\u0627\u0621."
     gloss: 0
     tier: 0
   - key: switchboard.howto.cells
-    text: "3. \u0636\u0639 \u0627\u0644\u062e\u0644\u0627\u064a\u0627."
+    text: "3. \u0636\u0639 \u0627\u0644\u062E\u0644\u0627\u064A\u0627."
     gloss: 0
     tier: 0
   - key: switchboard.howto.master
-    text: "4. \u0627\u0633\u062d\u0628 \u0627\u0644\u0630\u0631\u0627\u0639 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629."
+    text: "4. \u0627\u0633\u062D\u0628 \u0627\u0644\u0630\u0631\u0627\u0639 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629."
     gloss: 0
     tier: 0
   - key: switchboard.sent
@@ -3727,7 +3848,13 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: home.sleep.body
-    text: "\u0627\u0633\u062A\u0644\u0642 \u0639\u0644\u0649 \u0627\u0644\u0633\u0631\u064A\u0631 \u0644\u062A\u0646\u0627\u0645. \u0633\u062A\u0639\u0643\u0633 \u0625\u062D\u0627\u0637\u0629 \u0627\u0644\u063A\u062F \u062E\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u0644\u064A\u0644\u0629."
+    text: "\u0627\u0633\u062A\u0644\u0642 \u0639\u0644\u0649 \u0627\u0644\u0633\u0631\u064A\u0631
+      \u0644\u062A\u0646\u0627\u0645. \u0633\u062A\u0639\u0643\u0633 \u0625\u062D\u0627\u0637\u0629
+      \u0627\u0644\u063A\u062F \u062E\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u0644\u064A\u0644\u0629."
+    gloss: 0
+    tier: 0
+  - key: home.sleep.radio
+    text: "\u0641\u064A \u0627\u0644\u0631\u0627\u062F\u064A\u0648: \xAB{0}\xBB"
     gloss: 0
     tier: 0
   - key: adopt.title
@@ -4726,11 +4853,11 @@ MonoBehaviour:
     english: Ilse
   - native: "\u0642\u0631\u064A\u0628"
     english: relative
-  - native: "\u062c\u0647\u0627\u0632"
+  - native: "\u062C\u0647\u0627\u0632"
     english: device
-  - native: "\u0627\u0644\u0627\u062a\u0635\u0627\u0644"
+  - native: "\u0627\u0644\u0627\u062A\u0635\u0627\u0644"
     english: contact
-  - native: "\u0627\u0644\u062f\u0627\u062e\u0644\u064a"
+  - native: "\u0627\u0644\u062F\u0627\u062E\u0644\u064A"
     english: internal
   - native: "\u0627\u0633\u062A\u0644\u0642"
     english: lie down
@@ -4826,10 +4953,10 @@ MonoBehaviour:
     english: Account
   - native: "\u0627\u0644\u0645\u0648\u0627\u0637\u0646"
     english: citizen
-  - native: "\u0627\u0644\u064A\u0648\u0645"
-    english: Day
   - native: "\u0623\u0639\u0637\u0627\u0644"
     english: faults
+  - native: "\u0627\u0644\u064A\u0648\u0645"
+    english: Day
   - native: "\u0627\u0644\u0627\u0633\u062A\u0642\u0631\u0627\u0631"
     english: Stability
   - native: "\u0627\u0644\u0639\u0648\u062F\u0629"
@@ -7198,19 +7325,79 @@ MonoBehaviour:
     english: set
   - native: "\u0627\u0644\u0639\u0635\u0631"
     english: era
-  - native: "\u0639\u0646\u062f\u0645\u0627"
+  - native: "\u0639\u0646\u062F\u0645\u0627"
     english: when
-  - native: "\u064a\u0636\u064a\u0621"
+  - native: "\u064A\u0636\u064A\u0621"
     english: lights
   - native: "\u0646\u0641\u0630"
     english: do
-  - native: "\u064a\u062a\u0635\u0644"
+  - native: "\u064A\u062A\u0635\u0644"
     english: calls
-  - native: "\u062a\u062a\u0635\u0644"
+  - native: "\u062A\u062A\u0635\u0644"
     english: calls
   - native: "\u0645\u0636\u0627\u0621"
     english: on
   - native: "\u0627\u0644\u0623\u0645\u0629"
     english: the nation
-  - native: "\u0627\u0644\u062d\u0645\u0631\u0627\u0621"
+  - native: "\u0627\u0644\u062D\u0645\u0631\u0627\u0621"
     english: red
+  - native: "\u0646\u0648\u0627\u0641\u0630"
+    english: windows
+  - native: "\u0627\u0644\u062E\u0631\u0648\u062C"
+    english: quitting
+  - native: "\u062A\u0636\u064A\u0639"
+    english: is lost
+  - native: "\u0625\u0646\u0647"
+    english: it is
+  - native: "\u0627\u0644\u0623\u062E\u064A\u0631"
+    english: the last
+  - native: "\u0641\u0644\u0646"
+    english: so will not
+  - native: "\u0635\u0641\u062D\u0627\u062A"
+    english: pages
+  - native: "\u0627\u0644\u0623\u064A\u0627\u0645"
+    english: the days
+  - native: "\u0634\u0627\u0634\u0629"
+    english: screen
+  - native: "\u0628\u0642\u0644\u0645"
+    english: by
+  - native: "\u0645\u0627\u0631\u0627"
+    english: Mara
+  - native: "\u0625\u064A\u0644\u0641\u0632"
+    english: Ilves
+  - native: "\u0643\u0627\u062A\u0628\u0629"
+    english: writer
+  - native: "\u0647\u064A\u0626\u0629"
+    english: staff
+  - native: "\u0627\u0644\u062A\u062D\u0631\u064A\u0631"
+    english: the editing
+  - native: "\u062A\u0648\u0628\u064A\u0627\u0633"
+    english: Tobias
+  - native: "\u0631\u064A\u0646"
+    english: Wren
+  - native: "\u0645\u0631\u0627\u0633\u0644"
+    english: correspondent
+  - native: "\u0627\u0644\u0642\u0636\u0627\u064A\u0627"
+    english: the cases
+  - native: "\u0627\u0644\u0645\u062D\u0633\u0648\u0645\u0629"
+    english: the decided
+  - native: "\u0627\u0644\u0645\u062D\u0631\u0631\u0629"
+    english: the written
+  - native: "\u0627\u0644\u0645\u0648\u0642\u0648\u0641\u0648\u0646"
+    english: the detained
+  - native: "\u0627\u0644\u0646\u0647\u0627\u064A\u0629"
+    english: the end
+  - native: "\u0623\u0635\u0644\u062D\u062A\u0647\u0627"
+    english: you repaired
+  - native: "\u062A\u0639\u0645\u0644"
+    english: run
+  - native: "\u0623\u064A\u0636\u0627"
+    english: also
+  - native: "\u0645\u0641\u0639\u0644"
+    english: on
+  - native: "\u0648\u0627\u0644\u062A\u0627\u0631\u064A\u062E"
+    english: and the date
+  - native: "\u0648\u0627\u0644\u0635\u0648\u0631\u0629"
+    english: and the photo
+  - native: "\u0627\u0644\u0631\u0627\u062F\u064A\u0648"
+    english: the radio

@@ -2,7 +2,7 @@
  {
   "key": "One leisure departure to {0}, {1}.",
   "en": "One leisure departure to [0:<place>], [1:please].",
-  "text": "رحلة ترفيه واحدة إلى {0}, {1}."
+  "text": "رحلة ترفيه واحدة إلى {0}، {1}."
  },
  {
   "key": "One Debt Relief departure to {0}. I have a contract to work.",
@@ -22,7 +22,7 @@
  {
   "key": "{0} to {1}. My goat's been alone for days. Or centuries?",
   "en": "[0:Home] to [1:<place>]. My goat's been alone for days. Or centuries?",
-  "text": "{0} إلى {1}. عنزتي وحيدة منذ أيام. أو قرون?"
+  "text": "{0} إلى {1}. عنزتي وحيدة منذ أيام. أو قرون؟"
  },
  {
   "key": "{0}. Leisure. Go.",
@@ -37,7 +37,7 @@
  {
   "key": "{0}, {1}. Is it safe? They said it's safe. It's safe?",
   "en": "[0:<place>], [1:please]. Is it safe? They said it's safe. It's safe?",
-  "text": "{0}, {1}. هل هو آمن? قالوا إنه آمن. هل هو آمن فعلا?"
+  "text": "{0}، {1}. هل هو آمن؟ قالوا إنه آمن. هل هو آمن فعلا؟"
  },
  {
   "key": "Debt Relief to {0}! A fresh start! Like the brochure!",
@@ -47,7 +47,7 @@
  {
   "key": "{0}. Somewhere with a view, and a better class of peasant.",
   "en": "[0:<place>]. Somewhere with a view, and a better class of peasant.",
-  "text": "{0}. مكان له إطلالة, وفلاحون من نوع أفضل."
+  "text": "{0}. مكان له إطلالة، وفلاحون من نوع أفضل."
  },
  {
   "key": "Return me to {0} at once. I was somebody there.",
@@ -57,7 +57,7 @@
  {
   "key": "One leisure departure to {0}, as the notice words it.",
   "en": "One leisure departure to [0:<place>], as the notice words it.",
-  "text": "رحلة ترفيه واحدة إلى {0}, كما جاء في الإشعار."
+  "text": "رحلة ترفيه واحدة إلى {0}، كما جاء في الإشعار."
  },
  {
   "key": "Debt Relief to {0}. It's all in the contract. So am I.",
@@ -67,12 +67,12 @@
  {
   "key": "Send me {0} to {1}. But first: what is a {2}?",
   "en": "Send me [0:home] to [1:<place>]. But first: what is a [2:home]?",
-  "text": "أرسلني {0} إلى {1}. لكن أولا: ما هو {2}?"
+  "text": "أرسلني {0} إلى {1}. لكن أولا: ما هو {2}؟"
  },
  {
   "key": "Debt Relief to {0}! Mum did it, Gran did it. Tradition!",
   "en": "Debt Relief to [0:<place>]! Mum did it, Gran did it. Tradition!",
-  "text": "إعفاء الديون إلى {0}! أمي فعلتها, وجدتي فعلتها. تقليد!"
+  "text": "إعفاء الديون إلى {0}! أمي فعلتها، وجدتي فعلتها. تقليد!"
  },
  {
   "key": "{0}. Debt Relief. Contract's signed.",
@@ -87,7 +87,7 @@
  {
   "key": "{0} to {1}? Now? Is it still there? Say it's there.",
   "en": "[0:Home] to [1:<place>]? Now? Is it still there? Say it's there.",
-  "text": "{0} إلى {1}? الآن? هل ما زالت موجودة? قل إنها موجودة."
+  "text": "{0} إلى {1}؟ الآن؟ هل ما زالت موجودة؟ قل إنها موجودة."
  },
  {
   "key": "{0}! Two weeks of sun and history! I bought the hat!",
@@ -102,17 +102,17 @@
  {
   "key": "{0}, under contract. A temporary arrangement, naturally.",
   "en": "[0:<place>], under contract. A temporary arrangement, naturally.",
-  "text": "{0}, بموجب عقد. ترتيب مؤقت, طبعا."
+  "text": "{0}، بموجب عقد. ترتيب مؤقت، طبعا."
  },
  {
   "key": "Debt Relief to {0}, per clause one. I've read the rest.",
   "en": "Debt Relief to [0:<place>], per clause one. I've read the rest.",
-  "text": "إعفاء الديون إلى {0}, حسب البند الأول. قرأت الباقي."
+  "text": "إعفاء الديون إلى {0}، حسب البند الأول. قرأت الباقي."
  },
  {
   "key": "Return to {0}, per the displacement regulations.",
   "en": "Return to [0:<place>], per the displacement regulations.",
-  "text": "العودة إلى {0}, حسب أنظمة المهجرين."
+  "text": "العودة إلى {0}، حسب أنظمة المهجرين."
  },
  {
   "key": "{0}. A holiday. Apparently I'm owed one.",
@@ -127,7 +127,7 @@
  {
   "key": "{0} to {1}, {2}. I left an equation unbalanced.",
   "en": "[0:Home] to [1:<place>], [2:please]. I left an equation unbalanced.",
-  "text": "{0} إلى {1}, {2}. تركت معادلة غير متوازنة."
+  "text": "{0} إلى {1}، {2}. تركت معادلة غير متوازنة."
  },
  {
   "key": "{0} to {1}. Quickly. I have letters to set.",
@@ -137,22 +137,22 @@
  {
   "key": "{0} to {1}, {2}. I have a very large horse to finish.",
   "en": "[0:Home] to [1:<place>], [2:please]. I have a very large horse to finish.",
-  "text": "{0} إلى {1}, {2}. عندي حصان ضخم جدا أريد إنهاءه."
+  "text": "{0} إلى {1}، {2}. عندي حصان ضخم جدا أريد إنهاءه."
  },
  {
   "key": "{0} to {1}, {2}. It is almost Thursday.",
   "en": "[0:Home] to [1:<place>], [2:please]. It is almost Thursday.",
-  "text": "{0} إلى {1}, {2}. اقترب يوم الخميس."
+  "text": "{0} إلى {1}، {2}. اقترب يوم الخميس."
  },
  {
   "key": "{0} to {1}, {2}. I have a machine to ask a question.",
   "en": "[0:Home] to [1:<place>], [2:please]. I have a machine to ask a question.",
-  "text": "{0} إلى {1}, {2}. عندي آلة أريد أن أسألها سؤالا."
+  "text": "{0} إلى {1}، {2}. عندي آلة أريد أن أسألها سؤالا."
  },
  {
   "key": "{0} to {1}, {2}! An engine needs my notes!",
   "en": "[0:Home] to [1:<place>], [2:please]! An engine needs my notes!",
-  "text": "{0} إلى {1}, {2}! محرك يحتاج إلى ملاحظاتي!"
+  "text": "{0} إلى {1}، {2}! محرك يحتاج إلى ملاحظاتي!"
  },
  {
   "key": "{0} to {1}. My statues are waiting. All of them.",
@@ -162,12 +162,12 @@
  {
   "key": "{0} to {1}. My barge is waiting, and it is gold.",
   "en": "[0:Home] to [1:<place>]. My barge is waiting, and it is gold.",
-  "text": "{0} إلى {1}. مركبي ينتظرني, وهو من ذهب."
+  "text": "{0} إلى {1}. مركبي ينتظرني، وهو من ذهب."
  },
  {
   "key": "{0} to {1}, if you {2}. My Citadel is half built.",
   "en": "[0:Home] to [1:<place>], if you [2:please]. My Citadel is half built.",
-  "text": "{0} إلى {1}, {2}. قلعتي نصف مبنية."
+  "text": "{0} إلى {1}، {2}. قلعتي نصف مبنية."
  },
  {
   "key": "{0} to {1}. My army does not conquer the world on its own.",
@@ -177,12 +177,12 @@
  {
   "key": "{0} to {1}, {2}. My notes on your hall are done.",
   "en": "[0:Home] to [1:<place>], [2:please]. My notes on your hall are done.",
-  "text": "{0} إلى {1}, {2}. ملاحظاتي عن قاعتكم انتهت."
+  "text": "{0} إلى {1}، {2}. ملاحظاتي عن قاعتكم انتهت."
  },
  {
   "key": "{0} to {1}, if it is proper. My students are waiting.",
   "en": "[0:Home] to [1:<place>], if it is proper. My students are waiting.",
-  "text": "{0} إلى {1}, إن كان ذلك لائقا. طلابي ينتظرون."
+  "text": "{0} إلى {1}، إن كان ذلك لائقا. طلابي ينتظرون."
  },
  {
   "key": "{0} to {1}. The terrain there is more favourable.",
@@ -227,7 +227,7 @@
  {
   "key": "{0} to {1}, {2}. The wave will not draw itself.",
   "en": "[0:Home] to [1:<place>], [2:please]. The wave will not draw itself.",
-  "text": "{0} إلى {1}, {2}. الموجة لن ترسم نفسها."
+  "text": "{0} إلى {1}، {2}. الموجة لن ترسم نفسها."
  },
  {
   "key": "{0} to {1}. We have a court to keep.",
@@ -247,7 +247,7 @@
  {
   "key": "{0} to {1}. Then Vienna. Haydn is expecting me, poor man.",
   "en": "[0:Home] to [1:<place>]. Then Vienna. Haydn is expecting me, poor man.",
-  "text": "{0} إلى {1}. ثم فيينا. هايدن ينتظرني, المسكين."
+  "text": "{0} إلى {1}. ثم فيينا. هايدن ينتظرني، المسكين."
  },
  {
   "key": "{0} to {1}. The paper must go out before it is banned.",
@@ -272,22 +272,22 @@
  {
   "key": "{0} to {1}, good clerk. The Globe opens at two.",
   "en": "[0:Home] to [1:<place>], good clerk. The Globe opens at two.",
-  "text": "{0} إلى {1}, أيها الموظف الكريم. مسرح الجلوب يفتح عند الثانية."
+  "text": "{0} إلى {1}، أيها الموظف الكريم. مسرح الجلوب يفتح عند الثانية."
  },
  {
   "key": "{0} to {1}, {2}. My barnacles need me.",
   "en": "[0:Home] to [1:<place>], [2:please]. My barnacles need me.",
-  "text": "{0} إلى {1}, {2}. أصداف البحر تحتاجني."
+  "text": "{0} إلى {1}، {2}. أصداف البحر تحتاجني."
  },
  {
   "key": "{0} to {1}, {2}. Time is relative. My lecture is not.",
   "en": "[0:Home] to [1:<place>], [2:please]. Time is relative. My lecture is not.",
-  "text": "{0} إلى {1}, {2}. الزمن نسبي. محاضرتي ليست كذلك."
+  "text": "{0} إلى {1}، {2}. الزمن نسبي. محاضرتي ليست كذلك."
  },
  {
   "key": "One honeymoon to {0}, {1}! Just me and the brochure!",
   "en": "One honeymoon to [0:<place>], [1:please]! Just me and the brochure!",
-  "text": "شهر عسل واحد إلى {0}, {1}! أنا والنشرة فقط!"
+  "text": "شهر عسل واحد إلى {0}، {1}! أنا والنشرة فقط!"
  },
  {
   "key": "Debt Relief to {0}. Never done this from this side.",
@@ -297,17 +297,17 @@
  {
   "key": "{0}, under contract. The best the mills ever wrote.",
   "en": "[0:<place>], under contract. The best the mills ever wrote.",
-  "text": "{0}, بموجب عقد. أفضل ما كتبته المطاحن."
+  "text": "{0}، بموجب عقد. أفضل ما كتبته المطاحن."
  },
  {
   "key": "Debt Relief to {0}. The colliery. It's still open?",
   "en": "Debt Relief to [0:<place>]. The colliery. It's still open?",
-  "text": "إعفاء الديون إلى {0}. المنجم. هل ما زال مفتوحا?"
+  "text": "إعفاء الديون إلى {0}. المنجم. هل ما زال مفتوحا؟"
  },
  {
   "key": "One Premium leisure departure to {0}, as worded.",
   "en": "One Premium leisure departure to [0:<place>], as worded.",
-  "text": "رحلة ترفيه مميزة واحدة إلى {0}, كما هو مكتوب."
+  "text": "رحلة ترفيه مميزة واحدة إلى {0}، كما هو مكتوب."
  },
  {
   "key": "{0} to {1}. The queen has a temple half built.",
@@ -317,7 +317,7 @@
  {
   "key": "{0} to {1}, {2}. The Assembly meets tomorrow.",
   "en": "[0:Home] to [1:<place>], [2:please]. The Assembly meets tomorrow.",
-  "text": "{0} إلى {1}, {2}. الجمعية تجتمع غدا."
+  "text": "{0} إلى {1}، {2}. الجمعية تجتمع غدا."
  },
  {
   "key": "{0} to {1}. The archive needs me.",
@@ -342,7 +342,7 @@
  {
   "key": "{0} to {1}, {2}. I miss the sea.",
   "en": "[0:Home] to [1:<place>], [2:please]. I miss the sea.",
-  "text": "{0} إلى {1}, {2}. اشتقت إلى البحر."
+  "text": "{0} إلى {1}، {2}. اشتقت إلى البحر."
  },
  {
   "key": "{0} to {1}. My crew is waiting at Cinecitta.",
@@ -352,7 +352,7 @@
  {
   "key": "{0} to {1}, {2}. The station needs me.",
   "en": "[0:Home] to [1:<place>], [2:please]. The station needs me.",
-  "text": "{0} إلى {1}, {2}. المحطة تحتاجني."
+  "text": "{0} إلى {1}، {2}. المحطة تحتاجني."
  },
  {
   "key": "{0} to {1}. My students are waiting.",
@@ -362,12 +362,12 @@
  {
   "key": "{0} to {1}, {2}. The institute needs me.",
   "en": "[0:Home] to [1:<place>], [2:please]. The institute needs me.",
-  "text": "{0} إلى {1}, {2}. المعهد يحتاجني."
+  "text": "{0} إلى {1}، {2}. المعهد يحتاجني."
  },
  {
   "key": "{0} to {1}, {2}. I want to hear the rain.",
   "en": "[0:Home] to [1:<place>], [2:please]. I want to hear the rain.",
-  "text": "{0} إلى {1}, {2}. أريد أن أسمع المطر."
+  "text": "{0} إلى {1}، {2}. أريد أن أسمع المطر."
  },
  {
   "key": "{0} to {1}. The school of languages opens soon.",
@@ -397,27 +397,27 @@
  {
   "key": "Face up, top edge first, as the sign above you requires.",
   "en": "Face up, top edge first, as the sign above you requires.",
-  "text": "الوجه إلى الأعلى, والحافة العليا أولا, كما تطلب اللافتة فوقك."
+  "text": "الوجه إلى الأعلى، والحافة العليا أولا، كما تطلب اللافتة فوقك."
  },
  {
   "key": "Here you go! Sorry about the crease, I sat on it. Twice.",
   "en": "Here you go! Sorry about the crease, I sat on it. Twice.",
-  "text": "تفضل! آسف على الثنية, جلست عليها. مرتين."
+  "text": "تفضل! آسف على الثنية، جلست عليها. مرتين."
  },
  {
   "key": "Here. Is it the right one? It's the right one. Is it?",
   "en": "Here. Is it the right one? It's the right one. Is it?",
-  "text": "تفضل. هل هي الصحيحة? هي الصحيحة. أليس كذلك?"
+  "text": "تفضل. هل هي الصحيحة؟ هي الصحيحة. أليس كذلك؟"
  },
  {
   "key": "Here you go! Isn't paperwork fun? Everything in its box!",
   "en": "Here you go! Isn't paperwork fun? Everything in its box!",
-  "text": "تفضل! أليست المعاملات ممتعة? كل شيء في صندوقه!"
+  "text": "تفضل! أليست المعاملات ممتعة؟ كل شيء في صندوقه!"
  },
  {
   "key": "Take it. Mind the fingerprints; they're mine.",
   "en": "Take it. Mind the fingerprints; they're mine.",
-  "text": "خذها. انتبه لبصمات الأصابع, إنها بصماتي."
+  "text": "خذها. انتبه لبصمات الأصابع، إنها بصماتي."
  },
  {
   "key": "Here. It's probably wrong.",
@@ -427,12 +427,12 @@
  {
   "key": "Take it. But ask yourself first: what is a paper?",
   "en": "Take it. But ask yourself first: what is a paper?",
-  "text": "خذها. لكن اسأل نفسك أولا: ما هي الورقة?"
+  "text": "خذها. لكن اسأل نفسك أولا: ما هي الورقة؟"
  },
  {
   "key": "Here. I checked each figure. Twice, and then by another method.",
   "en": "Here. I checked each figure. Twice, and then by another method.",
-  "text": "تفضل. راجعت كل رقم. مرتين, ثم بطريقة أخرى."
+  "text": "تفضل. راجعت كل رقم. مرتين، ثم بطريقة أخرى."
  },
  {
   "key": "Here. Careful. Paper matters. More than people think.",
@@ -487,12 +487,12 @@
  {
   "key": "Here. Handed with both hands, as is correct.",
   "en": "Here. Handed with both hands, as is correct.",
-  "text": "تفضل. أقدمها بكلتا يدي, كما ينبغي."
+  "text": "تفضل. أقدمها بكلتا يدي، كما ينبغي."
  },
  {
   "key": "Here. Know your {0} and know your clerk, and you need not fear.",
   "en": "Here. Know your [0:papers] and know your clerk, and you need not fear.",
-  "text": "تفضل. اعرف {0} واعرف موظفك, ولن تخاف."
+  "text": "تفضل. اعرف {0} واعرف موظفك، ولن تخاف."
  },
  {
   "key": "Here. One form, one standard. As it should be everywhere.",
@@ -512,7 +512,7 @@
  {
   "key": "Here. I have seen stranger {0}. Paper money, for one.",
   "en": "Here. I have seen stranger [0:papers]. Paper money, for one.",
-  "text": "تفضل. رأيت {0} أغرب من هذه. النقود الورقية, مثلا."
+  "text": "تفضل. رأيت {0} أغرب من هذه. النقود الورقية، مثلا."
  },
  {
   "key": "Here. I cannot read it. That has never stopped me.",
@@ -547,7 +547,7 @@
  {
   "key": "Here. Do not nail it to anything, {0}. I have done enough of that.",
   "en": "Here. Do not nail it to anything, [0:please]. I have done enough of that.",
-  "text": "تفضل. لا تسمرها على شيء, {0}. فعلت ذلك بما يكفي."
+  "text": "تفضل. لا تسمرها على شيء، {0}. فعلت ذلك بما يكفي."
  },
  {
   "key": "Here. Mind the ink. I write while I walk.",
@@ -567,7 +567,7 @@
  {
   "key": "Here. Careful, my hands are full of marble dust.",
   "en": "Here. Careful, my hands are full of marble dust.",
-  "text": "تفضل. بحذر, يداي مليئتان بغبار الرخام."
+  "text": "تفضل. بحذر، يداي مليئتان بغبار الرخام."
  },
  {
   "key": "Here. Every paper tells a different story. Like my films.",
@@ -607,7 +607,7 @@
  {
   "key": "Here. Is it all there? I counted twice. Three times.",
   "en": "Here. Is it all there? I counted twice. Three times.",
-  "text": "تفضل. هل كل شيء موجود? عددتها مرتين. ثلاثا."
+  "text": "تفضل. هل كل شيء موجود؟ عددتها مرتين. ثلاثا."
  },
  {
   "key": "Here. Take your time. I always do.",
@@ -652,7 +652,7 @@
  {
   "key": "My {0}. Do you like them? I drew on the back.",
   "en": "My [0:papers]. Do you like them? I drew on the back.",
-  "text": "{0} الخاصة بي. هل أعجبتك? رسمت على ظهرها."
+  "text": "{0} الخاصة بي. هل أعجبتك؟ رسمت على ظهرها."
  },
  {
   "key": "My {0}. All measured, all in order.",
@@ -687,17 +687,17 @@
  {
   "key": "{0} waiver, it's the Premium unit! My cousin went Economy once. We don't talk about him.",
   "en": "[0:No] waiver, it's the Premium unit! My cousin went Economy once. We don't talk about him.",
-  "text": "{0} تنازل, هذه الوحدة المميزة! ابن عمي سافر بالدرجة الاقتصادية مرة. لا نتكلم عنه."
+  "text": "{0} تنازل، هذه الوحدة المميزة! ابن عمي سافر بالدرجة الاقتصادية مرة. لا نتكلم عنه."
  },
  {
   "key": "A waiver? Do I need one? It's Premium. Premium never fails. Does it?",
   "en": "A waiver? Do I need one? It's Premium. Premium never fails. Does it?",
-  "text": "تنازل? هل أحتاج إلى واحد? إنها مميزة. المميزة لا تفشل أبدا. أليس كذلك?"
+  "text": "تنازل؟ هل أحتاج إلى واحد؟ إنها مميزة. المميزة لا تفشل أبدا. أليس كذلك؟"
  },
  {
   "key": "A waiver? My transponder has people for that.",
   "en": "A waiver? My transponder has people for that.",
-  "text": "تنازل? جهاز الإرسال عندي فيه ناس يتولون ذلك."
+  "text": "تنازل؟ جهاز الإرسال عندي فيه ناس يتولون ذلك."
  },
  {
   "key": "Premium units are exempt from the {0}. It's on the back of the form.",
@@ -707,27 +707,27 @@
  {
   "key": "A ticket? I had a basket once. The goat ate it.",
   "en": "A ticket? I had a basket once. The goat ate it.",
-  "text": "تذكرة? كان عندي سلة مرة. أكلتها العنزة."
+  "text": "تذكرة؟ كان عندي سلة مرة. أكلتها العنزة."
  },
  {
   "key": "A waiver? Nobody waived anything. The sky just opened. Rude, honestly.",
   "en": "A waiver? Nobody waived anything. The sky just opened. Rude, honestly.",
-  "text": "تنازل? لم يتنازل أحد عن شيء. السماء انفتحت فقط. وقاحة, بصراحة."
+  "text": "تنازل؟ لم يتنازل أحد عن شيء. السماء انفتحت فقط. وقاحة، بصراحة."
  },
  {
   "key": "Oh, the waiver! I meant to, then my sister rang, and then...",
   "en": "Oh, the waiver! I meant to, then my sister rang, and then...",
-  "text": "آه, التنازل! كنت أنوي, ثم اتصلت أختي, ثم..."
+  "text": "آه، التنازل! كنت أنوي، ثم اتصلت أختي، ثم..."
  },
  {
   "key": "Intake? {0}, {1}, I'm going. Out. Away. Big difference!",
   "en": "Intake? [0:No], [1:no], I'm going. Out. Away. Big difference!",
-  "text": "الدخول? {0}, {1}, أنا مغادر. إلى الخارج. بعيدا. فرق كبير!"
+  "text": "الدخول؟ {0}، {1}، أنا مغادر. إلى الخارج. بعيدا. فرق كبير!"
  },
  {
   "key": "A return order? I've got a return booking! Is that one of those? It's pink.",
   "en": "A return order? I've got a return booking! Is that one of those? It's pink.",
-  "text": "أمر العودة? عندي حجز عودة! هل هذا منها? لونه وردي!"
+  "text": "أمر العودة؟ عندي حجز عودة! هل هذا منها؟ لونه وردي!"
  },
  {
   "key": "Premium. {0}.",
@@ -762,12 +762,12 @@
  {
   "key": "A ticket? Was I meant to pack? Nobody said the sky packs you.",
   "en": "A ticket? Was I meant to pack? Nobody said the sky packs you.",
-  "text": "تذكرة? هل كان علي أن أحزم? لم يقل أحد إن السماء تحزمك."
+  "text": "تذكرة؟ هل كان علي أن أحزم؟ لم يقل أحد إن السماء تحزمك."
  },
  {
   "key": "A waiver? Did I sign something? I don't remember signing. Is that bad?",
   "en": "A waiver? Did I sign something? I don't remember signing. Is that bad?",
-  "text": "تنازل? هل وقعت على شيء? لا أتذكر أنني وقعت. هل هذا سيئ?"
+  "text": "تنازل؟ هل وقعت على شيء؟ لا أتذكر أنني وقعت. هل هذا سيئ؟"
  },
  {
   "key": "The waiver. Oh {0}. Oh {1}. It's on the kitchen table. Isn't it.",
@@ -777,27 +777,27 @@
  {
   "key": "An intake declaration? Am I arriving? I thought I was leaving. Am I?",
   "en": "An intake declaration? Am I arriving? I thought I was leaving. Am I?",
-  "text": "إقرار دخول? هل أنا قادم? ظننت أنني مغادر. هل أنا قادم?"
+  "text": "إقرار دخول؟ هل أنا قادم؟ ظننت أنني مغادر. هل أنا قادم؟"
  },
  {
   "key": "A return order? I have a return booking. Is that worse? Is it better?",
   "en": "A return order? I have a return booking. Is that worse? Is it better?",
-  "text": "أمر عودة? عندي حجز عودة. هل هذا أسوأ? هل هو أفضل?"
+  "text": "أمر عودة؟ عندي حجز عودة. هل هذا أسوأ؟ هل هو أفضل؟"
  },
  {
   "key": "A waiver? Oh, it's Premium! Like the advert: travel without a care!",
   "en": "A waiver? Oh, it's Premium! Like the advert: travel without a care!",
-  "text": "تنازل? آه, إنها مميزة! مثل الإعلان: سافر بلا هم!"
+  "text": "تنازل؟ آه، إنها مميزة! مثل الإعلان: سافر بلا هم!"
  },
  {
   "key": "A ticket? I came with nothing! Travelling light! Very modern!",
   "en": "A ticket? I came with nothing! Travelling light! Very modern!",
-  "text": "تذكرة? جئت بلا شيء! أسافر خفيفا! عصري جدا!"
+  "text": "تذكرة؟ جئت بلا شيء! أسافر خفيفا! عصري جدا!"
  },
  {
   "key": "A waiver? I never waive anything! I say {0} to everything!",
   "en": "A waiver? I never waive anything! I say [0:yes] to everything!",
-  "text": "تنازل? أنا لا أتنازل عن شيء! أقول {0} لكل شيء!"
+  "text": "تنازل؟ أنا لا أتنازل عن شيء! أقول {0} لكل شيء!"
  },
  {
   "key": "Oops! Left it at {0}! {1}'s lovely, though!",
@@ -807,37 +807,37 @@
  {
   "key": "An intake declaration? I'm going out, not in! Out is the fun way!",
   "en": "An intake declaration? I'm going out, not in! Out is the fun way!",
-  "text": "إقرار دخول? أنا خارج, لا داخل! الخروج هو الجزء الممتع!"
+  "text": "إقرار دخول؟ أنا خارج، لا داخل! الخروج هو الجزء الممتع!"
  },
  {
   "key": "A return order? I've got a return booking! Round trip! The best kind!",
   "en": "A return order? I've got a return booking! Round trip! The best kind!",
-  "text": "أمر عودة? عندي حجز عودة! ذهاب وإياب! أحلى نوع!"
+  "text": "أمر عودة؟ عندي حجز عودة! ذهاب وإياب! أحلى نوع!"
  },
  {
   "key": "A ticket? I travel with staff. The staff did not come.",
   "en": "A ticket? I travel with staff. The staff did not come.",
-  "text": "تذكرة? أسافر مع خدم. الخدم لم يأتوا."
+  "text": "تذكرة؟ أسافر مع خدم. الخدم لم يأتوا."
  },
  {
   "key": "A waiver? I waive nothing. I am waved through.",
   "en": "A waiver? I waive nothing. I am waved through.",
-  "text": "تنازل? أنا لا أتنازل عن شيء. يسمحون لي بالمرور."
+  "text": "تنازل؟ أنا لا أتنازل عن شيء. يسمحون لي بالمرور."
  },
  {
   "key": "A waiver? My secretary handles those. I am between secretaries.",
   "en": "A waiver? My secretary handles those. I am between secretaries.",
-  "text": "تنازل? سكرتيري يتولى هذه. أنا بين سكرتيرين."
+  "text": "تنازل؟ سكرتيري يتولى هذه. أنا بين سكرتيرين."
  },
  {
   "key": "An intake declaration? I don't arrive. I make an entrance, and this is an exit.",
   "en": "An intake declaration? I don't arrive. I make an entrance, and this is an exit.",
-  "text": "إقرار دخول? أنا لا أصل. أنا أدخل دخولا مهيبا, وهذا خروج."
+  "text": "إقرار دخول؟ أنا لا أصل. أنا أدخل دخولا مهيبا، وهذا خروج."
  },
  {
   "key": "A return order? I shall return when I choose. I have a booking for that.",
   "en": "A return order? I shall return when I choose. I have a booking for that.",
-  "text": "أمر عودة? سأعود عندما أشاء. عندي حجز لذلك."
+  "text": "أمر عودة؟ سأعود عندما أشاء. عندي حجز لذلك."
  },
  {
   "key": "The displaced are not required to carry a ticket. I checked. Twice.",
@@ -872,7 +872,7 @@
  {
   "key": "A ticket? The sky didn't give me time to pack. Nothing does.",
   "en": "A ticket? The sky didn't give me time to pack. Nothing does.",
-  "text": "تذكرة? السماء لم تمنحني وقتا لأحزم. لا شيء يمنحني."
+  "text": "تذكرة؟ السماء لم تمنحني وقتا لأحزم. لا شيء يمنحني."
  },
  {
   "key": "{0} waiver. Nobody asked. Nobody ever asks.",
@@ -887,12 +887,12 @@
  {
   "key": "Intake? I'm leaving. Leaving's the one thing I'm good at.",
   "en": "Intake? I'm leaving. Leaving's the one thing I'm good at.",
-  "text": "الدخول? أنا مغادر. المغادرة هي الشيء الوحيد الذي أجيده."
+  "text": "الدخول؟ أنا مغادر. المغادرة هي الشيء الوحيد الذي أجيده."
  },
  {
   "key": "A return order? I've got a return booking. We'll see.",
   "en": "A return order? I've got a return booking. We'll see.",
-  "text": "أمر عودة? عندي حجز عودة. سنرى."
+  "text": "أمر عودة؟ عندي حجز عودة. سنرى."
  },
  {
   "key": "A ticket lists what one carries. I carry only questions.",
@@ -902,472 +902,472 @@
  {
   "key": "A waiver? Can one waive what one never had?",
   "en": "A waiver? Can one waive what one never had?",
-  "text": "تنازل? هل يتنازل المرء عما لم يملكه قط?"
+  "text": "تنازل؟ هل يتنازل المرء عما لم يملكه قط؟"
  },
  {
   "key": "A ticket? What I carry is on {0} list. It is a method.",
   "en": "A ticket? What I carry is on [0:no] list. It is a method.",
-  "text": "تذكرة? {0} قائمة لما أحمله. إنه منهج."
+  "text": "تذكرة؟ {0} قائمة لما أحمله. إنه منهج."
  },
  {
   "key": "A waiver? One cannot waive a quantity one never had.",
   "en": "A waiver? One cannot waive a quantity one never had.",
-  "text": "تنازل? لا يمكن التنازل عن كمية لم يملكها المرء قط."
+  "text": "تنازل؟ لا يمكن التنازل عن كمية لم يملكها المرء قط."
  },
  {
   "key": "A ticket? I had tools. Did I have tools? I had tools.",
   "en": "A ticket? I had tools. Did I have tools? I had tools.",
-  "text": "تذكرة? كانت معي أدوات. هل كانت معي أدوات? كانت معي أدوات."
+  "text": "تذكرة؟ كانت معي أدوات. هل كانت معي أدوات؟ كانت معي أدوات."
  },
  {
   "key": "A waiver? I signed nothing. I sign nothing. Lawyers everywhere.",
   "en": "A waiver? I signed nothing. I sign nothing. Lawyers everywhere.",
-  "text": "تنازل? لم أوقع شيئا. لا أوقع شيئا. محامون في كل مكان."
+  "text": "تنازل؟ لم أوقع شيئا. لا أوقع شيئا. محامون في كل مكان."
  },
  {
   "key": "A ticket? I carry notebooks. They were in my other coat.",
   "en": "A ticket? I carry notebooks. They were in my other coat.",
-  "text": "تذكرة? أحمل دفاتر. كانت في معطفي الآخر."
+  "text": "تذكرة؟ أحمل دفاتر. كانت في معطفي الآخر."
  },
  {
   "key": "A waiver? I have sketched many machines. None for signing things.",
   "en": "A waiver? I have sketched many machines. None for signing things.",
-  "text": "تنازل? رسمت آلات كثيرة. ولا واحدة للتوقيع على الأشياء."
+  "text": "تنازل؟ رسمت آلات كثيرة. ولا واحدة للتوقيع على الأشياء."
  },
  {
   "key": "A ticket? My orchestra carries everything. My orchestra is not here.",
   "en": "A ticket? My orchestra carries everything. My orchestra is not here.",
-  "text": "تذكرة? أوركسترتي تحمل كل شيء. أوركسترتي ليست هنا."
+  "text": "تذكرة؟ أوركسترتي تحمل كل شيء. أوركسترتي ليست هنا."
  },
  {
   "key": "A waiver? I waive nothing. Ask any concert promoter.",
   "en": "A waiver? I waive nothing. Ask any concert promoter.",
-  "text": "تنازل? لا أتنازل عن شيء. اسأل أي منظم حفلات."
+  "text": "تنازل؟ لا أتنازل عن شيء. اسأل أي منظم حفلات."
  },
  {
   "key": "A ticket? I carried a pencil and a problem. Both are gone.",
   "en": "A ticket? I carried a pencil and a problem. Both are gone.",
-  "text": "تذكرة? حملت قلما ومسألة. كلاهما ضاع."
+  "text": "تذكرة؟ حملت قلما ومسألة. كلاهما ضاع."
  },
  {
   "key": "A waiver? Logically, I never agreed to anything.",
   "en": "A waiver? Logically, I never agreed to anything.",
-  "text": "تنازل? منطقيا, لم أوافق على شيء قط."
+  "text": "تنازل؟ منطقيا، لم أوافق على شيء قط."
  },
  {
   "key": "A ticket? Heavens, {0}. I came as I was. As one does.",
   "en": "A ticket? Heavens, [0:no]. I came as I was. As one does.",
-  "text": "تذكرة? يا إلهي, {0}. جئت كما أنا. كما يفعل المرء."
+  "text": "تذكرة؟ يا إلهي، {0}. جئت كما أنا. كما يفعل المرء."
  },
  {
   "key": "A waiver? {0} one asked me to sign anything. How rude of the sky.",
   "en": "A waiver? [0:No] one asked me to sign anything. How rude of the sky.",
-  "text": "تنازل? {0} أحد طلب مني التوقيع على شيء. ما أوقح السماء."
+  "text": "تنازل؟ {0} أحد طلب مني التوقيع على شيء. ما أوقح السماء."
  },
  {
   "key": "A ticket? Two hundred chariots and a very large statue of me.",
   "en": "A ticket? Two hundred chariots and a very large statue of me.",
-  "text": "تذكرة? مئتا عربة وتمثال ضخم جدا لي."
+  "text": "تذكرة؟ مئتا عربة وتمثال ضخم جدا لي."
  },
  {
   "key": "A waiver? I wrote the first peace treaty. I do not sign other people's.",
   "en": "A waiver? I wrote the first peace treaty. I do not sign other people's.",
-  "text": "تنازل? أنا كتبت أول معاهدة سلام. لا أوقع معاهدات غيري."
+  "text": "تنازل؟ أنا كتبت أول معاهدة سلام. لا أوقع معاهدات غيري."
  },
  {
   "key": "A ticket? A carpet. Do not ask what was in it.",
   "en": "A ticket? A carpet. Do not ask what was in it.",
-  "text": "تذكرة? سجادة. لا تسأل ما كان فيها."
+  "text": "تذكرة؟ سجادة. لا تسأل ما كان فيها."
  },
  {
   "key": "A waiver? I am a queen. I waive, I do not sign.",
   "en": "A waiver? I am a queen. I waive, I do not sign.",
-  "text": "تنازل? أنا ملكة. أتنازل ولا أوقع."
+  "text": "تنازل؟ أنا ملكة. أتنازل ولا أوقع."
  },
  {
   "key": "A ticket? A horse, a sword and a book of poetry.",
   "en": "A ticket? A horse, a sword and a book of poetry.",
-  "text": "تذكرة? حصان وسيف وكتاب شعر."
+  "text": "تذكرة؟ حصان وسيف وكتاب شعر."
  },
  {
   "key": "A waiver? I keep my word without one. It has been enough so far.",
   "en": "A waiver? I keep my word without one. It has been enough so far.",
-  "text": "تنازل? أفي بكلمتي دون واحد. وكان ذلك كافيا حتى الآن."
+  "text": "تنازل؟ أفي بكلمتي دون واحد. وكان ذلك كافيا حتى الآن."
  },
  {
   "key": "A ticket? One horse. His name is Bucephalus. He is outside.",
   "en": "A ticket? One horse. His name is Bucephalus. He is outside.",
-  "text": "تذكرة? حصان واحد. اسمه بوكيفالوس. هو في الخارج."
+  "text": "تذكرة؟ حصان واحد. اسمه بوكيفالوس. هو في الخارج."
  },
  {
   "key": "A waiver? I cut through knots. I do not sign them.",
   "en": "A waiver? I cut through knots. I do not sign them.",
-  "text": "تنازل? أنا أقطع العقد. لا أوقعها."
+  "text": "تنازل؟ أنا أقطع العقد. لا أوقعها."
  },
  {
   "key": "A ticket? Notes on animals, plants, stars and your desk.",
   "en": "A ticket? Notes on animals, plants, stars and your desk.",
-  "text": "تذكرة? ملاحظات عن الحيوانات والنباتات والنجوم ومكتبك."
+  "text": "تذكرة؟ ملاحظات عن الحيوانات والنباتات والنجوم ومكتبك."
  },
  {
   "key": "A waiver? First define the waiver. Then we may discuss it.",
   "en": "A waiver? First define the waiver. Then we may discuss it.",
-  "text": "تنازل? عرف التنازل أولا. ثم يمكننا مناقشته."
+  "text": "تنازل؟ عرف التنازل أولا. ثم يمكننا مناقشته."
  },
  {
   "key": "A ticket? Books of songs and rites. And my students' homework.",
   "en": "A ticket? Books of songs and rites. And my students' homework.",
-  "text": "تذكرة? كتب أغان وطقوس. وواجبات طلابي."
+  "text": "تذكرة؟ كتب أغان وطقوس. وواجبات طلابي."
  },
  {
   "key": "A waiver? Is it proper to waive one's duty? Let us think on it.",
   "en": "A waiver? Is it proper to waive one's duty? Let us think on it.",
-  "text": "تنازل? هل يليق بالمرء أن يتنازل عن واجبه? دعنا نفكر في ذلك."
+  "text": "تنازل؟ هل يليق بالمرء أن يتنازل عن واجبه؟ دعنا نفكر في ذلك."
  },
  {
   "key": "A ticket? Thirteen chapters on bamboo. Nothing else is needed.",
   "en": "A ticket? Thirteen chapters on bamboo. Nothing else is needed.",
-  "text": "تذكرة? ثلاثة عشر فصلا على الخيزران. لا حاجة إلى غيره."
+  "text": "تذكرة؟ ثلاثة عشر فصلا على الخيزران. لا حاجة إلى غيره."
  },
  {
   "key": "A waiver? The best victory is the one that needs {0} signature.",
   "en": "A waiver? The best victory is the one that needs [0:no] signature.",
-  "text": "تنازل? أفضل نصر هو الذي لا يحتاج إلى {0} توقيع."
+  "text": "تنازل؟ أفضل نصر هو الذي لا يحتاج إلى {0} توقيع."
  },
  {
   "key": "A ticket? Eight thousand clay soldiers. They are being made.",
   "en": "A ticket? Eight thousand clay soldiers. They are being made.",
-  "text": "تذكرة? ثمانية آلاف جندي من الطين. يجري صنعهم."
+  "text": "تذكرة؟ ثمانية آلاف جندي من الطين. يجري صنعهم."
  },
  {
   "key": "A waiver? I am searching for an elixir of life. Waivers are for others.",
   "en": "A waiver? I am searching for an elixir of life. Waivers are for others.",
-  "text": "تنازل? أبحث عن إكسير الحياة. التنازلات لغيري."
+  "text": "تنازل؟ أبحث عن إكسير الحياة. التنازلات لغيري."
  },
  {
   "key": "A ticket? Eight legions. They are waiting at the Rubicon.",
   "en": "A ticket? Eight legions. They are waiting at the Rubicon.",
-  "text": "تذكرة? ثمانية فيالق. تنتظر عند نهر روبيكون."
+  "text": "تذكرة؟ ثمانية فيالق. تنتظر عند نهر روبيكون."
  },
  {
   "key": "A waiver? The die is cast. I do not sign after the die.",
   "en": "A waiver? The die is cast. I do not sign after the die.",
-  "text": "تنازل? لقد ألقي النرد. لا أوقع بعد أن يلقى النرد."
+  "text": "تنازل؟ لقد ألقي النرد. لا أوقع بعد أن يلقى النرد."
  },
  {
   "key": "A ticket? A compass, a lever and a crown I must weigh.",
   "en": "A ticket? A compass, a lever and a crown I must weigh.",
-  "text": "تذكرة? بوصلة ورافعة وتاج يجب أن أزنه."
+  "text": "تذكرة؟ بوصلة ورافعة وتاج يجب أن أزنه."
  },
  {
   "key": "A waiver? Is it heavier than water? Let me check.",
   "en": "A waiver? Is it heavier than water? Let me check.",
-  "text": "تنازل? هل هو أثقل من الماء? دعني أتحقق."
+  "text": "تنازل؟ هل هو أثقل من الماء؟ دعني أتحقق."
  },
  {
   "key": "A ticket? Silk, spices and a gold tablet from the Khan.",
   "en": "A ticket? Silk, spices and a gold tablet from the Khan.",
-  "text": "تذكرة? حرير وتوابل ولوح ذهبي من الخان."
+  "text": "تذكرة؟ حرير وتوابل ولوح ذهبي من الخان."
  },
  {
   "key": "A waiver? At the Khan's court, a gold tablet was enough.",
   "en": "A waiver? At the Khan's court, a gold tablet was enough.",
-  "text": "تنازل? في بلاط الخان كان اللوح الذهبي يكفي."
+  "text": "تنازل؟ في بلاط الخان كان اللوح الذهبي يكفي."
  },
  {
   "key": "A ticket? A horse, a bow and an empire.",
   "en": "A ticket? A horse, a bow and an empire.",
-  "text": "تذكرة? حصان وقوس وإمبراطورية."
+  "text": "تذكرة؟ حصان وقوس وإمبراطورية."
  },
  {
   "key": "A waiver? My law is the Yassa. It has {0} waivers.",
   "en": "A waiver? My law is the Yassa. It has [0:no] waivers.",
-  "text": "تنازل? قانوني هو الياسا. ليس فيه {0} تنازلات."
+  "text": "تنازل؟ قانوني هو الياسا. ليس فيه {0} تنازلات."
  },
  {
   "key": "A ticket? One telescope and my notes on the moons of Jupiter.",
   "en": "A ticket? One telescope and my notes on the moons of Jupiter.",
-  "text": "تذكرة? تلسكوب واحد وملاحظاتي عن أقمار المشتري."
+  "text": "تذكرة؟ تلسكوب واحد وملاحظاتي عن أقمار المشتري."
  },
  {
   "key": "A waiver? I have had enough trouble signing things.",
   "en": "A waiver? I have had enough trouble signing things.",
-  "text": "تنازل? لقيت ما يكفي من المتاعب في التوقيع على الأشياء."
+  "text": "تنازل؟ لقيت ما يكفي من المتاعب في التوقيع على الأشياء."
  },
  {
   "key": "A ticket? Three thousand muskets. I fire them in rows.",
   "en": "A ticket? Three thousand muskets. I fire them in rows.",
-  "text": "تذكرة? ثلاثة آلاف بندقية. أطلقها في صفوف."
+  "text": "تذكرة؟ ثلاثة آلاف بندقية. أطلقها في صفوف."
  },
  {
   "key": "A waiver? I tore up the guild rules. I can tear up yours.",
   "en": "A waiver? I tore up the guild rules. I can tear up yours.",
-  "text": "تنازل? مزقت قواعد النقابة. أستطيع تمزيق قواعدكم."
+  "text": "تنازل؟ مزقت قواعد النقابة. أستطيع تمزيق قواعدكم."
  },
  {
   "key": "A ticket? Brushes, blocks and thirty-six views of a mountain.",
   "en": "A ticket? Brushes, blocks and thirty-six views of a mountain.",
-  "text": "تذكرة? فرش وقوالب وست وثلاثون لوحة لجبل."
+  "text": "تذكرة؟ فرش وقوالب وست وثلاثون لوحة لجبل."
  },
  {
   "key": "A waiver? I would rather draw one. Sign it? {0}.",
   "en": "A waiver? I would rather draw one. Sign it? [0:No].",
-  "text": "تنازل? أفضل أن أرسمه. أوقعه? {0}."
+  "text": "تنازل؟ أفضل أن أرسمه. أوقعه؟ {0}."
  },
  {
   "key": "A ticket? Our wardrobe. Three thousand gowns. Do not count them.",
   "en": "A ticket? Our wardrobe. Three thousand gowns. Do not count them.",
-  "text": "تذكرة? خزانتنا. ثلاثة آلاف ثوب. لا تعدها."
+  "text": "تذكرة؟ خزانتنا. ثلاثة آلاف ثوب. لا تعدها."
  },
  {
   "key": "A waiver? We sign charters, not waivers.",
   "en": "A waiver? We sign charters, not waivers.",
-  "text": "تنازل? نحن نوقع مواثيق, لا تنازلات."
+  "text": "تنازل؟ نحن نوقع مواثيق، لا تنازلات."
  },
  {
   "key": "A ticket? Principia, three books. A prism. One apple, eaten.",
   "en": "A ticket? Principia, three books. A prism. One apple, eaten.",
-  "text": "تذكرة? المبادئ, ثلاثة كتب. منشور زجاجي. تفاحة واحدة, مأكولة."
+  "text": "تذكرة؟ المبادئ، ثلاثة كتب. منشور زجاجي. تفاحة واحدة، مأكولة."
  },
  {
   "key": "A waiver? Every waiver has an equal and opposite clause.",
   "en": "A waiver? Every waiver has an equal and opposite clause.",
-  "text": "تنازل? لكل تنازل بند مساو له ومعاكس."
+  "text": "تنازل؟ لكل تنازل بند مساو له ومعاكس."
  },
  {
   "key": "A ticket? A Bible, in German, for everyone. And a hammer.",
   "en": "A ticket? A Bible, in German, for everyone. And a hammer.",
-  "text": "تذكرة? إنجيل بالألمانية للجميع. ومطرقة."
+  "text": "تذكرة؟ إنجيل بالألمانية للجميع. ومطرقة."
  },
  {
   "key": "A waiver? I read the small print. I wrote ninety-five objections.",
   "en": "A waiver? I read the small print. I wrote ninety-five objections.",
-  "text": "تنازل? أقرأ الخط الصغير. كتبت خمسة وتسعين اعتراضا."
+  "text": "تنازل؟ أقرأ الخط الصغير. كتبت خمسة وتسعين اعتراضا."
  },
  {
   "key": "A ticket? Sketchbooks. Many sketchbooks. One unfinished symphony.",
   "en": "A ticket? Sketchbooks. Many sketchbooks. One unfinished symphony.",
-  "text": "تذكرة? دفاتر رسم. كثير منها. وسيمفونية واحدة غير مكتملة."
+  "text": "تذكرة؟ دفاتر رسم. كثير منها. وسيمفونية واحدة غير مكتملة."
  },
  {
   "key": "A waiver? Rules do not apply to music. Or to me.",
   "en": "A waiver? Rules do not apply to music. Or to me.",
-  "text": "تنازل? القواعد لا تسري على الموسيقى. ولا علي."
+  "text": "تنازل؟ القواعد لا تسري على الموسيقى. ولا علي."
  },
  {
   "key": "A ticket? A manifesto. A short one. It is selling well.",
   "en": "A ticket? A manifesto. A short one. It is selling well.",
-  "text": "تذكرة? بيان. قصير. يباع جيدا."
+  "text": "تذكرة؟ بيان. قصير. يباع جيدا."
  },
  {
   "key": "A waiver? A worker waives nothing but his chains.",
   "en": "A waiver? A worker waives nothing but his chains.",
-  "text": "تنازل? العامل لا يتنازل إلا عن قيوده."
+  "text": "تنازل؟ العامل لا يتنازل إلا عن قيوده."
  },
  {
   "key": "A ticket? A stone with {0} laws on it. It is heavy.",
   "en": "A ticket? A stone with [0:282] laws on it. It is heavy.",
-  "text": "تذكرة? حجر عليه {0} قانونا. إنه ثقيل."
+  "text": "تذكرة؟ حجر عليه {0} قانونا. إنه ثقيل."
  },
  {
   "key": "A waiver? My laws waive a farmer's debt after a flood. Is this a flood?",
   "en": "A waiver? My laws waive a farmer's debt after a flood. Is this a flood?",
-  "text": "تنازل? قوانيني تسقط دين المزارع بعد الفيضان. هل هذا فيضان?"
+  "text": "تنازل؟ قوانيني تسقط دين المزارع بعد الفيضان. هل هذا فيضان؟"
  },
  {
   "key": "A ticket? A chisel, a mallet and a bad temper.",
   "en": "A ticket? A chisel, a mallet and a bad temper.",
-  "text": "تذكرة? إزميل ومطرقة ومزاج سيئ."
+  "text": "تذكرة؟ إزميل ومطرقة ومزاج سيئ."
  },
  {
   "key": "A waiver? I sign statues. Not {0}.",
   "en": "A waiver? I sign statues. Not [0:papers].",
-  "text": "تنازل? أوقع التماثيل. ليس {0}."
+  "text": "تنازل؟ أوقع التماثيل. ليس {0}."
  },
  {
   "key": "A ticket? A camera, a script and three hundred extras.",
   "en": "A ticket? A camera, a script and three hundred extras.",
-  "text": "تذكرة? كاميرا وسيناريو وثلاثمئة ممثل ثانوي."
+  "text": "تذكرة؟ كاميرا وسيناريو وثلاثمئة ممثل ثانوي."
  },
  {
   "key": "A waiver? My actors sign those. Before the arrows.",
   "en": "A waiver? My actors sign those. Before the arrows.",
-  "text": "تنازل? ممثلي يوقعون هذه. قبل السهام."
+  "text": "تنازل؟ ممثلي يوقعون هذه. قبل السهام."
  },
  {
   "key": "A ticket? A quill, some foolscap and three borrowed plots.",
   "en": "A ticket? A quill, some foolscap and three borrowed plots.",
-  "text": "تذكرة? ريشة وبعض الورق وثلاث حبكات مستعارة."
+  "text": "تذكرة؟ ريشة وبعض الورق وثلاث حبكات مستعارة."
  },
  {
   "key": "A waiver? To sign, or not to sign. I shall not.",
   "en": "A waiver? To sign, or not to sign. I shall not.",
-  "text": "تنازل? أن أوقع أو لا أوقع. لن أوقع."
+  "text": "تنازل؟ أن أوقع أو لا أوقع. لن أوقع."
  },
  {
   "key": "A ticket? Finches, beetles and eight volumes of notes.",
   "en": "A ticket? Finches, beetles and eight volumes of notes.",
-  "text": "تذكرة? عصافير وخنافس وثمانية مجلدات من الملاحظات."
+  "text": "تذكرة؟ عصافير وخنافس وثمانية مجلدات من الملاحظات."
  },
  {
   "key": "A waiver? I adapt. I shall manage without one.",
   "en": "A waiver? I adapt. I shall manage without one.",
-  "text": "تنازل? أنا أتكيف. سأدبر أمري بدونه."
+  "text": "تنازل؟ أنا أتكيف. سأدبر أمري بدونه."
  },
  {
   "key": "A ticket? A violin, a pipe and a blackboard of sums.",
   "en": "A ticket? A violin, a pipe and a blackboard of sums.",
-  "text": "تذكرة? كمان وغليون وسبورة مليئة بالمسائل."
+  "text": "تذكرة؟ كمان وغليون وسبورة مليئة بالمسائل."
  },
  {
   "key": "A waiver? I waive only my socks. I never wear them.",
   "en": "A waiver? I waive only my socks. I never wear them.",
-  "text": "تنازل? أتنازل عن جواربي فقط. لا ألبسها أبدا."
+  "text": "تنازل؟ أتنازل عن جواربي فقط. لا ألبسها أبدا."
  },
  {
   "key": "A ticket? I have the queen's word. It is better.",
   "en": "A ticket? I have the queen's word. It is better.",
-  "text": "تذكرة? عندي كلمة الملكة. وهي أفضل."
+  "text": "تذكرة؟ عندي كلمة الملكة. وهي أفضل."
  },
  {
   "key": "A waiver? I build things to last. I do not waive.",
   "en": "A waiver? I build things to last. I do not waive.",
-  "text": "تنازل? أبني أشياء تدوم. لا أتنازل."
+  "text": "تنازل؟ أبني أشياء تدوم. لا أتنازل."
  },
  {
   "key": "A ticket? Persuade me that I need one.",
   "en": "A ticket? Persuade me that I need one.",
-  "text": "تذكرة? أقنعني بأنني أحتاج إليها."
+  "text": "تذكرة؟ أقنعني بأنني أحتاج إليها."
  },
  {
   "key": "A waiver? I waive nothing until I hear the argument.",
   "en": "A waiver? I waive nothing until I hear the argument.",
-  "text": "تنازل? لا أتنازل عن شيء حتى أسمع الحجة."
+  "text": "تنازل؟ لا أتنازل عن شيء حتى أسمع الحجة."
  },
  {
   "key": "A ticket? It is not in any register I keep.",
   "en": "A ticket? It is not in any register I keep.",
-  "text": "تذكرة? ليست في أي سجل أحتفظ به."
+  "text": "تذكرة؟ ليست في أي سجل أحتفظ به."
  },
  {
   "key": "A waiver? I sign only what I have read twice.",
   "en": "A waiver? I sign only what I have read twice.",
-  "text": "تنازل? لا أوقع إلا ما قرأته مرتين."
+  "text": "تنازل؟ لا أوقع إلا ما قرأته مرتين."
  },
  {
   "key": "A ticket? I sing for my supper, not for paper.",
   "en": "A ticket? I sing for my supper, not for paper.",
-  "text": "تذكرة? أغني لقاء عشائي, لا لقاء ورقة."
+  "text": "تذكرة؟ أغني لقاء عشائي، لا لقاء ورقة."
  },
  {
   "key": "A waiver? Sing it to me and I may sign.",
   "en": "A waiver? Sing it to me and I may sign.",
-  "text": "تنازل? غنه لي وقد أوقع."
+  "text": "تنازل؟ غنه لي وقد أوقع."
  },
  {
   "key": "A ticket? My pupils have tickets. I have a book.",
   "en": "A ticket? My pupils have tickets. I have a book.",
-  "text": "تذكرة? تلاميذي معهم تذاكر. أنا معي كتاب."
+  "text": "تذكرة؟ تلاميذي معهم تذاكر. أنا معي كتاب."
  },
  {
   "key": "A waiver? I have read worse contracts. Not many.",
   "en": "A waiver? I have read worse contracts. Not many.",
-  "text": "تنازل? قرأت عقودا أسوأ. ليس كثيرا."
+  "text": "تنازل؟ قرأت عقودا أسوأ. ليس كثيرا."
  },
  {
   "key": "A ticket? Leonardo never asked me for a ticket.",
   "en": "A ticket? Leonardo never asked me for a ticket.",
-  "text": "تذكرة? ليوناردو لم يطلب مني تذكرة قط."
+  "text": "تذكرة؟ ليوناردو لم يطلب مني تذكرة قط."
  },
  {
   "key": "A waiver? For the ermine too? It cannot hold a pen.",
   "en": "A waiver? For the ermine too? It cannot hold a pen.",
-  "text": "تنازل? وللقاقم أيضا? لا يستطيع إمساك قلم."
+  "text": "تنازل؟ وللقاقم أيضا؟ لا يستطيع إمساك قلم."
  },
  {
   "key": "A ticket? My ticket is a ferry to the islands.",
   "en": "A ticket? My ticket is a ferry to the islands.",
-  "text": "تذكرة? تذكرتي عبارة إلى الجزر."
+  "text": "تذكرة؟ تذكرتي عبارة إلى الجزر."
  },
  {
   "key": "A waiver? I waive the shade. I keep the sun.",
   "en": "A waiver? I waive the shade. I keep the sun.",
-  "text": "تنازل? أتنازل عن الظل. وأحتفظ بالشمس."
+  "text": "تنازل؟ أتنازل عن الظل. وأحتفظ بالشمس."
  },
  {
   "key": "A ticket? I make tickets. People queue for them.",
   "en": "A ticket? I make tickets. People queue for them.",
-  "text": "تذكرة? أنا أصنع التذاكر. الناس يقفون في طابور لأجلها."
+  "text": "تذكرة؟ أنا أصنع التذاكر. الناس يقفون في طابور لأجلها."
  },
  {
   "key": "A waiver? I sign it if you appear in my film.",
   "en": "A waiver? I sign it if you appear in my film.",
-  "text": "تنازل? أوقعه إن ظهرت في فيلمي."
+  "text": "تنازل؟ أوقعه إن ظهرت في فيلمي."
  },
  {
   "key": "A ticket? A particle needs {0} ticket. Neither do I.",
   "en": "A ticket? A particle needs [0:no] ticket. Neither do I.",
-  "text": "تذكرة? الجسيم يحتاج {0} تذكرة. وأنا كذلك."
+  "text": "تذكرة؟ الجسيم يحتاج {0} تذكرة. وأنا كذلك."
  },
  {
   "key": "A waiver? Show me the data first.",
   "en": "A waiver? Show me the data first.",
-  "text": "تنازل? أرني البيانات أولا."
+  "text": "تنازل؟ أرني البيانات أولا."
  },
  {
   "key": "A ticket? I broke the old rules. I can break this one.",
   "en": "A ticket? I broke the old rules. I can break this one.",
-  "text": "تذكرة? كسرت القواعد القديمة. أستطيع كسر هذه."
+  "text": "تذكرة؟ كسرت القواعد القديمة. أستطيع كسر هذه."
  },
  {
   "key": "A waiver? I sign in free verse only.",
   "en": "A waiver? I sign in free verse only.",
-  "text": "تنازل? أوقع بالشعر الحر فقط."
+  "text": "تنازل؟ أوقع بالشعر الحر فقط."
  },
  {
   "key": "A ticket? I left Berlin once without one.",
   "en": "A ticket? I left Berlin once without one.",
-  "text": "تذكرة? غادرت برلين مرة دون واحدة."
+  "text": "تذكرة؟ غادرت برلين مرة دون واحدة."
  },
  {
   "key": "A waiver? I read the small print. It matters.",
   "en": "A waiver? I read the small print. It matters.",
-  "text": "تنازل? أقرأ الخط الصغير. إنه مهم."
+  "text": "تنازل؟ أقرأ الخط الصغير. إنه مهم."
  },
  {
   "key": "A ticket? I have a poem. Will you take a poem?",
   "en": "A ticket? I have a poem. Will you take a poem?",
-  "text": "تذكرة? عندي قصيدة. هل تقبل قصيدة?"
+  "text": "تذكرة؟ عندي قصيدة. هل تقبل قصيدة؟"
  },
  {
   "key": "A waiver? I waive the drought. Give me the rain.",
   "en": "A waiver? I waive the drought. Give me the rain.",
-  "text": "تنازل? أتنازل عن الجفاف. أعطني المطر."
+  "text": "تنازل؟ أتنازل عن الجفاف. أعطني المطر."
  },
  {
   "key": "A ticket? I translated one in Paris. It said {0}.",
   "en": "A ticket? I translated one in Paris. It said [0:no].",
-  "text": "تذكرة? ترجمت واحدة في باريس. كانت تقول {0}."
+  "text": "تذكرة؟ ترجمت واحدة في باريس. كانت تقول {0}."
  },
  {
   "key": "A waiver? Give me a minute. I will translate it first.",
   "en": "A waiver? Give me a minute. I will translate it first.",
-  "text": "تنازل? أمهلني دقيقة. سأترجمه أولا."
+  "text": "تنازل؟ أمهلني دقيقة. سأترجمه أولا."
  },
  {
   "key": "A ticket? Why? Why do I need it? Why?",
   "en": "A ticket? Why? Why do I need it? Why?",
-  "text": "تذكرة? لماذا? لماذا أحتاج إليها? لماذا?"
+  "text": "تذكرة؟ لماذا؟ لماذا أحتاج إليها؟ لماذا؟"
  },
  {
   "key": "A waiver? Five questions first. Then I sign.",
   "en": "A waiver? Five questions first. Then I sign.",
-  "text": "تنازل? خمسة أسئلة أولا. ثم أوقع."
+  "text": "تنازل؟ خمسة أسئلة أولا. ثم أوقع."
  },
  {
   "key": "It's a Premium unit, I don't need one.",
   "en": "It's a Premium unit, I don't need one.",
-  "text": "هذه وحدة مميزة, لا أحتاج إلى واحد."
+  "text": "هذه وحدة مميزة، لا أحتاج إلى واحد."
  },
  {
   "key": "I... didn't get round to that one.",
@@ -1377,27 +1377,27 @@
  {
   "key": "A ticket? I was pulled out of my own time. I didn't pack.",
   "en": "A ticket? I was pulled out of my own time. I didn't pack.",
-  "text": "تذكرة? انتزعت من زمني. لم أحزم شيئا."
+  "text": "تذكرة؟ انتزعت من زمني. لم أحزم شيئا."
  },
  {
   "key": "A waiver? Nobody asked me anything before the sky opened.",
   "en": "A waiver? Nobody asked me anything before the sky opened.",
-  "text": "تنازل? لم يسألني أحد شيئا قبل أن تنفتح السماء."
+  "text": "تنازل؟ لم يسألني أحد شيئا قبل أن تنفتح السماء."
  },
  {
   "key": "An intake declaration? I'm leaving, not arriving.",
   "en": "An intake declaration? I'm leaving, not arriving.",
-  "text": "إقرار دخول? أنا مغادر, لا قادم."
+  "text": "إقرار دخول؟ أنا مغادر، لا قادم."
  },
  {
   "key": "A return order? I have a return booking. Is that the same thing?",
   "en": "A return order? I have a return booking. Is that the same thing?",
-  "text": "أمر عودة? عندي حجز عودة. هل هو الشيء نفسه?"
+  "text": "أمر عودة؟ عندي حجز عودة. هل هو الشيء نفسه؟"
  },
  {
   "key": "I read one sneeze in the past can delete a whole family tree. Is that true?",
   "en": "I read one sneeze in the past can delete a whole family tree. Is that true?",
-  "text": "قرأت أن عطسة واحدة في الماضي قد تمحو شجرة عائلة كاملة. هل هذا صحيح?"
+  "text": "قرأت أن عطسة واحدة في الماضي قد تمحو شجرة عائلة كاملة. هل هذا صحيح؟"
  },
  {
   "key": "My whole block got frozen in default! Everyone's {0} all day now! So cosy!",
@@ -1412,7 +1412,7 @@
  {
   "key": "The maglev was late. So was my pay. So, apparently, was my birth.",
   "en": "The maglev was late. So was my pay. So, apparently, was my birth.",
-  "text": "القطار المغناطيسي تأخر. وراتبي تأخر. وكذلك, على ما يبدو, ولادتي."
+  "text": "القطار المغناطيسي تأخر. وراتبي تأخر. وكذلك، على ما يبدو، ولادتي."
  },
  {
   "key": "My business in Strasbourg is private. It involves letters. Movable ones.",
@@ -1442,12 +1442,12 @@
  {
   "key": "The intake hall has {0} windows. Is the sky still up there? Is it staying up?",
   "en": "The intake hall has [0:no] windows. Is the sky still up there? Is it staying up?",
-  "text": "قاعة الاستقبال فيها {0} نوافذ. هل السماء ما زالت فوق? هل ستبقى فوق?"
+  "text": "قاعة الاستقبال فيها {0} نوافذ. هل السماء ما زالت فوق؟ هل ستبقى فوق؟"
  },
  {
   "key": "The intake hall has free soup! Grey soup, but free!",
   "en": "The intake hall has free soup! Grey soup, but free!",
-  "text": "قاعة الاستقبال فيها حساء مجاني! حساء رمادي, لكنه مجاني!"
+  "text": "قاعة الاستقبال فيها حساء مجاني! حساء رمادي، لكنه مجاني!"
  },
  {
   "key": "The maglev had {0} first class. I stood. Like a statue. A noble one.",
@@ -1482,32 +1482,32 @@
  {
   "key": "Your stamp moves on a lever. Have you thought of adding wings?",
   "en": "Your stamp moves on a lever. Have you thought of adding wings?",
-  "text": "ختمكم يتحرك بذراع. هل فكرت في إضافة أجنحة?"
+  "text": "ختمكم يتحرك بذراع. هل فكرت في إضافة أجنحة؟"
  },
  {
   "key": "Your hall is quiet. On a Thursday at {0}, the streets would be quieter.",
   "en": "Your hall is quiet. On a Thursday at [0:home], the streets would be quieter.",
-  "text": "قاعتكم هادئة. في يوم خميس في {0}, تكون الشوارع أهدأ."
+  "text": "قاعتكم هادئة. في يوم خميس في {0}، تكون الشوارع أهدأ."
  },
  {
   "key": "Are you following a list of instructions? A machine could do that. Sorry.",
   "en": "Are you following a list of instructions? A machine could do that. Sorry.",
-  "text": "هل تتبع قائمة تعليمات? آلة تستطيع فعل ذلك. آسف."
+  "text": "هل تتبع قائمة تعليمات؟ آلة تستطيع فعل ذلك. آسف."
  },
  {
   "key": "An engine could weave numbers the way a loom weaves silk. Isn't that thrilling?",
   "en": "An engine could weave numbers the way a loom weaves silk. Isn't that thrilling?",
-  "text": "محرك يستطيع نسج الأرقام كما يحيك النول الحرير. أليس هذا مثيرا?"
+  "text": "محرك يستطيع نسج الأرقام كما يحيك النول الحرير. أليس هذا مثيرا؟"
  },
  {
   "key": "Your hall is very modest. Have you considered colossal statues of yourself?",
   "en": "Your hall is very modest. Have you considered colossal statues of yourself?",
-  "text": "قاعتكم متواضعة جدا. هل فكرت في تماثيل ضخمة لنفسك?"
+  "text": "قاعتكم متواضعة جدا. هل فكرت في تماثيل ضخمة لنفسك؟"
  },
  {
   "key": "Your hall lacks gold. And a throne. And me, in a moment.",
   "en": "Your hall lacks gold. And a throne. And me, in a moment.",
-  "text": "قاعتكم ينقصها الذهب. وعرش. وأنا, بعد قليل."
+  "text": "قاعتكم ينقصها الذهب. وعرش. وأنا، بعد قليل."
  },
  {
   "key": "Your clerks work hard. In my camp, they would eat first.",
@@ -1517,7 +1517,7 @@
  {
   "key": "How far does your hall go? Is there more world after the door?",
   "en": "How far does your hall go? Is there more world after the door?",
-  "text": "إلى أين تمتد قاعتكم? هل هناك عالم آخر بعد الباب?"
+  "text": "إلى أين تمتد قاعتكم؟ هل هناك عالم آخر بعد الباب؟"
  },
  {
   "key": "I count nine kinds of traveller in your queue. I may be wrong. There may be ten.",
@@ -1557,12 +1557,12 @@
  {
   "key": "Your hall has {0} horses. How do your messages travel?",
   "en": "Your hall has [0:no] horses. How do your messages travel?",
-  "text": "قاعتكم فيها {0} خيول. كيف تسافر رسائلكم?"
+  "text": "قاعتكم فيها {0} خيول. كيف تسافر رسائلكم؟"
  },
  {
   "key": "From here I could see Jupiter's moons, if you opened a window. Do you have a window?",
   "en": "From here I could see Jupiter's moons, if you opened a window. Do you have a window?",
-  "text": "من هنا أستطيع رؤية أقمار المشتري, لو فتحت نافذة. هل عندك نافذة?"
+  "text": "من هنا أستطيع رؤية أقمار المشتري، لو فتحت نافذة. هل عندك نافذة؟"
  },
  {
   "key": "Your hall has {0} tower. A tower is how people know who is in charge.",
@@ -1597,7 +1597,7 @@
  {
   "key": "Who owns this desk? You work it. Interesting. Very interesting.",
   "en": "Who owns this desk? You work it. Interesting. Very interesting.",
-  "text": "من يملك هذا المكتب? أنت تعمل عليه. مثير. مثير جدا."
+  "text": "من يملك هذا المكتب؟ أنت تعمل عليه. مثير. مثير جدا."
  },
  {
   "key": "Your queue needs a law. I have drafted one. It is number {0}.",
@@ -1617,12 +1617,12 @@
  {
   "key": "A queue of strangers, each with a story. I could get three plays from this hall.",
   "en": "A queue of strangers, each with a story. I could get three plays from this hall.",
-  "text": "طابور من الغرباء, ولكل واحد حكاية. أستطيع أن أكتب ثلاث مسرحيات من هذه القاعة."
+  "text": "طابور من الغرباء، ولكل واحد حكاية. أستطيع أن أكتب ثلاث مسرحيات من هذه القاعة."
  },
  {
   "key": "Your queue has adapted to its desk. Remarkable. May I take notes?",
   "en": "Your queue has adapted to its desk. Remarkable. May I take notes?",
-  "text": "طابوركم تكيف مع مكتبه. مذهل. هل أدون ملاحظات?"
+  "text": "طابوركم تكيف مع مكتبه. مذهل. هل أدون ملاحظات؟"
  },
  {
   "key": "Your clock is slow. Or you are moving. It is hard to say.",
@@ -1657,7 +1657,7 @@
  {
   "key": "Your columns are thin. Who designed this hall? I have questions.",
   "en": "Your columns are thin. Who designed this hall? I have questions.",
-  "text": "أعمدتكم رفيعة. من صمم هذه القاعة? عندي أسئلة."
+  "text": "أعمدتكم رفيعة. من صمم هذه القاعة؟ عندي أسئلة."
  },
  {
   "key": "Your queue is a democracy. Everyone waits the same. I approve.",
@@ -1667,7 +1667,7 @@
  {
   "key": "Your record has a stroke missing here. May I correct it?",
   "en": "Your record has a stroke missing here. May I correct it?",
-  "text": "ينقص سجلك خط هنا. هل أصححه?"
+  "text": "ينقص سجلك خط هنا. هل أصححه؟"
  },
  {
   "key": "Your hall has a good echo. I could fill it in one verse.",
@@ -1677,27 +1677,27 @@
  {
   "key": "Do you read poetry at this desk? You should. It helps.",
   "en": "Do you read poetry at this desk? You should. It helps.",
-  "text": "هل تقرأ الشعر على هذا المكتب? يجب أن تفعل. إنه يساعد."
+  "text": "هل تقرأ الشعر على هذا المكتب؟ يجب أن تفعل. إنه يساعد."
  },
  {
   "key": "Your hall would suit a salon. Poets left, philosophers right.",
   "en": "Your hall would suit a salon. Poets left, philosophers right.",
-  "text": "قاعتكم تصلح لصالون. الشعراء على اليسار, والفلاسفة على اليمين."
+  "text": "قاعتكم تصلح لصالون. الشعراء على اليسار، والفلاسفة على اليمين."
  },
  {
   "key": "This hall has {0} sunlight. How do you work without the sun?",
   "en": "This hall has [0:no] sunlight. How do you work without the sun?",
-  "text": "في هذه القاعة {0} ضوء شمس. كيف تعمل بدون الشمس?"
+  "text": "في هذه القاعة {0} ضوء شمس. كيف تعمل بدون الشمس؟"
  },
  {
   "key": "That lamp! That queue! Hold still, it is a perfect shot.",
   "en": "That lamp! That queue! Hold still, it is a perfect shot.",
-  "text": "هذا المصباح! هذا الطابور! ثبت مكانك, إنها لقطة مثالية."
+  "text": "هذا المصباح! هذا الطابور! ثبت مكانك، إنها لقطة مثالية."
  },
  {
   "key": "Your hall hums. I hear a frequency. Is it shielded?",
   "en": "Your hall hums. I hear a frequency. Is it shielded?",
-  "text": "قاعتكم تطن. أسمع ترددا. هل هو معزول?"
+  "text": "قاعتكم تطن. أسمع ترددا. هل هو معزول؟"
  },
  {
   "key": "Your rules have a metre. Some lines are too long for it.",
@@ -1707,12 +1707,12 @@
  {
   "key": "Your stamp hits with some force. Have you measured it?",
   "en": "Your stamp hits with some force. Have you measured it?",
-  "text": "ختمكم يضرب بقوة. هل قستها?"
+  "text": "ختمكم يضرب بقوة. هل قستها؟"
  },
  {
   "key": "Does it rain here? It should. Everything grows with rain.",
   "en": "Does it rain here? It should. Everything grows with rain.",
-  "text": "هل تمطر هنا? يجب أن تمطر. كل شيء ينمو بالمطر."
+  "text": "هل تمطر هنا؟ يجب أن تمطر. كل شيء ينمو بالمطر."
  },
  {
   "key": "I can translate your forms. All of them. Into five languages.",
@@ -1732,7 +1732,7 @@
  {
   "key": "Two years of saving, and the credit company paid the rest. So kind of them.",
   "en": "Two years of saving, and the credit company paid the rest. So kind of them.",
-  "text": "سنتان من الادخار, وشركة الائتمان دفعت الباقي. لطف منهم."
+  "text": "سنتان من الادخار، وشركة الائتمان دفعت الباقي. لطف منهم."
  },
  {
   "key": "They say the past has fresh air. And fourteen-hour shifts.",
@@ -1772,7 +1772,7 @@
  {
   "key": "Everyone argues in the agora, and nobody agrees.",
   "en": "Everyone argues in the agora, and nobody agrees.",
-  "text": "الجميع يتجادل في الساحة, ولا أحد يتفق."
+  "text": "الجميع يتجادل في الساحة، ولا أحد يتفق."
  },
  {
   "key": "The young king wants to march east. Everyone else wants to go {0}.",
@@ -1782,7 +1782,7 @@
  {
   "key": "The Senate talks, the legions march.",
   "en": "The Senate talks, the legions march.",
-  "text": "مجلس الشيوخ يتكلم, والفيالق تزحف."
+  "text": "مجلس الشيوخ يتكلم، والفيالق تزحف."
  },
  {
   "key": "The old man by the harbour keeps shouting in the bath. Nobody minds any more.",
@@ -1807,7 +1807,7 @@
  {
   "key": "They have standardised the cart axles. Next, they say, the jokes.",
   "en": "They have standardised the cart axles. Next, they say, the jokes.",
-  "text": "وحدوا محاور العربات. وبعدها, كما يقولون, النكات."
+  "text": "وحدوا محاور العربات. وبعدها، كما يقولون، النكات."
  },
  {
   "key": "A rider passed through with a message from three thousand miles away. He was not even tired.",
@@ -1842,7 +1842,7 @@
  {
   "key": "The harvest was good this year, thanks be to the gods.",
   "en": "The harvest was good this year, thanks be to the gods.",
-  "text": "كان الحصاد جيدا هذا العام, والشكر للآلهة."
+  "text": "كان الحصاد جيدا هذا العام، والشكر للآلهة."
  },
  {
   "key": "The roads are safe, as long as you travel by day.",
@@ -1852,7 +1852,7 @@
  {
   "key": "The new temple is finished, and they are already planning a bigger one.",
   "en": "The new temple is finished, and they are already planning a bigger one.",
-  "text": "اكتمل المعبد الجديد, وهم يخططون أصلا لمعبد أكبر."
+  "text": "اكتمل المعبد الجديد، وهم يخططون أصلا لمعبد أكبر."
  },
  {
   "key": "The king's messengers ride faster every year.",
@@ -1892,7 +1892,7 @@
  {
   "key": "Every week a new pamphlet, every month a new war.",
   "en": "Every week a new pamphlet, every month a new war.",
-  "text": "كل أسبوع نشرة جديدة, وكل شهر حرب جديدة."
+  "text": "كل أسبوع نشرة جديدة، وكل شهر حرب جديدة."
  },
  {
   "key": "The post rides faster than ever.",
@@ -1922,7 +1922,7 @@
  {
   "key": "Concerts every night, and revolutions every other week.",
   "en": "Concerts every night, and revolutions every other week.",
-  "text": "حفلات موسيقية كل ليلة, وثورات كل أسبوعين."
+  "text": "حفلات موسيقية كل ليلة، وثورات كل أسبوعين."
  },
  {
   "key": "The coffee houses are louder than the courts.",
@@ -1942,7 +1942,7 @@
  {
   "key": "The news never stops, day or night.",
   "en": "The news never stops, day or night.",
-  "text": "الأخبار لا تتوقف, ليلا ونهارا."
+  "text": "الأخبار لا تتوقف، ليلا ونهارا."
  },
  {
   "key": "Everything is on the radio now.",
@@ -1972,7 +1972,7 @@
  {
   "key": "Oh, lovely! I knew we'd get on.",
   "en": "Oh, lovely! I knew we'd get on.",
-  "text": "أوه, رائع! علمت أننا سنتفاهم."
+  "text": "أوه، رائع! علمت أننا سنتفاهم."
  },
  {
   "key": "I'll tell everyone how thorough you were.",
@@ -1982,12 +1982,12 @@
  {
   "key": "Denied? But I told you everything!",
   "en": "Denied? But I told you everything!",
-  "text": "مرفوض? لكنني أخبرتك بكل شيء!"
+  "text": "مرفوض؟ لكنني أخبرتك بكل شيء!"
  },
  {
   "key": "My whole life story, and for what?",
   "en": "My whole life story, and for what?",
-  "text": "قصة حياتي كلها, ولأي شيء?"
+  "text": "قصة حياتي كلها، ولأي شيء؟"
  },
  {
   "key": "Fair enough. You're good at this.",
@@ -2042,7 +2042,7 @@
  {
   "key": "Oh, thank goodness.",
   "en": "Oh, thank goodness.",
-  "text": "أوه, الحمد لله."
+  "text": "أوه، الحمد لله."
  },
  {
   "key": "Now I can worry about the actual trip.",
@@ -2052,7 +2052,7 @@
  {
   "key": "Really? Oh. Oh good.",
   "en": "Really? Oh. Oh good.",
-  "text": "حقا? أوه. أوه, جيد."
+  "text": "حقا؟ أوه. أوه، جيد."
  },
  {
   "key": "I'm going to go before you change your mind.",
@@ -2062,12 +2062,12 @@
  {
   "key": "Denied? What did I do? What did I do?",
   "en": "Denied? What did I do? What did I do?",
-  "text": "مرفوض? ماذا فعلت? ماذا فعلت?"
+  "text": "مرفوض؟ ماذا فعلت؟ ماذا فعلت؟"
  },
  {
   "key": "Is it on my record now? It's on my record.",
   "en": "Is it on my record now? It's on my record.",
-  "text": "هل هو في سجلي الآن? إنه في سجلي."
+  "text": "هل هو في سجلي الآن؟ إنه في سجلي."
  },
  {
   "key": "I knew it. I knew you'd know.",
@@ -2077,7 +2077,7 @@
  {
   "key": "I'm so sorry. Is sorry allowed?",
   "en": "I'm so sorry. Is sorry allowed?",
-  "text": "آسف جدا. هل الأسف مسموح?"
+  "text": "آسف جدا. هل الأسف مسموح؟"
  },
  {
   "key": "Approved! Best day ever!",
@@ -2092,7 +2092,7 @@
  {
   "key": "Approved! See? Positive thinking works!",
   "en": "Approved! See? Positive thinking works!",
-  "text": "مقبول! أرأيت? التفكير الإيجابي ينجح!"
+  "text": "مقبول! أرأيت؟ التفكير الإيجابي ينجح!"
  },
  {
   "key": "Tell your friends!",
@@ -2147,7 +2147,7 @@
  {
   "key": "Well, my lawyer's lawyer. We share one.",
   "en": "Well, my lawyer's lawyer. We share one.",
-  "text": "حسنا, محامي محاميي. نتشارك واحدا."
+  "text": "حسنا، محامي محاميي. نتشارك واحدا."
  },
  {
   "key": "How very dull of you.",
@@ -2182,7 +2182,7 @@
  {
   "key": "On what grounds? Cite the regulation.",
   "en": "On what grounds? Cite the regulation.",
-  "text": "على أي أساس? اذكر المادة."
+  "text": "على أي أساس؟ اذكر المادة."
  },
  {
   "key": "I'll be filing a complaint. In triplicate.",
@@ -2237,12 +2237,12 @@
  {
   "key": "Same time tomorrow, then.",
   "en": "Same time tomorrow, then.",
-  "text": "في الوقت نفسه غدا, إذن."
+  "text": "في الوقت نفسه غدا، إذن."
  },
  {
   "key": "Closed? How exciting!",
   "en": "Closed? How exciting!",
-  "text": "مغلق? كم هذا مثير!"
+  "text": "مغلق؟ كم هذا مثير!"
  },
  {
   "key": "Like a secret!",
@@ -2252,12 +2252,12 @@
  {
   "key": "What's wrong with my outfit?",
   "en": "What's wrong with my outfit?",
-  "text": "ما المشكلة في ملابسي?"
+  "text": "ما المشكلة في ملابسي؟"
  },
  {
   "key": "Is it the hat? It's the hat, isn't it.",
   "en": "Is it the hat? It's the hat, isn't it.",
-  "text": "هل هي القبعة? إنها القبعة, أليس كذلك."
+  "text": "هل هي القبعة؟ إنها القبعة، أليس كذلك."
  },
  {
   "key": "Fine. Keep it.",
@@ -2272,7 +2272,7 @@
  {
   "key": "Wrong day? I've been telling everyone it's today!",
   "en": "Wrong day? I've been telling everyone it's today!",
-  "text": "يوم خاطئ? كنت أقول للجميع إنه اليوم!"
+  "text": "يوم خاطئ؟ كنت أقول للجميع إنه اليوم!"
  },
  {
   "key": "I'll have to tell them all again.",
@@ -2282,7 +2282,7 @@
  {
   "key": "Forged? That's such a strong word.",
   "en": "Forged? That's such a strong word.",
-  "text": "مزورة? كلمة قوية جدا."
+  "text": "مزورة؟ كلمة قوية جدا."
  },
  {
   "key": "I'd say decorated.",
@@ -2297,7 +2297,7 @@
  {
   "key": "Refund?",
   "en": "Refund?",
-  "text": "استرداد المبلغ?"
+  "text": "استرداد المبلغ؟"
  },
  {
   "key": "Frozen. Of course.",
@@ -2307,12 +2307,12 @@
  {
   "key": "Who do I bill?",
   "en": "Who do I bill?",
-  "text": "على من أرسل الفاتورة?"
+  "text": "على من أرسل الفاتورة؟"
  },
  {
   "key": "Keep it, then.",
   "en": "Keep it, then.",
-  "text": "احتفظ بها, إذن."
+  "text": "احتفظ بها، إذن."
  },
  {
   "key": "Was a gift anyway.",
@@ -2322,7 +2322,7 @@
  {
   "key": "Closed? Is it dangerous? Is that why?",
   "en": "Closed? Is it dangerous? Is that why?",
-  "text": "مغلق? هل هو خطير? هل هذا هو السبب?"
+  "text": "مغلق؟ هل هو خطير؟ هل هذا هو السبب؟"
  },
  {
   "key": "I knew it was dangerous.",
@@ -2332,17 +2332,17 @@
  {
   "key": "Expired? When? Just now? Things expire just now?",
   "en": "Expired? When? Just now? Things expire just now?",
-  "text": "منتهي? متى? الآن? هل تنتهي الأشياء الآن?"
+  "text": "منتهي؟ متى؟ الآن؟ هل تنتهي الأشياء الآن؟"
  },
  {
   "key": "What else has expired?",
   "en": "What else has expired?",
-  "text": "ماذا انتهى أيضا?"
+  "text": "ماذا انتهى أيضا؟"
  },
  {
   "key": "Frozen? Like ice cream!",
   "en": "Frozen? Like ice cream!",
-  "text": "مجمد? مثل المثلجات!"
+  "text": "مجمد؟ مثل المثلجات!"
  },
  {
   "key": "I'll wait for it to thaw!",
@@ -2352,7 +2352,7 @@
  {
   "key": "Closed? To me?",
   "en": "Closed? To me?",
-  "text": "مغلق? في وجهي?"
+  "text": "مغلق؟ في وجهي؟"
  },
  {
   "key": "Reopen it.",
@@ -2362,7 +2362,7 @@
  {
   "key": "Incomplete? I am complete.",
   "en": "Incomplete? I am complete.",
-  "text": "ناقص? أنا كامل."
+  "text": "ناقص؟ أنا كامل."
  },
  {
   "key": "The {0} are your problem.",
@@ -2372,7 +2372,7 @@
  {
   "key": "Wrong date? Impossible. I checked the calendar.",
   "en": "Wrong date? Impossible. I checked the calendar.",
-  "text": "تاريخ خاطئ? مستحيل. راجعت التقويم."
+  "text": "تاريخ خاطئ؟ مستحيل. راجعت التقويم."
  },
  {
   "key": "I'll be checking the calendar.",
@@ -2382,7 +2382,7 @@
  {
   "key": "Expired by how much?",
   "en": "Expired by how much?",
-  "text": "منتهي منذ كم?"
+  "text": "منتهي منذ كم؟"
  },
  {
   "key": "I want it in writing.",
@@ -2452,7 +2452,7 @@
  {
   "key": "Thank you. Thank you. Now, quickly.",
   "en": "Thank you. Thank you. Now, quickly.",
-  "text": "شكرا. شكرا. الآن, بسرعة."
+  "text": "شكرا. شكرا. الآن، بسرعة."
  },
  {
   "key": "Before anyone else thinks of it.",
@@ -2462,7 +2462,7 @@
  {
   "key": "{0}? {1}. Of course.",
   "en": "[0:No]? [1:No]. Of course.",
-  "text": "{0}? {1}. طبعا."
+  "text": "{0}؟ {1}. طبعا."
  },
  {
   "key": "Someone else will do it first. They always do.",
@@ -2482,7 +2482,7 @@
  {
   "key": "{0}? A pity.",
   "en": "[0:No]? A pity.",
-  "text": "{0}? يا خسارة."
+  "text": "{0}؟ يا خسارة."
  },
  {
   "key": "I would have drawn you. Kindly.",
@@ -2517,7 +2517,7 @@
  {
   "key": "Quite predictable, in the end.",
   "en": "Quite predictable, in the end.",
-  "text": "متوقعة تماما, في النهاية."
+  "text": "متوقعة تماما، في النهاية."
  },
  {
   "key": "Hm. An unexpected output.",
@@ -2532,7 +2532,7 @@
  {
   "key": "Oh, splendid! Thank you!",
   "en": "Oh, splendid! Thank you!",
-  "text": "أوه, رائع! شكرا!"
+  "text": "أوه، رائع! شكرا!"
  },
  {
   "key": "I shall write to everyone!",
@@ -2542,7 +2542,7 @@
  {
   "key": "Oh. Oh, bother.",
   "en": "Oh. Oh, bother.",
-  "text": "أوه. أوه, يا للإزعاج."
+  "text": "أوه. أوه، يا للإزعاج."
  },
  {
   "key": "It was such a good bonnet, too.",
@@ -2562,7 +2562,7 @@
  {
   "key": "You deny the Pharaoh?",
   "en": "You deny the Pharaoh?",
-  "text": "أترفض الفرعون?"
+  "text": "أترفض الفرعون؟"
  },
  {
   "key": "I will have this recorded as a great victory.",
@@ -2582,7 +2582,7 @@
  {
   "key": "You refuse a queen?",
   "en": "You refuse a queen?",
-  "text": "أترفض ملكة?"
+  "text": "أترفض ملكة؟"
  },
  {
   "key": "Rome will hear of this. Rome hears everything I say.",
@@ -2622,7 +2622,7 @@
  {
   "key": "Denied? Nobody denies me.",
   "en": "Denied? Nobody denies me.",
-  "text": "مرفوض? لا أحد يرفضني."
+  "text": "مرفوض؟ لا أحد يرفضني."
  },
  {
   "key": "I will simply come back with an army.",
@@ -2702,7 +2702,7 @@
  {
   "key": "You refuse the Emperor?",
   "en": "You refuse the Emperor?",
-  "text": "أترفض الإمبراطور?"
+  "text": "أترفض الإمبراطور؟"
  },
  {
   "key": "I will build a wall around your desk.",
@@ -2722,7 +2722,7 @@
  {
   "key": "Et tu, clerk?",
   "en": "Et tu, clerk?",
-  "text": "حتى أنت أيها الموظف?"
+  "text": "حتى أنت أيها الموظف؟"
  },
  {
   "key": "I have heard that before. It ended badly.",
@@ -2742,7 +2742,7 @@
  {
   "key": "Denied? Then I need a longer lever.",
   "en": "Denied? Then I need a longer lever.",
-  "text": "مرفوض? إذن أحتاج إلى رافعة أطول."
+  "text": "مرفوض؟ إذن أحتاج إلى رافعة أطول."
  },
  {
   "key": "And a place to stand.",
@@ -2762,12 +2762,12 @@
  {
   "key": "Denied? I have been refused by better desks.",
   "en": "Denied? I have been refused by better desks.",
-  "text": "مرفوض? رفضتني مكاتب أفضل."
+  "text": "مرفوض؟ رفضتني مكاتب أفضل."
  },
  {
   "key": "In Persia, mostly.",
   "en": "In Persia, mostly.",
-  "text": "في بلاد فارس, في الغالب."
+  "text": "في بلاد فارس، في الغالب."
  },
  {
   "key": "Good. You are loyal. I reward loyalty.",
@@ -2777,12 +2777,12 @@
  {
   "key": "With a horse, usually.",
   "en": "With a horse, usually.",
-  "text": "بحصان, عادة."
+  "text": "بحصان، عادة."
  },
  {
   "key": "You refuse the Khan?",
   "en": "You refuse the Khan?",
-  "text": "أترفض الخان?"
+  "text": "أترفض الخان؟"
  },
  {
   "key": "Few refuse twice. Think on it.",
@@ -2802,7 +2802,7 @@
  {
   "key": "Denied? I have been denied by better courts.",
   "en": "Denied? I have been denied by better courts.",
-  "text": "مرفوض? رفضتني محاكم أفضل."
+  "text": "مرفوض؟ رفضتني محاكم أفضل."
  },
  {
   "key": "And yet it moves.",
@@ -2822,7 +2822,7 @@
  {
   "key": "You refuse me?",
   "en": "You refuse me?",
-  "text": "أترفضني?"
+  "text": "أترفضني؟"
  },
  {
   "key": "Many refused me. Ask them how it went.",
@@ -2837,12 +2837,12 @@
  {
   "key": "Of Mount Fuji, behind your desk.",
   "en": "Of Mount Fuji, behind your desk.",
-  "text": "لجبل فوجي, خلف مكتبك."
+  "text": "لجبل فوجي، خلف مكتبك."
  },
  {
   "key": "Denied? I will move house again.",
   "en": "Denied? I will move house again.",
-  "text": "مرفوض? سأنتقل إلى بيت آخر مرة أخرى."
+  "text": "مرفوض؟ سأنتقل إلى بيت آخر مرة أخرى."
  },
  {
   "key": "Ninety-one.",
@@ -2857,7 +2857,7 @@
  {
   "key": "You may kiss the ring. {0}, do not.",
   "en": "You may kiss the ring. [0:No], do not.",
-  "text": "يمكنك تقبيل الخاتم. {0}, لا تفعل."
+  "text": "يمكنك تقبيل الخاتم. {0}، لا تفعل."
  },
  {
   "key": "We are not amused.",
@@ -2902,7 +2902,7 @@
  {
   "key": "Denied? I will not recant.",
   "en": "Denied? I will not recant.",
-  "text": "مرفوض? لن أتراجع."
+  "text": "مرفوض؟ لن أتراجع."
  },
  {
   "key": "I will write a pamphlet about you.",
@@ -2922,7 +2922,7 @@
  {
   "key": "Denied? I shall take fate by the throat.",
   "en": "Denied? I shall take fate by the throat.",
-  "text": "مرفوض? سآخذ القدر من عنقه."
+  "text": "مرفوض؟ سآخذ القدر من عنقه."
  },
  {
   "key": "Fortissimo.",
@@ -2932,7 +2932,7 @@
  {
   "key": "Thank you, comrade.",
   "en": "Thank you, comrade.",
-  "text": "شكرا, أيها الرفيق."
+  "text": "شكرا، أيها الرفيق."
  },
  {
   "key": "You have nothing to lose but your queue.",
@@ -2982,7 +2982,7 @@
  {
   "key": "{0}? I have argued with popes.",
   "en": "[0:No]? I have argued with popes.",
-  "text": "{0}? جادلت بابوات."
+  "text": "{0}؟ جادلت بابوات."
  },
  {
   "key": "I usually win.",
@@ -3002,12 +3002,12 @@
  {
   "key": "Cut! Again, from the top.",
   "en": "Cut! Again, from the top.",
-  "text": "قطع! مرة أخرى, من البداية."
+  "text": "قطع! مرة أخرى، من البداية."
  },
  {
   "key": "With feeling, this time.",
   "en": "With feeling, this time.",
-  "text": "بإحساس, هذه المرة."
+  "text": "بإحساس، هذه المرة."
  },
  {
   "key": "Parting is such sweet sorrow.",
@@ -3017,7 +3017,7 @@
  {
   "key": "Not today, though. Thank you.",
   "en": "Not today, though. Thank you.",
-  "text": "ليس اليوم, مع ذلك. شكرا."
+  "text": "ليس اليوم، مع ذلك. شكرا."
  },
  {
   "key": "A plague on your desk!",
@@ -3027,7 +3027,7 @@
  {
   "key": "{0}, I jest. A small plague.",
   "en": "[0:No], I jest. A small plague.",
-  "text": "{0}, أمزح. طاعون صغير."
+  "text": "{0}، أمزح. طاعون صغير."
  },
  {
   "key": "Thank you. Selection favours you.",
@@ -3037,12 +3037,12 @@
  {
   "key": "Today, at least.",
   "en": "Today, at least.",
-  "text": "اليوم, على الأقل."
+  "text": "اليوم، على الأقل."
  },
  {
   "key": "Denied. A setback, not an extinction.",
   "en": "Denied. A setback, not an extinction.",
-  "text": "مرفوض. انتكاسة, لا انقراض."
+  "text": "مرفوض. انتكاسة، لا انقراض."
  },
  {
   "key": "I shall adapt.",
@@ -3057,17 +3057,17 @@
  {
   "key": "Simple, but not simpler.",
   "en": "Simple, but not simpler.",
-  "text": "بسيط, لكن ليس أبسط."
+  "text": "بسيط، لكن ليس أبسط."
  },
  {
   "key": "Denied? God does not play dice.",
   "en": "Denied? God does not play dice.",
-  "text": "مرفوض? الله لا يلعب النرد."
+  "text": "مرفوض؟ الله لا يلعب النرد."
  },
  {
   "key": "But clerks, apparently, do.",
   "en": "But clerks, apparently, do.",
-  "text": "لكن الموظفين, على ما يبدو, يلعبون."
+  "text": "لكن الموظفين، على ما يبدو، يلعبون."
  },
  {
   "key": "{0}! Honeymoon! Wish me luck!",
@@ -3077,7 +3077,7 @@
  {
   "key": "Well, wish me me!",
   "en": "Well, wish me me!",
-  "text": "حسنا, تمنوا لي أنا نفسي!"
+  "text": "حسنا، تمنوا لي أنا نفسي!"
  },
  {
   "key": "That's fine! I'll try again!",
@@ -3172,12 +3172,12 @@
  {
   "key": "Three of them, facing the sun.",
   "en": "Three of them, facing the sun.",
-  "text": "ثلاثة منها, تواجه الشمس."
+  "text": "ثلاثة منها، تواجه الشمس."
  },
  {
   "key": "Denied? The queen will hear of this.",
   "en": "Denied? The queen will hear of this.",
-  "text": "مرفوض? ستسمع الملكة بهذا."
+  "text": "مرفوض؟ ستسمع الملكة بهذا."
  },
  {
   "key": "And she remembers everything.",
@@ -3187,7 +3187,7 @@
  {
   "key": "Thank you. A fair decision, well argued.",
   "en": "Thank you. A fair decision, well argued.",
-  "text": "شكرا. قرار عادل, حسن الحجة."
+  "text": "شكرا. قرار عادل، حسن الحجة."
  },
  {
   "key": "Socrates would agree. Eventually.",
@@ -3197,7 +3197,7 @@
  {
   "key": "Denied? Give me your reasons.",
   "en": "Denied? Give me your reasons.",
-  "text": "مرفوض? أعطني أسبابك."
+  "text": "مرفوض؟ أعطني أسبابك."
  },
  {
   "key": "All of them. I have time.",
@@ -3212,12 +3212,12 @@
  {
   "key": "Correctly, of course.",
   "en": "Correctly, of course.",
-  "text": "بشكل صحيح, طبعا."
+  "text": "بشكل صحيح، طبعا."
  },
  {
   "key": "Denied? This will go in the history.",
   "en": "Denied? This will go in the history.",
-  "text": "مرفوض? سيدخل هذا التاريخ."
+  "text": "مرفوض؟ سيدخل هذا التاريخ."
  },
  {
   "key": "With your name spelled right.",
@@ -3237,7 +3237,7 @@
  {
   "key": "Denied? Then I sing a sad song.",
   "en": "Denied? Then I sing a sad song.",
-  "text": "مرفوض? إذن أغني أغنية حزينة."
+  "text": "مرفوض؟ إذن أغني أغنية حزينة."
  },
  {
   "key": "Very loud. All day.",
@@ -3247,7 +3247,7 @@
  {
   "key": "Thank you. You are a reader, I can tell.",
   "en": "Thank you. You are a reader, I can tell.",
-  "text": "شكرا. أنت قارئ, أستطيع أن أعرف."
+  "text": "شكرا. أنت قارئ، أستطيع أن أعرف."
  },
  {
   "key": "The second poem is the best.",
@@ -3257,7 +3257,7 @@
  {
   "key": "Denied? I shall write a poem about this desk.",
   "en": "Denied? I shall write a poem about this desk.",
-  "text": "مرفوض? سأكتب قصيدة عن هذا المكتب."
+  "text": "مرفوض؟ سأكتب قصيدة عن هذا المكتب."
  },
  {
   "key": "It will not be kind.",
@@ -3277,7 +3277,7 @@
  {
   "key": "Denied? The ermine is not pleased.",
   "en": "Denied? The ermine is not pleased.",
-  "text": "مرفوض? القاقم غير راض."
+  "text": "مرفوض؟ القاقم غير راض."
  },
  {
   "key": "Nor am I.",
@@ -3297,7 +3297,7 @@
  {
   "key": "Denied? Then I will write about the clouds.",
   "en": "Denied? Then I will write about the clouds.",
-  "text": "مرفوض? إذن سأكتب عن الغيوم."
+  "text": "مرفوض؟ إذن سأكتب عن الغيوم."
  },
  {
   "key": "Greek clouds. Very dramatic.",
@@ -3317,7 +3317,7 @@
  {
   "key": "Denied? Wonderful. Very dramatic. Again!",
   "en": "Denied? Wonderful. Very dramatic. Again!",
-  "text": "مرفوض? رائع. درامي جدا. مرة أخرى!"
+  "text": "مرفوض؟ رائع. درامي جدا. مرة أخرى!"
  },
  {
   "key": "This time with more rain.",
@@ -3332,12 +3332,12 @@
  {
   "key": "Repeatable, I hope.",
   "en": "Repeatable, I hope.",
-  "text": "قابلة للتكرار, آمل."
+  "text": "قابلة للتكرار، آمل."
  },
  {
   "key": "Denied? Then measure it again.",
   "en": "Denied? Then measure it again.",
-  "text": "مرفوض? إذن قس مرة أخرى."
+  "text": "مرفوض؟ إذن قس مرة أخرى."
  },
  {
   "key": "Errors happen. I check mine.",
@@ -3357,7 +3357,7 @@
  {
   "key": "Denied? The critics said that too.",
   "en": "Denied? The critics said that too.",
-  "text": "مرفوض? النقاد قالوا ذلك أيضا."
+  "text": "مرفوض؟ النقاد قالوا ذلك أيضا."
  },
  {
   "key": "I wrote anyway.",
@@ -3377,7 +3377,7 @@
  {
   "key": "Denied? Otto will hear of this.",
   "en": "Denied? Otto will hear of this.",
-  "text": "مرفوض? سيسمع أوتو بهذا."
+  "text": "مرفوض؟ سيسمع أوتو بهذا."
  },
  {
   "key": "He will not do anything.",
@@ -3387,7 +3387,7 @@
  {
   "key": "Thank you. Rain, rain, rain.",
   "en": "Thank you. Rain, rain, rain.",
-  "text": "شكرا. مطر, مطر, مطر."
+  "text": "شكرا. مطر، مطر، مطر."
  },
  {
   "key": "That is a good sign.",
@@ -3397,7 +3397,7 @@
  {
   "key": "Denied? Then I wait for the rain.",
   "en": "Denied? Then I wait for the rain.",
-  "text": "مرفوض? إذن أنتظر المطر."
+  "text": "مرفوض؟ إذن أنتظر المطر."
  },
  {
   "key": "It always comes.",
@@ -3417,7 +3417,7 @@
  {
   "key": "Denied? I must translate that word.",
   "en": "Denied? I must translate that word.",
-  "text": "مرفوض? يجب أن أترجم هذه الكلمة."
+  "text": "مرفوض؟ يجب أن أترجم هذه الكلمة."
  },
  {
   "key": "Into something kinder.",
@@ -3437,7 +3437,7 @@
  {
   "key": "Denied? Why? Then why? Then why?",
   "en": "Denied? Why? Then why? Then why?",
-  "text": "مرفوض? لماذا? إذن لماذا? إذن لماذا?"
+  "text": "مرفوض؟ لماذا؟ إذن لماذا؟ إذن لماذا؟"
  },
  {
   "key": "We will find the root cause.",
@@ -3452,7 +3452,7 @@
  {
   "key": "Thank you. {0}, at last.",
   "en": "Thank you. [0:Home], at last.",
-  "text": "شكرا. {0}, أخيرا."
+  "text": "شكرا. {0}، أخيرا."
  },
  {
   "key": "But... I did everything right.",
@@ -3462,7 +3462,7 @@
  {
   "key": "Then how do I get {0}?",
   "en": "Then how do I get [0:home]?",
-  "text": "إذن كيف أعود إلى {0}?"
+  "text": "إذن كيف أعود إلى {0}؟"
  },
  {
   "key": "Thank you. Thank you very much.",
@@ -3482,7 +3482,7 @@
  {
   "key": "I've practised this bit. I mean, I haven't. Why would I?",
   "en": "I've practised this bit. I mean, I haven't. Why would I?",
-  "text": "تدربت على هذا الجزء. أقصد, لم أتدرب. لماذا أتدرب?"
+  "text": "تدربت على هذا الجزء. أقصد، لم أتدرب. لماذا أتدرب؟"
  },
  {
   "key": "Everything's in order. Don't check.",
@@ -3497,17 +3497,17 @@
  {
   "key": "Is it normal to sweat this much when everything is completely legal?",
   "en": "Is it normal to sweat this much when everything is completely legal?",
-  "text": "هل من الطبيعي أن أتعرق هكذا حين يكون كل شيء قانونيا تماما?"
+  "text": "هل من الطبيعي أن أتعرق هكذا حين يكون كل شيء قانونيا تماما؟"
  },
  {
   "key": "My birthday? It's... the one on the passport. Obviously.",
   "en": "My birthday? It's... the one on the passport. Obviously.",
-  "text": "عيد ميلادي? هو... الموجود في جواز السفر. طبعا."
+  "text": "عيد ميلادي؟ هو... الموجود في جواز السفر. طبعا."
  },
  {
   "key": "Premium, like the advert! Well, like the advert for the credit card.",
   "en": "Premium, like the advert! Well, like the advert for the credit card.",
-  "text": "مميزة, مثل الإعلان! حسنا, مثل إعلان بطاقة الائتمان."
+  "text": "مميزة، مثل الإعلان! حسنا، مثل إعلان بطاقة الائتمان."
  },
  {
   "key": "I'm not nervous! This is just my happy face. It's stuck.",
@@ -3517,7 +3517,7 @@
  {
   "key": "Premium, naturally. I simply enjoy queueing with ordinary people.",
   "en": "Premium, naturally. I simply enjoy queueing with ordinary people.",
-  "text": "مميزة, طبعا. أحب الوقوف في الطابور مع الناس العاديين فقط."
+  "text": "مميزة، طبعا. أحب الوقوف في الطابور مع الناس العاديين فقط."
  },
  {
   "key": "I have nothing to declare. Except my genius. And perhaps a trifle.",
@@ -3537,7 +3537,7 @@
  {
   "key": "If this goes wrong, tell my creditors I tried.",
   "en": "If this goes wrong, tell my creditors I tried.",
-  "text": "إذا ساءت الأمور, قل لدائني إنني حاولت."
+  "text": "إذا ساءت الأمور، قل لدائني إنني حاولت."
  },
  {
   "key": "My luggage is exactly as boring as it looks. {0} don't look.",
@@ -3547,22 +3547,22 @@
  {
   "key": "The ink's a bit fresh, I know. I write everything twice. Habit.",
   "en": "The ink's a bit fresh, I know. I write everything twice. Habit.",
-  "text": "الحبر طازج قليلا, أعرف. أكتب كل شيء مرتين. عادة."
+  "text": "الحبر طازج قليلا، أعرف. أكتب كل شيء مرتين. عادة."
  },
  {
   "key": "The chip? I've never had it read. I didn't know you could read it.",
   "en": "The chip? I've never had it read. I didn't know you could read it.",
-  "text": "الشريحة? لم يقرأها أحد قط. لم أعرف أنها تقرأ."
+  "text": "الشريحة؟ لم يقرأها أحد قط. لم أعرف أنها تقرأ."
  },
  {
   "key": "The ticket's been through a few hands. All of them mine, of course.",
   "en": "The ticket's been through a few hands. All of them mine, of course.",
-  "text": "التذكرة مرت بأيد قليلة. كلها يدي أنا, طبعا."
+  "text": "التذكرة مرت بأيد قليلة. كلها يدي أنا، طبعا."
  },
  {
   "key": "Why are you holding it up to the light? It's paper. It's just paper.",
   "en": "Why are you holding it up to the light? It's paper. It's just paper.",
-  "text": "لماذا ترفعها نحو الضوء? إنها ورق. مجرد ورق."
+  "text": "لماذا ترفعها نحو الضوء؟ إنها ورق. مجرد ورق."
  },
  {
   "key": "Don't put that in the machine. It's fine. It's a passport.",
@@ -3577,7 +3577,7 @@
  {
   "key": "Nothing to see here. I mean, everything to see. It's all fine.",
   "en": "Nothing to see here. I mean, everything to see. It's all fine.",
-  "text": "لا شيء هنا. أقصد, كل شيء. كله سليم."
+  "text": "لا شيء هنا. أقصد، كل شيء. كله سليم."
  },
  {
   "key": "Nothing from {0} in my luggage. {1} meaning here. Obviously.",
@@ -3587,12 +3587,12 @@
  {
   "key": "Premium, {0}. We Premiums always... what is it we always do?",
   "en": "Premium, [0:yes]. We Premiums always... what is it we always do?",
-  "text": "مميزة, {0}. نحن المميزون دائما... ماذا نفعل دائما?"
+  "text": "مميزة، {0}. نحن المميزون دائما... ماذا نفعل دائما؟"
  },
  {
   "key": "My details? It's all on the passport. That passport. The one you're holding.",
   "en": "My details? It's all on the passport. That passport. The one you're holding.",
-  "text": "بياناتي? كلها في جواز السفر. ذلك الجواز. الذي تحمله."
+  "text": "بياناتي؟ كلها في جواز السفر. ذلك الجواز. الذي تحمله."
  },
  {
   "key": "{0}. {1}. {2}. I say it every morning so I don't forget.",
@@ -3607,17 +3607,17 @@
  {
   "key": "Ooh, a form! I love a form. Am I dotting the i's? I'm dotting the i's.",
   "en": "Ooh, a form! I love a form. Am I dotting the i's? I'm dotting the i's.",
-  "text": "أوه, استمارة! أحب الاستمارات. هل أكتب كل شيء بدقة? أكتبه بدقة."
+  "text": "أوه، استمارة! أحب الاستمارات. هل أكتب كل شيء بدقة؟ أكتبه بدقة."
  },
  {
   "key": "I'd love to, but my sister says never sign what you haven't read, and I never read.",
   "en": "I'd love to, but my sister says never sign what you haven't read, and I never read.",
-  "text": "أود ذلك, لكن أختي تقول لا توقع على ما لم تقرأ, وأنا لا أقرأ."
+  "text": "أود ذلك، لكن أختي تقول لا توقع على ما لم تقرأ، وأنا لا أقرأ."
  },
  {
   "key": "Signed. That's a minute of my time, billed.",
   "en": "Signed. That's a minute of my time, billed.",
-  "text": "وقعت. هذه دقيقة من وقتي, وسأحاسبكم عليها."
+  "text": "وقعت. هذه دقيقة من وقتي، وسأحاسبكم عليها."
  },
  {
   "key": "{0}. Nobody mentioned a waiver at booking.",
@@ -3627,12 +3627,12 @@
  {
   "key": "What does that clause... is it binding? It says binding. Signed. Oh {0}.",
   "en": "What does that clause... is it binding? It says binding. Signed. Oh [0:no].",
-  "text": "ماذا يعني هذا البند... هل هو ملزم? مكتوب ملزم. وقعت. أوه {0}."
+  "text": "ماذا يعني هذا البند... هل هو ملزم؟ مكتوب ملزم. وقعت. أوه {0}."
  },
  {
   "key": "Sign my debt over to my kin? What if it works? I can't. I can't.",
   "en": "Sign my debt over to my kin? What if it works? I can't. I can't.",
-  "text": "أن أوقع ديني على أقاربي? ماذا لو نجح الأمر? لا أستطيع. لا أستطيع."
+  "text": "أن أوقع ديني على أقاربي؟ ماذا لو نجح الأمر؟ لا أستطيع. لا أستطيع."
  },
  {
   "key": "Of course! If the agency printed it, it must be good for me.",
@@ -3642,7 +3642,7 @@
  {
   "key": "Oh, I'd love to, but I promised Mum I'd never sign anything with small print.",
   "en": "Oh, I'd love to, but I promised Mum I'd never sign anything with small print.",
-  "text": "أود ذلك, لكنني وعدت أمي ألا أوقع شيئا بخط صغير."
+  "text": "أود ذلك، لكنني وعدت أمي ألا أوقع شيئا بخط صغير."
  },
  {
   "key": "Very well. Have it framed.",
@@ -3657,7 +3657,7 @@
  {
   "key": "Clause {0} is badly drafted, but it's in order. Signed, dated, initialled.",
   "en": "Clause [0:9] is badly drafted, but it's in order. Signed, dated, initialled.",
-  "text": "البند {0} مصاغ بشكل سيئ, لكنه سليم. موقع ومؤرخ وعليه الأحرف الأولى."
+  "text": "البند {0} مصاغ بشكل سيئ، لكنه سليم. موقع ومؤرخ وعليه الأحرف الأولى."
  },
  {
   "key": "Only after I read clause {0}. There is {1} clause {2}. Come back when there is.",
@@ -3677,12 +3677,12 @@
  {
   "key": "Where do I... there? Lovely.",
   "en": "Where do I... there? Lovely.",
-  "text": "أين أوقع... هناك? جميل."
+  "text": "أين أوقع... هناك؟ جميل."
  },
  {
   "key": "I'd rather not sign anything today, thank you.",
   "en": "I'd rather not sign anything today, thank you.",
-  "text": "أفضل ألا أوقع شيئا اليوم, شكرا."
+  "text": "أفضل ألا أوقع شيئا اليوم، شكرا."
  },
  {
   "key": "I don't think that one is for me.",
@@ -3692,7 +3692,7 @@
  {
   "key": "Sign? I don't even know which century that pen is from.",
   "en": "Sign? I don't even know which century that pen is from.",
-  "text": "أوقع? لا أعرف حتى من أي قرن هذا القلم."
+  "text": "أوقع؟ لا أعرف حتى من أي قرن هذا القلم."
  },
  {
   "key": "I signed one already. It's in the pile you have.",
@@ -3702,17 +3702,17 @@
  {
   "key": "Oh, that's the agency's typing! My cousin had the same. Took weeks.",
   "en": "Oh, that's the agency's typing! My cousin had the same. Took weeks.",
-  "text": "أوه, هذا خطأ طباعة الوكالة! ابن عمي حصل على مثله. واستغرق الأمر أسابيع."
+  "text": "أوه، هذا خطأ طباعة الوكالة! ابن عمي حصل على مثله. واستغرق الأمر أسابيع."
  },
  {
   "key": "The costume desk said {value} was all the rage. Is it not?",
   "en": "The costume desk said [value] was all the rage. Is it not?",
-  "text": "مكتب الأزياء قال إن {value} هو آخر صيحة. أليس كذلك?"
+  "text": "مكتب الأزياء قال إن {value} هو آخر صيحة. أليس كذلك؟"
  },
  {
   "key": "Fine, fine. It's {other}. I was going to tell you, eventually.",
   "en": "Fine, fine. It's [other]. I was going to tell you, eventually.",
-  "text": "حسنا, حسنا. إنه {other}. كنت سأخبرك, في النهاية."
+  "text": "حسنا، حسنا. إنه {other}. كنت سأخبرك، في النهاية."
  },
  {
   "key": "My cousin did the paper. I said it looked wrong. I did say.",
@@ -3722,7 +3722,7 @@
  {
   "key": "{0}, {1}, it's {value}. Ask anyone. Ask my cousin.",
   "en": "[0:No], [1:no], it's [value]. Ask anyone. Ask my cousin.",
-  "text": "{0}, {1}, إنه {value}. اسأل أي أحد. اسأل ابن عمي."
+  "text": "{0}، {1}، إنه {value}. اسأل أي أحد. اسأل ابن عمي."
  },
  {
   "key": "Clerical error. Not mine. Stamp it or don't.",
@@ -3737,12 +3737,12 @@
  {
   "key": "{other}. Happy? That cost me the queue fee.",
   "en": "[other]. Happy? That cost me the queue fee.",
-  "text": "{other}. راض? كلفني ذلك رسوم الطابور."
+  "text": "{other}. راض؟ كلفني ذلك رسوم الطابور."
  },
  {
   "key": "Fine. Wrong {0}. Right fee. Can we go?",
   "en": "Fine. Wrong [0:home]. Right fee. Can we go?",
-  "text": "حسنا. {0} خاطئ. رسوم صحيحة. هل نذهب?"
+  "text": "حسنا. {0} خاطئ. رسوم صحيحة. هل نذهب؟"
  },
  {
   "key": "It says {value}. Read it again.",
@@ -3752,12 +3752,12 @@
  {
   "key": "Is that bad? Someone at the counter filled it in. Is it a paradox?",
   "en": "Is that bad? Someone at the counter filled it in. Is it a paradox?",
-  "text": "هل هذا سيئ? أحد ما ملأها عند الشباك. هل هذه مفارقة?"
+  "text": "هل هذا سيئ؟ أحد ما ملأها عند الشباك. هل هذه مفارقة؟"
  },
  {
   "key": "They told me {value} was safe! Will someone faint?",
   "en": "They told me [value] was safe! Will someone faint?",
-  "text": "قالوا لي إن {value} آمن! هل سيغمى على أحد?"
+  "text": "قالوا لي إن {value} آمن! هل سيغمى على أحد؟"
  },
  {
   "key": "It's {other}. I'm so sorry. I practised the other one.",
@@ -3782,7 +3782,7 @@
  {
   "key": "The brochure said {value}! Isn't it the look there?",
   "en": "The brochure said [value]! Isn't it the look there?",
-  "text": "النشرة قالت {value}! أليس هذا ما يلبسه الناس هناك?"
+  "text": "النشرة قالت {value}! أليس هذا ما يلبسه الناس هناك؟"
  },
  {
   "key": "Ha! You got me! It's {other}. Worth a try!",
@@ -3797,7 +3797,7 @@
  {
   "key": "{value}! Definitely {value}! Isn't it a lovely day?",
   "en": "[value]! Definitely [value]! Isn't it a lovely day?",
-  "text": "{value}! بالتأكيد {value}! أليس يوما جميلا?"
+  "text": "{value}! بالتأكيد {value}! أليس يوما جميلا؟"
  },
  {
   "key": "My secretary fills these in. Take it up with her.",
@@ -3812,7 +3812,7 @@
  {
   "key": "Very well. {other}. Do be discreet, it's a family matter.",
   "en": "Very well. [other]. Do be discreet, it's a family matter.",
-  "text": "حسنا. {other}. كن متكتما, إنه شأن عائلي."
+  "text": "حسنا. {other}. كن متكتما، إنه شأن عائلي."
  },
  {
   "key": "One travels under a better address. Everyone who matters does.",
@@ -3827,7 +3827,7 @@
  {
   "key": "A clerical slip. It changes nothing in the rules, I know.",
   "en": "A clerical slip. It changes nothing in the rules, I know.",
-  "text": "زلة كتابية. لا تغير شيئا في القواعد, أعرف."
+  "text": "زلة كتابية. لا تغير شيئا في القواعد، أعرف."
  },
  {
   "key": "The dress guide I was issued lists {value}. Your guide may differ.",
@@ -3842,7 +3842,7 @@
  {
   "key": "Noted. I altered it. Badly, it seems.",
   "en": "Noted. I altered it. Badly, it seems.",
-  "text": "علم. أنا عدلته. بشكل سيئ, على ما يبدو."
+  "text": "علم. أنا عدلته. بشكل سيئ، على ما يبدو."
  },
  {
   "key": "I've read the regulations. {value} is in order.",
@@ -3877,12 +3877,12 @@
  {
   "key": "Is it {value}? And what is {value}, really?",
   "en": "Is it [value]? And what is [value], really?",
-  "text": "هل هو {value}? وما هو {value}, في الحقيقة?"
+  "text": "هل هو {value}؟ وما هو {value}، في الحقيقة؟"
  },
  {
   "key": "{value}, darling. Quite certainly {value}.",
   "en": "[value], darling. Quite certainly [value].",
-  "text": "{value}, يا عزيزي. بالتأكيد {value}."
+  "text": "{value}، يا عزيزي. بالتأكيد {value}."
  },
  {
   "key": "It says {value}. You don't want trouble over a number.",
@@ -3987,7 +3987,7 @@
  {
   "key": "{value}, like the brochure says.",
   "en": "[value], like the brochure says.",
-  "text": "{value}, كما تقول النشرة."
+  "text": "{value}، كما تقول النشرة."
  },
  {
   "key": "Our capital is {value}.",
@@ -3997,7 +3997,7 @@
  {
   "key": "{value}, I'm told.",
   "en": "[value], I'm told.",
-  "text": "{value}, كما قيل لي."
+  "text": "{value}، كما قيل لي."
  },
  {
   "key": "We are ruled by {value}.",
@@ -4017,7 +4017,7 @@
  {
   "key": "{value}. Is that right? I checked the list twice. Three times.",
   "en": "[value]. Is that right? I checked the list twice. Three times.",
-  "text": "{value}. هل هذا صحيح? راجعت القائمة مرتين. ثلاثا."
+  "text": "{value}. هل هذا صحيح؟ راجعت القائمة مرتين. ثلاثا."
  },
  {
   "key": "{value}. Not that it'll be enough.",
@@ -4027,7 +4027,7 @@
  {
   "key": "{value}. Don't ask how much. Well, you can ask.",
   "en": "[value]. Don't ask how much. Well, you can ask.",
-  "text": "{value}. لا تسأل كم. حسنا, يمكنك أن تسأل."
+  "text": "{value}. لا تسأل كم. حسنا، يمكنك أن تسأل."
  },
  {
   "key": "{value}! I learned it off a tape. Mostly the menu bits.",
@@ -4037,27 +4037,27 @@
  {
   "key": "{value}, of course! I talk it all day. Ask anyone. Ask the goat.",
   "en": "[value], of course! I talk it all day. Ask anyone. Ask the goat.",
-  "text": "{value}, طبعا! أتكلمها طوال اليوم. اسأل أي أحد. اسأل العنزة."
+  "text": "{value}، طبعا! أتكلمها طوال اليوم. اسأل أي أحد. اسأل العنزة."
  },
  {
   "key": "{value}. Every day. I'd show you, but it's back {0} with the goat.",
   "en": "[value]. Every day. I'd show you, but it's back [0:home] with the goat.",
-  "text": "{value}. كل يوم. كنت سأريك, لكنه في {0} مع العنزة."
+  "text": "{value}. كل يوم. كنت سأريك، لكنه في {0} مع العنزة."
  },
  {
   "key": "{value}! Or near it. Near-ish. Is near-ish allowed?",
   "en": "[value]! Or near it. Near-ish. Is near-ish allowed?",
-  "text": "{value}! أو قريب منه. قريب نوعا ما. هل يسمح بقريب نوعا ما?"
+  "text": "{value}! أو قريب منه. قريب نوعا ما. هل يسمح بقريب نوعا ما؟"
  },
  {
   "key": "{value}. Lovely person, I hear. I hear a lot of things.",
   "en": "[value]. Lovely person, I hear. I hear a lot of things.",
-  "text": "{value}. شخص لطيف, كما سمعت. أسمع أشياء كثيرة."
+  "text": "{value}. شخص لطيف، كما سمعت. أسمع أشياء كثيرة."
  },
  {
   "key": "{value}. Write that down, people always forget my birthday.",
   "en": "[value]. Write that down, people always forget my birthday.",
-  "text": "{value}. دونه, الناس ينسون عيد ميلادي دائما."
+  "text": "{value}. دونه، الناس ينسون عيد ميلادي دائما."
  },
  {
   "key": "{value}. Next.",
@@ -4097,7 +4097,7 @@
  {
   "key": "{value}! Isn't money pretty?",
   "en": "[value]! Isn't money pretty?",
-  "text": "{value}! أليست النقود جميلة?"
+  "text": "{value}! أليست النقود جميلة؟"
  },
  {
   "key": "{value}! What a lovely thing to say out loud!",
@@ -4122,7 +4122,7 @@
  {
   "key": "{value}! A happy day, I'm told!",
   "en": "[value]! A happy day, I'm told!",
-  "text": "{value}! يوم سعيد, كما قيل لي!"
+  "text": "{value}! يوم سعيد، كما قيل لي!"
  },
  {
   "key": "{value}. I have people who carry it.",
@@ -4147,12 +4147,12 @@
  {
   "key": "{value}. We've met. Well, I've waved.",
   "en": "[value]. We've met. Well, I've waved.",
-  "text": "{value}. التقينا. حسنا, لوحت له."
+  "text": "{value}. التقينا. حسنا، لوحت له."
  },
  {
   "key": "{value}. A holiday, in some circles.",
   "en": "[value]. A holiday, in some circles.",
-  "text": "{value}. عطلة, في بعض الأوساط."
+  "text": "{value}. عطلة، في بعض الأوساط."
  },
  {
   "key": "{value}. Exchanged at the posted rate.",
@@ -4167,7 +4167,7 @@
  {
   "key": "{value}. On the approved list, item by item.",
   "en": "[value]. On the approved list, item by item.",
-  "text": "{value}. في القائمة المعتمدة, بندا بندا."
+  "text": "{value}. في القائمة المعتمدة، بندا بندا."
  },
  {
   "key": "{value}. Spelled as on the form.",
@@ -4212,7 +4212,7 @@
  {
   "key": "{value}. But what is money, if not a promise?",
   "en": "[value]. But what is money, if not a promise?",
-  "text": "{value}. لكن ما النقود إن لم تكن وعدا?"
+  "text": "{value}. لكن ما النقود إن لم تكن وعدا؟"
  },
  {
   "key": "{value}. Though I prefer questions to words.",
@@ -4222,27 +4222,27 @@
  {
   "key": "{value}. A tool. Do tools know they are tools?",
   "en": "[value]. A tool. Do tools know they are tools?",
-  "text": "{value}. أداة. هل تعرف الأدوات أنها أدوات?"
+  "text": "{value}. أداة. هل تعرف الأدوات أنها أدوات؟"
  },
  {
   "key": "{value}. A city is its people, is it not?",
   "en": "[value]. A city is its people, is it not?",
-  "text": "{value}. المدينة هي أهلها, أليس كذلك?"
+  "text": "{value}. المدينة هي أهلها، أليس كذلك؟"
  },
  {
   "key": "{value}. And who rules the ruler?",
   "en": "[value]. And who rules the ruler?",
-  "text": "{value}. ومن يحكم الحاكم?"
+  "text": "{value}. ومن يحكم الحاكم؟"
  },
  {
   "key": "{value}. Or so I have been told. Who told me?",
   "en": "[value]. Or so I have been told. Who told me?",
-  "text": "{value}. أو هكذا قيل لي. من قال لي?"
+  "text": "{value}. أو هكذا قيل لي. من قال لي؟"
  },
  {
   "key": "{value}. I can calculate your change, if you like.",
   "en": "[value]. I can calculate your change, if you like.",
-  "text": "{value}. أستطيع حساب الباقي لك, إن أردت."
+  "text": "{value}. أستطيع حساب الباقي لك، إن أردت."
  },
  {
   "key": "{value}. The best tongue for numbers.",
@@ -4252,7 +4252,7 @@
  {
   "key": "{value}. A useful instrument, carefully used.",
   "en": "[value]. A useful instrument, carefully used.",
-  "text": "{value}. أداة نافعة, تستعمل بعناية."
+  "text": "{value}. أداة نافعة، تستعمل بعناية."
  },
  {
   "key": "{value}. The house of learning is there.",
@@ -4262,12 +4262,12 @@
  {
   "key": "{value}. A patron of learning, thank heaven.",
   "en": "[value]. A patron of learning, thank heaven.",
-  "text": "{value}. راع للعلم, والحمد لله."
+  "text": "{value}. راع للعلم، والحمد لله."
  },
  {
   "key": "{value}. By my own reckoning, which is reliable.",
   "en": "[value]. By my own reckoning, which is reliable.",
-  "text": "{value}. بحسابي الخاص, وهو موثوق."
+  "text": "{value}. بحسابي الخاص، وهو موثوق."
  },
  {
   "key": "{value}. Not enough. Never enough. The investors...",
@@ -4287,7 +4287,7 @@
  {
   "key": "{value}. Or near it. Near enough, I hope.",
   "en": "[value]. Or near it. Near enough, I hope.",
-  "text": "{value}. أو قريب منه. قريب بما يكفي, آمل."
+  "text": "{value}. أو قريب منه. قريب بما يكفي، آمل."
  },
  {
   "key": "{value}. I hope they like books. They will like books.",
@@ -4302,32 +4302,32 @@
  {
   "key": "{value}. My patrons pay late, but they pay.",
   "en": "[value]. My patrons pay late, but they pay.",
-  "text": "{value}. رعاتي يدفعون متأخرين, لكنهم يدفعون."
+  "text": "{value}. رعاتي يدفعون متأخرين، لكنهم يدفعون."
  },
  {
   "key": "{value}. I write it backwards, but I speak it forwards.",
   "en": "[value]. I write it backwards, but I speak it forwards.",
-  "text": "{value}. أكتبها بالعكس, لكني أنطقها كما هي."
+  "text": "{value}. أكتبها بالعكس، لكني أنطقها كما هي."
  },
  {
   "key": "{value}. I would improve it, given a week.",
   "en": "[value]. I would improve it, given a week.",
-  "text": "{value}. كنت سأحسنه, لو أعطيت أسبوعا."
+  "text": "{value}. كنت سأحسنه، لو أعطيت أسبوعا."
  },
  {
   "key": "{value}. Full of commissions, most unfinished.",
   "en": "[value]. Full of commissions, most unfinished.",
-  "text": "{value}. مليء بالتكليفات, أغلبها غير منته."
+  "text": "{value}. مليء بالتكليفات، أغلبها غير منته."
  },
  {
   "key": "{value}. A generous patron, when reminded.",
   "en": "[value]. A generous patron, when reminded.",
-  "text": "{value}. راع كريم, حين يذكر."
+  "text": "{value}. راع كريم، حين يذكر."
  },
  {
   "key": "{value}. My notebooks say so, mirrored.",
   "en": "[value]. My notebooks say so, mirrored.",
-  "text": "{value}. دفاتري تقول ذلك, معكوسا."
+  "text": "{value}. دفاتري تقول ذلك، معكوسا."
  },
  {
   "key": "{value}. Concerts are not cheap to give.",
@@ -4372,7 +4372,7 @@
  {
   "key": "{value}. Could it think, do you suppose?",
   "en": "[value]. Could it think, do you suppose?",
-  "text": "{value}. هل يمكنها أن تفكر, في رأيك?"
+  "text": "{value}. هل يمكنها أن تفكر، في رأيك؟"
  },
  {
   "key": "{value}. I run there, sometimes. Long distances.",
@@ -4382,7 +4382,7 @@
  {
   "key": "{value}, I believe.",
   "en": "[value], I believe.",
-  "text": "{value}, على ما أظن."
+  "text": "{value}، على ما أظن."
  },
  {
   "key": "{value}. A computable date.",
@@ -4392,12 +4392,12 @@
  {
   "key": "{value}! Terribly pretty, isn't it?",
   "en": "[value]! Terribly pretty, isn't it?",
-  "text": "{value}! جميل جدا, أليس كذلك?"
+  "text": "{value}! جميل جدا، أليس كذلك؟"
  },
  {
   "key": "{value}, naturally! I speak it all day.",
   "en": "[value], naturally! I speak it all day.",
-  "text": "{value}, طبعا! أتكلمها طوال اليوم."
+  "text": "{value}، طبعا! أتكلمها طوال اليوم."
  },
  {
   "key": "{value}. Every day! Can't do without it!",
@@ -4422,7 +4422,7 @@
  {
   "key": "{value}. Stamped with my name, naturally.",
   "en": "[value]. Stamped with my name, naturally.",
-  "text": "{value}. مختوم باسمي, طبعا."
+  "text": "{value}. مختوم باسمي، طبعا."
  },
  {
   "key": "{value}. It looks best on a temple wall.",
@@ -4447,7 +4447,7 @@
  {
   "key": "{value}. A day of great rejoicing, I am told.",
   "en": "[value]. A day of great rejoicing, I am told.",
-  "text": "{value}. يوم فرح عظيم, كما قيل لي."
+  "text": "{value}. يوم فرح عظيم، كما قيل لي."
  },
  {
   "key": "{value}. Mine have a better portrait.",
@@ -4477,7 +4477,7 @@
  {
   "key": "{value}. In a palace, naturally.",
   "en": "[value]. In a palace, naturally.",
-  "text": "{value}. في قصر, طبعا."
+  "text": "{value}. في قصر، طبعا."
  },
  {
   "key": "{value}. I give most of them away.",
@@ -4487,7 +4487,7 @@
  {
   "key": "{value}. And a little Kurdish, at {0}.",
   "en": "[value]. And a little Kurdish, at [0:home].",
-  "text": "{value}. وقليل من الكردية, في {0}."
+  "text": "{value}. وقليل من الكردية، في {0}."
  },
  {
   "key": "{value}. It brings water up through solid rock.",
@@ -4507,7 +4507,7 @@
  {
   "key": "{value}. In Tikrit, the night my family left it.",
   "en": "[value]. In Tikrit, the night my family left it.",
-  "text": "{value}. في تكريت, الليلة التي غادرتها عائلتي."
+  "text": "{value}. في تكريت، الليلة التي غادرتها عائلتي."
  },
  {
   "key": "{value}. Soon it will have my face on it.",
@@ -4537,12 +4537,12 @@
  {
   "key": "{value}. The night a temple burned. An omen, they say.",
   "en": "[value]. The night a temple burned. An omen, they say.",
-  "text": "{value}. الليلة التي احترق فيها معبد. فأل, كما يقولون."
+  "text": "{value}. الليلة التي احترق فيها معبد. فأل، كما يقولون."
  },
  {
   "key": "{value}. Money is a measure, not a good.",
   "en": "[value]. Money is a measure, not a good.",
-  "text": "{value}. المال مقياس, لا سلعة."
+  "text": "{value}. المال مقياس، لا سلعة."
  },
  {
   "key": "{value}. The tool of all reasoning.",
@@ -4567,7 +4567,7 @@
  {
   "key": "{value}. In Stagira, which explains a great deal.",
   "en": "[value]. In Stagira, which explains a great deal.",
-  "text": "{value}. في ستاغيرا, وهذا يفسر الكثير."
+  "text": "{value}. في ستاغيرا، وهذا يفسر الكثير."
  },
  {
   "key": "{value}. Wealth gained wrongly is a floating cloud.",
@@ -4587,7 +4587,7 @@
  {
   "key": "{value}. A city of rites, when it remembers them.",
   "en": "[value]. A city of rites, when it remembers them.",
-  "text": "{value}. مدينة طقوس, حين تتذكرها."
+  "text": "{value}. مدينة طقوس، حين تتذكرها."
  },
  {
   "key": "{value}. I advise him. He listens, sometimes.",
@@ -4607,7 +4607,7 @@
  {
   "key": "{value}. Orders must be clear, or the general is at fault.",
   "en": "[value]. Orders must be clear, or the general is at fault.",
-  "text": "{value}. يجب أن تكون الأوامر واضحة, وإلا فالخطأ على القائد."
+  "text": "{value}. يجب أن تكون الأوامر واضحة، وإلا فالخطأ على القائد."
  },
  {
   "key": "{value}. Use what the enemy fears.",
@@ -4657,7 +4657,7 @@
  {
   "key": "{value}. In Handan, as a hostage. I improved since.",
   "en": "[value]. In Handan, as a hostage. I improved since.",
-  "text": "{value}. في هاندان, رهينة. تحسنت منذ ذلك الحين."
+  "text": "{value}. في هاندان، رهينة. تحسنت منذ ذلك الحين."
  },
  {
   "key": "{value}. I owe a great many of them.",
@@ -4682,12 +4682,12 @@
  {
   "key": "{value}. Officially, the Senate. Ask them who decides.",
   "en": "[value]. Officially, the Senate. Ask them who decides.",
-  "text": "{value}. رسميا, مجلس الشيوخ. اسألهم من يقرر."
+  "text": "{value}. رسميا، مجلس الشيوخ. اسألهم من يقرر."
  },
  {
   "key": "{value}. By the knife, they say. I hope not twice.",
   "en": "[value]. By the knife, they say. I hope not twice.",
-  "text": "{value}. بالسكين, يقولون. آمل ألا يتكرر."
+  "text": "{value}. بالسكين، يقولون. آمل ألا يتكرر."
  },
  {
   "key": "{value}. I could tell you if it is pure. Give me a bath.",
@@ -4702,7 +4702,7 @@
  {
   "key": "{value}. My invention, of course. It moves water uphill.",
   "en": "[value]. My invention, of course. It moves water uphill.",
-  "text": "{value}. اختراعي, طبعا. يرفع الماء إلى أعلى."
+  "text": "{value}. اختراعي، طبعا. يرفع الماء إلى أعلى."
  },
  {
   "key": "{value}. My machines keep its walls safe.",
@@ -4722,7 +4722,7 @@
  {
   "key": "{value}. In Cathay, money is made of paper. Truly.",
   "en": "[value]. In Cathay, money is made of paper. Truly.",
-  "text": "{value}. في الصين, النقود من ورق. حقا."
+  "text": "{value}. في الصين، النقود من ورق. حقا."
  },
  {
   "key": "{value}. Though I forgot most of it in China.",
@@ -4732,7 +4732,7 @@
  {
   "key": "{value}. Fine, but you should see the Khan's ships.",
   "en": "[value]. Fine, but you should see the Khan's ships.",
-  "text": "{value}. جميل, لكن يجب أن ترى سفن الخان."
+  "text": "{value}. جميل، لكن يجب أن ترى سفن الخان."
  },
  {
   "key": "{value}. Smaller than Hangzhou. Do not tell them I said so.",
@@ -4777,7 +4777,7 @@
  {
   "key": "{value}. Born holding a blood clot. An omen, my mother said.",
   "en": "[value]. Born holding a blood clot. An omen, my mother said.",
-  "text": "{value}. ولد وهو يقبض على خثرة دم. فأل, قالت أمي."
+  "text": "{value}. ولد وهو يقبض على خثرة دم. فأل، قالت أمي."
  },
  {
   "key": "{value}. Never enough for good lenses.",
@@ -4787,7 +4787,7 @@
  {
   "key": "{value}. I write in it, not in Latin. It annoys people.",
   "en": "[value]. I write in it, not in Latin. It annoys people.",
-  "text": "{value}. أكتب بها, لا باللاتينية. هذا يزعج الناس."
+  "text": "{value}. أكتب بها، لا باللاتينية. هذا يزعج الناس."
  },
  {
   "key": "{value}. My own. Ground the lenses myself.",
@@ -4797,7 +4797,7 @@
  {
   "key": "{value}. The best university, the worst weather.",
   "en": "[value]. The best university, the worst weather.",
-  "text": "{value}. أفضل جامعة, وأسوأ طقس."
+  "text": "{value}. أفضل جامعة، وأسوأ طقس."
  },
  {
   "key": "{value}. He bought my spyglass. A wise man.",
@@ -4817,7 +4817,7 @@
  {
   "key": "{value}. And a little Portuguese, from the missionaries.",
   "en": "[value]. And a little Portuguese, from the missionaries.",
-  "text": "{value}. وقليل من البرتغالية, من المبشرين."
+  "text": "{value}. وقليل من البرتغالية، من المبشرين."
  },
  {
   "key": "{value}. The tallest in Japan. For now.",
@@ -4837,7 +4837,7 @@
  {
   "key": "{value}. The fool of Owari, they called me then.",
   "en": "[value]. The fool of Owari, they called me then.",
-  "text": "{value}. أحمق أوواري, كانوا يسمونني حينها."
+  "text": "{value}. أحمق أوواري، كانوا يسمونني حينها."
  },
  {
   "key": "{value}. Enough for ink and noodles.",
@@ -4867,7 +4867,7 @@
  {
   "key": "{value}. At a hundred and ten, I will draw it perfectly.",
   "en": "[value]. At a hundred and ten, I will draw it perfectly.",
-  "text": "{value}. في المئة والعاشرة, سأرسمه بإتقان."
+  "text": "{value}. في المئة والعاشرة، سأرسمه بإتقان."
  },
  {
   "key": "{value}. We restored it. You are welcome.",
@@ -4877,7 +4877,7 @@
  {
   "key": "{value}. We speak six, and quarrel in all of them.",
   "en": "[value]. We speak six, and quarrel in all of them.",
-  "text": "{value}. نتكلم ست لغات, ونتخاصم بها كلها."
+  "text": "{value}. نتكلم ست لغات، ونتخاصم بها كلها."
  },
  {
   "key": "{value}. Our courtiers smoke it. We do not approve.",
@@ -4892,7 +4892,7 @@
  {
   "key": "{value}. {0}. And {1} husband, before you ask.",
   "en": "[value]. [0:Yes]. And [1:no] husband, before you ask.",
-  "text": "{value}. {0}. وليس لي {1} زوج, قبل أن تسأل."
+  "text": "{value}. {0}. وليس لي {1} زوج، قبل أن تسأل."
  },
  {
   "key": "{value}. At Greenwich. A disappointment to our father.",
@@ -4912,7 +4912,7 @@
  {
   "key": "{value}. My own design. Mirrors, not lenses.",
   "en": "[value]. My own design. Mirrors, not lenses.",
-  "text": "{value}. تصميمي. مرايا, لا عدسات."
+  "text": "{value}. تصميمي. مرايا، لا عدسات."
  },
  {
   "key": "{value}. The plague drove me out once. I invented calculus.",
@@ -4947,7 +4947,7 @@
  {
   "key": "{value}. Its printers print me, thank God.",
   "en": "[value]. Its printers print me, thank God.",
-  "text": "{value}. مطابعها تطبعني, والحمد لله."
+  "text": "{value}. مطابعها تطبعني، والحمد لله."
  },
  {
   "key": "{value}. He wanted me arrested. I declined.",
@@ -4992,7 +4992,7 @@
  {
   "key": "{value}. Value comes from labour. Yours, today.",
   "en": "[value]. Value comes from labour. Yours, today.",
-  "text": "{value}. القيمة تأتي من العمل. عملك, اليوم."
+  "text": "{value}. القيمة تأتي من العمل. عملك، اليوم."
  },
  {
   "key": "{value}. Every page of it underlined.",
@@ -5012,12 +5012,12 @@
  {
   "key": "{value}. Not for long, I expect.",
   "en": "[value]. Not for long, I expect.",
-  "text": "{value}. ليس طويلا, أتوقع."
+  "text": "{value}. ليس طويلا، أتوقع."
  },
  {
   "key": "{value}. In Trier. A bourgeois start, I admit.",
   "en": "[value]. In Trier. A bourgeois start, I admit.",
-  "text": "{value}. في تريير. بداية برجوازية, أعترف."
+  "text": "{value}. في تريير. بداية برجوازية، أعترف."
  },
  {
   "key": "{value}. Interest capped by law. You are welcome.",
@@ -5027,7 +5027,7 @@
  {
   "key": "{value}. Carved, so nobody can argue.",
   "en": "[value]. Carved, so nobody can argue.",
-  "text": "{value}. منقوش, حتى لا يجادل أحد."
+  "text": "{value}. منقوش، حتى لا يجادل أحد."
  },
  {
   "key": "{value}. It seals contracts. Contracts are law.",
@@ -5057,7 +5057,7 @@
  {
   "key": "{value}. With a Florentine accent, I am told.",
   "en": "[value]. With a Florentine accent, I am told.",
-  "text": "{value}. بلهجة فلورنسية, كما قيل لي."
+  "text": "{value}. بلهجة فلورنسية، كما قيل لي."
  },
  {
   "key": "{value}. I prefer a chisel.",
@@ -5172,12 +5172,12 @@
  {
   "key": "{value}. Inflation is relative too, it seems.",
   "en": "[value]. Inflation is relative too, it seems.",
-  "text": "{value}. التضخم نسبي أيضا, على ما يبدو."
+  "text": "{value}. التضخم نسبي أيضا، على ما يبدو."
  },
  {
   "key": "{value}. And mathematics, which is clearer.",
   "en": "[value]. And mathematics, which is clearer.",
-  "text": "{value}. والرياضيات, وهي أوضح."
+  "text": "{value}. والرياضيات، وهي أوضح."
  },
  {
   "key": "{value}. Light goes in, a picture comes out. Wonderful.",
@@ -5197,7 +5197,7 @@
  {
   "key": "{value}. In Ulm. Relative to my mother, on time.",
   "en": "[value]. In Ulm. Relative to my mother, on time.",
-  "text": "{value}. في أولم. بالنسبة لأمي, في الموعد."
+  "text": "{value}. في أولم. بالنسبة لأمي، في الموعد."
  },
  {
   "key": "{value}! I practised counting it on the maglev!",
@@ -5212,7 +5212,7 @@
  {
   "key": "{value}! Brand new! Well, new to me!",
   "en": "[value]! Brand new! Well, new to me!",
-  "text": "{value}! جديد تماما! حسنا, جديد علي!"
+  "text": "{value}! جديد تماما! حسنا، جديد علي!"
  },
  {
   "key": "{value}! The brochure has a map!",
@@ -5292,7 +5292,7 @@
  {
   "key": "{value}. Is that right? It has to be right.",
   "en": "[value]. Is that right? It has to be right.",
-  "text": "{value}. هل هذا صحيح? يجب أن يكون صحيحا."
+  "text": "{value}. هل هذا صحيح؟ يجب أن يكون صحيحا."
  },
  {
   "key": "{value}. I've been practising. Every night.",
@@ -5312,7 +5312,7 @@
  {
   "key": "{value}. I think. Is it?",
   "en": "[value]. I think. Is it?",
-  "text": "{value}. أظن. هل هو?"
+  "text": "{value}. أظن. هل هو؟"
  },
  {
   "key": "{value}. My father kept the record.",
@@ -5322,7 +5322,7 @@
  {
   "key": "{value}. Exchanged at the posted rate, receipt kept.",
   "en": "[value]. Exchanged at the posted rate, receipt kept.",
-  "text": "{value}. صرفت بالسعر المعلن, والإيصال محفوظ."
+  "text": "{value}. صرفت بالسعر المعلن، والإيصال محفوظ."
  },
  {
   "key": "{value}. Adequately.",
@@ -5347,7 +5347,7 @@
  {
   "key": "{value}. Counted in grain, mostly.",
   "en": "[value]. Counted in grain, mostly.",
-  "text": "{value}. يحسب بالحبوب, غالبا."
+  "text": "{value}. يحسب بالحبوب، غالبا."
  },
  {
   "key": "{value}. And the language of masons.",
@@ -5462,7 +5462,7 @@
  {
   "key": "{value}. Too little of it, always.",
   "en": "[value]. Too little of it, always.",
-  "text": "{value}. قليل منه, دائما."
+  "text": "{value}. قليل منه، دائما."
  },
  {
   "key": "{value}. And some Latin for my pupils.",
@@ -5482,7 +5482,7 @@
  {
   "key": "{value}. She reads poems, I am told.",
   "en": "[value]. She reads poems, I am told.",
-  "text": "{value}. تقرأ الشعر, كما قيل لي."
+  "text": "{value}. تقرأ الشعر، كما قيل لي."
  },
  {
   "key": "{value}. To a court musician.",
@@ -5517,7 +5517,7 @@
  {
   "key": "{value}. In Siena, near Milan.",
   "en": "[value]. In Siena, near Milan.",
-  "text": "{value}. في سيينا, قرب ميلانو."
+  "text": "{value}. في سيينا، قرب ميلانو."
  },
  {
   "key": "{value}. Poets do not count it.",
@@ -5547,7 +5547,7 @@
  {
   "key": "{value}. On Crete, in the sun.",
   "en": "[value]. On Crete, in the sun.",
-  "text": "{value}. في كريت, تحت الشمس."
+  "text": "{value}. في كريت، تحت الشمس."
  },
  {
   "key": "{value}. Producers have it. I spend it.",
@@ -5577,7 +5577,7 @@
  {
   "key": "{value}. By the sea, in Rimini.",
   "en": "[value]. By the sea, in Rimini.",
-  "text": "{value}. على البحر, في ريميني."
+  "text": "{value}. على البحر، في ريميني."
  },
  {
   "key": "{value}. Science runs on very little.",
@@ -5602,7 +5602,7 @@
  {
   "key": "{value}. I study atoms, not rulers.",
   "en": "[value]. I study atoms, not rulers.",
-  "text": "{value}. أدرس الذرات, لا الحكام."
+  "text": "{value}. أدرس الذرات، لا الحكام."
  },
  {
   "key": "{value}. In Suzhou. Write it carefully.",
@@ -5637,7 +5637,7 @@
  {
   "key": "{value}. In Baghdad, in a house of poets.",
   "en": "[value]. In Baghdad, in a house of poets.",
-  "text": "{value}. في بغداد, في بيت شعراء."
+  "text": "{value}. في بغداد، في بيت شعراء."
  },
  {
   "key": "{value}. I left with ten of them.",
@@ -5667,7 +5667,7 @@
  {
   "key": "{value}. In Vienna, in {0}.",
   "en": "[value]. In Vienna, in [0:1878].",
-  "text": "{value}. في فيينا, سنة {0}."
+  "text": "{value}. في فيينا، سنة {0}."
  },
  {
   "key": "{value}. Too little in Jaykur.",
@@ -5697,27 +5697,27 @@
  {
   "key": "{value}. In Jaykur, by the palms.",
   "en": "[value]. In Jaykur, by the palms.",
-  "text": "{value}. في جايكور, قرب النخيل."
+  "text": "{value}. في جايكور، قرب النخيل."
  },
  {
   "key": "{value}. And French francs, now.",
   "en": "[value]. And French francs, now.",
-  "text": "{value}. والفرنكات الفرنسية, الآن."
+  "text": "{value}. والفرنكات الفرنسية، الآن."
  },
  {
   "key": "{value}. And French, which I translate.",
   "en": "[value]. And French, which I translate.",
-  "text": "{value}. والفرنسية, التي أترجمها."
+  "text": "{value}. والفرنسية، التي أترجمها."
  },
  {
   "key": "{value}. A dictionary, and another one.",
   "en": "[value]. A dictionary, and another one.",
-  "text": "{value}. قاموس, وآخر."
+  "text": "{value}. قاموس، وآخر."
  },
  {
   "key": "{value}. The finest city to come {0} to.",
   "en": "[value]. The finest city to come [0:home] to.",
-  "text": "{value}. أجمل مدينة للعودة إليها, أي {0}."
+  "text": "{value}. أجمل مدينة للعودة إليها، أي {0}."
  },
  {
   "key": "{value}. The Pasha sent me to Paris.",
@@ -5727,7 +5727,7 @@
  {
   "key": "{value}. In Tahta, upriver.",
   "en": "[value]. In Tahta, upriver.",
-  "text": "{value}. في طهطا, أعلى النهر."
+  "text": "{value}. في طهطا، أعلى النهر."
  },
  {
   "key": "{value}. A loom pays for itself.",
@@ -5757,12 +5757,12 @@
  {
   "key": "{value}. In Kosai, a weaving town.",
   "en": "[value]. In Kosai, a weaving town.",
-  "text": "{value}. في كوساي, بلدة نسيج."
+  "text": "{value}. في كوساي، بلدة نسيج."
  },
  {
   "key": "News? Only a rumour: someone sells pocket calculators to the ancients.",
   "en": "News? Only a rumour: someone sells pocket calculators to the ancients.",
-  "text": "أخبار? مجرد إشاعة: أحدهم يبيع آلات حاسبة للقدماء."
+  "text": "أخبار؟ مجرد إشاعة: أحدهم يبيع آلات حاسبة للقدماء."
  },
  {
   "key": "They say a courier from your own century carries them. Watch for anyone who counts too fast.",
@@ -5772,7 +5772,7 @@
  {
   "key": "Calculators? I saw nothing. Nothing at all.",
   "en": "Calculators? I saw nothing. Nothing at all.",
-  "text": "آلات حاسبة? لم أر شيئا. لا شيء إطلاقا."
+  "text": "آلات حاسبة؟ لم أر شيئا. لا شيء إطلاقا."
  },
  {
   "key": "My temple at Abu Simbel has four of me out front. Each one larger than the last.",
@@ -5787,42 +5787,42 @@
  {
   "key": "Periclean Athens! My honeymoon. Well, our honeymoon. Dmitri's account froze on Tuesday.",
   "en": "Periclean Athens! My honeymoon. Well, our honeymoon. Dmitri's account froze on Tuesday.",
-  "text": "أثينا بريكليس! شهر عسلي. حسنا, شهر عسلنا. حساب ديمتري تجمد يوم الثلاثاء."
+  "text": "أثينا بريكليس! شهر عسلي. حسنا، شهر عسلنا. حساب ديمتري تجمد يوم الثلاثاء."
  },
  {
   "key": "The brochure says the owls are real. Dmitri can have the postcard. I read every form, you know.",
   "en": "The brochure says the owls are real. Dmitri can have the postcard. I read every form, you know.",
-  "text": "النشرة تقول إن البوم حقيقي. ديمتري يستطيع أخذ البطاقة البريدية. أنا أقرأ كل استمارة, تعلم."
+  "text": "النشرة تقول إن البوم حقيقي. ديمتري يستطيع أخذ البطاقة البريدية. أنا أقرأ كل استمارة، تعلم."
  },
  {
   "key": "Me again! New waiver, signed in blue, like the lady said. Third line from the bottom.",
   "en": "Me again! New waiver, signed in blue, like the lady said. Third line from the bottom.",
-  "text": "أنا مرة أخرى! تنازل جديد, موقع بالأزرق, كما قالت السيدة. السطر الثالث من الأسفل."
+  "text": "أنا مرة أخرى! تنازل جديد، موقع بالأزرق، كما قالت السيدة. السطر الثالث من الأسفل."
  },
  {
   "key": "My Driftbox! It beeps when it's happy. It beeps a lot. Is that a lot?",
   "en": "My Driftbox! It beeps when it's happy. It beeps a lot. Is that a lot?",
-  "text": "جهازي دريفت بوكس! يصفر حين يكون سعيدا. يصفر كثيرا. هل هذا كثير?"
+  "text": "جهازي دريفت بوكس! يصفر حين يكون سعيدا. يصفر كثيرا. هل هذا كثير؟"
  },
  {
   "key": "Me again! New unit, signed waiver, proof of means. What's this notice about a range limit?",
   "en": "Me again! New unit, signed waiver, proof of means. What's this notice about a range limit?",
-  "text": "أنا مرة أخرى! وحدة جديدة, وتنازل موقع, وإثبات إمكانيات. ما هذا الإشعار عن حد المدى?"
+  "text": "أنا مرة أخرى! وحدة جديدة، وتنازل موقع، وإثبات إمكانيات. ما هذا الإشعار عن حد المدى؟"
  },
  {
   "key": "Then I'll save for a Premium. Tell the owls to wait for me. Tell Dmitri... actually, don't.",
   "en": "Then I'll save for a Premium. Tell the owls to wait for me. Tell Dmitri... actually, don't.",
-  "text": "إذن سأدخر لوحدة مميزة. قل للبوم أن ينتظرني. قل لديمتري... في الحقيقة, لا تقل."
+  "text": "إذن سأدخر لوحدة مميزة. قل للبوم أن ينتظرني. قل لديمتري... في الحقيقة، لا تقل."
  },
  {
   "key": "Desk {0} closed this morning. The Drive found my account on Tuesday, and the Drive doesn't wait.",
   "en": "Desk [0:4] closed this morning. The Drive found my account on Tuesday, and the Drive doesn't wait.",
-  "text": "المكتب {0} أغلق هذا الصباح. الدرايف وجد حسابي يوم الثلاثاء, والدرايف لا ينتظر."
+  "text": "المكتب {0} أغلق هذا الصباح. الدرايف وجد حسابي يوم الثلاثاء، والدرايف لا ينتظر."
  },
  {
   "key": "They're sending it to you. Sorry. Keep the good pen, it's in the second drawer.",
   "en": "They're sending it to you. Sorry. Keep the good pen, it's in the second drawer.",
-  "text": "يرسلونها إليك. آسف. احتفظ بالقلم الجيد, هو في الدرج الثاني."
+  "text": "يرسلونها إليك. آسف. احتفظ بالقلم الجيد، هو في الدرج الثاني."
  },
  {
   "key": "Luck is a Premium feature. I'm on Economy.",
@@ -5832,7 +5832,7 @@
  {
   "key": "My business in Strasbourg? Mirrors. Pilgrims buy little mirrors to catch the holy light.",
   "en": "My business in Strasbourg? Mirrors. Pilgrims buy little mirrors to catch the holy light.",
-  "text": "عملي في ستراسبورغ? مرايا. الحجاج يشترون مرايا صغيرة ليلتقطوا الضوء المقدس."
+  "text": "عملي في ستراسبورغ؟ مرايا. الحجاج يشترون مرايا صغيرة ليلتقطوا الضوء المقدس."
  },
  {
   "key": "Mirrors. And a small press. A very small press. {0} do not write that down.",
@@ -5847,7 +5847,7 @@
  {
   "key": "Of course. And for a clerk who reads quickly, there's {0} cr in it. Between friends.",
   "en": "Of course. And for a clerk who reads quickly, there's [0:200] cr in it. Between friends.",
-  "text": "طبعا. ولموظف يقرأ بسرعة, فيه {0} ائتمان. بين الأصدقاء."
+  "text": "طبعا. ولموظف يقرأ بسرعة، فيه {0} ائتمان. بين الأصدقاء."
  },
  {
   "key": "Suit yourself. It was a very quick {0}.",
@@ -5857,12 +5857,12 @@
  {
   "key": "The Analytical Engine will weave algebra as the loom weaves flowers. I wrote that, you know.",
   "en": "The Analytical Engine will weave algebra as the loom weaves flowers. I wrote that, you know.",
-  "text": "المحرك التحليلي سينسج الجبر كما ينسج النول الزهور. أنا كتبت ذلك, تعلم."
+  "text": "المحرك التحليلي سينسج الجبر كما ينسج النول الزهور. أنا كتبت ذلك، تعلم."
  },
  {
   "key": "In {0}, of course. Where else would I have been? Is that a trick question?",
   "en": "In [0:1843], of course. Where else would I have been? Is that a trick question?",
-  "text": "في سنة {0}, طبعا. أين كنت سأكون غير ذلك? هل هذا سؤال خدعة?"
+  "text": "في سنة {0}، طبعا. أين كنت سأكون غير ذلك؟ هل هذا سؤال خدعة؟"
  },
  {
   "key": "It froze on Tuesday. The Drive put me on its list on Monday. You see my problem.",
@@ -5897,7 +5897,7 @@
  {
   "key": "Stamped here, on day eleven. Two hundred credits went missing the same day. Curious, isn't it?",
   "en": "Stamped here, on day eleven. Two hundred credits went missing the same day. Curious, isn't it?",
-  "text": "ختم هنا, في اليوم الحادي عشر. ضاع مئتا ائتمان في اليوم نفسه. غريب, أليس كذلك?"
+  "text": "ختم هنا، في اليوم الحادي عشر. ضاع مئتا ائتمان في اليوم نفسه. غريب، أليس كذلك؟"
  },
  {
   "key": "Your ceiling is three cubits too low. I say this as a friend.",
@@ -5942,12 +5942,12 @@
  {
   "key": "If your record has an error, it is copied forever. I check every character twice.",
   "en": "If your record has an error, it is copied forever. I check every character twice.",
-  "text": "إن كان في سجلك خطأ, ينسخ إلى الأبد. أراجع كل حرف مرتين."
+  "text": "إن كان في سجلك خطأ، ينسخ إلى الأبد. أراجع كل حرف مرتين."
  },
  {
   "key": "Name any song from Baghdad. I know it, and I know who stole it from whom.",
   "en": "Name any song from Baghdad. I know it, and I know who stole it from whom.",
-  "text": "اذكر أي أغنية من بغداد. أعرفها, وأعرف من سرقها ممن."
+  "text": "اذكر أي أغنية من بغداد. أعرفها، وأعرف من سرقها ممن."
  },
  {
   "key": "Six caliphs have asked me to sing. I have outlived five of them.",
@@ -5957,7 +5957,7 @@
  {
   "key": "You want me to hum for the stamp? Pay me like a caliph first.",
   "en": "You want me to hum for the stamp? Pay me like a caliph first.",
-  "text": "تريدني أن أدندن مقابل الختم? ادفع لي مثل خليفة أولا."
+  "text": "تريدني أن أدندن مقابل الختم؟ ادفع لي مثل خليفة أولا."
  },
  {
   "key": "I wrote a book of poems and printed it myself. The printers were very surprised.",
@@ -5972,7 +5972,7 @@
  {
   "key": "My school is losing its rent. Is there a desk in your century for a teacher?",
   "en": "My school is losing its rent. Is there a desk in your century for a teacher?",
-  "text": "مدرستي تخسر إيجارها. هل في قرنك مكتب لمعلمة?"
+  "text": "مدرستي تخسر إيجارها. هل في قرنك مكتب لمعلمة؟"
  },
  {
   "key": "Leonardo painted me with an ermine. He said I turned my head the right way.",
@@ -5987,7 +5987,7 @@
  {
   "key": "Is the ermine allowed? It has {0} {1}. It has never had {2}.",
   "en": "Is the ermine allowed? It has [0:no] [1:papers]. It has never had [2:papers].",
-  "text": "هل يسمح بالقاقم? معه {0} {1}. لم تكن معه {2} قط."
+  "text": "هل يسمح بالقاقم؟ معه {0} {1}. لم تكن معه {2} قط."
  },
  {
   "key": "Your window has {0} sea in it. I can lend you one. It is very blue.",
@@ -6002,12 +6002,12 @@
  {
   "key": "In {0}, do the islands still have their light? Tell me the truth.",
   "en": "In [0:2150], do the islands still have their light? Tell me the truth.",
-  "text": "في سنة {0}, هل ما زال للجزر ضوؤها? قل لي الحقيقة."
+  "text": "في سنة {0}، هل ما زال للجزر ضوؤها؟ قل لي الحقيقة."
  },
  {
   "key": "This hall! The lamps, the queue, the clerk. You are all in my next film.",
   "en": "This hall! The lamps, the queue, the clerk. You are all in my next film.",
-  "text": "هذه القاعة! المصابيح, الطابور, الموظف. كلكم في فيلمي القادم."
+  "text": "هذه القاعة! المصابيح، الطابور، الموظف. كلكم في فيلمي القادم."
  },
  {
   "key": "I write down every dream in a notebook. Last night I dreamt of your stamp.",
@@ -6037,12 +6037,12 @@
  {
   "key": "Your hall hums. Is that a reactor? Who checks the shielding?",
   "en": "Your hall hums. Is that a reactor? Who checks the shielding?",
-  "text": "قاعتكم تطن. هل هذا مفاعل? من يفحص العزل?"
+  "text": "قاعتكم تطن. هل هذا مفاعل؟ من يفحص العزل؟"
  },
  {
   "key": "I wrote a poem about cholera, and the old metre could not hold it. So I broke it.",
   "en": "I wrote a poem about cholera, and the old metre could not hold it. So I broke it.",
-  "text": "كتبت قصيدة عن الكوليرا, والوزن القديم لم يحتملها. فكسرته."
+  "text": "كتبت قصيدة عن الكوليرا، والوزن القديم لم يحتملها. فكسرته."
  },
  {
   "key": "The critics say a woman should not change Arabic verse. The verse did not ask them.",
@@ -6062,7 +6062,7 @@
  {
   "key": "I left Berlin with ten marks and a diamond ring. Do you check rings?",
   "en": "I left Berlin with ten marks and a diamond ring. Do you check rings?",
-  "text": "غادرت برلين بعشرة ماركات وخاتم ألماس. هل تفحصون الخواتم?"
+  "text": "غادرت برلين بعشرة ماركات وخاتم ألماس. هل تفحصون الخواتم؟"
  },
  {
   "key": "Element one hundred and nine has my name. That is better than a prize.",
@@ -6072,7 +6072,7 @@
  {
   "key": "Rain, rain, rain. That is the whole poem. Also the Gulf, and the hunger.",
   "en": "Rain, rain, rain. That is the whole poem. Also the Gulf, and the hunger.",
-  "text": "مطر, مطر, مطر. هذه القصيدة كلها. والخليج أيضا, والجوع."
+  "text": "مطر، مطر، مطر. هذه القصيدة كلها. والخليج أيضا، والجوع."
  },
  {
   "key": "Nazik says she was first with free verse. She was not. Ask anyone in Basra.",
@@ -6082,7 +6082,7 @@
  {
   "key": "My village has palm trees and a river. Does it still have them in {0}?",
   "en": "My village has palm trees and a river. Does it still have them in [0:2150]?",
-  "text": "قريتي فيها نخيل ونهر. هل ما زالا فيها سنة {0}?"
+  "text": "قريتي فيها نخيل ونهر. هل ما زالا فيها سنة {0}؟"
  },
  {
   "key": "I went to Paris to lead the prayers. I came back with two thousand books.",
@@ -6112,6 +6112,6 @@
  {
   "key": "Why is the stamp slow? Why? Why? Why? Why? Five times, then you know.",
   "en": "Why is the stamp slow? Why? Why? Why? Why? Five times, then you know.",
-  "text": "لماذا الختم بطيء? لماذا? لماذا? لماذا? خمس مرات, ثم تعرف."
+  "text": "لماذا الختم بطيء؟ لماذا؟ لماذا؟ لماذا؟ خمس مرات، ثم تعرف."
  }
 ]

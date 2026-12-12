@@ -27,12 +27,37 @@ MonoBehaviour:
     text: Menu
     gloss: 0
     tier: 0
+  - key: taskbar.moreHint
+    text: Altre finestre
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitForfeit
+    text: "Uscire? Il turno di oggi \xE8 perso. Clicca di nuovo"
+    gloss: 0
+    tier: 0
+  - key: app.orders.closed
+    text: Ordini chiusi oggi
+    gloss: 0
+    tier: 0
+  - key: app.orders.walletClosed
+    text: "Portafoglio {0} \xB7 Oggi gli ordini sono chiusi: \xE8 l'ultimo giorno,
+      quindi non arriverebbe nulla."
+    gloss: 0
+    tier: 0
+  - key: notes.daysNone
+    text: Qui compaiono le pagine dei giorni precedenti.
+    gloss: 0
+    tier: 0
   - key: startmenu.settings
     text: Impostazioni
     gloss: 0
     tier: 0
   - key: startmenu.quit
     text: Esci dal gioco
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitTitle
+    text: Esci al titolo
     gloss: 0
     tier: 0
   - key: briefing.masthead
@@ -244,6 +269,18 @@ MonoBehaviour:
     text: "\xB7 NOTIZIE DELLA LINEA TEMPORALE \xB7"
     gloss: 0
     tier: 0
+  - key: briefing.byline0
+    text: Di Mara Ilves, redattrice
+    gloss: 0
+    tier: 0
+  - key: briefing.byline1
+    text: Di Tobias Wren, corrispondente dell'Ufficio
+    gloss: 0
+    tier: 0
+  - key: briefing.moreStories
+    text: + altre {0}
+    gloss: 0
+    tier: 0
   - key: briefing.deskHeader
     text: DA DESK 3
     gloss: 0
@@ -266,6 +303,10 @@ MonoBehaviour:
     tier: 0
   - key: wallet.creditsShort
     text: cr
+    gloss: 0
+    tier: 0
+  - key: tray.money
+    text: 'Portafoglio: {1}'
     gloss: 0
     tier: 0
   - key: verdict.correct
@@ -785,7 +826,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: steps.hint.wheel
-    text: "Usa l'interfono: clicca l'interfono sulla scrivania."
+    text: 'Usa l''interfono: clicca l''interfono sulla scrivania.'
     gloss: 0
     tier: 0
   - key: app.link.seal
@@ -1121,6 +1162,20 @@ MonoBehaviour:
     tier: 0
   - key: ending.world.leftBehind
     text: Il mondo che ti lasci alle spalle
+    gloss: 0
+    tier: 0
+  - key: ending.run.desk
+    text: "<b>La scrivania.</b> L'ultimo giorno alla scrivania \xE8 stato il giorno
+      {0}."
+    gloss: 0
+    tier: 0
+  - key: ending.run.cases
+    text: '<b>I casi.</b> Casi decisi: {0}. Richiami scritti: {1}. Viaggiatori trattenuti:
+      {2}.'
+    gloss: 0
+    tier: 0
+  - key: ending.run.wallet
+    text: <b>Il portafoglio.</b> Alla fine il portafoglio conteneva {0} {1}.
     gloss: 0
     tier: 0
   - key: settings.language
@@ -1805,7 +1860,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.debtReliefDepartures
-    text: "Partenze Sgravio del debito: {0}\n({1:N0} {2} di debito messi al lavoro)"
+    text: 'Partenze Sgravio del debito: {0}   ({1:N0} {2} di debito messi al lavoro)'
     gloss: 0
     tier: 0
   - key: results.timeline
@@ -1882,7 +1937,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.row.waitFee
-    text: "Tassa di attesa"
+    text: Tassa di attesa
     gloss: 0
     tier: 0
   - key: results.row.net
@@ -1983,6 +2038,14 @@ MonoBehaviour:
     text: "{0}  \xB7  {2}  vs  {4}"
     gloss: 0
     tier: 0
+  - key: compare.today
+    text: oggi  {0}
+    gloss: 0
+    tier: 0
+  - key: compare.rule
+    text: la regola di oggi
+    gloss: 0
+    tier: 0
   - key: compare.pickAnother
     text: '{0}:  {1}    vs    (scegli un altro valore da confrontare)'
     gloss: 0
@@ -2080,11 +2143,11 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: records.relation.father
-    text: "Padre di {0}"
+    text: Padre di {0}
     gloss: 0
     tier: 0
   - key: records.relation.sister
-    text: "Sorella di {0}"
+    text: Sorella di {0}
     gloss: 0
     tier: 0
   - key: records.kin.father
@@ -2498,6 +2561,10 @@ MonoBehaviour:
     text: Restrizione di viaggio in vigore.
     gloss: 0
     tier: 0
+  - key: rule.openRepaired
+    text: 'Anche i portali che hai riparato funzionano oggi: {0}.'
+    gloss: 0
+    tier: 0
   - key: desk.scanHint
     text: Trascina un documento sullo scanner per aprirlo sul PC.
     gloss: 0
@@ -2511,7 +2578,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: desk.wheelHint
-    text: "Premi l'interfono per parlare e chiedere i documenti."
+    text: Premi l'interfono per parlare e chiedere i documenti.
     gloss: 0
     tier: 0
   - key: desk.readyCaption
@@ -2595,11 +2662,19 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: controls.backTab
-    text: "INDIETRO"
+    text: INDIETRO
     gloss: 0
     tier: 0
   - key: controls.stampsTab
     text: TIMBRI
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTab
+    text: ISPEZIONA
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTabOn
+    text: ISPEZIONE ATTIVA
     gloss: 0
     tier: 0
   - key: stamp.zone.handBack
@@ -2717,12 +2792,24 @@ MonoBehaviour:
     text: Capito
     gloss: 0
     tier: 0
+  - key: guide.remind
+    text: PROMEMORIA
+    gloss: 0
+    tier: 0
+  - key: guide.remindLine
+    text: Controlla destinazione, data e foto.
+    gloss: 0
+    tier: 0
   - key: settings.replayTutorial
     text: Rivedi il tutorial della scrivania
     gloss: 0
     tier: 0
   - key: keys.replayTutorial
     text: Rivedi il tutorial della scrivania
+    gloss: 0
+    tier: 0
+  - key: tooltip.credits
+    text: 'Portafoglio: {0}'
     gloss: 0
     tier: 0
   - key: tooltip.day
@@ -2786,7 +2873,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: confront.noValueLabel
-    text: "La foto non corrisponde"
+    text: La foto non corrisponde
     gloss: 0
     tier: 0
   - key: deviation.hiddenMismatch.papers
@@ -3159,15 +3246,15 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: app.orders.service
-    text: "Manutenzione {0}"
+    text: Manutenzione {0}
     gloss: 0
     tier: 0
   - key: app.orders.serviceBooked
-    text: "Revisionato, domani in manutenzione"
+    text: Revisionato, domani in manutenzione
     gloss: 0
     tier: 0
   - key: app.orders.wear
-    text: "Usura {0}"
+    text: Usura {0}
     gloss: 0
     tier: 0
   - key: portals.state.locked
@@ -3184,19 +3271,19 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: portals.waiting.title
-    text: "Chiamate in attesa"
+    text: Chiamate in attesa
     gloss: 0
     tier: 0
   - key: portals.waiting.none
-    text: "Nessuna chiamata in attesa."
+    text: Nessuna chiamata in attesa.
     gloss: 0
     tier: 0
   - key: portals.waiting.row
-    text: "{0}: {1} in attesa, {2} s"
+    text: '{0}: {1} in attesa, {2} s'
     gloss: 0
     tier: 0
   - key: portals.waiting.calibrating
-    text: "calibrazione, mancano {0} s"
+    text: calibrazione, mancano {0} s
     gloss: 0
     tier: 0
   - key: switchboard.hint
@@ -3204,7 +3291,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.hint.dial
-    text: "Quando una spia si accende, un viaggiatore chiama. Fai questi passi:"
+    text: 'Quando una spia si accende, un viaggiatore chiama. Fai questi passi:'
     gloss: 0
     tier: 0
   - key: switchboard.legend.origin
@@ -3236,7 +3323,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.display.needRing
-    text: "SCEGLI NAZIONE"
+    text: SCEGLI NAZIONE
     gloss: 0
     tier: 0
   - key: switchboard.display.needEra
@@ -3252,23 +3339,23 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.howto.calls
-    text: "Una spia \u00e8 accesa: chiama {0}."
+    text: "Una spia \xE8 accesa: chiama {0}."
     gloss: 0
     tier: 0
   - key: switchboard.howto.place
-    text: "1. Gira l'anello. Metti la NAZIONE sotto il segno rosso."
+    text: 1. Gira l'anello. Metti la NAZIONE sotto il segno rosso.
     gloss: 0
     tier: 0
   - key: switchboard.howto.era
-    text: "2. Gira l'anello. Metti l'ERA sotto il segno rosso."
+    text: 2. Gira l'anello. Metti l'ERA sotto il segno rosso.
     gloss: 0
     tier: 0
   - key: switchboard.howto.cells
-    text: "3. Inserisci le celle."
+    text: 3. Inserisci le celle.
     gloss: 0
     tier: 0
   - key: switchboard.howto.master
-    text: "4. Tira il MASTER."
+    text: 4. Tira il MASTER.
     gloss: 0
     tier: 0
   - key: switchboard.sent
@@ -3376,11 +3463,16 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: home.sleep.title
-    text: "Giorno {0}: {1}"
+    text: 'Giorno {0}: {1}'
     gloss: 0
     tier: 0
   - key: home.sleep.body
-    text: "Sdraiati sul letto per dormire. Il briefing di domani rifletter\u00E0 le scelte di stanotte."
+    text: "Sdraiati sul letto per dormire. Il briefing di domani rifletter\xE0 le
+      scelte di stanotte."
+    gloss: 0
+    tier: 0
+  - key: home.sleep.radio
+    text: "Alla radio: \xAB{0}\xBB"
     gloss: 0
     tier: 0
   - key: adopt.title
@@ -4300,33 +4392,33 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   words:
-  - native: "Parentela"
+  - native: Parentela
     english: relation
-  - native: "Padre"
+  - native: Padre
     english: father
-  - native: "Sorella"
+  - native: Sorella
     english: sister
-  - native: "Joram"
+  - native: Joram
     english: Joram
-  - native: "Ilse"
+  - native: Ilse
     english: Ilse
-  - native: "parente"
+  - native: parente
     english: relative
-  - native: "manca"
+  - native: manca
     english: is missing
-  - native: "usura"
+  - native: usura
     english: wear
-  - native: "Revisionato"
+  - native: Revisionato
     english: serviced
-  - native: 'l''interfono'
+  - native: l'interfono
     english: the intercom
-  - native: "Sdraiati"
+  - native: Sdraiati
     english: lie down
-  - native: "rifletter\u00E0"
+  - native: "rifletter\xE0"
     english: will reflect
-  - native: "scelte"
+  - native: scelte
     english: choices
-  - native: "stanotte"
+  - native: stanotte
     english: tonight
   - native: Queste
     english: these
@@ -5290,10 +5382,10 @@ MonoBehaviour:
     english: or
   - native: oggetto
     english: item
-  - native: oggi
-    english: today
   - native: Guasti
     english: faults
+  - native: oggi
+    english: today
   - native: ogni
     english: every
   - native: oltre
@@ -6504,29 +6596,79 @@ MonoBehaviour:
     english: cells
   - native: segno
     english: mark
-  - native: "\u006E\u006F\u0074\u0074\u0075\u0072\u006E\u0065"
+  - native: notturne
     english: night
-  - native: "\u0064\u006F\u0072\u006D\u0069\u0072\u0065"
+  - native: dormire
     english: sleep
-  - native: "Tassa"
+  - native: Tassa
     english: fee
-  - native: "Chiamate"
+  - native: Chiamate
     english: calls
-  - native: "chiamata"
+  - native: chiamata
     english: call
-  - native: "calibrazione"
+  - native: calibrazione
     english: calibration
-  - native: "mancano"
+  - native: mancano
     english: remain
-  - native: "accende"
+  - native: accende
     english: lights
-  - native: "chiama"
+  - native: chiama
     english: calls
-  - native: "accesa"
+  - native: accesa
     english: lit
-  - native: "metti"
+  - native: metti
     english: put
-  - native: "nazione"
+  - native: nazione
     english: nation
-  - native: "l'era"
+  - native: l'era
     english: the era
+  - native: Altre
+    english: other
+  - native: finestre
+    english: windows
+  - native: perso
+    english: lost
+  - native: chiusi
+    english: closed
+  - native: l'ultimo
+    english: the last
+  - native: quindi
+    english: so
+  - native: arriverebbe
+    english: would arrive
+  - native: compaiono
+    english: appear
+  - native: pagine
+    english: pages
+  - native: precedenti
+    english: earlier
+  - native: titolo
+    english: title
+  - native: Mara
+    english: Mara
+  - native: Ilves
+    english: Ilves
+  - native: redattrice
+    english: staff writer
+  - native: Tobias
+    english: Tobias
+  - native: Wren
+    english: Wren
+  - native: corrispondente
+    english: correspondent
+  - native: casi
+    english: cases
+  - native: decisi
+    english: decided
+  - native: scritti
+    english: written
+  - native: conteneva
+    english: held
+  - native: Anche
+    english: also
+  - native: funzionano
+    english: run
+  - native: Controlla
+    english: check
+  - native: radio
+    english: radio

@@ -1354,6 +1354,9 @@ public sealed class OfficeSceneBinder : MonoBehaviour
         }
         foreach (Clickable click in host.GetComponentsInChildren<Clickable>(true))
             click.SetOutline(look);
+        // The rack's levers are the one part the painted slot has no look for: they stand on the stand-in, drawn (BabelRack.SeatOn).
+        if (standIn != null && host.TryGetComponent(out BabelRack rack))
+            rack.SeatOn(standIn);
         return look;
     }
 

@@ -27,12 +27,36 @@ MonoBehaviour:
     text: "\u83DC\u5355"
     gloss: 0
     tier: 0
+  - key: taskbar.moreHint
+    text: "\u66F4\u591A\u7A97\u53E3"
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitForfeit
+    text: "\u9000\u51FA\uFF1F\u4ECA\u65E5\u503C\u73ED\u4F5C\u5E9F\u3002\u8BF7\u518D\u70B9\u51FB\u4E00\u6B21"
+    gloss: 0
+    tier: 0
+  - key: app.orders.closed
+    text: "\u4ECA\u65E5\u8BA2\u8D2D\u5DF2\u5173\u95ED"
+    gloss: 0
+    tier: 0
+  - key: app.orders.walletClosed
+    text: "\u94B1\u5305 {0} \xB7 \u4ECA\u65E5\u8BA2\u8D2D\u5DF2\u5173\u95ED\uFF1A\u8FD9\u662F\u6700\u540E\u4E00\u5929\uFF0C\u4E0D\u4F1A\u6709\u4E1C\u897F\u9001\u8FBE\u3002"
+    gloss: 0
+    tier: 0
+  - key: notes.daysNone
+    text: "\u4E4B\u524D\u51E0\u5929\u7684\u9875\u9762\u4F1A\u663E\u793A\u5728\u8FD9\u91CC\u3002"
+    gloss: 0
+    tier: 0
   - key: startmenu.settings
     text: "\u8BBE\u7F6E"
     gloss: 0
     tier: 0
   - key: startmenu.quit
     text: "\u9000\u51FA\u6E38\u620F"
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitTitle
+    text: "\u9000\u51FA\u5230\u6807\u9898\u753B\u9762"
     gloss: 0
     tier: 0
   - key: briefing.masthead
@@ -243,6 +267,18 @@ MonoBehaviour:
     text: "\xB7 \u65F6\u95F4\u7EBF\u65B0\u95FB \xB7"
     gloss: 0
     tier: 0
+  - key: briefing.byline0
+    text: "\u4F5C\u8005\uFF1A\u739B\u62C9\xB7\u4F0A\u5C14\u7EF4\u65AF\uFF0C\u672C\u62A5\u64B0\u7A3F\u4EBA"
+    gloss: 0
+    tier: 0
+  - key: briefing.byline1
+    text: "\u4F5C\u8005\uFF1A\u6258\u62DC\u5384\u65AF\xB7\u96F7\u6069\uFF0C\u5C40\u9A7B\u7AD9\u8BB0\u8005"
+    gloss: 0
+    tier: 0
+  - key: briefing.moreStories
+    text: "\u53E6\u6709 {0} \u6761"
+    gloss: 0
+    tier: 0
   - key: briefing.deskHeader
     text: "\u6765\u81EA DESK 3"
     gloss: 0
@@ -265,6 +301,10 @@ MonoBehaviour:
     tier: 0
   - key: wallet.creditsShort
     text: "\u70B9"
+    gloss: 0
+    tier: 0
+  - key: tray.money
+    text: "\u94B1\u5305\uFF1A{1}"
     gloss: 0
     tier: 0
   - key: verdict.correct
@@ -780,7 +820,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: steps.hint.wheel
-    text: "\u4f7f\u7528\u5bf9\u8bb2\u673a\uff1a\u70b9\u51fb\u684c\u4e0a\u7684\u5bf9\u8bb2\u673a\u3002"
+    text: "\u4F7F\u7528\u5BF9\u8BB2\u673A\uFF1A\u70B9\u51FB\u684C\u4E0A\u7684\u5BF9\u8BB2\u673A\u3002"
     gloss: 0
     tier: 0
   - key: app.link.seal
@@ -1113,6 +1153,18 @@ MonoBehaviour:
     tier: 0
   - key: ending.world.leftBehind
     text: "\u4F60\u7559\u4E0B\u7684\u4E16\u754C"
+    gloss: 0
+    tier: 0
+  - key: ending.run.desk
+    text: "<b>\u529E\u516C\u684C\u3002</b>\u5728\u529E\u516C\u684C\u7684\u6700\u540E\u4E00\u5929\u662F\u7B2C{0}\u5929\u3002"
+    gloss: 0
+    tier: 0
+  - key: ending.run.cases
+    text: "<b>\u6848\u4EF6\u3002</b>\u5DF2\u88C1\u5B9A\u6848\u4EF6\uFF1A{0}\u3002\u5DF2\u5F00\u5177\u8FDD\u89C4\u901A\u77E5\uFF1A{1}\u3002\u88AB\u62D8\u7559\u65C5\u5BA2\uFF1A{2}\u3002"
+    gloss: 0
+    tier: 0
+  - key: ending.run.wallet
+    text: "<b>\u94B1\u5305\u3002</b>\u6700\u540E\u94B1\u5305\u91CC\u6709 {0} {1}\u3002"
     gloss: 0
     tier: 0
   - key: settings.language
@@ -1783,7 +1835,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: results.debtReliefDepartures
-    text: "\u503A\u52A1\u51CF\u514D\u51FA\u53D1\uFF1A{0}\n\uFF08{1:N0} {2}\u503A\u52A1\u8F6C\u4E3A\u52B3\u52A8\uFF09"
+    text: "\u503A\u52A1\u51CF\u514D\u51FA\u53D1\uFF1A{0}   \uFF08{1:N0} {2}\u503A\u52A1\u8F6C\u4E3A\u52B3\u52A8\uFF09"
     gloss: 0
     tier: 0
   - key: results.timeline
@@ -1952,6 +2004,14 @@ MonoBehaviour:
     tier: 0
   - key: compare.pair
     text: "{0}  \xB7  {2}  \u5BF9\u6BD4  {4}"
+    gloss: 0
+    tier: 0
+  - key: compare.today
+    text: "\u4ECA\u65E5  {0}"
+    gloss: 0
+    tier: 0
+  - key: compare.rule
+    text: "\u4ECA\u65E5\u89C4\u5219"
     gloss: 0
     tier: 0
   - key: compare.pickAnother
@@ -2467,6 +2527,10 @@ MonoBehaviour:
     text: "\u51FA\u884C\u9650\u5236\u751F\u6548\u4E2D\u3002"
     gloss: 0
     tier: 0
+  - key: rule.openRepaired
+    text: "\u4F60\u4FEE\u590D\u7684\u4F20\u9001\u95E8\u4ECA\u5929\u4E5F\u4F1A\u8FD0\u884C\uFF1A{0}\u3002"
+    gloss: 0
+    tier: 0
   - key: desk.scanHint
     text: "\u5C06\u8BC1\u4EF6\u62D6\u5230\u626B\u63CF\u4EEA\u4E0A\uFF0C\u5373\u53EF\u5728\u7535\u8111\u4E0A\u6253\u5F00\u3002"
     gloss: 0
@@ -2480,7 +2544,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: desk.wheelHint
-    text: "\u6309\u4e0b\u5bf9\u8bb2\u673a\u8fdb\u884c\u4ea4\u8c08\u5e76\u7d22\u8981\u8bc1\u4ef6\u3002"
+    text: "\u6309\u4E0B\u5BF9\u8BB2\u673A\u8FDB\u884C\u4EA4\u8C08\u5E76\u7D22\u8981\u8BC1\u4EF6\u3002"
     gloss: 0
     tier: 0
   - key: desk.readyCaption
@@ -2569,6 +2633,14 @@ MonoBehaviour:
     tier: 0
   - key: controls.stampsTab
     text: "\u5370\u7AE0"
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTab
+    text: "\u68C0\u67E5"
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTabOn
+    text: "\u68C0\u67E5\u5DF2\u5F00\u542F"
     gloss: 0
     tier: 0
   - key: stamp.zone.handBack
@@ -2680,12 +2752,24 @@ MonoBehaviour:
     text: "\u77E5\u9053\u4E86"
     gloss: 0
     tier: 0
+  - key: guide.remind
+    text: "\u63D0\u9192"
+    gloss: 0
+    tier: 0
+  - key: guide.remindLine
+    text: "\u6838\u5BF9\u76EE\u7684\u5730\u3001\u65E5\u671F\u548C\u7167\u7247\u3002"
+    gloss: 0
+    tier: 0
   - key: settings.replayTutorial
     text: "\u91CD\u73A9\u529E\u516C\u684C\u6559\u7A0B"
     gloss: 0
     tier: 0
   - key: keys.replayTutorial
     text: "\u91CD\u73A9\u529E\u516C\u684C\u6559\u7A0B"
+    gloss: 0
+    tier: 0
+  - key: tooltip.credits
+    text: "\u94B1\u5305\uFF1A{0}"
     gloss: 0
     tier: 0
   - key: tooltip.day
@@ -3166,7 +3250,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.hint.dial
-    text: "\u6307\u793a\u706f\u4eae\u8d77\u65f6\uff0c\u6709\u65c5\u5ba2\u547c\u53eb\u3002\u6309\u8fd9\u4e9b\u6b65\u9aa4\u505a\uff1a"
+    text: "\u6307\u793A\u706F\u4EAE\u8D77\u65F6\uFF0C\u6709\u65C5\u5BA2\u547C\u53EB\u3002\u6309\u8FD9\u4E9B\u6B65\u9AA4\u505A\uFF1A"
     gloss: 0
     tier: 0
   - key: switchboard.legend.origin
@@ -3198,7 +3282,7 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.display.needRing
-    text: "\u8bbe\u5b9a\u56fd\u5bb6"
+    text: "\u8BBE\u5B9A\u56FD\u5BB6"
     gloss: 0
     tier: 0
   - key: switchboard.display.needEra
@@ -3214,23 +3298,23 @@ MonoBehaviour:
     gloss: 0
     tier: 0
   - key: switchboard.howto.calls
-    text: "\u6307\u793a\u706f\u4eae\u4e86\uff1a{0} \u5728\u547c\u53eb\u3002"
+    text: "\u6307\u793A\u706F\u4EAE\u4E86\uFF1A{0} \u5728\u547C\u53EB\u3002"
     gloss: 0
     tier: 0
   - key: switchboard.howto.place
-    text: "1. \u8f6c\u52a8\u5706\u73af\u3002\u628a\u56fd\u5bb6\u5bf9\u51c6\u7ea2\u8272\u6807\u8bb0\u3002"
+    text: "1. \u8F6C\u52A8\u5706\u73AF\u3002\u628A\u56FD\u5BB6\u5BF9\u51C6\u7EA2\u8272\u6807\u8BB0\u3002"
     gloss: 0
     tier: 0
   - key: switchboard.howto.era
-    text: "2. \u8f6c\u52a8\u5706\u73af\u3002\u628a\u65f6\u4ee3\u5bf9\u51c6\u7ea2\u8272\u6807\u8bb0\u3002"
+    text: "2. \u8F6C\u52A8\u5706\u73AF\u3002\u628A\u65F6\u4EE3\u5BF9\u51C6\u7EA2\u8272\u6807\u8BB0\u3002"
     gloss: 0
     tier: 0
   - key: switchboard.howto.cells
-    text: "3. \u63d2\u5165\u7535\u6c60\u3002"
+    text: "3. \u63D2\u5165\u7535\u6C60\u3002"
     gloss: 0
     tier: 0
   - key: switchboard.howto.master
-    text: "4. \u62c9\u4e0b\u4e3b\u95f8\u3002"
+    text: "4. \u62C9\u4E0B\u4E3B\u95F8\u3002"
     gloss: 0
     tier: 0
   - key: switchboard.sent
@@ -3343,6 +3427,10 @@ MonoBehaviour:
     tier: 0
   - key: home.sleep.body
     text: "\u8EBA\u5230\u5E8A\u4E0A\u7761\u89C9\u3002\u660E\u5929\u7684\u7B80\u62A5\u4F1A\u53CD\u6620\u4ECA\u665A\u7684\u9009\u62E9\u3002"
+    gloss: 0
+    tier: 0
+  - key: home.sleep.radio
+    text: "\u5E7F\u64AD\u91CC\u8BF4\uFF1A\u201C{0}\u201D"
     gloss: 0
     tier: 0
   - key: adopt.title
@@ -4249,7 +4337,7 @@ MonoBehaviour:
     english: sister
   - native: "\u78E8\u635F"
     english: wear
-  - native: "\u5bf9\u8bb2\u673a"
+  - native: "\u5BF9\u8BB2\u673A"
     english: intercom
   - native: "\u8EBA\u5230\u5E8A\u4E0A"
     english: lie on the bed
@@ -6233,15 +6321,59 @@ MonoBehaviour:
     english: seat the cells
   - native: "\u62C9\u4E0B\u4E3B\u95F8"
     english: pull master
-  - native: "\u4eae\u8d77"
+  - native: "\u4EAE\u8D77"
     english: lights up
-  - native: "\u4eae\u4e86"
+  - native: "\u4EAE\u4E86"
     english: is on
-  - native: "\u8fd9\u4e9b"
+  - native: "\u8FD9\u4E9B"
     english: these
-  - native: "\u6b65\u9aa4"
+  - native: "\u6B65\u9AA4"
     english: steps
-  - native: "\u505a"
+  - native: "\u505A"
     english: do
-  - native: "\u5bf9\u51c6"
+  - native: "\u5BF9\u51C6"
     english: line up with
+  - native: "\u66F4\u591A"
+    english: more
+  - native: "\u51E0\u5929"
+    english: a few days
+  - native: "\u6700\u540E"
+    english: last
+  - native: "\u5230"
+    english: to
+  - native: "\u6807\u9898\u753B\u9762"
+    english: title screen
+  - native: "\u4F5C\u8005"
+    english: by
+  - native: "\u739B\u62C9"
+    english: Mara
+  - native: "\u4F0A\u5C14\u7EF4\u65AF"
+    english: Ilves
+  - native: "\u672C\u62A5"
+    english: this paper's
+  - native: "\u64B0\u7A3F\u4EBA"
+    english: writer
+  - native: "\u6258\u62DC\u5384\u65AF"
+    english: Tobias
+  - native: "\u96F7\u6069"
+    english: Wren
+  - native: "\u9A7B\u7AD9\u8BB0\u8005"
+    english: resident correspondent
+  - native: "\u53E6\u6709"
+    english: there are also
+  - native: "\u6848\u4EF6"
+    english: cases
+  - native: "\u88C1\u5B9A"
+    english: decided
+  - native: "\u5F00\u5177"
+    english: issued
+  - native: "\u88AB"
+    english: were
+  - native: "\u91CC"
+    english: in
+  - native: "\u5F00\u542F"
+    english: turned on
+  - native: "\u5E7F\u64AD"
+    english: radio
+  - native: "\u8BF4"
+    english: says

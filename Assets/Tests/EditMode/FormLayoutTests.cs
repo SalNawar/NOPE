@@ -737,6 +737,7 @@ public partial class FormLayoutTests
     [Test]
     public void ATableCell_WhoseWordDoesNotFitItsColumn_PrintsSmaller_DownToTheFloor_SoNoWordBreaks()
     {
+        string arabic = ArabicShaper.ToVisual("مطر مطر مطر هذه القصيدة كلها والخليج أيضا والجوع والنخيل والنهر والقرية");
         var spec = new FormSpec
         {
             fixedPage = false,
@@ -746,7 +747,7 @@ public partial class FormLayoutTests
         {
             Rows = new Dictionary<string, IReadOnlyList<string[]>>
             {
-                { "rows", new List<string[]> { new[] { "1", "Florence", "Oil lamp and a long line that wraps at its spaces across the wide column" }, new[] { "Transponder", "Rome", "x" } } }
+                { "rows", new List<string[]> { new[] { "1", "Florence", "Oil lamp and a long line that wraps at its spaces across the wide column" }, new[] { "Transponder", "Rome", "x" }, new[] { "2", "Basra", arabic } } }
             }
         };
         PlacedForm f = Pc(spec, data);
@@ -760,6 +761,7 @@ public partial class FormLayoutTests
         Assert.AreEqual(1, (int)System.Math.Round(florence.Rect.Height / (florence.Size * 1.15f)), "and keeps one line: the word does not break");
         FormItem wide = f.Items.First(i => i.Text.StartsWith("Oil lamp"));
         Assert.AreEqual(full, wide.Size, 0.01f, "a long text of short words wraps at its spaces at the cell size");
+        Assert.AreEqual(full, Cell(arabic).Size, 0.01f, "a shaped Arabic line of short words wraps at its no-break spaces at the cell size");
         Assert.Less(Cell("No.").Size, full - 0.01f, "a head is sized the same way");
         Assert.GreaterOrEqual(Cell("No.").Size, floor - 0.01f);
         Assert.AreEqual(full, Cell("Contradicted by").Size, 0.01f, "a head that fits keeps the cell size");
