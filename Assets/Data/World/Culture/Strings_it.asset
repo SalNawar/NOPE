@@ -27,12 +27,36 @@ MonoBehaviour:
     text: Menu
     gloss: 0
     tier: 0
+  - key: taskbar.moreHint
+    text: Altre finestre
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitForfeit
+    text: "Uscire? Il turno di oggi \xE8 perso. Clicca di nuovo"
+    gloss: 0
+    tier: 0
+  - key: app.orders.closed
+    text: Ordini chiusi oggi
+    gloss: 0
+    tier: 0
+  - key: app.orders.walletClosed
+    text: "Portafoglio {0} \xB7 Oggi gli ordini sono chiusi: \xE8 l'ultimo giorno, quindi non arriverebbe nulla."
+    gloss: 0
+    tier: 0
+  - key: notes.daysNone
+    text: Qui compaiono le pagine dei giorni precedenti.
+    gloss: 0
+    tier: 0
   - key: startmenu.settings
     text: Impostazioni
     gloss: 0
     tier: 0
   - key: startmenu.quit
     text: Esci dal gioco
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitTitle
+    text: Esci al titolo
     gloss: 0
     tier: 0
   - key: briefing.masthead
@@ -244,6 +268,18 @@ MonoBehaviour:
     text: "\xB7 NOTIZIE DELLA LINEA TEMPORALE \xB7"
     gloss: 0
     tier: 0
+  - key: briefing.byline0
+    text: Di Mara Ilves, redattrice
+    gloss: 0
+    tier: 0
+  - key: briefing.byline1
+    text: Di Tobias Wren, corrispondente dell'Ufficio
+    gloss: 0
+    tier: 0
+  - key: briefing.moreStories
+    text: + altre {0}
+    gloss: 0
+    tier: 0
   - key: briefing.deskHeader
     text: DA DESK 3
     gloss: 0
@@ -266,6 +302,10 @@ MonoBehaviour:
     tier: 0
   - key: wallet.creditsShort
     text: cr
+    gloss: 0
+    tier: 0
+  - key: tray.money
+    text: 'Portafoglio: {1}'
     gloss: 0
     tier: 0
   - key: verdict.correct
@@ -1121,6 +1161,18 @@ MonoBehaviour:
     tier: 0
   - key: ending.world.leftBehind
     text: Il mondo che ti lasci alle spalle
+    gloss: 0
+    tier: 0
+  - key: ending.run.desk
+    text: "<b>La scrivania.</b> L'ultimo giorno alla scrivania \xE8 stato il giorno {0}."
+    gloss: 0
+    tier: 0
+  - key: ending.run.cases
+    text: "<b>I casi.</b> Casi decisi: {0}. Richiami scritti: {1}. Viaggiatori trattenuti: {2}."
+    gloss: 0
+    tier: 0
+  - key: ending.run.wallet
+    text: "<b>Il portafoglio.</b> Alla fine il portafoglio conteneva {0} {1}."
     gloss: 0
     tier: 0
   - key: settings.language
@@ -1983,6 +2035,14 @@ MonoBehaviour:
     text: "{0}  \xB7  {2}  vs  {4}"
     gloss: 0
     tier: 0
+  - key: compare.today
+    text: oggi  {0}
+    gloss: 0
+    tier: 0
+  - key: compare.rule
+    text: la regola di oggi
+    gloss: 0
+    tier: 0
   - key: compare.pickAnother
     text: '{0}:  {1}    vs    (scegli un altro valore da confrontare)'
     gloss: 0
@@ -2498,6 +2558,10 @@ MonoBehaviour:
     text: Restrizione di viaggio in vigore.
     gloss: 0
     tier: 0
+  - key: rule.openRepaired
+    text: 'Anche i portali che hai riparato funzionano oggi: {0}.'
+    gloss: 0
+    tier: 0
   - key: desk.scanHint
     text: Trascina un documento sullo scanner per aprirlo sul PC.
     gloss: 0
@@ -2600,6 +2664,14 @@ MonoBehaviour:
     tier: 0
   - key: controls.stampsTab
     text: TIMBRI
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTab
+    text: ISPEZIONA
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTabOn
+    text: ISPEZIONE ATTIVA
     gloss: 0
     tier: 0
   - key: stamp.zone.handBack
@@ -2717,12 +2789,24 @@ MonoBehaviour:
     text: Capito
     gloss: 0
     tier: 0
+  - key: guide.remind
+    text: PROMEMORIA
+    gloss: 0
+    tier: 0
+  - key: guide.remindLine
+    text: Controlla destinazione, data e foto.
+    gloss: 0
+    tier: 0
   - key: settings.replayTutorial
     text: Rivedi il tutorial della scrivania
     gloss: 0
     tier: 0
   - key: keys.replayTutorial
     text: Rivedi il tutorial della scrivania
+    gloss: 0
+    tier: 0
+  - key: tooltip.credits
+    text: 'Portafoglio: {0}'
     gloss: 0
     tier: 0
   - key: tooltip.day
@@ -3381,6 +3465,10 @@ MonoBehaviour:
     tier: 0
   - key: home.sleep.body
     text: "Sdraiati sul letto per dormire. Il briefing di domani rifletter\u00E0 le scelte di stanotte."
+    gloss: 0
+    tier: 0
+  - key: home.sleep.radio
+    text: "Alla radio: \xAB{0}\xBB"
     gloss: 0
     tier: 0
   - key: adopt.title
@@ -6530,3 +6618,53 @@ MonoBehaviour:
     english: nation
   - native: "l'era"
     english: the era
+  - native: "Altre"
+    english: other
+  - native: "finestre"
+    english: windows
+  - native: "perso"
+    english: lost
+  - native: "chiusi"
+    english: closed
+  - native: "l'ultimo"
+    english: the last
+  - native: "quindi"
+    english: so
+  - native: "arriverebbe"
+    english: would arrive
+  - native: "compaiono"
+    english: appear
+  - native: "pagine"
+    english: pages
+  - native: "precedenti"
+    english: earlier
+  - native: "titolo"
+    english: title
+  - native: "Mara"
+    english: Mara
+  - native: "Ilves"
+    english: Ilves
+  - native: "redattrice"
+    english: staff writer
+  - native: "Tobias"
+    english: Tobias
+  - native: "Wren"
+    english: Wren
+  - native: "corrispondente"
+    english: correspondent
+  - native: "casi"
+    english: cases
+  - native: "decisi"
+    english: decided
+  - native: "scritti"
+    english: written
+  - native: "conteneva"
+    english: held
+  - native: "Anche"
+    english: also
+  - native: "funzionano"
+    english: run
+  - native: "Controlla"
+    english: check
+  - native: "radio"
+    english: radio

@@ -30,24 +30,24 @@ MonoBehaviour:
   - key: taskbar.moreHint
     text: More windows
     gloss: 0
-    tier: 0
+    tier: 1
   - key: startmenu.quitForfeit
     text: Quit? Today's shift is forfeit. Click again
     gloss: 0
-    tier: 0
+    tier: 1
   - key: app.orders.closed
     text: Orders closed today
     gloss: 0
-    tier: 0
+    tier: 1
   - key: app.orders.walletClosed
     text: "Wallet {0} \xB7 Orders are closed today: it is the last day, so nothing
       would arrive."
     gloss: 0
-    tier: 0
+    tier: 1
   - key: notes.daysNone
     text: Pages from earlier days show here.
     gloss: 0
-    tier: 0
+    tier: 1
   - key: startmenu.settings
     text: Settings
     gloss: 0
@@ -59,7 +59,7 @@ MonoBehaviour:
   - key: startmenu.quitTitle
     text: Quit to title
     gloss: 0
-    tier: 0
+    tier: 1
   - key: briefing.masthead
     text: The Temporal Times
     gloss: 0
@@ -288,15 +288,15 @@ MonoBehaviour:
   - key: briefing.byline0
     text: By Mara Ilves, Staff Writer
     gloss: 0
-    tier: 0
+    tier: 1
   - key: briefing.byline1
     text: By Tobias Wren, Bureau Correspondent
     gloss: 0
-    tier: 0
+    tier: 1
   - key: briefing.moreStories
     text: + {0} more
     gloss: 0
-    tier: 0
+    tier: 1
   - key: briefing.deskHeader
     text: FROM DESK 3
     gloss: 0
@@ -324,7 +324,7 @@ MonoBehaviour:
   - key: tray.money
     text: 'Wallet: {1}'
     gloss: 0
-    tier: 0
+    tier: 1
   - key: verdict.correct
     text: CORRECT  (+{0} {1})
     gloss: 0
@@ -1228,15 +1228,15 @@ MonoBehaviour:
   - key: ending.run.desk
     text: "<b>The desk.</b> The last day at the desk was day {0}."
     gloss: 0
-    tier: 0
+    tier: 1
   - key: ending.run.cases
     text: "<b>The cases.</b> Cases decided: {0}. Citations written: {1}. Travellers detained: {2}."
     gloss: 0
-    tier: 0
+    tier: 1
   - key: ending.run.wallet
     text: "<b>The wallet.</b> The wallet held {0} {1} at the end."
     gloss: 0
-    tier: 0
+    tier: 1
   - key: settings.language
     text: Language
     gloss: 0
@@ -2178,11 +2178,11 @@ MonoBehaviour:
   - key: compare.today
     text: today  {0}
     gloss: 0
-    tier: 0
+    tier: 1
   - key: compare.rule
     text: today's rule
     gloss: 0
-    tier: 0
+    tier: 1
   - key: compare.pickAnother
     text: '{0}:  {1}    vs    (pick another value)'
     gloss: 0
@@ -2740,7 +2740,7 @@ MonoBehaviour:
   - key: rule.openRepaired
     text: 'Your repaired portals also run today: {0}.'
     gloss: 0
-    tier: 0
+    tier: 1
   - key: desk.scanHint
     text: Drag a paper onto the scanner to open it on the PC.
     gloss: 0
@@ -2852,11 +2852,11 @@ MonoBehaviour:
   - key: controls.inspectTab
     text: INSPECT
     gloss: 0
-    tier: 0
+    tier: 1
   - key: controls.inspectTabOn
     text: INSPECT ON
     gloss: 0
-    tier: 0
+    tier: 1
   - key: stamp.zone.handBack
     text: "\u25B2  HAND BACK  \u25B2"
     gloss: 0
@@ -2979,11 +2979,11 @@ MonoBehaviour:
   - key: guide.remind
     text: REMINDER
     gloss: 0
-    tier: 0
+    tier: 1
   - key: guide.remindLine
     text: Check destination, date and photo.
     gloss: 0
-    tier: 0
+    tier: 1
   - key: settings.replayTutorial
     text: Replay the desk tutorial
     gloss: 0
@@ -2995,7 +2995,7 @@ MonoBehaviour:
   - key: tooltip.credits
     text: 'Wallet: {0}'
     gloss: 0
-    tier: 0
+    tier: 1
   - key: tooltip.day
     text: 'Today: {0}'
     gloss: 0
@@ -3684,7 +3684,7 @@ MonoBehaviour:
   - key: home.sleep.radio
     text: "On the radio: \"{0}\""
     gloss: 0
-    tier: 0
+    tier: 1
   - key: adopt.title
     text: Adopt a companion
     gloss: 0
