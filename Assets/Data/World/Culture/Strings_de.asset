@@ -27,12 +27,36 @@ MonoBehaviour:
     text: "Men\xFC"
     gloss: 0
     tier: 0
+  - key: taskbar.moreHint
+    text: Weitere Fenster
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitForfeit
+    text: "Beenden? Die heutige Schicht verf\xE4llt. Noch einmal klicken"
+    gloss: 0
+    tier: 0
+  - key: app.orders.closed
+    text: Bestellungen heute geschlossen
+    gloss: 0
+    tier: 0
+  - key: app.orders.walletClosed
+    text: "Geldb\xF6rse {0} \xB7 Bestellungen sind heute geschlossen: Es ist der letzte Tag, daher k\xE4me nichts mehr an."
+    gloss: 0
+    tier: 0
+  - key: notes.daysNone
+    text: "Hier erscheinen die Seiten fr\xFCherer Tage."
+    gloss: 0
+    tier: 0
   - key: startmenu.settings
     text: Einstellungen
     gloss: 0
     tier: 0
   - key: startmenu.quit
     text: Spiel beenden
+    gloss: 0
+    tier: 0
+  - key: startmenu.quitTitle
+    text: Zum Titelbildschirm
     gloss: 0
     tier: 0
   - key: briefing.masthead
@@ -244,6 +268,18 @@ MonoBehaviour:
     text: "\xB7 ZEITLINIEN-NACHRICHTEN \xB7"
     gloss: 0
     tier: 0
+  - key: briefing.byline0
+    text: Von Mara Ilves, Redakteurin
+    gloss: 0
+    tier: 0
+  - key: briefing.byline1
+    text: Von Tobias Wren, Korrespondent des Amtes
+    gloss: 0
+    tier: 0
+  - key: briefing.moreStories
+    text: + {0} weitere
+    gloss: 0
+    tier: 0
   - key: briefing.deskHeader
     text: VON SCHALTER 3
     gloss: 0
@@ -266,6 +302,10 @@ MonoBehaviour:
     tier: 0
   - key: wallet.creditsShort
     text: Cr
+    gloss: 0
+    tier: 0
+  - key: tray.money
+    text: "Geldb\xF6rse: {1}"
     gloss: 0
     tier: 0
   - key: verdict.correct
@@ -1120,6 +1160,18 @@ MonoBehaviour:
     tier: 0
   - key: ending.world.leftBehind
     text: "Die Welt, die du hinterl\xE4sst"
+    gloss: 0
+    tier: 0
+  - key: ending.run.desk
+    text: "<b>Der Schreibtisch.</b> Der letzte Tag am Schreibtisch war Tag {0}."
+    gloss: 0
+    tier: 0
+  - key: ending.run.cases
+    text: "<b>Die F\xE4lle.</b> Entschiedene F\xE4lle: {0}. Verwarnungen geschrieben: {1}. Festgehaltene Reisende: {2}."
+    gloss: 0
+    tier: 0
+  - key: ending.run.wallet
+    text: "<b>Die Geldb\xF6rse.</b> Am Ende enthielt die Geldb\xF6rse {0} {1}."
     gloss: 0
     tier: 0
   - key: settings.language
@@ -1982,6 +2034,14 @@ MonoBehaviour:
     text: "{0}  \xB7  {2}  gegen  {4}"
     gloss: 0
     tier: 0
+  - key: compare.today
+    text: heute  {0}
+    gloss: 0
+    tier: 0
+  - key: compare.rule
+    text: die heutige Regel
+    gloss: 0
+    tier: 0
   - key: compare.pickAnother
     text: "{0}:  {1}    gegen    (anderen Wert zum Vergleich w\xE4hlen)"
     gloss: 0
@@ -2497,6 +2557,10 @@ MonoBehaviour:
     text: "Reisebeschr\xE4nkung in Kraft."
     gloss: 0
     tier: 0
+  - key: rule.openRepaired
+    text: 'Deine reparierten Portale laufen heute ebenfalls: {0}.'
+    gloss: 0
+    tier: 0
   - key: desk.scanHint
     text: "Zieh ein Papier auf den Scanner, um es am PC zu \xF6ffnen."
     gloss: 0
@@ -2599,6 +2663,14 @@ MonoBehaviour:
     tier: 0
   - key: controls.stampsTab
     text: STEMPEL
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTab
+    text: "PR\xDCFEN"
+    gloss: 0
+    tier: 0
+  - key: controls.inspectTabOn
+    text: "PR\xDCFEN AN"
     gloss: 0
     tier: 0
   - key: stamp.zone.handBack
@@ -2709,12 +2781,24 @@ MonoBehaviour:
     text: Verstanden
     gloss: 0
     tier: 0
+  - key: guide.remind
+    text: ERINNERUNG
+    gloss: 0
+    tier: 0
+  - key: guide.remindLine
+    text: "Reiseziel, Datum und Foto pr\xFCfen."
+    gloss: 0
+    tier: 0
   - key: settings.replayTutorial
     text: "Schreibtisch-Einf\xFChrung wiederholen"
     gloss: 0
     tier: 0
   - key: keys.replayTutorial
     text: "Schreibtisch-Einf\xFChrung wiederholen"
+    gloss: 0
+    tier: 0
+  - key: tooltip.credits
+    text: "Geldb\xF6rse: {0}"
     gloss: 0
     tier: 0
   - key: tooltip.day
@@ -3375,6 +3459,10 @@ MonoBehaviour:
     tier: 0
   - key: home.sleep.body
     text: "Leg dich aufs Bett, um zu schlafen. Das Briefing von morgen spiegelt die Entscheidungen von heute Nacht wider."
+    gloss: 0
+    tier: 0
+  - key: home.sleep.radio
+    text: "Im Radio: \u201E{0}\u201C"
     gloss: 0
     tier: 0
   - key: adopt.title
@@ -6638,3 +6726,49 @@ MonoBehaviour:
     english: put
   - native: "setz"
     english: seat
+  - native: "verf\xE4llt"
+    english: is lost
+  - native: "letzte"
+    english: last
+  - native: "daher"
+    english: so
+  - native: "k\xE4me"
+    english: would come
+  - native: "fr\xFCherer"
+    english: of earlier
+  - native: "Titelbildschirm"
+    english: title screen
+  - native: "Mara"
+    english: Mara
+  - native: "Ilves"
+    english: Ilves
+  - native: "Redakteurin"
+    english: staff writer
+  - native: "Tobias"
+    english: Tobias
+  - native: "Wren"
+    english: Wren
+  - native: "Korrespondent"
+    english: correspondent
+  - native: "Amtes"
+    english: of the Bureau
+  - native: "F\xE4lle"
+    english: cases
+  - native: "Entschiedene"
+    english: decided
+  - native: "geschrieben"
+    english: written
+  - native: "Festgehaltene"
+    english: detained
+  - native: "Ende"
+    english: end
+  - native: "enthielt"
+    english: held
+  - native: "reparierten"
+    english: repaired
+  - native: "laufen"
+    english: run
+  - native: "ebenfalls"
+    english: also
+  - native: "Radio"
+    english: radio
