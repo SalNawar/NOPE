@@ -1,0 +1,329 @@
+{
+  "name": "real_speech_flip",
+  "owner": "REAL-SPEECH",
+  "seed": 12345,
+  "steps": [
+    {
+      "op": "note",
+      "text": "real-speech flip (2026-12-12): with the Speech translator owned, a line of a living tongue flips from the real text to English with no swapped letters. Stills each 0.25 s for the director look."
+    },
+    {
+      "op": "title"
+    },
+    {
+      "op": "camres",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "newRun",
+      "text": "Biscuit"
+    },
+    {
+      "op": "waitOffice",
+      "n": 1
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "cheat",
+      "name": "GiveAllItems"
+    },
+    {
+      "op": "cheat",
+      "name": "UnlockEverything",
+      "n": 1
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "cheat",
+      "name": "ForceAppearance",
+      "text": "premade:socrates"
+    },
+    {
+      "op": "flowSettled"
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_00"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_01"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_02"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_03"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_04"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_05"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_06"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_07"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_08"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_09"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_10"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_11"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_12"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "greek_flip_13"
+    },
+    {
+      "op": "jumpDay",
+      "n": 12
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "cheat",
+      "name": "ForceAppearance",
+      "text": "premade:sayyab"
+    },
+    {
+      "op": "flowSettled"
+    },
+    {
+      "op": "waitOffice",
+      "n": 12
+    },
+    {
+      "op": "startShift"
+    },
+    {
+      "op": "wait",
+      "f": 1
+    },
+    {
+      "op": "sign"
+    },
+    {
+      "op": "waitTraveller"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_00"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_01"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_02"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_03"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_04"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_05"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_06"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_07"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_08"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_09"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_10"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_11"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_12"
+    },
+    {
+      "op": "wait",
+      "f": 0.25
+    },
+    {
+      "op": "still",
+      "name": "arabic_flip_13"
+    }
+  ]
+}
