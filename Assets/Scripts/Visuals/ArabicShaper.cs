@@ -79,6 +79,9 @@ public static class ArabicShaper
     /// <summary>The no-break space ToVisual puts in a right-to-left run.</summary>
     private const char NoBreakSpace = ' ';
 
+    /// <summary>The Arabic comma (U+060C), semicolon (U+061B) and question mark (U+061F): marks that never join and that take the direction of their neighbours, as ASCII punctuation does.</summary>
+    private const string ArabicMarks = "\u060C\u061B\u061F";
+
     /// <summary>Opening paired brackets; each closes with the character at the same place in <see cref="Closers"/>.</summary>
     private const string Openers = "([{";
 
@@ -287,7 +290,7 @@ public static class ArabicShaper
     /// <summary>False when the text holds a character of the Arabic block (U+0600–U+06FF) the tables do not cover; <paramref name="unsupported"/> lists them.</summary>
     public static bool CanShape(string text, out string unsupported)
     {
-        string bad = new string((text ?? string.Empty).Where(c => c >= '؀' && c <= 'ۿ' && !Forms.ContainsKey(c)).Distinct().ToArray());
+        string bad = new string((text ?? string.Empty).Where(c => c >= '؀' && c <= 'ۿ' && !Forms.ContainsKey(c) && ArabicMarks.IndexOf(c) < 0).Distinct().ToArray());
         unsupported = string.Join(", ", bad.Select(c => $"U+{(int)c:X4}"));
         return bad.Length == 0;
     }
@@ -781,9 +784,11 @@ public static class ArabicShaper
     /// <summary>A letter the previous one can connect to (every letter but hamza).</summary>
     private static bool Joins(char c) => Forms.ContainsKey(c) && c != 'ء';
 
-    /// <summary>Direction class: R for Arabic, L for ASCII letters and digits, N for the rest.</summary>
+    /// <summary>Direction class: R for Arabic, L for ASCII letters and digits, N for the rest (the Arabic comma, semicolon and question mark included).</summary>
     private static char Class(char c)
     {
+        if (ArabicMarks.IndexOf(c) >= 0)
+            return 'N';
         if ((c >= '؀' && c <= 'ۿ') || IsPresentationForm(c))
             return 'R';
         if ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
