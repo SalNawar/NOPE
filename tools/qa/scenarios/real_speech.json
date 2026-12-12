@@ -80,6 +80,78 @@
       "name": "greek_talk"
     },
     {
+      "op": "note",
+      "text": "transcript stills (open item: nobody saw a foreign line in the PC transcript, only the speech bubble): after the talk still, each traveller says more lines through the wheel, then the PC opens on the Investigation Transcript tab and a still shows the untranslated lines as the player reads them. Stills greek_transcript at 1920x1080, arabic_transcript at 1920x1080 and 1280x1024 (the right-to-left row wrap, TmpFormText.WrapVisual in FormView.Print). The PC is shut again at the end of each block."
+    },
+    {
+      "op": "informPress",
+      "name": "greek_q1",
+      "text": "Any news from home? >"
+    },
+    {
+      "op": "informPress",
+      "name": "greek_q2",
+      "text": "Tell me more."
+    },
+    {
+      "op": "call",
+      "target": "TravellerWheel.Close"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "click",
+      "target": "StartButton"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "click",
+      "target": "App_investigation"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "lensClick",
+      "name": "greek_transcript",
+      "text": "dock:Transcript"
+    },
+    {
+      "op": "lensExpect",
+      "name": "greek_transcript",
+      "text": "left=Transcript"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "still",
+      "name": "greek_transcript"
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
       "op": "jumpDay",
       "n": 12
     },
@@ -131,6 +203,101 @@
     {
       "op": "still",
       "name": "arabic_talk"
+    },
+    {
+      "op": "informPress",
+      "name": "arabic_q1",
+      "text": "Ask about their work >"
+    },
+    {
+      "op": "informPress",
+      "name": "arabic_q2",
+      "text": "Go on."
+    },
+    {
+      "op": "informPress",
+      "name": "arabic_q3",
+      "text": "Go on."
+    },
+    {
+      "op": "call",
+      "target": "TravellerWheel.Close"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
+    },
+    {
+      "op": "click",
+      "target": "StartButton"
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "click",
+      "target": "App_investigation"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "lensClick",
+      "name": "arabic_transcript",
+      "text": "dock:Transcript"
+    },
+    {
+      "op": "lensExpect",
+      "name": "arabic_transcript",
+      "text": "left=Transcript"
+    },
+    {
+      "op": "wait",
+      "f": 1.0
+    },
+    {
+      "op": "still",
+      "name": "arabic_transcript"
+    },
+    {
+      "op": "res",
+      "w": 1280,
+      "h": 1024
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "still",
+      "name": "arabic_transcript"
+    },
+    {
+      "op": "res",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "op": "wait",
+      "f": 0.5
+    },
+    {
+      "op": "key",
+      "key": "Q"
+    },
+    {
+      "op": "wait",
+      "f": 1.5
     },
     {
       "op": "jumpDay",
